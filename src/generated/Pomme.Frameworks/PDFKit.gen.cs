@@ -340,33 +340,53 @@ public static unsafe partial class PDFKit
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "PDFDocumentDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_DocumentDidUnlock { internal static nint Value; }
+        public bool CanInvoke_DocumentDidUnlock() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_DocumentDidUnlock.Value, Native.Library, "documentDidUnlock:"u8)));
         public void DocumentDidUnlock(Foundation.NSNotification arg_notification) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSNotification, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DocumentDidUnlock.Value, Native.Library, "documentDidUnlock:"u8), arg_notification);
         private static class Cache_DocumentDidBeginDocumentFind { internal static nint Value; }
+        public bool CanInvoke_DocumentDidBeginDocumentFind() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_DocumentDidBeginDocumentFind.Value, Native.Library, "documentDidBeginDocumentFind:"u8)));
         public void DocumentDidBeginDocumentFind(Foundation.NSNotification arg_notification) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSNotification, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DocumentDidBeginDocumentFind.Value, Native.Library, "documentDidBeginDocumentFind:"u8), arg_notification);
         private static class Cache_DocumentDidEndDocumentFind { internal static nint Value; }
+        public bool CanInvoke_DocumentDidEndDocumentFind() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_DocumentDidEndDocumentFind.Value, Native.Library, "documentDidEndDocumentFind:"u8)));
         public void DocumentDidEndDocumentFind(Foundation.NSNotification arg_notification) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSNotification, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DocumentDidEndDocumentFind.Value, Native.Library, "documentDidEndDocumentFind:"u8), arg_notification);
         private static class Cache_DocumentDidBeginPageFind { internal static nint Value; }
+        public bool CanInvoke_DocumentDidBeginPageFind() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_DocumentDidBeginPageFind.Value, Native.Library, "documentDidBeginPageFind:"u8)));
         public void DocumentDidBeginPageFind(Foundation.NSNotification arg_notification) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSNotification, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DocumentDidBeginPageFind.Value, Native.Library, "documentDidBeginPageFind:"u8), arg_notification);
         private static class Cache_DocumentDidEndPageFind { internal static nint Value; }
+        public bool CanInvoke_DocumentDidEndPageFind() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_DocumentDidEndPageFind.Value, Native.Library, "documentDidEndPageFind:"u8)));
         public void DocumentDidEndPageFind(Foundation.NSNotification arg_notification) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSNotification, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DocumentDidEndPageFind.Value, Native.Library, "documentDidEndPageFind:"u8), arg_notification);
         private static class Cache_DocumentDidFindMatch { internal static nint Value; }
+        public bool CanInvoke_DocumentDidFindMatch() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_DocumentDidFindMatch.Value, Native.Library, "documentDidFindMatch:"u8)));
         public void DocumentDidFindMatch(Foundation.NSNotification arg_notification) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSNotification, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DocumentDidFindMatch.Value, Native.Library, "documentDidFindMatch:"u8), arg_notification);
         private static class Cache_DidMatchString { internal static nint Value; }
+        public bool CanInvoke_DidMatchString() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_DidMatchString.Value, Native.Library, "didMatchString:"u8)));
         public void DidMatchString(PDFKit.PDFSelection arg_instance) =>
             ((delegate* unmanaged<nint, nint, PDFKit.PDFSelection, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DidMatchString.Value, Native.Library, "didMatchString:"u8), arg_instance);
         private static class Cache_ClassForPage { internal static nint Value; }
+        public bool CanInvoke_ClassForPage() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ClassForPage.Value, Native.Library, "classForPage"u8)));
         public ObjCRuntime.ObjCClass ClassForPage() =>
             ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCClass>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ClassForPage.Value, Native.Library, "classForPage"u8));
         private static class Cache_ClassForAnnotationType { internal static nint Value; }
+        public bool CanInvoke_ClassForAnnotationType() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ClassForAnnotationType.Value, Native.Library, "classForAnnotationType:"u8)));
         public ObjCRuntime.ObjCClass ClassForAnnotationType(Foundation.NSString arg_annotationType) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, ObjCRuntime.ObjCClass>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ClassForAnnotationType.Value, Native.Library, "classForAnnotationType:"u8), arg_annotationType);
         private static class Cache_ClassForAnnotationClass { internal static nint Value; }
+        public bool CanInvoke_ClassForAnnotationClass() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ClassForAnnotationClass.Value, Native.Library, "classForAnnotationClass:"u8)));
         public ObjCRuntime.ObjCClass ClassForAnnotationClass(ObjCRuntime.ObjCClass arg_annotationClass) =>
             ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCClass, ObjCRuntime.ObjCClass>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ClassForAnnotationClass.Value, Native.Library, "classForAnnotationClass:"u8), arg_annotationClass);
     }
@@ -1390,24 +1410,38 @@ public static unsafe partial class PDFKit
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "PDFViewDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_PDFViewWillClickOnLinkWithURL { internal static nint Value; }
+        public bool CanInvoke_PDFViewWillClickOnLinkWithURL() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PDFViewWillClickOnLinkWithURL.Value, Native.Library, "PDFViewWillClickOnLink:withURL:"u8)));
         public void PDFViewWillClickOnLinkWithURL(PDFKit.PDFView arg_sender, Foundation.NSURL arg_url) =>
             ((delegate* unmanaged<nint, nint, PDFKit.PDFView, Foundation.NSURL, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PDFViewWillClickOnLinkWithURL.Value, Native.Library, "PDFViewWillClickOnLink:withURL:"u8), arg_sender, arg_url);
         private static class Cache_PDFViewWillChangeScaleFactorToScale { internal static nint Value; }
+        public bool CanInvoke_PDFViewWillChangeScaleFactorToScale() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PDFViewWillChangeScaleFactorToScale.Value, Native.Library, "PDFViewWillChangeScaleFactor:toScale:"u8)));
         public double PDFViewWillChangeScaleFactorToScale(PDFKit.PDFView arg_sender, double arg_scaler) =>
             ((delegate* unmanaged<nint, nint, PDFKit.PDFView, double, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PDFViewWillChangeScaleFactorToScale.Value, Native.Library, "PDFViewWillChangeScaleFactor:toScale:"u8), arg_sender, arg_scaler);
         private static class Cache_PDFViewPrintJobTitle { internal static nint Value; }
+        public bool CanInvoke_PDFViewPrintJobTitle() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PDFViewPrintJobTitle.Value, Native.Library, "PDFViewPrintJobTitle:"u8)));
         public Foundation.NSString PDFViewPrintJobTitle(PDFKit.PDFView arg_sender) =>
             ((delegate* unmanaged<nint, nint, PDFKit.PDFView, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PDFViewPrintJobTitle.Value, Native.Library, "PDFViewPrintJobTitle:"u8), arg_sender);
         private static class Cache_PDFViewPerformPrint { internal static nint Value; }
+        public bool CanInvoke_PDFViewPerformPrint() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PDFViewPerformPrint.Value, Native.Library, "PDFViewPerformPrint:"u8)));
         public void PDFViewPerformPrint(PDFKit.PDFView arg_sender) =>
             ((delegate* unmanaged<nint, nint, PDFKit.PDFView, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PDFViewPerformPrint.Value, Native.Library, "PDFViewPerformPrint:"u8), arg_sender);
         private static class Cache_PDFViewPerformFind { internal static nint Value; }
+        public bool CanInvoke_PDFViewPerformFind() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PDFViewPerformFind.Value, Native.Library, "PDFViewPerformFind:"u8)));
         public void PDFViewPerformFind(PDFKit.PDFView arg_sender) =>
             ((delegate* unmanaged<nint, nint, PDFKit.PDFView, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PDFViewPerformFind.Value, Native.Library, "PDFViewPerformFind:"u8), arg_sender);
         private static class Cache_PDFViewPerformGoToPage { internal static nint Value; }
+        public bool CanInvoke_PDFViewPerformGoToPage() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PDFViewPerformGoToPage.Value, Native.Library, "PDFViewPerformGoToPage:"u8)));
         public void PDFViewPerformGoToPage(PDFKit.PDFView arg_sender) =>
             ((delegate* unmanaged<nint, nint, PDFKit.PDFView, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PDFViewPerformGoToPage.Value, Native.Library, "PDFViewPerformGoToPage:"u8), arg_sender);
         private static class Cache_PDFViewOpenPDFForRemoteGoToAction { internal static nint Value; }
+        public bool CanInvoke_PDFViewOpenPDFForRemoteGoToAction() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PDFViewOpenPDFForRemoteGoToAction.Value, Native.Library, "PDFViewOpenPDF:forRemoteGoToAction:"u8)));
         public void PDFViewOpenPDFForRemoteGoToAction(PDFKit.PDFView arg_sender, PDFKit.PDFActionRemoteGoTo arg_action) =>
             ((delegate* unmanaged<nint, nint, PDFKit.PDFView, PDFKit.PDFActionRemoteGoTo, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PDFViewOpenPDFForRemoteGoToAction.Value, Native.Library, "PDFViewOpenPDF:forRemoteGoToAction:"u8), arg_sender, arg_action);
     }
@@ -1421,9 +1455,13 @@ public static unsafe partial class PDFKit
         public AppKit.NSView PdfViewOverlayViewForPage(PDFKit.PDFView arg_view, PDFKit.PDFPage arg_page) =>
             ((delegate* unmanaged<nint, nint, PDFKit.PDFView, PDFKit.PDFPage, AppKit.NSView>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PdfViewOverlayViewForPage.Value, Native.Library, "pdfView:overlayViewForPage:"u8), arg_view, arg_page);
         private static class Cache_PdfViewWillDisplayOverlayViewForPage { internal static nint Value; }
+        public bool CanInvoke_PdfViewWillDisplayOverlayViewForPage() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PdfViewWillDisplayOverlayViewForPage.Value, Native.Library, "pdfView:willDisplayOverlayView:forPage:"u8)));
         public void PdfViewWillDisplayOverlayViewForPage(PDFKit.PDFView arg_pdfView, AppKit.NSView arg_overlayView, PDFKit.PDFPage arg_page) =>
             ((delegate* unmanaged<nint, nint, PDFKit.PDFView, AppKit.NSView, PDFKit.PDFPage, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PdfViewWillDisplayOverlayViewForPage.Value, Native.Library, "pdfView:willDisplayOverlayView:forPage:"u8), arg_pdfView, arg_overlayView, arg_page);
         private static class Cache_PdfViewWillEndDisplayingOverlayViewForPage { internal static nint Value; }
+        public bool CanInvoke_PdfViewWillEndDisplayingOverlayViewForPage() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PdfViewWillEndDisplayingOverlayViewForPage.Value, Native.Library, "pdfView:willEndDisplayingOverlayView:forPage:"u8)));
         public void PdfViewWillEndDisplayingOverlayViewForPage(PDFKit.PDFView arg_pdfView, AppKit.NSView arg_overlayView, PDFKit.PDFPage arg_page) =>
             ((delegate* unmanaged<nint, nint, PDFKit.PDFView, AppKit.NSView, PDFKit.PDFPage, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PdfViewWillEndDisplayingOverlayViewForPage.Value, Native.Library, "pdfView:willEndDisplayingOverlayView:forPage:"u8), arg_pdfView, arg_overlayView, arg_page);
     }

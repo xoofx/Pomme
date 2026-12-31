@@ -19,12 +19,6 @@ public static unsafe partial class BackgroundAssets
         private static class Cache_CopyAsNonEssential { internal static nint Value; }
         public BADownload CopyAsNonEssential() =>
             ((delegate* unmanaged<nint, nint, BADownload>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CopyAsNonEssential.Value, Native.Library, "copyAsNonEssential"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public BADownload Init() =>
-            ((delegate* unmanaged<nint, nint, BADownload>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static BADownload New() =>
-            ((delegate* unmanaged<nint, nint, BADownload>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_State { internal static nint Value; }
         public BackgroundAssets.BADownloadState State() =>
             ((delegate* unmanaged<nint, nint, BackgroundAssets.BADownloadState>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_State.Value, Native.Library, "state"u8));
@@ -49,12 +43,6 @@ public static unsafe partial class BackgroundAssets
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "BAAppExtensionInfo"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public BAAppExtensionInfo Init() =>
-            ((delegate* unmanaged<nint, nint, BAAppExtensionInfo>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static BAAppExtensionInfo New() =>
-            ((delegate* unmanaged<nint, nint, BAAppExtensionInfo>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_RestrictedDownloadSizeRemaining { internal static nint Value; }
         public Foundation.NSNumber RestrictedDownloadSizeRemaining() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSNumber>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RestrictedDownloadSizeRemaining.Value, Native.Library, "restrictedDownloadSizeRemaining"u8));
@@ -69,18 +57,28 @@ public static unsafe partial class BackgroundAssets
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "BADownloaderExtension"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_DownloadsForRequestManifestURLExtensionInfo { internal static nint Value; }
+        public bool CanInvoke_DownloadsForRequestManifestURLExtensionInfo() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_DownloadsForRequestManifestURLExtensionInfo.Value, Native.Library, "downloadsForRequest:manifestURL:extensionInfo:"u8)));
         public Foundation.NSSet DownloadsForRequestManifestURLExtensionInfo(BackgroundAssets.BAContentRequest arg_contentRequest, Foundation.NSURL arg_manifestURL, BackgroundAssets.BAAppExtensionInfo arg_extensionInfo) =>
             ((delegate* unmanaged<nint, nint, BackgroundAssets.BAContentRequest, Foundation.NSURL, BackgroundAssets.BAAppExtensionInfo, Foundation.NSSet>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DownloadsForRequestManifestURLExtensionInfo.Value, Native.Library, "downloadsForRequest:manifestURL:extensionInfo:"u8), arg_contentRequest, arg_manifestURL, arg_extensionInfo);
         private static class Cache_BackgroundDownloadDidReceiveChallengeCompletionHandler { internal static nint Value; }
+        public bool CanInvoke_BackgroundDownloadDidReceiveChallengeCompletionHandler() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_BackgroundDownloadDidReceiveChallengeCompletionHandler.Value, Native.Library, "backgroundDownload:didReceiveChallenge:completionHandler:"u8)));
         public void BackgroundDownloadDidReceiveChallengeCompletionHandler(BackgroundAssets.BADownload arg_download, Foundation.NSURLAuthenticationChallenge arg_challenge, nint arg_completionHandler) =>
             ((delegate* unmanaged<nint, nint, BackgroundAssets.BADownload, Foundation.NSURLAuthenticationChallenge, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BackgroundDownloadDidReceiveChallengeCompletionHandler.Value, Native.Library, "backgroundDownload:didReceiveChallenge:completionHandler:"u8), arg_download, arg_challenge, arg_completionHandler);
         private static class Cache_BackgroundDownloadFailedWithError { internal static nint Value; }
+        public bool CanInvoke_BackgroundDownloadFailedWithError() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_BackgroundDownloadFailedWithError.Value, Native.Library, "backgroundDownload:failedWithError:"u8)));
         public void BackgroundDownloadFailedWithError(BackgroundAssets.BADownload arg_download, Foundation.NSError arg_error) =>
             ((delegate* unmanaged<nint, nint, BackgroundAssets.BADownload, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BackgroundDownloadFailedWithError.Value, Native.Library, "backgroundDownload:failedWithError:"u8), arg_download, arg_error);
         private static class Cache_BackgroundDownloadFinishedWithFileURL { internal static nint Value; }
+        public bool CanInvoke_BackgroundDownloadFinishedWithFileURL() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_BackgroundDownloadFinishedWithFileURL.Value, Native.Library, "backgroundDownload:finishedWithFileURL:"u8)));
         public void BackgroundDownloadFinishedWithFileURL(BackgroundAssets.BADownload arg_download, Foundation.NSURL arg_fileURL) =>
             ((delegate* unmanaged<nint, nint, BackgroundAssets.BADownload, Foundation.NSURL, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BackgroundDownloadFinishedWithFileURL.Value, Native.Library, "backgroundDownload:finishedWithFileURL:"u8), arg_download, arg_fileURL);
         private static class Cache_ExtensionWillTerminate { internal static nint Value; }
+        public bool CanInvoke_ExtensionWillTerminate() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ExtensionWillTerminate.Value, Native.Library, "extensionWillTerminate"u8)));
         public void ExtensionWillTerminate() =>
             ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ExtensionWillTerminate.Value, Native.Library, "extensionWillTerminate"u8));
     }
@@ -91,21 +89,33 @@ public static unsafe partial class BackgroundAssets
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "BADownloadManagerDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_DownloadDidBegin { internal static nint Value; }
+        public bool CanInvoke_DownloadDidBegin() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_DownloadDidBegin.Value, Native.Library, "downloadDidBegin:"u8)));
         public void DownloadDidBegin(BackgroundAssets.BADownload arg_download) =>
             ((delegate* unmanaged<nint, nint, BackgroundAssets.BADownload, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DownloadDidBegin.Value, Native.Library, "downloadDidBegin:"u8), arg_download);
         private static class Cache_DownloadDidPause { internal static nint Value; }
+        public bool CanInvoke_DownloadDidPause() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_DownloadDidPause.Value, Native.Library, "downloadDidPause:"u8)));
         public void DownloadDidPause(BackgroundAssets.BADownload arg_download) =>
             ((delegate* unmanaged<nint, nint, BackgroundAssets.BADownload, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DownloadDidPause.Value, Native.Library, "downloadDidPause:"u8), arg_download);
         private static class Cache_DownloadDidWriteBytesTotalBytesWrittenTotalBytesExpectedToWrite { internal static nint Value; }
+        public bool CanInvoke_DownloadDidWriteBytesTotalBytesWrittenTotalBytesExpectedToWrite() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_DownloadDidWriteBytesTotalBytesWrittenTotalBytesExpectedToWrite.Value, Native.Library, "download:didWriteBytes:totalBytesWritten:totalBytesExpectedToWrite:"u8)));
         public void DownloadDidWriteBytesTotalBytesWrittenTotalBytesExpectedToWrite(BackgroundAssets.BADownload arg_download, long arg_bytesWritten, long arg_totalBytesWritten, long arg_totalExpectedBytes) =>
             ((delegate* unmanaged<nint, nint, BackgroundAssets.BADownload, long, long, long, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DownloadDidWriteBytesTotalBytesWrittenTotalBytesExpectedToWrite.Value, Native.Library, "download:didWriteBytes:totalBytesWritten:totalBytesExpectedToWrite:"u8), arg_download, arg_bytesWritten, arg_totalBytesWritten, arg_totalExpectedBytes);
         private static class Cache_DownloadDidReceiveChallengeCompletionHandler { internal static nint Value; }
+        public bool CanInvoke_DownloadDidReceiveChallengeCompletionHandler() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_DownloadDidReceiveChallengeCompletionHandler.Value, Native.Library, "download:didReceiveChallenge:completionHandler:"u8)));
         public void DownloadDidReceiveChallengeCompletionHandler(BackgroundAssets.BADownload arg_download, Foundation.NSURLAuthenticationChallenge arg_challenge, nint arg_completionHandler) =>
             ((delegate* unmanaged<nint, nint, BackgroundAssets.BADownload, Foundation.NSURLAuthenticationChallenge, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DownloadDidReceiveChallengeCompletionHandler.Value, Native.Library, "download:didReceiveChallenge:completionHandler:"u8), arg_download, arg_challenge, arg_completionHandler);
         private static class Cache_DownloadFailedWithError { internal static nint Value; }
+        public bool CanInvoke_DownloadFailedWithError() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_DownloadFailedWithError.Value, Native.Library, "download:failedWithError:"u8)));
         public void DownloadFailedWithError(BackgroundAssets.BADownload arg_download, Foundation.NSError arg_error) =>
             ((delegate* unmanaged<nint, nint, BackgroundAssets.BADownload, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DownloadFailedWithError.Value, Native.Library, "download:failedWithError:"u8), arg_download, arg_error);
         private static class Cache_DownloadFinishedWithFileURL { internal static nint Value; }
+        public bool CanInvoke_DownloadFinishedWithFileURL() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_DownloadFinishedWithFileURL.Value, Native.Library, "download:finishedWithFileURL:"u8)));
         public void DownloadFinishedWithFileURL(BackgroundAssets.BADownload arg_download, Foundation.NSURL arg_fileURL) =>
             ((delegate* unmanaged<nint, nint, BackgroundAssets.BADownload, Foundation.NSURL, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DownloadFinishedWithFileURL.Value, Native.Library, "download:finishedWithFileURL:"u8), arg_download, arg_fileURL);
     }
@@ -116,12 +126,6 @@ public static unsafe partial class BackgroundAssets
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "BADownloadManager"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public BADownloadManager Init() =>
-            ((delegate* unmanaged<nint, nint, BADownloadManager>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static BADownloadManager New() =>
-            ((delegate* unmanaged<nint, nint, BADownloadManager>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_FetchCurrentDownloads { internal static nint Value; }
         public Foundation.NSArray FetchCurrentDownloads(Foundation.NSError* arg_error) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSError*, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FetchCurrentDownloads.Value, Native.Library, "fetchCurrentDownloads:"u8), arg_error);
@@ -161,12 +165,6 @@ public static unsafe partial class BackgroundAssets
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "BAURLDownload"u8);
         public BackgroundAssets.BADownload AsBADownload => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static BAURLDownload New() =>
-            ((delegate* unmanaged<nint, nint, BAURLDownload>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public BAURLDownload Init() =>
-            ((delegate* unmanaged<nint, nint, BAURLDownload>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithIdentifierRequestFileSizeApplicationGroupIdentifier { internal static nint Value; }
         public BAURLDownload InitWithIdentifierRequestFileSizeApplicationGroupIdentifier(Foundation.NSString arg_identifier, Foundation.NSURLRequest arg_request, nuint arg_fileSize, Foundation.NSString arg_applicationGroupIdentifier) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSURLRequest, nuint, Foundation.NSString, BAURLDownload>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithIdentifierRequestFileSizeApplicationGroupIdentifier.Value, Native.Library, "initWithIdentifier:request:fileSize:applicationGroupIdentifier:"u8), arg_identifier, arg_request, arg_fileSize, arg_applicationGroupIdentifier);
@@ -187,12 +185,6 @@ public static unsafe partial class BackgroundAssets
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "BAAssetPack"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public BAAssetPack Init() =>
-            ((delegate* unmanaged<nint, nint, BAAssetPack>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static BAAssetPack New() =>
-            ((delegate* unmanaged<nint, nint, BAAssetPack>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_Download { internal static nint Value; }
         public BackgroundAssets.BADownload Download() =>
             ((delegate* unmanaged<nint, nint, BackgroundAssets.BADownload>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Download.Value, Native.Library, "download"u8));
@@ -219,18 +211,28 @@ public static unsafe partial class BackgroundAssets
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "BAManagedAssetPackDownloadDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_DownloadOfAssetPackBegan { internal static nint Value; }
+        public bool CanInvoke_DownloadOfAssetPackBegan() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_DownloadOfAssetPackBegan.Value, Native.Library, "downloadOfAssetPackBegan:"u8)));
         public void DownloadOfAssetPackBegan(BackgroundAssets.BAAssetPack arg_assetPack) =>
             ((delegate* unmanaged<nint, nint, BackgroundAssets.BAAssetPack, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DownloadOfAssetPackBegan.Value, Native.Library, "downloadOfAssetPackBegan:"u8), arg_assetPack);
         private static class Cache_DownloadOfAssetPackPaused { internal static nint Value; }
+        public bool CanInvoke_DownloadOfAssetPackPaused() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_DownloadOfAssetPackPaused.Value, Native.Library, "downloadOfAssetPackPaused:"u8)));
         public void DownloadOfAssetPackPaused(BackgroundAssets.BAAssetPack arg_assetPack) =>
             ((delegate* unmanaged<nint, nint, BackgroundAssets.BAAssetPack, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DownloadOfAssetPackPaused.Value, Native.Library, "downloadOfAssetPackPaused:"u8), arg_assetPack);
         private static class Cache_DownloadOfAssetPackHasProgress { internal static nint Value; }
+        public bool CanInvoke_DownloadOfAssetPackHasProgress() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_DownloadOfAssetPackHasProgress.Value, Native.Library, "downloadOfAssetPack:hasProgress:"u8)));
         public void DownloadOfAssetPackHasProgress(BackgroundAssets.BAAssetPack arg_assetPack, Foundation.NSProgress arg_progress) =>
             ((delegate* unmanaged<nint, nint, BackgroundAssets.BAAssetPack, Foundation.NSProgress, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DownloadOfAssetPackHasProgress.Value, Native.Library, "downloadOfAssetPack:hasProgress:"u8), arg_assetPack, arg_progress);
         private static class Cache_DownloadOfAssetPackFinished { internal static nint Value; }
+        public bool CanInvoke_DownloadOfAssetPackFinished() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_DownloadOfAssetPackFinished.Value, Native.Library, "downloadOfAssetPackFinished:"u8)));
         public void DownloadOfAssetPackFinished(BackgroundAssets.BAAssetPack arg_assetPack) =>
             ((delegate* unmanaged<nint, nint, BackgroundAssets.BAAssetPack, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DownloadOfAssetPackFinished.Value, Native.Library, "downloadOfAssetPackFinished:"u8), arg_assetPack);
         private static class Cache_DownloadOfAssetPackFailedWithError { internal static nint Value; }
+        public bool CanInvoke_DownloadOfAssetPackFailedWithError() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_DownloadOfAssetPackFailedWithError.Value, Native.Library, "downloadOfAssetPack:failedWithError:"u8)));
         public void DownloadOfAssetPackFailedWithError(BackgroundAssets.BAAssetPack arg_assetPack, Foundation.NSError arg_error) =>
             ((delegate* unmanaged<nint, nint, BackgroundAssets.BAAssetPack, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DownloadOfAssetPackFailedWithError.Value, Native.Library, "downloadOfAssetPack:failedWithError:"u8), arg_assetPack, arg_error);
     }
@@ -241,12 +243,6 @@ public static unsafe partial class BackgroundAssets
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "BAAssetPackManager"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public BAAssetPackManager Init() =>
-            ((delegate* unmanaged<nint, nint, BAAssetPackManager>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static BAAssetPackManager New() =>
-            ((delegate* unmanaged<nint, nint, BAAssetPackManager>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_GetAllAssetPacksWithCompletionHandler { internal static nint Value; }
         public void GetAllAssetPacksWithCompletionHandler(nint arg_completionHandler) =>
             ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GetAllAssetPacksWithCompletionHandler.Value, Native.Library, "getAllAssetPacksWithCompletionHandler:"u8), arg_completionHandler);
@@ -303,18 +299,12 @@ public static unsafe partial class BackgroundAssets
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "BAAssetPackManifest"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public BAAssetPackManifest Init() =>
-            ((delegate* unmanaged<nint, nint, BAAssetPackManifest>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithContentsOfURLApplicationGroupIdentifierError { internal static nint Value; }
         public BAAssetPackManifest InitWithContentsOfURLApplicationGroupIdentifierError(Foundation.NSURL arg_URL, Foundation.NSString arg_applicationGroupIdentifier, Foundation.NSError* arg_error) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSURL, Foundation.NSString, Foundation.NSError*, BAAssetPackManifest>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithContentsOfURLApplicationGroupIdentifierError.Value, Native.Library, "initWithContentsOfURL:applicationGroupIdentifier:error:"u8), arg_URL, arg_applicationGroupIdentifier, arg_error);
         private static class Cache_InitFromDataApplicationGroupIdentifierError { internal static nint Value; }
         public BAAssetPackManifest InitFromDataApplicationGroupIdentifierError(Foundation.NSData arg_data, Foundation.NSString arg_applicationGroupIdentifier, Foundation.NSError* arg_error) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSData, Foundation.NSString, Foundation.NSError*, BAAssetPackManifest>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitFromDataApplicationGroupIdentifierError.Value, Native.Library, "initFromData:applicationGroupIdentifier:error:"u8), arg_data, arg_applicationGroupIdentifier, arg_error);
-        private static class Cache_New { internal static nint Value; }
-        public static BAAssetPackManifest New() =>
-            ((delegate* unmanaged<nint, nint, BAAssetPackManifest>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_AllDownloads { internal static nint Value; }
         public Foundation.NSSet AllDownloads() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSSet>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AllDownloads.Value, Native.Library, "allDownloads"u8));
@@ -332,6 +322,8 @@ public static unsafe partial class BackgroundAssets
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "BAManagedDownloaderExtension"u8);
         public BackgroundAssets.BADownloaderExtensionProtocol AsBADownloaderExtensionProtocol => new(Handle);
         private static class Cache_ShouldDownloadAssetPack { internal static nint Value; }
+        public bool CanInvoke_ShouldDownloadAssetPack() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ShouldDownloadAssetPack.Value, Native.Library, "shouldDownloadAssetPack:"u8)));
         public bool ShouldDownloadAssetPack(BackgroundAssets.BAAssetPack arg_assetPack) =>
             ((delegate* unmanaged<nint, nint, BackgroundAssets.BAAssetPack, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ShouldDownloadAssetPack.Value, Native.Library, "shouldDownloadAssetPack:"u8), arg_assetPack);
     }

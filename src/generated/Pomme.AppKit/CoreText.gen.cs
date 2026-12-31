@@ -1091,21 +1091,12 @@ public static unsafe partial class CoreText
     private static class Cache_CTFontManagerUnregisterFontDescriptors { internal static nint Value; }
     public static void CTFontManagerUnregisterFontDescriptors(void* arg_fontDescriptors, CoreText.CTFontManagerScope arg_scope, nint arg_registrationHandler) =>
         ((delegate* unmanaged<void*, CoreText.CTFontManagerScope, nint, void>) ObjCRuntime.Export(ref Cache_CTFontManagerUnregisterFontDescriptors.Value, Native.Library, "CTFontManagerUnregisterFontDescriptors"))(arg_fontDescriptors, arg_scope, arg_registrationHandler);
-    private static class Cache_CTFontManagerRegisterFontsWithAssetNames { internal static nint Value; }
-    public static void CTFontManagerRegisterFontsWithAssetNames(void* arg_fontAssetNames, void* arg_bundle, CoreText.CTFontManagerScope arg_scope, bool arg_enabled, nint arg_registrationHandler) =>
-        ((delegate* unmanaged<void*, void*, CoreText.CTFontManagerScope, bool, nint, void>) ObjCRuntime.Export(ref Cache_CTFontManagerRegisterFontsWithAssetNames.Value, Native.Library, "CTFontManagerRegisterFontsWithAssetNames"))(arg_fontAssetNames, arg_bundle, arg_scope, arg_enabled, arg_registrationHandler);
     private static class Cache_CTFontManagerEnableFontDescriptors { internal static nint Value; }
     public static void CTFontManagerEnableFontDescriptors(void* arg_descriptors, bool arg_enable) =>
         ((delegate* unmanaged<void*, bool, void>) ObjCRuntime.Export(ref Cache_CTFontManagerEnableFontDescriptors.Value, Native.Library, "CTFontManagerEnableFontDescriptors"))(arg_descriptors, arg_enable);
     private static class Cache_CTFontManagerGetScopeForURL { internal static nint Value; }
     public static CoreText.CTFontManagerScope CTFontManagerGetScopeForURL(void* arg_fontURL) =>
         ((delegate* unmanaged<void*, CoreText.CTFontManagerScope>) ObjCRuntime.Export(ref Cache_CTFontManagerGetScopeForURL.Value, Native.Library, "CTFontManagerGetScopeForURL"))(arg_fontURL);
-    private static class Cache_CTFontManagerCopyRegisteredFontDescriptors { internal static nint Value; }
-    public static void* CTFontManagerCopyRegisteredFontDescriptors(CoreText.CTFontManagerScope arg_scope, bool arg_enabled) =>
-        ((delegate* unmanaged<CoreText.CTFontManagerScope, bool, void*>) ObjCRuntime.Export(ref Cache_CTFontManagerCopyRegisteredFontDescriptors.Value, Native.Library, "CTFontManagerCopyRegisteredFontDescriptors"))(arg_scope, arg_enabled);
-    private static class Cache_CTFontManagerRequestFonts { internal static nint Value; }
-    public static void CTFontManagerRequestFonts(void* arg_fontDescriptors, nint arg_completionHandler) =>
-        ((delegate* unmanaged<void*, nint, void>) ObjCRuntime.Export(ref Cache_CTFontManagerRequestFonts.Value, Native.Library, "CTFontManagerRequestFonts"))(arg_fontDescriptors, arg_completionHandler);
     private static class Cache_CTFontManagerIsSupportedFont { internal static nint Value; }
     public static bool CTFontManagerIsSupportedFont(void* arg_fontURL) =>
         ((delegate* unmanaged<void*, bool>) ObjCRuntime.Export(ref Cache_CTFontManagerIsSupportedFont.Value, Native.Library, "CTFontManagerIsSupportedFont"))(arg_fontURL);
@@ -1552,12 +1543,6 @@ public static unsafe partial class CoreText
     public static void* kCTFontManagerErrorDomain => *(void**)ObjCRuntime.Export(ref Cache_kCTFontManagerErrorDomain.Value, Native.Library, "kCTFontManagerErrorDomain");
     private static class Cache_kCTFontManagerErrorFontURLsKey { internal static nint Value; }
     public static void* kCTFontManagerErrorFontURLsKey => *(void**)ObjCRuntime.Export(ref Cache_kCTFontManagerErrorFontURLsKey.Value, Native.Library, "kCTFontManagerErrorFontURLsKey");
-    private static class Cache_kCTFontManagerErrorFontDescriptorsKey { internal static nint Value; }
-    public static void* kCTFontManagerErrorFontDescriptorsKey => *(void**)ObjCRuntime.Export(ref Cache_kCTFontManagerErrorFontDescriptorsKey.Value, Native.Library, "kCTFontManagerErrorFontDescriptorsKey");
-    private static class Cache_kCTFontManagerErrorFontAssetNameKey { internal static nint Value; }
-    public static void* kCTFontManagerErrorFontAssetNameKey => *(void**)ObjCRuntime.Export(ref Cache_kCTFontManagerErrorFontAssetNameKey.Value, Native.Library, "kCTFontManagerErrorFontAssetNameKey");
-    private static class Cache_kCTFontRegistrationUserInfoAttribute { internal static nint Value; }
-    public static void* kCTFontRegistrationUserInfoAttribute => *(void**)ObjCRuntime.Export(ref Cache_kCTFontRegistrationUserInfoAttribute.Value, Native.Library, "kCTFontRegistrationUserInfoAttribute");
     private static class Cache_kCTFontManagerBundleIdentifier { internal static nint Value; }
     public static void* kCTFontManagerBundleIdentifier => *(void**)ObjCRuntime.Export(ref Cache_kCTFontManagerBundleIdentifier.Value, Native.Library, "kCTFontManagerBundleIdentifier");
     private static class Cache_kCTFontManagerRegisteredFontsChangedNotification { internal static nint Value; }

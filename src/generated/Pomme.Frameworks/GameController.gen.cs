@@ -21,9 +21,6 @@ public static unsafe partial class GameController
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public GCColor Init() =>
-            ((delegate* unmanaged<nint, nint, GCColor>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithRedGreenBlue { internal static nint Value; }
         public GCColor InitWithRedGreenBlue(float arg_red, float arg_green, float arg_blue) =>
             ((delegate* unmanaged<nint, nint, float, float, float, GCColor>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithRedGreenBlue.Value, Native.Library, "initWithRed:green:blue:"u8), arg_red, arg_green, arg_blue);
@@ -372,12 +369,6 @@ public static unsafe partial class GameController
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GCPhysicalInputElementCollection"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSFastEnumerationProtocol AsNSFastEnumerationProtocol => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static GCPhysicalInputElementCollection New() =>
-            ((delegate* unmanaged<nint, nint, GCPhysicalInputElementCollection>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public GCPhysicalInputElementCollection Init() =>
-            ((delegate* unmanaged<nint, nint, GCPhysicalInputElementCollection>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_ElementForAlias { internal static nint Value; }
         public ObjCRuntime.ObjCObject ElementForAlias(ObjCRuntime.ObjCObject arg_alias) =>
             ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ElementForAlias.Value, Native.Library, "elementForAlias:"u8), arg_alias);
@@ -795,9 +786,6 @@ public static unsafe partial class GameController
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GCDeviceLight"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public GCDeviceLight Init() =>
-            ((delegate* unmanaged<nint, nint, GCDeviceLight>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_Color { internal static nint Value; }
         public GameController.GCColor Color() =>
             ((delegate* unmanaged<nint, nint, GameController.GCColor>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Color.Value, Native.Library, "color"u8));
@@ -812,9 +800,6 @@ public static unsafe partial class GameController
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GCDeviceBattery"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public GCDeviceBattery Init() =>
-            ((delegate* unmanaged<nint, nint, GCDeviceBattery>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_BatteryLevel { internal static nint Value; }
         public float BatteryLevel() =>
             ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BatteryLevel.Value, Native.Library, "batteryLevel"u8));
@@ -1299,9 +1284,6 @@ public static unsafe partial class GameController
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GCDeviceHaptics"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public GCDeviceHaptics Init() =>
-            ((delegate* unmanaged<nint, nint, GCDeviceHaptics>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_CreateEngineWithLocality { internal static nint Value; }
         public GameController.CHHapticEngine CreateEngineWithLocality(Foundation.NSString arg_locality) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, GameController.CHHapticEngine>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CreateEngineWithLocality.Value, Native.Library, "createEngineWithLocality:"u8), arg_locality);
@@ -1572,9 +1554,6 @@ public static unsafe partial class GameController
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GCRacingWheel"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public GameController.GCDeviceProtocol AsGCDeviceProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public GCRacingWheel Init() =>
-            ((delegate* unmanaged<nint, nint, GCRacingWheel>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_AcquireDeviceWithError { internal static nint Value; }
         public bool AcquireDeviceWithError(Foundation.NSError* arg_error) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AcquireDeviceWithError.Value, Native.Library, "acquireDeviceWithError:"u8), arg_error);
@@ -1644,9 +1623,6 @@ public static unsafe partial class GameController
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GCSteeringWheelElement"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public GameController.GCAxisElementProtocol AsGCAxisElementProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public GCSteeringWheelElement Init() =>
-            ((delegate* unmanaged<nint, nint, GCSteeringWheelElement>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_MaximumDegreesOfRotation { internal static nint Value; }
         public float MaximumDegreesOfRotation() =>
             ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MaximumDegreesOfRotation.Value, Native.Library, "maximumDegreesOfRotation"u8));
@@ -1838,8 +1814,6 @@ public static unsafe partial class GameController
     public static Foundation.NSString GCProductCategoryMouse => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_GCProductCategoryMouse.Value, Native.Library, "GCProductCategoryMouse");
     private static class Cache_GCProductCategoryKeyboard { internal static nint Value; }
     public static Foundation.NSString GCProductCategoryKeyboard => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_GCProductCategoryKeyboard.Value, Native.Library, "GCProductCategoryKeyboard");
-    private static class Cache_GCProductCategorySpatialStylus { internal static nint Value; }
-    public static Foundation.NSString GCProductCategorySpatialStylus => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_GCProductCategorySpatialStylus.Value, Native.Library, "GCProductCategorySpatialStylus");
     private static class Cache_GCInputButtonA { internal static nint Value; }
     public static Foundation.NSString GCInputButtonA => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_GCInputButtonA.Value, Native.Library, "GCInputButtonA");
     private static class Cache_GCInputButtonB { internal static nint Value; }
@@ -1918,12 +1892,6 @@ public static unsafe partial class GameController
     public static Foundation.NSString GCInputLeftPaddle => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_GCInputLeftPaddle.Value, Native.Library, "GCInputLeftPaddle");
     private static class Cache_GCInputRightPaddle { internal static nint Value; }
     public static Foundation.NSString GCInputRightPaddle => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_GCInputRightPaddle.Value, Native.Library, "GCInputRightPaddle");
-    private static class Cache_GCInputStylusTip { internal static nint Value; }
-    public static Foundation.NSString GCInputStylusTip => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_GCInputStylusTip.Value, Native.Library, "GCInputStylusTip");
-    private static class Cache_GCInputStylusPrimaryButton { internal static nint Value; }
-    public static Foundation.NSString GCInputStylusPrimaryButton => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_GCInputStylusPrimaryButton.Value, Native.Library, "GCInputStylusPrimaryButton");
-    private static class Cache_GCInputStylusSecondaryButton { internal static nint Value; }
-    public static Foundation.NSString GCInputStylusSecondaryButton => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_GCInputStylusSecondaryButton.Value, Native.Library, "GCInputStylusSecondaryButton");
     private static class Cache_GCCurrentExtendedGamepadSnapshotDataVersion { internal static nint Value; }
     public static GameController.GCExtendedGamepadSnapshotDataVersion GCCurrentExtendedGamepadSnapshotDataVersion => *(GameController.GCExtendedGamepadSnapshotDataVersion*)ObjCRuntime.Export(ref Cache_GCCurrentExtendedGamepadSnapshotDataVersion.Value, Native.Library, "GCCurrentExtendedGamepadSnapshotDataVersion");
     private static class Cache_GCKeyCodeKeyA { internal static nint Value; }
@@ -2490,10 +2458,6 @@ public static unsafe partial class GameController
     public static Foundation.NSString GCControllerDidStopBeingCurrentNotification => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_GCControllerDidStopBeingCurrentNotification.Value, Native.Library, "GCControllerDidStopBeingCurrentNotification");
     private static class Cache_GCControllerUserCustomizationsDidChangeNotification { internal static nint Value; }
     public static Foundation.NSString GCControllerUserCustomizationsDidChangeNotification => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_GCControllerUserCustomizationsDidChangeNotification.Value, Native.Library, "GCControllerUserCustomizationsDidChangeNotification");
-    private static class Cache_GCStylusDidConnectNotification { internal static nint Value; }
-    public static Foundation.NSString GCStylusDidConnectNotification => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_GCStylusDidConnectNotification.Value, Native.Library, "GCStylusDidConnectNotification");
-    private static class Cache_GCStylusDidDisconnectNotification { internal static nint Value; }
-    public static Foundation.NSString GCStylusDidDisconnectNotification => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_GCStylusDidDisconnectNotification.Value, Native.Library, "GCStylusDidDisconnectNotification");
     private static class Cache_GCKeyboardDidConnectNotification { internal static nint Value; }
     public static Foundation.NSString GCKeyboardDidConnectNotification => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_GCKeyboardDidConnectNotification.Value, Native.Library, "GCKeyboardDidConnectNotification");
     private static class Cache_GCKeyboardDidDisconnectNotification { internal static nint Value; }

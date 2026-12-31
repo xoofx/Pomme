@@ -53,12 +53,6 @@ public static unsafe partial class MediaAccessibility
         private static class Cache_RemoveStatusObserver { internal static nint Value; }
         public void RemoveStatusObserver(Foundation.NSCopyingProtocol arg_registrationToken) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSCopyingProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RemoveStatusObserver.Value, Native.Library, "removeStatusObserver:"u8), arg_registrationToken);
-        private static class Cache_Init { internal static nint Value; }
-        public MAMusicHapticsManager Init() =>
-            ((delegate* unmanaged<nint, nint, MAMusicHapticsManager>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static MAMusicHapticsManager New() =>
-            ((delegate* unmanaged<nint, nint, MAMusicHapticsManager>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_SharedManager { internal static nint Value; }
         public static MediaAccessibility.MAMusicHapticsManager SharedManager() =>
             ((delegate* unmanaged<nint, nint, MediaAccessibility.MAMusicHapticsManager>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SharedManager.Value, Native.Library, "sharedManager"u8));

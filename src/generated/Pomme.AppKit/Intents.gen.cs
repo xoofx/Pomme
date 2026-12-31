@@ -36,12 +36,6 @@ public static unsafe partial class Intents
         private static class Cache_SetSuggestedInvocationPhrase { internal static nint Value; }
         public void SetSuggestedInvocationPhrase(Foundation.NSString arg_suggestedInvocationPhrase) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetSuggestedInvocationPhrase.Value, Native.Library, "setSuggestedInvocationPhrase:"u8), arg_suggestedInvocationPhrase);
-        private static class Cache_ShortcutAvailability { internal static nint Value; }
-        public Intents.INShortcutAvailabilityOptions ShortcutAvailability() =>
-            ((delegate* unmanaged<nint, nint, Intents.INShortcutAvailabilityOptions>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ShortcutAvailability.Value, Native.Library, "shortcutAvailability"u8));
-        private static class Cache_SetShortcutAvailability { internal static nint Value; }
-        public void SetShortcutAvailability(Intents.INShortcutAvailabilityOptions arg_shortcutAvailability) =>
-            ((delegate* unmanaged<nint, nint, Intents.INShortcutAvailabilityOptions, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetShortcutAvailability.Value, Native.Library, "setShortcutAvailability:"u8), arg_shortcutAvailability);
         private static class Cache_DonationMetadata { internal static nint Value; }
         public Intents.INIntentDonationMetadata DonationMetadata() =>
             ((delegate* unmanaged<nint, nint, Intents.INIntentDonationMetadata>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DonationMetadata.Value, Native.Library, "donationMetadata"u8));
@@ -58,9 +52,6 @@ public static unsafe partial class Intents
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public INIntentDonationMetadata Init() =>
-            ((delegate* unmanaged<nint, nint, INIntentDonationMetadata>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
     }
     public readonly partial struct INImage(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -74,9 +65,6 @@ public static unsafe partial class Intents
         private static class Cache_ImageNamed { internal static nint Value; }
         public static INImage ImageNamed(Foundation.NSString arg_name) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, INImage>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ImageNamed.Value, Native.Library, "imageNamed:"u8), arg_name);
-        private static class Cache_SystemImageNamed { internal static nint Value; }
-        public static INImage SystemImageNamed(Foundation.NSString arg_systemImageName) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, INImage>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SystemImageNamed.Value, Native.Library, "systemImageNamed:"u8), arg_systemImageName);
         private static class Cache_ImageWithImageData { internal static nint Value; }
         public static INImage ImageWithImageData(Foundation.NSData arg_imageData) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSData, INImage>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ImageWithImageData.Value, Native.Library, "imageWithImageData:"u8), arg_imageData);
@@ -120,9 +108,6 @@ public static unsafe partial class Intents
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INIntentResolutionResult"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public INIntentResolutionResult Init() =>
-            ((delegate* unmanaged<nint, nint, INIntentResolutionResult>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_NeedsValue { internal static nint Value; }
         public static INIntentResolutionResult NeedsValue() =>
             ((delegate* unmanaged<nint, nint, INIntentResolutionResult>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_NeedsValue.Value, Native.Library, "needsValue"u8));
@@ -166,6 +151,8 @@ public static unsafe partial class Intents
         public void HandleAnswerCallCompletion(Intents.INAnswerCallIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INAnswerCallIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HandleAnswerCallCompletion.Value, Native.Library, "handleAnswerCall:completion:"u8), arg_intent, arg_completion);
         private static class Cache_ConfirmAnswerCallCompletion { internal static nint Value; }
+        public bool CanInvoke_ConfirmAnswerCallCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ConfirmAnswerCallCompletion.Value, Native.Library, "confirmAnswerCall:completion:"u8)));
         public void ConfirmAnswerCallCompletion(Intents.INAnswerCallIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INAnswerCallIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConfirmAnswerCallCompletion.Value, Native.Library, "confirmAnswerCall:completion:"u8), arg_intent, arg_completion);
     }
@@ -176,9 +163,6 @@ public static unsafe partial class Intents
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INAnswerCallIntentResponse"u8);
         public Intents.INIntentResponse AsINIntentResponse => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public ObjCRuntime.ObjCObject Init() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithCodeUserActivity { internal static nint Value; }
         public INAnswerCallIntentResponse InitWithCodeUserActivity(Intents.INAnswerCallIntentResponseCode arg_code, Foundation.NSUserActivity arg_userActivity) =>
             ((delegate* unmanaged<nint, nint, Intents.INAnswerCallIntentResponseCode, Foundation.NSUserActivity, INAnswerCallIntentResponse>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCodeUserActivity.Value, Native.Library, "initWithCode:userActivity:"u8), arg_code, arg_userActivity);
@@ -201,9 +185,6 @@ public static unsafe partial class Intents
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public INCallRecord Init() =>
-            ((delegate* unmanaged<nint, nint, INCallRecord>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithIdentifierDateCreatedCallRecordTypeCallCapabilityCallDurationUnseenParticipantsNumberOfCallsIsCallerIdBlocked { internal static nint Value; }
         public INCallRecord InitWithIdentifierDateCreatedCallRecordTypeCallCapabilityCallDurationUnseenParticipantsNumberOfCallsIsCallerIdBlocked(Foundation.NSString arg_identifier, Foundation.NSDate arg_dateCreated, Intents.INCallRecordType arg_callRecordType, Intents.INCallCapability arg_callCapability, Foundation.NSNumber arg_callDuration, Foundation.NSNumber arg_unseen, Foundation.NSArray arg_participants, Foundation.NSNumber arg_numberOfCalls, Foundation.NSNumber arg_isCallerIdBlocked) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSDate, Intents.INCallRecordType, Intents.INCallCapability, Foundation.NSNumber, Foundation.NSNumber, Foundation.NSArray, Foundation.NSNumber, Foundation.NSNumber, INCallRecord>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithIdentifierDateCreatedCallRecordTypeCallCapabilityCallDurationUnseenParticipantsNumberOfCallsIsCallerIdBlocked.Value, Native.Library, "initWithIdentifier:dateCreated:callRecordType:callCapability:callDuration:unseen:participants:numberOfCalls:isCallerIdBlocked:"u8), arg_identifier, arg_dateCreated, arg_callRecordType, arg_callCapability, arg_callDuration, arg_unseen, arg_participants, arg_numberOfCalls, arg_isCallerIdBlocked);
@@ -260,9 +241,6 @@ public static unsafe partial class Intents
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public Intents.INSpeakableProtocol AsINSpeakableProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public INPerson Init() =>
-            ((delegate* unmanaged<nint, nint, INPerson>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithPersonHandleNameComponentsDisplayNameImageContactIdentifierCustomIdentifier { internal static nint Value; }
         public INPerson InitWithPersonHandleNameComponentsDisplayNameImageContactIdentifierCustomIdentifier(Intents.INPersonHandle arg_personHandle, Foundation.NSPersonNameComponents arg_nameComponents, Foundation.NSString arg_displayName, Intents.INImage arg_image, Foundation.NSString arg_contactIdentifier, Foundation.NSString arg_customIdentifier) =>
             ((delegate* unmanaged<nint, nint, Intents.INPersonHandle, Foundation.NSPersonNameComponents, Foundation.NSString, Intents.INImage, Foundation.NSString, Foundation.NSString, INPerson>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithPersonHandleNameComponentsDisplayNameImageContactIdentifierCustomIdentifier.Value, Native.Library, "initWithPersonHandle:nameComponents:displayName:image:contactIdentifier:customIdentifier:"u8), arg_personHandle, arg_nameComponents, arg_displayName, arg_image, arg_contactIdentifier, arg_customIdentifier);
@@ -311,9 +289,6 @@ public static unsafe partial class Intents
         private static class Cache_SuggestionType { internal static nint Value; }
         public Intents.INPersonSuggestionType SuggestionType() =>
             ((delegate* unmanaged<nint, nint, Intents.INPersonSuggestionType>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SuggestionType.Value, Native.Library, "suggestionType"u8));
-        private static class Cache_SiriMatches { internal static nint Value; }
-        public Foundation.NSArray SiriMatches() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SiriMatches.Value, Native.Library, "siriMatches"u8));
         private static class Cache_IsMe { internal static nint Value; }
         public bool IsMe() =>
             ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsMe.Value, Native.Library, "isMe"u8));
@@ -339,9 +314,6 @@ public static unsafe partial class Intents
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public INPersonHandle Init() =>
-            ((delegate* unmanaged<nint, nint, INPersonHandle>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithValueTypeLabel { internal static nint Value; }
         public INPersonHandle InitWithValueTypeLabel(Foundation.NSString arg_value, Intents.INPersonHandleType arg_type, Foundation.NSString arg_label) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, Intents.INPersonHandleType, Foundation.NSString, INPersonHandle>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithValueTypeLabel.Value, Native.Library, "initWithValue:type:label:"u8), arg_value, arg_type, arg_label);
@@ -382,6 +354,8 @@ public static unsafe partial class Intents
         public void HandleHangUpCallCompletion(Intents.INHangUpCallIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INHangUpCallIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HandleHangUpCallCompletion.Value, Native.Library, "handleHangUpCall:completion:"u8), arg_intent, arg_completion);
         private static class Cache_ConfirmHangUpCallCompletion { internal static nint Value; }
+        public bool CanInvoke_ConfirmHangUpCallCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ConfirmHangUpCallCompletion.Value, Native.Library, "confirmHangUpCall:completion:"u8)));
         public void ConfirmHangUpCallCompletion(Intents.INHangUpCallIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INHangUpCallIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConfirmHangUpCallCompletion.Value, Native.Library, "confirmHangUpCall:completion:"u8), arg_intent, arg_completion);
     }
@@ -392,9 +366,6 @@ public static unsafe partial class Intents
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INHangUpCallIntentResponse"u8);
         public Intents.INIntentResponse AsINIntentResponse => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public ObjCRuntime.ObjCObject Init() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithCodeUserActivity { internal static nint Value; }
         public INHangUpCallIntentResponse InitWithCodeUserActivity(Intents.INHangUpCallIntentResponseCode arg_code, Foundation.NSUserActivity arg_userActivity) =>
             ((delegate* unmanaged<nint, nint, Intents.INHangUpCallIntentResponseCode, Foundation.NSUserActivity, INHangUpCallIntentResponse>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCodeUserActivity.Value, Native.Library, "initWithCode:userActivity:"u8), arg_code, arg_userActivity);
@@ -421,12 +392,6 @@ public static unsafe partial class Intents
         private static class Cache_CallCapabilities { internal static nint Value; }
         public Intents.INCallCapabilityOptions CallCapabilities() =>
             ((delegate* unmanaged<nint, nint, Intents.INCallCapabilityOptions>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CallCapabilities.Value, Native.Library, "callCapabilities"u8));
-        private static class Cache_CallTypes { internal static nint Value; }
-        public Intents.INCallRecordTypeOptions CallTypes() =>
-            ((delegate* unmanaged<nint, nint, Intents.INCallRecordTypeOptions>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CallTypes.Value, Native.Library, "callTypes"u8));
-        private static class Cache_Unseen { internal static nint Value; }
-        public Foundation.NSNumber Unseen() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSNumber>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Unseen.Value, Native.Library, "unseen"u8));
         private static class Cache_InitWithCallTypeDateCreatedRecipientCallCapabilities { internal static nint Value; }
         public INSearchCallHistoryIntent InitWithCallTypeDateCreatedRecipientCallCapabilities(Intents.INCallRecordType arg_callType, Intents.INDateComponentsRange arg_dateCreated, Intents.INPerson arg_recipient, Intents.INCallCapabilityOptions arg_callCapabilities) =>
             ((delegate* unmanaged<nint, nint, Intents.INCallRecordType, Intents.INDateComponentsRange, Intents.INPerson, Intents.INCallCapabilityOptions, INSearchCallHistoryIntent>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCallTypeDateCreatedRecipientCallCapabilities.Value, Native.Library, "initWithCallType:dateCreated:recipient:callCapabilities:"u8), arg_callType, arg_dateCreated, arg_recipient, arg_callCapabilities);
@@ -443,9 +408,6 @@ public static unsafe partial class Intents
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public INDateComponentsRange Init() =>
-            ((delegate* unmanaged<nint, nint, INDateComponentsRange>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithStartDateComponentsEndDateComponents { internal static nint Value; }
         public INDateComponentsRange InitWithStartDateComponentsEndDateComponents(Foundation.NSDateComponents arg_startDateComponents, Foundation.NSDateComponents arg_endDateComponents) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSDateComponents, Foundation.NSDateComponents, INDateComponentsRange>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithStartDateComponentsEndDateComponents.Value, Native.Library, "initWithStartDateComponents:endDateComponents:"u8), arg_startDateComponents, arg_endDateComponents);
@@ -477,24 +439,15 @@ public static unsafe partial class Intents
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public INRecurrenceRule Init() =>
-            ((delegate* unmanaged<nint, nint, INRecurrenceRule>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithIntervalFrequency { internal static nint Value; }
         public INRecurrenceRule InitWithIntervalFrequency(nuint arg_interval, Intents.INRecurrenceFrequency arg_frequency) =>
             ((delegate* unmanaged<nint, nint, nuint, Intents.INRecurrenceFrequency, INRecurrenceRule>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithIntervalFrequency.Value, Native.Library, "initWithInterval:frequency:"u8), arg_interval, arg_frequency);
-        private static class Cache_InitWithIntervalFrequencyWeeklyRecurrenceDays { internal static nint Value; }
-        public INRecurrenceRule InitWithIntervalFrequencyWeeklyRecurrenceDays(nuint arg_interval, Intents.INRecurrenceFrequency arg_frequency, Intents.INDayOfWeekOptions arg_weeklyRecurrenceDays) =>
-            ((delegate* unmanaged<nint, nint, nuint, Intents.INRecurrenceFrequency, Intents.INDayOfWeekOptions, INRecurrenceRule>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithIntervalFrequencyWeeklyRecurrenceDays.Value, Native.Library, "initWithInterval:frequency:weeklyRecurrenceDays:"u8), arg_interval, arg_frequency, arg_weeklyRecurrenceDays);
         private static class Cache_Interval { internal static nint Value; }
         public nuint Interval() =>
             ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Interval.Value, Native.Library, "interval"u8));
         private static class Cache_Frequency { internal static nint Value; }
         public Intents.INRecurrenceFrequency Frequency() =>
             ((delegate* unmanaged<nint, nint, Intents.INRecurrenceFrequency>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Frequency.Value, Native.Library, "frequency"u8));
-        private static class Cache_WeeklyRecurrenceDays { internal static nint Value; }
-        public Intents.INDayOfWeekOptions WeeklyRecurrenceDays() =>
-            ((delegate* unmanaged<nint, nint, Intents.INDayOfWeekOptions>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WeeklyRecurrenceDays.Value, Native.Library, "weeklyRecurrenceDays"u8));
     }
     public readonly partial struct INSearchCallHistoryIntentHandlingProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -506,23 +459,25 @@ public static unsafe partial class Intents
         public void HandleSearchCallHistoryCompletion(Intents.INSearchCallHistoryIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSearchCallHistoryIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HandleSearchCallHistoryCompletion.Value, Native.Library, "handleSearchCallHistory:completion:"u8), arg_intent, arg_completion);
         private static class Cache_ConfirmSearchCallHistoryCompletion { internal static nint Value; }
+        public bool CanInvoke_ConfirmSearchCallHistoryCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ConfirmSearchCallHistoryCompletion.Value, Native.Library, "confirmSearchCallHistory:completion:"u8)));
         public void ConfirmSearchCallHistoryCompletion(Intents.INSearchCallHistoryIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSearchCallHistoryIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConfirmSearchCallHistoryCompletion.Value, Native.Library, "confirmSearchCallHistory:completion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveCallTypeForSearchCallHistoryWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveCallTypeForSearchCallHistoryWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveCallTypeForSearchCallHistoryWithCompletion.Value, Native.Library, "resolveCallTypeForSearchCallHistory:withCompletion:"u8)));
         public void ResolveCallTypeForSearchCallHistoryWithCompletion(Intents.INSearchCallHistoryIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSearchCallHistoryIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveCallTypeForSearchCallHistoryWithCompletion.Value, Native.Library, "resolveCallTypeForSearchCallHistory:withCompletion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveDateCreatedForSearchCallHistoryWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveDateCreatedForSearchCallHistoryWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveDateCreatedForSearchCallHistoryWithCompletion.Value, Native.Library, "resolveDateCreatedForSearchCallHistory:withCompletion:"u8)));
         public void ResolveDateCreatedForSearchCallHistoryWithCompletion(Intents.INSearchCallHistoryIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSearchCallHistoryIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveDateCreatedForSearchCallHistoryWithCompletion.Value, Native.Library, "resolveDateCreatedForSearchCallHistory:withCompletion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveRecipientForSearchCallHistoryWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveRecipientForSearchCallHistoryWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveRecipientForSearchCallHistoryWithCompletion.Value, Native.Library, "resolveRecipientForSearchCallHistory:withCompletion:"u8)));
         public void ResolveRecipientForSearchCallHistoryWithCompletion(Intents.INSearchCallHistoryIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSearchCallHistoryIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveRecipientForSearchCallHistoryWithCompletion.Value, Native.Library, "resolveRecipientForSearchCallHistory:withCompletion:"u8), arg_intent, arg_completion);
-        private static class Cache_ResolveCallTypesForSearchCallHistoryWithCompletion { internal static nint Value; }
-        public void ResolveCallTypesForSearchCallHistoryWithCompletion(Intents.INSearchCallHistoryIntent arg_intent, nint arg_completion) =>
-            ((delegate* unmanaged<nint, nint, Intents.INSearchCallHistoryIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveCallTypesForSearchCallHistoryWithCompletion.Value, Native.Library, "resolveCallTypesForSearchCallHistory:withCompletion:"u8), arg_intent, arg_completion);
-        private static class Cache_ResolveUnseenForSearchCallHistoryWithCompletion { internal static nint Value; }
-        public void ResolveUnseenForSearchCallHistoryWithCompletion(Intents.INSearchCallHistoryIntent arg_intent, nint arg_completion) =>
-            ((delegate* unmanaged<nint, nint, Intents.INSearchCallHistoryIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveUnseenForSearchCallHistoryWithCompletion.Value, Native.Library, "resolveUnseenForSearchCallHistory:withCompletion:"u8), arg_intent, arg_completion);
     }
     public readonly partial struct INSearchCallHistoryIntentResponse(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -531,21 +486,12 @@ public static unsafe partial class Intents
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INSearchCallHistoryIntentResponse"u8);
         public Intents.INIntentResponse AsINIntentResponse => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public ObjCRuntime.ObjCObject Init() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithCodeUserActivity { internal static nint Value; }
         public INSearchCallHistoryIntentResponse InitWithCodeUserActivity(Intents.INSearchCallHistoryIntentResponseCode arg_code, Foundation.NSUserActivity arg_userActivity) =>
             ((delegate* unmanaged<nint, nint, Intents.INSearchCallHistoryIntentResponseCode, Foundation.NSUserActivity, INSearchCallHistoryIntentResponse>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCodeUserActivity.Value, Native.Library, "initWithCode:userActivity:"u8), arg_code, arg_userActivity);
         private static class Cache_Code { internal static nint Value; }
         public Intents.INSearchCallHistoryIntentResponseCode Code() =>
             ((delegate* unmanaged<nint, nint, Intents.INSearchCallHistoryIntentResponseCode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Code.Value, Native.Library, "code"u8));
-        private static class Cache_CallRecords { internal static nint Value; }
-        public Foundation.NSArray CallRecords() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CallRecords.Value, Native.Library, "callRecords"u8));
-        private static class Cache_SetCallRecords { internal static nint Value; }
-        public void SetCallRecords(Foundation.NSArray arg_callRecords) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetCallRecords.Value, Native.Library, "setCallRecords:"u8), arg_callRecords);
     }
     public readonly partial struct INCallRecordTypeResolutionResult(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -633,9 +579,6 @@ public static unsafe partial class Intents
         private static class Cache_InitWithDestinationTypeContacts { internal static nint Value; }
         public INStartAudioCallIntent InitWithDestinationTypeContacts(Intents.INCallDestinationType arg_destinationType, Foundation.NSArray arg_contacts) =>
             ((delegate* unmanaged<nint, nint, Intents.INCallDestinationType, Foundation.NSArray, INStartAudioCallIntent>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithDestinationTypeContacts.Value, Native.Library, "initWithDestinationType:contacts:"u8), arg_destinationType, arg_contacts);
-        private static class Cache_DestinationType { internal static nint Value; }
-        public Intents.INCallDestinationType DestinationType() =>
-            ((delegate* unmanaged<nint, nint, Intents.INCallDestinationType>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DestinationType.Value, Native.Library, "destinationType"u8));
         private static class Cache_Contacts { internal static nint Value; }
         public Foundation.NSArray Contacts() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Contacts.Value, Native.Library, "contacts"u8));
@@ -653,12 +596,13 @@ public static unsafe partial class Intents
         public void HandleStartAudioCallCompletion(Intents.INStartAudioCallIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INStartAudioCallIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HandleStartAudioCallCompletion.Value, Native.Library, "handleStartAudioCall:completion:"u8), arg_intent, arg_completion);
         private static class Cache_ConfirmStartAudioCallCompletion { internal static nint Value; }
+        public bool CanInvoke_ConfirmStartAudioCallCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ConfirmStartAudioCallCompletion.Value, Native.Library, "confirmStartAudioCall:completion:"u8)));
         public void ConfirmStartAudioCallCompletion(Intents.INStartAudioCallIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INStartAudioCallIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConfirmStartAudioCallCompletion.Value, Native.Library, "confirmStartAudioCall:completion:"u8), arg_intent, arg_completion);
-        private static class Cache_ResolveDestinationTypeForStartAudioCallWithCompletion { internal static nint Value; }
-        public void ResolveDestinationTypeForStartAudioCallWithCompletion(Intents.INStartAudioCallIntent arg_intent, nint arg_completion) =>
-            ((delegate* unmanaged<nint, nint, Intents.INStartAudioCallIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveDestinationTypeForStartAudioCallWithCompletion.Value, Native.Library, "resolveDestinationTypeForStartAudioCall:withCompletion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveContactsForStartAudioCallWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveContactsForStartAudioCallWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveContactsForStartAudioCallWithCompletion.Value, Native.Library, "resolveContactsForStartAudioCall:withCompletion:"u8)));
         public void ResolveContactsForStartAudioCallWithCompletion(Intents.INStartAudioCallIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INStartAudioCallIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveContactsForStartAudioCallWithCompletion.Value, Native.Library, "resolveContactsForStartAudioCall:withCompletion:"u8), arg_intent, arg_completion);
     }
@@ -669,9 +613,6 @@ public static unsafe partial class Intents
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INStartAudioCallIntentResponse"u8);
         public Intents.INIntentResponse AsINIntentResponse => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public ObjCRuntime.ObjCObject Init() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithCodeUserActivity { internal static nint Value; }
         public INStartAudioCallIntentResponse InitWithCodeUserActivity(Intents.INStartAudioCallIntentResponseCode arg_code, Foundation.NSUserActivity arg_userActivity) =>
             ((delegate* unmanaged<nint, nint, Intents.INStartAudioCallIntentResponseCode, Foundation.NSUserActivity, INStartAudioCallIntentResponse>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCodeUserActivity.Value, Native.Library, "initWithCode:userActivity:"u8), arg_code, arg_userActivity);
@@ -722,12 +663,6 @@ public static unsafe partial class Intents
         private static class Cache_CallCapability { internal static nint Value; }
         public Intents.INCallCapability CallCapability() =>
             ((delegate* unmanaged<nint, nint, Intents.INCallCapability>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CallCapability.Value, Native.Library, "callCapability"u8));
-        private static class Cache_InitWithAudioRouteDestinationTypeContactsRecordTypeForRedialingCallCapability { internal static nint Value; }
-        public INStartCallIntent InitWithAudioRouteDestinationTypeContactsRecordTypeForRedialingCallCapability(Intents.INCallAudioRoute arg_audioRoute, Intents.INCallDestinationType arg_destinationType, Foundation.NSArray arg_contacts, Intents.INCallRecordType arg_recordTypeForRedialing, Intents.INCallCapability arg_callCapability) =>
-            ((delegate* unmanaged<nint, nint, Intents.INCallAudioRoute, Intents.INCallDestinationType, Foundation.NSArray, Intents.INCallRecordType, Intents.INCallCapability, INStartCallIntent>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithAudioRouteDestinationTypeContactsRecordTypeForRedialingCallCapability.Value, Native.Library, "initWithAudioRoute:destinationType:contacts:recordTypeForRedialing:callCapability:"u8), arg_audioRoute, arg_destinationType, arg_contacts, arg_recordTypeForRedialing, arg_callCapability);
-        private static class Cache_RecordTypeForRedialing { internal static nint Value; }
-        public Intents.INCallRecordType RecordTypeForRedialing() =>
-            ((delegate* unmanaged<nint, nint, Intents.INCallRecordType>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RecordTypeForRedialing.Value, Native.Library, "recordTypeForRedialing"u8));
     }
     public readonly partial struct INCallRecordFilter(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -738,9 +673,6 @@ public static unsafe partial class Intents
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public INCallRecordFilter Init() =>
-            ((delegate* unmanaged<nint, nint, INCallRecordFilter>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithParticipantsCallTypesCallCapability { internal static nint Value; }
         public INCallRecordFilter InitWithParticipantsCallTypesCallCapability(Foundation.NSArray arg_participants, Intents.INCallRecordTypeOptions arg_callTypes, Intents.INCallCapability arg_callCapability) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray, Intents.INCallRecordTypeOptions, Intents.INCallCapability, INCallRecordFilter>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithParticipantsCallTypesCallCapability.Value, Native.Library, "initWithParticipants:callTypes:callCapability:"u8), arg_participants, arg_callTypes, arg_callCapability);
@@ -764,18 +696,28 @@ public static unsafe partial class Intents
         public void HandleStartCallCompletion(Intents.INStartCallIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INStartCallIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HandleStartCallCompletion.Value, Native.Library, "handleStartCall:completion:"u8), arg_intent, arg_completion);
         private static class Cache_ConfirmStartCallCompletion { internal static nint Value; }
+        public bool CanInvoke_ConfirmStartCallCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ConfirmStartCallCompletion.Value, Native.Library, "confirmStartCall:completion:"u8)));
         public void ConfirmStartCallCompletion(Intents.INStartCallIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INStartCallIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConfirmStartCallCompletion.Value, Native.Library, "confirmStartCall:completion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveCallRecordToCallBackForStartCallWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveCallRecordToCallBackForStartCallWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveCallRecordToCallBackForStartCallWithCompletion.Value, Native.Library, "resolveCallRecordToCallBackForStartCall:withCompletion:"u8)));
         public void ResolveCallRecordToCallBackForStartCallWithCompletion(Intents.INStartCallIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INStartCallIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveCallRecordToCallBackForStartCallWithCompletion.Value, Native.Library, "resolveCallRecordToCallBackForStartCall:withCompletion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveDestinationTypeForStartCallWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveDestinationTypeForStartCallWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveDestinationTypeForStartCallWithCompletion.Value, Native.Library, "resolveDestinationTypeForStartCall:withCompletion:"u8)));
         public void ResolveDestinationTypeForStartCallWithCompletion(Intents.INStartCallIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INStartCallIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveDestinationTypeForStartCallWithCompletion.Value, Native.Library, "resolveDestinationTypeForStartCall:withCompletion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveContactsForStartCallWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveContactsForStartCallWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveContactsForStartCallWithCompletion.Value, Native.Library, "resolveContactsForStartCall:withCompletion:"u8)));
         public void ResolveContactsForStartCallWithCompletion(Intents.INStartCallIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INStartCallIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveContactsForStartCallWithCompletion.Value, Native.Library, "resolveContactsForStartCall:withCompletion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveCallCapabilityForStartCallWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveCallCapabilityForStartCallWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveCallCapabilityForStartCallWithCompletion.Value, Native.Library, "resolveCallCapabilityForStartCall:withCompletion:"u8)));
         public void ResolveCallCapabilityForStartCallWithCompletion(Intents.INStartCallIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INStartCallIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveCallCapabilityForStartCallWithCompletion.Value, Native.Library, "resolveCallCapabilityForStartCall:withCompletion:"u8), arg_intent, arg_completion);
     }
@@ -786,9 +728,6 @@ public static unsafe partial class Intents
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INStartCallIntentResponse"u8);
         public Intents.INIntentResponse AsINIntentResponse => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public ObjCRuntime.ObjCObject Init() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithCodeUserActivity { internal static nint Value; }
         public INStartCallIntentResponse InitWithCodeUserActivity(Intents.INStartCallIntentResponseCode arg_code, Foundation.NSUserActivity arg_userActivity) =>
             ((delegate* unmanaged<nint, nint, Intents.INStartCallIntentResponseCode, Foundation.NSUserActivity, INStartCallIntentResponse>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCodeUserActivity.Value, Native.Library, "initWithCode:userActivity:"u8), arg_code, arg_userActivity);
@@ -879,9 +818,13 @@ public static unsafe partial class Intents
         public void HandleStartVideoCallCompletion(Intents.INStartVideoCallIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INStartVideoCallIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HandleStartVideoCallCompletion.Value, Native.Library, "handleStartVideoCall:completion:"u8), arg_intent, arg_completion);
         private static class Cache_ConfirmStartVideoCallCompletion { internal static nint Value; }
+        public bool CanInvoke_ConfirmStartVideoCallCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ConfirmStartVideoCallCompletion.Value, Native.Library, "confirmStartVideoCall:completion:"u8)));
         public void ConfirmStartVideoCallCompletion(Intents.INStartVideoCallIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INStartVideoCallIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConfirmStartVideoCallCompletion.Value, Native.Library, "confirmStartVideoCall:completion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveContactsForStartVideoCallWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveContactsForStartVideoCallWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveContactsForStartVideoCallWithCompletion.Value, Native.Library, "resolveContactsForStartVideoCall:withCompletion:"u8)));
         public void ResolveContactsForStartVideoCallWithCompletion(Intents.INStartVideoCallIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INStartVideoCallIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveContactsForStartVideoCallWithCompletion.Value, Native.Library, "resolveContactsForStartVideoCall:withCompletion:"u8), arg_intent, arg_completion);
     }
@@ -892,9 +835,6 @@ public static unsafe partial class Intents
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INStartVideoCallIntentResponse"u8);
         public Intents.INIntentResponse AsINIntentResponse => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public ObjCRuntime.ObjCObject Init() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithCodeUserActivity { internal static nint Value; }
         public INStartVideoCallIntentResponse InitWithCodeUserActivity(Intents.INStartVideoCallIntentResponseCode arg_code, Foundation.NSUserActivity arg_userActivity) =>
             ((delegate* unmanaged<nint, nint, Intents.INStartVideoCallIntentResponseCode, Foundation.NSUserActivity, INStartVideoCallIntentResponse>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCodeUserActivity.Value, Native.Library, "initWithCode:userActivity:"u8), arg_code, arg_userActivity);
@@ -929,15 +869,9 @@ public static unsafe partial class Intents
         public Intents.INSpeakableProtocol AsINSpeakableProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public INSpeakableString Init() =>
-            ((delegate* unmanaged<nint, nint, INSpeakableString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithVocabularyIdentifierSpokenPhrasePronunciationHint { internal static nint Value; }
         public INSpeakableString InitWithVocabularyIdentifierSpokenPhrasePronunciationHint(Foundation.NSString arg_vocabularyIdentifier, Foundation.NSString arg_spokenPhrase, Foundation.NSString arg_pronunciationHint) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSString, Foundation.NSString, INSpeakableString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithVocabularyIdentifierSpokenPhrasePronunciationHint.Value, Native.Library, "initWithVocabularyIdentifier:spokenPhrase:pronunciationHint:"u8), arg_vocabularyIdentifier, arg_spokenPhrase, arg_pronunciationHint);
-        private static class Cache_InitWithIdentifierSpokenPhrasePronunciationHint { internal static nint Value; }
-        public INSpeakableString InitWithIdentifierSpokenPhrasePronunciationHint(Foundation.NSString arg_identifier, Foundation.NSString arg_spokenPhrase, Foundation.NSString arg_pronunciationHint) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSString, Foundation.NSString, INSpeakableString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithIdentifierSpokenPhrasePronunciationHint.Value, Native.Library, "initWithIdentifier:spokenPhrase:pronunciationHint:"u8), arg_identifier, arg_spokenPhrase, arg_pronunciationHint);
         private static class Cache_InitWithSpokenPhrase { internal static nint Value; }
         public INSpeakableString InitWithSpokenPhrase(Foundation.NSString arg_spokenPhrase) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, INSpeakableString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithSpokenPhrase.Value, Native.Library, "initWithSpokenPhrase:"u8), arg_spokenPhrase);
@@ -961,6 +895,8 @@ public static unsafe partial class Intents
         public Foundation.NSArray AlternativeSpeakableMatches() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AlternativeSpeakableMatches.Value, Native.Library, "alternativeSpeakableMatches"u8));
         private static class Cache_Identifier { internal static nint Value; }
+        public bool CanInvoke_Identifier() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_Identifier.Value, Native.Library, "identifier"u8)));
         public Foundation.NSString Identifier() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Identifier.Value, Native.Library, "identifier"u8));
     }
@@ -974,12 +910,18 @@ public static unsafe partial class Intents
         public void HandleActivateCarSignalCompletion(Intents.INActivateCarSignalIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INActivateCarSignalIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HandleActivateCarSignalCompletion.Value, Native.Library, "handleActivateCarSignal:completion:"u8), arg_intent, arg_completion);
         private static class Cache_ConfirmActivateCarSignalCompletion { internal static nint Value; }
+        public bool CanInvoke_ConfirmActivateCarSignalCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ConfirmActivateCarSignalCompletion.Value, Native.Library, "confirmActivateCarSignal:completion:"u8)));
         public void ConfirmActivateCarSignalCompletion(Intents.INActivateCarSignalIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INActivateCarSignalIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConfirmActivateCarSignalCompletion.Value, Native.Library, "confirmActivateCarSignal:completion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveCarNameForActivateCarSignalWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveCarNameForActivateCarSignalWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveCarNameForActivateCarSignalWithCompletion.Value, Native.Library, "resolveCarNameForActivateCarSignal:withCompletion:"u8)));
         public void ResolveCarNameForActivateCarSignalWithCompletion(Intents.INActivateCarSignalIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INActivateCarSignalIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveCarNameForActivateCarSignalWithCompletion.Value, Native.Library, "resolveCarNameForActivateCarSignal:withCompletion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveSignalsForActivateCarSignalWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveSignalsForActivateCarSignalWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveSignalsForActivateCarSignalWithCompletion.Value, Native.Library, "resolveSignalsForActivateCarSignal:withCompletion:"u8)));
         public void ResolveSignalsForActivateCarSignalWithCompletion(Intents.INActivateCarSignalIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INActivateCarSignalIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveSignalsForActivateCarSignalWithCompletion.Value, Native.Library, "resolveSignalsForActivateCarSignal:withCompletion:"u8), arg_intent, arg_completion);
     }
@@ -990,9 +932,6 @@ public static unsafe partial class Intents
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INActivateCarSignalIntentResponse"u8);
         public Intents.INIntentResponse AsINIntentResponse => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public ObjCRuntime.ObjCObject Init() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithCodeUserActivity { internal static nint Value; }
         public INActivateCarSignalIntentResponse InitWithCodeUserActivity(Intents.INActivateCarSignalIntentResponseCode arg_code, Foundation.NSUserActivity arg_userActivity) =>
             ((delegate* unmanaged<nint, nint, Intents.INActivateCarSignalIntentResponseCode, Foundation.NSUserActivity, INActivateCarSignalIntentResponse>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCodeUserActivity.Value, Native.Library, "initWithCode:userActivity:"u8), arg_code, arg_userActivity);
@@ -1067,9 +1006,13 @@ public static unsafe partial class Intents
         public void HandleGetCarLockStatusCompletion(Intents.INGetCarLockStatusIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INGetCarLockStatusIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HandleGetCarLockStatusCompletion.Value, Native.Library, "handleGetCarLockStatus:completion:"u8), arg_intent, arg_completion);
         private static class Cache_ConfirmGetCarLockStatusCompletion { internal static nint Value; }
+        public bool CanInvoke_ConfirmGetCarLockStatusCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ConfirmGetCarLockStatusCompletion.Value, Native.Library, "confirmGetCarLockStatus:completion:"u8)));
         public void ConfirmGetCarLockStatusCompletion(Intents.INGetCarLockStatusIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INGetCarLockStatusIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConfirmGetCarLockStatusCompletion.Value, Native.Library, "confirmGetCarLockStatus:completion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveCarNameForGetCarLockStatusWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveCarNameForGetCarLockStatusWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveCarNameForGetCarLockStatusWithCompletion.Value, Native.Library, "resolveCarNameForGetCarLockStatus:withCompletion:"u8)));
         public void ResolveCarNameForGetCarLockStatusWithCompletion(Intents.INGetCarLockStatusIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INGetCarLockStatusIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveCarNameForGetCarLockStatusWithCompletion.Value, Native.Library, "resolveCarNameForGetCarLockStatus:withCompletion:"u8), arg_intent, arg_completion);
     }
@@ -1080,9 +1023,6 @@ public static unsafe partial class Intents
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INGetCarLockStatusIntentResponse"u8);
         public Intents.INIntentResponse AsINIntentResponse => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public ObjCRuntime.ObjCObject Init() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithCodeUserActivity { internal static nint Value; }
         public INGetCarLockStatusIntentResponse InitWithCodeUserActivity(Intents.INGetCarLockStatusIntentResponseCode arg_code, Foundation.NSUserActivity arg_userActivity) =>
             ((delegate* unmanaged<nint, nint, Intents.INGetCarLockStatusIntentResponseCode, Foundation.NSUserActivity, INGetCarLockStatusIntentResponse>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCodeUserActivity.Value, Native.Library, "initWithCode:userActivity:"u8), arg_code, arg_userActivity);
@@ -1119,16 +1059,14 @@ public static unsafe partial class Intents
         private static class Cache_HandleGetCarPowerLevelStatusCompletion { internal static nint Value; }
         public void HandleGetCarPowerLevelStatusCompletion(Intents.INGetCarPowerLevelStatusIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INGetCarPowerLevelStatusIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HandleGetCarPowerLevelStatusCompletion.Value, Native.Library, "handleGetCarPowerLevelStatus:completion:"u8), arg_intent, arg_completion);
-        private static class Cache_StartSendingUpdatesForGetCarPowerLevelStatusToObserver { internal static nint Value; }
-        public void StartSendingUpdatesForGetCarPowerLevelStatusToObserver(Intents.INGetCarPowerLevelStatusIntent arg_intent, Intents.INGetCarPowerLevelStatusIntentResponseObserverProtocol arg_observer) =>
-            ((delegate* unmanaged<nint, nint, Intents.INGetCarPowerLevelStatusIntent, Intents.INGetCarPowerLevelStatusIntentResponseObserverProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StartSendingUpdatesForGetCarPowerLevelStatusToObserver.Value, Native.Library, "startSendingUpdatesForGetCarPowerLevelStatus:toObserver:"u8), arg_intent, arg_observer);
-        private static class Cache_StopSendingUpdatesForGetCarPowerLevelStatus { internal static nint Value; }
-        public void StopSendingUpdatesForGetCarPowerLevelStatus(Intents.INGetCarPowerLevelStatusIntent arg_intent) =>
-            ((delegate* unmanaged<nint, nint, Intents.INGetCarPowerLevelStatusIntent, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StopSendingUpdatesForGetCarPowerLevelStatus.Value, Native.Library, "stopSendingUpdatesForGetCarPowerLevelStatus:"u8), arg_intent);
         private static class Cache_ConfirmGetCarPowerLevelStatusCompletion { internal static nint Value; }
+        public bool CanInvoke_ConfirmGetCarPowerLevelStatusCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ConfirmGetCarPowerLevelStatusCompletion.Value, Native.Library, "confirmGetCarPowerLevelStatus:completion:"u8)));
         public void ConfirmGetCarPowerLevelStatusCompletion(Intents.INGetCarPowerLevelStatusIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INGetCarPowerLevelStatusIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConfirmGetCarPowerLevelStatusCompletion.Value, Native.Library, "confirmGetCarPowerLevelStatus:completion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveCarNameForGetCarPowerLevelStatusWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveCarNameForGetCarPowerLevelStatusWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveCarNameForGetCarPowerLevelStatusWithCompletion.Value, Native.Library, "resolveCarNameForGetCarPowerLevelStatus:withCompletion:"u8)));
         public void ResolveCarNameForGetCarPowerLevelStatusWithCompletion(Intents.INGetCarPowerLevelStatusIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INGetCarPowerLevelStatusIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveCarNameForGetCarPowerLevelStatusWithCompletion.Value, Native.Library, "resolveCarNameForGetCarPowerLevelStatus:withCompletion:"u8), arg_intent, arg_completion);
     }
@@ -1139,9 +1077,6 @@ public static unsafe partial class Intents
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INGetCarPowerLevelStatusIntentResponse"u8);
         public Intents.INIntentResponse AsINIntentResponse => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public ObjCRuntime.ObjCObject Init() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithCodeUserActivity { internal static nint Value; }
         public INGetCarPowerLevelStatusIntentResponse InitWithCodeUserActivity(Intents.INGetCarPowerLevelStatusIntentResponseCode arg_code, Foundation.NSUserActivity arg_userActivity) =>
             ((delegate* unmanaged<nint, nint, Intents.INGetCarPowerLevelStatusIntentResponseCode, Foundation.NSUserActivity, INGetCarPowerLevelStatusIntentResponse>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCodeUserActivity.Value, Native.Library, "initWithCode:userActivity:"u8), arg_code, arg_userActivity);
@@ -1288,6 +1223,8 @@ public static unsafe partial class Intents
         public void HandleListCarsCompletion(Intents.INListCarsIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INListCarsIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HandleListCarsCompletion.Value, Native.Library, "handleListCars:completion:"u8), arg_intent, arg_completion);
         private static class Cache_ConfirmListCarsCompletion { internal static nint Value; }
+        public bool CanInvoke_ConfirmListCarsCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ConfirmListCarsCompletion.Value, Native.Library, "confirmListCars:completion:"u8)));
         public void ConfirmListCarsCompletion(Intents.INListCarsIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INListCarsIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConfirmListCarsCompletion.Value, Native.Library, "confirmListCars:completion:"u8), arg_intent, arg_completion);
     }
@@ -1298,9 +1235,6 @@ public static unsafe partial class Intents
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INListCarsIntentResponse"u8);
         public Intents.INIntentResponse AsINIntentResponse => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public ObjCRuntime.ObjCObject Init() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithCodeUserActivity { internal static nint Value; }
         public INListCarsIntentResponse InitWithCodeUserActivity(Intents.INListCarsIntentResponseCode arg_code, Foundation.NSUserActivity arg_userActivity) =>
             ((delegate* unmanaged<nint, nint, Intents.INListCarsIntentResponseCode, Foundation.NSUserActivity, INListCarsIntentResponse>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCodeUserActivity.Value, Native.Library, "initWithCode:userActivity:"u8), arg_code, arg_userActivity);
@@ -1323,9 +1257,6 @@ public static unsafe partial class Intents
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public INCar Init() =>
-            ((delegate* unmanaged<nint, nint, INCar>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithCarIdentifierDisplayNameYearMakeModelColorHeadUnitSupportedChargingConnectors { internal static nint Value; }
         public INCar InitWithCarIdentifierDisplayNameYearMakeModelColorHeadUnitSupportedChargingConnectors(Foundation.NSString arg_carIdentifier, Foundation.NSString arg_displayName, Foundation.NSString arg_year, Foundation.NSString arg_make, Foundation.NSString arg_model, void* arg_color, Intents.INCarHeadUnit arg_headUnit, Foundation.NSArray arg_supportedChargingConnectors) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSString, Foundation.NSString, Foundation.NSString, Foundation.NSString, void*, Intents.INCarHeadUnit, Foundation.NSArray, INCar>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCarIdentifierDisplayNameYearMakeModelColorHeadUnitSupportedChargingConnectors.Value, Native.Library, "initWithCarIdentifier:displayName:year:make:model:color:headUnit:supportedChargingConnectors:"u8), arg_carIdentifier, arg_displayName, arg_year, arg_make, arg_model, arg_color, arg_headUnit, arg_supportedChargingConnectors);
@@ -1369,9 +1300,6 @@ public static unsafe partial class Intents
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public INCarHeadUnit Init() =>
-            ((delegate* unmanaged<nint, nint, INCarHeadUnit>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithBluetoothIdentifierIAP2Identifier { internal static nint Value; }
         public INCarHeadUnit InitWithBluetoothIdentifierIAP2Identifier(Foundation.NSString arg_bluetoothIdentifier, Foundation.NSString arg_iAP2Identifier) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSString, INCarHeadUnit>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithBluetoothIdentifierIAP2Identifier.Value, Native.Library, "initWithBluetoothIdentifier:iAP2Identifier:"u8), arg_bluetoothIdentifier, arg_iAP2Identifier);
@@ -1415,12 +1343,18 @@ public static unsafe partial class Intents
         public void HandleSaveProfileInCarCompletion(Intents.INSaveProfileInCarIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSaveProfileInCarIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HandleSaveProfileInCarCompletion.Value, Native.Library, "handleSaveProfileInCar:completion:"u8), arg_intent, arg_completion);
         private static class Cache_ConfirmSaveProfileInCarCompletion { internal static nint Value; }
+        public bool CanInvoke_ConfirmSaveProfileInCarCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ConfirmSaveProfileInCarCompletion.Value, Native.Library, "confirmSaveProfileInCar:completion:"u8)));
         public void ConfirmSaveProfileInCarCompletion(Intents.INSaveProfileInCarIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSaveProfileInCarIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConfirmSaveProfileInCarCompletion.Value, Native.Library, "confirmSaveProfileInCar:completion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveProfileNumberForSaveProfileInCarWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveProfileNumberForSaveProfileInCarWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveProfileNumberForSaveProfileInCarWithCompletion.Value, Native.Library, "resolveProfileNumberForSaveProfileInCar:withCompletion:"u8)));
         public void ResolveProfileNumberForSaveProfileInCarWithCompletion(Intents.INSaveProfileInCarIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSaveProfileInCarIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveProfileNumberForSaveProfileInCarWithCompletion.Value, Native.Library, "resolveProfileNumberForSaveProfileInCar:withCompletion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveProfileNameForSaveProfileInCarWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveProfileNameForSaveProfileInCarWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveProfileNameForSaveProfileInCarWithCompletion.Value, Native.Library, "resolveProfileNameForSaveProfileInCar:withCompletion:"u8)));
         public void ResolveProfileNameForSaveProfileInCarWithCompletion(Intents.INSaveProfileInCarIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSaveProfileInCarIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveProfileNameForSaveProfileInCarWithCompletion.Value, Native.Library, "resolveProfileNameForSaveProfileInCar:withCompletion:"u8), arg_intent, arg_completion);
     }
@@ -1431,9 +1365,6 @@ public static unsafe partial class Intents
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INSaveProfileInCarIntentResponse"u8);
         public Intents.INIntentResponse AsINIntentResponse => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public ObjCRuntime.ObjCObject Init() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithCodeUserActivity { internal static nint Value; }
         public INSaveProfileInCarIntentResponse InitWithCodeUserActivity(Intents.INSaveProfileInCarIntentResponseCode arg_code, Foundation.NSUserActivity arg_userActivity) =>
             ((delegate* unmanaged<nint, nint, Intents.INSaveProfileInCarIntentResponseCode, Foundation.NSUserActivity, INSaveProfileInCarIntentResponse>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCodeUserActivity.Value, Native.Library, "initWithCode:userActivity:"u8), arg_code, arg_userActivity);
@@ -1499,12 +1430,18 @@ public static unsafe partial class Intents
         public void HandleSetAudioSourceInCarCompletion(Intents.INSetAudioSourceInCarIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSetAudioSourceInCarIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HandleSetAudioSourceInCarCompletion.Value, Native.Library, "handleSetAudioSourceInCar:completion:"u8), arg_intent, arg_completion);
         private static class Cache_ConfirmSetAudioSourceInCarCompletion { internal static nint Value; }
+        public bool CanInvoke_ConfirmSetAudioSourceInCarCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ConfirmSetAudioSourceInCarCompletion.Value, Native.Library, "confirmSetAudioSourceInCar:completion:"u8)));
         public void ConfirmSetAudioSourceInCarCompletion(Intents.INSetAudioSourceInCarIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSetAudioSourceInCarIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConfirmSetAudioSourceInCarCompletion.Value, Native.Library, "confirmSetAudioSourceInCar:completion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveAudioSourceForSetAudioSourceInCarWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveAudioSourceForSetAudioSourceInCarWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveAudioSourceForSetAudioSourceInCarWithCompletion.Value, Native.Library, "resolveAudioSourceForSetAudioSourceInCar:withCompletion:"u8)));
         public void ResolveAudioSourceForSetAudioSourceInCarWithCompletion(Intents.INSetAudioSourceInCarIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSetAudioSourceInCarIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveAudioSourceForSetAudioSourceInCarWithCompletion.Value, Native.Library, "resolveAudioSourceForSetAudioSourceInCar:withCompletion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveRelativeAudioSourceReferenceForSetAudioSourceInCarWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveRelativeAudioSourceReferenceForSetAudioSourceInCarWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveRelativeAudioSourceReferenceForSetAudioSourceInCarWithCompletion.Value, Native.Library, "resolveRelativeAudioSourceReferenceForSetAudioSourceInCar:withCompletion:"u8)));
         public void ResolveRelativeAudioSourceReferenceForSetAudioSourceInCarWithCompletion(Intents.INSetAudioSourceInCarIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSetAudioSourceInCarIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveRelativeAudioSourceReferenceForSetAudioSourceInCarWithCompletion.Value, Native.Library, "resolveRelativeAudioSourceReferenceForSetAudioSourceInCar:withCompletion:"u8), arg_intent, arg_completion);
     }
@@ -1515,9 +1452,6 @@ public static unsafe partial class Intents
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INSetAudioSourceInCarIntentResponse"u8);
         public Intents.INIntentResponse AsINIntentResponse => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public ObjCRuntime.ObjCObject Init() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithCodeUserActivity { internal static nint Value; }
         public INSetAudioSourceInCarIntentResponse InitWithCodeUserActivity(Intents.INSetAudioSourceInCarIntentResponseCode arg_code, Foundation.NSUserActivity arg_userActivity) =>
             ((delegate* unmanaged<nint, nint, Intents.INSetAudioSourceInCarIntentResponseCode, Foundation.NSUserActivity, INSetAudioSourceInCarIntentResponse>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCodeUserActivity.Value, Native.Library, "initWithCode:userActivity:"u8), arg_code, arg_userActivity);
@@ -1535,15 +1469,9 @@ public static unsafe partial class Intents
         private static class Cache_SuccessWithResolvedCarAudioSource { internal static nint Value; }
         public static INCarAudioSourceResolutionResult SuccessWithResolvedCarAudioSource(Intents.INCarAudioSource arg_resolvedCarAudioSource) =>
             ((delegate* unmanaged<nint, nint, Intents.INCarAudioSource, INCarAudioSourceResolutionResult>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SuccessWithResolvedCarAudioSource.Value, Native.Library, "successWithResolvedCarAudioSource:"u8), arg_resolvedCarAudioSource);
-        private static class Cache_SuccessWithResolvedValue { internal static nint Value; }
-        public static INCarAudioSourceResolutionResult SuccessWithResolvedValue(Intents.INCarAudioSource arg_resolvedValue) =>
-            ((delegate* unmanaged<nint, nint, Intents.INCarAudioSource, INCarAudioSourceResolutionResult>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SuccessWithResolvedValue.Value, Native.Library, "successWithResolvedValue:"u8), arg_resolvedValue);
         private static class Cache_ConfirmationRequiredWithCarAudioSourceToConfirm { internal static nint Value; }
         public static INCarAudioSourceResolutionResult ConfirmationRequiredWithCarAudioSourceToConfirm(Intents.INCarAudioSource arg_carAudioSourceToConfirm) =>
             ((delegate* unmanaged<nint, nint, Intents.INCarAudioSource, INCarAudioSourceResolutionResult>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ConfirmationRequiredWithCarAudioSourceToConfirm.Value, Native.Library, "confirmationRequiredWithCarAudioSourceToConfirm:"u8), arg_carAudioSourceToConfirm);
-        private static class Cache_ConfirmationRequiredWithValueToConfirm { internal static nint Value; }
-        public static INCarAudioSourceResolutionResult ConfirmationRequiredWithValueToConfirm(Intents.INCarAudioSource arg_valueToConfirm) =>
-            ((delegate* unmanaged<nint, nint, Intents.INCarAudioSource, INCarAudioSourceResolutionResult>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ConfirmationRequiredWithValueToConfirm.Value, Native.Library, "confirmationRequiredWithValueToConfirm:"u8), arg_valueToConfirm);
     }
     public readonly partial struct INRelativeReferenceResolutionResult(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1555,15 +1483,9 @@ public static unsafe partial class Intents
         private static class Cache_SuccessWithResolvedRelativeReference { internal static nint Value; }
         public static INRelativeReferenceResolutionResult SuccessWithResolvedRelativeReference(Intents.INRelativeReference arg_resolvedRelativeReference) =>
             ((delegate* unmanaged<nint, nint, Intents.INRelativeReference, INRelativeReferenceResolutionResult>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SuccessWithResolvedRelativeReference.Value, Native.Library, "successWithResolvedRelativeReference:"u8), arg_resolvedRelativeReference);
-        private static class Cache_SuccessWithResolvedValue { internal static nint Value; }
-        public static INRelativeReferenceResolutionResult SuccessWithResolvedValue(Intents.INRelativeReference arg_resolvedValue) =>
-            ((delegate* unmanaged<nint, nint, Intents.INRelativeReference, INRelativeReferenceResolutionResult>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SuccessWithResolvedValue.Value, Native.Library, "successWithResolvedValue:"u8), arg_resolvedValue);
         private static class Cache_ConfirmationRequiredWithRelativeReferenceToConfirm { internal static nint Value; }
         public static INRelativeReferenceResolutionResult ConfirmationRequiredWithRelativeReferenceToConfirm(Intents.INRelativeReference arg_relativeReferenceToConfirm) =>
             ((delegate* unmanaged<nint, nint, Intents.INRelativeReference, INRelativeReferenceResolutionResult>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ConfirmationRequiredWithRelativeReferenceToConfirm.Value, Native.Library, "confirmationRequiredWithRelativeReferenceToConfirm:"u8), arg_relativeReferenceToConfirm);
-        private static class Cache_ConfirmationRequiredWithValueToConfirm { internal static nint Value; }
-        public static INRelativeReferenceResolutionResult ConfirmationRequiredWithValueToConfirm(Intents.INRelativeReference arg_valueToConfirm) =>
-            ((delegate* unmanaged<nint, nint, Intents.INRelativeReference, INRelativeReferenceResolutionResult>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ConfirmationRequiredWithValueToConfirm.Value, Native.Library, "confirmationRequiredWithValueToConfirm:"u8), arg_valueToConfirm);
     }
     public readonly partial struct INSetCarLockStatusIntent(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1592,12 +1514,18 @@ public static unsafe partial class Intents
         public void HandleSetCarLockStatusCompletion(Intents.INSetCarLockStatusIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSetCarLockStatusIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HandleSetCarLockStatusCompletion.Value, Native.Library, "handleSetCarLockStatus:completion:"u8), arg_intent, arg_completion);
         private static class Cache_ConfirmSetCarLockStatusCompletion { internal static nint Value; }
+        public bool CanInvoke_ConfirmSetCarLockStatusCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ConfirmSetCarLockStatusCompletion.Value, Native.Library, "confirmSetCarLockStatus:completion:"u8)));
         public void ConfirmSetCarLockStatusCompletion(Intents.INSetCarLockStatusIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSetCarLockStatusIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConfirmSetCarLockStatusCompletion.Value, Native.Library, "confirmSetCarLockStatus:completion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveLockedForSetCarLockStatusWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveLockedForSetCarLockStatusWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveLockedForSetCarLockStatusWithCompletion.Value, Native.Library, "resolveLockedForSetCarLockStatus:withCompletion:"u8)));
         public void ResolveLockedForSetCarLockStatusWithCompletion(Intents.INSetCarLockStatusIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSetCarLockStatusIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveLockedForSetCarLockStatusWithCompletion.Value, Native.Library, "resolveLockedForSetCarLockStatus:withCompletion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveCarNameForSetCarLockStatusWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveCarNameForSetCarLockStatusWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveCarNameForSetCarLockStatusWithCompletion.Value, Native.Library, "resolveCarNameForSetCarLockStatus:withCompletion:"u8)));
         public void ResolveCarNameForSetCarLockStatusWithCompletion(Intents.INSetCarLockStatusIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSetCarLockStatusIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveCarNameForSetCarLockStatusWithCompletion.Value, Native.Library, "resolveCarNameForSetCarLockStatus:withCompletion:"u8), arg_intent, arg_completion);
     }
@@ -1608,9 +1536,6 @@ public static unsafe partial class Intents
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INSetCarLockStatusIntentResponse"u8);
         public Intents.INIntentResponse AsINIntentResponse => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public ObjCRuntime.ObjCObject Init() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithCodeUserActivity { internal static nint Value; }
         public INSetCarLockStatusIntentResponse InitWithCodeUserActivity(Intents.INSetCarLockStatusIntentResponseCode arg_code, Foundation.NSUserActivity arg_userActivity) =>
             ((delegate* unmanaged<nint, nint, Intents.INSetCarLockStatusIntentResponseCode, Foundation.NSUserActivity, INSetCarLockStatusIntentResponse>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCodeUserActivity.Value, Native.Library, "initWithCode:userActivity:"u8), arg_code, arg_userActivity);
@@ -1678,42 +1603,68 @@ public static unsafe partial class Intents
         public void HandleSetClimateSettingsInCarCompletion(Intents.INSetClimateSettingsInCarIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSetClimateSettingsInCarIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HandleSetClimateSettingsInCarCompletion.Value, Native.Library, "handleSetClimateSettingsInCar:completion:"u8), arg_intent, arg_completion);
         private static class Cache_ConfirmSetClimateSettingsInCarCompletion { internal static nint Value; }
+        public bool CanInvoke_ConfirmSetClimateSettingsInCarCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ConfirmSetClimateSettingsInCarCompletion.Value, Native.Library, "confirmSetClimateSettingsInCar:completion:"u8)));
         public void ConfirmSetClimateSettingsInCarCompletion(Intents.INSetClimateSettingsInCarIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSetClimateSettingsInCarIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConfirmSetClimateSettingsInCarCompletion.Value, Native.Library, "confirmSetClimateSettingsInCar:completion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveEnableFanForSetClimateSettingsInCarWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveEnableFanForSetClimateSettingsInCarWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveEnableFanForSetClimateSettingsInCarWithCompletion.Value, Native.Library, "resolveEnableFanForSetClimateSettingsInCar:withCompletion:"u8)));
         public void ResolveEnableFanForSetClimateSettingsInCarWithCompletion(Intents.INSetClimateSettingsInCarIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSetClimateSettingsInCarIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveEnableFanForSetClimateSettingsInCarWithCompletion.Value, Native.Library, "resolveEnableFanForSetClimateSettingsInCar:withCompletion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveEnableAirConditionerForSetClimateSettingsInCarWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveEnableAirConditionerForSetClimateSettingsInCarWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveEnableAirConditionerForSetClimateSettingsInCarWithCompletion.Value, Native.Library, "resolveEnableAirConditionerForSetClimateSettingsInCar:withCompletion:"u8)));
         public void ResolveEnableAirConditionerForSetClimateSettingsInCarWithCompletion(Intents.INSetClimateSettingsInCarIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSetClimateSettingsInCarIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveEnableAirConditionerForSetClimateSettingsInCarWithCompletion.Value, Native.Library, "resolveEnableAirConditionerForSetClimateSettingsInCar:withCompletion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveEnableClimateControlForSetClimateSettingsInCarWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveEnableClimateControlForSetClimateSettingsInCarWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveEnableClimateControlForSetClimateSettingsInCarWithCompletion.Value, Native.Library, "resolveEnableClimateControlForSetClimateSettingsInCar:withCompletion:"u8)));
         public void ResolveEnableClimateControlForSetClimateSettingsInCarWithCompletion(Intents.INSetClimateSettingsInCarIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSetClimateSettingsInCarIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveEnableClimateControlForSetClimateSettingsInCarWithCompletion.Value, Native.Library, "resolveEnableClimateControlForSetClimateSettingsInCar:withCompletion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveEnableAutoModeForSetClimateSettingsInCarWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveEnableAutoModeForSetClimateSettingsInCarWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveEnableAutoModeForSetClimateSettingsInCarWithCompletion.Value, Native.Library, "resolveEnableAutoModeForSetClimateSettingsInCar:withCompletion:"u8)));
         public void ResolveEnableAutoModeForSetClimateSettingsInCarWithCompletion(Intents.INSetClimateSettingsInCarIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSetClimateSettingsInCarIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveEnableAutoModeForSetClimateSettingsInCarWithCompletion.Value, Native.Library, "resolveEnableAutoModeForSetClimateSettingsInCar:withCompletion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveAirCirculationModeForSetClimateSettingsInCarWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveAirCirculationModeForSetClimateSettingsInCarWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveAirCirculationModeForSetClimateSettingsInCarWithCompletion.Value, Native.Library, "resolveAirCirculationModeForSetClimateSettingsInCar:withCompletion:"u8)));
         public void ResolveAirCirculationModeForSetClimateSettingsInCarWithCompletion(Intents.INSetClimateSettingsInCarIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSetClimateSettingsInCarIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveAirCirculationModeForSetClimateSettingsInCarWithCompletion.Value, Native.Library, "resolveAirCirculationModeForSetClimateSettingsInCar:withCompletion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveFanSpeedIndexForSetClimateSettingsInCarWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveFanSpeedIndexForSetClimateSettingsInCarWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveFanSpeedIndexForSetClimateSettingsInCarWithCompletion.Value, Native.Library, "resolveFanSpeedIndexForSetClimateSettingsInCar:withCompletion:"u8)));
         public void ResolveFanSpeedIndexForSetClimateSettingsInCarWithCompletion(Intents.INSetClimateSettingsInCarIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSetClimateSettingsInCarIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveFanSpeedIndexForSetClimateSettingsInCarWithCompletion.Value, Native.Library, "resolveFanSpeedIndexForSetClimateSettingsInCar:withCompletion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveFanSpeedPercentageForSetClimateSettingsInCarWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveFanSpeedPercentageForSetClimateSettingsInCarWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveFanSpeedPercentageForSetClimateSettingsInCarWithCompletion.Value, Native.Library, "resolveFanSpeedPercentageForSetClimateSettingsInCar:withCompletion:"u8)));
         public void ResolveFanSpeedPercentageForSetClimateSettingsInCarWithCompletion(Intents.INSetClimateSettingsInCarIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSetClimateSettingsInCarIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveFanSpeedPercentageForSetClimateSettingsInCarWithCompletion.Value, Native.Library, "resolveFanSpeedPercentageForSetClimateSettingsInCar:withCompletion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveRelativeFanSpeedSettingForSetClimateSettingsInCarWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveRelativeFanSpeedSettingForSetClimateSettingsInCarWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveRelativeFanSpeedSettingForSetClimateSettingsInCarWithCompletion.Value, Native.Library, "resolveRelativeFanSpeedSettingForSetClimateSettingsInCar:withCompletion:"u8)));
         public void ResolveRelativeFanSpeedSettingForSetClimateSettingsInCarWithCompletion(Intents.INSetClimateSettingsInCarIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSetClimateSettingsInCarIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveRelativeFanSpeedSettingForSetClimateSettingsInCarWithCompletion.Value, Native.Library, "resolveRelativeFanSpeedSettingForSetClimateSettingsInCar:withCompletion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveTemperatureForSetClimateSettingsInCarWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveTemperatureForSetClimateSettingsInCarWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveTemperatureForSetClimateSettingsInCarWithCompletion.Value, Native.Library, "resolveTemperatureForSetClimateSettingsInCar:withCompletion:"u8)));
         public void ResolveTemperatureForSetClimateSettingsInCarWithCompletion(Intents.INSetClimateSettingsInCarIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSetClimateSettingsInCarIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveTemperatureForSetClimateSettingsInCarWithCompletion.Value, Native.Library, "resolveTemperatureForSetClimateSettingsInCar:withCompletion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveRelativeTemperatureSettingForSetClimateSettingsInCarWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveRelativeTemperatureSettingForSetClimateSettingsInCarWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveRelativeTemperatureSettingForSetClimateSettingsInCarWithCompletion.Value, Native.Library, "resolveRelativeTemperatureSettingForSetClimateSettingsInCar:withCompletion:"u8)));
         public void ResolveRelativeTemperatureSettingForSetClimateSettingsInCarWithCompletion(Intents.INSetClimateSettingsInCarIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSetClimateSettingsInCarIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveRelativeTemperatureSettingForSetClimateSettingsInCarWithCompletion.Value, Native.Library, "resolveRelativeTemperatureSettingForSetClimateSettingsInCar:withCompletion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveClimateZoneForSetClimateSettingsInCarWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveClimateZoneForSetClimateSettingsInCarWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveClimateZoneForSetClimateSettingsInCarWithCompletion.Value, Native.Library, "resolveClimateZoneForSetClimateSettingsInCar:withCompletion:"u8)));
         public void ResolveClimateZoneForSetClimateSettingsInCarWithCompletion(Intents.INSetClimateSettingsInCarIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSetClimateSettingsInCarIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveClimateZoneForSetClimateSettingsInCarWithCompletion.Value, Native.Library, "resolveClimateZoneForSetClimateSettingsInCar:withCompletion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveCarNameForSetClimateSettingsInCarWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveCarNameForSetClimateSettingsInCarWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveCarNameForSetClimateSettingsInCarWithCompletion.Value, Native.Library, "resolveCarNameForSetClimateSettingsInCar:withCompletion:"u8)));
         public void ResolveCarNameForSetClimateSettingsInCarWithCompletion(Intents.INSetClimateSettingsInCarIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSetClimateSettingsInCarIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveCarNameForSetClimateSettingsInCarWithCompletion.Value, Native.Library, "resolveCarNameForSetClimateSettingsInCar:withCompletion:"u8), arg_intent, arg_completion);
     }
@@ -1724,9 +1675,6 @@ public static unsafe partial class Intents
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INSetClimateSettingsInCarIntentResponse"u8);
         public Intents.INIntentResponse AsINIntentResponse => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public ObjCRuntime.ObjCObject Init() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithCodeUserActivity { internal static nint Value; }
         public INSetClimateSettingsInCarIntentResponse InitWithCodeUserActivity(Intents.INSetClimateSettingsInCarIntentResponseCode arg_code, Foundation.NSUserActivity arg_userActivity) =>
             ((delegate* unmanaged<nint, nint, Intents.INSetClimateSettingsInCarIntentResponseCode, Foundation.NSUserActivity, INSetClimateSettingsInCarIntentResponse>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCodeUserActivity.Value, Native.Library, "initWithCode:userActivity:"u8), arg_code, arg_userActivity);
@@ -1744,15 +1692,9 @@ public static unsafe partial class Intents
         private static class Cache_SuccessWithResolvedCarAirCirculationMode { internal static nint Value; }
         public static INCarAirCirculationModeResolutionResult SuccessWithResolvedCarAirCirculationMode(Intents.INCarAirCirculationMode arg_resolvedCarAirCirculationMode) =>
             ((delegate* unmanaged<nint, nint, Intents.INCarAirCirculationMode, INCarAirCirculationModeResolutionResult>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SuccessWithResolvedCarAirCirculationMode.Value, Native.Library, "successWithResolvedCarAirCirculationMode:"u8), arg_resolvedCarAirCirculationMode);
-        private static class Cache_SuccessWithResolvedValue { internal static nint Value; }
-        public static INCarAirCirculationModeResolutionResult SuccessWithResolvedValue(Intents.INCarAirCirculationMode arg_resolvedValue) =>
-            ((delegate* unmanaged<nint, nint, Intents.INCarAirCirculationMode, INCarAirCirculationModeResolutionResult>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SuccessWithResolvedValue.Value, Native.Library, "successWithResolvedValue:"u8), arg_resolvedValue);
         private static class Cache_ConfirmationRequiredWithCarAirCirculationModeToConfirm { internal static nint Value; }
         public static INCarAirCirculationModeResolutionResult ConfirmationRequiredWithCarAirCirculationModeToConfirm(Intents.INCarAirCirculationMode arg_carAirCirculationModeToConfirm) =>
             ((delegate* unmanaged<nint, nint, Intents.INCarAirCirculationMode, INCarAirCirculationModeResolutionResult>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ConfirmationRequiredWithCarAirCirculationModeToConfirm.Value, Native.Library, "confirmationRequiredWithCarAirCirculationModeToConfirm:"u8), arg_carAirCirculationModeToConfirm);
-        private static class Cache_ConfirmationRequiredWithValueToConfirm { internal static nint Value; }
-        public static INCarAirCirculationModeResolutionResult ConfirmationRequiredWithValueToConfirm(Intents.INCarAirCirculationMode arg_valueToConfirm) =>
-            ((delegate* unmanaged<nint, nint, Intents.INCarAirCirculationMode, INCarAirCirculationModeResolutionResult>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ConfirmationRequiredWithValueToConfirm.Value, Native.Library, "confirmationRequiredWithValueToConfirm:"u8), arg_valueToConfirm);
     }
     public readonly partial struct INDoubleResolutionResult(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1778,15 +1720,9 @@ public static unsafe partial class Intents
         private static class Cache_SuccessWithResolvedRelativeSetting { internal static nint Value; }
         public static INRelativeSettingResolutionResult SuccessWithResolvedRelativeSetting(Intents.INRelativeSetting arg_resolvedRelativeSetting) =>
             ((delegate* unmanaged<nint, nint, Intents.INRelativeSetting, INRelativeSettingResolutionResult>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SuccessWithResolvedRelativeSetting.Value, Native.Library, "successWithResolvedRelativeSetting:"u8), arg_resolvedRelativeSetting);
-        private static class Cache_SuccessWithResolvedValue { internal static nint Value; }
-        public static INRelativeSettingResolutionResult SuccessWithResolvedValue(Intents.INRelativeSetting arg_resolvedValue) =>
-            ((delegate* unmanaged<nint, nint, Intents.INRelativeSetting, INRelativeSettingResolutionResult>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SuccessWithResolvedValue.Value, Native.Library, "successWithResolvedValue:"u8), arg_resolvedValue);
         private static class Cache_ConfirmationRequiredWithRelativeSettingToConfirm { internal static nint Value; }
         public static INRelativeSettingResolutionResult ConfirmationRequiredWithRelativeSettingToConfirm(Intents.INRelativeSetting arg_relativeSettingToConfirm) =>
             ((delegate* unmanaged<nint, nint, Intents.INRelativeSetting, INRelativeSettingResolutionResult>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ConfirmationRequiredWithRelativeSettingToConfirm.Value, Native.Library, "confirmationRequiredWithRelativeSettingToConfirm:"u8), arg_relativeSettingToConfirm);
-        private static class Cache_ConfirmationRequiredWithValueToConfirm { internal static nint Value; }
-        public static INRelativeSettingResolutionResult ConfirmationRequiredWithValueToConfirm(Intents.INRelativeSetting arg_valueToConfirm) =>
-            ((delegate* unmanaged<nint, nint, Intents.INRelativeSetting, INRelativeSettingResolutionResult>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ConfirmationRequiredWithValueToConfirm.Value, Native.Library, "confirmationRequiredWithValueToConfirm:"u8), arg_valueToConfirm);
     }
     public readonly partial struct INTemperatureResolutionResult(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1815,15 +1751,9 @@ public static unsafe partial class Intents
         private static class Cache_SuccessWithResolvedCarSeat { internal static nint Value; }
         public static INCarSeatResolutionResult SuccessWithResolvedCarSeat(Intents.INCarSeat arg_resolvedCarSeat) =>
             ((delegate* unmanaged<nint, nint, Intents.INCarSeat, INCarSeatResolutionResult>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SuccessWithResolvedCarSeat.Value, Native.Library, "successWithResolvedCarSeat:"u8), arg_resolvedCarSeat);
-        private static class Cache_SuccessWithResolvedValue { internal static nint Value; }
-        public static INCarSeatResolutionResult SuccessWithResolvedValue(Intents.INCarSeat arg_resolvedValue) =>
-            ((delegate* unmanaged<nint, nint, Intents.INCarSeat, INCarSeatResolutionResult>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SuccessWithResolvedValue.Value, Native.Library, "successWithResolvedValue:"u8), arg_resolvedValue);
         private static class Cache_ConfirmationRequiredWithCarSeatToConfirm { internal static nint Value; }
         public static INCarSeatResolutionResult ConfirmationRequiredWithCarSeatToConfirm(Intents.INCarSeat arg_carSeatToConfirm) =>
             ((delegate* unmanaged<nint, nint, Intents.INCarSeat, INCarSeatResolutionResult>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ConfirmationRequiredWithCarSeatToConfirm.Value, Native.Library, "confirmationRequiredWithCarSeatToConfirm:"u8), arg_carSeatToConfirm);
-        private static class Cache_ConfirmationRequiredWithValueToConfirm { internal static nint Value; }
-        public static INCarSeatResolutionResult ConfirmationRequiredWithValueToConfirm(Intents.INCarSeat arg_valueToConfirm) =>
-            ((delegate* unmanaged<nint, nint, Intents.INCarSeat, INCarSeatResolutionResult>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ConfirmationRequiredWithValueToConfirm.Value, Native.Library, "confirmationRequiredWithValueToConfirm:"u8), arg_valueToConfirm);
     }
     public readonly partial struct INSetDefrosterSettingsInCarIntent(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1858,15 +1788,23 @@ public static unsafe partial class Intents
         public void HandleSetDefrosterSettingsInCarCompletion(Intents.INSetDefrosterSettingsInCarIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSetDefrosterSettingsInCarIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HandleSetDefrosterSettingsInCarCompletion.Value, Native.Library, "handleSetDefrosterSettingsInCar:completion:"u8), arg_intent, arg_completion);
         private static class Cache_ConfirmSetDefrosterSettingsInCarCompletion { internal static nint Value; }
+        public bool CanInvoke_ConfirmSetDefrosterSettingsInCarCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ConfirmSetDefrosterSettingsInCarCompletion.Value, Native.Library, "confirmSetDefrosterSettingsInCar:completion:"u8)));
         public void ConfirmSetDefrosterSettingsInCarCompletion(Intents.INSetDefrosterSettingsInCarIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSetDefrosterSettingsInCarIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConfirmSetDefrosterSettingsInCarCompletion.Value, Native.Library, "confirmSetDefrosterSettingsInCar:completion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveEnableForSetDefrosterSettingsInCarWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveEnableForSetDefrosterSettingsInCarWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveEnableForSetDefrosterSettingsInCarWithCompletion.Value, Native.Library, "resolveEnableForSetDefrosterSettingsInCar:withCompletion:"u8)));
         public void ResolveEnableForSetDefrosterSettingsInCarWithCompletion(Intents.INSetDefrosterSettingsInCarIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSetDefrosterSettingsInCarIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveEnableForSetDefrosterSettingsInCarWithCompletion.Value, Native.Library, "resolveEnableForSetDefrosterSettingsInCar:withCompletion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveDefrosterForSetDefrosterSettingsInCarWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveDefrosterForSetDefrosterSettingsInCarWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveDefrosterForSetDefrosterSettingsInCarWithCompletion.Value, Native.Library, "resolveDefrosterForSetDefrosterSettingsInCar:withCompletion:"u8)));
         public void ResolveDefrosterForSetDefrosterSettingsInCarWithCompletion(Intents.INSetDefrosterSettingsInCarIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSetDefrosterSettingsInCarIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveDefrosterForSetDefrosterSettingsInCarWithCompletion.Value, Native.Library, "resolveDefrosterForSetDefrosterSettingsInCar:withCompletion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveCarNameForSetDefrosterSettingsInCarWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveCarNameForSetDefrosterSettingsInCarWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveCarNameForSetDefrosterSettingsInCarWithCompletion.Value, Native.Library, "resolveCarNameForSetDefrosterSettingsInCar:withCompletion:"u8)));
         public void ResolveCarNameForSetDefrosterSettingsInCarWithCompletion(Intents.INSetDefrosterSettingsInCarIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSetDefrosterSettingsInCarIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveCarNameForSetDefrosterSettingsInCarWithCompletion.Value, Native.Library, "resolveCarNameForSetDefrosterSettingsInCar:withCompletion:"u8), arg_intent, arg_completion);
     }
@@ -1877,9 +1815,6 @@ public static unsafe partial class Intents
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INSetDefrosterSettingsInCarIntentResponse"u8);
         public Intents.INIntentResponse AsINIntentResponse => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public ObjCRuntime.ObjCObject Init() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithCodeUserActivity { internal static nint Value; }
         public INSetDefrosterSettingsInCarIntentResponse InitWithCodeUserActivity(Intents.INSetDefrosterSettingsInCarIntentResponseCode arg_code, Foundation.NSUserActivity arg_userActivity) =>
             ((delegate* unmanaged<nint, nint, Intents.INSetDefrosterSettingsInCarIntentResponseCode, Foundation.NSUserActivity, INSetDefrosterSettingsInCarIntentResponse>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCodeUserActivity.Value, Native.Library, "initWithCode:userActivity:"u8), arg_code, arg_userActivity);
@@ -1897,15 +1832,9 @@ public static unsafe partial class Intents
         private static class Cache_SuccessWithResolvedCarDefroster { internal static nint Value; }
         public static INCarDefrosterResolutionResult SuccessWithResolvedCarDefroster(Intents.INCarDefroster arg_resolvedCarDefroster) =>
             ((delegate* unmanaged<nint, nint, Intents.INCarDefroster, INCarDefrosterResolutionResult>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SuccessWithResolvedCarDefroster.Value, Native.Library, "successWithResolvedCarDefroster:"u8), arg_resolvedCarDefroster);
-        private static class Cache_SuccessWithResolvedValue { internal static nint Value; }
-        public static INCarDefrosterResolutionResult SuccessWithResolvedValue(Intents.INCarDefroster arg_resolvedValue) =>
-            ((delegate* unmanaged<nint, nint, Intents.INCarDefroster, INCarDefrosterResolutionResult>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SuccessWithResolvedValue.Value, Native.Library, "successWithResolvedValue:"u8), arg_resolvedValue);
         private static class Cache_ConfirmationRequiredWithCarDefrosterToConfirm { internal static nint Value; }
         public static INCarDefrosterResolutionResult ConfirmationRequiredWithCarDefrosterToConfirm(Intents.INCarDefroster arg_carDefrosterToConfirm) =>
             ((delegate* unmanaged<nint, nint, Intents.INCarDefroster, INCarDefrosterResolutionResult>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ConfirmationRequiredWithCarDefrosterToConfirm.Value, Native.Library, "confirmationRequiredWithCarDefrosterToConfirm:"u8), arg_carDefrosterToConfirm);
-        private static class Cache_ConfirmationRequiredWithValueToConfirm { internal static nint Value; }
-        public static INCarDefrosterResolutionResult ConfirmationRequiredWithValueToConfirm(Intents.INCarDefroster arg_valueToConfirm) =>
-            ((delegate* unmanaged<nint, nint, Intents.INCarDefroster, INCarDefrosterResolutionResult>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ConfirmationRequiredWithValueToConfirm.Value, Native.Library, "confirmationRequiredWithValueToConfirm:"u8), arg_valueToConfirm);
     }
     public readonly partial struct INSetProfileInCarIntent(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1949,18 +1878,28 @@ public static unsafe partial class Intents
         public void HandleSetProfileInCarCompletion(Intents.INSetProfileInCarIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSetProfileInCarIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HandleSetProfileInCarCompletion.Value, Native.Library, "handleSetProfileInCar:completion:"u8), arg_intent, arg_completion);
         private static class Cache_ConfirmSetProfileInCarCompletion { internal static nint Value; }
+        public bool CanInvoke_ConfirmSetProfileInCarCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ConfirmSetProfileInCarCompletion.Value, Native.Library, "confirmSetProfileInCar:completion:"u8)));
         public void ConfirmSetProfileInCarCompletion(Intents.INSetProfileInCarIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSetProfileInCarIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConfirmSetProfileInCarCompletion.Value, Native.Library, "confirmSetProfileInCar:completion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveProfileNumberForSetProfileInCarWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveProfileNumberForSetProfileInCarWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveProfileNumberForSetProfileInCarWithCompletion.Value, Native.Library, "resolveProfileNumberForSetProfileInCar:withCompletion:"u8)));
         public void ResolveProfileNumberForSetProfileInCarWithCompletion(Intents.INSetProfileInCarIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSetProfileInCarIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveProfileNumberForSetProfileInCarWithCompletion.Value, Native.Library, "resolveProfileNumberForSetProfileInCar:withCompletion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveProfileNameForSetProfileInCarWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveProfileNameForSetProfileInCarWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveProfileNameForSetProfileInCarWithCompletion.Value, Native.Library, "resolveProfileNameForSetProfileInCar:withCompletion:"u8)));
         public void ResolveProfileNameForSetProfileInCarWithCompletion(Intents.INSetProfileInCarIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSetProfileInCarIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveProfileNameForSetProfileInCarWithCompletion.Value, Native.Library, "resolveProfileNameForSetProfileInCar:withCompletion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveCarNameForSetProfileInCarWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveCarNameForSetProfileInCarWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveCarNameForSetProfileInCarWithCompletion.Value, Native.Library, "resolveCarNameForSetProfileInCar:withCompletion:"u8)));
         public void ResolveCarNameForSetProfileInCarWithCompletion(Intents.INSetProfileInCarIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSetProfileInCarIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveCarNameForSetProfileInCarWithCompletion.Value, Native.Library, "resolveCarNameForSetProfileInCar:withCompletion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveDefaultProfileForSetProfileInCarWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveDefaultProfileForSetProfileInCarWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveDefaultProfileForSetProfileInCarWithCompletion.Value, Native.Library, "resolveDefaultProfileForSetProfileInCar:withCompletion:"u8)));
         public void ResolveDefaultProfileForSetProfileInCarWithCompletion(Intents.INSetProfileInCarIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSetProfileInCarIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveDefaultProfileForSetProfileInCarWithCompletion.Value, Native.Library, "resolveDefaultProfileForSetProfileInCar:withCompletion:"u8), arg_intent, arg_completion);
     }
@@ -1971,9 +1910,6 @@ public static unsafe partial class Intents
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INSetProfileInCarIntentResponse"u8);
         public Intents.INIntentResponse AsINIntentResponse => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public ObjCRuntime.ObjCObject Init() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithCodeUserActivity { internal static nint Value; }
         public INSetProfileInCarIntentResponse InitWithCodeUserActivity(Intents.INSetProfileInCarIntentResponseCode arg_code, Foundation.NSUserActivity arg_userActivity) =>
             ((delegate* unmanaged<nint, nint, Intents.INSetProfileInCarIntentResponseCode, Foundation.NSUserActivity, INSetProfileInCarIntentResponse>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCodeUserActivity.Value, Native.Library, "initWithCode:userActivity:"u8), arg_code, arg_userActivity);
@@ -2026,27 +1962,43 @@ public static unsafe partial class Intents
         public void HandleSetSeatSettingsInCarCompletion(Intents.INSetSeatSettingsInCarIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSetSeatSettingsInCarIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HandleSetSeatSettingsInCarCompletion.Value, Native.Library, "handleSetSeatSettingsInCar:completion:"u8), arg_intent, arg_completion);
         private static class Cache_ConfirmSetSeatSettingsInCarCompletion { internal static nint Value; }
+        public bool CanInvoke_ConfirmSetSeatSettingsInCarCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ConfirmSetSeatSettingsInCarCompletion.Value, Native.Library, "confirmSetSeatSettingsInCar:completion:"u8)));
         public void ConfirmSetSeatSettingsInCarCompletion(Intents.INSetSeatSettingsInCarIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSetSeatSettingsInCarIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConfirmSetSeatSettingsInCarCompletion.Value, Native.Library, "confirmSetSeatSettingsInCar:completion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveEnableHeatingForSetSeatSettingsInCarWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveEnableHeatingForSetSeatSettingsInCarWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveEnableHeatingForSetSeatSettingsInCarWithCompletion.Value, Native.Library, "resolveEnableHeatingForSetSeatSettingsInCar:withCompletion:"u8)));
         public void ResolveEnableHeatingForSetSeatSettingsInCarWithCompletion(Intents.INSetSeatSettingsInCarIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSetSeatSettingsInCarIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveEnableHeatingForSetSeatSettingsInCarWithCompletion.Value, Native.Library, "resolveEnableHeatingForSetSeatSettingsInCar:withCompletion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveEnableCoolingForSetSeatSettingsInCarWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveEnableCoolingForSetSeatSettingsInCarWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveEnableCoolingForSetSeatSettingsInCarWithCompletion.Value, Native.Library, "resolveEnableCoolingForSetSeatSettingsInCar:withCompletion:"u8)));
         public void ResolveEnableCoolingForSetSeatSettingsInCarWithCompletion(Intents.INSetSeatSettingsInCarIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSetSeatSettingsInCarIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveEnableCoolingForSetSeatSettingsInCarWithCompletion.Value, Native.Library, "resolveEnableCoolingForSetSeatSettingsInCar:withCompletion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveEnableMassageForSetSeatSettingsInCarWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveEnableMassageForSetSeatSettingsInCarWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveEnableMassageForSetSeatSettingsInCarWithCompletion.Value, Native.Library, "resolveEnableMassageForSetSeatSettingsInCar:withCompletion:"u8)));
         public void ResolveEnableMassageForSetSeatSettingsInCarWithCompletion(Intents.INSetSeatSettingsInCarIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSetSeatSettingsInCarIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveEnableMassageForSetSeatSettingsInCarWithCompletion.Value, Native.Library, "resolveEnableMassageForSetSeatSettingsInCar:withCompletion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveSeatForSetSeatSettingsInCarWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveSeatForSetSeatSettingsInCarWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveSeatForSetSeatSettingsInCarWithCompletion.Value, Native.Library, "resolveSeatForSetSeatSettingsInCar:withCompletion:"u8)));
         public void ResolveSeatForSetSeatSettingsInCarWithCompletion(Intents.INSetSeatSettingsInCarIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSetSeatSettingsInCarIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveSeatForSetSeatSettingsInCarWithCompletion.Value, Native.Library, "resolveSeatForSetSeatSettingsInCar:withCompletion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveLevelForSetSeatSettingsInCarWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveLevelForSetSeatSettingsInCarWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveLevelForSetSeatSettingsInCarWithCompletion.Value, Native.Library, "resolveLevelForSetSeatSettingsInCar:withCompletion:"u8)));
         public void ResolveLevelForSetSeatSettingsInCarWithCompletion(Intents.INSetSeatSettingsInCarIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSetSeatSettingsInCarIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveLevelForSetSeatSettingsInCarWithCompletion.Value, Native.Library, "resolveLevelForSetSeatSettingsInCar:withCompletion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveRelativeLevelSettingForSetSeatSettingsInCarWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveRelativeLevelSettingForSetSeatSettingsInCarWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveRelativeLevelSettingForSetSeatSettingsInCarWithCompletion.Value, Native.Library, "resolveRelativeLevelSettingForSetSeatSettingsInCar:withCompletion:"u8)));
         public void ResolveRelativeLevelSettingForSetSeatSettingsInCarWithCompletion(Intents.INSetSeatSettingsInCarIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSetSeatSettingsInCarIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveRelativeLevelSettingForSetSeatSettingsInCarWithCompletion.Value, Native.Library, "resolveRelativeLevelSettingForSetSeatSettingsInCar:withCompletion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveCarNameForSetSeatSettingsInCarWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveCarNameForSetSeatSettingsInCarWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveCarNameForSetSeatSettingsInCarWithCompletion.Value, Native.Library, "resolveCarNameForSetSeatSettingsInCar:withCompletion:"u8)));
         public void ResolveCarNameForSetSeatSettingsInCarWithCompletion(Intents.INSetSeatSettingsInCarIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSetSeatSettingsInCarIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveCarNameForSetSeatSettingsInCarWithCompletion.Value, Native.Library, "resolveCarNameForSetSeatSettingsInCar:withCompletion:"u8), arg_intent, arg_completion);
     }
@@ -2057,9 +2009,6 @@ public static unsafe partial class Intents
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INSetSeatSettingsInCarIntentResponse"u8);
         public Intents.INIntentResponse AsINIntentResponse => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public ObjCRuntime.ObjCObject Init() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithCodeUserActivity { internal static nint Value; }
         public INSetSeatSettingsInCarIntentResponse InitWithCodeUserActivity(Intents.INSetSeatSettingsInCarIntentResponseCode arg_code, Foundation.NSUserActivity arg_userActivity) =>
             ((delegate* unmanaged<nint, nint, Intents.INSetSeatSettingsInCarIntentResponseCode, Foundation.NSUserActivity, INSetSeatSettingsInCarIntentResponse>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCodeUserActivity.Value, Native.Library, "initWithCode:userActivity:"u8), arg_code, arg_userActivity);
@@ -2091,9 +2040,13 @@ public static unsafe partial class Intents
         public void HandleCancelWorkoutCompletion(Intents.INCancelWorkoutIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INCancelWorkoutIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HandleCancelWorkoutCompletion.Value, Native.Library, "handleCancelWorkout:completion:"u8), arg_intent, arg_completion);
         private static class Cache_ConfirmCancelWorkoutCompletion { internal static nint Value; }
+        public bool CanInvoke_ConfirmCancelWorkoutCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ConfirmCancelWorkoutCompletion.Value, Native.Library, "confirmCancelWorkout:completion:"u8)));
         public void ConfirmCancelWorkoutCompletion(Intents.INCancelWorkoutIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INCancelWorkoutIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConfirmCancelWorkoutCompletion.Value, Native.Library, "confirmCancelWorkout:completion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveWorkoutNameForCancelWorkoutWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveWorkoutNameForCancelWorkoutWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveWorkoutNameForCancelWorkoutWithCompletion.Value, Native.Library, "resolveWorkoutNameForCancelWorkout:withCompletion:"u8)));
         public void ResolveWorkoutNameForCancelWorkoutWithCompletion(Intents.INCancelWorkoutIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INCancelWorkoutIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveWorkoutNameForCancelWorkoutWithCompletion.Value, Native.Library, "resolveWorkoutNameForCancelWorkout:withCompletion:"u8), arg_intent, arg_completion);
     }
@@ -2104,9 +2057,6 @@ public static unsafe partial class Intents
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INCancelWorkoutIntentResponse"u8);
         public Intents.INIntentResponse AsINIntentResponse => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public ObjCRuntime.ObjCObject Init() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithCodeUserActivity { internal static nint Value; }
         public INCancelWorkoutIntentResponse InitWithCodeUserActivity(Intents.INCancelWorkoutIntentResponseCode arg_code, Foundation.NSUserActivity arg_userActivity) =>
             ((delegate* unmanaged<nint, nint, Intents.INCancelWorkoutIntentResponseCode, Foundation.NSUserActivity, INCancelWorkoutIntentResponse>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCodeUserActivity.Value, Native.Library, "initWithCode:userActivity:"u8), arg_code, arg_userActivity);
@@ -2138,9 +2088,13 @@ public static unsafe partial class Intents
         public void HandleEndWorkoutCompletion(Intents.INEndWorkoutIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INEndWorkoutIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HandleEndWorkoutCompletion.Value, Native.Library, "handleEndWorkout:completion:"u8), arg_intent, arg_completion);
         private static class Cache_ConfirmEndWorkoutCompletion { internal static nint Value; }
+        public bool CanInvoke_ConfirmEndWorkoutCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ConfirmEndWorkoutCompletion.Value, Native.Library, "confirmEndWorkout:completion:"u8)));
         public void ConfirmEndWorkoutCompletion(Intents.INEndWorkoutIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INEndWorkoutIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConfirmEndWorkoutCompletion.Value, Native.Library, "confirmEndWorkout:completion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveWorkoutNameForEndWorkoutWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveWorkoutNameForEndWorkoutWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveWorkoutNameForEndWorkoutWithCompletion.Value, Native.Library, "resolveWorkoutNameForEndWorkout:withCompletion:"u8)));
         public void ResolveWorkoutNameForEndWorkoutWithCompletion(Intents.INEndWorkoutIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INEndWorkoutIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveWorkoutNameForEndWorkoutWithCompletion.Value, Native.Library, "resolveWorkoutNameForEndWorkout:withCompletion:"u8), arg_intent, arg_completion);
     }
@@ -2151,9 +2105,6 @@ public static unsafe partial class Intents
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INEndWorkoutIntentResponse"u8);
         public Intents.INIntentResponse AsINIntentResponse => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public ObjCRuntime.ObjCObject Init() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithCodeUserActivity { internal static nint Value; }
         public INEndWorkoutIntentResponse InitWithCodeUserActivity(Intents.INEndWorkoutIntentResponseCode arg_code, Foundation.NSUserActivity arg_userActivity) =>
             ((delegate* unmanaged<nint, nint, Intents.INEndWorkoutIntentResponseCode, Foundation.NSUserActivity, INEndWorkoutIntentResponse>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCodeUserActivity.Value, Native.Library, "initWithCode:userActivity:"u8), arg_code, arg_userActivity);
@@ -2185,9 +2136,13 @@ public static unsafe partial class Intents
         public void HandlePauseWorkoutCompletion(Intents.INPauseWorkoutIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INPauseWorkoutIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HandlePauseWorkoutCompletion.Value, Native.Library, "handlePauseWorkout:completion:"u8), arg_intent, arg_completion);
         private static class Cache_ConfirmPauseWorkoutCompletion { internal static nint Value; }
+        public bool CanInvoke_ConfirmPauseWorkoutCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ConfirmPauseWorkoutCompletion.Value, Native.Library, "confirmPauseWorkout:completion:"u8)));
         public void ConfirmPauseWorkoutCompletion(Intents.INPauseWorkoutIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INPauseWorkoutIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConfirmPauseWorkoutCompletion.Value, Native.Library, "confirmPauseWorkout:completion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveWorkoutNameForPauseWorkoutWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveWorkoutNameForPauseWorkoutWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveWorkoutNameForPauseWorkoutWithCompletion.Value, Native.Library, "resolveWorkoutNameForPauseWorkout:withCompletion:"u8)));
         public void ResolveWorkoutNameForPauseWorkoutWithCompletion(Intents.INPauseWorkoutIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INPauseWorkoutIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveWorkoutNameForPauseWorkoutWithCompletion.Value, Native.Library, "resolveWorkoutNameForPauseWorkout:withCompletion:"u8), arg_intent, arg_completion);
     }
@@ -2198,9 +2153,6 @@ public static unsafe partial class Intents
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INPauseWorkoutIntentResponse"u8);
         public Intents.INIntentResponse AsINIntentResponse => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public ObjCRuntime.ObjCObject Init() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithCodeUserActivity { internal static nint Value; }
         public INPauseWorkoutIntentResponse InitWithCodeUserActivity(Intents.INPauseWorkoutIntentResponseCode arg_code, Foundation.NSUserActivity arg_userActivity) =>
             ((delegate* unmanaged<nint, nint, Intents.INPauseWorkoutIntentResponseCode, Foundation.NSUserActivity, INPauseWorkoutIntentResponse>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCodeUserActivity.Value, Native.Library, "initWithCode:userActivity:"u8), arg_code, arg_userActivity);
@@ -2232,9 +2184,13 @@ public static unsafe partial class Intents
         public void HandleResumeWorkoutCompletion(Intents.INResumeWorkoutIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INResumeWorkoutIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HandleResumeWorkoutCompletion.Value, Native.Library, "handleResumeWorkout:completion:"u8), arg_intent, arg_completion);
         private static class Cache_ConfirmResumeWorkoutCompletion { internal static nint Value; }
+        public bool CanInvoke_ConfirmResumeWorkoutCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ConfirmResumeWorkoutCompletion.Value, Native.Library, "confirmResumeWorkout:completion:"u8)));
         public void ConfirmResumeWorkoutCompletion(Intents.INResumeWorkoutIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INResumeWorkoutIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConfirmResumeWorkoutCompletion.Value, Native.Library, "confirmResumeWorkout:completion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveWorkoutNameForResumeWorkoutWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveWorkoutNameForResumeWorkoutWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveWorkoutNameForResumeWorkoutWithCompletion.Value, Native.Library, "resolveWorkoutNameForResumeWorkout:withCompletion:"u8)));
         public void ResolveWorkoutNameForResumeWorkoutWithCompletion(Intents.INResumeWorkoutIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INResumeWorkoutIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveWorkoutNameForResumeWorkoutWithCompletion.Value, Native.Library, "resolveWorkoutNameForResumeWorkout:withCompletion:"u8), arg_intent, arg_completion);
     }
@@ -2245,9 +2201,6 @@ public static unsafe partial class Intents
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INResumeWorkoutIntentResponse"u8);
         public Intents.INIntentResponse AsINIntentResponse => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public ObjCRuntime.ObjCObject Init() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithCodeUserActivity { internal static nint Value; }
         public INResumeWorkoutIntentResponse InitWithCodeUserActivity(Intents.INResumeWorkoutIntentResponseCode arg_code, Foundation.NSUserActivity arg_userActivity) =>
             ((delegate* unmanaged<nint, nint, Intents.INResumeWorkoutIntentResponseCode, Foundation.NSUserActivity, INResumeWorkoutIntentResponse>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCodeUserActivity.Value, Native.Library, "initWithCode:userActivity:"u8), arg_code, arg_userActivity);
@@ -2291,21 +2244,33 @@ public static unsafe partial class Intents
         public void HandleStartWorkoutCompletion(Intents.INStartWorkoutIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INStartWorkoutIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HandleStartWorkoutCompletion.Value, Native.Library, "handleStartWorkout:completion:"u8), arg_intent, arg_completion);
         private static class Cache_ConfirmStartWorkoutCompletion { internal static nint Value; }
+        public bool CanInvoke_ConfirmStartWorkoutCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ConfirmStartWorkoutCompletion.Value, Native.Library, "confirmStartWorkout:completion:"u8)));
         public void ConfirmStartWorkoutCompletion(Intents.INStartWorkoutIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INStartWorkoutIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConfirmStartWorkoutCompletion.Value, Native.Library, "confirmStartWorkout:completion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveWorkoutNameForStartWorkoutWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveWorkoutNameForStartWorkoutWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveWorkoutNameForStartWorkoutWithCompletion.Value, Native.Library, "resolveWorkoutNameForStartWorkout:withCompletion:"u8)));
         public void ResolveWorkoutNameForStartWorkoutWithCompletion(Intents.INStartWorkoutIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INStartWorkoutIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveWorkoutNameForStartWorkoutWithCompletion.Value, Native.Library, "resolveWorkoutNameForStartWorkout:withCompletion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveGoalValueForStartWorkoutWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveGoalValueForStartWorkoutWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveGoalValueForStartWorkoutWithCompletion.Value, Native.Library, "resolveGoalValueForStartWorkout:withCompletion:"u8)));
         public void ResolveGoalValueForStartWorkoutWithCompletion(Intents.INStartWorkoutIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INStartWorkoutIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveGoalValueForStartWorkoutWithCompletion.Value, Native.Library, "resolveGoalValueForStartWorkout:withCompletion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveWorkoutGoalUnitTypeForStartWorkoutWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveWorkoutGoalUnitTypeForStartWorkoutWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveWorkoutGoalUnitTypeForStartWorkoutWithCompletion.Value, Native.Library, "resolveWorkoutGoalUnitTypeForStartWorkout:withCompletion:"u8)));
         public void ResolveWorkoutGoalUnitTypeForStartWorkoutWithCompletion(Intents.INStartWorkoutIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INStartWorkoutIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveWorkoutGoalUnitTypeForStartWorkoutWithCompletion.Value, Native.Library, "resolveWorkoutGoalUnitTypeForStartWorkout:withCompletion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveWorkoutLocationTypeForStartWorkoutWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveWorkoutLocationTypeForStartWorkoutWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveWorkoutLocationTypeForStartWorkoutWithCompletion.Value, Native.Library, "resolveWorkoutLocationTypeForStartWorkout:withCompletion:"u8)));
         public void ResolveWorkoutLocationTypeForStartWorkoutWithCompletion(Intents.INStartWorkoutIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INStartWorkoutIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveWorkoutLocationTypeForStartWorkoutWithCompletion.Value, Native.Library, "resolveWorkoutLocationTypeForStartWorkout:withCompletion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveIsOpenEndedForStartWorkoutWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveIsOpenEndedForStartWorkoutWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveIsOpenEndedForStartWorkoutWithCompletion.Value, Native.Library, "resolveIsOpenEndedForStartWorkout:withCompletion:"u8)));
         public void ResolveIsOpenEndedForStartWorkoutWithCompletion(Intents.INStartWorkoutIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INStartWorkoutIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveIsOpenEndedForStartWorkoutWithCompletion.Value, Native.Library, "resolveIsOpenEndedForStartWorkout:withCompletion:"u8), arg_intent, arg_completion);
     }
@@ -2316,9 +2281,6 @@ public static unsafe partial class Intents
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INStartWorkoutIntentResponse"u8);
         public Intents.INIntentResponse AsINIntentResponse => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public ObjCRuntime.ObjCObject Init() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithCodeUserActivity { internal static nint Value; }
         public INStartWorkoutIntentResponse InitWithCodeUserActivity(Intents.INStartWorkoutIntentResponseCode arg_code, Foundation.NSUserActivity arg_userActivity) =>
             ((delegate* unmanaged<nint, nint, Intents.INStartWorkoutIntentResponseCode, Foundation.NSUserActivity, INStartWorkoutIntentResponse>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCodeUserActivity.Value, Native.Library, "initWithCode:userActivity:"u8), arg_code, arg_userActivity);
@@ -2336,15 +2298,9 @@ public static unsafe partial class Intents
         private static class Cache_SuccessWithResolvedWorkoutGoalUnitType { internal static nint Value; }
         public static INWorkoutGoalUnitTypeResolutionResult SuccessWithResolvedWorkoutGoalUnitType(Intents.INWorkoutGoalUnitType arg_resolvedWorkoutGoalUnitType) =>
             ((delegate* unmanaged<nint, nint, Intents.INWorkoutGoalUnitType, INWorkoutGoalUnitTypeResolutionResult>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SuccessWithResolvedWorkoutGoalUnitType.Value, Native.Library, "successWithResolvedWorkoutGoalUnitType:"u8), arg_resolvedWorkoutGoalUnitType);
-        private static class Cache_SuccessWithResolvedValue { internal static nint Value; }
-        public static INWorkoutGoalUnitTypeResolutionResult SuccessWithResolvedValue(Intents.INWorkoutGoalUnitType arg_resolvedValue) =>
-            ((delegate* unmanaged<nint, nint, Intents.INWorkoutGoalUnitType, INWorkoutGoalUnitTypeResolutionResult>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SuccessWithResolvedValue.Value, Native.Library, "successWithResolvedValue:"u8), arg_resolvedValue);
         private static class Cache_ConfirmationRequiredWithWorkoutGoalUnitTypeToConfirm { internal static nint Value; }
         public static INWorkoutGoalUnitTypeResolutionResult ConfirmationRequiredWithWorkoutGoalUnitTypeToConfirm(Intents.INWorkoutGoalUnitType arg_workoutGoalUnitTypeToConfirm) =>
             ((delegate* unmanaged<nint, nint, Intents.INWorkoutGoalUnitType, INWorkoutGoalUnitTypeResolutionResult>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ConfirmationRequiredWithWorkoutGoalUnitTypeToConfirm.Value, Native.Library, "confirmationRequiredWithWorkoutGoalUnitTypeToConfirm:"u8), arg_workoutGoalUnitTypeToConfirm);
-        private static class Cache_ConfirmationRequiredWithValueToConfirm { internal static nint Value; }
-        public static INWorkoutGoalUnitTypeResolutionResult ConfirmationRequiredWithValueToConfirm(Intents.INWorkoutGoalUnitType arg_valueToConfirm) =>
-            ((delegate* unmanaged<nint, nint, Intents.INWorkoutGoalUnitType, INWorkoutGoalUnitTypeResolutionResult>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ConfirmationRequiredWithValueToConfirm.Value, Native.Library, "confirmationRequiredWithValueToConfirm:"u8), arg_valueToConfirm);
     }
     public readonly partial struct INWorkoutLocationTypeResolutionResult(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -2356,15 +2312,9 @@ public static unsafe partial class Intents
         private static class Cache_SuccessWithResolvedWorkoutLocationType { internal static nint Value; }
         public static INWorkoutLocationTypeResolutionResult SuccessWithResolvedWorkoutLocationType(Intents.INWorkoutLocationType arg_resolvedWorkoutLocationType) =>
             ((delegate* unmanaged<nint, nint, Intents.INWorkoutLocationType, INWorkoutLocationTypeResolutionResult>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SuccessWithResolvedWorkoutLocationType.Value, Native.Library, "successWithResolvedWorkoutLocationType:"u8), arg_resolvedWorkoutLocationType);
-        private static class Cache_SuccessWithResolvedValue { internal static nint Value; }
-        public static INWorkoutLocationTypeResolutionResult SuccessWithResolvedValue(Intents.INWorkoutLocationType arg_resolvedValue) =>
-            ((delegate* unmanaged<nint, nint, Intents.INWorkoutLocationType, INWorkoutLocationTypeResolutionResult>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SuccessWithResolvedValue.Value, Native.Library, "successWithResolvedValue:"u8), arg_resolvedValue);
         private static class Cache_ConfirmationRequiredWithWorkoutLocationTypeToConfirm { internal static nint Value; }
         public static INWorkoutLocationTypeResolutionResult ConfirmationRequiredWithWorkoutLocationTypeToConfirm(Intents.INWorkoutLocationType arg_workoutLocationTypeToConfirm) =>
             ((delegate* unmanaged<nint, nint, Intents.INWorkoutLocationType, INWorkoutLocationTypeResolutionResult>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ConfirmationRequiredWithWorkoutLocationTypeToConfirm.Value, Native.Library, "confirmationRequiredWithWorkoutLocationTypeToConfirm:"u8), arg_workoutLocationTypeToConfirm);
-        private static class Cache_ConfirmationRequiredWithValueToConfirm { internal static nint Value; }
-        public static INWorkoutLocationTypeResolutionResult ConfirmationRequiredWithValueToConfirm(Intents.INWorkoutLocationType arg_valueToConfirm) =>
-            ((delegate* unmanaged<nint, nint, Intents.INWorkoutLocationType, INWorkoutLocationTypeResolutionResult>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ConfirmationRequiredWithValueToConfirm.Value, Native.Library, "confirmationRequiredWithValueToConfirm:"u8), arg_valueToConfirm);
     }
     public readonly partial struct INShareFocusStatusIntent(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -2389,9 +2339,6 @@ public static unsafe partial class Intents
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public INFocusStatus Init() =>
-            ((delegate* unmanaged<nint, nint, INFocusStatus>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithIsFocused { internal static nint Value; }
         public INFocusStatus InitWithIsFocused(Foundation.NSNumber arg_isFocused) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSNumber, INFocusStatus>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithIsFocused.Value, Native.Library, "initWithIsFocused:"u8), arg_isFocused);
@@ -2409,6 +2356,8 @@ public static unsafe partial class Intents
         public void HandleShareFocusStatusCompletion(Intents.INShareFocusStatusIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INShareFocusStatusIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HandleShareFocusStatusCompletion.Value, Native.Library, "handleShareFocusStatus:completion:"u8), arg_intent, arg_completion);
         private static class Cache_ConfirmShareFocusStatusCompletion { internal static nint Value; }
+        public bool CanInvoke_ConfirmShareFocusStatusCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ConfirmShareFocusStatusCompletion.Value, Native.Library, "confirmShareFocusStatus:completion:"u8)));
         public void ConfirmShareFocusStatusCompletion(Intents.INShareFocusStatusIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INShareFocusStatusIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConfirmShareFocusStatusCompletion.Value, Native.Library, "confirmShareFocusStatus:completion:"u8), arg_intent, arg_completion);
     }
@@ -2419,9 +2368,6 @@ public static unsafe partial class Intents
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INShareFocusStatusIntentResponse"u8);
         public Intents.INIntentResponse AsINIntentResponse => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public ObjCRuntime.ObjCObject Init() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithCodeUserActivity { internal static nint Value; }
         public INShareFocusStatusIntentResponse InitWithCodeUserActivity(Intents.INShareFocusStatusIntentResponseCode arg_code, Foundation.NSUserActivity arg_userActivity) =>
             ((delegate* unmanaged<nint, nint, Intents.INShareFocusStatusIntentResponseCode, Foundation.NSUserActivity, INShareFocusStatusIntentResponse>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCodeUserActivity.Value, Native.Library, "initWithCode:userActivity:"u8), arg_code, arg_userActivity);
@@ -2458,9 +2404,6 @@ public static unsafe partial class Intents
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public INMediaItem Init() =>
-            ((delegate* unmanaged<nint, nint, INMediaItem>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithIdentifierTitleTypeArtworkArtist { internal static nint Value; }
         public INMediaItem InitWithIdentifierTitleTypeArtworkArtist(Foundation.NSString arg_identifier, Foundation.NSString arg_title, Intents.INMediaItemType arg_type, Intents.INImage arg_artwork, Foundation.NSString arg_artist) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSString, Intents.INMediaItemType, Intents.INImage, Foundation.NSString, INMediaItem>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithIdentifierTitleTypeArtworkArtist.Value, Native.Library, "initWithIdentifier:title:type:artwork:artist:"u8), arg_identifier, arg_title, arg_type, arg_artwork, arg_artist);
@@ -2492,9 +2435,6 @@ public static unsafe partial class Intents
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public INMediaSearch Init() =>
-            ((delegate* unmanaged<nint, nint, INMediaSearch>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithMediaTypeSortOrderMediaNameArtistNameAlbumNameGenreNamesMoodNamesReleaseDateReferenceMediaIdentifier { internal static nint Value; }
         public INMediaSearch InitWithMediaTypeSortOrderMediaNameArtistNameAlbumNameGenreNamesMoodNamesReleaseDateReferenceMediaIdentifier(Intents.INMediaItemType arg_mediaType, Intents.INMediaSortOrder arg_sortOrder, Foundation.NSString arg_mediaName, Foundation.NSString arg_artistName, Foundation.NSString arg_albumName, Foundation.NSArray arg_genreNames, Foundation.NSArray arg_moodNames, Intents.INDateComponentsRange arg_releaseDate, Intents.INMediaReference arg_reference, Foundation.NSString arg_mediaIdentifier) =>
             ((delegate* unmanaged<nint, nint, Intents.INMediaItemType, Intents.INMediaSortOrder, Foundation.NSString, Foundation.NSString, Foundation.NSString, Foundation.NSArray, Foundation.NSArray, Intents.INDateComponentsRange, Intents.INMediaReference, Foundation.NSString, INMediaSearch>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithMediaTypeSortOrderMediaNameArtistNameAlbumNameGenreNamesMoodNamesReleaseDateReferenceMediaIdentifier.Value, Native.Library, "initWithMediaType:sortOrder:mediaName:artistName:albumName:genreNames:moodNames:releaseDate:reference:mediaIdentifier:"u8), arg_mediaType, arg_sortOrder, arg_mediaName, arg_artistName, arg_albumName, arg_genreNames, arg_moodNames, arg_releaseDate, arg_reference, arg_mediaIdentifier);
@@ -2541,9 +2481,6 @@ public static unsafe partial class Intents
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public INMediaDestination Init() =>
-            ((delegate* unmanaged<nint, nint, INMediaDestination>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_LibraryDestination { internal static nint Value; }
         public static INMediaDestination LibraryDestination() =>
             ((delegate* unmanaged<nint, nint, INMediaDestination>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LibraryDestination.Value, Native.Library, "libraryDestination"u8));
@@ -2567,12 +2504,18 @@ public static unsafe partial class Intents
         public void HandleAddMediaCompletion(Intents.INAddMediaIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INAddMediaIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HandleAddMediaCompletion.Value, Native.Library, "handleAddMedia:completion:"u8), arg_intent, arg_completion);
         private static class Cache_ConfirmAddMediaCompletion { internal static nint Value; }
+        public bool CanInvoke_ConfirmAddMediaCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ConfirmAddMediaCompletion.Value, Native.Library, "confirmAddMedia:completion:"u8)));
         public void ConfirmAddMediaCompletion(Intents.INAddMediaIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INAddMediaIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConfirmAddMediaCompletion.Value, Native.Library, "confirmAddMedia:completion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveMediaItemsForAddMediaWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveMediaItemsForAddMediaWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveMediaItemsForAddMediaWithCompletion.Value, Native.Library, "resolveMediaItemsForAddMedia:withCompletion:"u8)));
         public void ResolveMediaItemsForAddMediaWithCompletion(Intents.INAddMediaIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INAddMediaIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveMediaItemsForAddMediaWithCompletion.Value, Native.Library, "resolveMediaItemsForAddMedia:withCompletion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveMediaDestinationForAddMediaWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveMediaDestinationForAddMediaWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveMediaDestinationForAddMediaWithCompletion.Value, Native.Library, "resolveMediaDestinationForAddMedia:withCompletion:"u8)));
         public void ResolveMediaDestinationForAddMediaWithCompletion(Intents.INAddMediaIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INAddMediaIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveMediaDestinationForAddMediaWithCompletion.Value, Native.Library, "resolveMediaDestinationForAddMedia:withCompletion:"u8), arg_intent, arg_completion);
     }
@@ -2583,9 +2526,6 @@ public static unsafe partial class Intents
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INAddMediaIntentResponse"u8);
         public Intents.INIntentResponse AsINIntentResponse => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public ObjCRuntime.ObjCObject Init() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithCodeUserActivity { internal static nint Value; }
         public INAddMediaIntentResponse InitWithCodeUserActivity(Intents.INAddMediaIntentResponseCode arg_code, Foundation.NSUserActivity arg_userActivity) =>
             ((delegate* unmanaged<nint, nint, Intents.INAddMediaIntentResponseCode, Foundation.NSUserActivity, INAddMediaIntentResponse>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCodeUserActivity.Value, Native.Library, "initWithCode:userActivity:"u8), arg_code, arg_userActivity);
@@ -2709,24 +2649,38 @@ public static unsafe partial class Intents
         public void HandlePlayMediaCompletion(Intents.INPlayMediaIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INPlayMediaIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HandlePlayMediaCompletion.Value, Native.Library, "handlePlayMedia:completion:"u8), arg_intent, arg_completion);
         private static class Cache_ConfirmPlayMediaCompletion { internal static nint Value; }
+        public bool CanInvoke_ConfirmPlayMediaCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ConfirmPlayMediaCompletion.Value, Native.Library, "confirmPlayMedia:completion:"u8)));
         public void ConfirmPlayMediaCompletion(Intents.INPlayMediaIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INPlayMediaIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConfirmPlayMediaCompletion.Value, Native.Library, "confirmPlayMedia:completion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveMediaItemsForPlayMediaWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveMediaItemsForPlayMediaWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveMediaItemsForPlayMediaWithCompletion.Value, Native.Library, "resolveMediaItemsForPlayMedia:withCompletion:"u8)));
         public void ResolveMediaItemsForPlayMediaWithCompletion(Intents.INPlayMediaIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INPlayMediaIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveMediaItemsForPlayMediaWithCompletion.Value, Native.Library, "resolveMediaItemsForPlayMedia:withCompletion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolvePlayShuffledForPlayMediaWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolvePlayShuffledForPlayMediaWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolvePlayShuffledForPlayMediaWithCompletion.Value, Native.Library, "resolvePlayShuffledForPlayMedia:withCompletion:"u8)));
         public void ResolvePlayShuffledForPlayMediaWithCompletion(Intents.INPlayMediaIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INPlayMediaIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolvePlayShuffledForPlayMediaWithCompletion.Value, Native.Library, "resolvePlayShuffledForPlayMedia:withCompletion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolvePlaybackRepeatModeForPlayMediaWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolvePlaybackRepeatModeForPlayMediaWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolvePlaybackRepeatModeForPlayMediaWithCompletion.Value, Native.Library, "resolvePlaybackRepeatModeForPlayMedia:withCompletion:"u8)));
         public void ResolvePlaybackRepeatModeForPlayMediaWithCompletion(Intents.INPlayMediaIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INPlayMediaIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolvePlaybackRepeatModeForPlayMediaWithCompletion.Value, Native.Library, "resolvePlaybackRepeatModeForPlayMedia:withCompletion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveResumePlaybackForPlayMediaWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveResumePlaybackForPlayMediaWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveResumePlaybackForPlayMediaWithCompletion.Value, Native.Library, "resolveResumePlaybackForPlayMedia:withCompletion:"u8)));
         public void ResolveResumePlaybackForPlayMediaWithCompletion(Intents.INPlayMediaIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INPlayMediaIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveResumePlaybackForPlayMediaWithCompletion.Value, Native.Library, "resolveResumePlaybackForPlayMedia:withCompletion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolvePlaybackQueueLocationForPlayMediaWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolvePlaybackQueueLocationForPlayMediaWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolvePlaybackQueueLocationForPlayMediaWithCompletion.Value, Native.Library, "resolvePlaybackQueueLocationForPlayMedia:withCompletion:"u8)));
         public void ResolvePlaybackQueueLocationForPlayMediaWithCompletion(Intents.INPlayMediaIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INPlayMediaIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolvePlaybackQueueLocationForPlayMediaWithCompletion.Value, Native.Library, "resolvePlaybackQueueLocationForPlayMedia:withCompletion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolvePlaybackSpeedForPlayMediaWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolvePlaybackSpeedForPlayMediaWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolvePlaybackSpeedForPlayMediaWithCompletion.Value, Native.Library, "resolvePlaybackSpeedForPlayMedia:withCompletion:"u8)));
         public void ResolvePlaybackSpeedForPlayMediaWithCompletion(Intents.INPlayMediaIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INPlayMediaIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolvePlaybackSpeedForPlayMediaWithCompletion.Value, Native.Library, "resolvePlaybackSpeedForPlayMedia:withCompletion:"u8), arg_intent, arg_completion);
     }
@@ -2737,9 +2691,6 @@ public static unsafe partial class Intents
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INPlayMediaIntentResponse"u8);
         public Intents.INIntentResponse AsINIntentResponse => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public ObjCRuntime.ObjCObject Init() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithCodeUserActivity { internal static nint Value; }
         public INPlayMediaIntentResponse InitWithCodeUserActivity(Intents.INPlayMediaIntentResponseCode arg_code, Foundation.NSUserActivity arg_userActivity) =>
             ((delegate* unmanaged<nint, nint, Intents.INPlayMediaIntentResponseCode, Foundation.NSUserActivity, INPlayMediaIntentResponse>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCodeUserActivity.Value, Native.Library, "initWithCode:userActivity:"u8), arg_code, arg_userActivity);
@@ -2839,9 +2790,13 @@ public static unsafe partial class Intents
         public void HandleSearchForMediaCompletion(Intents.INSearchForMediaIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSearchForMediaIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HandleSearchForMediaCompletion.Value, Native.Library, "handleSearchForMedia:completion:"u8), arg_intent, arg_completion);
         private static class Cache_ConfirmSearchForMediaCompletion { internal static nint Value; }
+        public bool CanInvoke_ConfirmSearchForMediaCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ConfirmSearchForMediaCompletion.Value, Native.Library, "confirmSearchForMedia:completion:"u8)));
         public void ConfirmSearchForMediaCompletion(Intents.INSearchForMediaIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSearchForMediaIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConfirmSearchForMediaCompletion.Value, Native.Library, "confirmSearchForMedia:completion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveMediaItemsForSearchForMediaWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveMediaItemsForSearchForMediaWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveMediaItemsForSearchForMediaWithCompletion.Value, Native.Library, "resolveMediaItemsForSearchForMedia:withCompletion:"u8)));
         public void ResolveMediaItemsForSearchForMediaWithCompletion(Intents.INSearchForMediaIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSearchForMediaIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveMediaItemsForSearchForMediaWithCompletion.Value, Native.Library, "resolveMediaItemsForSearchForMedia:withCompletion:"u8), arg_intent, arg_completion);
     }
@@ -2852,9 +2807,6 @@ public static unsafe partial class Intents
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INSearchForMediaIntentResponse"u8);
         public Intents.INIntentResponse AsINIntentResponse => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public ObjCRuntime.ObjCObject Init() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithCodeUserActivity { internal static nint Value; }
         public INSearchForMediaIntentResponse InitWithCodeUserActivity(Intents.INSearchForMediaIntentResponseCode arg_code, Foundation.NSUserActivity arg_userActivity) =>
             ((delegate* unmanaged<nint, nint, Intents.INSearchForMediaIntentResponseCode, Foundation.NSUserActivity, INSearchForMediaIntentResponse>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCodeUserActivity.Value, Native.Library, "initWithCode:userActivity:"u8), arg_code, arg_userActivity);
@@ -2915,12 +2867,18 @@ public static unsafe partial class Intents
         public void HandleUpdateMediaAffinityCompletion(Intents.INUpdateMediaAffinityIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INUpdateMediaAffinityIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HandleUpdateMediaAffinityCompletion.Value, Native.Library, "handleUpdateMediaAffinity:completion:"u8), arg_intent, arg_completion);
         private static class Cache_ConfirmUpdateMediaAffinityCompletion { internal static nint Value; }
+        public bool CanInvoke_ConfirmUpdateMediaAffinityCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ConfirmUpdateMediaAffinityCompletion.Value, Native.Library, "confirmUpdateMediaAffinity:completion:"u8)));
         public void ConfirmUpdateMediaAffinityCompletion(Intents.INUpdateMediaAffinityIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INUpdateMediaAffinityIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConfirmUpdateMediaAffinityCompletion.Value, Native.Library, "confirmUpdateMediaAffinity:completion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveMediaItemsForUpdateMediaAffinityWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveMediaItemsForUpdateMediaAffinityWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveMediaItemsForUpdateMediaAffinityWithCompletion.Value, Native.Library, "resolveMediaItemsForUpdateMediaAffinity:withCompletion:"u8)));
         public void ResolveMediaItemsForUpdateMediaAffinityWithCompletion(Intents.INUpdateMediaAffinityIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INUpdateMediaAffinityIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveMediaItemsForUpdateMediaAffinityWithCompletion.Value, Native.Library, "resolveMediaItemsForUpdateMediaAffinity:withCompletion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveAffinityTypeForUpdateMediaAffinityWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveAffinityTypeForUpdateMediaAffinityWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveAffinityTypeForUpdateMediaAffinityWithCompletion.Value, Native.Library, "resolveAffinityTypeForUpdateMediaAffinity:withCompletion:"u8)));
         public void ResolveAffinityTypeForUpdateMediaAffinityWithCompletion(Intents.INUpdateMediaAffinityIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INUpdateMediaAffinityIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveAffinityTypeForUpdateMediaAffinityWithCompletion.Value, Native.Library, "resolveAffinityTypeForUpdateMediaAffinity:withCompletion:"u8), arg_intent, arg_completion);
     }
@@ -2931,9 +2889,6 @@ public static unsafe partial class Intents
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INUpdateMediaAffinityIntentResponse"u8);
         public Intents.INIntentResponse AsINIntentResponse => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public ObjCRuntime.ObjCObject Init() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithCodeUserActivity { internal static nint Value; }
         public INUpdateMediaAffinityIntentResponse InitWithCodeUserActivity(Intents.INUpdateMediaAffinityIntentResponseCode arg_code, Foundation.NSUserActivity arg_userActivity) =>
             ((delegate* unmanaged<nint, nint, Intents.INUpdateMediaAffinityIntentResponseCode, Foundation.NSUserActivity, INUpdateMediaAffinityIntentResponse>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCodeUserActivity.Value, Native.Library, "initWithCode:userActivity:"u8), arg_code, arg_userActivity);
@@ -3008,21 +2963,33 @@ public static unsafe partial class Intents
         public void HandleSetRadioStationCompletion(Intents.INSetRadioStationIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSetRadioStationIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HandleSetRadioStationCompletion.Value, Native.Library, "handleSetRadioStation:completion:"u8), arg_intent, arg_completion);
         private static class Cache_ConfirmSetRadioStationCompletion { internal static nint Value; }
+        public bool CanInvoke_ConfirmSetRadioStationCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ConfirmSetRadioStationCompletion.Value, Native.Library, "confirmSetRadioStation:completion:"u8)));
         public void ConfirmSetRadioStationCompletion(Intents.INSetRadioStationIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSetRadioStationIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConfirmSetRadioStationCompletion.Value, Native.Library, "confirmSetRadioStation:completion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveRadioTypeForSetRadioStationWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveRadioTypeForSetRadioStationWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveRadioTypeForSetRadioStationWithCompletion.Value, Native.Library, "resolveRadioTypeForSetRadioStation:withCompletion:"u8)));
         public void ResolveRadioTypeForSetRadioStationWithCompletion(Intents.INSetRadioStationIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSetRadioStationIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveRadioTypeForSetRadioStationWithCompletion.Value, Native.Library, "resolveRadioTypeForSetRadioStation:withCompletion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveFrequencyForSetRadioStationWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveFrequencyForSetRadioStationWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveFrequencyForSetRadioStationWithCompletion.Value, Native.Library, "resolveFrequencyForSetRadioStation:withCompletion:"u8)));
         public void ResolveFrequencyForSetRadioStationWithCompletion(Intents.INSetRadioStationIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSetRadioStationIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveFrequencyForSetRadioStationWithCompletion.Value, Native.Library, "resolveFrequencyForSetRadioStation:withCompletion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveStationNameForSetRadioStationWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveStationNameForSetRadioStationWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveStationNameForSetRadioStationWithCompletion.Value, Native.Library, "resolveStationNameForSetRadioStation:withCompletion:"u8)));
         public void ResolveStationNameForSetRadioStationWithCompletion(Intents.INSetRadioStationIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSetRadioStationIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveStationNameForSetRadioStationWithCompletion.Value, Native.Library, "resolveStationNameForSetRadioStation:withCompletion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveChannelForSetRadioStationWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveChannelForSetRadioStationWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveChannelForSetRadioStationWithCompletion.Value, Native.Library, "resolveChannelForSetRadioStation:withCompletion:"u8)));
         public void ResolveChannelForSetRadioStationWithCompletion(Intents.INSetRadioStationIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSetRadioStationIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveChannelForSetRadioStationWithCompletion.Value, Native.Library, "resolveChannelForSetRadioStation:withCompletion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolvePresetNumberForSetRadioStationWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolvePresetNumberForSetRadioStationWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolvePresetNumberForSetRadioStationWithCompletion.Value, Native.Library, "resolvePresetNumberForSetRadioStation:withCompletion:"u8)));
         public void ResolvePresetNumberForSetRadioStationWithCompletion(Intents.INSetRadioStationIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSetRadioStationIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolvePresetNumberForSetRadioStationWithCompletion.Value, Native.Library, "resolvePresetNumberForSetRadioStation:withCompletion:"u8), arg_intent, arg_completion);
     }
@@ -3033,9 +3000,6 @@ public static unsafe partial class Intents
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INSetRadioStationIntentResponse"u8);
         public Intents.INIntentResponse AsINIntentResponse => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public ObjCRuntime.ObjCObject Init() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithCodeUserActivity { internal static nint Value; }
         public INSetRadioStationIntentResponse InitWithCodeUserActivity(Intents.INSetRadioStationIntentResponseCode arg_code, Foundation.NSUserActivity arg_userActivity) =>
             ((delegate* unmanaged<nint, nint, Intents.INSetRadioStationIntentResponseCode, Foundation.NSUserActivity, INSetRadioStationIntentResponse>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCodeUserActivity.Value, Native.Library, "initWithCode:userActivity:"u8), arg_code, arg_userActivity);
@@ -3053,15 +3017,9 @@ public static unsafe partial class Intents
         private static class Cache_SuccessWithResolvedRadioType { internal static nint Value; }
         public static INRadioTypeResolutionResult SuccessWithResolvedRadioType(Intents.INRadioType arg_resolvedRadioType) =>
             ((delegate* unmanaged<nint, nint, Intents.INRadioType, INRadioTypeResolutionResult>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SuccessWithResolvedRadioType.Value, Native.Library, "successWithResolvedRadioType:"u8), arg_resolvedRadioType);
-        private static class Cache_SuccessWithResolvedValue { internal static nint Value; }
-        public static INRadioTypeResolutionResult SuccessWithResolvedValue(Intents.INRadioType arg_resolvedValue) =>
-            ((delegate* unmanaged<nint, nint, Intents.INRadioType, INRadioTypeResolutionResult>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SuccessWithResolvedValue.Value, Native.Library, "successWithResolvedValue:"u8), arg_resolvedValue);
         private static class Cache_ConfirmationRequiredWithRadioTypeToConfirm { internal static nint Value; }
         public static INRadioTypeResolutionResult ConfirmationRequiredWithRadioTypeToConfirm(Intents.INRadioType arg_radioTypeToConfirm) =>
             ((delegate* unmanaged<nint, nint, Intents.INRadioType, INRadioTypeResolutionResult>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ConfirmationRequiredWithRadioTypeToConfirm.Value, Native.Library, "confirmationRequiredWithRadioTypeToConfirm:"u8), arg_radioTypeToConfirm);
-        private static class Cache_ConfirmationRequiredWithValueToConfirm { internal static nint Value; }
-        public static INRadioTypeResolutionResult ConfirmationRequiredWithValueToConfirm(Intents.INRadioType arg_valueToConfirm) =>
-            ((delegate* unmanaged<nint, nint, Intents.INRadioType, INRadioTypeResolutionResult>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ConfirmationRequiredWithValueToConfirm.Value, Native.Library, "confirmationRequiredWithValueToConfirm:"u8), arg_valueToConfirm);
     }
     public readonly partial struct INEditMessageIntent(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -3090,9 +3048,13 @@ public static unsafe partial class Intents
         public void HandleEditMessageCompletion(Intents.INEditMessageIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INEditMessageIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HandleEditMessageCompletion.Value, Native.Library, "handleEditMessage:completion:"u8), arg_intent, arg_completion);
         private static class Cache_ConfirmEditMessageCompletion { internal static nint Value; }
+        public bool CanInvoke_ConfirmEditMessageCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ConfirmEditMessageCompletion.Value, Native.Library, "confirmEditMessage:completion:"u8)));
         public void ConfirmEditMessageCompletion(Intents.INEditMessageIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INEditMessageIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConfirmEditMessageCompletion.Value, Native.Library, "confirmEditMessage:completion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveEditedContentForEditMessageWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveEditedContentForEditMessageWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveEditedContentForEditMessageWithCompletion.Value, Native.Library, "resolveEditedContentForEditMessage:withCompletion:"u8)));
         public void ResolveEditedContentForEditMessageWithCompletion(Intents.INEditMessageIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INEditMessageIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveEditedContentForEditMessageWithCompletion.Value, Native.Library, "resolveEditedContentForEditMessage:withCompletion:"u8), arg_intent, arg_completion);
     }
@@ -3103,9 +3065,6 @@ public static unsafe partial class Intents
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INEditMessageIntentResponse"u8);
         public Intents.INIntentResponse AsINIntentResponse => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public ObjCRuntime.ObjCObject Init() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithCodeUserActivity { internal static nint Value; }
         public INEditMessageIntentResponse InitWithCodeUserActivity(Intents.INEditMessageIntentResponseCode arg_code, Foundation.NSUserActivity arg_userActivity) =>
             ((delegate* unmanaged<nint, nint, Intents.INEditMessageIntentResponseCode, Foundation.NSUserActivity, INEditMessageIntentResponse>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCodeUserActivity.Value, Native.Library, "initWithCode:userActivity:"u8), arg_code, arg_userActivity);
@@ -3159,18 +3118,6 @@ public static unsafe partial class Intents
         private static class Cache_NotificationIdentifiersOperator { internal static nint Value; }
         public Intents.INConditionalOperator NotificationIdentifiersOperator() =>
             ((delegate* unmanaged<nint, nint, Intents.INConditionalOperator>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NotificationIdentifiersOperator.Value, Native.Library, "notificationIdentifiersOperator"u8));
-        private static class Cache_SpeakableGroupNames { internal static nint Value; }
-        public Foundation.NSArray SpeakableGroupNames() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SpeakableGroupNames.Value, Native.Library, "speakableGroupNames"u8));
-        private static class Cache_SpeakableGroupNamesOperator { internal static nint Value; }
-        public Intents.INConditionalOperator SpeakableGroupNamesOperator() =>
-            ((delegate* unmanaged<nint, nint, Intents.INConditionalOperator>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SpeakableGroupNamesOperator.Value, Native.Library, "speakableGroupNamesOperator"u8));
-        private static class Cache_ConversationIdentifiers { internal static nint Value; }
-        public Foundation.NSArray ConversationIdentifiers() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConversationIdentifiers.Value, Native.Library, "conversationIdentifiers"u8));
-        private static class Cache_ConversationIdentifiersOperator { internal static nint Value; }
-        public Intents.INConditionalOperator ConversationIdentifiersOperator() =>
-            ((delegate* unmanaged<nint, nint, Intents.INConditionalOperator>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConversationIdentifiersOperator.Value, Native.Library, "conversationIdentifiersOperator"u8));
         private static class Cache_InitWithRecipientsSendersSearchTermsAttributesDateTimeRangeIdentifiersNotificationIdentifiersGroupNames { internal static nint Value; }
         public INSearchForMessagesIntent InitWithRecipientsSendersSearchTermsAttributesDateTimeRangeIdentifiersNotificationIdentifiersGroupNames(Foundation.NSArray arg_recipients, Foundation.NSArray arg_senders, Foundation.NSArray arg_searchTerms, Intents.INMessageAttributeOptions arg_attributes, Intents.INDateComponentsRange arg_dateTimeRange, Foundation.NSArray arg_identifiers, Foundation.NSArray arg_notificationIdentifiers, Foundation.NSArray arg_groupNames) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray, Foundation.NSArray, Foundation.NSArray, Intents.INMessageAttributeOptions, Intents.INDateComponentsRange, Foundation.NSArray, Foundation.NSArray, Foundation.NSArray, INSearchForMessagesIntent>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithRecipientsSendersSearchTermsAttributesDateTimeRangeIdentifiersNotificationIdentifiersGroupNames.Value, Native.Library, "initWithRecipients:senders:searchTerms:attributes:dateTimeRange:identifiers:notificationIdentifiers:groupNames:"u8), arg_recipients, arg_senders, arg_searchTerms, arg_attributes, arg_dateTimeRange, arg_identifiers, arg_notificationIdentifiers, arg_groupNames);
@@ -3194,26 +3141,30 @@ public static unsafe partial class Intents
         public void HandleSearchForMessagesCompletion(Intents.INSearchForMessagesIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSearchForMessagesIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HandleSearchForMessagesCompletion.Value, Native.Library, "handleSearchForMessages:completion:"u8), arg_intent, arg_completion);
         private static class Cache_ConfirmSearchForMessagesCompletion { internal static nint Value; }
+        public bool CanInvoke_ConfirmSearchForMessagesCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ConfirmSearchForMessagesCompletion.Value, Native.Library, "confirmSearchForMessages:completion:"u8)));
         public void ConfirmSearchForMessagesCompletion(Intents.INSearchForMessagesIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSearchForMessagesIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConfirmSearchForMessagesCompletion.Value, Native.Library, "confirmSearchForMessages:completion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveRecipientsForSearchForMessagesWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveRecipientsForSearchForMessagesWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveRecipientsForSearchForMessagesWithCompletion.Value, Native.Library, "resolveRecipientsForSearchForMessages:withCompletion:"u8)));
         public void ResolveRecipientsForSearchForMessagesWithCompletion(Intents.INSearchForMessagesIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSearchForMessagesIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveRecipientsForSearchForMessagesWithCompletion.Value, Native.Library, "resolveRecipientsForSearchForMessages:withCompletion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveSendersForSearchForMessagesWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveSendersForSearchForMessagesWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveSendersForSearchForMessagesWithCompletion.Value, Native.Library, "resolveSendersForSearchForMessages:withCompletion:"u8)));
         public void ResolveSendersForSearchForMessagesWithCompletion(Intents.INSearchForMessagesIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSearchForMessagesIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveSendersForSearchForMessagesWithCompletion.Value, Native.Library, "resolveSendersForSearchForMessages:withCompletion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveAttributesForSearchForMessagesWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveAttributesForSearchForMessagesWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveAttributesForSearchForMessagesWithCompletion.Value, Native.Library, "resolveAttributesForSearchForMessages:withCompletion:"u8)));
         public void ResolveAttributesForSearchForMessagesWithCompletion(Intents.INSearchForMessagesIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSearchForMessagesIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveAttributesForSearchForMessagesWithCompletion.Value, Native.Library, "resolveAttributesForSearchForMessages:withCompletion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveDateTimeRangeForSearchForMessagesWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveDateTimeRangeForSearchForMessagesWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveDateTimeRangeForSearchForMessagesWithCompletion.Value, Native.Library, "resolveDateTimeRangeForSearchForMessages:withCompletion:"u8)));
         public void ResolveDateTimeRangeForSearchForMessagesWithCompletion(Intents.INSearchForMessagesIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSearchForMessagesIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveDateTimeRangeForSearchForMessagesWithCompletion.Value, Native.Library, "resolveDateTimeRangeForSearchForMessages:withCompletion:"u8), arg_intent, arg_completion);
-        private static class Cache_ResolveGroupNamesForSearchForMessagesWithCompletion { internal static nint Value; }
-        public void ResolveGroupNamesForSearchForMessagesWithCompletion(Intents.INSearchForMessagesIntent arg_intent, nint arg_completion) =>
-            ((delegate* unmanaged<nint, nint, Intents.INSearchForMessagesIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveGroupNamesForSearchForMessagesWithCompletion.Value, Native.Library, "resolveGroupNamesForSearchForMessages:withCompletion:"u8), arg_intent, arg_completion);
-        private static class Cache_ResolveSpeakableGroupNamesForSearchForMessagesWithCompletion { internal static nint Value; }
-        public void ResolveSpeakableGroupNamesForSearchForMessagesWithCompletion(Intents.INSearchForMessagesIntent arg_intent, nint arg_completion) =>
-            ((delegate* unmanaged<nint, nint, Intents.INSearchForMessagesIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveSpeakableGroupNamesForSearchForMessagesWithCompletion.Value, Native.Library, "resolveSpeakableGroupNamesForSearchForMessages:withCompletion:"u8), arg_intent, arg_completion);
     }
     public readonly partial struct INSearchForMessagesIntentResponse(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -3222,9 +3173,6 @@ public static unsafe partial class Intents
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INSearchForMessagesIntentResponse"u8);
         public Intents.INIntentResponse AsINIntentResponse => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public ObjCRuntime.ObjCObject Init() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithCodeUserActivity { internal static nint Value; }
         public INSearchForMessagesIntentResponse InitWithCodeUserActivity(Intents.INSearchForMessagesIntentResponseCode arg_code, Foundation.NSUserActivity arg_userActivity) =>
             ((delegate* unmanaged<nint, nint, Intents.INSearchForMessagesIntentResponseCode, Foundation.NSUserActivity, INSearchForMessagesIntentResponse>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCodeUserActivity.Value, Native.Library, "initWithCode:userActivity:"u8), arg_code, arg_userActivity);
@@ -3247,18 +3195,9 @@ public static unsafe partial class Intents
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public ObjCRuntime.ObjCObject Init() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_InitWithIdentifierConversationIdentifierContentDateSentSenderRecipientsGroupNameMessageTypeServiceNameAttachmentFiles { internal static nint Value; }
-        public INMessage InitWithIdentifierConversationIdentifierContentDateSentSenderRecipientsGroupNameMessageTypeServiceNameAttachmentFiles(Foundation.NSString arg_identifier, Foundation.NSString arg_conversationIdentifier, Foundation.NSString arg_content, Foundation.NSDate arg_dateSent, Intents.INPerson arg_sender, Foundation.NSArray arg_recipients, Intents.INSpeakableString arg_groupName, Intents.INMessageType arg_messageType, Foundation.NSString arg_serviceName, Foundation.NSArray arg_attachmentFiles) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSString, Foundation.NSString, Foundation.NSDate, Intents.INPerson, Foundation.NSArray, Intents.INSpeakableString, Intents.INMessageType, Foundation.NSString, Foundation.NSArray, INMessage>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithIdentifierConversationIdentifierContentDateSentSenderRecipientsGroupNameMessageTypeServiceNameAttachmentFiles.Value, Native.Library, "initWithIdentifier:conversationIdentifier:content:dateSent:sender:recipients:groupName:messageType:serviceName:attachmentFiles:"u8), arg_identifier, arg_conversationIdentifier, arg_content, arg_dateSent, arg_sender, arg_recipients, arg_groupName, arg_messageType, arg_serviceName, arg_attachmentFiles);
         private static class Cache_InitWithIdentifierConversationIdentifierContentDateSentSenderRecipientsGroupNameMessageTypeServiceNameAudioMessageFile { internal static nint Value; }
         public INMessage InitWithIdentifierConversationIdentifierContentDateSentSenderRecipientsGroupNameMessageTypeServiceNameAudioMessageFile(Foundation.NSString arg_identifier, Foundation.NSString arg_conversationIdentifier, Foundation.NSString arg_content, Foundation.NSDate arg_dateSent, Intents.INPerson arg_sender, Foundation.NSArray arg_recipients, Intents.INSpeakableString arg_groupName, Intents.INMessageType arg_messageType, Foundation.NSString arg_serviceName, Intents.INFile arg_audioMessageFile) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSString, Foundation.NSString, Foundation.NSDate, Intents.INPerson, Foundation.NSArray, Intents.INSpeakableString, Intents.INMessageType, Foundation.NSString, Intents.INFile, INMessage>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithIdentifierConversationIdentifierContentDateSentSenderRecipientsGroupNameMessageTypeServiceNameAudioMessageFile.Value, Native.Library, "initWithIdentifier:conversationIdentifier:content:dateSent:sender:recipients:groupName:messageType:serviceName:audioMessageFile:"u8), arg_identifier, arg_conversationIdentifier, arg_content, arg_dateSent, arg_sender, arg_recipients, arg_groupName, arg_messageType, arg_serviceName, arg_audioMessageFile);
-        private static class Cache_InitWithIdentifierConversationIdentifierContentDateSentSenderRecipientsGroupNameMessageTypeServiceName { internal static nint Value; }
-        public INMessage InitWithIdentifierConversationIdentifierContentDateSentSenderRecipientsGroupNameMessageTypeServiceName(Foundation.NSString arg_identifier, Foundation.NSString arg_conversationIdentifier, Foundation.NSString arg_content, Foundation.NSDate arg_dateSent, Intents.INPerson arg_sender, Foundation.NSArray arg_recipients, Intents.INSpeakableString arg_groupName, Intents.INMessageType arg_messageType, Foundation.NSString arg_serviceName) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSString, Foundation.NSString, Foundation.NSDate, Intents.INPerson, Foundation.NSArray, Intents.INSpeakableString, Intents.INMessageType, Foundation.NSString, INMessage>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithIdentifierConversationIdentifierContentDateSentSenderRecipientsGroupNameMessageTypeServiceName.Value, Native.Library, "initWithIdentifier:conversationIdentifier:content:dateSent:sender:recipients:groupName:messageType:serviceName:"u8), arg_identifier, arg_conversationIdentifier, arg_content, arg_dateSent, arg_sender, arg_recipients, arg_groupName, arg_messageType, arg_serviceName);
         private static class Cache_InitWithIdentifierConversationIdentifierContentDateSentSenderRecipientsGroupNameMessageType { internal static nint Value; }
         public INMessage InitWithIdentifierConversationIdentifierContentDateSentSenderRecipientsGroupNameMessageType(Foundation.NSString arg_identifier, Foundation.NSString arg_conversationIdentifier, Foundation.NSString arg_content, Foundation.NSDate arg_dateSent, Intents.INPerson arg_sender, Foundation.NSArray arg_recipients, Intents.INSpeakableString arg_groupName, Intents.INMessageType arg_messageType) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSString, Foundation.NSString, Foundation.NSDate, Intents.INPerson, Foundation.NSArray, Intents.INSpeakableString, Intents.INMessageType, INMessage>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithIdentifierConversationIdentifierContentDateSentSenderRecipientsGroupNameMessageType.Value, Native.Library, "initWithIdentifier:conversationIdentifier:content:dateSent:sender:recipients:groupName:messageType:"u8), arg_identifier, arg_conversationIdentifier, arg_content, arg_dateSent, arg_sender, arg_recipients, arg_groupName, arg_messageType);
@@ -3268,24 +3207,9 @@ public static unsafe partial class Intents
         private static class Cache_InitWithIdentifierContentDateSentSenderRecipients { internal static nint Value; }
         public INMessage InitWithIdentifierContentDateSentSenderRecipients(Foundation.NSString arg_identifier, Foundation.NSString arg_content, Foundation.NSDate arg_dateSent, Intents.INPerson arg_sender, Foundation.NSArray arg_recipients) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSString, Foundation.NSDate, Intents.INPerson, Foundation.NSArray, INMessage>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithIdentifierContentDateSentSenderRecipients.Value, Native.Library, "initWithIdentifier:content:dateSent:sender:recipients:"u8), arg_identifier, arg_content, arg_dateSent, arg_sender, arg_recipients);
-        private static class Cache_InitWithIdentifierConversationIdentifierContentDateSentSenderRecipientsGroupNameServiceNameLinkMetadata { internal static nint Value; }
-        public INMessage InitWithIdentifierConversationIdentifierContentDateSentSenderRecipientsGroupNameServiceNameLinkMetadata(Foundation.NSString arg_identifier, Foundation.NSString arg_conversationIdentifier, Foundation.NSString arg_content, Foundation.NSDate arg_dateSent, Intents.INPerson arg_sender, Foundation.NSArray arg_recipients, Intents.INSpeakableString arg_groupName, Foundation.NSString arg_serviceName, Intents.INMessageLinkMetadata arg_linkMetadata) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSString, Foundation.NSString, Foundation.NSDate, Intents.INPerson, Foundation.NSArray, Intents.INSpeakableString, Foundation.NSString, Intents.INMessageLinkMetadata, INMessage>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithIdentifierConversationIdentifierContentDateSentSenderRecipientsGroupNameServiceNameLinkMetadata.Value, Native.Library, "initWithIdentifier:conversationIdentifier:content:dateSent:sender:recipients:groupName:serviceName:linkMetadata:"u8), arg_identifier, arg_conversationIdentifier, arg_content, arg_dateSent, arg_sender, arg_recipients, arg_groupName, arg_serviceName, arg_linkMetadata);
-        private static class Cache_InitWithIdentifierConversationIdentifierContentDateSentSenderRecipientsGroupNameServiceNameMessageTypeNumberOfAttachments { internal static nint Value; }
-        public INMessage InitWithIdentifierConversationIdentifierContentDateSentSenderRecipientsGroupNameServiceNameMessageTypeNumberOfAttachments(Foundation.NSString arg_identifier, Foundation.NSString arg_conversationIdentifier, Foundation.NSString arg_content, Foundation.NSDate arg_dateSent, Intents.INPerson arg_sender, Foundation.NSArray arg_recipients, Intents.INSpeakableString arg_groupName, Foundation.NSString arg_serviceName, Intents.INMessageType arg_messageType, Foundation.NSNumber arg_numberOfAttachments) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSString, Foundation.NSString, Foundation.NSDate, Intents.INPerson, Foundation.NSArray, Intents.INSpeakableString, Foundation.NSString, Intents.INMessageType, Foundation.NSNumber, INMessage>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithIdentifierConversationIdentifierContentDateSentSenderRecipientsGroupNameServiceNameMessageTypeNumberOfAttachments.Value, Native.Library, "initWithIdentifier:conversationIdentifier:content:dateSent:sender:recipients:groupName:serviceName:messageType:numberOfAttachments:"u8), arg_identifier, arg_conversationIdentifier, arg_content, arg_dateSent, arg_sender, arg_recipients, arg_groupName, arg_serviceName, arg_messageType, arg_numberOfAttachments);
-        private static class Cache_InitWithIdentifierConversationIdentifierContentDateSentSenderRecipientsGroupNameServiceNameMessageTypeReferencedMessageReaction { internal static nint Value; }
-        public INMessage InitWithIdentifierConversationIdentifierContentDateSentSenderRecipientsGroupNameServiceNameMessageTypeReferencedMessageReaction(Foundation.NSString arg_identifier, Foundation.NSString arg_conversationIdentifier, Foundation.NSString arg_content, Foundation.NSDate arg_dateSent, Intents.INPerson arg_sender, Foundation.NSArray arg_recipients, Intents.INSpeakableString arg_groupName, Foundation.NSString arg_serviceName, Intents.INMessageType arg_messageType, Intents.INMessage arg_referencedMessage, Intents.INMessageReaction arg_reaction) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSString, Foundation.NSString, Foundation.NSDate, Intents.INPerson, Foundation.NSArray, Intents.INSpeakableString, Foundation.NSString, Intents.INMessageType, Intents.INMessage, Intents.INMessageReaction, INMessage>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithIdentifierConversationIdentifierContentDateSentSenderRecipientsGroupNameServiceNameMessageTypeReferencedMessageReaction.Value, Native.Library, "initWithIdentifier:conversationIdentifier:content:dateSent:sender:recipients:groupName:serviceName:messageType:referencedMessage:reaction:"u8), arg_identifier, arg_conversationIdentifier, arg_content, arg_dateSent, arg_sender, arg_recipients, arg_groupName, arg_serviceName, arg_messageType, arg_referencedMessage, arg_reaction);
-        private static class Cache_InitWithIdentifierConversationIdentifierContentDateSentSenderRecipientsGroupNameServiceNameMessageTypeReferencedMessageStickerReaction { internal static nint Value; }
-        public INMessage InitWithIdentifierConversationIdentifierContentDateSentSenderRecipientsGroupNameServiceNameMessageTypeReferencedMessageStickerReaction(Foundation.NSString arg_identifier, Foundation.NSString arg_conversationIdentifier, Foundation.NSString arg_content, Foundation.NSDate arg_dateSent, Intents.INPerson arg_sender, Foundation.NSArray arg_recipients, Intents.INSpeakableString arg_groupName, Foundation.NSString arg_serviceName, Intents.INMessageType arg_messageType, Intents.INMessage arg_referencedMessage, Intents.INSticker arg_sticker, Intents.INMessageReaction arg_reaction) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSString, Foundation.NSString, Foundation.NSDate, Intents.INPerson, Foundation.NSArray, Intents.INSpeakableString, Foundation.NSString, Intents.INMessageType, Intents.INMessage, Intents.INSticker, Intents.INMessageReaction, INMessage>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithIdentifierConversationIdentifierContentDateSentSenderRecipientsGroupNameServiceNameMessageTypeReferencedMessageStickerReaction.Value, Native.Library, "initWithIdentifier:conversationIdentifier:content:dateSent:sender:recipients:groupName:serviceName:messageType:referencedMessage:sticker:reaction:"u8), arg_identifier, arg_conversationIdentifier, arg_content, arg_dateSent, arg_sender, arg_recipients, arg_groupName, arg_serviceName, arg_messageType, arg_referencedMessage, arg_sticker, arg_reaction);
         private static class Cache_Identifier { internal static nint Value; }
         public Foundation.NSString Identifier() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Identifier.Value, Native.Library, "identifier"u8));
-        private static class Cache_ConversationIdentifier { internal static nint Value; }
-        public Foundation.NSString ConversationIdentifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConversationIdentifier.Value, Native.Library, "conversationIdentifier"u8));
         private static class Cache_Content { internal static nint Value; }
         public Foundation.NSString Content() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Content.Value, Native.Library, "content"u8));
@@ -3298,39 +3222,15 @@ public static unsafe partial class Intents
         private static class Cache_Recipients { internal static nint Value; }
         public Foundation.NSArray Recipients() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Recipients.Value, Native.Library, "recipients"u8));
-        private static class Cache_GroupName { internal static nint Value; }
-        public Intents.INSpeakableString GroupName() =>
-            ((delegate* unmanaged<nint, nint, Intents.INSpeakableString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GroupName.Value, Native.Library, "groupName"u8));
-        private static class Cache_MessageType { internal static nint Value; }
-        public Intents.INMessageType MessageType() =>
-            ((delegate* unmanaged<nint, nint, Intents.INMessageType>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MessageType.Value, Native.Library, "messageType"u8));
-        private static class Cache_ServiceName { internal static nint Value; }
-        public Foundation.NSString ServiceName() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ServiceName.Value, Native.Library, "serviceName"u8));
-        private static class Cache_AttachmentFiles { internal static nint Value; }
-        public Foundation.NSArray AttachmentFiles() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AttachmentFiles.Value, Native.Library, "attachmentFiles"u8));
-        private static class Cache_NumberOfAttachments { internal static nint Value; }
-        public Foundation.NSNumber NumberOfAttachments() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSNumber>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NumberOfAttachments.Value, Native.Library, "numberOfAttachments"u8));
         private static class Cache_AudioMessageFile { internal static nint Value; }
         public Intents.INFile AudioMessageFile() =>
             ((delegate* unmanaged<nint, nint, Intents.INFile>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AudioMessageFile.Value, Native.Library, "audioMessageFile"u8));
-        private static class Cache_LinkMetadata { internal static nint Value; }
-        public Intents.INMessageLinkMetadata LinkMetadata() =>
-            ((delegate* unmanaged<nint, nint, Intents.INMessageLinkMetadata>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LinkMetadata.Value, Native.Library, "linkMetadata"u8));
         private static class Cache_Sticker { internal static nint Value; }
         public Intents.INSticker Sticker() =>
             ((delegate* unmanaged<nint, nint, Intents.INSticker>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Sticker.Value, Native.Library, "sticker"u8));
         private static class Cache_SetSticker { internal static nint Value; }
         public void SetSticker(Intents.INSticker arg_sticker) =>
             ((delegate* unmanaged<nint, nint, Intents.INSticker, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetSticker.Value, Native.Library, "setSticker:"u8), arg_sticker);
-        private static class Cache_Reaction { internal static nint Value; }
-        public Intents.INMessageReaction Reaction() =>
-            ((delegate* unmanaged<nint, nint, Intents.INMessageReaction>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Reaction.Value, Native.Library, "reaction"u8));
-        private static class Cache_SetReaction { internal static nint Value; }
-        public void SetReaction(Intents.INMessageReaction arg_reaction) =>
-            ((delegate* unmanaged<nint, nint, Intents.INMessageReaction, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetReaction.Value, Native.Library, "setReaction:"u8), arg_reaction);
     }
     public readonly partial struct INFile(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -3544,24 +3444,38 @@ public static unsafe partial class Intents
         public void HandleSendMessageCompletion(Intents.INSendMessageIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSendMessageIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HandleSendMessageCompletion.Value, Native.Library, "handleSendMessage:completion:"u8), arg_intent, arg_completion);
         private static class Cache_ConfirmSendMessageCompletion { internal static nint Value; }
+        public bool CanInvoke_ConfirmSendMessageCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ConfirmSendMessageCompletion.Value, Native.Library, "confirmSendMessage:completion:"u8)));
         public void ConfirmSendMessageCompletion(Intents.INSendMessageIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSendMessageIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConfirmSendMessageCompletion.Value, Native.Library, "confirmSendMessage:completion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveRecipientsForSendMessageWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveRecipientsForSendMessageWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveRecipientsForSendMessageWithCompletion.Value, Native.Library, "resolveRecipientsForSendMessage:withCompletion:"u8)));
         public void ResolveRecipientsForSendMessageWithCompletion(Intents.INSendMessageIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSendMessageIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveRecipientsForSendMessageWithCompletion.Value, Native.Library, "resolveRecipientsForSendMessage:withCompletion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveRecipientsForSendMessageCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveRecipientsForSendMessageCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveRecipientsForSendMessageCompletion.Value, Native.Library, "resolveRecipientsForSendMessage:completion:"u8)));
         public void ResolveRecipientsForSendMessageCompletion(Intents.INSendMessageIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSendMessageIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveRecipientsForSendMessageCompletion.Value, Native.Library, "resolveRecipientsForSendMessage:completion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveGroupNameForSendMessageWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveGroupNameForSendMessageWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveGroupNameForSendMessageWithCompletion.Value, Native.Library, "resolveGroupNameForSendMessage:withCompletion:"u8)));
         public void ResolveGroupNameForSendMessageWithCompletion(Intents.INSendMessageIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSendMessageIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveGroupNameForSendMessageWithCompletion.Value, Native.Library, "resolveGroupNameForSendMessage:withCompletion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveOutgoingMessageTypeForSendMessageWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveOutgoingMessageTypeForSendMessageWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveOutgoingMessageTypeForSendMessageWithCompletion.Value, Native.Library, "resolveOutgoingMessageTypeForSendMessage:withCompletion:"u8)));
         public void ResolveOutgoingMessageTypeForSendMessageWithCompletion(Intents.INSendMessageIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSendMessageIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveOutgoingMessageTypeForSendMessageWithCompletion.Value, Native.Library, "resolveOutgoingMessageTypeForSendMessage:withCompletion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveContentForSendMessageWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveContentForSendMessageWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveContentForSendMessageWithCompletion.Value, Native.Library, "resolveContentForSendMessage:withCompletion:"u8)));
         public void ResolveContentForSendMessageWithCompletion(Intents.INSendMessageIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSendMessageIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveContentForSendMessageWithCompletion.Value, Native.Library, "resolveContentForSendMessage:withCompletion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveSpeakableGroupNameForSendMessageWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveSpeakableGroupNameForSendMessageWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveSpeakableGroupNameForSendMessageWithCompletion.Value, Native.Library, "resolveSpeakableGroupNameForSendMessage:withCompletion:"u8)));
         public void ResolveSpeakableGroupNameForSendMessageWithCompletion(Intents.INSendMessageIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSendMessageIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveSpeakableGroupNameForSendMessageWithCompletion.Value, Native.Library, "resolveSpeakableGroupNameForSendMessage:withCompletion:"u8), arg_intent, arg_completion);
     }
@@ -3572,9 +3486,6 @@ public static unsafe partial class Intents
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INSendMessageIntentResponse"u8);
         public Intents.INIntentResponse AsINIntentResponse => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public ObjCRuntime.ObjCObject Init() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithCodeUserActivity { internal static nint Value; }
         public INSendMessageIntentResponse InitWithCodeUserActivity(Intents.INSendMessageIntentResponseCode arg_code, Foundation.NSUserActivity arg_userActivity) =>
             ((delegate* unmanaged<nint, nint, Intents.INSendMessageIntentResponseCode, Foundation.NSUserActivity, INSendMessageIntentResponse>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCodeUserActivity.Value, Native.Library, "initWithCode:userActivity:"u8), arg_code, arg_userActivity);
@@ -3587,12 +3498,6 @@ public static unsafe partial class Intents
         private static class Cache_SetSentMessages { internal static nint Value; }
         public void SetSentMessages(Foundation.NSArray arg_sentMessages) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetSentMessages.Value, Native.Library, "setSentMessages:"u8), arg_sentMessages);
-        private static class Cache_SentMessage { internal static nint Value; }
-        public Intents.INMessage SentMessage() =>
-            ((delegate* unmanaged<nint, nint, Intents.INMessage>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SentMessage.Value, Native.Library, "sentMessage"u8));
-        private static class Cache_SetSentMessage { internal static nint Value; }
-        public void SetSentMessage(Intents.INMessage arg_sentMessage) =>
-            ((delegate* unmanaged<nint, nint, Intents.INMessage, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetSentMessage.Value, Native.Library, "setSentMessage:"u8), arg_sentMessage);
     }
     public readonly partial struct INSendMessageRecipientResolutionResult(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -3649,9 +3554,13 @@ public static unsafe partial class Intents
         public void HandleSetMessageAttributeCompletion(Intents.INSetMessageAttributeIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSetMessageAttributeIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HandleSetMessageAttributeCompletion.Value, Native.Library, "handleSetMessageAttribute:completion:"u8), arg_intent, arg_completion);
         private static class Cache_ConfirmSetMessageAttributeCompletion { internal static nint Value; }
+        public bool CanInvoke_ConfirmSetMessageAttributeCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ConfirmSetMessageAttributeCompletion.Value, Native.Library, "confirmSetMessageAttribute:completion:"u8)));
         public void ConfirmSetMessageAttributeCompletion(Intents.INSetMessageAttributeIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSetMessageAttributeIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConfirmSetMessageAttributeCompletion.Value, Native.Library, "confirmSetMessageAttribute:completion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveAttributeForSetMessageAttributeWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveAttributeForSetMessageAttributeWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveAttributeForSetMessageAttributeWithCompletion.Value, Native.Library, "resolveAttributeForSetMessageAttribute:withCompletion:"u8)));
         public void ResolveAttributeForSetMessageAttributeWithCompletion(Intents.INSetMessageAttributeIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSetMessageAttributeIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveAttributeForSetMessageAttributeWithCompletion.Value, Native.Library, "resolveAttributeForSetMessageAttribute:withCompletion:"u8), arg_intent, arg_completion);
     }
@@ -3662,9 +3571,6 @@ public static unsafe partial class Intents
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INSetMessageAttributeIntentResponse"u8);
         public Intents.INIntentResponse AsINIntentResponse => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public ObjCRuntime.ObjCObject Init() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithCodeUserActivity { internal static nint Value; }
         public INSetMessageAttributeIntentResponse InitWithCodeUserActivity(Intents.INSetMessageAttributeIntentResponseCode arg_code, Foundation.NSUserActivity arg_userActivity) =>
             ((delegate* unmanaged<nint, nint, Intents.INSetMessageAttributeIntentResponseCode, Foundation.NSUserActivity, INSetMessageAttributeIntentResponse>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCodeUserActivity.Value, Native.Library, "initWithCode:userActivity:"u8), arg_code, arg_userActivity);
@@ -3682,15 +3588,9 @@ public static unsafe partial class Intents
         private static class Cache_SuccessWithResolvedMessageAttribute { internal static nint Value; }
         public static INMessageAttributeResolutionResult SuccessWithResolvedMessageAttribute(Intents.INMessageAttribute arg_resolvedMessageAttribute) =>
             ((delegate* unmanaged<nint, nint, Intents.INMessageAttribute, INMessageAttributeResolutionResult>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SuccessWithResolvedMessageAttribute.Value, Native.Library, "successWithResolvedMessageAttribute:"u8), arg_resolvedMessageAttribute);
-        private static class Cache_SuccessWithResolvedValue { internal static nint Value; }
-        public static INMessageAttributeResolutionResult SuccessWithResolvedValue(Intents.INMessageAttribute arg_resolvedValue) =>
-            ((delegate* unmanaged<nint, nint, Intents.INMessageAttribute, INMessageAttributeResolutionResult>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SuccessWithResolvedValue.Value, Native.Library, "successWithResolvedValue:"u8), arg_resolvedValue);
         private static class Cache_ConfirmationRequiredWithMessageAttributeToConfirm { internal static nint Value; }
         public static INMessageAttributeResolutionResult ConfirmationRequiredWithMessageAttributeToConfirm(Intents.INMessageAttribute arg_messageAttributeToConfirm) =>
             ((delegate* unmanaged<nint, nint, Intents.INMessageAttribute, INMessageAttributeResolutionResult>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ConfirmationRequiredWithMessageAttributeToConfirm.Value, Native.Library, "confirmationRequiredWithMessageAttributeToConfirm:"u8), arg_messageAttributeToConfirm);
-        private static class Cache_ConfirmationRequiredWithValueToConfirm { internal static nint Value; }
-        public static INMessageAttributeResolutionResult ConfirmationRequiredWithValueToConfirm(Intents.INMessageAttribute arg_valueToConfirm) =>
-            ((delegate* unmanaged<nint, nint, Intents.INMessageAttribute, INMessageAttributeResolutionResult>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ConfirmationRequiredWithValueToConfirm.Value, Native.Library, "confirmationRequiredWithValueToConfirm:"u8), arg_valueToConfirm);
     }
     public readonly partial struct INUnsendMessagesIntent(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -3716,6 +3616,8 @@ public static unsafe partial class Intents
         public void HandleUnsendMessagesCompletion(Intents.INUnsendMessagesIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INUnsendMessagesIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HandleUnsendMessagesCompletion.Value, Native.Library, "handleUnsendMessages:completion:"u8), arg_intent, arg_completion);
         private static class Cache_ConfirmUnsendMessagesCompletion { internal static nint Value; }
+        public bool CanInvoke_ConfirmUnsendMessagesCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ConfirmUnsendMessagesCompletion.Value, Native.Library, "confirmUnsendMessages:completion:"u8)));
         public void ConfirmUnsendMessagesCompletion(Intents.INUnsendMessagesIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INUnsendMessagesIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConfirmUnsendMessagesCompletion.Value, Native.Library, "confirmUnsendMessages:completion:"u8), arg_intent, arg_completion);
     }
@@ -3726,9 +3628,6 @@ public static unsafe partial class Intents
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INUnsendMessagesIntentResponse"u8);
         public Intents.INIntentResponse AsINIntentResponse => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public ObjCRuntime.ObjCObject Init() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithCodeUserActivity { internal static nint Value; }
         public INUnsendMessagesIntentResponse InitWithCodeUserActivity(Intents.INUnsendMessagesIntentResponseCode arg_code, Foundation.NSUserActivity arg_userActivity) =>
             ((delegate* unmanaged<nint, nint, Intents.INUnsendMessagesIntentResponseCode, Foundation.NSUserActivity, INUnsendMessagesIntentResponse>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCodeUserActivity.Value, Native.Library, "initWithCode:userActivity:"u8), arg_code, arg_userActivity);
@@ -3884,27 +3783,43 @@ public static unsafe partial class Intents
         public void HandleAddTasksCompletion(Intents.INAddTasksIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INAddTasksIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HandleAddTasksCompletion.Value, Native.Library, "handleAddTasks:completion:"u8), arg_intent, arg_completion);
         private static class Cache_ConfirmAddTasksCompletion { internal static nint Value; }
+        public bool CanInvoke_ConfirmAddTasksCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ConfirmAddTasksCompletion.Value, Native.Library, "confirmAddTasks:completion:"u8)));
         public void ConfirmAddTasksCompletion(Intents.INAddTasksIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INAddTasksIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConfirmAddTasksCompletion.Value, Native.Library, "confirmAddTasks:completion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveTargetTaskListForAddTasksWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveTargetTaskListForAddTasksWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveTargetTaskListForAddTasksWithCompletion.Value, Native.Library, "resolveTargetTaskListForAddTasks:withCompletion:"u8)));
         public void ResolveTargetTaskListForAddTasksWithCompletion(Intents.INAddTasksIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INAddTasksIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveTargetTaskListForAddTasksWithCompletion.Value, Native.Library, "resolveTargetTaskListForAddTasks:withCompletion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveTargetTaskListForAddTasksCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveTargetTaskListForAddTasksCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveTargetTaskListForAddTasksCompletion.Value, Native.Library, "resolveTargetTaskListForAddTasks:completion:"u8)));
         public void ResolveTargetTaskListForAddTasksCompletion(Intents.INAddTasksIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INAddTasksIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveTargetTaskListForAddTasksCompletion.Value, Native.Library, "resolveTargetTaskListForAddTasks:completion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveTaskTitlesForAddTasksWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveTaskTitlesForAddTasksWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveTaskTitlesForAddTasksWithCompletion.Value, Native.Library, "resolveTaskTitlesForAddTasks:withCompletion:"u8)));
         public void ResolveTaskTitlesForAddTasksWithCompletion(Intents.INAddTasksIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INAddTasksIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveTaskTitlesForAddTasksWithCompletion.Value, Native.Library, "resolveTaskTitlesForAddTasks:withCompletion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveSpatialEventTriggerForAddTasksWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveSpatialEventTriggerForAddTasksWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveSpatialEventTriggerForAddTasksWithCompletion.Value, Native.Library, "resolveSpatialEventTriggerForAddTasks:withCompletion:"u8)));
         public void ResolveSpatialEventTriggerForAddTasksWithCompletion(Intents.INAddTasksIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INAddTasksIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveSpatialEventTriggerForAddTasksWithCompletion.Value, Native.Library, "resolveSpatialEventTriggerForAddTasks:withCompletion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveTemporalEventTriggerForAddTasksWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveTemporalEventTriggerForAddTasksWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveTemporalEventTriggerForAddTasksWithCompletion.Value, Native.Library, "resolveTemporalEventTriggerForAddTasks:withCompletion:"u8)));
         public void ResolveTemporalEventTriggerForAddTasksWithCompletion(Intents.INAddTasksIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INAddTasksIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveTemporalEventTriggerForAddTasksWithCompletion.Value, Native.Library, "resolveTemporalEventTriggerForAddTasks:withCompletion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveTemporalEventTriggerForAddTasksCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveTemporalEventTriggerForAddTasksCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveTemporalEventTriggerForAddTasksCompletion.Value, Native.Library, "resolveTemporalEventTriggerForAddTasks:completion:"u8)));
         public void ResolveTemporalEventTriggerForAddTasksCompletion(Intents.INAddTasksIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INAddTasksIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveTemporalEventTriggerForAddTasksCompletion.Value, Native.Library, "resolveTemporalEventTriggerForAddTasks:completion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolvePriorityForAddTasksWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolvePriorityForAddTasksWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolvePriorityForAddTasksWithCompletion.Value, Native.Library, "resolvePriorityForAddTasks:withCompletion:"u8)));
         public void ResolvePriorityForAddTasksWithCompletion(Intents.INAddTasksIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INAddTasksIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolvePriorityForAddTasksWithCompletion.Value, Native.Library, "resolvePriorityForAddTasks:withCompletion:"u8), arg_intent, arg_completion);
     }
@@ -3915,9 +3830,6 @@ public static unsafe partial class Intents
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INAddTasksIntentResponse"u8);
         public Intents.INIntentResponse AsINIntentResponse => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public ObjCRuntime.ObjCObject Init() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithCodeUserActivity { internal static nint Value; }
         public INAddTasksIntentResponse InitWithCodeUserActivity(Intents.INAddTasksIntentResponseCode arg_code, Foundation.NSUserActivity arg_userActivity) =>
             ((delegate* unmanaged<nint, nint, Intents.INAddTasksIntentResponseCode, Foundation.NSUserActivity, INAddTasksIntentResponse>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCodeUserActivity.Value, Native.Library, "initWithCode:userActivity:"u8), arg_code, arg_userActivity);
@@ -4098,12 +4010,18 @@ public static unsafe partial class Intents
         public void HandleAppendToNoteCompletion(Intents.INAppendToNoteIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INAppendToNoteIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HandleAppendToNoteCompletion.Value, Native.Library, "handleAppendToNote:completion:"u8), arg_intent, arg_completion);
         private static class Cache_ConfirmAppendToNoteCompletion { internal static nint Value; }
+        public bool CanInvoke_ConfirmAppendToNoteCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ConfirmAppendToNoteCompletion.Value, Native.Library, "confirmAppendToNote:completion:"u8)));
         public void ConfirmAppendToNoteCompletion(Intents.INAppendToNoteIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INAppendToNoteIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConfirmAppendToNoteCompletion.Value, Native.Library, "confirmAppendToNote:completion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveTargetNoteForAppendToNoteWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveTargetNoteForAppendToNoteWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveTargetNoteForAppendToNoteWithCompletion.Value, Native.Library, "resolveTargetNoteForAppendToNote:withCompletion:"u8)));
         public void ResolveTargetNoteForAppendToNoteWithCompletion(Intents.INAppendToNoteIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INAppendToNoteIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveTargetNoteForAppendToNoteWithCompletion.Value, Native.Library, "resolveTargetNoteForAppendToNote:withCompletion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveContentForAppendToNoteWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveContentForAppendToNoteWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveContentForAppendToNoteWithCompletion.Value, Native.Library, "resolveContentForAppendToNote:withCompletion:"u8)));
         public void ResolveContentForAppendToNoteWithCompletion(Intents.INAppendToNoteIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INAppendToNoteIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveContentForAppendToNoteWithCompletion.Value, Native.Library, "resolveContentForAppendToNote:withCompletion:"u8), arg_intent, arg_completion);
     }
@@ -4114,9 +4032,6 @@ public static unsafe partial class Intents
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INAppendToNoteIntentResponse"u8);
         public Intents.INIntentResponse AsINIntentResponse => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public ObjCRuntime.ObjCObject Init() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithCodeUserActivity { internal static nint Value; }
         public INAppendToNoteIntentResponse InitWithCodeUserActivity(Intents.INAppendToNoteIntentResponseCode arg_code, Foundation.NSUserActivity arg_userActivity) =>
             ((delegate* unmanaged<nint, nint, Intents.INAppendToNoteIntentResponseCode, Foundation.NSUserActivity, INAppendToNoteIntentResponse>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCodeUserActivity.Value, Native.Library, "initWithCode:userActivity:"u8), arg_code, arg_userActivity);
@@ -4194,15 +4109,23 @@ public static unsafe partial class Intents
         public void HandleCreateNoteCompletion(Intents.INCreateNoteIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INCreateNoteIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HandleCreateNoteCompletion.Value, Native.Library, "handleCreateNote:completion:"u8), arg_intent, arg_completion);
         private static class Cache_ConfirmCreateNoteCompletion { internal static nint Value; }
+        public bool CanInvoke_ConfirmCreateNoteCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ConfirmCreateNoteCompletion.Value, Native.Library, "confirmCreateNote:completion:"u8)));
         public void ConfirmCreateNoteCompletion(Intents.INCreateNoteIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INCreateNoteIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConfirmCreateNoteCompletion.Value, Native.Library, "confirmCreateNote:completion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveTitleForCreateNoteWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveTitleForCreateNoteWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveTitleForCreateNoteWithCompletion.Value, Native.Library, "resolveTitleForCreateNote:withCompletion:"u8)));
         public void ResolveTitleForCreateNoteWithCompletion(Intents.INCreateNoteIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INCreateNoteIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveTitleForCreateNoteWithCompletion.Value, Native.Library, "resolveTitleForCreateNote:withCompletion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveContentForCreateNoteWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveContentForCreateNoteWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveContentForCreateNoteWithCompletion.Value, Native.Library, "resolveContentForCreateNote:withCompletion:"u8)));
         public void ResolveContentForCreateNoteWithCompletion(Intents.INCreateNoteIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INCreateNoteIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveContentForCreateNoteWithCompletion.Value, Native.Library, "resolveContentForCreateNote:withCompletion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveGroupNameForCreateNoteWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveGroupNameForCreateNoteWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveGroupNameForCreateNoteWithCompletion.Value, Native.Library, "resolveGroupNameForCreateNote:withCompletion:"u8)));
         public void ResolveGroupNameForCreateNoteWithCompletion(Intents.INCreateNoteIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INCreateNoteIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveGroupNameForCreateNoteWithCompletion.Value, Native.Library, "resolveGroupNameForCreateNote:withCompletion:"u8), arg_intent, arg_completion);
     }
@@ -4213,9 +4136,6 @@ public static unsafe partial class Intents
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INCreateNoteIntentResponse"u8);
         public Intents.INIntentResponse AsINIntentResponse => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public ObjCRuntime.ObjCObject Init() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithCodeUserActivity { internal static nint Value; }
         public INCreateNoteIntentResponse InitWithCodeUserActivity(Intents.INCreateNoteIntentResponseCode arg_code, Foundation.NSUserActivity arg_userActivity) =>
             ((delegate* unmanaged<nint, nint, Intents.INCreateNoteIntentResponseCode, Foundation.NSUserActivity, INCreateNoteIntentResponse>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCodeUserActivity.Value, Native.Library, "initWithCode:userActivity:"u8), arg_code, arg_userActivity);
@@ -4259,15 +4179,23 @@ public static unsafe partial class Intents
         public void HandleCreateTaskListCompletion(Intents.INCreateTaskListIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INCreateTaskListIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HandleCreateTaskListCompletion.Value, Native.Library, "handleCreateTaskList:completion:"u8), arg_intent, arg_completion);
         private static class Cache_ConfirmCreateTaskListCompletion { internal static nint Value; }
+        public bool CanInvoke_ConfirmCreateTaskListCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ConfirmCreateTaskListCompletion.Value, Native.Library, "confirmCreateTaskList:completion:"u8)));
         public void ConfirmCreateTaskListCompletion(Intents.INCreateTaskListIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INCreateTaskListIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConfirmCreateTaskListCompletion.Value, Native.Library, "confirmCreateTaskList:completion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveTitleForCreateTaskListWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveTitleForCreateTaskListWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveTitleForCreateTaskListWithCompletion.Value, Native.Library, "resolveTitleForCreateTaskList:withCompletion:"u8)));
         public void ResolveTitleForCreateTaskListWithCompletion(Intents.INCreateTaskListIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INCreateTaskListIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveTitleForCreateTaskListWithCompletion.Value, Native.Library, "resolveTitleForCreateTaskList:withCompletion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveTaskTitlesForCreateTaskListWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveTaskTitlesForCreateTaskListWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveTaskTitlesForCreateTaskListWithCompletion.Value, Native.Library, "resolveTaskTitlesForCreateTaskList:withCompletion:"u8)));
         public void ResolveTaskTitlesForCreateTaskListWithCompletion(Intents.INCreateTaskListIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INCreateTaskListIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveTaskTitlesForCreateTaskListWithCompletion.Value, Native.Library, "resolveTaskTitlesForCreateTaskList:withCompletion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveGroupNameForCreateTaskListWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveGroupNameForCreateTaskListWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveGroupNameForCreateTaskListWithCompletion.Value, Native.Library, "resolveGroupNameForCreateTaskList:withCompletion:"u8)));
         public void ResolveGroupNameForCreateTaskListWithCompletion(Intents.INCreateTaskListIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INCreateTaskListIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveGroupNameForCreateTaskListWithCompletion.Value, Native.Library, "resolveGroupNameForCreateTaskList:withCompletion:"u8), arg_intent, arg_completion);
     }
@@ -4278,9 +4206,6 @@ public static unsafe partial class Intents
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INCreateTaskListIntentResponse"u8);
         public Intents.INIntentResponse AsINIntentResponse => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public ObjCRuntime.ObjCObject Init() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithCodeUserActivity { internal static nint Value; }
         public INCreateTaskListIntentResponse InitWithCodeUserActivity(Intents.INCreateTaskListIntentResponseCode arg_code, Foundation.NSUserActivity arg_userActivity) =>
             ((delegate* unmanaged<nint, nint, Intents.INCreateTaskListIntentResponseCode, Foundation.NSUserActivity, INCreateTaskListIntentResponse>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCodeUserActivity.Value, Native.Library, "initWithCode:userActivity:"u8), arg_code, arg_userActivity);
@@ -4324,12 +4249,18 @@ public static unsafe partial class Intents
         public void HandleDeleteTasksCompletion(Intents.INDeleteTasksIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INDeleteTasksIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HandleDeleteTasksCompletion.Value, Native.Library, "handleDeleteTasks:completion:"u8), arg_intent, arg_completion);
         private static class Cache_ConfirmDeleteTasksCompletion { internal static nint Value; }
+        public bool CanInvoke_ConfirmDeleteTasksCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ConfirmDeleteTasksCompletion.Value, Native.Library, "confirmDeleteTasks:completion:"u8)));
         public void ConfirmDeleteTasksCompletion(Intents.INDeleteTasksIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INDeleteTasksIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConfirmDeleteTasksCompletion.Value, Native.Library, "confirmDeleteTasks:completion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveTaskListForDeleteTasksWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveTaskListForDeleteTasksWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveTaskListForDeleteTasksWithCompletion.Value, Native.Library, "resolveTaskListForDeleteTasks:withCompletion:"u8)));
         public void ResolveTaskListForDeleteTasksWithCompletion(Intents.INDeleteTasksIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INDeleteTasksIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveTaskListForDeleteTasksWithCompletion.Value, Native.Library, "resolveTaskListForDeleteTasks:withCompletion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveTasksForDeleteTasksWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveTasksForDeleteTasksWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveTasksForDeleteTasksWithCompletion.Value, Native.Library, "resolveTasksForDeleteTasks:withCompletion:"u8)));
         public void ResolveTasksForDeleteTasksWithCompletion(Intents.INDeleteTasksIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INDeleteTasksIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveTasksForDeleteTasksWithCompletion.Value, Native.Library, "resolveTasksForDeleteTasks:withCompletion:"u8), arg_intent, arg_completion);
     }
@@ -4340,9 +4271,6 @@ public static unsafe partial class Intents
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INDeleteTasksIntentResponse"u8);
         public Intents.INIntentResponse AsINIntentResponse => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public ObjCRuntime.ObjCObject Init() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithCodeUserActivity { internal static nint Value; }
         public INDeleteTasksIntentResponse InitWithCodeUserActivity(Intents.INDeleteTasksIntentResponseCode arg_code, Foundation.NSUserActivity arg_userActivity) =>
             ((delegate* unmanaged<nint, nint, Intents.INDeleteTasksIntentResponseCode, Foundation.NSUserActivity, INDeleteTasksIntentResponse>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCodeUserActivity.Value, Native.Library, "initWithCode:userActivity:"u8), arg_code, arg_userActivity);
@@ -4461,36 +4389,58 @@ public static unsafe partial class Intents
         public void HandleSearchForNotebookItemsCompletion(Intents.INSearchForNotebookItemsIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSearchForNotebookItemsIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HandleSearchForNotebookItemsCompletion.Value, Native.Library, "handleSearchForNotebookItems:completion:"u8), arg_intent, arg_completion);
         private static class Cache_ConfirmSearchForNotebookItemsCompletion { internal static nint Value; }
+        public bool CanInvoke_ConfirmSearchForNotebookItemsCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ConfirmSearchForNotebookItemsCompletion.Value, Native.Library, "confirmSearchForNotebookItems:completion:"u8)));
         public void ConfirmSearchForNotebookItemsCompletion(Intents.INSearchForNotebookItemsIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSearchForNotebookItemsIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConfirmSearchForNotebookItemsCompletion.Value, Native.Library, "confirmSearchForNotebookItems:completion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveTitleForSearchForNotebookItemsWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveTitleForSearchForNotebookItemsWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveTitleForSearchForNotebookItemsWithCompletion.Value, Native.Library, "resolveTitleForSearchForNotebookItems:withCompletion:"u8)));
         public void ResolveTitleForSearchForNotebookItemsWithCompletion(Intents.INSearchForNotebookItemsIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSearchForNotebookItemsIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveTitleForSearchForNotebookItemsWithCompletion.Value, Native.Library, "resolveTitleForSearchForNotebookItems:withCompletion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveContentForSearchForNotebookItemsWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveContentForSearchForNotebookItemsWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveContentForSearchForNotebookItemsWithCompletion.Value, Native.Library, "resolveContentForSearchForNotebookItems:withCompletion:"u8)));
         public void ResolveContentForSearchForNotebookItemsWithCompletion(Intents.INSearchForNotebookItemsIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSearchForNotebookItemsIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveContentForSearchForNotebookItemsWithCompletion.Value, Native.Library, "resolveContentForSearchForNotebookItems:withCompletion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveItemTypeForSearchForNotebookItemsWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveItemTypeForSearchForNotebookItemsWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveItemTypeForSearchForNotebookItemsWithCompletion.Value, Native.Library, "resolveItemTypeForSearchForNotebookItems:withCompletion:"u8)));
         public void ResolveItemTypeForSearchForNotebookItemsWithCompletion(Intents.INSearchForNotebookItemsIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSearchForNotebookItemsIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveItemTypeForSearchForNotebookItemsWithCompletion.Value, Native.Library, "resolveItemTypeForSearchForNotebookItems:withCompletion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveStatusForSearchForNotebookItemsWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveStatusForSearchForNotebookItemsWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveStatusForSearchForNotebookItemsWithCompletion.Value, Native.Library, "resolveStatusForSearchForNotebookItems:withCompletion:"u8)));
         public void ResolveStatusForSearchForNotebookItemsWithCompletion(Intents.INSearchForNotebookItemsIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSearchForNotebookItemsIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveStatusForSearchForNotebookItemsWithCompletion.Value, Native.Library, "resolveStatusForSearchForNotebookItems:withCompletion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveLocationForSearchForNotebookItemsWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveLocationForSearchForNotebookItemsWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveLocationForSearchForNotebookItemsWithCompletion.Value, Native.Library, "resolveLocationForSearchForNotebookItems:withCompletion:"u8)));
         public void ResolveLocationForSearchForNotebookItemsWithCompletion(Intents.INSearchForNotebookItemsIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSearchForNotebookItemsIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveLocationForSearchForNotebookItemsWithCompletion.Value, Native.Library, "resolveLocationForSearchForNotebookItems:withCompletion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveLocationSearchTypeForSearchForNotebookItemsWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveLocationSearchTypeForSearchForNotebookItemsWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveLocationSearchTypeForSearchForNotebookItemsWithCompletion.Value, Native.Library, "resolveLocationSearchTypeForSearchForNotebookItems:withCompletion:"u8)));
         public void ResolveLocationSearchTypeForSearchForNotebookItemsWithCompletion(Intents.INSearchForNotebookItemsIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSearchForNotebookItemsIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveLocationSearchTypeForSearchForNotebookItemsWithCompletion.Value, Native.Library, "resolveLocationSearchTypeForSearchForNotebookItems:withCompletion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveDateTimeForSearchForNotebookItemsWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveDateTimeForSearchForNotebookItemsWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveDateTimeForSearchForNotebookItemsWithCompletion.Value, Native.Library, "resolveDateTimeForSearchForNotebookItems:withCompletion:"u8)));
         public void ResolveDateTimeForSearchForNotebookItemsWithCompletion(Intents.INSearchForNotebookItemsIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSearchForNotebookItemsIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveDateTimeForSearchForNotebookItemsWithCompletion.Value, Native.Library, "resolveDateTimeForSearchForNotebookItems:withCompletion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveDateSearchTypeForSearchForNotebookItemsWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveDateSearchTypeForSearchForNotebookItemsWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveDateSearchTypeForSearchForNotebookItemsWithCompletion.Value, Native.Library, "resolveDateSearchTypeForSearchForNotebookItems:withCompletion:"u8)));
         public void ResolveDateSearchTypeForSearchForNotebookItemsWithCompletion(Intents.INSearchForNotebookItemsIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSearchForNotebookItemsIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveDateSearchTypeForSearchForNotebookItemsWithCompletion.Value, Native.Library, "resolveDateSearchTypeForSearchForNotebookItems:withCompletion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveTemporalEventTriggerTypesForSearchForNotebookItemsWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveTemporalEventTriggerTypesForSearchForNotebookItemsWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveTemporalEventTriggerTypesForSearchForNotebookItemsWithCompletion.Value, Native.Library, "resolveTemporalEventTriggerTypesForSearchForNotebookItems:withCompletion:"u8)));
         public void ResolveTemporalEventTriggerTypesForSearchForNotebookItemsWithCompletion(Intents.INSearchForNotebookItemsIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSearchForNotebookItemsIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveTemporalEventTriggerTypesForSearchForNotebookItemsWithCompletion.Value, Native.Library, "resolveTemporalEventTriggerTypesForSearchForNotebookItems:withCompletion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveTaskPriorityForSearchForNotebookItemsWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveTaskPriorityForSearchForNotebookItemsWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveTaskPriorityForSearchForNotebookItemsWithCompletion.Value, Native.Library, "resolveTaskPriorityForSearchForNotebookItems:withCompletion:"u8)));
         public void ResolveTaskPriorityForSearchForNotebookItemsWithCompletion(Intents.INSearchForNotebookItemsIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSearchForNotebookItemsIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveTaskPriorityForSearchForNotebookItemsWithCompletion.Value, Native.Library, "resolveTaskPriorityForSearchForNotebookItems:withCompletion:"u8), arg_intent, arg_completion);
     }
@@ -4501,9 +4451,6 @@ public static unsafe partial class Intents
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INSearchForNotebookItemsIntentResponse"u8);
         public Intents.INIntentResponse AsINIntentResponse => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public ObjCRuntime.ObjCObject Init() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithCodeUserActivity { internal static nint Value; }
         public INSearchForNotebookItemsIntentResponse InitWithCodeUserActivity(Intents.INSearchForNotebookItemsIntentResponseCode arg_code, Foundation.NSUserActivity arg_userActivity) =>
             ((delegate* unmanaged<nint, nint, Intents.INSearchForNotebookItemsIntentResponseCode, Foundation.NSUserActivity, INSearchForNotebookItemsIntentResponse>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCodeUserActivity.Value, Native.Library, "initWithCode:userActivity:"u8), arg_code, arg_userActivity);
@@ -4667,27 +4614,43 @@ public static unsafe partial class Intents
         public void HandleSetTaskAttributeCompletion(Intents.INSetTaskAttributeIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSetTaskAttributeIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HandleSetTaskAttributeCompletion.Value, Native.Library, "handleSetTaskAttribute:completion:"u8), arg_intent, arg_completion);
         private static class Cache_ConfirmSetTaskAttributeCompletion { internal static nint Value; }
+        public bool CanInvoke_ConfirmSetTaskAttributeCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ConfirmSetTaskAttributeCompletion.Value, Native.Library, "confirmSetTaskAttribute:completion:"u8)));
         public void ConfirmSetTaskAttributeCompletion(Intents.INSetTaskAttributeIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSetTaskAttributeIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConfirmSetTaskAttributeCompletion.Value, Native.Library, "confirmSetTaskAttribute:completion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveTargetTaskForSetTaskAttributeWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveTargetTaskForSetTaskAttributeWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveTargetTaskForSetTaskAttributeWithCompletion.Value, Native.Library, "resolveTargetTaskForSetTaskAttribute:withCompletion:"u8)));
         public void ResolveTargetTaskForSetTaskAttributeWithCompletion(Intents.INSetTaskAttributeIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSetTaskAttributeIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveTargetTaskForSetTaskAttributeWithCompletion.Value, Native.Library, "resolveTargetTaskForSetTaskAttribute:withCompletion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveTaskTitleForSetTaskAttributeWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveTaskTitleForSetTaskAttributeWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveTaskTitleForSetTaskAttributeWithCompletion.Value, Native.Library, "resolveTaskTitleForSetTaskAttribute:withCompletion:"u8)));
         public void ResolveTaskTitleForSetTaskAttributeWithCompletion(Intents.INSetTaskAttributeIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSetTaskAttributeIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveTaskTitleForSetTaskAttributeWithCompletion.Value, Native.Library, "resolveTaskTitleForSetTaskAttribute:withCompletion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveStatusForSetTaskAttributeWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveStatusForSetTaskAttributeWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveStatusForSetTaskAttributeWithCompletion.Value, Native.Library, "resolveStatusForSetTaskAttribute:withCompletion:"u8)));
         public void ResolveStatusForSetTaskAttributeWithCompletion(Intents.INSetTaskAttributeIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSetTaskAttributeIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveStatusForSetTaskAttributeWithCompletion.Value, Native.Library, "resolveStatusForSetTaskAttribute:withCompletion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolvePriorityForSetTaskAttributeWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolvePriorityForSetTaskAttributeWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolvePriorityForSetTaskAttributeWithCompletion.Value, Native.Library, "resolvePriorityForSetTaskAttribute:withCompletion:"u8)));
         public void ResolvePriorityForSetTaskAttributeWithCompletion(Intents.INSetTaskAttributeIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSetTaskAttributeIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolvePriorityForSetTaskAttributeWithCompletion.Value, Native.Library, "resolvePriorityForSetTaskAttribute:withCompletion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveSpatialEventTriggerForSetTaskAttributeWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveSpatialEventTriggerForSetTaskAttributeWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveSpatialEventTriggerForSetTaskAttributeWithCompletion.Value, Native.Library, "resolveSpatialEventTriggerForSetTaskAttribute:withCompletion:"u8)));
         public void ResolveSpatialEventTriggerForSetTaskAttributeWithCompletion(Intents.INSetTaskAttributeIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSetTaskAttributeIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveSpatialEventTriggerForSetTaskAttributeWithCompletion.Value, Native.Library, "resolveSpatialEventTriggerForSetTaskAttribute:withCompletion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveTemporalEventTriggerForSetTaskAttributeWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveTemporalEventTriggerForSetTaskAttributeWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveTemporalEventTriggerForSetTaskAttributeWithCompletion.Value, Native.Library, "resolveTemporalEventTriggerForSetTaskAttribute:withCompletion:"u8)));
         public void ResolveTemporalEventTriggerForSetTaskAttributeWithCompletion(Intents.INSetTaskAttributeIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSetTaskAttributeIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveTemporalEventTriggerForSetTaskAttributeWithCompletion.Value, Native.Library, "resolveTemporalEventTriggerForSetTaskAttribute:withCompletion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveTemporalEventTriggerForSetTaskAttributeCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveTemporalEventTriggerForSetTaskAttributeCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveTemporalEventTriggerForSetTaskAttributeCompletion.Value, Native.Library, "resolveTemporalEventTriggerForSetTaskAttribute:completion:"u8)));
         public void ResolveTemporalEventTriggerForSetTaskAttributeCompletion(Intents.INSetTaskAttributeIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSetTaskAttributeIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveTemporalEventTriggerForSetTaskAttributeCompletion.Value, Native.Library, "resolveTemporalEventTriggerForSetTaskAttribute:completion:"u8), arg_intent, arg_completion);
     }
@@ -4698,9 +4661,6 @@ public static unsafe partial class Intents
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INSetTaskAttributeIntentResponse"u8);
         public Intents.INIntentResponse AsINIntentResponse => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public ObjCRuntime.ObjCObject Init() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithCodeUserActivity { internal static nint Value; }
         public INSetTaskAttributeIntentResponse InitWithCodeUserActivity(Intents.INSetTaskAttributeIntentResponseCode arg_code, Foundation.NSUserActivity arg_userActivity) =>
             ((delegate* unmanaged<nint, nint, Intents.INSetTaskAttributeIntentResponseCode, Foundation.NSUserActivity, INSetTaskAttributeIntentResponse>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCodeUserActivity.Value, Native.Library, "initWithCode:userActivity:"u8), arg_code, arg_userActivity);
@@ -4758,12 +4718,18 @@ public static unsafe partial class Intents
         public void HandleSnoozeTasksCompletion(Intents.INSnoozeTasksIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSnoozeTasksIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HandleSnoozeTasksCompletion.Value, Native.Library, "handleSnoozeTasks:completion:"u8), arg_intent, arg_completion);
         private static class Cache_ConfirmSnoozeTasksCompletion { internal static nint Value; }
+        public bool CanInvoke_ConfirmSnoozeTasksCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ConfirmSnoozeTasksCompletion.Value, Native.Library, "confirmSnoozeTasks:completion:"u8)));
         public void ConfirmSnoozeTasksCompletion(Intents.INSnoozeTasksIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSnoozeTasksIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConfirmSnoozeTasksCompletion.Value, Native.Library, "confirmSnoozeTasks:completion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveTasksForSnoozeTasksWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveTasksForSnoozeTasksWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveTasksForSnoozeTasksWithCompletion.Value, Native.Library, "resolveTasksForSnoozeTasks:withCompletion:"u8)));
         public void ResolveTasksForSnoozeTasksWithCompletion(Intents.INSnoozeTasksIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSnoozeTasksIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveTasksForSnoozeTasksWithCompletion.Value, Native.Library, "resolveTasksForSnoozeTasks:withCompletion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveNextTriggerTimeForSnoozeTasksWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveNextTriggerTimeForSnoozeTasksWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveNextTriggerTimeForSnoozeTasksWithCompletion.Value, Native.Library, "resolveNextTriggerTimeForSnoozeTasks:withCompletion:"u8)));
         public void ResolveNextTriggerTimeForSnoozeTasksWithCompletion(Intents.INSnoozeTasksIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSnoozeTasksIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveNextTriggerTimeForSnoozeTasksWithCompletion.Value, Native.Library, "resolveNextTriggerTimeForSnoozeTasks:withCompletion:"u8), arg_intent, arg_completion);
     }
@@ -4774,9 +4740,6 @@ public static unsafe partial class Intents
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INSnoozeTasksIntentResponse"u8);
         public Intents.INIntentResponse AsINIntentResponse => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public ObjCRuntime.ObjCObject Init() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithCodeUserActivity { internal static nint Value; }
         public INSnoozeTasksIntentResponse InitWithCodeUserActivity(Intents.INSnoozeTasksIntentResponseCode arg_code, Foundation.NSUserActivity arg_userActivity) =>
             ((delegate* unmanaged<nint, nint, Intents.INSnoozeTasksIntentResponseCode, Foundation.NSUserActivity, INSnoozeTasksIntentResponse>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCodeUserActivity.Value, Native.Library, "initWithCode:userActivity:"u8), arg_code, arg_userActivity);
@@ -4845,9 +4808,6 @@ public static unsafe partial class Intents
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public INBillPayee Init() =>
-            ((delegate* unmanaged<nint, nint, INBillPayee>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithNicknameNumberOrganizationName { internal static nint Value; }
         public INBillPayee InitWithNicknameNumberOrganizationName(Intents.INSpeakableString arg_nickname, Foundation.NSString arg_number, Intents.INSpeakableString arg_organizationName) =>
             ((delegate* unmanaged<nint, nint, Intents.INSpeakableString, Foundation.NSString, Intents.INSpeakableString, INBillPayee>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithNicknameNumberOrganizationName.Value, Native.Library, "initWithNickname:number:organizationName:"u8), arg_nickname, arg_number, arg_organizationName);
@@ -4870,9 +4830,6 @@ public static unsafe partial class Intents
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public INPaymentAccount Init() =>
-            ((delegate* unmanaged<nint, nint, INPaymentAccount>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithNicknameNumberAccountTypeOrganizationNameBalanceSecondaryBalance { internal static nint Value; }
         public INPaymentAccount InitWithNicknameNumberAccountTypeOrganizationNameBalanceSecondaryBalance(Intents.INSpeakableString arg_nickname, Foundation.NSString arg_number, Intents.INAccountType arg_accountType, Intents.INSpeakableString arg_organizationName, Intents.INBalanceAmount arg_balance, Intents.INBalanceAmount arg_secondaryBalance) =>
             ((delegate* unmanaged<nint, nint, Intents.INSpeakableString, Foundation.NSString, Intents.INAccountType, Intents.INSpeakableString, Intents.INBalanceAmount, Intents.INBalanceAmount, INPaymentAccount>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithNicknameNumberAccountTypeOrganizationNameBalanceSecondaryBalance.Value, Native.Library, "initWithNickname:number:accountType:organizationName:balance:secondaryBalance:"u8), arg_nickname, arg_number, arg_accountType, arg_organizationName, arg_balance, arg_secondaryBalance);
@@ -4907,9 +4864,6 @@ public static unsafe partial class Intents
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public ObjCRuntime.ObjCObject Init() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithAmountBalanceType { internal static nint Value; }
         public INBalanceAmount InitWithAmountBalanceType(Foundation.NSDecimalNumber arg_amount, Intents.INBalanceType arg_balanceType) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSDecimalNumber, Intents.INBalanceType, INBalanceAmount>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithAmountBalanceType.Value, Native.Library, "initWithAmount:balanceType:"u8), arg_amount, arg_balanceType);
@@ -4935,9 +4889,6 @@ public static unsafe partial class Intents
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public INPaymentAmount Init() =>
-            ((delegate* unmanaged<nint, nint, INPaymentAmount>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithAmountTypeAmount { internal static nint Value; }
         public INPaymentAmount InitWithAmountTypeAmount(Intents.INAmountType arg_amountType, Intents.INCurrencyAmount arg_amount) =>
             ((delegate* unmanaged<nint, nint, Intents.INAmountType, Intents.INCurrencyAmount, INPaymentAmount>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithAmountTypeAmount.Value, Native.Library, "initWithAmountType:amount:"u8), arg_amountType, arg_amount);
@@ -4957,9 +4908,6 @@ public static unsafe partial class Intents
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public INCurrencyAmount Init() =>
-            ((delegate* unmanaged<nint, nint, INCurrencyAmount>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithAmountCurrencyCode { internal static nint Value; }
         public INCurrencyAmount InitWithAmountCurrencyCode(Foundation.NSDecimalNumber arg_amount, Foundation.NSString arg_currencyCode) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSDecimalNumber, Foundation.NSString, INCurrencyAmount>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithAmountCurrencyCode.Value, Native.Library, "initWithAmount:currencyCode:"u8), arg_amount, arg_currencyCode);
@@ -4980,27 +4928,43 @@ public static unsafe partial class Intents
         public void HandlePayBillCompletion(Intents.INPayBillIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INPayBillIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HandlePayBillCompletion.Value, Native.Library, "handlePayBill:completion:"u8), arg_intent, arg_completion);
         private static class Cache_ConfirmPayBillCompletion { internal static nint Value; }
+        public bool CanInvoke_ConfirmPayBillCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ConfirmPayBillCompletion.Value, Native.Library, "confirmPayBill:completion:"u8)));
         public void ConfirmPayBillCompletion(Intents.INPayBillIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INPayBillIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConfirmPayBillCompletion.Value, Native.Library, "confirmPayBill:completion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveBillPayeeForPayBillWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveBillPayeeForPayBillWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveBillPayeeForPayBillWithCompletion.Value, Native.Library, "resolveBillPayeeForPayBill:withCompletion:"u8)));
         public void ResolveBillPayeeForPayBillWithCompletion(Intents.INPayBillIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INPayBillIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveBillPayeeForPayBillWithCompletion.Value, Native.Library, "resolveBillPayeeForPayBill:withCompletion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveFromAccountForPayBillWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveFromAccountForPayBillWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveFromAccountForPayBillWithCompletion.Value, Native.Library, "resolveFromAccountForPayBill:withCompletion:"u8)));
         public void ResolveFromAccountForPayBillWithCompletion(Intents.INPayBillIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INPayBillIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveFromAccountForPayBillWithCompletion.Value, Native.Library, "resolveFromAccountForPayBill:withCompletion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveTransactionAmountForPayBillWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveTransactionAmountForPayBillWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveTransactionAmountForPayBillWithCompletion.Value, Native.Library, "resolveTransactionAmountForPayBill:withCompletion:"u8)));
         public void ResolveTransactionAmountForPayBillWithCompletion(Intents.INPayBillIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INPayBillIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveTransactionAmountForPayBillWithCompletion.Value, Native.Library, "resolveTransactionAmountForPayBill:withCompletion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveTransactionScheduledDateForPayBillWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveTransactionScheduledDateForPayBillWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveTransactionScheduledDateForPayBillWithCompletion.Value, Native.Library, "resolveTransactionScheduledDateForPayBill:withCompletion:"u8)));
         public void ResolveTransactionScheduledDateForPayBillWithCompletion(Intents.INPayBillIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INPayBillIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveTransactionScheduledDateForPayBillWithCompletion.Value, Native.Library, "resolveTransactionScheduledDateForPayBill:withCompletion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveTransactionNoteForPayBillWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveTransactionNoteForPayBillWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveTransactionNoteForPayBillWithCompletion.Value, Native.Library, "resolveTransactionNoteForPayBill:withCompletion:"u8)));
         public void ResolveTransactionNoteForPayBillWithCompletion(Intents.INPayBillIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INPayBillIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveTransactionNoteForPayBillWithCompletion.Value, Native.Library, "resolveTransactionNoteForPayBill:withCompletion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveBillTypeForPayBillWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveBillTypeForPayBillWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveBillTypeForPayBillWithCompletion.Value, Native.Library, "resolveBillTypeForPayBill:withCompletion:"u8)));
         public void ResolveBillTypeForPayBillWithCompletion(Intents.INPayBillIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INPayBillIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveBillTypeForPayBillWithCompletion.Value, Native.Library, "resolveBillTypeForPayBill:withCompletion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveDueDateForPayBillWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveDueDateForPayBillWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveDueDateForPayBillWithCompletion.Value, Native.Library, "resolveDueDateForPayBill:withCompletion:"u8)));
         public void ResolveDueDateForPayBillWithCompletion(Intents.INPayBillIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INPayBillIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveDueDateForPayBillWithCompletion.Value, Native.Library, "resolveDueDateForPayBill:withCompletion:"u8), arg_intent, arg_completion);
     }
@@ -5011,9 +4975,6 @@ public static unsafe partial class Intents
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INPayBillIntentResponse"u8);
         public Intents.INIntentResponse AsINIntentResponse => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public ObjCRuntime.ObjCObject Init() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithCodeUserActivity { internal static nint Value; }
         public INPayBillIntentResponse InitWithCodeUserActivity(Intents.INPayBillIntentResponseCode arg_code, Foundation.NSUserActivity arg_userActivity) =>
             ((delegate* unmanaged<nint, nint, Intents.INPayBillIntentResponseCode, Foundation.NSUserActivity, INPayBillIntentResponse>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCodeUserActivity.Value, Native.Library, "initWithCode:userActivity:"u8), arg_code, arg_userActivity);
@@ -5060,9 +5021,6 @@ public static unsafe partial class Intents
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public INBillDetails Init() =>
-            ((delegate* unmanaged<nint, nint, INBillDetails>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithBillTypePaymentStatusBillPayeeAmountDueMinimumDueLateFeeDueDatePaymentDate { internal static nint Value; }
         public INBillDetails InitWithBillTypePaymentStatusBillPayeeAmountDueMinimumDueLateFeeDueDatePaymentDate(Intents.INBillType arg_billType, Intents.INPaymentStatus arg_paymentStatus, Intents.INBillPayee arg_billPayee, Intents.INCurrencyAmount arg_amountDue, Intents.INCurrencyAmount arg_minimumDue, Intents.INCurrencyAmount arg_lateFee, Foundation.NSDateComponents arg_dueDate, Foundation.NSDateComponents arg_paymentDate) =>
             ((delegate* unmanaged<nint, nint, Intents.INBillType, Intents.INPaymentStatus, Intents.INBillPayee, Intents.INCurrencyAmount, Intents.INCurrencyAmount, Intents.INCurrencyAmount, Foundation.NSDateComponents, Foundation.NSDateComponents, INBillDetails>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithBillTypePaymentStatusBillPayeeAmountDueMinimumDueLateFeeDueDatePaymentDate.Value, Native.Library, "initWithBillType:paymentStatus:billPayee:amountDue:minimumDue:lateFee:dueDate:paymentDate:"u8), arg_billType, arg_paymentStatus, arg_billPayee, arg_amountDue, arg_minimumDue, arg_lateFee, arg_dueDate, arg_paymentDate);
@@ -5176,15 +5134,9 @@ public static unsafe partial class Intents
         private static class Cache_SuccessWithResolvedBillType { internal static nint Value; }
         public static INBillTypeResolutionResult SuccessWithResolvedBillType(Intents.INBillType arg_resolvedBillType) =>
             ((delegate* unmanaged<nint, nint, Intents.INBillType, INBillTypeResolutionResult>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SuccessWithResolvedBillType.Value, Native.Library, "successWithResolvedBillType:"u8), arg_resolvedBillType);
-        private static class Cache_SuccessWithResolvedValue { internal static nint Value; }
-        public static INBillTypeResolutionResult SuccessWithResolvedValue(Intents.INBillType arg_resolvedValue) =>
-            ((delegate* unmanaged<nint, nint, Intents.INBillType, INBillTypeResolutionResult>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SuccessWithResolvedValue.Value, Native.Library, "successWithResolvedValue:"u8), arg_resolvedValue);
         private static class Cache_ConfirmationRequiredWithBillTypeToConfirm { internal static nint Value; }
         public static INBillTypeResolutionResult ConfirmationRequiredWithBillTypeToConfirm(Intents.INBillType arg_billTypeToConfirm) =>
             ((delegate* unmanaged<nint, nint, Intents.INBillType, INBillTypeResolutionResult>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ConfirmationRequiredWithBillTypeToConfirm.Value, Native.Library, "confirmationRequiredWithBillTypeToConfirm:"u8), arg_billTypeToConfirm);
-        private static class Cache_ConfirmationRequiredWithValueToConfirm { internal static nint Value; }
-        public static INBillTypeResolutionResult ConfirmationRequiredWithValueToConfirm(Intents.INBillType arg_valueToConfirm) =>
-            ((delegate* unmanaged<nint, nint, Intents.INBillType, INBillTypeResolutionResult>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ConfirmationRequiredWithValueToConfirm.Value, Native.Library, "confirmationRequiredWithValueToConfirm:"u8), arg_valueToConfirm);
     }
     public readonly partial struct INRequestPaymentIntent(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -5216,21 +5168,33 @@ public static unsafe partial class Intents
         public void HandleRequestPaymentCompletion(Intents.INRequestPaymentIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INRequestPaymentIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HandleRequestPaymentCompletion.Value, Native.Library, "handleRequestPayment:completion:"u8), arg_intent, arg_completion);
         private static class Cache_ConfirmRequestPaymentCompletion { internal static nint Value; }
+        public bool CanInvoke_ConfirmRequestPaymentCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ConfirmRequestPaymentCompletion.Value, Native.Library, "confirmRequestPayment:completion:"u8)));
         public void ConfirmRequestPaymentCompletion(Intents.INRequestPaymentIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INRequestPaymentIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConfirmRequestPaymentCompletion.Value, Native.Library, "confirmRequestPayment:completion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolvePayerForRequestPaymentWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolvePayerForRequestPaymentWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolvePayerForRequestPaymentWithCompletion.Value, Native.Library, "resolvePayerForRequestPayment:withCompletion:"u8)));
         public void ResolvePayerForRequestPaymentWithCompletion(Intents.INRequestPaymentIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INRequestPaymentIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolvePayerForRequestPaymentWithCompletion.Value, Native.Library, "resolvePayerForRequestPayment:withCompletion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolvePayerForRequestPaymentCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolvePayerForRequestPaymentCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolvePayerForRequestPaymentCompletion.Value, Native.Library, "resolvePayerForRequestPayment:completion:"u8)));
         public void ResolvePayerForRequestPaymentCompletion(Intents.INRequestPaymentIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INRequestPaymentIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolvePayerForRequestPaymentCompletion.Value, Native.Library, "resolvePayerForRequestPayment:completion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveCurrencyAmountForRequestPaymentWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveCurrencyAmountForRequestPaymentWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveCurrencyAmountForRequestPaymentWithCompletion.Value, Native.Library, "resolveCurrencyAmountForRequestPayment:withCompletion:"u8)));
         public void ResolveCurrencyAmountForRequestPaymentWithCompletion(Intents.INRequestPaymentIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INRequestPaymentIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveCurrencyAmountForRequestPaymentWithCompletion.Value, Native.Library, "resolveCurrencyAmountForRequestPayment:withCompletion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveCurrencyAmountForRequestPaymentCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveCurrencyAmountForRequestPaymentCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveCurrencyAmountForRequestPaymentCompletion.Value, Native.Library, "resolveCurrencyAmountForRequestPayment:completion:"u8)));
         public void ResolveCurrencyAmountForRequestPaymentCompletion(Intents.INRequestPaymentIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INRequestPaymentIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveCurrencyAmountForRequestPaymentCompletion.Value, Native.Library, "resolveCurrencyAmountForRequestPayment:completion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveNoteForRequestPaymentWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveNoteForRequestPaymentWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveNoteForRequestPaymentWithCompletion.Value, Native.Library, "resolveNoteForRequestPayment:withCompletion:"u8)));
         public void ResolveNoteForRequestPaymentWithCompletion(Intents.INRequestPaymentIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INRequestPaymentIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveNoteForRequestPaymentWithCompletion.Value, Native.Library, "resolveNoteForRequestPayment:withCompletion:"u8), arg_intent, arg_completion);
     }
@@ -5241,9 +5205,6 @@ public static unsafe partial class Intents
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INRequestPaymentIntentResponse"u8);
         public Intents.INIntentResponse AsINIntentResponse => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public ObjCRuntime.ObjCObject Init() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithCodeUserActivity { internal static nint Value; }
         public INRequestPaymentIntentResponse InitWithCodeUserActivity(Intents.INRequestPaymentIntentResponseCode arg_code, Foundation.NSUserActivity arg_userActivity) =>
             ((delegate* unmanaged<nint, nint, Intents.INRequestPaymentIntentResponseCode, Foundation.NSUserActivity, INRequestPaymentIntentResponse>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCodeUserActivity.Value, Native.Library, "initWithCode:userActivity:"u8), arg_code, arg_userActivity);
@@ -5266,9 +5227,6 @@ public static unsafe partial class Intents
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public INPaymentRecord Init() =>
-            ((delegate* unmanaged<nint, nint, INPaymentRecord>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithPayeePayerCurrencyAmountPaymentMethodNoteStatusFeeAmount { internal static nint Value; }
         public INPaymentRecord InitWithPayeePayerCurrencyAmountPaymentMethodNoteStatusFeeAmount(Intents.INPerson arg_payee, Intents.INPerson arg_payer, Intents.INCurrencyAmount arg_currencyAmount, Intents.INPaymentMethod arg_paymentMethod, Foundation.NSString arg_note, Intents.INPaymentStatus arg_status, Intents.INCurrencyAmount arg_feeAmount) =>
             ((delegate* unmanaged<nint, nint, Intents.INPerson, Intents.INPerson, Intents.INCurrencyAmount, Intents.INPaymentMethod, Foundation.NSString, Intents.INPaymentStatus, Intents.INCurrencyAmount, INPaymentRecord>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithPayeePayerCurrencyAmountPaymentMethodNoteStatusFeeAmount.Value, Native.Library, "initWithPayee:payer:currencyAmount:paymentMethod:note:status:feeAmount:"u8), arg_payee, arg_payer, arg_currencyAmount, arg_paymentMethod, arg_note, arg_status, arg_feeAmount);
@@ -5306,9 +5264,6 @@ public static unsafe partial class Intents
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public INPaymentMethod Init() =>
-            ((delegate* unmanaged<nint, nint, INPaymentMethod>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithTypeNameIdentificationHintIcon { internal static nint Value; }
         public INPaymentMethod InitWithTypeNameIdentificationHintIcon(Intents.INPaymentMethodType arg_type, Foundation.NSString arg_name, Foundation.NSString arg_identificationHint, Intents.INImage arg_icon) =>
             ((delegate* unmanaged<nint, nint, Intents.INPaymentMethodType, Foundation.NSString, Foundation.NSString, Intents.INImage, INPaymentMethod>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithTypeNameIdentificationHintIcon.Value, Native.Library, "initWithType:name:identificationHint:icon:"u8), arg_type, arg_name, arg_identificationHint, arg_icon);
@@ -5406,18 +5361,28 @@ public static unsafe partial class Intents
         public void HandleSearchForAccountsCompletion(Intents.INSearchForAccountsIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSearchForAccountsIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HandleSearchForAccountsCompletion.Value, Native.Library, "handleSearchForAccounts:completion:"u8), arg_intent, arg_completion);
         private static class Cache_ConfirmSearchForAccountsCompletion { internal static nint Value; }
+        public bool CanInvoke_ConfirmSearchForAccountsCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ConfirmSearchForAccountsCompletion.Value, Native.Library, "confirmSearchForAccounts:completion:"u8)));
         public void ConfirmSearchForAccountsCompletion(Intents.INSearchForAccountsIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSearchForAccountsIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConfirmSearchForAccountsCompletion.Value, Native.Library, "confirmSearchForAccounts:completion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveAccountNicknameForSearchForAccountsWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveAccountNicknameForSearchForAccountsWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveAccountNicknameForSearchForAccountsWithCompletion.Value, Native.Library, "resolveAccountNicknameForSearchForAccounts:withCompletion:"u8)));
         public void ResolveAccountNicknameForSearchForAccountsWithCompletion(Intents.INSearchForAccountsIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSearchForAccountsIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveAccountNicknameForSearchForAccountsWithCompletion.Value, Native.Library, "resolveAccountNicknameForSearchForAccounts:withCompletion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveAccountTypeForSearchForAccountsWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveAccountTypeForSearchForAccountsWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveAccountTypeForSearchForAccountsWithCompletion.Value, Native.Library, "resolveAccountTypeForSearchForAccounts:withCompletion:"u8)));
         public void ResolveAccountTypeForSearchForAccountsWithCompletion(Intents.INSearchForAccountsIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSearchForAccountsIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveAccountTypeForSearchForAccountsWithCompletion.Value, Native.Library, "resolveAccountTypeForSearchForAccounts:withCompletion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveOrganizationNameForSearchForAccountsWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveOrganizationNameForSearchForAccountsWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveOrganizationNameForSearchForAccountsWithCompletion.Value, Native.Library, "resolveOrganizationNameForSearchForAccounts:withCompletion:"u8)));
         public void ResolveOrganizationNameForSearchForAccountsWithCompletion(Intents.INSearchForAccountsIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSearchForAccountsIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveOrganizationNameForSearchForAccountsWithCompletion.Value, Native.Library, "resolveOrganizationNameForSearchForAccounts:withCompletion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveRequestedBalanceTypeForSearchForAccountsWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveRequestedBalanceTypeForSearchForAccountsWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveRequestedBalanceTypeForSearchForAccountsWithCompletion.Value, Native.Library, "resolveRequestedBalanceTypeForSearchForAccounts:withCompletion:"u8)));
         public void ResolveRequestedBalanceTypeForSearchForAccountsWithCompletion(Intents.INSearchForAccountsIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSearchForAccountsIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveRequestedBalanceTypeForSearchForAccountsWithCompletion.Value, Native.Library, "resolveRequestedBalanceTypeForSearchForAccounts:withCompletion:"u8), arg_intent, arg_completion);
     }
@@ -5428,9 +5393,6 @@ public static unsafe partial class Intents
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INSearchForAccountsIntentResponse"u8);
         public Intents.INIntentResponse AsINIntentResponse => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public ObjCRuntime.ObjCObject Init() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithCodeUserActivity { internal static nint Value; }
         public INSearchForAccountsIntentResponse InitWithCodeUserActivity(Intents.INSearchForAccountsIntentResponseCode arg_code, Foundation.NSUserActivity arg_userActivity) =>
             ((delegate* unmanaged<nint, nint, Intents.INSearchForAccountsIntentResponseCode, Foundation.NSUserActivity, INSearchForAccountsIntentResponse>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCodeUserActivity.Value, Native.Library, "initWithCode:userActivity:"u8), arg_code, arg_userActivity);
@@ -5454,15 +5416,9 @@ public static unsafe partial class Intents
         private static class Cache_SuccessWithResolvedAccountType { internal static nint Value; }
         public static INAccountTypeResolutionResult SuccessWithResolvedAccountType(Intents.INAccountType arg_resolvedAccountType) =>
             ((delegate* unmanaged<nint, nint, Intents.INAccountType, INAccountTypeResolutionResult>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SuccessWithResolvedAccountType.Value, Native.Library, "successWithResolvedAccountType:"u8), arg_resolvedAccountType);
-        private static class Cache_SuccessWithResolvedValue { internal static nint Value; }
-        public static INAccountTypeResolutionResult SuccessWithResolvedValue(Intents.INAccountType arg_resolvedValue) =>
-            ((delegate* unmanaged<nint, nint, Intents.INAccountType, INAccountTypeResolutionResult>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SuccessWithResolvedValue.Value, Native.Library, "successWithResolvedValue:"u8), arg_resolvedValue);
         private static class Cache_ConfirmationRequiredWithAccountTypeToConfirm { internal static nint Value; }
         public static INAccountTypeResolutionResult ConfirmationRequiredWithAccountTypeToConfirm(Intents.INAccountType arg_accountTypeToConfirm) =>
             ((delegate* unmanaged<nint, nint, Intents.INAccountType, INAccountTypeResolutionResult>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ConfirmationRequiredWithAccountTypeToConfirm.Value, Native.Library, "confirmationRequiredWithAccountTypeToConfirm:"u8), arg_accountTypeToConfirm);
-        private static class Cache_ConfirmationRequiredWithValueToConfirm { internal static nint Value; }
-        public static INAccountTypeResolutionResult ConfirmationRequiredWithValueToConfirm(Intents.INAccountType arg_valueToConfirm) =>
-            ((delegate* unmanaged<nint, nint, Intents.INAccountType, INAccountTypeResolutionResult>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ConfirmationRequiredWithValueToConfirm.Value, Native.Library, "confirmationRequiredWithValueToConfirm:"u8), arg_valueToConfirm);
     }
     public readonly partial struct INBalanceTypeResolutionResult(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -5514,21 +5470,33 @@ public static unsafe partial class Intents
         public void HandleSearchForBillsCompletion(Intents.INSearchForBillsIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSearchForBillsIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HandleSearchForBillsCompletion.Value, Native.Library, "handleSearchForBills:completion:"u8), arg_intent, arg_completion);
         private static class Cache_ConfirmSearchForBillsCompletion { internal static nint Value; }
+        public bool CanInvoke_ConfirmSearchForBillsCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ConfirmSearchForBillsCompletion.Value, Native.Library, "confirmSearchForBills:completion:"u8)));
         public void ConfirmSearchForBillsCompletion(Intents.INSearchForBillsIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSearchForBillsIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConfirmSearchForBillsCompletion.Value, Native.Library, "confirmSearchForBills:completion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveBillPayeeForSearchForBillsWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveBillPayeeForSearchForBillsWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveBillPayeeForSearchForBillsWithCompletion.Value, Native.Library, "resolveBillPayeeForSearchForBills:withCompletion:"u8)));
         public void ResolveBillPayeeForSearchForBillsWithCompletion(Intents.INSearchForBillsIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSearchForBillsIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveBillPayeeForSearchForBillsWithCompletion.Value, Native.Library, "resolveBillPayeeForSearchForBills:withCompletion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolvePaymentDateRangeForSearchForBillsWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolvePaymentDateRangeForSearchForBillsWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolvePaymentDateRangeForSearchForBillsWithCompletion.Value, Native.Library, "resolvePaymentDateRangeForSearchForBills:withCompletion:"u8)));
         public void ResolvePaymentDateRangeForSearchForBillsWithCompletion(Intents.INSearchForBillsIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSearchForBillsIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolvePaymentDateRangeForSearchForBillsWithCompletion.Value, Native.Library, "resolvePaymentDateRangeForSearchForBills:withCompletion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveBillTypeForSearchForBillsWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveBillTypeForSearchForBillsWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveBillTypeForSearchForBillsWithCompletion.Value, Native.Library, "resolveBillTypeForSearchForBills:withCompletion:"u8)));
         public void ResolveBillTypeForSearchForBillsWithCompletion(Intents.INSearchForBillsIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSearchForBillsIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveBillTypeForSearchForBillsWithCompletion.Value, Native.Library, "resolveBillTypeForSearchForBills:withCompletion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveStatusForSearchForBillsWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveStatusForSearchForBillsWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveStatusForSearchForBillsWithCompletion.Value, Native.Library, "resolveStatusForSearchForBills:withCompletion:"u8)));
         public void ResolveStatusForSearchForBillsWithCompletion(Intents.INSearchForBillsIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSearchForBillsIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveStatusForSearchForBillsWithCompletion.Value, Native.Library, "resolveStatusForSearchForBills:withCompletion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveDueDateRangeForSearchForBillsWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveDueDateRangeForSearchForBillsWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveDueDateRangeForSearchForBillsWithCompletion.Value, Native.Library, "resolveDueDateRangeForSearchForBills:withCompletion:"u8)));
         public void ResolveDueDateRangeForSearchForBillsWithCompletion(Intents.INSearchForBillsIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSearchForBillsIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveDueDateRangeForSearchForBillsWithCompletion.Value, Native.Library, "resolveDueDateRangeForSearchForBills:withCompletion:"u8), arg_intent, arg_completion);
     }
@@ -5539,9 +5507,6 @@ public static unsafe partial class Intents
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INSearchForBillsIntentResponse"u8);
         public Intents.INIntentResponse AsINIntentResponse => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public ObjCRuntime.ObjCObject Init() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithCodeUserActivity { internal static nint Value; }
         public INSearchForBillsIntentResponse InitWithCodeUserActivity(Intents.INSearchForBillsIntentResponseCode arg_code, Foundation.NSUserActivity arg_userActivity) =>
             ((delegate* unmanaged<nint, nint, Intents.INSearchForBillsIntentResponseCode, Foundation.NSUserActivity, INSearchForBillsIntentResponse>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCodeUserActivity.Value, Native.Library, "initWithCode:userActivity:"u8), arg_code, arg_userActivity);
@@ -5565,15 +5530,9 @@ public static unsafe partial class Intents
         private static class Cache_SuccessWithResolvedPaymentStatus { internal static nint Value; }
         public static INPaymentStatusResolutionResult SuccessWithResolvedPaymentStatus(Intents.INPaymentStatus arg_resolvedPaymentStatus) =>
             ((delegate* unmanaged<nint, nint, Intents.INPaymentStatus, INPaymentStatusResolutionResult>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SuccessWithResolvedPaymentStatus.Value, Native.Library, "successWithResolvedPaymentStatus:"u8), arg_resolvedPaymentStatus);
-        private static class Cache_SuccessWithResolvedValue { internal static nint Value; }
-        public static INPaymentStatusResolutionResult SuccessWithResolvedValue(Intents.INPaymentStatus arg_resolvedValue) =>
-            ((delegate* unmanaged<nint, nint, Intents.INPaymentStatus, INPaymentStatusResolutionResult>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SuccessWithResolvedValue.Value, Native.Library, "successWithResolvedValue:"u8), arg_resolvedValue);
         private static class Cache_ConfirmationRequiredWithPaymentStatusToConfirm { internal static nint Value; }
         public static INPaymentStatusResolutionResult ConfirmationRequiredWithPaymentStatusToConfirm(Intents.INPaymentStatus arg_paymentStatusToConfirm) =>
             ((delegate* unmanaged<nint, nint, Intents.INPaymentStatus, INPaymentStatusResolutionResult>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ConfirmationRequiredWithPaymentStatusToConfirm.Value, Native.Library, "confirmationRequiredWithPaymentStatusToConfirm:"u8), arg_paymentStatusToConfirm);
-        private static class Cache_ConfirmationRequiredWithValueToConfirm { internal static nint Value; }
-        public static INPaymentStatusResolutionResult ConfirmationRequiredWithValueToConfirm(Intents.INPaymentStatus arg_valueToConfirm) =>
-            ((delegate* unmanaged<nint, nint, Intents.INPaymentStatus, INPaymentStatusResolutionResult>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ConfirmationRequiredWithValueToConfirm.Value, Native.Library, "confirmationRequiredWithValueToConfirm:"u8), arg_valueToConfirm);
     }
     public readonly partial struct INSendPaymentIntent(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -5605,21 +5564,33 @@ public static unsafe partial class Intents
         public void HandleSendPaymentCompletion(Intents.INSendPaymentIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSendPaymentIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HandleSendPaymentCompletion.Value, Native.Library, "handleSendPayment:completion:"u8), arg_intent, arg_completion);
         private static class Cache_ConfirmSendPaymentCompletion { internal static nint Value; }
+        public bool CanInvoke_ConfirmSendPaymentCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ConfirmSendPaymentCompletion.Value, Native.Library, "confirmSendPayment:completion:"u8)));
         public void ConfirmSendPaymentCompletion(Intents.INSendPaymentIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSendPaymentIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConfirmSendPaymentCompletion.Value, Native.Library, "confirmSendPayment:completion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolvePayeeForSendPaymentWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolvePayeeForSendPaymentWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolvePayeeForSendPaymentWithCompletion.Value, Native.Library, "resolvePayeeForSendPayment:withCompletion:"u8)));
         public void ResolvePayeeForSendPaymentWithCompletion(Intents.INSendPaymentIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSendPaymentIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolvePayeeForSendPaymentWithCompletion.Value, Native.Library, "resolvePayeeForSendPayment:withCompletion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolvePayeeForSendPaymentCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolvePayeeForSendPaymentCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolvePayeeForSendPaymentCompletion.Value, Native.Library, "resolvePayeeForSendPayment:completion:"u8)));
         public void ResolvePayeeForSendPaymentCompletion(Intents.INSendPaymentIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSendPaymentIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolvePayeeForSendPaymentCompletion.Value, Native.Library, "resolvePayeeForSendPayment:completion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveCurrencyAmountForSendPaymentWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveCurrencyAmountForSendPaymentWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveCurrencyAmountForSendPaymentWithCompletion.Value, Native.Library, "resolveCurrencyAmountForSendPayment:withCompletion:"u8)));
         public void ResolveCurrencyAmountForSendPaymentWithCompletion(Intents.INSendPaymentIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSendPaymentIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveCurrencyAmountForSendPaymentWithCompletion.Value, Native.Library, "resolveCurrencyAmountForSendPayment:withCompletion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveCurrencyAmountForSendPaymentCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveCurrencyAmountForSendPaymentCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveCurrencyAmountForSendPaymentCompletion.Value, Native.Library, "resolveCurrencyAmountForSendPayment:completion:"u8)));
         public void ResolveCurrencyAmountForSendPaymentCompletion(Intents.INSendPaymentIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSendPaymentIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveCurrencyAmountForSendPaymentCompletion.Value, Native.Library, "resolveCurrencyAmountForSendPayment:completion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveNoteForSendPaymentWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveNoteForSendPaymentWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveNoteForSendPaymentWithCompletion.Value, Native.Library, "resolveNoteForSendPayment:withCompletion:"u8)));
         public void ResolveNoteForSendPaymentWithCompletion(Intents.INSendPaymentIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSendPaymentIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveNoteForSendPaymentWithCompletion.Value, Native.Library, "resolveNoteForSendPayment:withCompletion:"u8), arg_intent, arg_completion);
     }
@@ -5630,9 +5601,6 @@ public static unsafe partial class Intents
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INSendPaymentIntentResponse"u8);
         public Intents.INIntentResponse AsINIntentResponse => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public ObjCRuntime.ObjCObject Init() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithCodeUserActivity { internal static nint Value; }
         public INSendPaymentIntentResponse InitWithCodeUserActivity(Intents.INSendPaymentIntentResponseCode arg_code, Foundation.NSUserActivity arg_userActivity) =>
             ((delegate* unmanaged<nint, nint, Intents.INSendPaymentIntentResponseCode, Foundation.NSUserActivity, INSendPaymentIntentResponse>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCodeUserActivity.Value, Native.Library, "initWithCode:userActivity:"u8), arg_code, arg_userActivity);
@@ -5710,21 +5678,33 @@ public static unsafe partial class Intents
         public void HandleTransferMoneyCompletion(Intents.INTransferMoneyIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INTransferMoneyIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HandleTransferMoneyCompletion.Value, Native.Library, "handleTransferMoney:completion:"u8), arg_intent, arg_completion);
         private static class Cache_ConfirmTransferMoneyCompletion { internal static nint Value; }
+        public bool CanInvoke_ConfirmTransferMoneyCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ConfirmTransferMoneyCompletion.Value, Native.Library, "confirmTransferMoney:completion:"u8)));
         public void ConfirmTransferMoneyCompletion(Intents.INTransferMoneyIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INTransferMoneyIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConfirmTransferMoneyCompletion.Value, Native.Library, "confirmTransferMoney:completion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveFromAccountForTransferMoneyWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveFromAccountForTransferMoneyWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveFromAccountForTransferMoneyWithCompletion.Value, Native.Library, "resolveFromAccountForTransferMoney:withCompletion:"u8)));
         public void ResolveFromAccountForTransferMoneyWithCompletion(Intents.INTransferMoneyIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INTransferMoneyIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveFromAccountForTransferMoneyWithCompletion.Value, Native.Library, "resolveFromAccountForTransferMoney:withCompletion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveToAccountForTransferMoneyWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveToAccountForTransferMoneyWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveToAccountForTransferMoneyWithCompletion.Value, Native.Library, "resolveToAccountForTransferMoney:withCompletion:"u8)));
         public void ResolveToAccountForTransferMoneyWithCompletion(Intents.INTransferMoneyIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INTransferMoneyIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveToAccountForTransferMoneyWithCompletion.Value, Native.Library, "resolveToAccountForTransferMoney:withCompletion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveTransactionAmountForTransferMoneyWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveTransactionAmountForTransferMoneyWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveTransactionAmountForTransferMoneyWithCompletion.Value, Native.Library, "resolveTransactionAmountForTransferMoney:withCompletion:"u8)));
         public void ResolveTransactionAmountForTransferMoneyWithCompletion(Intents.INTransferMoneyIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INTransferMoneyIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveTransactionAmountForTransferMoneyWithCompletion.Value, Native.Library, "resolveTransactionAmountForTransferMoney:withCompletion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveTransactionScheduledDateForTransferMoneyWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveTransactionScheduledDateForTransferMoneyWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveTransactionScheduledDateForTransferMoneyWithCompletion.Value, Native.Library, "resolveTransactionScheduledDateForTransferMoney:withCompletion:"u8)));
         public void ResolveTransactionScheduledDateForTransferMoneyWithCompletion(Intents.INTransferMoneyIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INTransferMoneyIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveTransactionScheduledDateForTransferMoneyWithCompletion.Value, Native.Library, "resolveTransactionScheduledDateForTransferMoney:withCompletion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveTransactionNoteForTransferMoneyWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveTransactionNoteForTransferMoneyWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveTransactionNoteForTransferMoneyWithCompletion.Value, Native.Library, "resolveTransactionNoteForTransferMoney:withCompletion:"u8)));
         public void ResolveTransactionNoteForTransferMoneyWithCompletion(Intents.INTransferMoneyIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INTransferMoneyIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveTransactionNoteForTransferMoneyWithCompletion.Value, Native.Library, "resolveTransactionNoteForTransferMoney:withCompletion:"u8), arg_intent, arg_completion);
     }
@@ -5735,9 +5715,6 @@ public static unsafe partial class Intents
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INTransferMoneyIntentResponse"u8);
         public Intents.INIntentResponse AsINIntentResponse => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public ObjCRuntime.ObjCObject Init() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithCodeUserActivity { internal static nint Value; }
         public INTransferMoneyIntentResponse InitWithCodeUserActivity(Intents.INTransferMoneyIntentResponseCode arg_code, Foundation.NSUserActivity arg_userActivity) =>
             ((delegate* unmanaged<nint, nint, Intents.INTransferMoneyIntentResponseCode, Foundation.NSUserActivity, INTransferMoneyIntentResponse>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCodeUserActivity.Value, Native.Library, "initWithCode:userActivity:"u8), arg_code, arg_userActivity);
@@ -5829,21 +5806,28 @@ public static unsafe partial class Intents
         public void HandleSearchForPhotosCompletion(Intents.INSearchForPhotosIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSearchForPhotosIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HandleSearchForPhotosCompletion.Value, Native.Library, "handleSearchForPhotos:completion:"u8), arg_intent, arg_completion);
         private static class Cache_ConfirmSearchForPhotosCompletion { internal static nint Value; }
+        public bool CanInvoke_ConfirmSearchForPhotosCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ConfirmSearchForPhotosCompletion.Value, Native.Library, "confirmSearchForPhotos:completion:"u8)));
         public void ConfirmSearchForPhotosCompletion(Intents.INSearchForPhotosIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSearchForPhotosIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConfirmSearchForPhotosCompletion.Value, Native.Library, "confirmSearchForPhotos:completion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveDateCreatedForSearchForPhotosWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveDateCreatedForSearchForPhotosWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveDateCreatedForSearchForPhotosWithCompletion.Value, Native.Library, "resolveDateCreatedForSearchForPhotos:withCompletion:"u8)));
         public void ResolveDateCreatedForSearchForPhotosWithCompletion(Intents.INSearchForPhotosIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSearchForPhotosIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveDateCreatedForSearchForPhotosWithCompletion.Value, Native.Library, "resolveDateCreatedForSearchForPhotos:withCompletion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveLocationCreatedForSearchForPhotosWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveLocationCreatedForSearchForPhotosWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveLocationCreatedForSearchForPhotosWithCompletion.Value, Native.Library, "resolveLocationCreatedForSearchForPhotos:withCompletion:"u8)));
         public void ResolveLocationCreatedForSearchForPhotosWithCompletion(Intents.INSearchForPhotosIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSearchForPhotosIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveLocationCreatedForSearchForPhotosWithCompletion.Value, Native.Library, "resolveLocationCreatedForSearchForPhotos:withCompletion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveAlbumNameForSearchForPhotosWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveAlbumNameForSearchForPhotosWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveAlbumNameForSearchForPhotosWithCompletion.Value, Native.Library, "resolveAlbumNameForSearchForPhotos:withCompletion:"u8)));
         public void ResolveAlbumNameForSearchForPhotosWithCompletion(Intents.INSearchForPhotosIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSearchForPhotosIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveAlbumNameForSearchForPhotosWithCompletion.Value, Native.Library, "resolveAlbumNameForSearchForPhotos:withCompletion:"u8), arg_intent, arg_completion);
-        private static class Cache_ResolveSearchTermsForSearchForPhotosWithCompletion { internal static nint Value; }
-        public void ResolveSearchTermsForSearchForPhotosWithCompletion(Intents.INSearchForPhotosIntent arg_intent, nint arg_completion) =>
-            ((delegate* unmanaged<nint, nint, Intents.INSearchForPhotosIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveSearchTermsForSearchForPhotosWithCompletion.Value, Native.Library, "resolveSearchTermsForSearchForPhotos:withCompletion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolvePeopleInPhotoForSearchForPhotosWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolvePeopleInPhotoForSearchForPhotosWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolvePeopleInPhotoForSearchForPhotosWithCompletion.Value, Native.Library, "resolvePeopleInPhotoForSearchForPhotos:withCompletion:"u8)));
         public void ResolvePeopleInPhotoForSearchForPhotosWithCompletion(Intents.INSearchForPhotosIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSearchForPhotosIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolvePeopleInPhotoForSearchForPhotosWithCompletion.Value, Native.Library, "resolvePeopleInPhotoForSearchForPhotos:withCompletion:"u8), arg_intent, arg_completion);
     }
@@ -5854,9 +5838,6 @@ public static unsafe partial class Intents
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INSearchForPhotosIntentResponse"u8);
         public Intents.INIntentResponse AsINIntentResponse => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public ObjCRuntime.ObjCObject Init() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithCodeUserActivity { internal static nint Value; }
         public INSearchForPhotosIntentResponse InitWithCodeUserActivity(Intents.INSearchForPhotosIntentResponseCode arg_code, Foundation.NSUserActivity arg_userActivity) =>
             ((delegate* unmanaged<nint, nint, Intents.INSearchForPhotosIntentResponseCode, Foundation.NSUserActivity, INSearchForPhotosIntentResponse>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCodeUserActivity.Value, Native.Library, "initWithCode:userActivity:"u8), arg_code, arg_userActivity);
@@ -5918,18 +5899,28 @@ public static unsafe partial class Intents
         public void HandleStartPhotoPlaybackCompletion(Intents.INStartPhotoPlaybackIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INStartPhotoPlaybackIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HandleStartPhotoPlaybackCompletion.Value, Native.Library, "handleStartPhotoPlayback:completion:"u8), arg_intent, arg_completion);
         private static class Cache_ConfirmStartPhotoPlaybackCompletion { internal static nint Value; }
+        public bool CanInvoke_ConfirmStartPhotoPlaybackCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ConfirmStartPhotoPlaybackCompletion.Value, Native.Library, "confirmStartPhotoPlayback:completion:"u8)));
         public void ConfirmStartPhotoPlaybackCompletion(Intents.INStartPhotoPlaybackIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INStartPhotoPlaybackIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConfirmStartPhotoPlaybackCompletion.Value, Native.Library, "confirmStartPhotoPlayback:completion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveDateCreatedForStartPhotoPlaybackWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveDateCreatedForStartPhotoPlaybackWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveDateCreatedForStartPhotoPlaybackWithCompletion.Value, Native.Library, "resolveDateCreatedForStartPhotoPlayback:withCompletion:"u8)));
         public void ResolveDateCreatedForStartPhotoPlaybackWithCompletion(Intents.INStartPhotoPlaybackIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INStartPhotoPlaybackIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveDateCreatedForStartPhotoPlaybackWithCompletion.Value, Native.Library, "resolveDateCreatedForStartPhotoPlayback:withCompletion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveLocationCreatedForStartPhotoPlaybackWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveLocationCreatedForStartPhotoPlaybackWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveLocationCreatedForStartPhotoPlaybackWithCompletion.Value, Native.Library, "resolveLocationCreatedForStartPhotoPlayback:withCompletion:"u8)));
         public void ResolveLocationCreatedForStartPhotoPlaybackWithCompletion(Intents.INStartPhotoPlaybackIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INStartPhotoPlaybackIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveLocationCreatedForStartPhotoPlaybackWithCompletion.Value, Native.Library, "resolveLocationCreatedForStartPhotoPlayback:withCompletion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveAlbumNameForStartPhotoPlaybackWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveAlbumNameForStartPhotoPlaybackWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveAlbumNameForStartPhotoPlaybackWithCompletion.Value, Native.Library, "resolveAlbumNameForStartPhotoPlayback:withCompletion:"u8)));
         public void ResolveAlbumNameForStartPhotoPlaybackWithCompletion(Intents.INStartPhotoPlaybackIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INStartPhotoPlaybackIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveAlbumNameForStartPhotoPlaybackWithCompletion.Value, Native.Library, "resolveAlbumNameForStartPhotoPlayback:withCompletion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolvePeopleInPhotoForStartPhotoPlaybackWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolvePeopleInPhotoForStartPhotoPlaybackWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolvePeopleInPhotoForStartPhotoPlaybackWithCompletion.Value, Native.Library, "resolvePeopleInPhotoForStartPhotoPlayback:withCompletion:"u8)));
         public void ResolvePeopleInPhotoForStartPhotoPlaybackWithCompletion(Intents.INStartPhotoPlaybackIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INStartPhotoPlaybackIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolvePeopleInPhotoForStartPhotoPlaybackWithCompletion.Value, Native.Library, "resolvePeopleInPhotoForStartPhotoPlayback:withCompletion:"u8), arg_intent, arg_completion);
     }
@@ -5940,9 +5931,6 @@ public static unsafe partial class Intents
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INStartPhotoPlaybackIntentResponse"u8);
         public Intents.INIntentResponse AsINIntentResponse => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public ObjCRuntime.ObjCObject Init() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithCodeUserActivity { internal static nint Value; }
         public INStartPhotoPlaybackIntentResponse InitWithCodeUserActivity(Intents.INStartPhotoPlaybackIntentResponseCode arg_code, Foundation.NSUserActivity arg_userActivity) =>
             ((delegate* unmanaged<nint, nint, Intents.INStartPhotoPlaybackIntentResponseCode, Foundation.NSUserActivity, INStartPhotoPlaybackIntentResponse>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCodeUserActivity.Value, Native.Library, "initWithCode:userActivity:"u8), arg_code, arg_userActivity);
@@ -6000,6 +5988,8 @@ public static unsafe partial class Intents
         public void StopSendingUpdatesForGetRideStatus(Intents.INGetRideStatusIntent arg_intent) =>
             ((delegate* unmanaged<nint, nint, Intents.INGetRideStatusIntent, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StopSendingUpdatesForGetRideStatus.Value, Native.Library, "stopSendingUpdatesForGetRideStatus:"u8), arg_intent);
         private static class Cache_ConfirmGetRideStatusCompletion { internal static nint Value; }
+        public bool CanInvoke_ConfirmGetRideStatusCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ConfirmGetRideStatusCompletion.Value, Native.Library, "confirmGetRideStatus:completion:"u8)));
         public void ConfirmGetRideStatusCompletion(Intents.INGetRideStatusIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INGetRideStatusIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConfirmGetRideStatusCompletion.Value, Native.Library, "confirmGetRideStatus:completion:"u8), arg_intent, arg_completion);
     }
@@ -6010,9 +6000,6 @@ public static unsafe partial class Intents
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INGetRideStatusIntentResponse"u8);
         public Intents.INIntentResponse AsINIntentResponse => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public ObjCRuntime.ObjCObject Init() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithCodeUserActivity { internal static nint Value; }
         public INGetRideStatusIntentResponse InitWithCodeUserActivity(Intents.INGetRideStatusIntentResponseCode arg_code, Foundation.NSUserActivity arg_userActivity) =>
             ((delegate* unmanaged<nint, nint, Intents.INGetRideStatusIntentResponseCode, Foundation.NSUserActivity, INGetRideStatusIntentResponse>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCodeUserActivity.Value, Native.Library, "initWithCode:userActivity:"u8), arg_code, arg_userActivity);
@@ -6135,9 +6122,6 @@ public static unsafe partial class Intents
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public INRideCompletionStatus Init() =>
-            ((delegate* unmanaged<nint, nint, INRideCompletionStatus>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_Completed { internal static nint Value; }
         public static INRideCompletionStatus Completed() =>
             ((delegate* unmanaged<nint, nint, INRideCompletionStatus>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Completed.Value, Native.Library, "completed"u8));
@@ -6267,9 +6251,6 @@ public static unsafe partial class Intents
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public INRideOption Init() =>
-            ((delegate* unmanaged<nint, nint, INRideOption>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithNameEstimatedPickupDate { internal static nint Value; }
         public INRideOption InitWithNameEstimatedPickupDate(Foundation.NSString arg_name, Foundation.NSDate arg_estimatedPickupDate) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSDate, INRideOption>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithNameEstimatedPickupDate.Value, Native.Library, "initWithName:estimatedPickupDate:"u8), arg_name, arg_estimatedPickupDate);
@@ -6358,9 +6339,6 @@ public static unsafe partial class Intents
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public INPriceRange Init() =>
-            ((delegate* unmanaged<nint, nint, INPriceRange>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithRangeBetweenPriceAndPriceCurrencyCode { internal static nint Value; }
         public INPriceRange InitWithRangeBetweenPriceAndPriceCurrencyCode(Foundation.NSDecimalNumber arg_firstPrice, Foundation.NSDecimalNumber arg_secondPrice, Foundation.NSString arg_currencyCode) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSDecimalNumber, Foundation.NSDecimalNumber, Foundation.NSString, INPriceRange>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithRangeBetweenPriceAndPriceCurrencyCode.Value, Native.Library, "initWithRangeBetweenPrice:andPrice:currencyCode:"u8), arg_firstPrice, arg_secondPrice, arg_currencyCode);
@@ -6395,9 +6373,6 @@ public static unsafe partial class Intents
         private static class Cache_InitWithPartySizeRangeSizeDescriptionPriceRange { internal static nint Value; }
         public INRidePartySizeOption InitWithPartySizeRangeSizeDescriptionPriceRange(Foundation.NSRange arg_partySizeRange, Foundation.NSString arg_sizeDescription, Intents.INPriceRange arg_priceRange) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSRange, Foundation.NSString, Intents.INPriceRange, INRidePartySizeOption>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithPartySizeRangeSizeDescriptionPriceRange.Value, Native.Library, "initWithPartySizeRange:sizeDescription:priceRange:"u8), arg_partySizeRange, arg_sizeDescription, arg_priceRange);
-        private static class Cache_Init { internal static nint Value; }
-        public INRidePartySizeOption Init() =>
-            ((delegate* unmanaged<nint, nint, INRidePartySizeOption>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_PartySizeRange { internal static nint Value; }
         public Foundation.NSRange PartySizeRange() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSRange>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PartySizeRange.Value, Native.Library, "partySizeRange"u8));
@@ -6420,9 +6395,6 @@ public static unsafe partial class Intents
         private static class Cache_InitWithTitlePriceCurrencyCode { internal static nint Value; }
         public INRideFareLineItem InitWithTitlePriceCurrencyCode(Foundation.NSString arg_title, Foundation.NSDecimalNumber arg_price, Foundation.NSString arg_currencyCode) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSDecimalNumber, Foundation.NSString, INRideFareLineItem>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithTitlePriceCurrencyCode.Value, Native.Library, "initWithTitle:price:currencyCode:"u8), arg_title, arg_price, arg_currencyCode);
-        private static class Cache_Init { internal static nint Value; }
-        public INRideFareLineItem Init() =>
-            ((delegate* unmanaged<nint, nint, INRideFareLineItem>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_Title { internal static nint Value; }
         public Foundation.NSString Title() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Title.Value, Native.Library, "title"u8));
@@ -6470,12 +6442,18 @@ public static unsafe partial class Intents
         public void HandleListRideOptionsCompletion(Intents.INListRideOptionsIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INListRideOptionsIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HandleListRideOptionsCompletion.Value, Native.Library, "handleListRideOptions:completion:"u8), arg_intent, arg_completion);
         private static class Cache_ConfirmListRideOptionsCompletion { internal static nint Value; }
+        public bool CanInvoke_ConfirmListRideOptionsCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ConfirmListRideOptionsCompletion.Value, Native.Library, "confirmListRideOptions:completion:"u8)));
         public void ConfirmListRideOptionsCompletion(Intents.INListRideOptionsIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INListRideOptionsIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConfirmListRideOptionsCompletion.Value, Native.Library, "confirmListRideOptions:completion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolvePickupLocationForListRideOptionsWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolvePickupLocationForListRideOptionsWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolvePickupLocationForListRideOptionsWithCompletion.Value, Native.Library, "resolvePickupLocationForListRideOptions:withCompletion:"u8)));
         public void ResolvePickupLocationForListRideOptionsWithCompletion(Intents.INListRideOptionsIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INListRideOptionsIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolvePickupLocationForListRideOptionsWithCompletion.Value, Native.Library, "resolvePickupLocationForListRideOptions:withCompletion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveDropOffLocationForListRideOptionsWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveDropOffLocationForListRideOptionsWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveDropOffLocationForListRideOptionsWithCompletion.Value, Native.Library, "resolveDropOffLocationForListRideOptions:withCompletion:"u8)));
         public void ResolveDropOffLocationForListRideOptionsWithCompletion(Intents.INListRideOptionsIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INListRideOptionsIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveDropOffLocationForListRideOptionsWithCompletion.Value, Native.Library, "resolveDropOffLocationForListRideOptions:withCompletion:"u8), arg_intent, arg_completion);
     }
@@ -6486,9 +6464,6 @@ public static unsafe partial class Intents
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INListRideOptionsIntentResponse"u8);
         public Intents.INIntentResponse AsINIntentResponse => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public ObjCRuntime.ObjCObject Init() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithCodeUserActivity { internal static nint Value; }
         public INListRideOptionsIntentResponse InitWithCodeUserActivity(Intents.INListRideOptionsIntentResponseCode arg_code, Foundation.NSUserActivity arg_userActivity) =>
             ((delegate* unmanaged<nint, nint, Intents.INListRideOptionsIntentResponseCode, Foundation.NSUserActivity, INListRideOptionsIntentResponse>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCodeUserActivity.Value, Native.Library, "initWithCode:userActivity:"u8), arg_code, arg_userActivity);
@@ -6556,21 +6531,33 @@ public static unsafe partial class Intents
         public void HandleRequestRideCompletion(Intents.INRequestRideIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INRequestRideIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HandleRequestRideCompletion.Value, Native.Library, "handleRequestRide:completion:"u8), arg_intent, arg_completion);
         private static class Cache_ConfirmRequestRideCompletion { internal static nint Value; }
+        public bool CanInvoke_ConfirmRequestRideCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ConfirmRequestRideCompletion.Value, Native.Library, "confirmRequestRide:completion:"u8)));
         public void ConfirmRequestRideCompletion(Intents.INRequestRideIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INRequestRideIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConfirmRequestRideCompletion.Value, Native.Library, "confirmRequestRide:completion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolvePickupLocationForRequestRideWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolvePickupLocationForRequestRideWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolvePickupLocationForRequestRideWithCompletion.Value, Native.Library, "resolvePickupLocationForRequestRide:withCompletion:"u8)));
         public void ResolvePickupLocationForRequestRideWithCompletion(Intents.INRequestRideIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INRequestRideIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolvePickupLocationForRequestRideWithCompletion.Value, Native.Library, "resolvePickupLocationForRequestRide:withCompletion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveDropOffLocationForRequestRideWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveDropOffLocationForRequestRideWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveDropOffLocationForRequestRideWithCompletion.Value, Native.Library, "resolveDropOffLocationForRequestRide:withCompletion:"u8)));
         public void ResolveDropOffLocationForRequestRideWithCompletion(Intents.INRequestRideIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INRequestRideIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveDropOffLocationForRequestRideWithCompletion.Value, Native.Library, "resolveDropOffLocationForRequestRide:withCompletion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveRideOptionNameForRequestRideWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveRideOptionNameForRequestRideWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveRideOptionNameForRequestRideWithCompletion.Value, Native.Library, "resolveRideOptionNameForRequestRide:withCompletion:"u8)));
         public void ResolveRideOptionNameForRequestRideWithCompletion(Intents.INRequestRideIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INRequestRideIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveRideOptionNameForRequestRideWithCompletion.Value, Native.Library, "resolveRideOptionNameForRequestRide:withCompletion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolvePartySizeForRequestRideWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolvePartySizeForRequestRideWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolvePartySizeForRequestRideWithCompletion.Value, Native.Library, "resolvePartySizeForRequestRide:withCompletion:"u8)));
         public void ResolvePartySizeForRequestRideWithCompletion(Intents.INRequestRideIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INRequestRideIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolvePartySizeForRequestRideWithCompletion.Value, Native.Library, "resolvePartySizeForRequestRide:withCompletion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveScheduledPickupTimeForRequestRideWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveScheduledPickupTimeForRequestRideWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveScheduledPickupTimeForRequestRideWithCompletion.Value, Native.Library, "resolveScheduledPickupTimeForRequestRide:withCompletion:"u8)));
         public void ResolveScheduledPickupTimeForRequestRideWithCompletion(Intents.INRequestRideIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INRequestRideIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveScheduledPickupTimeForRequestRideWithCompletion.Value, Native.Library, "resolveScheduledPickupTimeForRequestRide:withCompletion:"u8), arg_intent, arg_completion);
     }
@@ -6581,9 +6568,6 @@ public static unsafe partial class Intents
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INRequestRideIntentResponse"u8);
         public Intents.INIntentResponse AsINIntentResponse => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public ObjCRuntime.ObjCObject Init() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithCodeUserActivity { internal static nint Value; }
         public INRequestRideIntentResponse InitWithCodeUserActivity(Intents.INRequestRideIntentResponseCode arg_code, Foundation.NSUserActivity arg_userActivity) =>
             ((delegate* unmanaged<nint, nint, Intents.INRequestRideIntentResponseCode, Foundation.NSUserActivity, INRequestRideIntentResponse>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCodeUserActivity.Value, Native.Library, "initWithCode:userActivity:"u8), arg_code, arg_userActivity);
@@ -6604,9 +6588,6 @@ public static unsafe partial class Intents
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INCancelRideIntent"u8);
         public Intents.INIntent AsINIntent => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public INCancelRideIntent Init() =>
-            ((delegate* unmanaged<nint, nint, INCancelRideIntent>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithRideIdentifier { internal static nint Value; }
         public INCancelRideIntent InitWithRideIdentifier(Foundation.NSString arg_rideIdentifier) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, INCancelRideIntent>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithRideIdentifier.Value, Native.Library, "initWithRideIdentifier:"u8), arg_rideIdentifier);
@@ -6624,6 +6605,8 @@ public static unsafe partial class Intents
         public void HandleCancelRideCompletion(Intents.INCancelRideIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INCancelRideIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HandleCancelRideCompletion.Value, Native.Library, "handleCancelRide:completion:"u8), arg_intent, arg_completion);
         private static class Cache_ConfirmCancelRideCompletion { internal static nint Value; }
+        public bool CanInvoke_ConfirmCancelRideCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ConfirmCancelRideCompletion.Value, Native.Library, "confirmCancelRide:completion:"u8)));
         public void ConfirmCancelRideCompletion(Intents.INCancelRideIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INCancelRideIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConfirmCancelRideCompletion.Value, Native.Library, "confirmCancelRide:completion:"u8), arg_intent, arg_completion);
     }
@@ -6634,9 +6617,6 @@ public static unsafe partial class Intents
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INCancelRideIntentResponse"u8);
         public Intents.INIntentResponse AsINIntentResponse => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public INCancelRideIntentResponse Init() =>
-            ((delegate* unmanaged<nint, nint, INCancelRideIntentResponse>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithCodeUserActivity { internal static nint Value; }
         public INCancelRideIntentResponse InitWithCodeUserActivity(Intents.INCancelRideIntentResponseCode arg_code, Foundation.NSUserActivity arg_userActivity) =>
             ((delegate* unmanaged<nint, nint, Intents.INCancelRideIntentResponseCode, Foundation.NSUserActivity, INCancelRideIntentResponse>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCodeUserActivity.Value, Native.Library, "initWithCode:userActivity:"u8), arg_code, arg_userActivity);
@@ -6663,9 +6643,6 @@ public static unsafe partial class Intents
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INSendRideFeedbackIntent"u8);
         public Intents.INIntent AsINIntent => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public ObjCRuntime.ObjCObject Init() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithRideIdentifier { internal static nint Value; }
         public INSendRideFeedbackIntent InitWithRideIdentifier(Foundation.NSString arg_rideIdentifier) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, INSendRideFeedbackIntent>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithRideIdentifier.Value, Native.Library, "initWithRideIdentifier:"u8), arg_rideIdentifier);
@@ -6695,6 +6672,8 @@ public static unsafe partial class Intents
         public void HandleSendRideFeedbackCompletion(Intents.INSendRideFeedbackIntent arg_sendRideFeedbackintent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSendRideFeedbackIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HandleSendRideFeedbackCompletion.Value, Native.Library, "handleSendRideFeedback:completion:"u8), arg_sendRideFeedbackintent, arg_completion);
         private static class Cache_ConfirmSendRideFeedbackCompletion { internal static nint Value; }
+        public bool CanInvoke_ConfirmSendRideFeedbackCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ConfirmSendRideFeedbackCompletion.Value, Native.Library, "confirmSendRideFeedback:completion:"u8)));
         public void ConfirmSendRideFeedbackCompletion(Intents.INSendRideFeedbackIntent arg_sendRideFeedbackIntent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INSendRideFeedbackIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConfirmSendRideFeedbackCompletion.Value, Native.Library, "confirmSendRideFeedback:completion:"u8), arg_sendRideFeedbackIntent, arg_completion);
     }
@@ -6705,9 +6684,6 @@ public static unsafe partial class Intents
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INSendRideFeedbackIntentResponse"u8);
         public Intents.INIntentResponse AsINIntentResponse => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public ObjCRuntime.ObjCObject Init() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithCodeUserActivity { internal static nint Value; }
         public INSendRideFeedbackIntentResponse InitWithCodeUserActivity(Intents.INSendRideFeedbackIntentResponseCode arg_code, Foundation.NSUserActivity arg_userActivity) =>
             ((delegate* unmanaged<nint, nint, Intents.INSendRideFeedbackIntentResponseCode, Foundation.NSUserActivity, INSendRideFeedbackIntentResponse>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCodeUserActivity.Value, Native.Library, "initWithCode:userActivity:"u8), arg_code, arg_userActivity);
@@ -6739,9 +6715,13 @@ public static unsafe partial class Intents
         public void HandleGetVisualCodeCompletion(Intents.INGetVisualCodeIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INGetVisualCodeIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HandleGetVisualCodeCompletion.Value, Native.Library, "handleGetVisualCode:completion:"u8), arg_intent, arg_completion);
         private static class Cache_ConfirmGetVisualCodeCompletion { internal static nint Value; }
+        public bool CanInvoke_ConfirmGetVisualCodeCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ConfirmGetVisualCodeCompletion.Value, Native.Library, "confirmGetVisualCode:completion:"u8)));
         public void ConfirmGetVisualCodeCompletion(Intents.INGetVisualCodeIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INGetVisualCodeIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConfirmGetVisualCodeCompletion.Value, Native.Library, "confirmGetVisualCode:completion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveVisualCodeTypeForGetVisualCodeWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveVisualCodeTypeForGetVisualCodeWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveVisualCodeTypeForGetVisualCodeWithCompletion.Value, Native.Library, "resolveVisualCodeTypeForGetVisualCode:withCompletion:"u8)));
         public void ResolveVisualCodeTypeForGetVisualCodeWithCompletion(Intents.INGetVisualCodeIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INGetVisualCodeIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveVisualCodeTypeForGetVisualCodeWithCompletion.Value, Native.Library, "resolveVisualCodeTypeForGetVisualCode:withCompletion:"u8), arg_intent, arg_completion);
     }
@@ -6752,9 +6732,6 @@ public static unsafe partial class Intents
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INGetVisualCodeIntentResponse"u8);
         public Intents.INIntentResponse AsINIntentResponse => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public ObjCRuntime.ObjCObject Init() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithCodeUserActivity { internal static nint Value; }
         public INGetVisualCodeIntentResponse InitWithCodeUserActivity(Intents.INGetVisualCodeIntentResponseCode arg_code, Foundation.NSUserActivity arg_userActivity) =>
             ((delegate* unmanaged<nint, nint, Intents.INGetVisualCodeIntentResponseCode, Foundation.NSUserActivity, INGetVisualCodeIntentResponse>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCodeUserActivity.Value, Native.Library, "initWithCode:userActivity:"u8), arg_code, arg_userActivity);
@@ -6899,9 +6876,6 @@ public static unsafe partial class Intents
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public INInteraction Init() =>
-            ((delegate* unmanaged<nint, nint, INInteraction>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithIntentResponse { internal static nint Value; }
         public INInteraction InitWithIntentResponse(Intents.INIntent arg_intent, Intents.INIntentResponse arg_response) =>
             ((delegate* unmanaged<nint, nint, Intents.INIntent, Intents.INIntentResponse, INInteraction>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithIntentResponse.Value, Native.Library, "initWithIntent:response:"u8), arg_intent, arg_response);
@@ -6950,9 +6924,6 @@ public static unsafe partial class Intents
         private static class Cache_SetGroupIdentifier { internal static nint Value; }
         public void SetGroupIdentifier(Foundation.NSString arg_groupIdentifier) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetGroupIdentifier.Value, Native.Library, "setGroupIdentifier:"u8), arg_groupIdentifier);
-        private static class Cache_ParameterValueForParameter { internal static nint Value; }
-        public ObjCRuntime.ObjCObject ParameterValueForParameter(Intents.INParameter arg_parameter) =>
-            ((delegate* unmanaged<nint, nint, Intents.INParameter, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ParameterValueForParameter.Value, Native.Library, "parameterValueForParameter:"u8), arg_parameter);
     }
     public readonly partial struct INParameter(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -6994,9 +6965,6 @@ public static unsafe partial class Intents
         private static class Cache_InitWithTitleItems { internal static nint Value; }
         public INObjectSection InitWithTitleItems(Foundation.NSString arg_title, Foundation.NSArray arg_items) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSArray, INObjectSection>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithTitleItems.Value, Native.Library, "initWithTitle:items:"u8), arg_title, arg_items);
-        private static class Cache_Init { internal static nint Value; }
-        public INObjectSection Init() =>
-            ((delegate* unmanaged<nint, nint, INObjectSection>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_Title { internal static nint Value; }
         public Foundation.NSString Title() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Title.Value, Native.Library, "title"u8));
@@ -7019,9 +6987,6 @@ public static unsafe partial class Intents
         private static class Cache_InitWithItems { internal static nint Value; }
         public INObjectCollection InitWithItems(Foundation.NSArray arg_items) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray, INObjectCollection>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithItems.Value, Native.Library, "initWithItems:"u8), arg_items);
-        private static class Cache_Init { internal static nint Value; }
-        public INObjectCollection Init() =>
-            ((delegate* unmanaged<nint, nint, INObjectCollection>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_Sections { internal static nint Value; }
         public Foundation.NSArray Sections() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Sections.Value, Native.Library, "sections"u8));
@@ -7042,9 +7007,6 @@ public static unsafe partial class Intents
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INGetReservationDetailsIntentResponse"u8);
         public Intents.INIntentResponse AsINIntentResponse => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public ObjCRuntime.ObjCObject Init() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithCodeUserActivity { internal static nint Value; }
         public INGetReservationDetailsIntentResponse InitWithCodeUserActivity(Intents.INGetReservationDetailsIntentResponseCode arg_code, Foundation.NSUserActivity arg_userActivity) =>
             ((delegate* unmanaged<nint, nint, Intents.INGetReservationDetailsIntentResponseCode, Foundation.NSUserActivity, INGetReservationDetailsIntentResponse>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCodeUserActivity.Value, Native.Library, "initWithCode:userActivity:"u8), arg_code, arg_userActivity);
@@ -7067,9 +7029,6 @@ public static unsafe partial class Intents
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public INReservation Init() =>
-            ((delegate* unmanaged<nint, nint, INReservation>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_ItemReference { internal static nint Value; }
         public Intents.INSpeakableString ItemReference() =>
             ((delegate* unmanaged<nint, nint, Intents.INSpeakableString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ItemReference.Value, Native.Library, "itemReference"u8));
@@ -7101,9 +7060,6 @@ public static unsafe partial class Intents
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public INReservationAction Init() =>
-            ((delegate* unmanaged<nint, nint, INReservationAction>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithTypeValidDurationUserActivity { internal static nint Value; }
         public INReservationAction InitWithTypeValidDurationUserActivity(Intents.INReservationActionType arg_type, Intents.INDateComponentsRange arg_validDuration, Foundation.NSUserActivity arg_userActivity) =>
             ((delegate* unmanaged<nint, nint, Intents.INReservationActionType, Intents.INDateComponentsRange, Foundation.NSUserActivity, INReservationAction>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithTypeValidDurationUserActivity.Value, Native.Library, "initWithType:validDuration:userActivity:"u8), arg_type, arg_validDuration, arg_userActivity);
@@ -7126,9 +7082,6 @@ public static unsafe partial class Intents
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public INAirline Init() =>
-            ((delegate* unmanaged<nint, nint, INAirline>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithNameIataCodeIcaoCode { internal static nint Value; }
         public INAirline InitWithNameIataCodeIcaoCode(Foundation.NSString arg_name, Foundation.NSString arg_iataCode, Foundation.NSString arg_icaoCode) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSString, Foundation.NSString, INAirline>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithNameIataCodeIcaoCode.Value, Native.Library, "initWithName:iataCode:icaoCode:"u8), arg_name, arg_iataCode, arg_icaoCode);
@@ -7151,9 +7104,6 @@ public static unsafe partial class Intents
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public INAirport Init() =>
-            ((delegate* unmanaged<nint, nint, INAirport>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithNameIataCodeIcaoCode { internal static nint Value; }
         public INAirport InitWithNameIataCodeIcaoCode(Foundation.NSString arg_name, Foundation.NSString arg_iataCode, Foundation.NSString arg_icaoCode) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSString, Foundation.NSString, INAirport>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithNameIataCodeIcaoCode.Value, Native.Library, "initWithName:iataCode:icaoCode:"u8), arg_name, arg_iataCode, arg_icaoCode);
@@ -7176,9 +7126,6 @@ public static unsafe partial class Intents
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public INAirportGate Init() =>
-            ((delegate* unmanaged<nint, nint, INAirportGate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithAirportTerminalGate { internal static nint Value; }
         public INAirportGate InitWithAirportTerminalGate(Intents.INAirport arg_airport, Foundation.NSString arg_terminal, Foundation.NSString arg_gate) =>
             ((delegate* unmanaged<nint, nint, Intents.INAirport, Foundation.NSString, Foundation.NSString, INAirportGate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithAirportTerminalGate.Value, Native.Library, "initWithAirport:terminal:gate:"u8), arg_airport, arg_terminal, arg_gate);
@@ -7201,9 +7148,6 @@ public static unsafe partial class Intents
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public INBoatTrip Init() =>
-            ((delegate* unmanaged<nint, nint, INBoatTrip>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithProviderBoatNameBoatNumberTripDurationDepartureBoatTerminalLocationArrivalBoatTerminalLocation { internal static nint Value; }
         public INBoatTrip InitWithProviderBoatNameBoatNumberTripDurationDepartureBoatTerminalLocationArrivalBoatTerminalLocation(Foundation.NSString arg_provider, Foundation.NSString arg_boatName, Foundation.NSString arg_boatNumber, Intents.INDateComponentsRange arg_tripDuration, CoreLocation.CLPlacemark arg_departureBoatTerminalLocation, CoreLocation.CLPlacemark arg_arrivalBoatTerminalLocation) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSString, Foundation.NSString, Intents.INDateComponentsRange, CoreLocation.CLPlacemark, CoreLocation.CLPlacemark, INBoatTrip>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithProviderBoatNameBoatNumberTripDurationDepartureBoatTerminalLocationArrivalBoatTerminalLocation.Value, Native.Library, "initWithProvider:boatName:boatNumber:tripDuration:departureBoatTerminalLocation:arrivalBoatTerminalLocation:"u8), arg_provider, arg_boatName, arg_boatNumber, arg_tripDuration, arg_departureBoatTerminalLocation, arg_arrivalBoatTerminalLocation);
@@ -7235,9 +7179,6 @@ public static unsafe partial class Intents
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public INBusTrip Init() =>
-            ((delegate* unmanaged<nint, nint, INBusTrip>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithProviderBusNameBusNumberTripDurationDepartureBusStopLocationDeparturePlatformArrivalBusStopLocationArrivalPlatform { internal static nint Value; }
         public INBusTrip InitWithProviderBusNameBusNumberTripDurationDepartureBusStopLocationDeparturePlatformArrivalBusStopLocationArrivalPlatform(Foundation.NSString arg_provider, Foundation.NSString arg_busName, Foundation.NSString arg_busNumber, Intents.INDateComponentsRange arg_tripDuration, CoreLocation.CLPlacemark arg_departureBusStopLocation, Foundation.NSString arg_departurePlatform, CoreLocation.CLPlacemark arg_arrivalBusStopLocation, Foundation.NSString arg_arrivalPlatform) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSString, Foundation.NSString, Intents.INDateComponentsRange, CoreLocation.CLPlacemark, Foundation.NSString, CoreLocation.CLPlacemark, Foundation.NSString, INBusTrip>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithProviderBusNameBusNumberTripDurationDepartureBusStopLocationDeparturePlatformArrivalBusStopLocationArrivalPlatform.Value, Native.Library, "initWithProvider:busName:busNumber:tripDuration:departureBusStopLocation:departurePlatform:arrivalBusStopLocation:arrivalPlatform:"u8), arg_provider, arg_busName, arg_busNumber, arg_tripDuration, arg_departureBusStopLocation, arg_departurePlatform, arg_arrivalBusStopLocation, arg_arrivalPlatform);
@@ -7275,9 +7216,6 @@ public static unsafe partial class Intents
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public INCallGroup Init() =>
-            ((delegate* unmanaged<nint, nint, INCallGroup>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithGroupNameGroupId { internal static nint Value; }
         public INCallGroup InitWithGroupNameGroupId(Foundation.NSString arg_groupName, Foundation.NSString arg_groupId) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSString, INCallGroup>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithGroupNameGroupId.Value, Native.Library, "initWithGroupName:groupId:"u8), arg_groupName, arg_groupId);
@@ -7314,9 +7252,6 @@ public static unsafe partial class Intents
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public INFlight Init() =>
-            ((delegate* unmanaged<nint, nint, INFlight>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithAirlineFlightNumberBoardingTimeFlightDurationDepartureAirportGateArrivalAirportGate { internal static nint Value; }
         public INFlight InitWithAirlineFlightNumberBoardingTimeFlightDurationDepartureAirportGateArrivalAirportGate(Intents.INAirline arg_airline, Foundation.NSString arg_flightNumber, Intents.INDateComponentsRange arg_boardingTime, Intents.INDateComponentsRange arg_flightDuration, Intents.INAirportGate arg_departureAirportGate, Intents.INAirportGate arg_arrivalAirportGate) =>
             ((delegate* unmanaged<nint, nint, Intents.INAirline, Foundation.NSString, Intents.INDateComponentsRange, Intents.INDateComponentsRange, Intents.INAirportGate, Intents.INAirportGate, INFlight>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithAirlineFlightNumberBoardingTimeFlightDurationDepartureAirportGateArrivalAirportGate.Value, Native.Library, "initWithAirline:flightNumber:boardingTime:flightDuration:departureAirportGate:arrivalAirportGate:"u8), arg_airline, arg_flightNumber, arg_boardingTime, arg_flightDuration, arg_departureAirportGate, arg_arrivalAirportGate);
@@ -7379,9 +7314,6 @@ public static unsafe partial class Intents
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public INRentalCar Init() =>
-            ((delegate* unmanaged<nint, nint, INRentalCar>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithRentalCompanyNameTypeMakeModelRentalCarDescription { internal static nint Value; }
         public INRentalCar InitWithRentalCompanyNameTypeMakeModelRentalCarDescription(Foundation.NSString arg_rentalCompanyName, Foundation.NSString arg_type, Foundation.NSString arg_make, Foundation.NSString arg_model, Foundation.NSString arg_rentalCarDescription) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSString, Foundation.NSString, Foundation.NSString, Foundation.NSString, INRentalCar>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithRentalCompanyNameTypeMakeModelRentalCarDescription.Value, Native.Library, "initWithRentalCompanyName:type:make:model:rentalCarDescription:"u8), arg_rentalCompanyName, arg_type, arg_make, arg_model, arg_rentalCarDescription);
@@ -7410,9 +7342,6 @@ public static unsafe partial class Intents
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public INSeat Init() =>
-            ((delegate* unmanaged<nint, nint, INSeat>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithSeatSectionSeatRowSeatNumberSeatingType { internal static nint Value; }
         public INSeat InitWithSeatSectionSeatRowSeatNumberSeatingType(Foundation.NSString arg_seatSection, Foundation.NSString arg_seatRow, Foundation.NSString arg_seatNumber, Foundation.NSString arg_seatingType) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSString, Foundation.NSString, Foundation.NSString, INSeat>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithSeatSectionSeatRowSeatNumberSeatingType.Value, Native.Library, "initWithSeatSection:seatRow:seatNumber:seatingType:"u8), arg_seatSection, arg_seatRow, arg_seatNumber, arg_seatingType);
@@ -7452,9 +7381,6 @@ public static unsafe partial class Intents
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public INTicketedEvent Init() =>
-            ((delegate* unmanaged<nint, nint, INTicketedEvent>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithCategoryNameEventDurationLocation { internal static nint Value; }
         public INTicketedEvent InitWithCategoryNameEventDurationLocation(Intents.INTicketedEventCategory arg_category, Foundation.NSString arg_name, Intents.INDateComponentsRange arg_eventDuration, CoreLocation.CLPlacemark arg_location) =>
             ((delegate* unmanaged<nint, nint, Intents.INTicketedEventCategory, Foundation.NSString, Intents.INDateComponentsRange, CoreLocation.CLPlacemark, INTicketedEvent>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCategoryNameEventDurationLocation.Value, Native.Library, "initWithCategory:name:eventDuration:location:"u8), arg_category, arg_name, arg_eventDuration, arg_location);
@@ -7480,9 +7406,6 @@ public static unsafe partial class Intents
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public INTrainTrip Init() =>
-            ((delegate* unmanaged<nint, nint, INTrainTrip>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithProviderTrainNameTrainNumberTripDurationDepartureStationLocationDeparturePlatformArrivalStationLocationArrivalPlatform { internal static nint Value; }
         public INTrainTrip InitWithProviderTrainNameTrainNumberTripDurationDepartureStationLocationDeparturePlatformArrivalStationLocationArrivalPlatform(Foundation.NSString arg_provider, Foundation.NSString arg_trainName, Foundation.NSString arg_trainNumber, Intents.INDateComponentsRange arg_tripDuration, CoreLocation.CLPlacemark arg_departureStationLocation, Foundation.NSString arg_departurePlatform, CoreLocation.CLPlacemark arg_arrivalStationLocation, Foundation.NSString arg_arrivalPlatform) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSString, Foundation.NSString, Intents.INDateComponentsRange, CoreLocation.CLPlacemark, Foundation.NSString, CoreLocation.CLPlacemark, Foundation.NSString, INTrainTrip>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithProviderTrainNameTrainNumberTripDurationDepartureStationLocationDeparturePlatformArrivalStationLocationArrivalPlatform.Value, Native.Library, "initWithProvider:trainName:trainNumber:tripDuration:departureStationLocation:departurePlatform:arrivalStationLocation:arrivalPlatform:"u8), arg_provider, arg_trainName, arg_trainNumber, arg_tripDuration, arg_departureStationLocation, arg_departurePlatform, arg_arrivalStationLocation, arg_arrivalPlatform);
@@ -7565,9 +7488,6 @@ public static unsafe partial class Intents
         public Intents.INSpeakableProtocol AsINSpeakableProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public INObject Init() =>
-            ((delegate* unmanaged<nint, nint, INObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithIdentifierDisplayStringPronunciationHint { internal static nint Value; }
         public INObject InitWithIdentifierDisplayStringPronunciationHint(Foundation.NSString arg_identifier, Foundation.NSString arg_displayString, Foundation.NSString arg_pronunciationHint) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSString, Foundation.NSString, INObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithIdentifierDisplayStringPronunciationHint.Value, Native.Library, "initWithIdentifier:displayString:pronunciationHint:"u8), arg_identifier, arg_displayString, arg_pronunciationHint);
@@ -8022,9 +7942,6 @@ public static unsafe partial class Intents
         public Intents.INReservation AsINReservation => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public INBusReservation Init() =>
-            ((delegate* unmanaged<nint, nint, INBusReservation>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithItemReferenceReservationNumberBookingTimeReservationStatusReservationHolderNameActionsURLReservedSeatBusTrip { internal static nint Value; }
         public INBusReservation InitWithItemReferenceReservationNumberBookingTimeReservationStatusReservationHolderNameActionsURLReservedSeatBusTrip(Intents.INSpeakableString arg_itemReference, Foundation.NSString arg_reservationNumber, Foundation.NSDate arg_bookingTime, Intents.INReservationStatus arg_reservationStatus, Foundation.NSString arg_reservationHolderName, Foundation.NSArray arg_actions, Foundation.NSURL arg_URL, Intents.INSeat arg_reservedSeat, Intents.INBusTrip arg_busTrip) =>
             ((delegate* unmanaged<nint, nint, Intents.INSpeakableString, Foundation.NSString, Foundation.NSDate, Intents.INReservationStatus, Foundation.NSString, Foundation.NSArray, Foundation.NSURL, Intents.INSeat, Intents.INBusTrip, INBusReservation>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithItemReferenceReservationNumberBookingTimeReservationStatusReservationHolderNameActionsURLReservedSeatBusTrip.Value, Native.Library, "initWithItemReference:reservationNumber:bookingTime:reservationStatus:reservationHolderName:actions:URL:reservedSeat:busTrip:"u8), arg_itemReference, arg_reservationNumber, arg_bookingTime, arg_reservationStatus, arg_reservationHolderName, arg_actions, arg_URL, arg_reservedSeat, arg_busTrip);
@@ -8044,9 +7961,6 @@ public static unsafe partial class Intents
         public Intents.INReservation AsINReservation => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public INBoatReservation Init() =>
-            ((delegate* unmanaged<nint, nint, INBoatReservation>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithItemReferenceReservationNumberBookingTimeReservationStatusReservationHolderNameActionsURLReservedSeatBoatTrip { internal static nint Value; }
         public INBoatReservation InitWithItemReferenceReservationNumberBookingTimeReservationStatusReservationHolderNameActionsURLReservedSeatBoatTrip(Intents.INSpeakableString arg_itemReference, Foundation.NSString arg_reservationNumber, Foundation.NSDate arg_bookingTime, Intents.INReservationStatus arg_reservationStatus, Foundation.NSString arg_reservationHolderName, Foundation.NSArray arg_actions, Foundation.NSURL arg_URL, Intents.INSeat arg_reservedSeat, Intents.INBoatTrip arg_boatTrip) =>
             ((delegate* unmanaged<nint, nint, Intents.INSpeakableString, Foundation.NSString, Foundation.NSDate, Intents.INReservationStatus, Foundation.NSString, Foundation.NSArray, Foundation.NSURL, Intents.INSeat, Intents.INBoatTrip, INBoatReservation>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithItemReferenceReservationNumberBookingTimeReservationStatusReservationHolderNameActionsURLReservedSeatBoatTrip.Value, Native.Library, "initWithItemReference:reservationNumber:bookingTime:reservationStatus:reservationHolderName:actions:URL:reservedSeat:boatTrip:"u8), arg_itemReference, arg_reservationNumber, arg_bookingTime, arg_reservationStatus, arg_reservationHolderName, arg_actions, arg_URL, arg_reservedSeat, arg_boatTrip);
@@ -8356,21 +8270,33 @@ public static unsafe partial class Intents
         public void HandleBookRestaurantReservationCompletion(Intents.INBookRestaurantReservationIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INBookRestaurantReservationIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HandleBookRestaurantReservationCompletion.Value, Native.Library, "handleBookRestaurantReservation:completion:"u8), arg_intent, arg_completion);
         private static class Cache_ConfirmBookRestaurantReservationCompletion { internal static nint Value; }
+        public bool CanInvoke_ConfirmBookRestaurantReservationCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ConfirmBookRestaurantReservationCompletion.Value, Native.Library, "confirmBookRestaurantReservation:completion:"u8)));
         public void ConfirmBookRestaurantReservationCompletion(Intents.INBookRestaurantReservationIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INBookRestaurantReservationIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConfirmBookRestaurantReservationCompletion.Value, Native.Library, "confirmBookRestaurantReservation:completion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveRestaurantForBookRestaurantReservationWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveRestaurantForBookRestaurantReservationWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveRestaurantForBookRestaurantReservationWithCompletion.Value, Native.Library, "resolveRestaurantForBookRestaurantReservation:withCompletion:"u8)));
         public void ResolveRestaurantForBookRestaurantReservationWithCompletion(Intents.INBookRestaurantReservationIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INBookRestaurantReservationIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveRestaurantForBookRestaurantReservationWithCompletion.Value, Native.Library, "resolveRestaurantForBookRestaurantReservation:withCompletion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveBookingDateComponentsForBookRestaurantReservationWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveBookingDateComponentsForBookRestaurantReservationWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveBookingDateComponentsForBookRestaurantReservationWithCompletion.Value, Native.Library, "resolveBookingDateComponentsForBookRestaurantReservation:withCompletion:"u8)));
         public void ResolveBookingDateComponentsForBookRestaurantReservationWithCompletion(Intents.INBookRestaurantReservationIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INBookRestaurantReservationIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveBookingDateComponentsForBookRestaurantReservationWithCompletion.Value, Native.Library, "resolveBookingDateComponentsForBookRestaurantReservation:withCompletion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolvePartySizeForBookRestaurantReservationWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolvePartySizeForBookRestaurantReservationWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolvePartySizeForBookRestaurantReservationWithCompletion.Value, Native.Library, "resolvePartySizeForBookRestaurantReservation:withCompletion:"u8)));
         public void ResolvePartySizeForBookRestaurantReservationWithCompletion(Intents.INBookRestaurantReservationIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INBookRestaurantReservationIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolvePartySizeForBookRestaurantReservationWithCompletion.Value, Native.Library, "resolvePartySizeForBookRestaurantReservation:withCompletion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveGuestForBookRestaurantReservationWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveGuestForBookRestaurantReservationWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveGuestForBookRestaurantReservationWithCompletion.Value, Native.Library, "resolveGuestForBookRestaurantReservation:withCompletion:"u8)));
         public void ResolveGuestForBookRestaurantReservationWithCompletion(Intents.INBookRestaurantReservationIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INBookRestaurantReservationIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveGuestForBookRestaurantReservationWithCompletion.Value, Native.Library, "resolveGuestForBookRestaurantReservation:withCompletion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveGuestProvidedSpecialRequestTextForBookRestaurantReservationWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveGuestProvidedSpecialRequestTextForBookRestaurantReservationWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveGuestProvidedSpecialRequestTextForBookRestaurantReservationWithCompletion.Value, Native.Library, "resolveGuestProvidedSpecialRequestTextForBookRestaurantReservation:withCompletion:"u8)));
         public void ResolveGuestProvidedSpecialRequestTextForBookRestaurantReservationWithCompletion(Intents.INBookRestaurantReservationIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INBookRestaurantReservationIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveGuestProvidedSpecialRequestTextForBookRestaurantReservationWithCompletion.Value, Native.Library, "resolveGuestProvidedSpecialRequestTextForBookRestaurantReservation:withCompletion:"u8), arg_intent, arg_completion);
     }
@@ -8452,15 +8378,23 @@ public static unsafe partial class Intents
         public void HandleGetAvailableRestaurantReservationBookingsCompletion(Intents.INGetAvailableRestaurantReservationBookingsIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INGetAvailableRestaurantReservationBookingsIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HandleGetAvailableRestaurantReservationBookingsCompletion.Value, Native.Library, "handleGetAvailableRestaurantReservationBookings:completion:"u8), arg_intent, arg_completion);
         private static class Cache_ConfirmGetAvailableRestaurantReservationBookingsCompletion { internal static nint Value; }
+        public bool CanInvoke_ConfirmGetAvailableRestaurantReservationBookingsCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ConfirmGetAvailableRestaurantReservationBookingsCompletion.Value, Native.Library, "confirmGetAvailableRestaurantReservationBookings:completion:"u8)));
         public void ConfirmGetAvailableRestaurantReservationBookingsCompletion(Intents.INGetAvailableRestaurantReservationBookingsIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INGetAvailableRestaurantReservationBookingsIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConfirmGetAvailableRestaurantReservationBookingsCompletion.Value, Native.Library, "confirmGetAvailableRestaurantReservationBookings:completion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveRestaurantForGetAvailableRestaurantReservationBookingsWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveRestaurantForGetAvailableRestaurantReservationBookingsWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveRestaurantForGetAvailableRestaurantReservationBookingsWithCompletion.Value, Native.Library, "resolveRestaurantForGetAvailableRestaurantReservationBookings:withCompletion:"u8)));
         public void ResolveRestaurantForGetAvailableRestaurantReservationBookingsWithCompletion(Intents.INGetAvailableRestaurantReservationBookingsIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INGetAvailableRestaurantReservationBookingsIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveRestaurantForGetAvailableRestaurantReservationBookingsWithCompletion.Value, Native.Library, "resolveRestaurantForGetAvailableRestaurantReservationBookings:withCompletion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolvePartySizeForGetAvailableRestaurantReservationBookingsWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolvePartySizeForGetAvailableRestaurantReservationBookingsWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolvePartySizeForGetAvailableRestaurantReservationBookingsWithCompletion.Value, Native.Library, "resolvePartySizeForGetAvailableRestaurantReservationBookings:withCompletion:"u8)));
         public void ResolvePartySizeForGetAvailableRestaurantReservationBookingsWithCompletion(Intents.INGetAvailableRestaurantReservationBookingsIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INGetAvailableRestaurantReservationBookingsIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolvePartySizeForGetAvailableRestaurantReservationBookingsWithCompletion.Value, Native.Library, "resolvePartySizeForGetAvailableRestaurantReservationBookings:withCompletion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolvePreferredBookingDateComponentsForGetAvailableRestaurantReservationBookingsWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolvePreferredBookingDateComponentsForGetAvailableRestaurantReservationBookingsWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolvePreferredBookingDateComponentsForGetAvailableRestaurantReservationBookingsWithCompletion.Value, Native.Library, "resolvePreferredBookingDateComponentsForGetAvailableRestaurantReservationBookings:withCompletion:"u8)));
         public void ResolvePreferredBookingDateComponentsForGetAvailableRestaurantReservationBookingsWithCompletion(Intents.INGetAvailableRestaurantReservationBookingsIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INGetAvailableRestaurantReservationBookingsIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolvePreferredBookingDateComponentsForGetAvailableRestaurantReservationBookingsWithCompletion.Value, Native.Library, "resolvePreferredBookingDateComponentsForGetAvailableRestaurantReservationBookings:withCompletion:"u8), arg_intent, arg_completion);
     }
@@ -8545,9 +8479,13 @@ public static unsafe partial class Intents
         public void HandleGetUserCurrentRestaurantReservationBookingsCompletion(Intents.INGetUserCurrentRestaurantReservationBookingsIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INGetUserCurrentRestaurantReservationBookingsIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HandleGetUserCurrentRestaurantReservationBookingsCompletion.Value, Native.Library, "handleGetUserCurrentRestaurantReservationBookings:completion:"u8), arg_intent, arg_completion);
         private static class Cache_ConfirmGetUserCurrentRestaurantReservationBookingsCompletion { internal static nint Value; }
+        public bool CanInvoke_ConfirmGetUserCurrentRestaurantReservationBookingsCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ConfirmGetUserCurrentRestaurantReservationBookingsCompletion.Value, Native.Library, "confirmGetUserCurrentRestaurantReservationBookings:completion:"u8)));
         public void ConfirmGetUserCurrentRestaurantReservationBookingsCompletion(Intents.INGetUserCurrentRestaurantReservationBookingsIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INGetUserCurrentRestaurantReservationBookingsIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConfirmGetUserCurrentRestaurantReservationBookingsCompletion.Value, Native.Library, "confirmGetUserCurrentRestaurantReservationBookings:completion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveRestaurantForGetUserCurrentRestaurantReservationBookingsWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveRestaurantForGetUserCurrentRestaurantReservationBookingsWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveRestaurantForGetUserCurrentRestaurantReservationBookingsWithCompletion.Value, Native.Library, "resolveRestaurantForGetUserCurrentRestaurantReservationBookings:withCompletion:"u8)));
         public void ResolveRestaurantForGetUserCurrentRestaurantReservationBookingsWithCompletion(Intents.INGetUserCurrentRestaurantReservationBookingsIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INGetUserCurrentRestaurantReservationBookingsIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveRestaurantForGetUserCurrentRestaurantReservationBookingsWithCompletion.Value, Native.Library, "resolveRestaurantForGetUserCurrentRestaurantReservationBookings:withCompletion:"u8), arg_intent, arg_completion);
     }
@@ -8598,9 +8536,13 @@ public static unsafe partial class Intents
         public void HandleGetAvailableRestaurantReservationBookingDefaultsCompletion(Intents.INGetAvailableRestaurantReservationBookingDefaultsIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INGetAvailableRestaurantReservationBookingDefaultsIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HandleGetAvailableRestaurantReservationBookingDefaultsCompletion.Value, Native.Library, "handleGetAvailableRestaurantReservationBookingDefaults:completion:"u8), arg_intent, arg_completion);
         private static class Cache_ConfirmGetAvailableRestaurantReservationBookingDefaultsCompletion { internal static nint Value; }
+        public bool CanInvoke_ConfirmGetAvailableRestaurantReservationBookingDefaultsCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ConfirmGetAvailableRestaurantReservationBookingDefaultsCompletion.Value, Native.Library, "confirmGetAvailableRestaurantReservationBookingDefaults:completion:"u8)));
         public void ConfirmGetAvailableRestaurantReservationBookingDefaultsCompletion(Intents.INGetAvailableRestaurantReservationBookingDefaultsIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INGetAvailableRestaurantReservationBookingDefaultsIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConfirmGetAvailableRestaurantReservationBookingDefaultsCompletion.Value, Native.Library, "confirmGetAvailableRestaurantReservationBookingDefaults:completion:"u8), arg_intent, arg_completion);
         private static class Cache_ResolveRestaurantForGetAvailableRestaurantReservationBookingDefaultsWithCompletion { internal static nint Value; }
+        public bool CanInvoke_ResolveRestaurantForGetAvailableRestaurantReservationBookingDefaultsWithCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResolveRestaurantForGetAvailableRestaurantReservationBookingDefaultsWithCompletion.Value, Native.Library, "resolveRestaurantForGetAvailableRestaurantReservationBookingDefaults:withCompletion:"u8)));
         public void ResolveRestaurantForGetAvailableRestaurantReservationBookingDefaultsWithCompletion(Intents.INGetAvailableRestaurantReservationBookingDefaultsIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INGetAvailableRestaurantReservationBookingDefaultsIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveRestaurantForGetAvailableRestaurantReservationBookingDefaultsWithCompletion.Value, Native.Library, "resolveRestaurantForGetAvailableRestaurantReservationBookingDefaults:withCompletion:"u8), arg_intent, arg_completion);
     }
@@ -8660,6 +8602,8 @@ public static unsafe partial class Intents
         public void HandleGetRestaurantGuestCompletion(Intents.INGetRestaurantGuestIntent arg_intent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INGetRestaurantGuestIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HandleGetRestaurantGuestCompletion.Value, Native.Library, "handleGetRestaurantGuest:completion:"u8), arg_intent, arg_completion);
         private static class Cache_ConfirmGetRestaurantGuestCompletion { internal static nint Value; }
+        public bool CanInvoke_ConfirmGetRestaurantGuestCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ConfirmGetRestaurantGuestCompletion.Value, Native.Library, "confirmGetRestaurantGuest:completion:"u8)));
         public void ConfirmGetRestaurantGuestCompletion(Intents.INGetRestaurantGuestIntent arg_guestIntent, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Intents.INGetRestaurantGuestIntent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConfirmGetRestaurantGuestCompletion.Value, Native.Library, "confirmGetRestaurantGuest:completion:"u8), arg_guestIntent, arg_completion);
     }
@@ -8771,9 +8715,6 @@ public static unsafe partial class Intents
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INUserContext"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public INUserContext Init() =>
-            ((delegate* unmanaged<nint, nint, INUserContext>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_BecomeCurrent { internal static nint Value; }
         public void BecomeCurrent() =>
             ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BecomeCurrent.Value, Native.Library, "becomeCurrent"u8));
@@ -8842,9 +8783,6 @@ public static unsafe partial class Intents
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public INRelevanceProvider Init() =>
-            ((delegate* unmanaged<nint, nint, INRelevanceProvider>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
     }
     public readonly partial struct INDateRelevanceProvider(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -8903,9 +8841,6 @@ public static unsafe partial class Intents
         private static class Cache_InitWithTitle { internal static nint Value; }
         public INDefaultCardTemplate InitWithTitle(Foundation.NSString arg_title) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, INDefaultCardTemplate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithTitle.Value, Native.Library, "initWithTitle:"u8), arg_title);
-        private static class Cache_Init { internal static nint Value; }
-        public INDefaultCardTemplate Init() =>
-            ((delegate* unmanaged<nint, nint, INDefaultCardTemplate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_Title { internal static nint Value; }
         public Foundation.NSString Title() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Title.Value, Native.Library, "title"u8));
@@ -8934,12 +8869,6 @@ public static unsafe partial class Intents
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static INShortcut New() =>
-            ((delegate* unmanaged<nint, nint, INShortcut>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public INShortcut Init() =>
-            ((delegate* unmanaged<nint, nint, INShortcut>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithIntent { internal static nint Value; }
         public INShortcut InitWithIntent(Intents.INIntent arg_intent) =>
             ((delegate* unmanaged<nint, nint, Intents.INIntent, INShortcut>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithIntent.Value, Native.Library, "initWithIntent:"u8), arg_intent);
@@ -9003,9 +8932,6 @@ public static unsafe partial class Intents
         private static class Cache_SetRelevantShortcutsCompletionHandler { internal static nint Value; }
         public void SetRelevantShortcutsCompletionHandler(Foundation.NSArray arg_shortcuts, nint arg_completionHandler) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetRelevantShortcutsCompletionHandler.Value, Native.Library, "setRelevantShortcuts:completionHandler:"u8), arg_shortcuts, arg_completionHandler);
-        private static class Cache_Init { internal static nint Value; }
-        public INRelevantShortcutStore Init() =>
-            ((delegate* unmanaged<nint, nint, INRelevantShortcutStore>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_DefaultStore { internal static nint Value; }
         public static Intents.INRelevantShortcutStore DefaultStore() =>
             ((delegate* unmanaged<nint, nint, Intents.INRelevantShortcutStore>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DefaultStore.Value, Native.Library, "defaultStore"u8));
@@ -9019,12 +8945,6 @@ public static unsafe partial class Intents
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public INVoiceShortcut Init() =>
-            ((delegate* unmanaged<nint, nint, INVoiceShortcut>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static INVoiceShortcut New() =>
-            ((delegate* unmanaged<nint, nint, INVoiceShortcut>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_Identifier { internal static nint Value; }
         public Foundation.NSUUID Identifier() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSUUID>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Identifier.Value, Native.Library, "identifier"u8));
@@ -9042,12 +8962,6 @@ public static unsafe partial class Intents
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "INVoiceShortcutCenter"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static INVoiceShortcutCenter New() =>
-            ((delegate* unmanaged<nint, nint, INVoiceShortcutCenter>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public INVoiceShortcutCenter Init() =>
-            ((delegate* unmanaged<nint, nint, INVoiceShortcutCenter>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_GetAllVoiceShortcutsWithCompletion { internal static nint Value; }
         public void GetAllVoiceShortcutsWithCompletion(nint arg_completionHandler) =>
             ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GetAllVoiceShortcutsWithCompletion.Value, Native.Library, "getAllVoiceShortcutsWithCompletion:"u8), arg_completionHandler);
@@ -10505,9 +10419,6 @@ public static unsafe partial class Intents
         public static implicit operator ObjCRuntime.ObjCObject(NSExtensionContextCategory value) => new(value.Handle);
         public static ObjCRuntime.ObjCClass ClassStatic => Foundation.NSExtensionContext.ClassStatic;
         public Foundation.NSExtensionContext Receiver => new(Handle);
-        private static class Cache_Intent { internal static nint Value; }
-        public Intents.INIntent Intent() =>
-            ((delegate* unmanaged<nint, nint, Intents.INIntent>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Intent.Value, Native.Library, "intent"u8));
     }
     public static NSStringCategory AsIntents(this Foundation.NSString value) => new(value.Handle);
     public readonly partial struct NSStringCategory(nint handle) : ObjCRuntime.IObjCObject
@@ -10536,93 +10447,15 @@ public static unsafe partial class Intents
         private static class Cache_SetSuggestedInvocationPhrase { internal static nint Value; }
         public void SetSuggestedInvocationPhrase(Foundation.NSString arg_suggestedInvocationPhrase) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetSuggestedInvocationPhrase.Value, Native.Library, "setSuggestedInvocationPhrase:"u8), arg_suggestedInvocationPhrase);
-        private static class Cache_ShortcutAvailability { internal static nint Value; }
-        public Intents.INShortcutAvailabilityOptions ShortcutAvailability() =>
-            ((delegate* unmanaged<nint, nint, Intents.INShortcutAvailabilityOptions>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ShortcutAvailability.Value, Native.Library, "shortcutAvailability"u8));
-        private static class Cache_SetShortcutAvailability { internal static nint Value; }
-        public void SetShortcutAvailability(Intents.INShortcutAvailabilityOptions arg_shortcutAvailability) =>
-            ((delegate* unmanaged<nint, nint, Intents.INShortcutAvailabilityOptions, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetShortcutAvailability.Value, Native.Library, "setShortcutAvailability:"u8), arg_shortcutAvailability);
     }
     private static class Cache_IntentsVersionNumber { internal static nint Value; }
     public static double IntentsVersionNumber => *(double*)ObjCRuntime.Export(ref Cache_IntentsVersionNumber.Value, Native.Library, "IntentsVersionNumber");
     private static class Cache_INIntentErrorDomain { internal static nint Value; }
     public static Foundation.NSString INIntentErrorDomain => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_INIntentErrorDomain.Value, Native.Library, "INIntentErrorDomain");
-    private static class Cache_INStartAudioCallIntentIdentifier { internal static nint Value; }
-    public static Foundation.NSString INStartAudioCallIntentIdentifier => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_INStartAudioCallIntentIdentifier.Value, Native.Library, "INStartAudioCallIntentIdentifier");
-    private static class Cache_INStartVideoCallIntentIdentifier { internal static nint Value; }
-    public static Foundation.NSString INStartVideoCallIntentIdentifier => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_INStartVideoCallIntentIdentifier.Value, Native.Library, "INStartVideoCallIntentIdentifier");
-    private static class Cache_INSearchCallHistoryIntentIdentifier { internal static nint Value; }
-    public static Foundation.NSString INSearchCallHistoryIntentIdentifier => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_INSearchCallHistoryIntentIdentifier.Value, Native.Library, "INSearchCallHistoryIntentIdentifier");
-    private static class Cache_INStartCallIntentIdentifier { internal static nint Value; }
-    public static Foundation.NSString INStartCallIntentIdentifier => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_INStartCallIntentIdentifier.Value, Native.Library, "INStartCallIntentIdentifier");
     private static class Cache_INAnswerCallIntentIdentifier { internal static nint Value; }
     public static Foundation.NSString INAnswerCallIntentIdentifier => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_INAnswerCallIntentIdentifier.Value, Native.Library, "INAnswerCallIntentIdentifier");
     private static class Cache_INHangUpCallIntentIdentifier { internal static nint Value; }
     public static Foundation.NSString INHangUpCallIntentIdentifier => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_INHangUpCallIntentIdentifier.Value, Native.Library, "INHangUpCallIntentIdentifier");
-    private static class Cache_INSetAudioSourceInCarIntentIdentifier { internal static nint Value; }
-    public static Foundation.NSString INSetAudioSourceInCarIntentIdentifier => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_INSetAudioSourceInCarIntentIdentifier.Value, Native.Library, "INSetAudioSourceInCarIntentIdentifier");
-    private static class Cache_INSetClimateSettingsInCarIntentIdentifier { internal static nint Value; }
-    public static Foundation.NSString INSetClimateSettingsInCarIntentIdentifier => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_INSetClimateSettingsInCarIntentIdentifier.Value, Native.Library, "INSetClimateSettingsInCarIntentIdentifier");
-    private static class Cache_INSetDefrosterSettingsInCarIntentIdentifier { internal static nint Value; }
-    public static Foundation.NSString INSetDefrosterSettingsInCarIntentIdentifier => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_INSetDefrosterSettingsInCarIntentIdentifier.Value, Native.Library, "INSetDefrosterSettingsInCarIntentIdentifier");
-    private static class Cache_INSetSeatSettingsInCarIntentIdentifier { internal static nint Value; }
-    public static Foundation.NSString INSetSeatSettingsInCarIntentIdentifier => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_INSetSeatSettingsInCarIntentIdentifier.Value, Native.Library, "INSetSeatSettingsInCarIntentIdentifier");
-    private static class Cache_INSetProfileInCarIntentIdentifier { internal static nint Value; }
-    public static Foundation.NSString INSetProfileInCarIntentIdentifier => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_INSetProfileInCarIntentIdentifier.Value, Native.Library, "INSetProfileInCarIntentIdentifier");
-    private static class Cache_INSaveProfileInCarIntentIdentifier { internal static nint Value; }
-    public static Foundation.NSString INSaveProfileInCarIntentIdentifier => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_INSaveProfileInCarIntentIdentifier.Value, Native.Library, "INSaveProfileInCarIntentIdentifier");
-    private static class Cache_INStartWorkoutIntentIdentifier { internal static nint Value; }
-    public static Foundation.NSString INStartWorkoutIntentIdentifier => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_INStartWorkoutIntentIdentifier.Value, Native.Library, "INStartWorkoutIntentIdentifier");
-    private static class Cache_INPauseWorkoutIntentIdentifier { internal static nint Value; }
-    public static Foundation.NSString INPauseWorkoutIntentIdentifier => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_INPauseWorkoutIntentIdentifier.Value, Native.Library, "INPauseWorkoutIntentIdentifier");
-    private static class Cache_INEndWorkoutIntentIdentifier { internal static nint Value; }
-    public static Foundation.NSString INEndWorkoutIntentIdentifier => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_INEndWorkoutIntentIdentifier.Value, Native.Library, "INEndWorkoutIntentIdentifier");
-    private static class Cache_INCancelWorkoutIntentIdentifier { internal static nint Value; }
-    public static Foundation.NSString INCancelWorkoutIntentIdentifier => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_INCancelWorkoutIntentIdentifier.Value, Native.Library, "INCancelWorkoutIntentIdentifier");
-    private static class Cache_INResumeWorkoutIntentIdentifier { internal static nint Value; }
-    public static Foundation.NSString INResumeWorkoutIntentIdentifier => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_INResumeWorkoutIntentIdentifier.Value, Native.Library, "INResumeWorkoutIntentIdentifier");
-    private static class Cache_INSetRadioStationIntentIdentifier { internal static nint Value; }
-    public static Foundation.NSString INSetRadioStationIntentIdentifier => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_INSetRadioStationIntentIdentifier.Value, Native.Library, "INSetRadioStationIntentIdentifier");
-    private static class Cache_INSendMessageIntentIdentifier { internal static nint Value; }
-    public static Foundation.NSString INSendMessageIntentIdentifier => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_INSendMessageIntentIdentifier.Value, Native.Library, "INSendMessageIntentIdentifier");
-    private static class Cache_INSearchForMessagesIntentIdentifier { internal static nint Value; }
-    public static Foundation.NSString INSearchForMessagesIntentIdentifier => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_INSearchForMessagesIntentIdentifier.Value, Native.Library, "INSearchForMessagesIntentIdentifier");
-    private static class Cache_INSetMessageAttributeIntentIdentifier { internal static nint Value; }
-    public static Foundation.NSString INSetMessageAttributeIntentIdentifier => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_INSetMessageAttributeIntentIdentifier.Value, Native.Library, "INSetMessageAttributeIntentIdentifier");
-    private static class Cache_INSendPaymentIntentIdentifier { internal static nint Value; }
-    public static Foundation.NSString INSendPaymentIntentIdentifier => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_INSendPaymentIntentIdentifier.Value, Native.Library, "INSendPaymentIntentIdentifier");
-    private static class Cache_INRequestPaymentIntentIdentifier { internal static nint Value; }
-    public static Foundation.NSString INRequestPaymentIntentIdentifier => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_INRequestPaymentIntentIdentifier.Value, Native.Library, "INRequestPaymentIntentIdentifier");
-    private static class Cache_INSearchForPhotosIntentIdentifier { internal static nint Value; }
-    public static Foundation.NSString INSearchForPhotosIntentIdentifier => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_INSearchForPhotosIntentIdentifier.Value, Native.Library, "INSearchForPhotosIntentIdentifier");
-    private static class Cache_INStartPhotoPlaybackIntentIdentifier { internal static nint Value; }
-    public static Foundation.NSString INStartPhotoPlaybackIntentIdentifier => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_INStartPhotoPlaybackIntentIdentifier.Value, Native.Library, "INStartPhotoPlaybackIntentIdentifier");
-    private static class Cache_INListRideOptionsIntentIdentifier { internal static nint Value; }
-    public static Foundation.NSString INListRideOptionsIntentIdentifier => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_INListRideOptionsIntentIdentifier.Value, Native.Library, "INListRideOptionsIntentIdentifier");
-    private static class Cache_INRequestRideIntentIdentifier { internal static nint Value; }
-    public static Foundation.NSString INRequestRideIntentIdentifier => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_INRequestRideIntentIdentifier.Value, Native.Library, "INRequestRideIntentIdentifier");
-    private static class Cache_INGetRideStatusIntentIdentifier { internal static nint Value; }
-    public static Foundation.NSString INGetRideStatusIntentIdentifier => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_INGetRideStatusIntentIdentifier.Value, Native.Library, "INGetRideStatusIntentIdentifier");
-    private static class Cache_INCarChargingConnectorTypeJ1772 { internal static nint Value; }
-    public static Foundation.NSString INCarChargingConnectorTypeJ1772 => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_INCarChargingConnectorTypeJ1772.Value, Native.Library, "INCarChargingConnectorTypeJ1772");
-    private static class Cache_INCarChargingConnectorTypeCCS1 { internal static nint Value; }
-    public static Foundation.NSString INCarChargingConnectorTypeCCS1 => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_INCarChargingConnectorTypeCCS1.Value, Native.Library, "INCarChargingConnectorTypeCCS1");
-    private static class Cache_INCarChargingConnectorTypeCCS2 { internal static nint Value; }
-    public static Foundation.NSString INCarChargingConnectorTypeCCS2 => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_INCarChargingConnectorTypeCCS2.Value, Native.Library, "INCarChargingConnectorTypeCCS2");
-    private static class Cache_INCarChargingConnectorTypeCHAdeMO { internal static nint Value; }
-    public static Foundation.NSString INCarChargingConnectorTypeCHAdeMO => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_INCarChargingConnectorTypeCHAdeMO.Value, Native.Library, "INCarChargingConnectorTypeCHAdeMO");
-    private static class Cache_INCarChargingConnectorTypeGBTAC { internal static nint Value; }
-    public static Foundation.NSString INCarChargingConnectorTypeGBTAC => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_INCarChargingConnectorTypeGBTAC.Value, Native.Library, "INCarChargingConnectorTypeGBTAC");
-    private static class Cache_INCarChargingConnectorTypeGBTDC { internal static nint Value; }
-    public static Foundation.NSString INCarChargingConnectorTypeGBTDC => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_INCarChargingConnectorTypeGBTDC.Value, Native.Library, "INCarChargingConnectorTypeGBTDC");
-    private static class Cache_INCarChargingConnectorTypeTesla { internal static nint Value; }
-    public static Foundation.NSString INCarChargingConnectorTypeTesla => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_INCarChargingConnectorTypeTesla.Value, Native.Library, "INCarChargingConnectorTypeTesla");
-    private static class Cache_INCarChargingConnectorTypeMennekes { internal static nint Value; }
-    public static Foundation.NSString INCarChargingConnectorTypeMennekes => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_INCarChargingConnectorTypeMennekes.Value, Native.Library, "INCarChargingConnectorTypeMennekes");
-    private static class Cache_INCarChargingConnectorTypeNACSDC { internal static nint Value; }
-    public static Foundation.NSString INCarChargingConnectorTypeNACSDC => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_INCarChargingConnectorTypeNACSDC.Value, Native.Library, "INCarChargingConnectorTypeNACSDC");
-    private static class Cache_INCarChargingConnectorTypeNACSAC { internal static nint Value; }
-    public static Foundation.NSString INCarChargingConnectorTypeNACSAC => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_INCarChargingConnectorTypeNACSAC.Value, Native.Library, "INCarChargingConnectorTypeNACSAC");
     private static class Cache_INPersonHandleLabelHome { internal static nint Value; }
     public static Foundation.NSString INPersonHandleLabelHome => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_INPersonHandleLabelHome.Value, Native.Library, "INPersonHandleLabelHome");
     private static class Cache_INPersonHandleLabelWork { internal static nint Value; }
@@ -10643,72 +10476,8 @@ public static unsafe partial class Intents
     public static Foundation.NSString INPersonHandleLabelOther => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_INPersonHandleLabelOther.Value, Native.Library, "INPersonHandleLabelOther");
     private static class Cache_INPersonHandleLabelSchool { internal static nint Value; }
     public static Foundation.NSString INPersonHandleLabelSchool => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_INPersonHandleLabelSchool.Value, Native.Library, "INPersonHandleLabelSchool");
-    private static class Cache_INPersonRelationshipFather { internal static nint Value; }
-    public static Foundation.NSString INPersonRelationshipFather => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_INPersonRelationshipFather.Value, Native.Library, "INPersonRelationshipFather");
-    private static class Cache_INPersonRelationshipMother { internal static nint Value; }
-    public static Foundation.NSString INPersonRelationshipMother => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_INPersonRelationshipMother.Value, Native.Library, "INPersonRelationshipMother");
-    private static class Cache_INPersonRelationshipParent { internal static nint Value; }
-    public static Foundation.NSString INPersonRelationshipParent => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_INPersonRelationshipParent.Value, Native.Library, "INPersonRelationshipParent");
-    private static class Cache_INPersonRelationshipBrother { internal static nint Value; }
-    public static Foundation.NSString INPersonRelationshipBrother => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_INPersonRelationshipBrother.Value, Native.Library, "INPersonRelationshipBrother");
-    private static class Cache_INPersonRelationshipSister { internal static nint Value; }
-    public static Foundation.NSString INPersonRelationshipSister => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_INPersonRelationshipSister.Value, Native.Library, "INPersonRelationshipSister");
-    private static class Cache_INPersonRelationshipChild { internal static nint Value; }
-    public static Foundation.NSString INPersonRelationshipChild => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_INPersonRelationshipChild.Value, Native.Library, "INPersonRelationshipChild");
-    private static class Cache_INPersonRelationshipFriend { internal static nint Value; }
-    public static Foundation.NSString INPersonRelationshipFriend => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_INPersonRelationshipFriend.Value, Native.Library, "INPersonRelationshipFriend");
-    private static class Cache_INPersonRelationshipSpouse { internal static nint Value; }
-    public static Foundation.NSString INPersonRelationshipSpouse => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_INPersonRelationshipSpouse.Value, Native.Library, "INPersonRelationshipSpouse");
-    private static class Cache_INPersonRelationshipPartner { internal static nint Value; }
-    public static Foundation.NSString INPersonRelationshipPartner => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_INPersonRelationshipPartner.Value, Native.Library, "INPersonRelationshipPartner");
-    private static class Cache_INPersonRelationshipAssistant { internal static nint Value; }
-    public static Foundation.NSString INPersonRelationshipAssistant => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_INPersonRelationshipAssistant.Value, Native.Library, "INPersonRelationshipAssistant");
-    private static class Cache_INPersonRelationshipManager { internal static nint Value; }
-    public static Foundation.NSString INPersonRelationshipManager => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_INPersonRelationshipManager.Value, Native.Library, "INPersonRelationshipManager");
     private static class Cache_INPersonRelationshipSon { internal static nint Value; }
     public static Foundation.NSString INPersonRelationshipSon => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_INPersonRelationshipSon.Value, Native.Library, "INPersonRelationshipSon");
     private static class Cache_INPersonRelationshipDaughter { internal static nint Value; }
     public static Foundation.NSString INPersonRelationshipDaughter => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_INPersonRelationshipDaughter.Value, Native.Library, "INPersonRelationshipDaughter");
-    private static class Cache_INWorkoutNameIdentifierRun { internal static nint Value; }
-    public static Foundation.NSString INWorkoutNameIdentifierRun => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_INWorkoutNameIdentifierRun.Value, Native.Library, "INWorkoutNameIdentifierRun");
-    private static class Cache_INWorkoutNameIdentifierSit { internal static nint Value; }
-    public static Foundation.NSString INWorkoutNameIdentifierSit => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_INWorkoutNameIdentifierSit.Value, Native.Library, "INWorkoutNameIdentifierSit");
-    private static class Cache_INWorkoutNameIdentifierSteps { internal static nint Value; }
-    public static Foundation.NSString INWorkoutNameIdentifierSteps => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_INWorkoutNameIdentifierSteps.Value, Native.Library, "INWorkoutNameIdentifierSteps");
-    private static class Cache_INWorkoutNameIdentifierStand { internal static nint Value; }
-    public static Foundation.NSString INWorkoutNameIdentifierStand => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_INWorkoutNameIdentifierStand.Value, Native.Library, "INWorkoutNameIdentifierStand");
-    private static class Cache_INWorkoutNameIdentifierMove { internal static nint Value; }
-    public static Foundation.NSString INWorkoutNameIdentifierMove => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_INWorkoutNameIdentifierMove.Value, Native.Library, "INWorkoutNameIdentifierMove");
-    private static class Cache_INWorkoutNameIdentifierWalk { internal static nint Value; }
-    public static Foundation.NSString INWorkoutNameIdentifierWalk => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_INWorkoutNameIdentifierWalk.Value, Native.Library, "INWorkoutNameIdentifierWalk");
-    private static class Cache_INWorkoutNameIdentifierYoga { internal static nint Value; }
-    public static Foundation.NSString INWorkoutNameIdentifierYoga => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_INWorkoutNameIdentifierYoga.Value, Native.Library, "INWorkoutNameIdentifierYoga");
-    private static class Cache_INWorkoutNameIdentifierDance { internal static nint Value; }
-    public static Foundation.NSString INWorkoutNameIdentifierDance => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_INWorkoutNameIdentifierDance.Value, Native.Library, "INWorkoutNameIdentifierDance");
-    private static class Cache_INWorkoutNameIdentifierCrosstraining { internal static nint Value; }
-    public static Foundation.NSString INWorkoutNameIdentifierCrosstraining => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_INWorkoutNameIdentifierCrosstraining.Value, Native.Library, "INWorkoutNameIdentifierCrosstraining");
-    private static class Cache_INWorkoutNameIdentifierElliptical { internal static nint Value; }
-    public static Foundation.NSString INWorkoutNameIdentifierElliptical => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_INWorkoutNameIdentifierElliptical.Value, Native.Library, "INWorkoutNameIdentifierElliptical");
-    private static class Cache_INWorkoutNameIdentifierRower { internal static nint Value; }
-    public static Foundation.NSString INWorkoutNameIdentifierRower => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_INWorkoutNameIdentifierRower.Value, Native.Library, "INWorkoutNameIdentifierRower");
-    private static class Cache_INWorkoutNameIdentifierCycle { internal static nint Value; }
-    public static Foundation.NSString INWorkoutNameIdentifierCycle => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_INWorkoutNameIdentifierCycle.Value, Native.Library, "INWorkoutNameIdentifierCycle");
-    private static class Cache_INWorkoutNameIdentifierStairs { internal static nint Value; }
-    public static Foundation.NSString INWorkoutNameIdentifierStairs => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_INWorkoutNameIdentifierStairs.Value, Native.Library, "INWorkoutNameIdentifierStairs");
-    private static class Cache_INWorkoutNameIdentifierOther { internal static nint Value; }
-    public static Foundation.NSString INWorkoutNameIdentifierOther => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_INWorkoutNameIdentifierOther.Value, Native.Library, "INWorkoutNameIdentifierOther");
-    private static class Cache_INWorkoutNameIdentifierIndoorrun { internal static nint Value; }
-    public static Foundation.NSString INWorkoutNameIdentifierIndoorrun => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_INWorkoutNameIdentifierIndoorrun.Value, Native.Library, "INWorkoutNameIdentifierIndoorrun");
-    private static class Cache_INWorkoutNameIdentifierIndoorcycle { internal static nint Value; }
-    public static Foundation.NSString INWorkoutNameIdentifierIndoorcycle => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_INWorkoutNameIdentifierIndoorcycle.Value, Native.Library, "INWorkoutNameIdentifierIndoorcycle");
-    private static class Cache_INWorkoutNameIdentifierIndoorwalk { internal static nint Value; }
-    public static Foundation.NSString INWorkoutNameIdentifierIndoorwalk => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_INWorkoutNameIdentifierIndoorwalk.Value, Native.Library, "INWorkoutNameIdentifierIndoorwalk");
-    private static class Cache_INWorkoutNameIdentifierExercise { internal static nint Value; }
-    public static Foundation.NSString INWorkoutNameIdentifierExercise => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_INWorkoutNameIdentifierExercise.Value, Native.Library, "INWorkoutNameIdentifierExercise");
-    private static class Cache_INWorkoutNameIdentifierHike { internal static nint Value; }
-    public static Foundation.NSString INWorkoutNameIdentifierHike => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_INWorkoutNameIdentifierHike.Value, Native.Library, "INWorkoutNameIdentifierHike");
-    private static class Cache_INWorkoutNameIdentifierHighIntensityIntervalTraining { internal static nint Value; }
-    public static Foundation.NSString INWorkoutNameIdentifierHighIntensityIntervalTraining => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_INWorkoutNameIdentifierHighIntensityIntervalTraining.Value, Native.Library, "INWorkoutNameIdentifierHighIntensityIntervalTraining");
-    private static class Cache_INWorkoutNameIdentifierSwim { internal static nint Value; }
-    public static Foundation.NSString INWorkoutNameIdentifierSwim => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_INWorkoutNameIdentifierSwim.Value, Native.Library, "INWorkoutNameIdentifierSwim");
 }

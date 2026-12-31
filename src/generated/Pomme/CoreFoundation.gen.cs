@@ -953,9 +953,6 @@ public static unsafe partial class CoreFoundation
     private static class Cache_CFAllocatorCreate { internal static nint Value; }
     public static void* CFAllocatorCreate(void* arg_allocator, CoreFoundation.CFAllocatorContext* arg_context) =>
         ((delegate* unmanaged<void*, CoreFoundation.CFAllocatorContext*, void*>) ObjCRuntime.Export(ref Cache_CFAllocatorCreate.Value, Native.Library, "CFAllocatorCreate"))(arg_allocator, arg_context);
-    private static class Cache_CFAllocatorCreateWithZone { internal static nint Value; }
-    public static void* CFAllocatorCreateWithZone(void* arg_allocator, void* arg_zone) =>
-        ((delegate* unmanaged<void*, void*, void*>) ObjCRuntime.Export(ref Cache_CFAllocatorCreateWithZone.Value, Native.Library, "CFAllocatorCreateWithZone"))(arg_allocator, arg_zone);
     private static class Cache_CFAllocatorAllocateTyped { internal static nint Value; }
     public static void* CFAllocatorAllocateTyped(void* arg_allocator, long arg_size, ulong arg_descriptor, ulong arg_hint) =>
         ((delegate* unmanaged<void*, long, ulong, ulong, void*>) ObjCRuntime.Export(ref Cache_CFAllocatorAllocateTyped.Value, Native.Library, "CFAllocatorAllocateTyped"))(arg_allocator, arg_size, arg_descriptor, arg_hint);
@@ -2786,9 +2783,6 @@ public static unsafe partial class CoreFoundation
     private static class Cache_CFUUIDCreateFromUUIDBytes { internal static nint Value; }
     public static void* CFUUIDCreateFromUUIDBytes(void* arg_alloc, CoreFoundation.CFUUIDBytes arg_bytes) =>
         ((delegate* unmanaged<void*, CoreFoundation.CFUUIDBytes, void*>) ObjCRuntime.Export(ref Cache_CFUUIDCreateFromUUIDBytes.Value, Native.Library, "CFUUIDCreateFromUUIDBytes"))(arg_alloc, arg_bytes);
-    private static class Cache_CFCopyHomeDirectoryURL { internal static nint Value; }
-    public static void* CFCopyHomeDirectoryURL() =>
-        ((delegate* unmanaged<void*>) ObjCRuntime.Export(ref Cache_CFCopyHomeDirectoryURL.Value, Native.Library, "CFCopyHomeDirectoryURL"))();
     private static class Cache_CFBundleGetMainBundle { internal static nint Value; }
     public static void* CFBundleGetMainBundle() =>
         ((delegate* unmanaged<void*>) ObjCRuntime.Export(ref Cache_CFBundleGetMainBundle.Value, Native.Library, "CFBundleGetMainBundle"))();
@@ -3857,18 +3851,6 @@ public static unsafe partial class CoreFoundation
     public static void* kCFURLTotalFileAllocatedSizeKey => *(void**)ObjCRuntime.Export(ref Cache_kCFURLTotalFileAllocatedSizeKey.Value, Native.Library, "kCFURLTotalFileAllocatedSizeKey");
     private static class Cache_kCFURLIsAliasFileKey { internal static nint Value; }
     public static void* kCFURLIsAliasFileKey => *(void**)ObjCRuntime.Export(ref Cache_kCFURLIsAliasFileKey.Value, Native.Library, "kCFURLIsAliasFileKey");
-    private static class Cache_kCFURLFileProtectionKey { internal static nint Value; }
-    public static void* kCFURLFileProtectionKey => *(void**)ObjCRuntime.Export(ref Cache_kCFURLFileProtectionKey.Value, Native.Library, "kCFURLFileProtectionKey");
-    private static class Cache_kCFURLFileProtectionNone { internal static nint Value; }
-    public static void* kCFURLFileProtectionNone => *(void**)ObjCRuntime.Export(ref Cache_kCFURLFileProtectionNone.Value, Native.Library, "kCFURLFileProtectionNone");
-    private static class Cache_kCFURLFileProtectionComplete { internal static nint Value; }
-    public static void* kCFURLFileProtectionComplete => *(void**)ObjCRuntime.Export(ref Cache_kCFURLFileProtectionComplete.Value, Native.Library, "kCFURLFileProtectionComplete");
-    private static class Cache_kCFURLFileProtectionCompleteUnlessOpen { internal static nint Value; }
-    public static void* kCFURLFileProtectionCompleteUnlessOpen => *(void**)ObjCRuntime.Export(ref Cache_kCFURLFileProtectionCompleteUnlessOpen.Value, Native.Library, "kCFURLFileProtectionCompleteUnlessOpen");
-    private static class Cache_kCFURLFileProtectionCompleteUntilFirstUserAuthentication { internal static nint Value; }
-    public static void* kCFURLFileProtectionCompleteUntilFirstUserAuthentication => *(void**)ObjCRuntime.Export(ref Cache_kCFURLFileProtectionCompleteUntilFirstUserAuthentication.Value, Native.Library, "kCFURLFileProtectionCompleteUntilFirstUserAuthentication");
-    private static class Cache_kCFURLFileProtectionCompleteWhenUserInactive { internal static nint Value; }
-    public static void* kCFURLFileProtectionCompleteWhenUserInactive => *(void**)ObjCRuntime.Export(ref Cache_kCFURLFileProtectionCompleteWhenUserInactive.Value, Native.Library, "kCFURLFileProtectionCompleteWhenUserInactive");
     private static class Cache_kCFURLDirectoryEntryCountKey { internal static nint Value; }
     public static void* kCFURLDirectoryEntryCountKey => *(void**)ObjCRuntime.Export(ref Cache_kCFURLDirectoryEntryCountKey.Value, Native.Library, "kCFURLDirectoryEntryCountKey");
     private static class Cache_kCFURLVolumeLocalizedFormatDescriptionKey { internal static nint Value; }
@@ -4135,14 +4117,6 @@ public static unsafe partial class CoreFoundation
     public static void* kCFUserNotificationAlertTopMostKey => *(void**)ObjCRuntime.Export(ref Cache_kCFUserNotificationAlertTopMostKey.Value, Native.Library, "kCFUserNotificationAlertTopMostKey");
     private static class Cache_kCFUserNotificationKeyboardTypesKey { internal static nint Value; }
     public static void* kCFUserNotificationKeyboardTypesKey => *(void**)ObjCRuntime.Export(ref Cache_kCFUserNotificationKeyboardTypesKey.Value, Native.Library, "kCFUserNotificationKeyboardTypesKey");
-    private static class Cache_kCFUserNotificationAlertAccessibilityIdentifierKey { internal static nint Value; }
-    public static void* kCFUserNotificationAlertAccessibilityIdentifierKey => *(void**)ObjCRuntime.Export(ref Cache_kCFUserNotificationAlertAccessibilityIdentifierKey.Value, Native.Library, "kCFUserNotificationAlertAccessibilityIdentifierKey");
-    private static class Cache_kCFUserNotificationDefaultButtonAccessibilityIdentifierKey { internal static nint Value; }
-    public static void* kCFUserNotificationDefaultButtonAccessibilityIdentifierKey => *(void**)ObjCRuntime.Export(ref Cache_kCFUserNotificationDefaultButtonAccessibilityIdentifierKey.Value, Native.Library, "kCFUserNotificationDefaultButtonAccessibilityIdentifierKey");
-    private static class Cache_kCFUserNotificationAlternateButtonAccessibilityIdentifierKey { internal static nint Value; }
-    public static void* kCFUserNotificationAlternateButtonAccessibilityIdentifierKey => *(void**)ObjCRuntime.Export(ref Cache_kCFUserNotificationAlternateButtonAccessibilityIdentifierKey.Value, Native.Library, "kCFUserNotificationAlternateButtonAccessibilityIdentifierKey");
-    private static class Cache_kCFUserNotificationOtherButtonAccessibilityIdentifierKey { internal static nint Value; }
-    public static void* kCFUserNotificationOtherButtonAccessibilityIdentifierKey => *(void**)ObjCRuntime.Export(ref Cache_kCFUserNotificationOtherButtonAccessibilityIdentifierKey.Value, Native.Library, "kCFUserNotificationOtherButtonAccessibilityIdentifierKey");
     private static class Cache_kCFXMLTreeErrorDescription { internal static nint Value; }
     public static void* kCFXMLTreeErrorDescription => *(void**)ObjCRuntime.Export(ref Cache_kCFXMLTreeErrorDescription.Value, Native.Library, "kCFXMLTreeErrorDescription");
     private static class Cache_kCFXMLTreeErrorLineNumber { internal static nint Value; }

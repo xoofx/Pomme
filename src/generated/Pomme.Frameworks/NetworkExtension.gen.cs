@@ -580,12 +580,6 @@ public static unsafe partial class NetworkExtension
         private static class Cache_SetEnforceRoutes { internal static nint Value; }
         public void SetEnforceRoutes(bool arg_enforceRoutes) =>
             ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetEnforceRoutes.Value, Native.Library, "setEnforceRoutes:"u8), arg_enforceRoutes);
-        private static class Cache_SliceUUID { internal static nint Value; }
-        public Foundation.NSString SliceUUID() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SliceUUID.Value, Native.Library, "sliceUUID"u8));
-        private static class Cache_SetSliceUUID { internal static nint Value; }
-        public void SetSliceUUID(Foundation.NSString arg_sliceUUID) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetSliceUUID.Value, Native.Library, "setSliceUUID:"u8), arg_sliceUUID);
     }
     public readonly partial struct NEAppRule(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -596,9 +590,6 @@ public static unsafe partial class NetworkExtension
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
-        private static class Cache_InitWithSigningIdentifier { internal static nint Value; }
-        public NEAppRule InitWithSigningIdentifier(Foundation.NSString arg_signingIdentifier) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, NEAppRule>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithSigningIdentifier.Value, Native.Library, "initWithSigningIdentifier:"u8), arg_signingIdentifier);
         private static class Cache_InitWithSigningIdentifierDesignatedRequirement { internal static nint Value; }
         public NEAppRule InitWithSigningIdentifierDesignatedRequirement(Foundation.NSString arg_signingIdentifier, Foundation.NSString arg_designatedRequirement) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSString, NEAppRule>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithSigningIdentifierDesignatedRequirement.Value, Native.Library, "initWithSigningIdentifier:designatedRequirement:"u8), arg_signingIdentifier, arg_designatedRequirement);
@@ -1138,15 +1129,6 @@ public static unsafe partial class NetworkExtension
         private static class Cache_URL { internal static nint Value; }
         public Foundation.NSURL URL() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSURL>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_URL.Value, Native.Library, "URL"u8));
-        private static class Cache_SourceAppUniqueIdentifier { internal static nint Value; }
-        public Foundation.NSData SourceAppUniqueIdentifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SourceAppUniqueIdentifier.Value, Native.Library, "sourceAppUniqueIdentifier"u8));
-        private static class Cache_SourceAppIdentifier { internal static nint Value; }
-        public Foundation.NSString SourceAppIdentifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SourceAppIdentifier.Value, Native.Library, "sourceAppIdentifier"u8));
-        private static class Cache_SourceAppVersion { internal static nint Value; }
-        public Foundation.NSString SourceAppVersion() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SourceAppVersion.Value, Native.Library, "sourceAppVersion"u8));
         private static class Cache_Direction { internal static nint Value; }
         public NetworkExtension.NETrafficDirection Direction() =>
             ((delegate* unmanaged<nint, nint, NetworkExtension.NETrafficDirection>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Direction.Value, Native.Library, "direction"u8));
@@ -1169,15 +1151,6 @@ public static unsafe partial class NetworkExtension
         public NetworkExtension.NEFilterFlow AsNEFilterFlow => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
-        private static class Cache_Request { internal static nint Value; }
-        public Foundation.NSURLRequest Request() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURLRequest>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Request.Value, Native.Library, "request"u8));
-        private static class Cache_Response { internal static nint Value; }
-        public Foundation.NSURLResponse Response() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURLResponse>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Response.Value, Native.Library, "response"u8));
-        private static class Cache_ParentURL { internal static nint Value; }
-        public Foundation.NSURL ParentURL() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ParentURL.Value, Native.Library, "parentURL"u8));
     }
     public readonly partial struct NEFilterSocketFlow(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1359,21 +1332,12 @@ public static unsafe partial class NetworkExtension
         public NetworkExtension.NEFilterVerdict AsNEFilterVerdict => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
-        private static class Cache_NeedRulesVerdict { internal static nint Value; }
-        public static NetworkExtension.NEFilterNewFlowVerdict NeedRulesVerdict() =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEFilterNewFlowVerdict>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_NeedRulesVerdict.Value, Native.Library, "needRulesVerdict"u8));
         private static class Cache_AllowVerdict { internal static nint Value; }
         public static NetworkExtension.NEFilterNewFlowVerdict AllowVerdict() =>
             ((delegate* unmanaged<nint, nint, NetworkExtension.NEFilterNewFlowVerdict>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AllowVerdict.Value, Native.Library, "allowVerdict"u8));
         private static class Cache_DropVerdict { internal static nint Value; }
         public static NetworkExtension.NEFilterNewFlowVerdict DropVerdict() =>
             ((delegate* unmanaged<nint, nint, NetworkExtension.NEFilterNewFlowVerdict>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DropVerdict.Value, Native.Library, "dropVerdict"u8));
-        private static class Cache_RemediateVerdictWithRemediationURLMapKeyRemediationButtonTextMapKey { internal static nint Value; }
-        public static NetworkExtension.NEFilterNewFlowVerdict RemediateVerdictWithRemediationURLMapKeyRemediationButtonTextMapKey(Foundation.NSString arg_remediationURLMapKey, Foundation.NSString arg_remediationButtonTextMapKey) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSString, NetworkExtension.NEFilterNewFlowVerdict>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_RemediateVerdictWithRemediationURLMapKeyRemediationButtonTextMapKey.Value, Native.Library, "remediateVerdictWithRemediationURLMapKey:remediationButtonTextMapKey:"u8), arg_remediationURLMapKey, arg_remediationButtonTextMapKey);
-        private static class Cache_URLAppendStringVerdictWithMapKey { internal static nint Value; }
-        public static NetworkExtension.NEFilterNewFlowVerdict URLAppendStringVerdictWithMapKey(Foundation.NSString arg_urlAppendMapKey) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, NetworkExtension.NEFilterNewFlowVerdict>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_URLAppendStringVerdictWithMapKey.Value, Native.Library, "URLAppendStringVerdictWithMapKey:"u8), arg_urlAppendMapKey);
         private static class Cache_FilterDataVerdictWithFilterInboundPeekInboundBytesFilterOutboundPeekOutboundBytes { internal static nint Value; }
         public static NetworkExtension.NEFilterNewFlowVerdict FilterDataVerdictWithFilterInboundPeekInboundBytesFilterOutboundPeekOutboundBytes(bool arg_filterInbound, nuint arg_peekInboundBytes, bool arg_filterOutbound, nuint arg_peekOutboundBytes) =>
             ((delegate* unmanaged<nint, nint, bool, nuint, bool, nuint, NetworkExtension.NEFilterNewFlowVerdict>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_FilterDataVerdictWithFilterInboundPeekInboundBytesFilterOutboundPeekOutboundBytes.Value, Native.Library, "filterDataVerdictWithFilterInbound:peekInboundBytes:filterOutbound:peekOutboundBytes:"u8), arg_filterInbound, arg_peekInboundBytes, arg_filterOutbound, arg_peekOutboundBytes);
@@ -1396,15 +1360,6 @@ public static unsafe partial class NetworkExtension
         public NetworkExtension.NEFilterNewFlowVerdict AsNEFilterNewFlowVerdict => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
-        private static class Cache_AllowVerdictWithUpdateRules { internal static nint Value; }
-        public static NetworkExtension.NEFilterControlVerdict AllowVerdictWithUpdateRules(bool arg_updateRules) =>
-            ((delegate* unmanaged<nint, nint, bool, NetworkExtension.NEFilterControlVerdict>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AllowVerdictWithUpdateRules.Value, Native.Library, "allowVerdictWithUpdateRules:"u8), arg_updateRules);
-        private static class Cache_DropVerdictWithUpdateRules { internal static nint Value; }
-        public static NetworkExtension.NEFilterControlVerdict DropVerdictWithUpdateRules(bool arg_updateRules) =>
-            ((delegate* unmanaged<nint, nint, bool, NetworkExtension.NEFilterControlVerdict>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DropVerdictWithUpdateRules.Value, Native.Library, "dropVerdictWithUpdateRules:"u8), arg_updateRules);
-        private static class Cache_UpdateRules { internal static nint Value; }
-        public static NetworkExtension.NEFilterControlVerdict UpdateRules() =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEFilterControlVerdict>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_UpdateRules.Value, Native.Library, "updateRules"u8));
     }
     public readonly partial struct NEFilterControlProvider(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1413,27 +1368,9 @@ public static unsafe partial class NetworkExtension
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NEFilterControlProvider"u8);
         public NetworkExtension.NEFilterProvider AsNEFilterProvider => new(Handle);
-        private static class Cache_HandleRemediationForFlowCompletionHandler { internal static nint Value; }
-        public void HandleRemediationForFlowCompletionHandler(NetworkExtension.NEFilterFlow arg_flow, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEFilterFlow, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HandleRemediationForFlowCompletionHandler.Value, Native.Library, "handleRemediationForFlow:completionHandler:"u8), arg_flow, arg_completionHandler);
         private static class Cache_HandleNewFlowCompletionHandler { internal static nint Value; }
         public void HandleNewFlowCompletionHandler(NetworkExtension.NEFilterFlow arg_flow, nint arg_completionHandler) =>
             ((delegate* unmanaged<nint, nint, NetworkExtension.NEFilterFlow, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HandleNewFlowCompletionHandler.Value, Native.Library, "handleNewFlow:completionHandler:"u8), arg_flow, arg_completionHandler);
-        private static class Cache_NotifyRulesChanged { internal static nint Value; }
-        public void NotifyRulesChanged() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NotifyRulesChanged.Value, Native.Library, "notifyRulesChanged"u8));
-        private static class Cache_RemediationMap { internal static nint Value; }
-        public Foundation.NSDictionary RemediationMap() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RemediationMap.Value, Native.Library, "remediationMap"u8));
-        private static class Cache_SetRemediationMap { internal static nint Value; }
-        public void SetRemediationMap(Foundation.NSDictionary arg_remediationMap) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetRemediationMap.Value, Native.Library, "setRemediationMap:"u8), arg_remediationMap);
-        private static class Cache_URLAppendStringMap { internal static nint Value; }
-        public Foundation.NSDictionary URLAppendStringMap() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_URLAppendStringMap.Value, Native.Library, "URLAppendStringMap"u8));
-        private static class Cache_SetURLAppendStringMap { internal static nint Value; }
-        public void SetURLAppendStringMap(Foundation.NSDictionary arg_URLAppendStringMap) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetURLAppendStringMap.Value, Native.Library, "setURLAppendStringMap:"u8), arg_URLAppendStringMap);
     }
     public readonly partial struct NEFilterDataProvider(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1457,12 +1394,6 @@ public static unsafe partial class NetworkExtension
         private static class Cache_HandleOutboundDataCompleteForFlow { internal static nint Value; }
         public NetworkExtension.NEFilterDataVerdict HandleOutboundDataCompleteForFlow(NetworkExtension.NEFilterFlow arg_flow) =>
             ((delegate* unmanaged<nint, nint, NetworkExtension.NEFilterFlow, NetworkExtension.NEFilterDataVerdict>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HandleOutboundDataCompleteForFlow.Value, Native.Library, "handleOutboundDataCompleteForFlow:"u8), arg_flow);
-        private static class Cache_HandleRemediationForFlow { internal static nint Value; }
-        public NetworkExtension.NEFilterRemediationVerdict HandleRemediationForFlow(NetworkExtension.NEFilterFlow arg_flow) =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEFilterFlow, NetworkExtension.NEFilterRemediationVerdict>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HandleRemediationForFlow.Value, Native.Library, "handleRemediationForFlow:"u8), arg_flow);
-        private static class Cache_HandleRulesChanged { internal static nint Value; }
-        public void HandleRulesChanged() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HandleRulesChanged.Value, Native.Library, "handleRulesChanged"u8));
         private static class Cache_ApplySettingsCompletionHandler { internal static nint Value; }
         public void ApplySettingsCompletionHandler(NetworkExtension.NEFilterSettings arg_settings, nint arg_completionHandler) =>
             ((delegate* unmanaged<nint, nint, NetworkExtension.NEFilterSettings, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ApplySettingsCompletionHandler.Value, Native.Library, "applySettings:completionHandler:"u8), arg_settings, arg_completionHandler);
@@ -1488,15 +1419,9 @@ public static unsafe partial class NetworkExtension
         private static class Cache_DropVerdict { internal static nint Value; }
         public static NetworkExtension.NEFilterDataVerdict DropVerdict() =>
             ((delegate* unmanaged<nint, nint, NetworkExtension.NEFilterDataVerdict>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DropVerdict.Value, Native.Library, "dropVerdict"u8));
-        private static class Cache_RemediateVerdictWithRemediationURLMapKeyRemediationButtonTextMapKey { internal static nint Value; }
-        public static NetworkExtension.NEFilterDataVerdict RemediateVerdictWithRemediationURLMapKeyRemediationButtonTextMapKey(Foundation.NSString arg_remediationURLMapKey, Foundation.NSString arg_remediationButtonTextMapKey) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSString, NetworkExtension.NEFilterDataVerdict>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_RemediateVerdictWithRemediationURLMapKeyRemediationButtonTextMapKey.Value, Native.Library, "remediateVerdictWithRemediationURLMapKey:remediationButtonTextMapKey:"u8), arg_remediationURLMapKey, arg_remediationButtonTextMapKey);
         private static class Cache_DataVerdictWithPassBytesPeekBytes { internal static nint Value; }
         public static NetworkExtension.NEFilterDataVerdict DataVerdictWithPassBytesPeekBytes(nuint arg_passBytes, nuint arg_peekBytes) =>
             ((delegate* unmanaged<nint, nint, nuint, nuint, NetworkExtension.NEFilterDataVerdict>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DataVerdictWithPassBytesPeekBytes.Value, Native.Library, "dataVerdictWithPassBytes:peekBytes:"u8), arg_passBytes, arg_peekBytes);
-        private static class Cache_NeedRulesVerdict { internal static nint Value; }
-        public static NetworkExtension.NEFilterDataVerdict NeedRulesVerdict() =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEFilterDataVerdict>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_NeedRulesVerdict.Value, Native.Library, "needRulesVerdict"u8));
         private static class Cache_PauseVerdict { internal static nint Value; }
         public static NetworkExtension.NEFilterDataVerdict PauseVerdict() =>
             ((delegate* unmanaged<nint, nint, NetworkExtension.NEFilterDataVerdict>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PauseVerdict.Value, Native.Library, "pauseVerdict"u8));
@@ -1516,15 +1441,6 @@ public static unsafe partial class NetworkExtension
         public NetworkExtension.NEFilterVerdict AsNEFilterVerdict => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
-        private static class Cache_AllowVerdict { internal static nint Value; }
-        public static NetworkExtension.NEFilterRemediationVerdict AllowVerdict() =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEFilterRemediationVerdict>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AllowVerdict.Value, Native.Library, "allowVerdict"u8));
-        private static class Cache_DropVerdict { internal static nint Value; }
-        public static NetworkExtension.NEFilterRemediationVerdict DropVerdict() =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEFilterRemediationVerdict>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DropVerdict.Value, Native.Library, "dropVerdict"u8));
-        private static class Cache_NeedRulesVerdict { internal static nint Value; }
-        public static NetworkExtension.NEFilterRemediationVerdict NeedRulesVerdict() =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEFilterRemediationVerdict>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_NeedRulesVerdict.Value, Native.Library, "needRulesVerdict"u8));
     }
     public readonly partial struct NEFilterSettings(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1674,39 +1590,6 @@ public static unsafe partial class NetworkExtension
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NEHotspotNetwork"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_FetchCurrentWithCompletionHandler { internal static nint Value; }
-        public static void FetchCurrentWithCompletionHandler(nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_FetchCurrentWithCompletionHandler.Value, Native.Library, "fetchCurrentWithCompletionHandler:"u8), arg_completionHandler);
-        private static class Cache_SSID { internal static nint Value; }
-        public Foundation.NSString SSID() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SSID.Value, Native.Library, "SSID"u8));
-        private static class Cache_BSSID { internal static nint Value; }
-        public Foundation.NSString BSSID() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BSSID.Value, Native.Library, "BSSID"u8));
-        private static class Cache_SecurityType { internal static nint Value; }
-        public NetworkExtension.NEHotspotNetworkSecurityType SecurityType() =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEHotspotNetworkSecurityType>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SecurityType.Value, Native.Library, "securityType"u8));
-        private static class Cache_SetConfidence { internal static nint Value; }
-        public void SetConfidence(NetworkExtension.NEHotspotHelperConfidence arg_confidence) =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEHotspotHelperConfidence, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetConfidence.Value, Native.Library, "setConfidence:"u8), arg_confidence);
-        private static class Cache_SetPassword { internal static nint Value; }
-        public void SetPassword(Foundation.NSString arg_password) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPassword.Value, Native.Library, "setPassword:"u8), arg_password);
-        private static class Cache_SignalStrength { internal static nint Value; }
-        public double SignalStrength() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SignalStrength.Value, Native.Library, "signalStrength"u8));
-        private static class Cache_IsSecure { internal static nint Value; }
-        public bool IsSecure() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsSecure.Value, Native.Library, "isSecure"u8));
-        private static class Cache_DidAutoJoin { internal static nint Value; }
-        public bool DidAutoJoin() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DidAutoJoin.Value, Native.Library, "didAutoJoin"u8));
-        private static class Cache_DidJustJoin { internal static nint Value; }
-        public bool DidJustJoin() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DidJustJoin.Value, Native.Library, "didJustJoin"u8));
-        private static class Cache_IsChosenHelper { internal static nint Value; }
-        public bool IsChosenHelper() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsChosenHelper.Value, Native.Library, "isChosenHelper"u8));
     }
     public readonly partial struct NEHotspotHelperCommand(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1715,27 +1598,6 @@ public static unsafe partial class NetworkExtension
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NEHotspotHelperCommand"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_CreateResponse { internal static nint Value; }
-        public NetworkExtension.NEHotspotHelperResponse CreateResponse(NetworkExtension.NEHotspotHelperResult arg_result) =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEHotspotHelperResult, NetworkExtension.NEHotspotHelperResponse>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CreateResponse.Value, Native.Library, "createResponse:"u8), arg_result);
-        private static class Cache_CreateTCPConnection { internal static nint Value; }
-        public NetworkExtension.NWTCPConnection CreateTCPConnection(NetworkExtension.NWEndpoint arg_endpoint) =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NWEndpoint, NetworkExtension.NWTCPConnection>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CreateTCPConnection.Value, Native.Library, "createTCPConnection:"u8), arg_endpoint);
-        private static class Cache_CreateUDPSession { internal static nint Value; }
-        public NetworkExtension.NWUDPSession CreateUDPSession(NetworkExtension.NWEndpoint arg_endpoint) =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NWEndpoint, NetworkExtension.NWUDPSession>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CreateUDPSession.Value, Native.Library, "createUDPSession:"u8), arg_endpoint);
-        private static class Cache_CommandType { internal static nint Value; }
-        public NetworkExtension.NEHotspotHelperCommandType CommandType() =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEHotspotHelperCommandType>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CommandType.Value, Native.Library, "commandType"u8));
-        private static class Cache_Network { internal static nint Value; }
-        public NetworkExtension.NEHotspotNetwork Network() =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEHotspotNetwork>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Network.Value, Native.Library, "network"u8));
-        private static class Cache_NetworkList { internal static nint Value; }
-        public Foundation.NSArray NetworkList() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NetworkList.Value, Native.Library, "networkList"u8));
-        private static class Cache_Interface { internal static nint Value; }
-        public ObjCRuntime.NSObject Interface() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.NSObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Interface.Value, Native.Library, "interface"u8));
     }
     public readonly partial struct NEHotspotHelperResponse(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1744,15 +1606,6 @@ public static unsafe partial class NetworkExtension
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NEHotspotHelperResponse"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_SetNetwork { internal static nint Value; }
-        public void SetNetwork(NetworkExtension.NEHotspotNetwork arg_network) =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEHotspotNetwork, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetNetwork.Value, Native.Library, "setNetwork:"u8), arg_network);
-        private static class Cache_SetNetworkList { internal static nint Value; }
-        public void SetNetworkList(Foundation.NSArray arg_networkList) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetNetworkList.Value, Native.Library, "setNetworkList:"u8), arg_networkList);
-        private static class Cache_Deliver { internal static nint Value; }
-        public void Deliver() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Deliver.Value, Native.Library, "deliver"u8));
     }
     public readonly partial struct NEHotspotHelper(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1761,15 +1614,6 @@ public static unsafe partial class NetworkExtension
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NEHotspotHelper"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_RegisterWithOptionsQueueHandler { internal static nint Value; }
-        public static bool RegisterWithOptionsQueueHandler(Foundation.NSDictionary arg_options, ObjCRuntime.NSObject arg_queue, nint arg_handler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary, ObjCRuntime.NSObject, nint, bool>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_RegisterWithOptionsQueueHandler.Value, Native.Library, "registerWithOptions:queue:handler:"u8), arg_options, arg_queue, arg_handler);
-        private static class Cache_Logoff { internal static nint Value; }
-        public static bool Logoff(NetworkExtension.NEHotspotNetwork arg_network) =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEHotspotNetwork, bool>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Logoff.Value, Native.Library, "logoff:"u8), arg_network);
-        private static class Cache_SupportedNetworkInterfaces { internal static nint Value; }
-        public static Foundation.NSArray SupportedNetworkInterfaces() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SupportedNetworkInterfaces.Value, Native.Library, "supportedNetworkInterfaces"u8));
     }
     public readonly partial struct NEHotspotHS20Settings(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1780,36 +1624,6 @@ public static unsafe partial class NetworkExtension
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_InitWithDomainNameRoamingEnabled { internal static nint Value; }
-        public NEHotspotHS20Settings InitWithDomainNameRoamingEnabled(Foundation.NSString arg_domainName, bool arg_roamingEnabled) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, bool, NEHotspotHS20Settings>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithDomainNameRoamingEnabled.Value, Native.Library, "initWithDomainName:roamingEnabled:"u8), arg_domainName, arg_roamingEnabled);
-        private static class Cache_DomainName { internal static nint Value; }
-        public Foundation.NSString DomainName() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DomainName.Value, Native.Library, "domainName"u8));
-        private static class Cache_IsRoamingEnabled { internal static nint Value; }
-        public bool IsRoamingEnabled() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsRoamingEnabled.Value, Native.Library, "isRoamingEnabled"u8));
-        private static class Cache_SetRoamingEnabled { internal static nint Value; }
-        public void SetRoamingEnabled(bool arg_roamingEnabled) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetRoamingEnabled.Value, Native.Library, "setRoamingEnabled:"u8), arg_roamingEnabled);
-        private static class Cache_RoamingConsortiumOIs { internal static nint Value; }
-        public Foundation.NSArray RoamingConsortiumOIs() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RoamingConsortiumOIs.Value, Native.Library, "roamingConsortiumOIs"u8));
-        private static class Cache_SetRoamingConsortiumOIs { internal static nint Value; }
-        public void SetRoamingConsortiumOIs(Foundation.NSArray arg_roamingConsortiumOIs) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetRoamingConsortiumOIs.Value, Native.Library, "setRoamingConsortiumOIs:"u8), arg_roamingConsortiumOIs);
-        private static class Cache_NaiRealmNames { internal static nint Value; }
-        public Foundation.NSArray NaiRealmNames() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NaiRealmNames.Value, Native.Library, "naiRealmNames"u8));
-        private static class Cache_SetNaiRealmNames { internal static nint Value; }
-        public void SetNaiRealmNames(Foundation.NSArray arg_naiRealmNames) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetNaiRealmNames.Value, Native.Library, "setNaiRealmNames:"u8), arg_naiRealmNames);
-        private static class Cache_MCCAndMNCs { internal static nint Value; }
-        public Foundation.NSArray MCCAndMNCs() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MCCAndMNCs.Value, Native.Library, "MCCAndMNCs"u8));
-        private static class Cache_SetMCCAndMNCs { internal static nint Value; }
-        public void SetMCCAndMNCs(Foundation.NSArray arg_MCCAndMNCs) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetMCCAndMNCs.Value, Native.Library, "setMCCAndMNCs:"u8), arg_MCCAndMNCs);
     }
     public readonly partial struct NEHotspotEAPSettings(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1820,60 +1634,6 @@ public static unsafe partial class NetworkExtension
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_SetIdentity { internal static nint Value; }
-        public bool SetIdentity(void* arg_identity) =>
-            ((delegate* unmanaged<nint, nint, void*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetIdentity.Value, Native.Library, "setIdentity:"u8), arg_identity);
-        private static class Cache_SetTrustedServerCertificates { internal static nint Value; }
-        public bool SetTrustedServerCertificates(Foundation.NSArray arg_certificates) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetTrustedServerCertificates.Value, Native.Library, "setTrustedServerCertificates:"u8), arg_certificates);
-        private static class Cache_SupportedEAPTypes { internal static nint Value; }
-        public Foundation.NSArray SupportedEAPTypes() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SupportedEAPTypes.Value, Native.Library, "supportedEAPTypes"u8));
-        private static class Cache_SetSupportedEAPTypes { internal static nint Value; }
-        public void SetSupportedEAPTypes(Foundation.NSArray arg_supportedEAPTypes) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetSupportedEAPTypes.Value, Native.Library, "setSupportedEAPTypes:"u8), arg_supportedEAPTypes);
-        private static class Cache_Username { internal static nint Value; }
-        public Foundation.NSString Username() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Username.Value, Native.Library, "username"u8));
-        private static class Cache_SetUsername { internal static nint Value; }
-        public void SetUsername(Foundation.NSString arg_username) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetUsername.Value, Native.Library, "setUsername:"u8), arg_username);
-        private static class Cache_OuterIdentity { internal static nint Value; }
-        public Foundation.NSString OuterIdentity() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_OuterIdentity.Value, Native.Library, "outerIdentity"u8));
-        private static class Cache_SetOuterIdentity { internal static nint Value; }
-        public void SetOuterIdentity(Foundation.NSString arg_outerIdentity) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetOuterIdentity.Value, Native.Library, "setOuterIdentity:"u8), arg_outerIdentity);
-        private static class Cache_TtlsInnerAuthenticationType { internal static nint Value; }
-        public NetworkExtension.NEHotspotConfigurationTTLSInnerAuthenticationType TtlsInnerAuthenticationType() =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEHotspotConfigurationTTLSInnerAuthenticationType>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TtlsInnerAuthenticationType.Value, Native.Library, "ttlsInnerAuthenticationType"u8));
-        private static class Cache_SetTtlsInnerAuthenticationType { internal static nint Value; }
-        public void SetTtlsInnerAuthenticationType(NetworkExtension.NEHotspotConfigurationTTLSInnerAuthenticationType arg_ttlsInnerAuthenticationType) =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEHotspotConfigurationTTLSInnerAuthenticationType, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetTtlsInnerAuthenticationType.Value, Native.Library, "setTtlsInnerAuthenticationType:"u8), arg_ttlsInnerAuthenticationType);
-        private static class Cache_Password { internal static nint Value; }
-        public Foundation.NSString Password() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Password.Value, Native.Library, "password"u8));
-        private static class Cache_SetPassword { internal static nint Value; }
-        public void SetPassword(Foundation.NSString arg_password) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPassword.Value, Native.Library, "setPassword:"u8), arg_password);
-        private static class Cache_TrustedServerNames { internal static nint Value; }
-        public Foundation.NSArray TrustedServerNames() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TrustedServerNames.Value, Native.Library, "trustedServerNames"u8));
-        private static class Cache_SetTrustedServerNames { internal static nint Value; }
-        public void SetTrustedServerNames(Foundation.NSArray arg_trustedServerNames) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetTrustedServerNames.Value, Native.Library, "setTrustedServerNames:"u8), arg_trustedServerNames);
-        private static class Cache_IsTLSClientCertificateRequired { internal static nint Value; }
-        public bool IsTLSClientCertificateRequired() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsTLSClientCertificateRequired.Value, Native.Library, "isTLSClientCertificateRequired"u8));
-        private static class Cache_SetTlsClientCertificateRequired { internal static nint Value; }
-        public void SetTlsClientCertificateRequired(bool arg_tlsClientCertificateRequired) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetTlsClientCertificateRequired.Value, Native.Library, "setTlsClientCertificateRequired:"u8), arg_tlsClientCertificateRequired);
-        private static class Cache_PreferredTLSVersion { internal static nint Value; }
-        public NetworkExtension.NEHotspotConfigurationEAPTLSVersion PreferredTLSVersion() =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEHotspotConfigurationEAPTLSVersion>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PreferredTLSVersion.Value, Native.Library, "preferredTLSVersion"u8));
-        private static class Cache_SetPreferredTLSVersion { internal static nint Value; }
-        public void SetPreferredTLSVersion(NetworkExtension.NEHotspotConfigurationEAPTLSVersion arg_preferredTLSVersion) =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEHotspotConfigurationEAPTLSVersion, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPreferredTLSVersion.Value, Native.Library, "setPreferredTLSVersion:"u8), arg_preferredTLSVersion);
     }
     public readonly partial struct NEHotspotConfiguration(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1884,48 +1644,6 @@ public static unsafe partial class NetworkExtension
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_InitWithSSID { internal static nint Value; }
-        public NEHotspotConfiguration InitWithSSID(Foundation.NSString arg_SSID) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, NEHotspotConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithSSID.Value, Native.Library, "initWithSSID:"u8), arg_SSID);
-        private static class Cache_InitWithSSIDPassphraseIsWEP { internal static nint Value; }
-        public NEHotspotConfiguration InitWithSSIDPassphraseIsWEP(Foundation.NSString arg_SSID, Foundation.NSString arg_passphrase, bool arg_isWEP) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSString, bool, NEHotspotConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithSSIDPassphraseIsWEP.Value, Native.Library, "initWithSSID:passphrase:isWEP:"u8), arg_SSID, arg_passphrase, arg_isWEP);
-        private static class Cache_InitWithSSIDEapSettings { internal static nint Value; }
-        public NEHotspotConfiguration InitWithSSIDEapSettings(Foundation.NSString arg_SSID, NetworkExtension.NEHotspotEAPSettings arg_eapSettings) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, NetworkExtension.NEHotspotEAPSettings, NEHotspotConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithSSIDEapSettings.Value, Native.Library, "initWithSSID:eapSettings:"u8), arg_SSID, arg_eapSettings);
-        private static class Cache_InitWithHS20SettingsEapSettings { internal static nint Value; }
-        public NEHotspotConfiguration InitWithHS20SettingsEapSettings(NetworkExtension.NEHotspotHS20Settings arg_hs20Settings, NetworkExtension.NEHotspotEAPSettings arg_eapSettings) =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEHotspotHS20Settings, NetworkExtension.NEHotspotEAPSettings, NEHotspotConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithHS20SettingsEapSettings.Value, Native.Library, "initWithHS20Settings:eapSettings:"u8), arg_hs20Settings, arg_eapSettings);
-        private static class Cache_InitWithSSIDPrefix { internal static nint Value; }
-        public NEHotspotConfiguration InitWithSSIDPrefix(Foundation.NSString arg_SSIDPrefix) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, NEHotspotConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithSSIDPrefix.Value, Native.Library, "initWithSSIDPrefix:"u8), arg_SSIDPrefix);
-        private static class Cache_InitWithSSIDPrefixPassphraseIsWEP { internal static nint Value; }
-        public NEHotspotConfiguration InitWithSSIDPrefixPassphraseIsWEP(Foundation.NSString arg_SSIDPrefix, Foundation.NSString arg_passphrase, bool arg_isWEP) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSString, bool, NEHotspotConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithSSIDPrefixPassphraseIsWEP.Value, Native.Library, "initWithSSIDPrefix:passphrase:isWEP:"u8), arg_SSIDPrefix, arg_passphrase, arg_isWEP);
-        private static class Cache_SSID { internal static nint Value; }
-        public Foundation.NSString SSID() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SSID.Value, Native.Library, "SSID"u8));
-        private static class Cache_SSIDPrefix { internal static nint Value; }
-        public Foundation.NSString SSIDPrefix() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SSIDPrefix.Value, Native.Library, "SSIDPrefix"u8));
-        private static class Cache_JoinOnce { internal static nint Value; }
-        public bool JoinOnce() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_JoinOnce.Value, Native.Library, "joinOnce"u8));
-        private static class Cache_SetJoinOnce { internal static nint Value; }
-        public void SetJoinOnce(bool arg_joinOnce) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetJoinOnce.Value, Native.Library, "setJoinOnce:"u8), arg_joinOnce);
-        private static class Cache_LifeTimeInDays { internal static nint Value; }
-        public Foundation.NSNumber LifeTimeInDays() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSNumber>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LifeTimeInDays.Value, Native.Library, "lifeTimeInDays"u8));
-        private static class Cache_SetLifeTimeInDays { internal static nint Value; }
-        public void SetLifeTimeInDays(Foundation.NSNumber arg_lifeTimeInDays) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSNumber, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetLifeTimeInDays.Value, Native.Library, "setLifeTimeInDays:"u8), arg_lifeTimeInDays);
-        private static class Cache_Hidden { internal static nint Value; }
-        public bool Hidden() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Hidden.Value, Native.Library, "hidden"u8));
-        private static class Cache_SetHidden { internal static nint Value; }
-        public void SetHidden(bool arg_hidden) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetHidden.Value, Native.Library, "setHidden:"u8), arg_hidden);
     }
     public readonly partial struct NEHotspotConfigurationManager(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1934,24 +1652,6 @@ public static unsafe partial class NetworkExtension
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NEHotspotConfigurationManager"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_ApplyConfigurationCompletionHandler { internal static nint Value; }
-        public void ApplyConfigurationCompletionHandler(NetworkExtension.NEHotspotConfiguration arg_configuration, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEHotspotConfiguration, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ApplyConfigurationCompletionHandler.Value, Native.Library, "applyConfiguration:completionHandler:"u8), arg_configuration, arg_completionHandler);
-        private static class Cache_RemoveConfigurationForSSID { internal static nint Value; }
-        public void RemoveConfigurationForSSID(Foundation.NSString arg_SSID) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RemoveConfigurationForSSID.Value, Native.Library, "removeConfigurationForSSID:"u8), arg_SSID);
-        private static class Cache_RemoveConfigurationForHS20DomainName { internal static nint Value; }
-        public void RemoveConfigurationForHS20DomainName(Foundation.NSString arg_domainName) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RemoveConfigurationForHS20DomainName.Value, Native.Library, "removeConfigurationForHS20DomainName:"u8), arg_domainName);
-        private static class Cache_GetConfiguredSSIDsWithCompletionHandler { internal static nint Value; }
-        public void GetConfiguredSSIDsWithCompletionHandler(nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GetConfiguredSSIDsWithCompletionHandler.Value, Native.Library, "getConfiguredSSIDsWithCompletionHandler:"u8), arg_completionHandler);
-        private static class Cache_JoinAccessoryHotspotPassphraseCompletionHandler { internal static nint Value; }
-        public void JoinAccessoryHotspotPassphraseCompletionHandler(NetworkExtension.ASAccessory arg_accessory, Foundation.NSString arg_passphrase, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.ASAccessory, Foundation.NSString, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_JoinAccessoryHotspotPassphraseCompletionHandler.Value, Native.Library, "joinAccessoryHotspot:passphrase:completionHandler:"u8), arg_accessory, arg_passphrase, arg_completionHandler);
-        private static class Cache_JoinAccessoryHotspotWithoutSecurityCompletionHandler { internal static nint Value; }
-        public void JoinAccessoryHotspotWithoutSecurityCompletionHandler(NetworkExtension.ASAccessory arg_accessory, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.ASAccessory, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_JoinAccessoryHotspotWithoutSecurityCompletionHandler.Value, Native.Library, "joinAccessoryHotspotWithoutSecurity:completionHandler:"u8), arg_accessory, arg_completionHandler);
         private static class Cache_SharedManager { internal static nint Value; }
         public static NetworkExtension.NEHotspotConfigurationManager SharedManager() =>
             ((delegate* unmanaged<nint, nint, NetworkExtension.NEHotspotConfigurationManager>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SharedManager.Value, Native.Library, "sharedManager"u8));
@@ -1975,9 +1675,6 @@ public static unsafe partial class NetworkExtension
         private static class Cache_InitWithAddressesSubnetMasks { internal static nint Value; }
         public NEIPv4Settings InitWithAddressesSubnetMasks(Foundation.NSArray arg_addresses, Foundation.NSArray arg_subnetMasks) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray, Foundation.NSArray, NEIPv4Settings>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithAddressesSubnetMasks.Value, Native.Library, "initWithAddresses:subnetMasks:"u8), arg_addresses, arg_subnetMasks);
-        private static class Cache_SettingsWithAutomaticAddressing { internal static nint Value; }
-        public static NEIPv4Settings SettingsWithAutomaticAddressing() =>
-            ((delegate* unmanaged<nint, nint, NEIPv4Settings>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SettingsWithAutomaticAddressing.Value, Native.Library, "settingsWithAutomaticAddressing"u8));
         private static class Cache_Addresses { internal static nint Value; }
         public Foundation.NSArray Addresses() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Addresses.Value, Native.Library, "addresses"u8));
@@ -2043,12 +1740,6 @@ public static unsafe partial class NetworkExtension
         private static class Cache_InitWithAddressesNetworkPrefixLengths { internal static nint Value; }
         public NEIPv6Settings InitWithAddressesNetworkPrefixLengths(Foundation.NSArray arg_addresses, Foundation.NSArray arg_networkPrefixLengths) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray, Foundation.NSArray, NEIPv6Settings>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithAddressesNetworkPrefixLengths.Value, Native.Library, "initWithAddresses:networkPrefixLengths:"u8), arg_addresses, arg_networkPrefixLengths);
-        private static class Cache_SettingsWithAutomaticAddressing { internal static nint Value; }
-        public static NEIPv6Settings SettingsWithAutomaticAddressing() =>
-            ((delegate* unmanaged<nint, nint, NEIPv6Settings>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SettingsWithAutomaticAddressing.Value, Native.Library, "settingsWithAutomaticAddressing"u8));
-        private static class Cache_SettingsWithLinkLocalAddressing { internal static nint Value; }
-        public static NEIPv6Settings SettingsWithLinkLocalAddressing() =>
-            ((delegate* unmanaged<nint, nint, NEIPv6Settings>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SettingsWithLinkLocalAddressing.Value, Native.Library, "settingsWithLinkLocalAddressing"u8));
         private static class Cache_Addresses { internal static nint Value; }
         public Foundation.NSArray Addresses() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Addresses.Value, Native.Library, "addresses"u8));
@@ -2687,12 +2378,6 @@ public static unsafe partial class NetworkExtension
         private static class Cache_SetMaximumTLSVersion { internal static nint Value; }
         public void SetMaximumTLSVersion(NetworkExtension.NEVPNIKEv2TLSVersion arg_maximumTLSVersion) =>
             ((delegate* unmanaged<nint, nint, NetworkExtension.NEVPNIKEv2TLSVersion, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetMaximumTLSVersion.Value, Native.Library, "setMaximumTLSVersion:"u8), arg_maximumTLSVersion);
-        private static class Cache_EnableFallback { internal static nint Value; }
-        public bool EnableFallback() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EnableFallback.Value, Native.Library, "enableFallback"u8));
-        private static class Cache_SetEnableFallback { internal static nint Value; }
-        public void SetEnableFallback(bool arg_enableFallback) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetEnableFallback.Value, Native.Library, "setEnableFallback:"u8), arg_enableFallback);
         private static class Cache_Mtu { internal static nint Value; }
         public nuint Mtu() =>
             ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Mtu.Value, Native.Library, "mtu"u8));
@@ -2715,24 +2400,6 @@ public static unsafe partial class NetworkExtension
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_MobileCountryCode { internal static nint Value; }
-        public Foundation.NSString MobileCountryCode() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MobileCountryCode.Value, Native.Library, "mobileCountryCode"u8));
-        private static class Cache_SetMobileCountryCode { internal static nint Value; }
-        public void SetMobileCountryCode(Foundation.NSString arg_mobileCountryCode) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetMobileCountryCode.Value, Native.Library, "setMobileCountryCode:"u8), arg_mobileCountryCode);
-        private static class Cache_MobileNetworkCode { internal static nint Value; }
-        public Foundation.NSString MobileNetworkCode() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MobileNetworkCode.Value, Native.Library, "mobileNetworkCode"u8));
-        private static class Cache_SetMobileNetworkCode { internal static nint Value; }
-        public void SetMobileNetworkCode(Foundation.NSString arg_mobileNetworkCode) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetMobileNetworkCode.Value, Native.Library, "setMobileNetworkCode:"u8), arg_mobileNetworkCode);
-        private static class Cache_TrackingAreaCode { internal static nint Value; }
-        public Foundation.NSString TrackingAreaCode() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TrackingAreaCode.Value, Native.Library, "trackingAreaCode"u8));
-        private static class Cache_SetTrackingAreaCode { internal static nint Value; }
-        public void SetTrackingAreaCode(Foundation.NSString arg_trackingAreaCode) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetTrackingAreaCode.Value, Native.Library, "setTrackingAreaCode:"u8), arg_trackingAreaCode);
     }
     public readonly partial struct NEAppPushManager(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -2741,69 +2408,12 @@ public static unsafe partial class NetworkExtension
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NEAppPushManager"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_LoadAllFromPreferencesWithCompletionHandler { internal static nint Value; }
-        public static void LoadAllFromPreferencesWithCompletionHandler(nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LoadAllFromPreferencesWithCompletionHandler.Value, Native.Library, "loadAllFromPreferencesWithCompletionHandler:"u8), arg_completionHandler);
-        private static class Cache_LoadFromPreferencesWithCompletionHandler { internal static nint Value; }
-        public void LoadFromPreferencesWithCompletionHandler(nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LoadFromPreferencesWithCompletionHandler.Value, Native.Library, "loadFromPreferencesWithCompletionHandler:"u8), arg_completionHandler);
-        private static class Cache_RemoveFromPreferencesWithCompletionHandler { internal static nint Value; }
-        public void RemoveFromPreferencesWithCompletionHandler(nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RemoveFromPreferencesWithCompletionHandler.Value, Native.Library, "removeFromPreferencesWithCompletionHandler:"u8), arg_completionHandler);
-        private static class Cache_SaveToPreferencesWithCompletionHandler { internal static nint Value; }
-        public void SaveToPreferencesWithCompletionHandler(nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SaveToPreferencesWithCompletionHandler.Value, Native.Library, "saveToPreferencesWithCompletionHandler:"u8), arg_completionHandler);
-        private static class Cache_MatchSSIDs { internal static nint Value; }
-        public Foundation.NSArray MatchSSIDs() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MatchSSIDs.Value, Native.Library, "matchSSIDs"u8));
-        private static class Cache_SetMatchSSIDs { internal static nint Value; }
-        public void SetMatchSSIDs(Foundation.NSArray arg_matchSSIDs) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetMatchSSIDs.Value, Native.Library, "setMatchSSIDs:"u8), arg_matchSSIDs);
-        private static class Cache_MatchPrivateLTENetworks { internal static nint Value; }
-        public Foundation.NSArray MatchPrivateLTENetworks() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MatchPrivateLTENetworks.Value, Native.Library, "matchPrivateLTENetworks"u8));
-        private static class Cache_SetMatchPrivateLTENetworks { internal static nint Value; }
-        public void SetMatchPrivateLTENetworks(Foundation.NSArray arg_matchPrivateLTENetworks) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetMatchPrivateLTENetworks.Value, Native.Library, "setMatchPrivateLTENetworks:"u8), arg_matchPrivateLTENetworks);
-        private static class Cache_MatchEthernet { internal static nint Value; }
-        public bool MatchEthernet() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MatchEthernet.Value, Native.Library, "matchEthernet"u8));
-        private static class Cache_SetMatchEthernet { internal static nint Value; }
-        public void SetMatchEthernet(bool arg_matchEthernet) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetMatchEthernet.Value, Native.Library, "setMatchEthernet:"u8), arg_matchEthernet);
-        private static class Cache_ProviderConfiguration { internal static nint Value; }
-        public Foundation.NSDictionary ProviderConfiguration() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ProviderConfiguration.Value, Native.Library, "providerConfiguration"u8));
-        private static class Cache_SetProviderConfiguration { internal static nint Value; }
-        public void SetProviderConfiguration(Foundation.NSDictionary arg_providerConfiguration) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetProviderConfiguration.Value, Native.Library, "setProviderConfiguration:"u8), arg_providerConfiguration);
-        private static class Cache_ProviderBundleIdentifier { internal static nint Value; }
-        public Foundation.NSString ProviderBundleIdentifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ProviderBundleIdentifier.Value, Native.Library, "providerBundleIdentifier"u8));
-        private static class Cache_SetProviderBundleIdentifier { internal static nint Value; }
-        public void SetProviderBundleIdentifier(Foundation.NSString arg_providerBundleIdentifier) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetProviderBundleIdentifier.Value, Native.Library, "setProviderBundleIdentifier:"u8), arg_providerBundleIdentifier);
         private static class Cache_Delegate { internal static nint Value; }
         public NetworkExtension.NEAppPushDelegateProtocol Delegate() =>
             ((delegate* unmanaged<nint, nint, NetworkExtension.NEAppPushDelegateProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8));
         private static class Cache_SetDelegate { internal static nint Value; }
         public void SetDelegate(NetworkExtension.NEAppPushDelegateProtocol arg_delegate) =>
             ((delegate* unmanaged<nint, nint, NetworkExtension.NEAppPushDelegateProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_delegate);
-        private static class Cache_LocalizedDescription { internal static nint Value; }
-        public Foundation.NSString LocalizedDescription() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LocalizedDescription.Value, Native.Library, "localizedDescription"u8));
-        private static class Cache_SetLocalizedDescription { internal static nint Value; }
-        public void SetLocalizedDescription(Foundation.NSString arg_localizedDescription) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetLocalizedDescription.Value, Native.Library, "setLocalizedDescription:"u8), arg_localizedDescription);
-        private static class Cache_IsEnabled { internal static nint Value; }
-        public bool IsEnabled() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsEnabled.Value, Native.Library, "isEnabled"u8));
-        private static class Cache_SetEnabled { internal static nint Value; }
-        public void SetEnabled(bool arg_enabled) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetEnabled.Value, Native.Library, "setEnabled:"u8), arg_enabled);
-        private static class Cache_IsActive { internal static nint Value; }
-        public bool IsActive() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsActive.Value, Native.Library, "isActive"u8));
     }
     public readonly partial struct NEAppPushDelegateProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -2811,9 +2421,6 @@ public static unsafe partial class NetworkExtension
         public static implicit operator ObjCRuntime.ObjCObject(NEAppPushDelegateProtocol value) => new(value.Handle);
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NEAppPushDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
-        private static class Cache_AppPushManagerDidReceiveIncomingCallWithUserInfo { internal static nint Value; }
-        public void AppPushManagerDidReceiveIncomingCallWithUserInfo(NetworkExtension.NEAppPushManager arg_manager, Foundation.NSDictionary arg_userInfo) =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEAppPushManager, Foundation.NSDictionary, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AppPushManagerDidReceiveIncomingCallWithUserInfo.Value, Native.Library, "appPushManager:didReceiveIncomingCallWithUserInfo:"u8), arg_manager, arg_userInfo);
     }
     public readonly partial struct NEAppPushProvider(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -2822,30 +2429,6 @@ public static unsafe partial class NetworkExtension
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NEAppPushProvider"u8);
         public NetworkExtension.NEProvider AsNEProvider => new(Handle);
-        private static class Cache_StartWithCompletionHandler { internal static nint Value; }
-        public void StartWithCompletionHandler(nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StartWithCompletionHandler.Value, Native.Library, "startWithCompletionHandler:"u8), arg_completionHandler);
-        private static class Cache_Start { internal static nint Value; }
-        public void Start() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Start.Value, Native.Library, "start"u8));
-        private static class Cache_StopWithReasonCompletionHandler { internal static nint Value; }
-        public void StopWithReasonCompletionHandler(NetworkExtension.NEProviderStopReason arg_reason, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEProviderStopReason, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StopWithReasonCompletionHandler.Value, Native.Library, "stopWithReason:completionHandler:"u8), arg_reason, arg_completionHandler);
-        private static class Cache_ReportIncomingCallWithUserInfo { internal static nint Value; }
-        public void ReportIncomingCallWithUserInfo(Foundation.NSDictionary arg_userInfo) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ReportIncomingCallWithUserInfo.Value, Native.Library, "reportIncomingCallWithUserInfo:"u8), arg_userInfo);
-        private static class Cache_ReportPushToTalkMessageWithUserInfo { internal static nint Value; }
-        public void ReportPushToTalkMessageWithUserInfo(Foundation.NSDictionary arg_userInfo) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ReportPushToTalkMessageWithUserInfo.Value, Native.Library, "reportPushToTalkMessageWithUserInfo:"u8), arg_userInfo);
-        private static class Cache_HandleTimerEvent { internal static nint Value; }
-        public void HandleTimerEvent() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HandleTimerEvent.Value, Native.Library, "handleTimerEvent"u8));
-        private static class Cache_UnmatchEthernet { internal static nint Value; }
-        public void UnmatchEthernet() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UnmatchEthernet.Value, Native.Library, "unmatchEthernet"u8));
-        private static class Cache_ProviderConfiguration { internal static nint Value; }
-        public Foundation.NSDictionary ProviderConfiguration() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ProviderConfiguration.Value, Native.Library, "providerConfiguration"u8));
     }
     public readonly partial struct NWBonjourServiceEndpoint(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -2874,15 +2457,23 @@ public static unsafe partial class NetworkExtension
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NWTCPConnectionAuthenticationDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_ShouldProvideIdentityForConnection { internal static nint Value; }
+        public bool CanInvoke_ShouldProvideIdentityForConnection() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ShouldProvideIdentityForConnection.Value, Native.Library, "shouldProvideIdentityForConnection:"u8)));
         public bool ShouldProvideIdentityForConnection(NetworkExtension.NWTCPConnection arg_connection) =>
             ((delegate* unmanaged<nint, nint, NetworkExtension.NWTCPConnection, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ShouldProvideIdentityForConnection.Value, Native.Library, "shouldProvideIdentityForConnection:"u8), arg_connection);
         private static class Cache_ProvideIdentityForConnectionCompletionHandler { internal static nint Value; }
+        public bool CanInvoke_ProvideIdentityForConnectionCompletionHandler() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ProvideIdentityForConnectionCompletionHandler.Value, Native.Library, "provideIdentityForConnection:completionHandler:"u8)));
         public void ProvideIdentityForConnectionCompletionHandler(NetworkExtension.NWTCPConnection arg_connection, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, NetworkExtension.NWTCPConnection, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ProvideIdentityForConnectionCompletionHandler.Value, Native.Library, "provideIdentityForConnection:completionHandler:"u8), arg_connection, arg_completion);
         private static class Cache_ShouldEvaluateTrustForConnection { internal static nint Value; }
+        public bool CanInvoke_ShouldEvaluateTrustForConnection() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ShouldEvaluateTrustForConnection.Value, Native.Library, "shouldEvaluateTrustForConnection:"u8)));
         public bool ShouldEvaluateTrustForConnection(NetworkExtension.NWTCPConnection arg_connection) =>
             ((delegate* unmanaged<nint, nint, NetworkExtension.NWTCPConnection, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ShouldEvaluateTrustForConnection.Value, Native.Library, "shouldEvaluateTrustForConnection:"u8), arg_connection);
         private static class Cache_EvaluateTrustForConnectionPeerCertificateChainCompletionHandler { internal static nint Value; }
+        public bool CanInvoke_EvaluateTrustForConnectionPeerCertificateChainCompletionHandler() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_EvaluateTrustForConnectionPeerCertificateChainCompletionHandler.Value, Native.Library, "evaluateTrustForConnection:peerCertificateChain:completionHandler:"u8)));
         public void EvaluateTrustForConnectionPeerCertificateChainCompletionHandler(NetworkExtension.NWTCPConnection arg_connection, Foundation.NSArray arg_peerCertificateChain, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, NetworkExtension.NWTCPConnection, Foundation.NSArray, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EvaluateTrustForConnectionPeerCertificateChainCompletionHandler.Value, Native.Library, "evaluateTrustForConnection:peerCertificateChain:completionHandler:"u8), arg_connection, arg_peerCertificateChain, arg_completion);
     }
@@ -2896,9 +2487,6 @@ public static unsafe partial class NetworkExtension
         private static class Cache_VerdictForURLCompletionHandler { internal static nint Value; }
         public static void VerdictForURLCompletionHandler(Foundation.NSURL arg_url, nint arg_completionHandler) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSURL, nint, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_VerdictForURLCompletionHandler.Value, Native.Library, "verdictForURL:completionHandler:"u8), arg_url, arg_completionHandler);
-        private static class Cache_Init { internal static nint Value; }
-        public NEURLFilter Init() =>
-            ((delegate* unmanaged<nint, nint, NEURLFilter>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
     }
     public enum NEAppProxyFlowError : long
     {
@@ -3295,9 +2883,6 @@ public static unsafe partial class NetworkExtension
         public static implicit operator ObjCRuntime.ObjCObject(NSMutableURLRequestCategory value) => new(value.Handle);
         public static ObjCRuntime.ObjCClass ClassStatic => Foundation.NSMutableURLRequest.ClassStatic;
         public Foundation.NSMutableURLRequest Receiver => new(Handle);
-        private static class Cache_BindToHotspotHelperCommand { internal static nint Value; }
-        public void BindToHotspotHelperCommand(NetworkExtension.NEHotspotHelperCommand arg_command) =>
-            ((delegate* unmanaged<nint, nint, NetworkExtension.NEHotspotHelperCommand, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BindToHotspotHelperCommand.Value, Native.Library, "bindToHotspotHelperCommand:"u8), arg_command);
     }
     private static class Cache_NEAppProxyErrorDomain { internal static nint Value; }
     public static Foundation.NSString NEAppProxyErrorDomain => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_NEAppProxyErrorDomain.Value, Native.Library, "NEAppProxyErrorDomain");
@@ -3315,18 +2900,10 @@ public static unsafe partial class NetworkExtension
     public static Foundation.NSString NEDNSSettingsErrorDomain => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_NEDNSSettingsErrorDomain.Value, Native.Library, "NEDNSSettingsErrorDomain");
     private static class Cache_NEDNSSettingsConfigurationDidChangeNotification { internal static nint Value; }
     public static Foundation.NSString NEDNSSettingsConfigurationDidChangeNotification => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_NEDNSSettingsConfigurationDidChangeNotification.Value, Native.Library, "NEDNSSettingsConfigurationDidChangeNotification");
-    private static class Cache_NEFilterProviderRemediationMapRemediationURLs { internal static nint Value; }
-    public static Foundation.NSString* NEFilterProviderRemediationMapRemediationURLs => *(Foundation.NSString**)ObjCRuntime.Export(ref Cache_NEFilterProviderRemediationMapRemediationURLs.Value, Native.Library, "NEFilterProviderRemediationMapRemediationURLs");
-    private static class Cache_NEFilterProviderRemediationMapRemediationButtonTexts { internal static nint Value; }
-    public static Foundation.NSString* NEFilterProviderRemediationMapRemediationButtonTexts => *(Foundation.NSString**)ObjCRuntime.Export(ref Cache_NEFilterProviderRemediationMapRemediationButtonTexts.Value, Native.Library, "NEFilterProviderRemediationMapRemediationButtonTexts");
     private static class Cache_NEFilterErrorDomain { internal static nint Value; }
     public static Foundation.NSString NEFilterErrorDomain => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_NEFilterErrorDomain.Value, Native.Library, "NEFilterErrorDomain");
     private static class Cache_NEFilterConfigurationDidChangeNotification { internal static nint Value; }
     public static Foundation.NSString NEFilterConfigurationDidChangeNotification => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_NEFilterConfigurationDidChangeNotification.Value, Native.Library, "NEFilterConfigurationDidChangeNotification");
-    private static class Cache_kNEHotspotHelperOptionDisplayName { internal static nint Value; }
-    public static Foundation.NSString* kNEHotspotHelperOptionDisplayName => *(Foundation.NSString**)ObjCRuntime.Export(ref Cache_kNEHotspotHelperOptionDisplayName.Value, Native.Library, "kNEHotspotHelperOptionDisplayName");
-    private static class Cache_NEHotspotConfigurationErrorDomain { internal static nint Value; }
-    public static Foundation.NSString NEHotspotConfigurationErrorDomain => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_NEHotspotConfigurationErrorDomain.Value, Native.Library, "NEHotspotConfigurationErrorDomain");
     private static class Cache_NERelayErrorDomain { internal static nint Value; }
     public static Foundation.NSString NERelayErrorDomain => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_NERelayErrorDomain.Value, Native.Library, "NERelayErrorDomain");
     private static class Cache_NERelayClientErrorDomain { internal static nint Value; }
@@ -3341,6 +2918,4 @@ public static unsafe partial class NetworkExtension
     public static Foundation.NSString NEVPNConnectionStartOptionPassword => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_NEVPNConnectionStartOptionPassword.Value, Native.Library, "NEVPNConnectionStartOptionPassword");
     private static class Cache_NEVPNConnectionErrorDomain { internal static nint Value; }
     public static Foundation.NSString NEVPNConnectionErrorDomain => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_NEVPNConnectionErrorDomain.Value, Native.Library, "NEVPNConnectionErrorDomain");
-    private static class Cache_NEAppPushErrorDomain { internal static nint Value; }
-    public static Foundation.NSString NEAppPushErrorDomain => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_NEAppPushErrorDomain.Value, Native.Library, "NEAppPushErrorDomain");
 }

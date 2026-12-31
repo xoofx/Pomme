@@ -835,9 +835,6 @@ public static unsafe partial class CoreData
         private static class Cache_InitWithPersistentStoreCoordinatorConfigurationNameURLOptions { internal static nint Value; }
         public NSPersistentStore InitWithPersistentStoreCoordinatorConfigurationNameURLOptions(CoreData.NSPersistentStoreCoordinator arg_root, Foundation.NSString arg_name, Foundation.NSURL arg_url, Foundation.NSDictionary arg_options) =>
             ((delegate* unmanaged<nint, nint, CoreData.NSPersistentStoreCoordinator, Foundation.NSString, Foundation.NSURL, Foundation.NSDictionary, NSPersistentStore>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithPersistentStoreCoordinatorConfigurationNameURLOptions.Value, Native.Library, "initWithPersistentStoreCoordinator:configurationName:URL:options:"u8), arg_root, arg_name, arg_url, arg_options);
-        private static class Cache_Init { internal static nint Value; }
-        public NSPersistentStore Init() =>
-            ((delegate* unmanaged<nint, nint, NSPersistentStore>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_LoadMetadata { internal static nint Value; }
         public bool LoadMetadata(Foundation.NSError* arg_error) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LoadMetadata.Value, Native.Library, "loadMetadata:"u8), arg_error);
@@ -900,9 +897,6 @@ public static unsafe partial class CoreData
         private static class Cache_IndexName { internal static nint Value; }
         public Foundation.NSString IndexName() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IndexName.Value, Native.Library, "indexName"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public NSCoreDataCoreSpotlightDelegate Init() =>
-            ((delegate* unmanaged<nint, nint, NSCoreDataCoreSpotlightDelegate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitForStoreWithDescriptionCoordinator { internal static nint Value; }
         public NSCoreDataCoreSpotlightDelegate InitForStoreWithDescriptionCoordinator(CoreData.NSPersistentStoreDescription arg_description, CoreData.NSPersistentStoreCoordinator arg_psc) =>
             ((delegate* unmanaged<nint, nint, CoreData.NSPersistentStoreDescription, CoreData.NSPersistentStoreCoordinator, NSCoreDataCoreSpotlightDelegate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitForStoreWithDescriptionCoordinator.Value, Native.Library, "initForStoreWithDescription:coordinator:"u8), arg_description, arg_psc);
@@ -1878,12 +1872,6 @@ public static unsafe partial class CoreData
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSPersistentCloudKitContainerEventResult"u8);
         public CoreData.NSPersistentStoreResult AsNSPersistentStoreResult => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public NSPersistentCloudKitContainerEventResult Init() =>
-            ((delegate* unmanaged<nint, nint, NSPersistentCloudKitContainerEventResult>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static NSPersistentCloudKitContainerEventResult New() =>
-            ((delegate* unmanaged<nint, nint, NSPersistentCloudKitContainerEventResult>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_Result { internal static nint Value; }
         public ObjCRuntime.ObjCObject Result() =>
             ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Result.Value, Native.Library, "result"u8));
@@ -1968,9 +1956,6 @@ public static unsafe partial class CoreData
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSBatchDeleteRequest"u8);
         public CoreData.NSPersistentStoreRequest AsNSPersistentStoreRequest => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public NSBatchDeleteRequest Init() =>
-            ((delegate* unmanaged<nint, nint, NSBatchDeleteRequest>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithFetchRequest { internal static nint Value; }
         public NSBatchDeleteRequest InitWithFetchRequest(CoreData.NSFetchRequest arg_fetch) =>
             ((delegate* unmanaged<nint, nint, CoreData.NSFetchRequest, NSBatchDeleteRequest>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithFetchRequest.Value, Native.Library, "initWithFetchRequest:"u8), arg_fetch);
@@ -2065,9 +2050,6 @@ public static unsafe partial class CoreData
         private static class Cache_InitWithSourceNewVersionOldVersionCachedSnapshotPersistedSnapshot { internal static nint Value; }
         public NSMergeConflict InitWithSourceNewVersionOldVersionCachedSnapshotPersistedSnapshot(CoreData.NSManagedObject arg_srcObject, nuint arg_newvers, nuint arg_oldvers, Foundation.NSDictionary arg_cachesnap, Foundation.NSDictionary arg_persnap) =>
             ((delegate* unmanaged<nint, nint, CoreData.NSManagedObject, nuint, nuint, Foundation.NSDictionary, Foundation.NSDictionary, NSMergeConflict>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithSourceNewVersionOldVersionCachedSnapshotPersistedSnapshot.Value, Native.Library, "initWithSource:newVersion:oldVersion:cachedSnapshot:persistedSnapshot:"u8), arg_srcObject, arg_newvers, arg_oldvers, arg_cachesnap, arg_persnap);
-        private static class Cache_Init { internal static nint Value; }
-        public NSMergeConflict Init() =>
-            ((delegate* unmanaged<nint, nint, NSMergeConflict>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_SourceObject { internal static nint Value; }
         public CoreData.NSManagedObject SourceObject() =>
             ((delegate* unmanaged<nint, nint, CoreData.NSManagedObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SourceObject.Value, Native.Library, "sourceObject"u8));
@@ -2126,9 +2108,6 @@ public static unsafe partial class CoreData
         private static class Cache_InitWithMergeType { internal static nint Value; }
         public ObjCRuntime.ObjCObject InitWithMergeType(CoreData.NSMergePolicyType arg_ty) =>
             ((delegate* unmanaged<nint, nint, CoreData.NSMergePolicyType, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithMergeType.Value, Native.Library, "initWithMergeType:"u8), arg_ty);
-        private static class Cache_Init { internal static nint Value; }
-        public NSMergePolicy Init() =>
-            ((delegate* unmanaged<nint, nint, NSMergePolicy>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_ResolveConflictsError { internal static nint Value; }
         public bool ResolveConflictsError(Foundation.NSArray arg_list, Foundation.NSError* arg_error) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolveConflictsError.Value, Native.Library, "resolveConflicts:error:"u8), arg_list, arg_error);
@@ -2220,24 +2199,38 @@ public static unsafe partial class CoreData
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSFetchedResultsControllerDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_ControllerDidChangeContentWithSnapshot { internal static nint Value; }
+        public bool CanInvoke_ControllerDidChangeContentWithSnapshot() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ControllerDidChangeContentWithSnapshot.Value, Native.Library, "controller:didChangeContentWithSnapshot:"u8)));
         public void ControllerDidChangeContentWithSnapshot(CoreData.NSFetchedResultsController arg_controller, AppKit.NSDiffableDataSourceSnapshot arg_snapshot) =>
             ((delegate* unmanaged<nint, nint, CoreData.NSFetchedResultsController, AppKit.NSDiffableDataSourceSnapshot, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ControllerDidChangeContentWithSnapshot.Value, Native.Library, "controller:didChangeContentWithSnapshot:"u8), arg_controller, arg_snapshot);
         private static class Cache_ControllerDidChangeContentWithDifference { internal static nint Value; }
+        public bool CanInvoke_ControllerDidChangeContentWithDifference() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ControllerDidChangeContentWithDifference.Value, Native.Library, "controller:didChangeContentWithDifference:"u8)));
         public void ControllerDidChangeContentWithDifference(CoreData.NSFetchedResultsController arg_controller, Foundation.NSOrderedCollectionDifference arg_diff) =>
             ((delegate* unmanaged<nint, nint, CoreData.NSFetchedResultsController, Foundation.NSOrderedCollectionDifference, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ControllerDidChangeContentWithDifference.Value, Native.Library, "controller:didChangeContentWithDifference:"u8), arg_controller, arg_diff);
         private static class Cache_ControllerDidChangeObjectAtIndexPathForChangeTypeNewIndexPath { internal static nint Value; }
+        public bool CanInvoke_ControllerDidChangeObjectAtIndexPathForChangeTypeNewIndexPath() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ControllerDidChangeObjectAtIndexPathForChangeTypeNewIndexPath.Value, Native.Library, "controller:didChangeObject:atIndexPath:forChangeType:newIndexPath:"u8)));
         public void ControllerDidChangeObjectAtIndexPathForChangeTypeNewIndexPath(CoreData.NSFetchedResultsController arg_controller, ObjCRuntime.ObjCObject arg_anObject, Foundation.NSIndexPath arg_indexPath, CoreData.NSFetchedResultsChangeType arg_type, Foundation.NSIndexPath arg_newIndexPath) =>
             ((delegate* unmanaged<nint, nint, CoreData.NSFetchedResultsController, ObjCRuntime.ObjCObject, Foundation.NSIndexPath, CoreData.NSFetchedResultsChangeType, Foundation.NSIndexPath, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ControllerDidChangeObjectAtIndexPathForChangeTypeNewIndexPath.Value, Native.Library, "controller:didChangeObject:atIndexPath:forChangeType:newIndexPath:"u8), arg_controller, arg_anObject, arg_indexPath, arg_type, arg_newIndexPath);
         private static class Cache_ControllerDidChangeSectionAtIndexForChangeType { internal static nint Value; }
+        public bool CanInvoke_ControllerDidChangeSectionAtIndexForChangeType() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ControllerDidChangeSectionAtIndexForChangeType.Value, Native.Library, "controller:didChangeSection:atIndex:forChangeType:"u8)));
         public void ControllerDidChangeSectionAtIndexForChangeType(CoreData.NSFetchedResultsController arg_controller, CoreData.NSFetchedResultsSectionInfoProtocol arg_sectionInfo, nuint arg_sectionIndex, CoreData.NSFetchedResultsChangeType arg_type) =>
             ((delegate* unmanaged<nint, nint, CoreData.NSFetchedResultsController, CoreData.NSFetchedResultsSectionInfoProtocol, nuint, CoreData.NSFetchedResultsChangeType, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ControllerDidChangeSectionAtIndexForChangeType.Value, Native.Library, "controller:didChangeSection:atIndex:forChangeType:"u8), arg_controller, arg_sectionInfo, arg_sectionIndex, arg_type);
         private static class Cache_ControllerWillChangeContent { internal static nint Value; }
+        public bool CanInvoke_ControllerWillChangeContent() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ControllerWillChangeContent.Value, Native.Library, "controllerWillChangeContent:"u8)));
         public void ControllerWillChangeContent(CoreData.NSFetchedResultsController arg_controller) =>
             ((delegate* unmanaged<nint, nint, CoreData.NSFetchedResultsController, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ControllerWillChangeContent.Value, Native.Library, "controllerWillChangeContent:"u8), arg_controller);
         private static class Cache_ControllerDidChangeContent { internal static nint Value; }
+        public bool CanInvoke_ControllerDidChangeContent() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ControllerDidChangeContent.Value, Native.Library, "controllerDidChangeContent:"u8)));
         public void ControllerDidChangeContent(CoreData.NSFetchedResultsController arg_controller) =>
             ((delegate* unmanaged<nint, nint, CoreData.NSFetchedResultsController, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ControllerDidChangeContent.Value, Native.Library, "controllerDidChangeContent:"u8), arg_controller);
         private static class Cache_ControllerSectionIndexTitleForSectionName { internal static nint Value; }
+        public bool CanInvoke_ControllerSectionIndexTitleForSectionName() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ControllerSectionIndexTitleForSectionName.Value, Native.Library, "controller:sectionIndexTitleForSectionName:"u8)));
         public Foundation.NSString ControllerSectionIndexTitleForSectionName(CoreData.NSFetchedResultsController arg_controller, Foundation.NSString arg_sectionName) =>
             ((delegate* unmanaged<nint, nint, CoreData.NSFetchedResultsController, Foundation.NSString, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ControllerSectionIndexTitleForSectionName.Value, Native.Library, "controller:sectionIndexTitleForSectionName:"u8), arg_controller, arg_sectionName);
     }
@@ -2266,9 +2259,6 @@ public static unsafe partial class CoreData
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSPersistentCloudKitContainerOptions"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public NSPersistentCloudKitContainerOptions Init() =>
-            ((delegate* unmanaged<nint, nint, NSPersistentCloudKitContainerOptions>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithContainerIdentifier { internal static nint Value; }
         public NSPersistentCloudKitContainerOptions InitWithContainerIdentifier(Foundation.NSString arg_containerIdentifier) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, NSPersistentCloudKitContainerOptions>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithContainerIdentifier.Value, Native.Library, "initWithContainerIdentifier:"u8), arg_containerIdentifier);
@@ -2521,12 +2511,6 @@ public static unsafe partial class CoreData
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSPersistentCloudKitContainerEvent"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static NSPersistentCloudKitContainerEvent New() =>
-            ((delegate* unmanaged<nint, nint, NSPersistentCloudKitContainerEvent>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public NSPersistentCloudKitContainerEvent Init() =>
-            ((delegate* unmanaged<nint, nint, NSPersistentCloudKitContainerEvent>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_Identifier { internal static nint Value; }
         public Foundation.NSUUID Identifier() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSUUID>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Identifier.Value, Native.Library, "identifier"u8));
@@ -2582,9 +2566,6 @@ public static unsafe partial class CoreData
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSStagedMigrationManager"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public NSStagedMigrationManager Init() =>
-            ((delegate* unmanaged<nint, nint, NSStagedMigrationManager>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithMigrationStages { internal static nint Value; }
         public NSStagedMigrationManager InitWithMigrationStages(Foundation.NSArray arg_stages) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray, NSStagedMigrationManager>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithMigrationStages.Value, Native.Library, "initWithMigrationStages:"u8), arg_stages);
@@ -2616,9 +2597,6 @@ public static unsafe partial class CoreData
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSCustomMigrationStage"u8);
         public CoreData.NSMigrationStage AsNSMigrationStage => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public NSCustomMigrationStage Init() =>
-            ((delegate* unmanaged<nint, nint, NSCustomMigrationStage>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithCurrentModelReferenceNextModelReference { internal static nint Value; }
         public NSCustomMigrationStage InitWithCurrentModelReferenceNextModelReference(CoreData.NSManagedObjectModelReference arg_currentModel, CoreData.NSManagedObjectModelReference arg_nextModel) =>
             ((delegate* unmanaged<nint, nint, CoreData.NSManagedObjectModelReference, CoreData.NSManagedObjectModelReference, NSCustomMigrationStage>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCurrentModelReferenceNextModelReference.Value, Native.Library, "initWithCurrentModelReference:nextModelReference:"u8), arg_currentModel, arg_nextModel);
@@ -2648,9 +2626,6 @@ public static unsafe partial class CoreData
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSManagedObjectModelReference"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public NSManagedObjectModelReference Init() =>
-            ((delegate* unmanaged<nint, nint, NSManagedObjectModelReference>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithModelVersionChecksum { internal static nint Value; }
         public NSManagedObjectModelReference InitWithModelVersionChecksum(CoreData.NSManagedObjectModel arg_model, Foundation.NSString arg_versionChecksum) =>
             ((delegate* unmanaged<nint, nint, CoreData.NSManagedObjectModel, Foundation.NSString, NSManagedObjectModelReference>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithModelVersionChecksum.Value, Native.Library, "initWithModel:versionChecksum:"u8), arg_model, arg_versionChecksum);
@@ -2677,9 +2652,6 @@ public static unsafe partial class CoreData
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSLightweightMigrationStage"u8);
         public CoreData.NSMigrationStage AsNSMigrationStage => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public NSLightweightMigrationStage Init() =>
-            ((delegate* unmanaged<nint, nint, NSLightweightMigrationStage>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithVersionChecksums { internal static nint Value; }
         public NSLightweightMigrationStage InitWithVersionChecksums(Foundation.NSArray arg_versionChecksums) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray, NSLightweightMigrationStage>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithVersionChecksums.Value, Native.Library, "initWithVersionChecksums:"u8), arg_versionChecksums);
@@ -2987,8 +2959,6 @@ public static unsafe partial class CoreData
     public static Foundation.NSString NSObjectURIKey => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_NSObjectURIKey.Value, Native.Library, "NSObjectURIKey");
     private static class Cache_NSPersistentStoreForceDestroyOption { internal static nint Value; }
     public static Foundation.NSString NSPersistentStoreForceDestroyOption => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_NSPersistentStoreForceDestroyOption.Value, Native.Library, "NSPersistentStoreForceDestroyOption");
-    private static class Cache_NSPersistentStoreFileProtectionKey { internal static nint Value; }
-    public static Foundation.NSString NSPersistentStoreFileProtectionKey => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_NSPersistentStoreFileProtectionKey.Value, Native.Library, "NSPersistentStoreFileProtectionKey");
     private static class Cache_NSPersistentHistoryTrackingKey { internal static nint Value; }
     public static Foundation.NSString NSPersistentHistoryTrackingKey => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_NSPersistentHistoryTrackingKey.Value, Native.Library, "NSPersistentHistoryTrackingKey");
     private static class Cache_NSBinaryStoreSecureDecodingClasses { internal static nint Value; }

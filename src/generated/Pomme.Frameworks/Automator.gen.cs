@@ -285,24 +285,38 @@ public static unsafe partial class Automator
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "AMWorkflowControllerDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_WorkflowControllerWillRun { internal static nint Value; }
+        public bool CanInvoke_WorkflowControllerWillRun() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WorkflowControllerWillRun.Value, Native.Library, "workflowControllerWillRun:"u8)));
         public void WorkflowControllerWillRun(Automator.AMWorkflowController arg_controller) =>
             ((delegate* unmanaged<nint, nint, Automator.AMWorkflowController, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WorkflowControllerWillRun.Value, Native.Library, "workflowControllerWillRun:"u8), arg_controller);
         private static class Cache_WorkflowControllerWillStop { internal static nint Value; }
+        public bool CanInvoke_WorkflowControllerWillStop() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WorkflowControllerWillStop.Value, Native.Library, "workflowControllerWillStop:"u8)));
         public void WorkflowControllerWillStop(Automator.AMWorkflowController arg_controller) =>
             ((delegate* unmanaged<nint, nint, Automator.AMWorkflowController, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WorkflowControllerWillStop.Value, Native.Library, "workflowControllerWillStop:"u8), arg_controller);
         private static class Cache_WorkflowControllerDidRun { internal static nint Value; }
+        public bool CanInvoke_WorkflowControllerDidRun() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WorkflowControllerDidRun.Value, Native.Library, "workflowControllerDidRun:"u8)));
         public void WorkflowControllerDidRun(Automator.AMWorkflowController arg_controller) =>
             ((delegate* unmanaged<nint, nint, Automator.AMWorkflowController, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WorkflowControllerDidRun.Value, Native.Library, "workflowControllerDidRun:"u8), arg_controller);
         private static class Cache_WorkflowControllerDidStop { internal static nint Value; }
+        public bool CanInvoke_WorkflowControllerDidStop() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WorkflowControllerDidStop.Value, Native.Library, "workflowControllerDidStop:"u8)));
         public void WorkflowControllerDidStop(Automator.AMWorkflowController arg_controller) =>
             ((delegate* unmanaged<nint, nint, Automator.AMWorkflowController, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WorkflowControllerDidStop.Value, Native.Library, "workflowControllerDidStop:"u8), arg_controller);
         private static class Cache_WorkflowControllerWillRunAction { internal static nint Value; }
+        public bool CanInvoke_WorkflowControllerWillRunAction() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WorkflowControllerWillRunAction.Value, Native.Library, "workflowController:willRunAction:"u8)));
         public void WorkflowControllerWillRunAction(Automator.AMWorkflowController arg_controller, Automator.AMAction arg_action) =>
             ((delegate* unmanaged<nint, nint, Automator.AMWorkflowController, Automator.AMAction, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WorkflowControllerWillRunAction.Value, Native.Library, "workflowController:willRunAction:"u8), arg_controller, arg_action);
         private static class Cache_WorkflowControllerDidRunAction { internal static nint Value; }
+        public bool CanInvoke_WorkflowControllerDidRunAction() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WorkflowControllerDidRunAction.Value, Native.Library, "workflowController:didRunAction:"u8)));
         public void WorkflowControllerDidRunAction(Automator.AMWorkflowController arg_controller, Automator.AMAction arg_action) =>
             ((delegate* unmanaged<nint, nint, Automator.AMWorkflowController, Automator.AMAction, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WorkflowControllerDidRunAction.Value, Native.Library, "workflowController:didRunAction:"u8), arg_controller, arg_action);
         private static class Cache_WorkflowControllerDidError { internal static nint Value; }
+        public bool CanInvoke_WorkflowControllerDidError() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WorkflowControllerDidError.Value, Native.Library, "workflowController:didError:"u8)));
         public void WorkflowControllerDidError(Automator.AMWorkflowController arg_controller, Foundation.NSError arg_error) =>
             ((delegate* unmanaged<nint, nint, Automator.AMWorkflowController, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WorkflowControllerDidError.Value, Native.Library, "workflowController:didError:"u8), arg_controller, arg_error);
     }

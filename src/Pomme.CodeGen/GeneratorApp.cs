@@ -9,8 +9,9 @@ using CppAst.CodeGen.CSharp;
 namespace Pomme.CodeGen;
 
 // Keep the Apple ABI policy here, not in CppAst's general-purpose C converter.
-internal sealed partial class GeneratorApp(CppGlobalDeclarationContainer sdk)
+internal sealed partial class GeneratorApp(CppCompilation compilation)
 {
+    private readonly CppGlobalDeclarationContainer _sdk = compilation.System;
     private readonly Dictionary<CppType, string> _types = new();
     private readonly Dictionary<CppClass, CppClass[]> _categories = new();
     private readonly List<string> _skipped = [];
@@ -21,12 +22,12 @@ internal sealed partial class GeneratorApp(CppGlobalDeclarationContainer sdk)
 
     public void Run(string output)
     {
-        if (sdk.Classes.Count == 0) throw new InvalidOperationException("The SDK did not produce any system declarations.");
+        if (_sdk.Classes.Count == 0) throw new InvalidOperationException("The SDK did not produce any system declarations.");
         Directory.CreateDirectory(output);
-        foreach (var group in sdk.Classes.Where(c => c.ObjCCategoryTargetClass != null).GroupBy(c => c.ObjCCategoryTargetClass))
+        foreach (var group in _sdk.Classes.Where(c => c.ObjCCategoryTargetClass != null).GroupBy(c => c.ObjCCategoryTargetClass))
             _categories.Add(group.Key, group.ToArray());
 
-        var declarations = sdk.Classes.Cast<CppElement>().Concat(sdk.Enums).Concat(sdk.Functions).Concat(sdk.Fields)
+        var declarations = _sdk.Classes.Cast<CppElement>().Concat(_sdk.Enums).Concat(_sdk.Functions).Concat(_sdk.Fields)
             .Where(d => Framework(d) != null).ToArray();
         foreach (var declaration in declarations)
         {
@@ -67,6 +68,7 @@ internal sealed partial class GeneratorApp(CppGlobalDeclarationContainer sdk)
             {
                 if (declaration is CppType type && _types.TryGetValue(type, out var fullName))
                 {
+                    Record((ICppDeclaration)type, fullName);
                     var name = fullName.Split('.')[1];
                     if (!names.Add(name)) throw new InvalidOperationException($"Conflicting declarations for {fullName}");
                     switch (type)
@@ -116,6 +118,12 @@ internal sealed partial class GeneratorApp(CppGlobalDeclarationContainer sdk)
                     Skip(field, field.Name, "unsupported global");
                     continue;
                 }
+                if (Unavailable(field))
+                {
+                    Skip(field, field.Name, "unavailable on target");
+                    continue;
+                }
+                Record(field, $"{framework}.{field.Name}");
                 WriteCache(field.Name);
                 _writer.WriteLine($"public static {type} {CSharpHelper.EscapeName(field.Name)} => *({type}*)ObjCRuntime.Export(ref Cache_{field.Name}.Value, Native.Library, \"{field.Name}\");");
                 _globals++;
@@ -214,12 +222,23 @@ internal sealed partial class GeneratorApp(CppGlobalDeclarationContainer sdk)
             }
             WriteCall(method, c, category ? _types[c] : name, managed);
         }
+        foreach (var property in sources.SelectMany(s => s.Properties))
+        {
+            if (property.Getter != null && _bound.TryGetValue(property.Getter, out var getter) &&
+                (property.Setter == null || _bound.ContainsKey(property.Setter)))
+                Record(property, getter);
+        }
         _writer.CloseBraceBlock();
     }
 
     private void WriteCall(CppFunction f, CppClass? owner, string name, string managed)
     {
         var symbol = owner == null ? f.Name : $"{name}.{f.Name}";
+        if (Unavailable(f))
+        {
+            Skip(f, symbol, "unavailable on target");
+            return;
+        }
         if (f.Flags.HasFlag(CppFunctionFlags.Variadic) || !Identifier(managed))
         {
             Skip(f, symbol, "variadic or unsupported name");
@@ -280,7 +299,16 @@ internal sealed partial class GeneratorApp(CppGlobalDeclarationContainer sdk)
         }
         signature.Add(result);
         var modifier = isClass || owner == null ? "static " : "";
+        var container = owner == null ? "" : ((CppClass)f.Parent).ClassKind == CppClassKind.ObjCInterfaceCategory &&
+            Framework(owner) != Framework(f) ? owner.Name + "Category." : _types[owner].Split('.')[1] + ".";
+        Record(f, $"{Framework(f)}.{container}{managed}");
         WriteCache(managed);
+        if (owner != null && Optional(f))
+        {
+            var receiverParameter = isClass ? "ObjCRuntime.ObjCClass receiver" : "";
+            _writer.WriteLine($"public {modifier}bool CanInvoke_{managed}({receiverParameter}) =>");
+            _writer.WriteLine($"    new ObjCRuntime.NSObjectProtocol({args[0]}).RespondsToSelector(new({args[1]}));");
+        }
         _writer.WriteLine($"public {modifier}{result} {CSharpHelper.EscapeName(managed)}({string.Join(", ", parameters)}) =>");
         _writer.WriteLine($"    ((delegate* unmanaged<{string.Join(", ", signature)}>) {target})({string.Join(", ", args)});");
     }

@@ -166,9 +166,6 @@ public static unsafe partial class OSLog
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "OSLogPosition"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public OSLogPosition Init() =>
-            ((delegate* unmanaged<nint, nint, OSLogPosition>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
     }
     public readonly partial struct OSLogStore(nint handle) : ObjCRuntime.IObjCObject
     {

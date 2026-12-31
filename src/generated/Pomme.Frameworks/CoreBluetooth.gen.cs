@@ -13,9 +13,6 @@ public static unsafe partial class CoreBluetooth
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CBManager"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public CBManager Init() =>
-            ((delegate* unmanaged<nint, nint, CBManager>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_State { internal static nint Value; }
         public CoreBluetooth.CBManagerState State() =>
             ((delegate* unmanaged<nint, nint, CoreBluetooth.CBManagerState>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_State.Value, Native.Library, "state"u8));
@@ -33,9 +30,6 @@ public static unsafe partial class CoreBluetooth
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CBCentralManager"u8);
         public CoreBluetooth.CBManager AsCBManager => new(Handle);
-        private static class Cache_SupportsFeatures { internal static nint Value; }
-        public static bool SupportsFeatures(CoreBluetooth.CBCentralManagerFeature arg_features) =>
-            ((delegate* unmanaged<nint, nint, CoreBluetooth.CBCentralManagerFeature, bool>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SupportsFeatures.Value, Native.Library, "supportsFeatures:"u8), arg_features);
         private static class Cache_Init { internal static nint Value; }
         public CBCentralManager Init() =>
             ((delegate* unmanaged<nint, nint, CBCentralManager>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
@@ -63,9 +57,6 @@ public static unsafe partial class CoreBluetooth
         private static class Cache_CancelPeripheralConnection { internal static nint Value; }
         public void CancelPeripheralConnection(CoreBluetooth.CBPeripheral arg_peripheral) =>
             ((delegate* unmanaged<nint, nint, CoreBluetooth.CBPeripheral, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CancelPeripheralConnection.Value, Native.Library, "cancelPeripheralConnection:"u8), arg_peripheral);
-        private static class Cache_RegisterForConnectionEventsWithOptions { internal static nint Value; }
-        public void RegisterForConnectionEventsWithOptions(Foundation.NSDictionary arg_options) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RegisterForConnectionEventsWithOptions.Value, Native.Library, "registerForConnectionEventsWithOptions:"u8), arg_options);
         private static class Cache_Delegate { internal static nint Value; }
         public CoreBluetooth.CBCentralManagerDelegateProtocol Delegate() =>
             ((delegate* unmanaged<nint, nint, CoreBluetooth.CBCentralManagerDelegateProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8));
@@ -86,29 +77,35 @@ public static unsafe partial class CoreBluetooth
         public void CentralManagerDidUpdateState(CoreBluetooth.CBCentralManager arg_central) =>
             ((delegate* unmanaged<nint, nint, CoreBluetooth.CBCentralManager, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CentralManagerDidUpdateState.Value, Native.Library, "centralManagerDidUpdateState:"u8), arg_central);
         private static class Cache_CentralManagerWillRestoreState { internal static nint Value; }
+        public bool CanInvoke_CentralManagerWillRestoreState() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_CentralManagerWillRestoreState.Value, Native.Library, "centralManager:willRestoreState:"u8)));
         public void CentralManagerWillRestoreState(CoreBluetooth.CBCentralManager arg_central, Foundation.NSDictionary arg_dict) =>
             ((delegate* unmanaged<nint, nint, CoreBluetooth.CBCentralManager, Foundation.NSDictionary, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CentralManagerWillRestoreState.Value, Native.Library, "centralManager:willRestoreState:"u8), arg_central, arg_dict);
         private static class Cache_CentralManagerDidDiscoverPeripheralAdvertisementDataRSSI { internal static nint Value; }
+        public bool CanInvoke_CentralManagerDidDiscoverPeripheralAdvertisementDataRSSI() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_CentralManagerDidDiscoverPeripheralAdvertisementDataRSSI.Value, Native.Library, "centralManager:didDiscoverPeripheral:advertisementData:RSSI:"u8)));
         public void CentralManagerDidDiscoverPeripheralAdvertisementDataRSSI(CoreBluetooth.CBCentralManager arg_central, CoreBluetooth.CBPeripheral arg_peripheral, Foundation.NSDictionary arg_advertisementData, Foundation.NSNumber arg_RSSI) =>
             ((delegate* unmanaged<nint, nint, CoreBluetooth.CBCentralManager, CoreBluetooth.CBPeripheral, Foundation.NSDictionary, Foundation.NSNumber, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CentralManagerDidDiscoverPeripheralAdvertisementDataRSSI.Value, Native.Library, "centralManager:didDiscoverPeripheral:advertisementData:RSSI:"u8), arg_central, arg_peripheral, arg_advertisementData, arg_RSSI);
         private static class Cache_CentralManagerDidConnectPeripheral { internal static nint Value; }
+        public bool CanInvoke_CentralManagerDidConnectPeripheral() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_CentralManagerDidConnectPeripheral.Value, Native.Library, "centralManager:didConnectPeripheral:"u8)));
         public void CentralManagerDidConnectPeripheral(CoreBluetooth.CBCentralManager arg_central, CoreBluetooth.CBPeripheral arg_peripheral) =>
             ((delegate* unmanaged<nint, nint, CoreBluetooth.CBCentralManager, CoreBluetooth.CBPeripheral, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CentralManagerDidConnectPeripheral.Value, Native.Library, "centralManager:didConnectPeripheral:"u8), arg_central, arg_peripheral);
         private static class Cache_CentralManagerDidFailToConnectPeripheralError { internal static nint Value; }
+        public bool CanInvoke_CentralManagerDidFailToConnectPeripheralError() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_CentralManagerDidFailToConnectPeripheralError.Value, Native.Library, "centralManager:didFailToConnectPeripheral:error:"u8)));
         public void CentralManagerDidFailToConnectPeripheralError(CoreBluetooth.CBCentralManager arg_central, CoreBluetooth.CBPeripheral arg_peripheral, Foundation.NSError arg_error) =>
             ((delegate* unmanaged<nint, nint, CoreBluetooth.CBCentralManager, CoreBluetooth.CBPeripheral, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CentralManagerDidFailToConnectPeripheralError.Value, Native.Library, "centralManager:didFailToConnectPeripheral:error:"u8), arg_central, arg_peripheral, arg_error);
         private static class Cache_CentralManagerDidDisconnectPeripheralError { internal static nint Value; }
+        public bool CanInvoke_CentralManagerDidDisconnectPeripheralError() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_CentralManagerDidDisconnectPeripheralError.Value, Native.Library, "centralManager:didDisconnectPeripheral:error:"u8)));
         public void CentralManagerDidDisconnectPeripheralError(CoreBluetooth.CBCentralManager arg_central, CoreBluetooth.CBPeripheral arg_peripheral, Foundation.NSError arg_error) =>
             ((delegate* unmanaged<nint, nint, CoreBluetooth.CBCentralManager, CoreBluetooth.CBPeripheral, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CentralManagerDidDisconnectPeripheralError.Value, Native.Library, "centralManager:didDisconnectPeripheral:error:"u8), arg_central, arg_peripheral, arg_error);
         private static class Cache_CentralManagerDidDisconnectPeripheralTimestampIsReconnectingError { internal static nint Value; }
+        public bool CanInvoke_CentralManagerDidDisconnectPeripheralTimestampIsReconnectingError() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_CentralManagerDidDisconnectPeripheralTimestampIsReconnectingError.Value, Native.Library, "centralManager:didDisconnectPeripheral:timestamp:isReconnecting:error:"u8)));
         public void CentralManagerDidDisconnectPeripheralTimestampIsReconnectingError(CoreBluetooth.CBCentralManager arg_central, CoreBluetooth.CBPeripheral arg_peripheral, double arg_timestamp, bool arg_isReconnecting, Foundation.NSError arg_error) =>
             ((delegate* unmanaged<nint, nint, CoreBluetooth.CBCentralManager, CoreBluetooth.CBPeripheral, double, bool, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CentralManagerDidDisconnectPeripheralTimestampIsReconnectingError.Value, Native.Library, "centralManager:didDisconnectPeripheral:timestamp:isReconnecting:error:"u8), arg_central, arg_peripheral, arg_timestamp, arg_isReconnecting, arg_error);
-        private static class Cache_CentralManagerConnectionEventDidOccurForPeripheral { internal static nint Value; }
-        public void CentralManagerConnectionEventDidOccurForPeripheral(CoreBluetooth.CBCentralManager arg_central, CoreBluetooth.CBConnectionEvent arg_event, CoreBluetooth.CBPeripheral arg_peripheral) =>
-            ((delegate* unmanaged<nint, nint, CoreBluetooth.CBCentralManager, CoreBluetooth.CBConnectionEvent, CoreBluetooth.CBPeripheral, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CentralManagerConnectionEventDidOccurForPeripheral.Value, Native.Library, "centralManager:connectionEventDidOccur:forPeripheral:"u8), arg_central, arg_event, arg_peripheral);
-        private static class Cache_CentralManagerDidUpdateANCSAuthorizationForPeripheral { internal static nint Value; }
-        public void CentralManagerDidUpdateANCSAuthorizationForPeripheral(CoreBluetooth.CBCentralManager arg_central, CoreBluetooth.CBPeripheral arg_peripheral) =>
-            ((delegate* unmanaged<nint, nint, CoreBluetooth.CBCentralManager, CoreBluetooth.CBPeripheral, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CentralManagerDidUpdateANCSAuthorizationForPeripheral.Value, Native.Library, "centralManager:didUpdateANCSAuthorizationForPeripheral:"u8), arg_central, arg_peripheral);
     }
     public readonly partial struct CBPeripheral(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -174,9 +171,6 @@ public static unsafe partial class CoreBluetooth
         private static class Cache_CanSendWriteWithoutResponse { internal static nint Value; }
         public bool CanSendWriteWithoutResponse() =>
             ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CanSendWriteWithoutResponse.Value, Native.Library, "canSendWriteWithoutResponse"u8));
-        private static class Cache_AncsAuthorized { internal static nint Value; }
-        public bool AncsAuthorized() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AncsAuthorized.Value, Native.Library, "ancsAuthorized"u8));
     }
     public readonly partial struct CBPeer(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -186,9 +180,6 @@ public static unsafe partial class CoreBluetooth
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CBPeer"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public CBPeer Init() =>
-            ((delegate* unmanaged<nint, nint, CBPeer>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_Identifier { internal static nint Value; }
         public Foundation.NSUUID Identifier() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSUUID>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Identifier.Value, Native.Library, "identifier"u8));
@@ -200,48 +191,78 @@ public static unsafe partial class CoreBluetooth
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "CBPeripheralDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_PeripheralDidUpdateName { internal static nint Value; }
+        public bool CanInvoke_PeripheralDidUpdateName() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PeripheralDidUpdateName.Value, Native.Library, "peripheralDidUpdateName:"u8)));
         public void PeripheralDidUpdateName(CoreBluetooth.CBPeripheral arg_peripheral) =>
             ((delegate* unmanaged<nint, nint, CoreBluetooth.CBPeripheral, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PeripheralDidUpdateName.Value, Native.Library, "peripheralDidUpdateName:"u8), arg_peripheral);
         private static class Cache_PeripheralDidModifyServices { internal static nint Value; }
+        public bool CanInvoke_PeripheralDidModifyServices() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PeripheralDidModifyServices.Value, Native.Library, "peripheral:didModifyServices:"u8)));
         public void PeripheralDidModifyServices(CoreBluetooth.CBPeripheral arg_peripheral, Foundation.NSArray arg_invalidatedServices) =>
             ((delegate* unmanaged<nint, nint, CoreBluetooth.CBPeripheral, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PeripheralDidModifyServices.Value, Native.Library, "peripheral:didModifyServices:"u8), arg_peripheral, arg_invalidatedServices);
         private static class Cache_PeripheralDidUpdateRSSIError { internal static nint Value; }
+        public bool CanInvoke_PeripheralDidUpdateRSSIError() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PeripheralDidUpdateRSSIError.Value, Native.Library, "peripheralDidUpdateRSSI:error:"u8)));
         public void PeripheralDidUpdateRSSIError(CoreBluetooth.CBPeripheral arg_peripheral, Foundation.NSError arg_error) =>
             ((delegate* unmanaged<nint, nint, CoreBluetooth.CBPeripheral, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PeripheralDidUpdateRSSIError.Value, Native.Library, "peripheralDidUpdateRSSI:error:"u8), arg_peripheral, arg_error);
         private static class Cache_PeripheralDidReadRSSIError { internal static nint Value; }
+        public bool CanInvoke_PeripheralDidReadRSSIError() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PeripheralDidReadRSSIError.Value, Native.Library, "peripheral:didReadRSSI:error:"u8)));
         public void PeripheralDidReadRSSIError(CoreBluetooth.CBPeripheral arg_peripheral, Foundation.NSNumber arg_RSSI, Foundation.NSError arg_error) =>
             ((delegate* unmanaged<nint, nint, CoreBluetooth.CBPeripheral, Foundation.NSNumber, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PeripheralDidReadRSSIError.Value, Native.Library, "peripheral:didReadRSSI:error:"u8), arg_peripheral, arg_RSSI, arg_error);
         private static class Cache_PeripheralDidDiscoverServices { internal static nint Value; }
+        public bool CanInvoke_PeripheralDidDiscoverServices() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PeripheralDidDiscoverServices.Value, Native.Library, "peripheral:didDiscoverServices:"u8)));
         public void PeripheralDidDiscoverServices(CoreBluetooth.CBPeripheral arg_peripheral, Foundation.NSError arg_error) =>
             ((delegate* unmanaged<nint, nint, CoreBluetooth.CBPeripheral, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PeripheralDidDiscoverServices.Value, Native.Library, "peripheral:didDiscoverServices:"u8), arg_peripheral, arg_error);
         private static class Cache_PeripheralDidDiscoverIncludedServicesForServiceError { internal static nint Value; }
+        public bool CanInvoke_PeripheralDidDiscoverIncludedServicesForServiceError() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PeripheralDidDiscoverIncludedServicesForServiceError.Value, Native.Library, "peripheral:didDiscoverIncludedServicesForService:error:"u8)));
         public void PeripheralDidDiscoverIncludedServicesForServiceError(CoreBluetooth.CBPeripheral arg_peripheral, CoreBluetooth.CBService arg_service, Foundation.NSError arg_error) =>
             ((delegate* unmanaged<nint, nint, CoreBluetooth.CBPeripheral, CoreBluetooth.CBService, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PeripheralDidDiscoverIncludedServicesForServiceError.Value, Native.Library, "peripheral:didDiscoverIncludedServicesForService:error:"u8), arg_peripheral, arg_service, arg_error);
         private static class Cache_PeripheralDidDiscoverCharacteristicsForServiceError { internal static nint Value; }
+        public bool CanInvoke_PeripheralDidDiscoverCharacteristicsForServiceError() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PeripheralDidDiscoverCharacteristicsForServiceError.Value, Native.Library, "peripheral:didDiscoverCharacteristicsForService:error:"u8)));
         public void PeripheralDidDiscoverCharacteristicsForServiceError(CoreBluetooth.CBPeripheral arg_peripheral, CoreBluetooth.CBService arg_service, Foundation.NSError arg_error) =>
             ((delegate* unmanaged<nint, nint, CoreBluetooth.CBPeripheral, CoreBluetooth.CBService, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PeripheralDidDiscoverCharacteristicsForServiceError.Value, Native.Library, "peripheral:didDiscoverCharacteristicsForService:error:"u8), arg_peripheral, arg_service, arg_error);
         private static class Cache_PeripheralDidUpdateValueForCharacteristicError { internal static nint Value; }
+        public bool CanInvoke_PeripheralDidUpdateValueForCharacteristicError() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PeripheralDidUpdateValueForCharacteristicError.Value, Native.Library, "peripheral:didUpdateValueForCharacteristic:error:"u8)));
         public void PeripheralDidUpdateValueForCharacteristicError(CoreBluetooth.CBPeripheral arg_peripheral, CoreBluetooth.CBCharacteristic arg_characteristic, Foundation.NSError arg_error) =>
             ((delegate* unmanaged<nint, nint, CoreBluetooth.CBPeripheral, CoreBluetooth.CBCharacteristic, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PeripheralDidUpdateValueForCharacteristicError.Value, Native.Library, "peripheral:didUpdateValueForCharacteristic:error:"u8), arg_peripheral, arg_characteristic, arg_error);
         private static class Cache_PeripheralDidWriteValueForCharacteristicError { internal static nint Value; }
+        public bool CanInvoke_PeripheralDidWriteValueForCharacteristicError() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PeripheralDidWriteValueForCharacteristicError.Value, Native.Library, "peripheral:didWriteValueForCharacteristic:error:"u8)));
         public void PeripheralDidWriteValueForCharacteristicError(CoreBluetooth.CBPeripheral arg_peripheral, CoreBluetooth.CBCharacteristic arg_characteristic, Foundation.NSError arg_error) =>
             ((delegate* unmanaged<nint, nint, CoreBluetooth.CBPeripheral, CoreBluetooth.CBCharacteristic, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PeripheralDidWriteValueForCharacteristicError.Value, Native.Library, "peripheral:didWriteValueForCharacteristic:error:"u8), arg_peripheral, arg_characteristic, arg_error);
         private static class Cache_PeripheralDidUpdateNotificationStateForCharacteristicError { internal static nint Value; }
+        public bool CanInvoke_PeripheralDidUpdateNotificationStateForCharacteristicError() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PeripheralDidUpdateNotificationStateForCharacteristicError.Value, Native.Library, "peripheral:didUpdateNotificationStateForCharacteristic:error:"u8)));
         public void PeripheralDidUpdateNotificationStateForCharacteristicError(CoreBluetooth.CBPeripheral arg_peripheral, CoreBluetooth.CBCharacteristic arg_characteristic, Foundation.NSError arg_error) =>
             ((delegate* unmanaged<nint, nint, CoreBluetooth.CBPeripheral, CoreBluetooth.CBCharacteristic, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PeripheralDidUpdateNotificationStateForCharacteristicError.Value, Native.Library, "peripheral:didUpdateNotificationStateForCharacteristic:error:"u8), arg_peripheral, arg_characteristic, arg_error);
         private static class Cache_PeripheralDidDiscoverDescriptorsForCharacteristicError { internal static nint Value; }
+        public bool CanInvoke_PeripheralDidDiscoverDescriptorsForCharacteristicError() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PeripheralDidDiscoverDescriptorsForCharacteristicError.Value, Native.Library, "peripheral:didDiscoverDescriptorsForCharacteristic:error:"u8)));
         public void PeripheralDidDiscoverDescriptorsForCharacteristicError(CoreBluetooth.CBPeripheral arg_peripheral, CoreBluetooth.CBCharacteristic arg_characteristic, Foundation.NSError arg_error) =>
             ((delegate* unmanaged<nint, nint, CoreBluetooth.CBPeripheral, CoreBluetooth.CBCharacteristic, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PeripheralDidDiscoverDescriptorsForCharacteristicError.Value, Native.Library, "peripheral:didDiscoverDescriptorsForCharacteristic:error:"u8), arg_peripheral, arg_characteristic, arg_error);
         private static class Cache_PeripheralDidUpdateValueForDescriptorError { internal static nint Value; }
+        public bool CanInvoke_PeripheralDidUpdateValueForDescriptorError() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PeripheralDidUpdateValueForDescriptorError.Value, Native.Library, "peripheral:didUpdateValueForDescriptor:error:"u8)));
         public void PeripheralDidUpdateValueForDescriptorError(CoreBluetooth.CBPeripheral arg_peripheral, CoreBluetooth.CBDescriptor arg_descriptor, Foundation.NSError arg_error) =>
             ((delegate* unmanaged<nint, nint, CoreBluetooth.CBPeripheral, CoreBluetooth.CBDescriptor, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PeripheralDidUpdateValueForDescriptorError.Value, Native.Library, "peripheral:didUpdateValueForDescriptor:error:"u8), arg_peripheral, arg_descriptor, arg_error);
         private static class Cache_PeripheralDidWriteValueForDescriptorError { internal static nint Value; }
+        public bool CanInvoke_PeripheralDidWriteValueForDescriptorError() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PeripheralDidWriteValueForDescriptorError.Value, Native.Library, "peripheral:didWriteValueForDescriptor:error:"u8)));
         public void PeripheralDidWriteValueForDescriptorError(CoreBluetooth.CBPeripheral arg_peripheral, CoreBluetooth.CBDescriptor arg_descriptor, Foundation.NSError arg_error) =>
             ((delegate* unmanaged<nint, nint, CoreBluetooth.CBPeripheral, CoreBluetooth.CBDescriptor, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PeripheralDidWriteValueForDescriptorError.Value, Native.Library, "peripheral:didWriteValueForDescriptor:error:"u8), arg_peripheral, arg_descriptor, arg_error);
         private static class Cache_PeripheralIsReadyToSendWriteWithoutResponse { internal static nint Value; }
+        public bool CanInvoke_PeripheralIsReadyToSendWriteWithoutResponse() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PeripheralIsReadyToSendWriteWithoutResponse.Value, Native.Library, "peripheralIsReadyToSendWriteWithoutResponse:"u8)));
         public void PeripheralIsReadyToSendWriteWithoutResponse(CoreBluetooth.CBPeripheral arg_peripheral) =>
             ((delegate* unmanaged<nint, nint, CoreBluetooth.CBPeripheral, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PeripheralIsReadyToSendWriteWithoutResponse.Value, Native.Library, "peripheralIsReadyToSendWriteWithoutResponse:"u8), arg_peripheral);
         private static class Cache_PeripheralDidOpenL2CAPChannelError { internal static nint Value; }
+        public bool CanInvoke_PeripheralDidOpenL2CAPChannelError() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PeripheralDidOpenL2CAPChannelError.Value, Native.Library, "peripheral:didOpenL2CAPChannel:error:"u8)));
         public void PeripheralDidOpenL2CAPChannelError(CoreBluetooth.CBPeripheral arg_peripheral, CoreBluetooth.CBL2CAPChannel arg_channel, Foundation.NSError arg_error) =>
             ((delegate* unmanaged<nint, nint, CoreBluetooth.CBPeripheral, CoreBluetooth.CBL2CAPChannel, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PeripheralDidOpenL2CAPChannelError.Value, Native.Library, "peripheral:didOpenL2CAPChannel:error:"u8), arg_peripheral, arg_channel, arg_error);
     }
@@ -272,9 +293,6 @@ public static unsafe partial class CoreBluetooth
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CBAttribute"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public CBAttribute Init() =>
-            ((delegate* unmanaged<nint, nint, CBAttribute>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_UUID { internal static nint Value; }
         public CoreBluetooth.CBUUID UUID() =>
             ((delegate* unmanaged<nint, nint, CoreBluetooth.CBUUID>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UUID.Value, Native.Library, "UUID"u8));
@@ -435,36 +453,58 @@ public static unsafe partial class CoreBluetooth
         public void PeripheralManagerDidUpdateState(CoreBluetooth.CBPeripheralManager arg_peripheral) =>
             ((delegate* unmanaged<nint, nint, CoreBluetooth.CBPeripheralManager, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PeripheralManagerDidUpdateState.Value, Native.Library, "peripheralManagerDidUpdateState:"u8), arg_peripheral);
         private static class Cache_PeripheralManagerWillRestoreState { internal static nint Value; }
+        public bool CanInvoke_PeripheralManagerWillRestoreState() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PeripheralManagerWillRestoreState.Value, Native.Library, "peripheralManager:willRestoreState:"u8)));
         public void PeripheralManagerWillRestoreState(CoreBluetooth.CBPeripheralManager arg_peripheral, Foundation.NSDictionary arg_dict) =>
             ((delegate* unmanaged<nint, nint, CoreBluetooth.CBPeripheralManager, Foundation.NSDictionary, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PeripheralManagerWillRestoreState.Value, Native.Library, "peripheralManager:willRestoreState:"u8), arg_peripheral, arg_dict);
         private static class Cache_PeripheralManagerDidStartAdvertisingError { internal static nint Value; }
+        public bool CanInvoke_PeripheralManagerDidStartAdvertisingError() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PeripheralManagerDidStartAdvertisingError.Value, Native.Library, "peripheralManagerDidStartAdvertising:error:"u8)));
         public void PeripheralManagerDidStartAdvertisingError(CoreBluetooth.CBPeripheralManager arg_peripheral, Foundation.NSError arg_error) =>
             ((delegate* unmanaged<nint, nint, CoreBluetooth.CBPeripheralManager, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PeripheralManagerDidStartAdvertisingError.Value, Native.Library, "peripheralManagerDidStartAdvertising:error:"u8), arg_peripheral, arg_error);
         private static class Cache_PeripheralManagerDidAddServiceError { internal static nint Value; }
+        public bool CanInvoke_PeripheralManagerDidAddServiceError() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PeripheralManagerDidAddServiceError.Value, Native.Library, "peripheralManager:didAddService:error:"u8)));
         public void PeripheralManagerDidAddServiceError(CoreBluetooth.CBPeripheralManager arg_peripheral, CoreBluetooth.CBService arg_service, Foundation.NSError arg_error) =>
             ((delegate* unmanaged<nint, nint, CoreBluetooth.CBPeripheralManager, CoreBluetooth.CBService, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PeripheralManagerDidAddServiceError.Value, Native.Library, "peripheralManager:didAddService:error:"u8), arg_peripheral, arg_service, arg_error);
         private static class Cache_PeripheralManagerCentralDidSubscribeToCharacteristic { internal static nint Value; }
+        public bool CanInvoke_PeripheralManagerCentralDidSubscribeToCharacteristic() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PeripheralManagerCentralDidSubscribeToCharacteristic.Value, Native.Library, "peripheralManager:central:didSubscribeToCharacteristic:"u8)));
         public void PeripheralManagerCentralDidSubscribeToCharacteristic(CoreBluetooth.CBPeripheralManager arg_peripheral, CoreBluetooth.CBCentral arg_central, CoreBluetooth.CBCharacteristic arg_characteristic) =>
             ((delegate* unmanaged<nint, nint, CoreBluetooth.CBPeripheralManager, CoreBluetooth.CBCentral, CoreBluetooth.CBCharacteristic, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PeripheralManagerCentralDidSubscribeToCharacteristic.Value, Native.Library, "peripheralManager:central:didSubscribeToCharacteristic:"u8), arg_peripheral, arg_central, arg_characteristic);
         private static class Cache_PeripheralManagerCentralDidUnsubscribeFromCharacteristic { internal static nint Value; }
+        public bool CanInvoke_PeripheralManagerCentralDidUnsubscribeFromCharacteristic() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PeripheralManagerCentralDidUnsubscribeFromCharacteristic.Value, Native.Library, "peripheralManager:central:didUnsubscribeFromCharacteristic:"u8)));
         public void PeripheralManagerCentralDidUnsubscribeFromCharacteristic(CoreBluetooth.CBPeripheralManager arg_peripheral, CoreBluetooth.CBCentral arg_central, CoreBluetooth.CBCharacteristic arg_characteristic) =>
             ((delegate* unmanaged<nint, nint, CoreBluetooth.CBPeripheralManager, CoreBluetooth.CBCentral, CoreBluetooth.CBCharacteristic, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PeripheralManagerCentralDidUnsubscribeFromCharacteristic.Value, Native.Library, "peripheralManager:central:didUnsubscribeFromCharacteristic:"u8), arg_peripheral, arg_central, arg_characteristic);
         private static class Cache_PeripheralManagerDidReceiveReadRequest { internal static nint Value; }
+        public bool CanInvoke_PeripheralManagerDidReceiveReadRequest() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PeripheralManagerDidReceiveReadRequest.Value, Native.Library, "peripheralManager:didReceiveReadRequest:"u8)));
         public void PeripheralManagerDidReceiveReadRequest(CoreBluetooth.CBPeripheralManager arg_peripheral, CoreBluetooth.CBATTRequest arg_request) =>
             ((delegate* unmanaged<nint, nint, CoreBluetooth.CBPeripheralManager, CoreBluetooth.CBATTRequest, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PeripheralManagerDidReceiveReadRequest.Value, Native.Library, "peripheralManager:didReceiveReadRequest:"u8), arg_peripheral, arg_request);
         private static class Cache_PeripheralManagerDidReceiveWriteRequests { internal static nint Value; }
+        public bool CanInvoke_PeripheralManagerDidReceiveWriteRequests() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PeripheralManagerDidReceiveWriteRequests.Value, Native.Library, "peripheralManager:didReceiveWriteRequests:"u8)));
         public void PeripheralManagerDidReceiveWriteRequests(CoreBluetooth.CBPeripheralManager arg_peripheral, Foundation.NSArray arg_requests) =>
             ((delegate* unmanaged<nint, nint, CoreBluetooth.CBPeripheralManager, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PeripheralManagerDidReceiveWriteRequests.Value, Native.Library, "peripheralManager:didReceiveWriteRequests:"u8), arg_peripheral, arg_requests);
         private static class Cache_PeripheralManagerIsReadyToUpdateSubscribers { internal static nint Value; }
+        public bool CanInvoke_PeripheralManagerIsReadyToUpdateSubscribers() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PeripheralManagerIsReadyToUpdateSubscribers.Value, Native.Library, "peripheralManagerIsReadyToUpdateSubscribers:"u8)));
         public void PeripheralManagerIsReadyToUpdateSubscribers(CoreBluetooth.CBPeripheralManager arg_peripheral) =>
             ((delegate* unmanaged<nint, nint, CoreBluetooth.CBPeripheralManager, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PeripheralManagerIsReadyToUpdateSubscribers.Value, Native.Library, "peripheralManagerIsReadyToUpdateSubscribers:"u8), arg_peripheral);
         private static class Cache_PeripheralManagerDidPublishL2CAPChannelError { internal static nint Value; }
+        public bool CanInvoke_PeripheralManagerDidPublishL2CAPChannelError() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PeripheralManagerDidPublishL2CAPChannelError.Value, Native.Library, "peripheralManager:didPublishL2CAPChannel:error:"u8)));
         public void PeripheralManagerDidPublishL2CAPChannelError(CoreBluetooth.CBPeripheralManager arg_peripheral, ushort arg_PSM, Foundation.NSError arg_error) =>
             ((delegate* unmanaged<nint, nint, CoreBluetooth.CBPeripheralManager, ushort, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PeripheralManagerDidPublishL2CAPChannelError.Value, Native.Library, "peripheralManager:didPublishL2CAPChannel:error:"u8), arg_peripheral, arg_PSM, arg_error);
         private static class Cache_PeripheralManagerDidUnpublishL2CAPChannelError { internal static nint Value; }
+        public bool CanInvoke_PeripheralManagerDidUnpublishL2CAPChannelError() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PeripheralManagerDidUnpublishL2CAPChannelError.Value, Native.Library, "peripheralManager:didUnpublishL2CAPChannel:error:"u8)));
         public void PeripheralManagerDidUnpublishL2CAPChannelError(CoreBluetooth.CBPeripheralManager arg_peripheral, ushort arg_PSM, Foundation.NSError arg_error) =>
             ((delegate* unmanaged<nint, nint, CoreBluetooth.CBPeripheralManager, ushort, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PeripheralManagerDidUnpublishL2CAPChannelError.Value, Native.Library, "peripheralManager:didUnpublishL2CAPChannel:error:"u8), arg_peripheral, arg_PSM, arg_error);
         private static class Cache_PeripheralManagerDidOpenL2CAPChannelError { internal static nint Value; }
+        public bool CanInvoke_PeripheralManagerDidOpenL2CAPChannelError() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PeripheralManagerDidOpenL2CAPChannelError.Value, Native.Library, "peripheralManager:didOpenL2CAPChannel:error:"u8)));
         public void PeripheralManagerDidOpenL2CAPChannelError(CoreBluetooth.CBPeripheralManager arg_peripheral, CoreBluetooth.CBL2CAPChannel arg_channel, Foundation.NSError arg_error) =>
             ((delegate* unmanaged<nint, nint, CoreBluetooth.CBPeripheralManager, CoreBluetooth.CBL2CAPChannel, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PeripheralManagerDidOpenL2CAPChannelError.Value, Native.Library, "peripheralManager:didOpenL2CAPChannel:error:"u8), arg_peripheral, arg_channel, arg_error);
     }
@@ -509,9 +549,6 @@ public static unsafe partial class CoreBluetooth
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CBATTRequest"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public CBATTRequest Init() =>
-            ((delegate* unmanaged<nint, nint, CBATTRequest>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_Central { internal static nint Value; }
         public CoreBluetooth.CBCentral Central() =>
             ((delegate* unmanaged<nint, nint, CoreBluetooth.CBCentral>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Central.Value, Native.Library, "central"u8));
@@ -729,8 +766,6 @@ public static unsafe partial class CoreBluetooth
     public static Foundation.NSString CBCentralManagerOptionShowPowerAlertKey => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_CBCentralManagerOptionShowPowerAlertKey.Value, Native.Library, "CBCentralManagerOptionShowPowerAlertKey");
     private static class Cache_CBCentralManagerOptionRestoreIdentifierKey { internal static nint Value; }
     public static Foundation.NSString CBCentralManagerOptionRestoreIdentifierKey => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_CBCentralManagerOptionRestoreIdentifierKey.Value, Native.Library, "CBCentralManagerOptionRestoreIdentifierKey");
-    private static class Cache_CBCentralManagerOptionDeviceAccessForMedia { internal static nint Value; }
-    public static Foundation.NSString CBCentralManagerOptionDeviceAccessForMedia => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_CBCentralManagerOptionDeviceAccessForMedia.Value, Native.Library, "CBCentralManagerOptionDeviceAccessForMedia");
     private static class Cache_CBCentralManagerScanOptionAllowDuplicatesKey { internal static nint Value; }
     public static Foundation.NSString CBCentralManagerScanOptionAllowDuplicatesKey => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_CBCentralManagerScanOptionAllowDuplicatesKey.Value, Native.Library, "CBCentralManagerScanOptionAllowDuplicatesKey");
     private static class Cache_CBCentralManagerScanOptionSolicitedServiceUUIDsKey { internal static nint Value; }
@@ -743,20 +778,12 @@ public static unsafe partial class CoreBluetooth
     public static Foundation.NSString CBConnectPeripheralOptionNotifyOnNotificationKey => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_CBConnectPeripheralOptionNotifyOnNotificationKey.Value, Native.Library, "CBConnectPeripheralOptionNotifyOnNotificationKey");
     private static class Cache_CBConnectPeripheralOptionStartDelayKey { internal static nint Value; }
     public static Foundation.NSString CBConnectPeripheralOptionStartDelayKey => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_CBConnectPeripheralOptionStartDelayKey.Value, Native.Library, "CBConnectPeripheralOptionStartDelayKey");
-    private static class Cache_CBConnectPeripheralOptionEnableTransportBridgingKey { internal static nint Value; }
-    public static Foundation.NSString CBConnectPeripheralOptionEnableTransportBridgingKey => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_CBConnectPeripheralOptionEnableTransportBridgingKey.Value, Native.Library, "CBConnectPeripheralOptionEnableTransportBridgingKey");
-    private static class Cache_CBConnectPeripheralOptionRequiresANCS { internal static nint Value; }
-    public static Foundation.NSString CBConnectPeripheralOptionRequiresANCS => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_CBConnectPeripheralOptionRequiresANCS.Value, Native.Library, "CBConnectPeripheralOptionRequiresANCS");
     private static class Cache_CBCentralManagerRestoredStatePeripheralsKey { internal static nint Value; }
     public static Foundation.NSString CBCentralManagerRestoredStatePeripheralsKey => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_CBCentralManagerRestoredStatePeripheralsKey.Value, Native.Library, "CBCentralManagerRestoredStatePeripheralsKey");
     private static class Cache_CBCentralManagerRestoredStateScanServicesKey { internal static nint Value; }
     public static Foundation.NSString CBCentralManagerRestoredStateScanServicesKey => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_CBCentralManagerRestoredStateScanServicesKey.Value, Native.Library, "CBCentralManagerRestoredStateScanServicesKey");
     private static class Cache_CBCentralManagerRestoredStateScanOptionsKey { internal static nint Value; }
     public static Foundation.NSString CBCentralManagerRestoredStateScanOptionsKey => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_CBCentralManagerRestoredStateScanOptionsKey.Value, Native.Library, "CBCentralManagerRestoredStateScanOptionsKey");
-    private static class Cache_CBConnectionEventMatchingOptionServiceUUIDs { internal static nint Value; }
-    public static Foundation.NSString CBConnectionEventMatchingOptionServiceUUIDs => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_CBConnectionEventMatchingOptionServiceUUIDs.Value, Native.Library, "CBConnectionEventMatchingOptionServiceUUIDs");
-    private static class Cache_CBConnectionEventMatchingOptionPeripheralUUIDs { internal static nint Value; }
-    public static Foundation.NSString CBConnectionEventMatchingOptionPeripheralUUIDs => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_CBConnectionEventMatchingOptionPeripheralUUIDs.Value, Native.Library, "CBConnectionEventMatchingOptionPeripheralUUIDs");
     private static class Cache_CBConnectPeripheralOptionEnableAutoReconnect { internal static nint Value; }
     public static Foundation.NSString CBConnectPeripheralOptionEnableAutoReconnect => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_CBConnectPeripheralOptionEnableAutoReconnect.Value, Native.Library, "CBConnectPeripheralOptionEnableAutoReconnect");
     private static class Cache_CBErrorDomain { internal static nint Value; }

@@ -14,12 +14,6 @@ public static unsafe partial class MLCompute
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MLCTensor"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static MLCTensor New() =>
-            ((delegate* unmanaged<nint, nint, MLCTensor>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public MLCTensor Init() =>
-            ((delegate* unmanaged<nint, nint, MLCTensor>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_TensorWithDescriptor { internal static nint Value; }
         public static MLCTensor TensorWithDescriptor(MLCompute.MLCTensorDescriptor arg_tensorDescriptor) =>
             ((delegate* unmanaged<nint, nint, MLCompute.MLCTensorDescriptor, MLCTensor>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TensorWithDescriptor.Value, Native.Library, "tensorWithDescriptor:"u8), arg_tensorDescriptor);
@@ -143,12 +137,6 @@ public static unsafe partial class MLCompute
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MLCTensorDescriptor"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static MLCTensorDescriptor New() =>
-            ((delegate* unmanaged<nint, nint, MLCTensorDescriptor>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public MLCTensorDescriptor Init() =>
-            ((delegate* unmanaged<nint, nint, MLCTensorDescriptor>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_DescriptorWithShapeDataType { internal static nint Value; }
         public static MLCTensorDescriptor DescriptorWithShapeDataType(Foundation.NSArray arg_shape, MLCompute.MLCDataType arg_dataType) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray, MLCompute.MLCDataType, MLCTensorDescriptor>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DescriptorWithShapeDataType.Value, Native.Library, "descriptorWithShape:dataType:"u8), arg_shape, arg_dataType);
@@ -241,12 +229,6 @@ public static unsafe partial class MLCompute
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MLCTensorData"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static MLCTensorData New() =>
-            ((delegate* unmanaged<nint, nint, MLCTensorData>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public MLCTensorData Init() =>
-            ((delegate* unmanaged<nint, nint, MLCTensorData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_DataWithBytesNoCopyLength { internal static nint Value; }
         public static MLCTensorData DataWithBytesNoCopyLength(void* arg_bytes, nuint arg_length) =>
             ((delegate* unmanaged<nint, nint, void*, nuint, MLCTensorData>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DataWithBytesNoCopyLength.Value, Native.Library, "dataWithBytesNoCopy:length:"u8), arg_bytes, arg_length);
@@ -271,9 +253,6 @@ public static unsafe partial class MLCompute
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MLCTensorOptimizerDeviceData"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static MLCTensorOptimizerDeviceData New() =>
-            ((delegate* unmanaged<nint, nint, MLCTensorOptimizerDeviceData>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
     }
     public readonly partial struct MLCTensorParameter(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -282,12 +261,6 @@ public static unsafe partial class MLCompute
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MLCTensorParameter"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static MLCTensorParameter New() =>
-            ((delegate* unmanaged<nint, nint, MLCTensorParameter>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public MLCTensorParameter Init() =>
-            ((delegate* unmanaged<nint, nint, MLCTensorParameter>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_ParameterWithTensor { internal static nint Value; }
         public static MLCTensorParameter ParameterWithTensor(MLCompute.MLCTensor arg_tensor) =>
             ((delegate* unmanaged<nint, nint, MLCompute.MLCTensor, MLCTensorParameter>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ParameterWithTensor.Value, Native.Library, "parameterWithTensor:"u8), arg_tensor);
@@ -382,12 +355,6 @@ public static unsafe partial class MLCompute
         private static class Cache_SupportsDataTypeOnDevice { internal static nint Value; }
         public static bool SupportsDataTypeOnDevice(MLCompute.MLCDataType arg_dataType, MLCompute.MLCDevice arg_device) =>
             ((delegate* unmanaged<nint, nint, MLCompute.MLCDataType, MLCompute.MLCDevice, bool>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SupportsDataTypeOnDevice.Value, Native.Library, "supportsDataType:onDevice:"u8), arg_dataType, arg_device);
-        private static class Cache_New { internal static nint Value; }
-        public static MLCLayer New() =>
-            ((delegate* unmanaged<nint, nint, MLCLayer>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public MLCLayer Init() =>
-            ((delegate* unmanaged<nint, nint, MLCLayer>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_LayerID { internal static nint Value; }
         public nuint LayerID() =>
             ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LayerID.Value, Native.Library, "layerID"u8));
@@ -501,12 +468,6 @@ public static unsafe partial class MLCompute
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MLCOptimizer"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static MLCOptimizer New() =>
-            ((delegate* unmanaged<nint, nint, MLCOptimizer>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public MLCOptimizer Init() =>
-            ((delegate* unmanaged<nint, nint, MLCOptimizer>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_LearningRate { internal static nint Value; }
         public float LearningRate() =>
             ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LearningRate.Value, Native.Library, "learningRate"u8));
@@ -551,12 +512,6 @@ public static unsafe partial class MLCompute
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MLCInferenceGraph"u8);
         public MLCompute.MLCGraph AsMLCGraph => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static MLCInferenceGraph New() =>
-            ((delegate* unmanaged<nint, nint, MLCInferenceGraph>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public MLCInferenceGraph Init() =>
-            ((delegate* unmanaged<nint, nint, MLCInferenceGraph>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_GraphWithGraphObjects { internal static nint Value; }
         public static MLCInferenceGraph GraphWithGraphObjects(Foundation.NSArray arg_graphObjects) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray, MLCInferenceGraph>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_GraphWithGraphObjects.Value, Native.Library, "graphWithGraphObjects:"u8), arg_graphObjects);
@@ -616,12 +571,6 @@ public static unsafe partial class MLCompute
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MLCActivationDescriptor"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static MLCActivationDescriptor New() =>
-            ((delegate* unmanaged<nint, nint, MLCActivationDescriptor>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public MLCActivationDescriptor Init() =>
-            ((delegate* unmanaged<nint, nint, MLCActivationDescriptor>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_DescriptorWithType { internal static nint Value; }
         public static MLCActivationDescriptor DescriptorWithType(MLCompute.MLCActivationType arg_activationType) =>
             ((delegate* unmanaged<nint, nint, MLCompute.MLCActivationType, MLCActivationDescriptor>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DescriptorWithType.Value, Native.Library, "descriptorWithType:"u8), arg_activationType);
@@ -655,12 +604,6 @@ public static unsafe partial class MLCompute
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MLCPoolingDescriptor"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static MLCPoolingDescriptor New() =>
-            ((delegate* unmanaged<nint, nint, MLCPoolingDescriptor>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public MLCPoolingDescriptor Init() =>
-            ((delegate* unmanaged<nint, nint, MLCPoolingDescriptor>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_PoolingDescriptorWithTypeKernelSizeStride { internal static nint Value; }
         public static MLCPoolingDescriptor PoolingDescriptorWithTypeKernelSizeStride(MLCompute.MLCPoolingType arg_poolingType, nuint arg_kernelSize, nuint arg_stride) =>
             ((delegate* unmanaged<nint, nint, MLCompute.MLCPoolingType, nuint, nuint, MLCPoolingDescriptor>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PoolingDescriptorWithTypeKernelSizeStride.Value, Native.Library, "poolingDescriptorWithType:kernelSize:stride:"u8), arg_poolingType, arg_kernelSize, arg_stride);
@@ -808,12 +751,6 @@ public static unsafe partial class MLCompute
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MLCLossDescriptor"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static MLCLossDescriptor New() =>
-            ((delegate* unmanaged<nint, nint, MLCLossDescriptor>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public MLCLossDescriptor Init() =>
-            ((delegate* unmanaged<nint, nint, MLCLossDescriptor>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_DescriptorWithTypeReductionType { internal static nint Value; }
         public static MLCLossDescriptor DescriptorWithTypeReductionType(MLCompute.MLCLossType arg_lossType, MLCompute.MLCReductionType arg_reductionType) =>
             ((delegate* unmanaged<nint, nint, MLCompute.MLCLossType, MLCompute.MLCReductionType, MLCLossDescriptor>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DescriptorWithTypeReductionType.Value, Native.Library, "descriptorWithType:reductionType:"u8), arg_lossType, arg_reductionType);
@@ -856,12 +793,6 @@ public static unsafe partial class MLCompute
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MLCYOLOLossDescriptor"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static MLCYOLOLossDescriptor New() =>
-            ((delegate* unmanaged<nint, nint, MLCYOLOLossDescriptor>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public MLCYOLOLossDescriptor Init() =>
-            ((delegate* unmanaged<nint, nint, MLCYOLOLossDescriptor>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_DescriptorWithAnchorBoxesAnchorBoxCount { internal static nint Value; }
         public static MLCYOLOLossDescriptor DescriptorWithAnchorBoxesAnchorBoxCount(Foundation.NSData arg_anchorBoxes, nuint arg_anchorBoxCount) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSData, nuint, MLCYOLOLossDescriptor>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DescriptorWithAnchorBoxesAnchorBoxCount.Value, Native.Library, "descriptorWithAnchorBoxes:anchorBoxCount:"u8), arg_anchorBoxes, arg_anchorBoxCount);
@@ -928,12 +859,6 @@ public static unsafe partial class MLCompute
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MLCLSTMDescriptor"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static MLCLSTMDescriptor New() =>
-            ((delegate* unmanaged<nint, nint, MLCLSTMDescriptor>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public MLCLSTMDescriptor Init() =>
-            ((delegate* unmanaged<nint, nint, MLCLSTMDescriptor>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_DescriptorWithInputSizeHiddenSizeLayerCount { internal static nint Value; }
         public static MLCLSTMDescriptor DescriptorWithInputSizeHiddenSizeLayerCount(nuint arg_inputSize, nuint arg_hiddenSize, nuint arg_layerCount) =>
             ((delegate* unmanaged<nint, nint, nuint, nuint, nuint, MLCLSTMDescriptor>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DescriptorWithInputSizeHiddenSizeLayerCount.Value, Native.Library, "descriptorWithInputSize:hiddenSize:layerCount:"u8), arg_inputSize, arg_hiddenSize, arg_layerCount);
@@ -1033,12 +958,6 @@ public static unsafe partial class MLCompute
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MLCMatMulDescriptor"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static MLCMatMulDescriptor New() =>
-            ((delegate* unmanaged<nint, nint, MLCMatMulDescriptor>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public MLCMatMulDescriptor Init() =>
-            ((delegate* unmanaged<nint, nint, MLCMatMulDescriptor>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_DescriptorWithAlphaTransposesXTransposesY { internal static nint Value; }
         public static MLCMatMulDescriptor DescriptorWithAlphaTransposesXTransposesY(float arg_alpha, bool arg_transposesX, bool arg_transposesY) =>
             ((delegate* unmanaged<nint, nint, float, bool, bool, MLCMatMulDescriptor>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DescriptorWithAlphaTransposesXTransposesY.Value, Native.Library, "descriptorWithAlpha:transposesX:transposesY:"u8), arg_alpha, arg_transposesX, arg_transposesY);
@@ -1063,12 +982,6 @@ public static unsafe partial class MLCompute
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MLCMultiheadAttentionDescriptor"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static MLCMultiheadAttentionDescriptor New() =>
-            ((delegate* unmanaged<nint, nint, MLCMultiheadAttentionDescriptor>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public MLCMultiheadAttentionDescriptor Init() =>
-            ((delegate* unmanaged<nint, nint, MLCMultiheadAttentionDescriptor>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_DescriptorWithModelDimensionKeyDimensionValueDimensionHeadCountDropoutHasBiasesHasAttentionBiasesAddsZeroAttention { internal static nint Value; }
         public static MLCMultiheadAttentionDescriptor DescriptorWithModelDimensionKeyDimensionValueDimensionHeadCountDropoutHasBiasesHasAttentionBiasesAddsZeroAttention(nuint arg_modelDimension, nuint arg_keyDimension, nuint arg_valueDimension, nuint arg_headCount, float arg_dropout, bool arg_hasBiases, bool arg_hasAttentionBiases, bool arg_addsZeroAttention) =>
             ((delegate* unmanaged<nint, nint, nuint, nuint, nuint, nuint, float, bool, bool, bool, MLCMultiheadAttentionDescriptor>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DescriptorWithModelDimensionKeyDimensionValueDimensionHeadCountDropoutHasBiasesHasAttentionBiasesAddsZeroAttention.Value, Native.Library, "descriptorWithModelDimension:keyDimension:valueDimension:headCount:dropout:hasBiases:hasAttentionBiases:addsZeroAttention:"u8), arg_modelDimension, arg_keyDimension, arg_valueDimension, arg_headCount, arg_dropout, arg_hasBiases, arg_hasAttentionBiases, arg_addsZeroAttention);
@@ -1108,12 +1021,6 @@ public static unsafe partial class MLCompute
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MLCEmbeddingDescriptor"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static MLCEmbeddingDescriptor New() =>
-            ((delegate* unmanaged<nint, nint, MLCEmbeddingDescriptor>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public MLCEmbeddingDescriptor Init() =>
-            ((delegate* unmanaged<nint, nint, MLCEmbeddingDescriptor>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_DescriptorWithEmbeddingCountEmbeddingDimension { internal static nint Value; }
         public static MLCEmbeddingDescriptor DescriptorWithEmbeddingCountEmbeddingDimension(Foundation.NSNumber arg_embeddingCount, Foundation.NSNumber arg_embeddingDimension) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSNumber, Foundation.NSNumber, MLCEmbeddingDescriptor>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DescriptorWithEmbeddingCountEmbeddingDimension.Value, Native.Library, "descriptorWithEmbeddingCount:embeddingDimension:"u8), arg_embeddingCount, arg_embeddingDimension);

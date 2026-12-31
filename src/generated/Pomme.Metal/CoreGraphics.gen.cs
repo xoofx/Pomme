@@ -2347,12 +2347,6 @@ public static unsafe partial class CoreGraphics
     private static class Cache_CGWindowListCreateDescriptionFromArray { internal static nint Value; }
     public static void* CGWindowListCreateDescriptionFromArray(void* arg_windowArray) =>
         ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CGWindowListCreateDescriptionFromArray.Value, Native.Library, "CGWindowListCreateDescriptionFromArray"))(arg_windowArray);
-    private static class Cache_CGWindowListCreateImage { internal static nint Value; }
-    public static void* CGWindowListCreateImage(CoreFoundation.CGRect arg_screenBounds, CoreGraphics.CGWindowListOption arg_listOption, uint arg_windowID, CoreGraphics.CGWindowImageOption arg_imageOption) =>
-        ((delegate* unmanaged<CoreFoundation.CGRect, CoreGraphics.CGWindowListOption, uint, CoreGraphics.CGWindowImageOption, void*>) ObjCRuntime.Export(ref Cache_CGWindowListCreateImage.Value, Native.Library, "CGWindowListCreateImage"))(arg_screenBounds, arg_listOption, arg_windowID, arg_imageOption);
-    private static class Cache_CGWindowListCreateImageFromArray { internal static nint Value; }
-    public static void* CGWindowListCreateImageFromArray(CoreFoundation.CGRect arg_screenBounds, void* arg_windowArray, CoreGraphics.CGWindowImageOption arg_imageOption) =>
-        ((delegate* unmanaged<CoreFoundation.CGRect, void*, CoreGraphics.CGWindowImageOption, void*>) ObjCRuntime.Export(ref Cache_CGWindowListCreateImageFromArray.Value, Native.Library, "CGWindowListCreateImageFromArray"))(arg_screenBounds, arg_windowArray, arg_imageOption);
     private static class Cache_CGPreflightScreenCaptureAccess { internal static nint Value; }
     public static bool CGPreflightScreenCaptureAccess() =>
         ((delegate* unmanaged<bool>) ObjCRuntime.Export(ref Cache_CGPreflightScreenCaptureAccess.Value, Native.Library, "CGPreflightScreenCaptureAccess"))();
@@ -2488,12 +2482,6 @@ public static unsafe partial class CoreGraphics
     private static class Cache_CGShieldingWindowLevel { internal static nint Value; }
     public static int CGShieldingWindowLevel() =>
         ((delegate* unmanaged<int>) ObjCRuntime.Export(ref Cache_CGShieldingWindowLevel.Value, Native.Library, "CGShieldingWindowLevel"))();
-    private static class Cache_CGDisplayCreateImage { internal static nint Value; }
-    public static void* CGDisplayCreateImage(uint arg_displayID) =>
-        ((delegate* unmanaged<uint, void*>) ObjCRuntime.Export(ref Cache_CGDisplayCreateImage.Value, Native.Library, "CGDisplayCreateImage"))(arg_displayID);
-    private static class Cache_CGDisplayCreateImageForRect { internal static nint Value; }
-    public static void* CGDisplayCreateImageForRect(uint arg_display, CoreFoundation.CGRect arg_rect) =>
-        ((delegate* unmanaged<uint, CoreFoundation.CGRect, void*>) ObjCRuntime.Export(ref Cache_CGDisplayCreateImageForRect.Value, Native.Library, "CGDisplayCreateImageForRect"))(arg_display, arg_rect);
     private static class Cache_CGDisplayHideCursor { internal static nint Value; }
     public static CoreGraphics.CGError CGDisplayHideCursor(uint arg_display) =>
         ((delegate* unmanaged<uint, CoreGraphics.CGError>) ObjCRuntime.Export(ref Cache_CGDisplayHideCursor.Value, Native.Library, "CGDisplayHideCursor"))(arg_display);
@@ -2635,39 +2623,6 @@ public static unsafe partial class CoreGraphics
     private static class Cache_CGDisplayFadeOperationInProgress { internal static nint Value; }
     public static int CGDisplayFadeOperationInProgress() =>
         ((delegate* unmanaged<int>) ObjCRuntime.Export(ref Cache_CGDisplayFadeOperationInProgress.Value, Native.Library, "CGDisplayFadeOperationInProgress"))();
-    private static class Cache_CGDisplayStreamUpdateGetTypeID { internal static nint Value; }
-    public static ulong CGDisplayStreamUpdateGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_CGDisplayStreamUpdateGetTypeID.Value, Native.Library, "CGDisplayStreamUpdateGetTypeID"))();
-    private static class Cache_CGDisplayStreamUpdateGetRects { internal static nint Value; }
-    public static CoreFoundation.CGRect* CGDisplayStreamUpdateGetRects(void* arg_updateRef, CoreGraphics.CGDisplayStreamUpdateRectType arg_rectType, nuint* arg_rectCount) =>
-        ((delegate* unmanaged<void*, CoreGraphics.CGDisplayStreamUpdateRectType, nuint*, CoreFoundation.CGRect*>) ObjCRuntime.Export(ref Cache_CGDisplayStreamUpdateGetRects.Value, Native.Library, "CGDisplayStreamUpdateGetRects"))(arg_updateRef, arg_rectType, arg_rectCount);
-    private static class Cache_CGDisplayStreamUpdateCreateMergedUpdate { internal static nint Value; }
-    public static void* CGDisplayStreamUpdateCreateMergedUpdate(void* arg_firstUpdate, void* arg_secondUpdate) =>
-        ((delegate* unmanaged<void*, void*, void*>) ObjCRuntime.Export(ref Cache_CGDisplayStreamUpdateCreateMergedUpdate.Value, Native.Library, "CGDisplayStreamUpdateCreateMergedUpdate"))(arg_firstUpdate, arg_secondUpdate);
-    private static class Cache_CGDisplayStreamUpdateGetMovedRectsDelta { internal static nint Value; }
-    public static void CGDisplayStreamUpdateGetMovedRectsDelta(void* arg_updateRef, double* arg_dx, double* arg_dy) =>
-        ((delegate* unmanaged<void*, double*, double*, void>) ObjCRuntime.Export(ref Cache_CGDisplayStreamUpdateGetMovedRectsDelta.Value, Native.Library, "CGDisplayStreamUpdateGetMovedRectsDelta"))(arg_updateRef, arg_dx, arg_dy);
-    private static class Cache_CGDisplayStreamUpdateGetDropCount { internal static nint Value; }
-    public static nuint CGDisplayStreamUpdateGetDropCount(void* arg_updateRef) =>
-        ((delegate* unmanaged<void*, nuint>) ObjCRuntime.Export(ref Cache_CGDisplayStreamUpdateGetDropCount.Value, Native.Library, "CGDisplayStreamUpdateGetDropCount"))(arg_updateRef);
-    private static class Cache_CGDisplayStreamGetTypeID { internal static nint Value; }
-    public static ulong CGDisplayStreamGetTypeID() =>
-        ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_CGDisplayStreamGetTypeID.Value, Native.Library, "CGDisplayStreamGetTypeID"))();
-    private static class Cache_CGDisplayStreamCreate { internal static nint Value; }
-    public static void* CGDisplayStreamCreate(uint arg_display, nuint arg_outputWidth, nuint arg_outputHeight, int arg_pixelFormat, void* arg_properties, nint arg_handler) =>
-        ((delegate* unmanaged<uint, nuint, nuint, int, void*, nint, void*>) ObjCRuntime.Export(ref Cache_CGDisplayStreamCreate.Value, Native.Library, "CGDisplayStreamCreate"))(arg_display, arg_outputWidth, arg_outputHeight, arg_pixelFormat, arg_properties, arg_handler);
-    private static class Cache_CGDisplayStreamCreateWithDispatchQueue { internal static nint Value; }
-    public static void* CGDisplayStreamCreateWithDispatchQueue(uint arg_display, nuint arg_outputWidth, nuint arg_outputHeight, int arg_pixelFormat, void* arg_properties, ObjCRuntime.NSObject arg_queue, nint arg_handler) =>
-        ((delegate* unmanaged<uint, nuint, nuint, int, void*, ObjCRuntime.NSObject, nint, void*>) ObjCRuntime.Export(ref Cache_CGDisplayStreamCreateWithDispatchQueue.Value, Native.Library, "CGDisplayStreamCreateWithDispatchQueue"))(arg_display, arg_outputWidth, arg_outputHeight, arg_pixelFormat, arg_properties, arg_queue, arg_handler);
-    private static class Cache_CGDisplayStreamStart { internal static nint Value; }
-    public static CoreGraphics.CGError CGDisplayStreamStart(void* arg_displayStream) =>
-        ((delegate* unmanaged<void*, CoreGraphics.CGError>) ObjCRuntime.Export(ref Cache_CGDisplayStreamStart.Value, Native.Library, "CGDisplayStreamStart"))(arg_displayStream);
-    private static class Cache_CGDisplayStreamStop { internal static nint Value; }
-    public static CoreGraphics.CGError CGDisplayStreamStop(void* arg_displayStream) =>
-        ((delegate* unmanaged<void*, CoreGraphics.CGError>) ObjCRuntime.Export(ref Cache_CGDisplayStreamStop.Value, Native.Library, "CGDisplayStreamStop"))(arg_displayStream);
-    private static class Cache_CGDisplayStreamGetRunLoopSource { internal static nint Value; }
-    public static void* CGDisplayStreamGetRunLoopSource(void* arg_displayStream) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CGDisplayStreamGetRunLoopSource.Value, Native.Library, "CGDisplayStreamGetRunLoopSource"))(arg_displayStream);
     private static class Cache_CGRegisterScreenRefreshCallback { internal static nint Value; }
     public static CoreGraphics.CGError CGRegisterScreenRefreshCallback(void* arg_callback, void* arg_userInfo) =>
         ((delegate* unmanaged<void*, void*, CoreGraphics.CGError>) ObjCRuntime.Export(ref Cache_CGRegisterScreenRefreshCallback.Value, Native.Library, "CGRegisterScreenRefreshCallback"))(arg_callback, arg_userInfo);
@@ -3152,22 +3107,6 @@ public static unsafe partial class CoreGraphics
     public static void* kCGWindowBackingLocationVideoMemory => *(void**)ObjCRuntime.Export(ref Cache_kCGWindowBackingLocationVideoMemory.Value, Native.Library, "kCGWindowBackingLocationVideoMemory");
     private static class Cache_kCGDisplayShowDuplicateLowResolutionModes { internal static nint Value; }
     public static void* kCGDisplayShowDuplicateLowResolutionModes => *(void**)ObjCRuntime.Export(ref Cache_kCGDisplayShowDuplicateLowResolutionModes.Value, Native.Library, "kCGDisplayShowDuplicateLowResolutionModes");
-    private static class Cache_kCGDisplayStreamSourceRect { internal static nint Value; }
-    public static void* kCGDisplayStreamSourceRect => *(void**)ObjCRuntime.Export(ref Cache_kCGDisplayStreamSourceRect.Value, Native.Library, "kCGDisplayStreamSourceRect");
-    private static class Cache_kCGDisplayStreamDestinationRect { internal static nint Value; }
-    public static void* kCGDisplayStreamDestinationRect => *(void**)ObjCRuntime.Export(ref Cache_kCGDisplayStreamDestinationRect.Value, Native.Library, "kCGDisplayStreamDestinationRect");
-    private static class Cache_kCGDisplayStreamPreserveAspectRatio { internal static nint Value; }
-    public static void* kCGDisplayStreamPreserveAspectRatio => *(void**)ObjCRuntime.Export(ref Cache_kCGDisplayStreamPreserveAspectRatio.Value, Native.Library, "kCGDisplayStreamPreserveAspectRatio");
-    private static class Cache_kCGDisplayStreamColorSpace { internal static nint Value; }
-    public static void* kCGDisplayStreamColorSpace => *(void**)ObjCRuntime.Export(ref Cache_kCGDisplayStreamColorSpace.Value, Native.Library, "kCGDisplayStreamColorSpace");
-    private static class Cache_kCGDisplayStreamMinimumFrameTime { internal static nint Value; }
-    public static void* kCGDisplayStreamMinimumFrameTime => *(void**)ObjCRuntime.Export(ref Cache_kCGDisplayStreamMinimumFrameTime.Value, Native.Library, "kCGDisplayStreamMinimumFrameTime");
-    private static class Cache_kCGDisplayStreamShowCursor { internal static nint Value; }
-    public static void* kCGDisplayStreamShowCursor => *(void**)ObjCRuntime.Export(ref Cache_kCGDisplayStreamShowCursor.Value, Native.Library, "kCGDisplayStreamShowCursor");
-    private static class Cache_kCGDisplayStreamQueueDepth { internal static nint Value; }
-    public static void* kCGDisplayStreamQueueDepth => *(void**)ObjCRuntime.Export(ref Cache_kCGDisplayStreamQueueDepth.Value, Native.Library, "kCGDisplayStreamQueueDepth");
-    private static class Cache_kCGDisplayStreamYCbCrMatrix { internal static nint Value; }
-    public static void* kCGDisplayStreamYCbCrMatrix => *(void**)ObjCRuntime.Export(ref Cache_kCGDisplayStreamYCbCrMatrix.Value, Native.Library, "kCGDisplayStreamYCbCrMatrix");
     private static class Cache_kCGDisplayStreamYCbCrMatrix_ITU_R_709_2 { internal static nint Value; }
     public static void* kCGDisplayStreamYCbCrMatrix_ITU_R_709_2 => *(void**)ObjCRuntime.Export(ref Cache_kCGDisplayStreamYCbCrMatrix_ITU_R_709_2.Value, Native.Library, "kCGDisplayStreamYCbCrMatrix_ITU_R_709_2");
     private static class Cache_kCGDisplayStreamYCbCrMatrix_ITU_R_601_4 { internal static nint Value; }

@@ -13,12 +13,6 @@ public static unsafe partial class LocalAuthenticationEmbeddedUI
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "LAAuthenticationView"u8);
         public AppKit.NSView AsNSView => new(Handle);
-        private static class Cache_InitWithFrame { internal static nint Value; }
-        public LAAuthenticationView InitWithFrame(CoreFoundation.CGRect arg_frameRect) =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGRect, LAAuthenticationView>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithFrame.Value, Native.Library, "initWithFrame:"u8), arg_frameRect);
-        private static class Cache_InitWithCoder { internal static nint Value; }
-        public LAAuthenticationView InitWithCoder(Foundation.NSCoder arg_coder) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSCoder, LAAuthenticationView>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCoder.Value, Native.Library, "initWithCoder:"u8), arg_coder);
         private static class Cache_InitWithContext { internal static nint Value; }
         public LAAuthenticationView InitWithContext(LocalAuthentication.LAContext arg_context) =>
             ((delegate* unmanaged<nint, nint, LocalAuthentication.LAContext, LAAuthenticationView>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithContext.Value, Native.Library, "initWithContext:"u8), arg_context);

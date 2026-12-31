@@ -97,6 +97,8 @@ public static unsafe partial class MultipeerConnectivity
         public void SessionDidFinishReceivingResourceWithNameFromPeerAtURLWithError(MultipeerConnectivity.MCSession arg_session, Foundation.NSString arg_resourceName, MultipeerConnectivity.MCPeerID arg_peerID, Foundation.NSURL arg_localURL, Foundation.NSError arg_error) =>
             ((delegate* unmanaged<nint, nint, MultipeerConnectivity.MCSession, Foundation.NSString, MultipeerConnectivity.MCPeerID, Foundation.NSURL, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SessionDidFinishReceivingResourceWithNameFromPeerAtURLWithError.Value, Native.Library, "session:didFinishReceivingResourceWithName:fromPeer:atURL:withError:"u8), arg_session, arg_resourceName, arg_peerID, arg_localURL, arg_error);
         private static class Cache_SessionDidReceiveCertificateFromPeerCertificateHandler { internal static nint Value; }
+        public bool CanInvoke_SessionDidReceiveCertificateFromPeerCertificateHandler() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SessionDidReceiveCertificateFromPeerCertificateHandler.Value, Native.Library, "session:didReceiveCertificate:fromPeer:certificateHandler:"u8)));
         public void SessionDidReceiveCertificateFromPeerCertificateHandler(MultipeerConnectivity.MCSession arg_session, Foundation.NSArray arg_certificate, MultipeerConnectivity.MCPeerID arg_peerID, nint arg_certificateHandler) =>
             ((delegate* unmanaged<nint, nint, MultipeerConnectivity.MCSession, Foundation.NSArray, MultipeerConnectivity.MCPeerID, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SessionDidReceiveCertificateFromPeerCertificateHandler.Value, Native.Library, "session:didReceiveCertificate:fromPeer:certificateHandler:"u8), arg_session, arg_certificate, arg_peerID, arg_certificateHandler);
     }
@@ -142,6 +144,8 @@ public static unsafe partial class MultipeerConnectivity
         public void AdvertiserDidReceiveInvitationFromPeerWithContextInvitationHandler(MultipeerConnectivity.MCNearbyServiceAdvertiser arg_advertiser, MultipeerConnectivity.MCPeerID arg_peerID, Foundation.NSData arg_context, nint arg_invitationHandler) =>
             ((delegate* unmanaged<nint, nint, MultipeerConnectivity.MCNearbyServiceAdvertiser, MultipeerConnectivity.MCPeerID, Foundation.NSData, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AdvertiserDidReceiveInvitationFromPeerWithContextInvitationHandler.Value, Native.Library, "advertiser:didReceiveInvitationFromPeer:withContext:invitationHandler:"u8), arg_advertiser, arg_peerID, arg_context, arg_invitationHandler);
         private static class Cache_AdvertiserDidNotStartAdvertisingPeer { internal static nint Value; }
+        public bool CanInvoke_AdvertiserDidNotStartAdvertisingPeer() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_AdvertiserDidNotStartAdvertisingPeer.Value, Native.Library, "advertiser:didNotStartAdvertisingPeer:"u8)));
         public void AdvertiserDidNotStartAdvertisingPeer(MultipeerConnectivity.MCNearbyServiceAdvertiser arg_advertiser, Foundation.NSError arg_error) =>
             ((delegate* unmanaged<nint, nint, MultipeerConnectivity.MCNearbyServiceAdvertiser, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AdvertiserDidNotStartAdvertisingPeer.Value, Native.Library, "advertiser:didNotStartAdvertisingPeer:"u8), arg_advertiser, arg_error);
     }
@@ -190,6 +194,8 @@ public static unsafe partial class MultipeerConnectivity
         public void BrowserLostPeer(MultipeerConnectivity.MCNearbyServiceBrowser arg_browser, MultipeerConnectivity.MCPeerID arg_peerID) =>
             ((delegate* unmanaged<nint, nint, MultipeerConnectivity.MCNearbyServiceBrowser, MultipeerConnectivity.MCPeerID, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BrowserLostPeer.Value, Native.Library, "browser:lostPeer:"u8), arg_browser, arg_peerID);
         private static class Cache_BrowserDidNotStartBrowsingForPeers { internal static nint Value; }
+        public bool CanInvoke_BrowserDidNotStartBrowsingForPeers() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_BrowserDidNotStartBrowsingForPeers.Value, Native.Library, "browser:didNotStartBrowsingForPeers:"u8)));
         public void BrowserDidNotStartBrowsingForPeers(MultipeerConnectivity.MCNearbyServiceBrowser arg_browser, Foundation.NSError arg_error) =>
             ((delegate* unmanaged<nint, nint, MultipeerConnectivity.MCNearbyServiceBrowser, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BrowserDidNotStartBrowsingForPeers.Value, Native.Library, "browser:didNotStartBrowsingForPeers:"u8), arg_browser, arg_error);
     }
@@ -232,9 +238,13 @@ public static unsafe partial class MultipeerConnectivity
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MCAdvertiserAssistantDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_AdvertiserAssistantWillPresentInvitation { internal static nint Value; }
+        public bool CanInvoke_AdvertiserAssistantWillPresentInvitation() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_AdvertiserAssistantWillPresentInvitation.Value, Native.Library, "advertiserAssistantWillPresentInvitation:"u8)));
         public void AdvertiserAssistantWillPresentInvitation(MultipeerConnectivity.MCAdvertiserAssistant arg_advertiserAssistant) =>
             ((delegate* unmanaged<nint, nint, MultipeerConnectivity.MCAdvertiserAssistant, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AdvertiserAssistantWillPresentInvitation.Value, Native.Library, "advertiserAssistantWillPresentInvitation:"u8), arg_advertiserAssistant);
         private static class Cache_AdvertiserAssistantDidDismissInvitation { internal static nint Value; }
+        public bool CanInvoke_AdvertiserAssistantDidDismissInvitation() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_AdvertiserAssistantDidDismissInvitation.Value, Native.Library, "advertiserAssistantDidDismissInvitation:"u8)));
         public void AdvertiserAssistantDidDismissInvitation(MultipeerConnectivity.MCAdvertiserAssistant arg_advertiserAssistant) =>
             ((delegate* unmanaged<nint, nint, MultipeerConnectivity.MCAdvertiserAssistant, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AdvertiserAssistantDidDismissInvitation.Value, Native.Library, "advertiserAssistantDidDismissInvitation:"u8), arg_advertiserAssistant);
     }
@@ -290,6 +300,8 @@ public static unsafe partial class MultipeerConnectivity
         public void BrowserViewControllerWasCancelled(MultipeerConnectivity.MCBrowserViewController arg_browserViewController) =>
             ((delegate* unmanaged<nint, nint, MultipeerConnectivity.MCBrowserViewController, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BrowserViewControllerWasCancelled.Value, Native.Library, "browserViewControllerWasCancelled:"u8), arg_browserViewController);
         private static class Cache_BrowserViewControllerShouldPresentNearbyPeerWithDiscoveryInfo { internal static nint Value; }
+        public bool CanInvoke_BrowserViewControllerShouldPresentNearbyPeerWithDiscoveryInfo() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_BrowserViewControllerShouldPresentNearbyPeerWithDiscoveryInfo.Value, Native.Library, "browserViewController:shouldPresentNearbyPeer:withDiscoveryInfo:"u8)));
         public bool BrowserViewControllerShouldPresentNearbyPeerWithDiscoveryInfo(MultipeerConnectivity.MCBrowserViewController arg_browserViewController, MultipeerConnectivity.MCPeerID arg_peerID, Foundation.NSDictionary arg_info) =>
             ((delegate* unmanaged<nint, nint, MultipeerConnectivity.MCBrowserViewController, MultipeerConnectivity.MCPeerID, Foundation.NSDictionary, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BrowserViewControllerShouldPresentNearbyPeerWithDiscoveryInfo.Value, Native.Library, "browserViewController:shouldPresentNearbyPeer:withDiscoveryInfo:"u8), arg_browserViewController, arg_peerID, arg_info);
     }

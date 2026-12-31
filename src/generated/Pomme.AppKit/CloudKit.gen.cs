@@ -15,12 +15,6 @@ public static unsafe partial class CloudKit
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public CKShareMetadata Init() =>
-            ((delegate* unmanaged<nint, nint, CKShareMetadata>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static CKShareMetadata New() =>
-            ((delegate* unmanaged<nint, nint, CKShareMetadata>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_ContainerIdentifier { internal static nint Value; }
         public Foundation.NSString ContainerIdentifier() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ContainerIdentifier.Value, Native.Library, "containerIdentifier"u8));
@@ -45,9 +39,6 @@ public static unsafe partial class CloudKit
         private static class Cache_RootRecord { internal static nint Value; }
         public CloudKit.CKRecord RootRecord() =>
             ((delegate* unmanaged<nint, nint, CloudKit.CKRecord>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RootRecord.Value, Native.Library, "rootRecord"u8));
-        private static class Cache_ParticipantType { internal static nint Value; }
-        public CloudKit.CKShareParticipantType ParticipantType() =>
-            ((delegate* unmanaged<nint, nint, CloudKit.CKShareParticipantType>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ParticipantType.Value, Native.Library, "participantType"u8));
         private static class Cache_RootRecordID { internal static nint Value; }
         public CloudKit.CKRecordID RootRecordID() =>
             ((delegate* unmanaged<nint, nint, CloudKit.CKRecordID>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RootRecordID.Value, Native.Library, "rootRecordID"u8));
@@ -82,21 +73,6 @@ public static unsafe partial class CloudKit
         private static class Cache_OneTimeURLForParticipantID { internal static nint Value; }
         public Foundation.NSURL OneTimeURLForParticipantID(Foundation.NSString arg_participantID) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSURL>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_OneTimeURLForParticipantID.Value, Native.Library, "oneTimeURLForParticipantID:"u8), arg_participantID);
-        private static class Cache_Init { internal static nint Value; }
-        public CKShare Init() =>
-            ((delegate* unmanaged<nint, nint, CKShare>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static CKShare New() =>
-            ((delegate* unmanaged<nint, nint, CKShare>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_InitWithRecordType { internal static nint Value; }
-        public CKShare InitWithRecordType(Foundation.NSString arg_recordType) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, CKShare>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithRecordType.Value, Native.Library, "initWithRecordType:"u8), arg_recordType);
-        private static class Cache_InitWithRecordTypeRecordID { internal static nint Value; }
-        public CKShare InitWithRecordTypeRecordID(Foundation.NSString arg_recordType, CloudKit.CKRecordID arg_recordID) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, CloudKit.CKRecordID, CKShare>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithRecordTypeRecordID.Value, Native.Library, "initWithRecordType:recordID:"u8), arg_recordType, arg_recordID);
-        private static class Cache_InitWithRecordTypeZoneID { internal static nint Value; }
-        public CKShare InitWithRecordTypeZoneID(Foundation.NSString arg_recordType, CloudKit.CKRecordZoneID arg_zoneID) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, CloudKit.CKRecordZoneID, CKShare>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithRecordTypeZoneID.Value, Native.Library, "initWithRecordType:zoneID:"u8), arg_recordType, arg_zoneID);
         private static class Cache_DenyRequesters { internal static nint Value; }
         public void DenyRequesters(Foundation.NSArray arg_requesters) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DenyRequesters.Value, Native.Library, "denyRequesters:"u8), arg_requesters);
@@ -147,12 +123,6 @@ public static unsafe partial class CloudKit
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public CloudKit.CKRecordKeyValueSettingProtocol AsCKRecordKeyValueSettingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public CKRecord Init() =>
-            ((delegate* unmanaged<nint, nint, CKRecord>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static CKRecord New() =>
-            ((delegate* unmanaged<nint, nint, CKRecord>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_InitWithRecordType { internal static nint Value; }
         public CKRecord InitWithRecordType(Foundation.NSString arg_recordType) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, CKRecord>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithRecordType.Value, Native.Library, "initWithRecordType:"u8), arg_recordType);
@@ -235,12 +205,6 @@ public static unsafe partial class CloudKit
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public CKRecordID Init() =>
-            ((delegate* unmanaged<nint, nint, CKRecordID>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static CKRecordID New() =>
-            ((delegate* unmanaged<nint, nint, CKRecordID>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_InitWithRecordName { internal static nint Value; }
         public CKRecordID InitWithRecordName(Foundation.NSString arg_recordName) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, CKRecordID>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithRecordName.Value, Native.Library, "initWithRecordName:"u8), arg_recordName);
@@ -263,12 +227,6 @@ public static unsafe partial class CloudKit
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public CKRecordZoneID Init() =>
-            ((delegate* unmanaged<nint, nint, CKRecordZoneID>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static CKRecordZoneID New() =>
-            ((delegate* unmanaged<nint, nint, CKRecordZoneID>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_InitWithZoneNameOwnerName { internal static nint Value; }
         public CKRecordZoneID InitWithZoneNameOwnerName(Foundation.NSString arg_zoneName, Foundation.NSString arg_ownerName) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSString, CKRecordZoneID>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithZoneNameOwnerName.Value, Native.Library, "initWithZoneName:ownerName:"u8), arg_zoneName, arg_ownerName);
@@ -296,12 +254,6 @@ public static unsafe partial class CloudKit
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public CloudKit.CKRecordValueProtocol AsCKRecordValueProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public CKReference Init() =>
-            ((delegate* unmanaged<nint, nint, CKReference>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static CKReference New() =>
-            ((delegate* unmanaged<nint, nint, CKReference>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_InitWithRecordIDAction { internal static nint Value; }
         public CKReference InitWithRecordIDAction(CloudKit.CKRecordID arg_recordID, CloudKit.CKReferenceAction arg_action) =>
             ((delegate* unmanaged<nint, nint, CloudKit.CKRecordID, CloudKit.CKReferenceAction, CKReference>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithRecordIDAction.Value, Native.Library, "initWithRecordID:action:"u8), arg_recordID, arg_action);
@@ -324,12 +276,6 @@ public static unsafe partial class CloudKit
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public CKShareParticipant Init() =>
-            ((delegate* unmanaged<nint, nint, CKShareParticipant>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static CKShareParticipant New() =>
-            ((delegate* unmanaged<nint, nint, CKShareParticipant>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_OneTimeURLParticipant { internal static nint Value; }
         public static CKShareParticipant OneTimeURLParticipant() =>
             ((delegate* unmanaged<nint, nint, CKShareParticipant>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_OneTimeURLParticipant.Value, Native.Library, "oneTimeURLParticipant"u8));
@@ -342,12 +288,6 @@ public static unsafe partial class CloudKit
         private static class Cache_SetRole { internal static nint Value; }
         public void SetRole(CloudKit.CKShareParticipantRole arg_role) =>
             ((delegate* unmanaged<nint, nint, CloudKit.CKShareParticipantRole, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetRole.Value, Native.Library, "setRole:"u8), arg_role);
-        private static class Cache_Type { internal static nint Value; }
-        public CloudKit.CKShareParticipantType Type() =>
-            ((delegate* unmanaged<nint, nint, CloudKit.CKShareParticipantType>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Type.Value, Native.Library, "type"u8));
-        private static class Cache_SetType { internal static nint Value; }
-        public void SetType(CloudKit.CKShareParticipantType arg_type) =>
-            ((delegate* unmanaged<nint, nint, CloudKit.CKShareParticipantType, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetType.Value, Native.Library, "setType:"u8), arg_type);
         private static class Cache_AcceptanceStatus { internal static nint Value; }
         public CloudKit.CKShareParticipantAcceptanceStatus AcceptanceStatus() =>
             ((delegate* unmanaged<nint, nint, CloudKit.CKShareParticipantAcceptanceStatus>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AcceptanceStatus.Value, Native.Library, "acceptanceStatus"u8));
@@ -376,12 +316,6 @@ public static unsafe partial class CloudKit
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public CKUserIdentity Init() =>
-            ((delegate* unmanaged<nint, nint, CKUserIdentity>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static CKUserIdentity New() =>
-            ((delegate* unmanaged<nint, nint, CKUserIdentity>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_UserRecordID { internal static nint Value; }
         public CloudKit.CKRecordID UserRecordID() =>
             ((delegate* unmanaged<nint, nint, CloudKit.CKRecordID>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UserRecordID.Value, Native.Library, "userRecordID"u8));
@@ -407,12 +341,6 @@ public static unsafe partial class CloudKit
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public CKUserIdentityLookupInfo Init() =>
-            ((delegate* unmanaged<nint, nint, CKUserIdentityLookupInfo>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static CKUserIdentityLookupInfo New() =>
-            ((delegate* unmanaged<nint, nint, CKUserIdentityLookupInfo>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_InitWithEmailAddress { internal static nint Value; }
         public CKUserIdentityLookupInfo InitWithEmailAddress(Foundation.NSString arg_emailAddress) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, CKUserIdentityLookupInfo>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithEmailAddress.Value, Native.Library, "initWithEmailAddress:"u8), arg_emailAddress);
@@ -450,12 +378,6 @@ public static unsafe partial class CloudKit
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static CKShareAccessRequester New() =>
-            ((delegate* unmanaged<nint, nint, CKShareAccessRequester>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public CKShareAccessRequester Init() =>
-            ((delegate* unmanaged<nint, nint, CKShareAccessRequester>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_UserIdentity { internal static nint Value; }
         public CloudKit.CKUserIdentity UserIdentity() =>
             ((delegate* unmanaged<nint, nint, CloudKit.CKUserIdentity>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UserIdentity.Value, Native.Library, "userIdentity"u8));
@@ -475,12 +397,6 @@ public static unsafe partial class CloudKit
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static CKShareBlockedIdentity New() =>
-            ((delegate* unmanaged<nint, nint, CKShareBlockedIdentity>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public CKShareBlockedIdentity Init() =>
-            ((delegate* unmanaged<nint, nint, CKShareBlockedIdentity>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_UserIdentity { internal static nint Value; }
         public CloudKit.CKUserIdentity UserIdentity() =>
             ((delegate* unmanaged<nint, nint, CloudKit.CKUserIdentity>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UserIdentity.Value, Native.Library, "userIdentity"u8));
@@ -495,12 +411,6 @@ public static unsafe partial class CloudKit
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CKContainer"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public CKContainer Init() =>
-            ((delegate* unmanaged<nint, nint, CKContainer>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static CKContainer New() =>
-            ((delegate* unmanaged<nint, nint, CKContainer>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_DefaultContainer { internal static nint Value; }
         public static CloudKit.CKContainer DefaultContainer() =>
             ((delegate* unmanaged<nint, nint, CloudKit.CKContainer>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DefaultContainer.Value, Native.Library, "defaultContainer"u8));
@@ -734,12 +644,6 @@ public static unsafe partial class CloudKit
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CKAsset"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public CloudKit.CKRecordValueProtocol AsCKRecordValueProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public CKAsset Init() =>
-            ((delegate* unmanaged<nint, nint, CKAsset>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static CKAsset New() =>
-            ((delegate* unmanaged<nint, nint, CKAsset>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_InitWithFileURL { internal static nint Value; }
         public CKAsset InitWithFileURL(Foundation.NSURL arg_fileURL) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSURL, CKAsset>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithFileURL.Value, Native.Library, "initWithFileURL:"u8), arg_fileURL);
@@ -781,12 +685,6 @@ public static unsafe partial class CloudKit
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public CKSubscription Init() =>
-            ((delegate* unmanaged<nint, nint, CKSubscription>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static CKSubscription New() =>
-            ((delegate* unmanaged<nint, nint, CKSubscription>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_SubscriptionID { internal static nint Value; }
         public Foundation.NSString SubscriptionID() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SubscriptionID.Value, Native.Library, "subscriptionID"u8));
@@ -1015,12 +913,6 @@ public static unsafe partial class CloudKit
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CKDatabase"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public CKDatabase Init() =>
-            ((delegate* unmanaged<nint, nint, CKDatabase>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static CKDatabase New() =>
-            ((delegate* unmanaged<nint, nint, CKDatabase>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_AddOperation { internal static nint Value; }
         public void AddOperation(CloudKit.CKDatabaseOperation arg_operation) =>
             ((delegate* unmanaged<nint, nint, CloudKit.CKDatabaseOperation, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AddOperation.Value, Native.Library, "addOperation:"u8), arg_operation);
@@ -1087,12 +979,6 @@ public static unsafe partial class CloudKit
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public CKQuery Init() =>
-            ((delegate* unmanaged<nint, nint, CKQuery>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static CKQuery New() =>
-            ((delegate* unmanaged<nint, nint, CKQuery>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_InitWithCoder { internal static nint Value; }
         public CKQuery InitWithCoder(Foundation.NSCoder arg_aDecoder) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSCoder, CKQuery>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCoder.Value, Native.Library, "initWithCoder:"u8), arg_aDecoder);
@@ -1124,12 +1010,6 @@ public static unsafe partial class CloudKit
         private static class Cache_DefaultRecordZone { internal static nint Value; }
         public static CloudKit.CKRecordZone DefaultRecordZone() =>
             ((delegate* unmanaged<nint, nint, CloudKit.CKRecordZone>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DefaultRecordZone.Value, Native.Library, "defaultRecordZone"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public CKRecordZone Init() =>
-            ((delegate* unmanaged<nint, nint, CKRecordZone>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static CKRecordZone New() =>
-            ((delegate* unmanaged<nint, nint, CKRecordZone>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_InitWithZoneName { internal static nint Value; }
         public CKRecordZone InitWithZoneName(Foundation.NSString arg_zoneName) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, CKRecordZone>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithZoneName.Value, Native.Library, "initWithZoneName:"u8), arg_zoneName);
@@ -1160,12 +1040,6 @@ public static unsafe partial class CloudKit
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CKLocationSortDescriptor"u8);
         public Foundation.NSSortDescriptor AsNSSortDescriptor => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public CKLocationSortDescriptor Init() =>
-            ((delegate* unmanaged<nint, nint, CKLocationSortDescriptor>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static CKLocationSortDescriptor New() =>
-            ((delegate* unmanaged<nint, nint, CKLocationSortDescriptor>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_InitWithKeyRelativeLocation { internal static nint Value; }
         public CKLocationSortDescriptor InitWithKeyRelativeLocation(Foundation.NSString arg_key, _LocationEssentials.CLLocation arg_relativeLocation) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, _LocationEssentials.CLLocation, CKLocationSortDescriptor>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithKeyRelativeLocation.Value, Native.Library, "initWithKey:relativeLocation:"u8), arg_key, arg_relativeLocation);
@@ -1193,12 +1067,6 @@ public static unsafe partial class CloudKit
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CKNotification"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public CKNotification Init() =>
-            ((delegate* unmanaged<nint, nint, CKNotification>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static CKNotification New() =>
-            ((delegate* unmanaged<nint, nint, CKNotification>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_NotificationFromRemoteNotificationDictionary { internal static nint Value; }
         public static CKNotification NotificationFromRemoteNotificationDictionary(Foundation.NSDictionary arg_notificationDictionary) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSDictionary, CKNotification>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_NotificationFromRemoteNotificationDictionary.Value, Native.Library, "notificationFromRemoteNotificationDictionary:"u8), arg_notificationDictionary);
@@ -1317,12 +1185,6 @@ public static unsafe partial class CloudKit
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public CKServerChangeToken Init() =>
-            ((delegate* unmanaged<nint, nint, CKServerChangeToken>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static CKServerChangeToken New() =>
-            ((delegate* unmanaged<nint, nint, CKServerChangeToken>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
     }
     public readonly partial struct CKAcceptSharesOperation(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -2091,12 +1953,6 @@ public static unsafe partial class CloudKit
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public CKQueryCursor Init() =>
-            ((delegate* unmanaged<nint, nint, CKQueryCursor>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static CKQueryCursor New() =>
-            ((delegate* unmanaged<nint, nint, CKQueryCursor>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
     }
     public readonly partial struct CKQueryOperation(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -2242,12 +2098,6 @@ public static unsafe partial class CloudKit
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CKSystemSharingUIObserver"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public CKSystemSharingUIObserver Init() =>
-            ((delegate* unmanaged<nint, nint, CKSystemSharingUIObserver>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static CKSystemSharingUIObserver New() =>
-            ((delegate* unmanaged<nint, nint, CKSystemSharingUIObserver>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_InitWithContainer { internal static nint Value; }
         public CKSystemSharingUIObserver InitWithContainer(CloudKit.CKContainer arg_container) =>
             ((delegate* unmanaged<nint, nint, CloudKit.CKContainer, CKSystemSharingUIObserver>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithContainer.Value, Native.Library, "initWithContainer:"u8), arg_container);
@@ -2271,12 +2121,6 @@ public static unsafe partial class CloudKit
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CKSyncEngineState"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public CKSyncEngineState Init() =>
-            ((delegate* unmanaged<nint, nint, CKSyncEngineState>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static CKSyncEngineState New() =>
-            ((delegate* unmanaged<nint, nint, CKSyncEngineState>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_AddPendingRecordZoneChanges { internal static nint Value; }
         public void AddPendingRecordZoneChanges(Foundation.NSArray arg_changes) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AddPendingRecordZoneChanges.Value, Native.Library, "addPendingRecordZoneChanges:"u8), arg_changes);
@@ -2315,12 +2159,6 @@ public static unsafe partial class CloudKit
         private static class Cache_InitWithRecordIDType { internal static nint Value; }
         public CKSyncEnginePendingRecordZoneChange InitWithRecordIDType(CloudKit.CKRecordID arg_recordID, CloudKit.CKSyncEnginePendingRecordZoneChangeType arg_type) =>
             ((delegate* unmanaged<nint, nint, CloudKit.CKRecordID, CloudKit.CKSyncEnginePendingRecordZoneChangeType, CKSyncEnginePendingRecordZoneChange>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithRecordIDType.Value, Native.Library, "initWithRecordID:type:"u8), arg_recordID, arg_type);
-        private static class Cache_Init { internal static nint Value; }
-        public CKSyncEnginePendingRecordZoneChange Init() =>
-            ((delegate* unmanaged<nint, nint, CKSyncEnginePendingRecordZoneChange>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static CKSyncEnginePendingRecordZoneChange New() =>
-            ((delegate* unmanaged<nint, nint, CKSyncEnginePendingRecordZoneChange>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_RecordID { internal static nint Value; }
         public CloudKit.CKRecordID RecordID() =>
             ((delegate* unmanaged<nint, nint, CloudKit.CKRecordID>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RecordID.Value, Native.Library, "recordID"u8));
@@ -2335,12 +2173,6 @@ public static unsafe partial class CloudKit
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CKSyncEnginePendingDatabaseChange"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public CKSyncEnginePendingDatabaseChange Init() =>
-            ((delegate* unmanaged<nint, nint, CKSyncEnginePendingDatabaseChange>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static CKSyncEnginePendingDatabaseChange New() =>
-            ((delegate* unmanaged<nint, nint, CKSyncEnginePendingDatabaseChange>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_ZoneID { internal static nint Value; }
         public CloudKit.CKRecordZoneID ZoneID() =>
             ((delegate* unmanaged<nint, nint, CloudKit.CKRecordZoneID>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ZoneID.Value, Native.Library, "zoneID"u8));
@@ -2356,12 +2188,6 @@ public static unsafe partial class CloudKit
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CKSyncEngineStateSerialization"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public CKSyncEngineStateSerialization Init() =>
-            ((delegate* unmanaged<nint, nint, CKSyncEngineStateSerialization>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static CKSyncEngineStateSerialization New() =>
-            ((delegate* unmanaged<nint, nint, CKSyncEngineStateSerialization>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
     }
     public readonly partial struct CKSyncEnginePendingZoneSave(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -2401,12 +2227,6 @@ public static unsafe partial class CloudKit
         private static class Cache_InitWithRecordsToSaveRecordIDsToDeleteAtomicByZone { internal static nint Value; }
         public CKSyncEngineRecordZoneChangeBatch InitWithRecordsToSaveRecordIDsToDeleteAtomicByZone(Foundation.NSArray arg_recordsToSave, Foundation.NSArray arg_recordIDsToDelete, bool arg_atomicByZone) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray, Foundation.NSArray, bool, CKSyncEngineRecordZoneChangeBatch>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithRecordsToSaveRecordIDsToDeleteAtomicByZone.Value, Native.Library, "initWithRecordsToSave:recordIDsToDelete:atomicByZone:"u8), arg_recordsToSave, arg_recordIDsToDelete, arg_atomicByZone);
-        private static class Cache_Init { internal static nint Value; }
-        public CKSyncEngineRecordZoneChangeBatch Init() =>
-            ((delegate* unmanaged<nint, nint, CKSyncEngineRecordZoneChangeBatch>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static CKSyncEngineRecordZoneChangeBatch New() =>
-            ((delegate* unmanaged<nint, nint, CKSyncEngineRecordZoneChangeBatch>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_RecordsToSave { internal static nint Value; }
         public Foundation.NSArray RecordsToSave() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RecordsToSave.Value, Native.Library, "recordsToSave"u8));
@@ -2430,12 +2250,6 @@ public static unsafe partial class CloudKit
         private static class Cache_InitWithConfiguration { internal static nint Value; }
         public CKSyncEngine InitWithConfiguration(CloudKit.CKSyncEngineConfiguration arg_configuration) =>
             ((delegate* unmanaged<nint, nint, CloudKit.CKSyncEngineConfiguration, CKSyncEngine>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithConfiguration.Value, Native.Library, "initWithConfiguration:"u8), arg_configuration);
-        private static class Cache_Init { internal static nint Value; }
-        public CKSyncEngine Init() =>
-            ((delegate* unmanaged<nint, nint, CKSyncEngine>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static CKSyncEngine New() =>
-            ((delegate* unmanaged<nint, nint, CKSyncEngine>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_FetchChangesWithCompletionHandler { internal static nint Value; }
         public void FetchChangesWithCompletionHandler(nint arg_completionHandler) =>
             ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FetchChangesWithCompletionHandler.Value, Native.Library, "fetchChangesWithCompletionHandler:"u8), arg_completionHandler);
@@ -2468,12 +2282,6 @@ public static unsafe partial class CloudKit
         private static class Cache_InitWithDatabaseStateSerializationDelegate { internal static nint Value; }
         public CKSyncEngineConfiguration InitWithDatabaseStateSerializationDelegate(CloudKit.CKDatabase arg_database, CloudKit.CKSyncEngineStateSerialization arg_stateSerialization, CloudKit.CKSyncEngineDelegateProtocol arg_delegate) =>
             ((delegate* unmanaged<nint, nint, CloudKit.CKDatabase, CloudKit.CKSyncEngineStateSerialization, CloudKit.CKSyncEngineDelegateProtocol, CKSyncEngineConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithDatabaseStateSerializationDelegate.Value, Native.Library, "initWithDatabase:stateSerialization:delegate:"u8), arg_database, arg_stateSerialization, arg_delegate);
-        private static class Cache_Init { internal static nint Value; }
-        public CKSyncEngineConfiguration Init() =>
-            ((delegate* unmanaged<nint, nint, CKSyncEngineConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static CKSyncEngineConfiguration New() =>
-            ((delegate* unmanaged<nint, nint, CKSyncEngineConfiguration>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_Database { internal static nint Value; }
         public CloudKit.CKDatabase Database() =>
             ((delegate* unmanaged<nint, nint, CloudKit.CKDatabase>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Database.Value, Native.Library, "database"u8));
@@ -2518,6 +2326,8 @@ public static unsafe partial class CloudKit
         public CloudKit.CKSyncEngineRecordZoneChangeBatch SyncEngineNextRecordZoneChangeBatchForContext(CloudKit.CKSyncEngine arg_syncEngine, CloudKit.CKSyncEngineSendChangesContext arg_context) =>
             ((delegate* unmanaged<nint, nint, CloudKit.CKSyncEngine, CloudKit.CKSyncEngineSendChangesContext, CloudKit.CKSyncEngineRecordZoneChangeBatch>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SyncEngineNextRecordZoneChangeBatchForContext.Value, Native.Library, "syncEngine:nextRecordZoneChangeBatchForContext:"u8), arg_syncEngine, arg_context);
         private static class Cache_SyncEngineNextFetchChangesOptionsForContext { internal static nint Value; }
+        public bool CanInvoke_SyncEngineNextFetchChangesOptionsForContext() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SyncEngineNextFetchChangesOptionsForContext.Value, Native.Library, "syncEngine:nextFetchChangesOptionsForContext:"u8)));
         public CloudKit.CKSyncEngineFetchChangesOptions SyncEngineNextFetchChangesOptionsForContext(CloudKit.CKSyncEngine arg_syncEngine, CloudKit.CKSyncEngineFetchChangesContext arg_context) =>
             ((delegate* unmanaged<nint, nint, CloudKit.CKSyncEngine, CloudKit.CKSyncEngineFetchChangesContext, CloudKit.CKSyncEngineFetchChangesOptions>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SyncEngineNextFetchChangesOptionsForContext.Value, Native.Library, "syncEngine:nextFetchChangesOptionsForContext:"u8), arg_syncEngine, arg_context);
     }
@@ -2528,12 +2338,6 @@ public static unsafe partial class CloudKit
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CKSyncEngineEvent"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public CKSyncEngineEvent Init() =>
-            ((delegate* unmanaged<nint, nint, CKSyncEngineEvent>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static CKSyncEngineEvent New() =>
-            ((delegate* unmanaged<nint, nint, CKSyncEngineEvent>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_Type { internal static nint Value; }
         public CloudKit.CKSyncEngineEventType Type() =>
             ((delegate* unmanaged<nint, nint, CloudKit.CKSyncEngineEventType>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Type.Value, Native.Library, "type"u8));
@@ -2620,12 +2424,6 @@ public static unsafe partial class CloudKit
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CKSyncEngineFetchChangesContext"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public CKSyncEngineFetchChangesContext Init() =>
-            ((delegate* unmanaged<nint, nint, CKSyncEngineFetchChangesContext>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static CKSyncEngineFetchChangesContext New() =>
-            ((delegate* unmanaged<nint, nint, CKSyncEngineFetchChangesContext>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_Reason { internal static nint Value; }
         public CloudKit.CKSyncEngineSyncReason Reason() =>
             ((delegate* unmanaged<nint, nint, CloudKit.CKSyncEngineSyncReason>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Reason.Value, Native.Library, "reason"u8));
@@ -2708,12 +2506,6 @@ public static unsafe partial class CloudKit
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CKSyncEngineFetchedZoneDeletion"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public CKSyncEngineFetchedZoneDeletion Init() =>
-            ((delegate* unmanaged<nint, nint, CKSyncEngineFetchedZoneDeletion>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static CKSyncEngineFetchedZoneDeletion New() =>
-            ((delegate* unmanaged<nint, nint, CKSyncEngineFetchedZoneDeletion>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_ZoneID { internal static nint Value; }
         public CloudKit.CKRecordZoneID ZoneID() =>
             ((delegate* unmanaged<nint, nint, CloudKit.CKRecordZoneID>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ZoneID.Value, Native.Library, "zoneID"u8));
@@ -2764,12 +2556,6 @@ public static unsafe partial class CloudKit
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CKSyncEngineFetchedRecordDeletion"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public CKSyncEngineFetchedRecordDeletion Init() =>
-            ((delegate* unmanaged<nint, nint, CKSyncEngineFetchedRecordDeletion>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static CKSyncEngineFetchedRecordDeletion New() =>
-            ((delegate* unmanaged<nint, nint, CKSyncEngineFetchedRecordDeletion>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_RecordID { internal static nint Value; }
         public CloudKit.CKRecordID RecordID() =>
             ((delegate* unmanaged<nint, nint, CloudKit.CKRecordID>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RecordID.Value, Native.Library, "recordID"u8));
@@ -2809,12 +2595,6 @@ public static unsafe partial class CloudKit
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CKSyncEngineSendChangesContext"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public CKSyncEngineSendChangesContext Init() =>
-            ((delegate* unmanaged<nint, nint, CKSyncEngineSendChangesContext>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static CKSyncEngineSendChangesContext New() =>
-            ((delegate* unmanaged<nint, nint, CKSyncEngineSendChangesContext>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_Reason { internal static nint Value; }
         public CloudKit.CKSyncEngineSyncReason Reason() =>
             ((delegate* unmanaged<nint, nint, CloudKit.CKSyncEngineSyncReason>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Reason.Value, Native.Library, "reason"u8));
@@ -2906,12 +2686,6 @@ public static unsafe partial class CloudKit
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CKSyncEngineFailedZoneSave"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public CKSyncEngineFailedZoneSave Init() =>
-            ((delegate* unmanaged<nint, nint, CKSyncEngineFailedZoneSave>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static CKSyncEngineFailedZoneSave New() =>
-            ((delegate* unmanaged<nint, nint, CKSyncEngineFailedZoneSave>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_RecordZone { internal static nint Value; }
         public CloudKit.CKRecordZone RecordZone() =>
             ((delegate* unmanaged<nint, nint, CloudKit.CKRecordZone>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RecordZone.Value, Native.Library, "recordZone"u8));
@@ -2946,12 +2720,6 @@ public static unsafe partial class CloudKit
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CKSyncEngineFailedRecordSave"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public CKSyncEngineFailedRecordSave Init() =>
-            ((delegate* unmanaged<nint, nint, CKSyncEngineFailedRecordSave>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static CKSyncEngineFailedRecordSave New() =>
-            ((delegate* unmanaged<nint, nint, CKSyncEngineFailedRecordSave>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_Record { internal static nint Value; }
         public CloudKit.CKRecord Record() =>
             ((delegate* unmanaged<nint, nint, CloudKit.CKRecord>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Record.Value, Native.Library, "record"u8));

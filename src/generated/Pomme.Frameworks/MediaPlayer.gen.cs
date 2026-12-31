@@ -127,12 +127,6 @@ public static unsafe partial class MediaPlayer
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPMediaItemArtwork"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static MPMediaItemArtwork New() =>
-            ((delegate* unmanaged<nint, nint, MPMediaItemArtwork>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public MPMediaItemArtwork Init() =>
-            ((delegate* unmanaged<nint, nint, MPMediaItemArtwork>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithBoundsSizeRequestHandler { internal static nint Value; }
         public MPMediaItemArtwork InitWithBoundsSizeRequestHandler(CoreFoundation.CGSize arg_boundsSize, nint arg_requestHandler) =>
             ((delegate* unmanaged<nint, nint, CoreFoundation.CGSize, nint, MPMediaItemArtwork>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithBoundsSizeRequestHandler.Value, Native.Library, "initWithBoundsSize:requestHandler:"u8), arg_boundsSize, arg_requestHandler);
@@ -157,18 +151,9 @@ public static unsafe partial class MediaPlayer
         private static class Cache_CanFilterByProperty { internal static nint Value; }
         public static bool CanFilterByProperty(Foundation.NSString arg_property) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, bool>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CanFilterByProperty.Value, Native.Library, "canFilterByProperty:"u8), arg_property);
-        private static class Cache_EnumerateValuesForPropertiesUsingBlock { internal static nint Value; }
-        public void EnumerateValuesForPropertiesUsingBlock(Foundation.NSSet arg_properties, nint arg_block) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSSet, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EnumerateValuesForPropertiesUsingBlock.Value, Native.Library, "enumerateValuesForProperties:usingBlock:"u8), arg_properties, arg_block);
-        private static class Cache_ObjectForKeyedSubscript { internal static nint Value; }
-        public ObjCRuntime.ObjCObject ObjectForKeyedSubscript(ObjCRuntime.ObjCObject arg_key) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ObjectForKeyedSubscript.Value, Native.Library, "objectForKeyedSubscript:"u8), arg_key);
         private static class Cache_ValueForProperty { internal static nint Value; }
         public ObjCRuntime.ObjCObject ValueForProperty(Foundation.NSString arg_property) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ValueForProperty.Value, Native.Library, "valueForProperty:"u8), arg_property);
-        private static class Cache_PersistentID { internal static nint Value; }
-        public ulong PersistentID() =>
-            ((delegate* unmanaged<nint, nint, ulong>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PersistentID.Value, Native.Library, "persistentID"u8));
     }
     public readonly partial struct MPMediaItem(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -294,12 +279,6 @@ public static unsafe partial class MediaPlayer
         private static class Cache_IsPreorder { internal static nint Value; }
         public bool IsPreorder() =>
             ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsPreorder.Value, Native.Library, "isPreorder"u8));
-        private static class Cache_PersistentIDPropertyForGroupingType { internal static nint Value; }
-        public static Foundation.NSString PersistentIDPropertyForGroupingType(MediaPlayer.MPMediaGrouping arg_groupingType) =>
-            ((delegate* unmanaged<nint, nint, MediaPlayer.MPMediaGrouping, Foundation.NSString>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PersistentIDPropertyForGroupingType.Value, Native.Library, "persistentIDPropertyForGroupingType:"u8), arg_groupingType);
-        private static class Cache_TitlePropertyForGroupingType { internal static nint Value; }
-        public static Foundation.NSString TitlePropertyForGroupingType(MediaPlayer.MPMediaGrouping arg_groupingType) =>
-            ((delegate* unmanaged<nint, nint, MediaPlayer.MPMediaGrouping, Foundation.NSString>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TitlePropertyForGroupingType.Value, Native.Library, "titlePropertyForGroupingType:"u8), arg_groupingType);
     }
     public readonly partial struct MPMediaItemAnimatedArtwork(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -308,12 +287,6 @@ public static unsafe partial class MediaPlayer
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPMediaItemAnimatedArtwork"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static MPMediaItemAnimatedArtwork New() =>
-            ((delegate* unmanaged<nint, nint, MPMediaItemAnimatedArtwork>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public MPMediaItemAnimatedArtwork Init() =>
-            ((delegate* unmanaged<nint, nint, MPMediaItemAnimatedArtwork>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithArtworkIDPreviewImageRequestHandlerVideoAssetFileURLRequestHandler { internal static nint Value; }
         public MPMediaItemAnimatedArtwork InitWithArtworkIDPreviewImageRequestHandlerVideoAssetFileURLRequestHandler(Foundation.NSString arg_artworkID, nint arg_previewImageRequestHandler, nint arg_videoAssetFileURLRequestHandler) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, nint, nint, MPMediaItemAnimatedArtwork>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithArtworkIDPreviewImageRequestHandlerVideoAssetFileURLRequestHandler.Value, Native.Library, "initWithArtworkID:previewImageRequestHandler:videoAssetFileURLRequestHandler:"u8), arg_artworkID, arg_previewImageRequestHandler, arg_videoAssetFileURLRequestHandler);
@@ -384,12 +357,6 @@ public static unsafe partial class MediaPlayer
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPMediaPlaylistCreationMetadata"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static MPMediaPlaylistCreationMetadata New() =>
-            ((delegate* unmanaged<nint, nint, MPMediaPlaylistCreationMetadata>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public MPMediaPlaylistCreationMetadata Init() =>
-            ((delegate* unmanaged<nint, nint, MPMediaPlaylistCreationMetadata>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithName { internal static nint Value; }
         public MPMediaPlaylistCreationMetadata InitWithName(Foundation.NSString arg_name) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, MPMediaPlaylistCreationMetadata>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithName.Value, Native.Library, "initWithName:"u8), arg_name);
@@ -416,12 +383,6 @@ public static unsafe partial class MediaPlayer
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPMediaPlaylist"u8);
         public MediaPlayer.MPMediaItemCollection AsMPMediaItemCollection => new(Handle);
-        private static class Cache_AddItemWithProductIDCompletionHandler { internal static nint Value; }
-        public void AddItemWithProductIDCompletionHandler(Foundation.NSString arg_productID, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AddItemWithProductIDCompletionHandler.Value, Native.Library, "addItemWithProductID:completionHandler:"u8), arg_productID, arg_completionHandler);
-        private static class Cache_AddMediaItemsCompletionHandler { internal static nint Value; }
-        public void AddMediaItemsCompletionHandler(Foundation.NSArray arg_mediaItems, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AddMediaItemsCompletionHandler.Value, Native.Library, "addMediaItems:completionHandler:"u8), arg_mediaItems, arg_completionHandler);
         private static class Cache_PersistentID { internal static nint Value; }
         public ulong PersistentID() =>
             ((delegate* unmanaged<nint, nint, ulong>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PersistentID.Value, Native.Library, "persistentID"u8));
@@ -611,12 +572,6 @@ public static unsafe partial class MediaPlayer
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPMusicPlayerQueueDescriptor"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static MPMusicPlayerQueueDescriptor New() =>
-            ((delegate* unmanaged<nint, nint, MPMusicPlayerQueueDescriptor>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public MPMusicPlayerQueueDescriptor Init() =>
-            ((delegate* unmanaged<nint, nint, MPMusicPlayerQueueDescriptor>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
     }
     public readonly partial struct MPMusicPlayerMediaItemQueueDescriptor(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -728,9 +683,6 @@ public static unsafe partial class MediaPlayer
         public static implicit operator ObjCRuntime.ObjCObject(MPSystemMusicPlayerControllerProtocol value) => new(value.Handle);
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MPSystemMusicPlayerController"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
-        private static class Cache_OpenToPlayQueueDescriptor { internal static nint Value; }
-        public void OpenToPlayQueueDescriptor(MediaPlayer.MPMusicPlayerQueueDescriptor arg_queueDescriptor) =>
-            ((delegate* unmanaged<nint, nint, MediaPlayer.MPMusicPlayerQueueDescriptor, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_OpenToPlayQueueDescriptor.Value, Native.Library, "openToPlayQueueDescriptor:"u8), arg_queueDescriptor);
     }
     public readonly partial struct MPMusicPlayerController(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -740,12 +692,6 @@ public static unsafe partial class MediaPlayer
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPMusicPlayerController"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public MediaPlayer.MPMediaPlaybackProtocol AsMPMediaPlaybackProtocol => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static MPMusicPlayerController New() =>
-            ((delegate* unmanaged<nint, nint, MPMusicPlayerController>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public MPMusicPlayerController Init() =>
-            ((delegate* unmanaged<nint, nint, MPMusicPlayerController>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_SetQueueWithQuery { internal static nint Value; }
         public void SetQueueWithQuery(MediaPlayer.MPMediaQuery arg_query) =>
             ((delegate* unmanaged<nint, nint, MediaPlayer.MPMediaQuery, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetQueueWithQuery.Value, Native.Library, "setQueueWithQuery:"u8), arg_query);
@@ -857,12 +803,6 @@ public static unsafe partial class MediaPlayer
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPMusicPlayerControllerQueue"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static MPMusicPlayerControllerQueue New() =>
-            ((delegate* unmanaged<nint, nint, MPMusicPlayerControllerQueue>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public MPMusicPlayerControllerQueue Init() =>
-            ((delegate* unmanaged<nint, nint, MPMusicPlayerControllerQueue>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_Items { internal static nint Value; }
         public Foundation.NSArray Items() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Items.Value, Native.Library, "items"u8));
@@ -877,12 +817,6 @@ public static unsafe partial class MediaPlayer
         private static class Cache_DefaultCenter { internal static nint Value; }
         public static MediaPlayer.MPNowPlayingInfoCenter DefaultCenter() =>
             ((delegate* unmanaged<nint, nint, MediaPlayer.MPNowPlayingInfoCenter>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DefaultCenter.Value, Native.Library, "defaultCenter"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static MPNowPlayingInfoCenter New() =>
-            ((delegate* unmanaged<nint, nint, MPNowPlayingInfoCenter>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public MPNowPlayingInfoCenter Init() =>
-            ((delegate* unmanaged<nint, nint, MPNowPlayingInfoCenter>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_NowPlayingInfo { internal static nint Value; }
         public Foundation.NSDictionary NowPlayingInfo() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NowPlayingInfo.Value, Native.Library, "nowPlayingInfo"u8));
@@ -907,21 +841,6 @@ public static unsafe partial class MediaPlayer
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPAdTimeRange"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static MPAdTimeRange New() =>
-            ((delegate* unmanaged<nint, nint, MPAdTimeRange>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public MPAdTimeRange Init() =>
-            ((delegate* unmanaged<nint, nint, MPAdTimeRange>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_InitWithTimeRange { internal static nint Value; }
-        public MPAdTimeRange InitWithTimeRange(CoreMedia.CMTimeRange arg_timeRange) =>
-            ((delegate* unmanaged<nint, nint, CoreMedia.CMTimeRange, MPAdTimeRange>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithTimeRange.Value, Native.Library, "initWithTimeRange:"u8), arg_timeRange);
-        private static class Cache_TimeRange { internal static nint Value; }
-        public CoreMedia.CMTimeRange TimeRange() =>
-            ((delegate* unmanaged<nint, nint, CoreMedia.CMTimeRange>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TimeRange.Value, Native.Library, "timeRange"u8));
-        private static class Cache_SetTimeRange { internal static nint Value; }
-        public void SetTimeRange(CoreMedia.CMTimeRange arg_timeRange) =>
-            ((delegate* unmanaged<nint, nint, CoreMedia.CMTimeRange, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetTimeRange.Value, Native.Library, "setTimeRange:"u8), arg_timeRange);
     }
     public readonly partial struct MPNowPlayingSession(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -930,51 +849,6 @@ public static unsafe partial class MediaPlayer
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPNowPlayingSession"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_InitWithPlayers { internal static nint Value; }
-        public MPNowPlayingSession InitWithPlayers(Foundation.NSArray arg_players) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, MPNowPlayingSession>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithPlayers.Value, Native.Library, "initWithPlayers:"u8), arg_players);
-        private static class Cache_New { internal static nint Value; }
-        public static MPNowPlayingSession New() =>
-            ((delegate* unmanaged<nint, nint, MPNowPlayingSession>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public MPNowPlayingSession Init() =>
-            ((delegate* unmanaged<nint, nint, MPNowPlayingSession>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_BecomeActiveIfPossibleWithCompletion { internal static nint Value; }
-        public void BecomeActiveIfPossibleWithCompletion(nint arg_completion) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BecomeActiveIfPossibleWithCompletion.Value, Native.Library, "becomeActiveIfPossibleWithCompletion:"u8), arg_completion);
-        private static class Cache_AddPlayer { internal static nint Value; }
-        public void AddPlayer(AVFoundation.AVPlayer arg_player) =>
-            ((delegate* unmanaged<nint, nint, AVFoundation.AVPlayer, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AddPlayer.Value, Native.Library, "addPlayer:"u8), arg_player);
-        private static class Cache_RemovePlayer { internal static nint Value; }
-        public void RemovePlayer(AVFoundation.AVPlayer arg_player) =>
-            ((delegate* unmanaged<nint, nint, AVFoundation.AVPlayer, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RemovePlayer.Value, Native.Library, "removePlayer:"u8), arg_player);
-        private static class Cache_Players { internal static nint Value; }
-        public Foundation.NSArray Players() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Players.Value, Native.Library, "players"u8));
-        private static class Cache_Delegate { internal static nint Value; }
-        public MediaPlayer.MPNowPlayingSessionDelegateProtocol Delegate() =>
-            ((delegate* unmanaged<nint, nint, MediaPlayer.MPNowPlayingSessionDelegateProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8));
-        private static class Cache_SetDelegate { internal static nint Value; }
-        public void SetDelegate(MediaPlayer.MPNowPlayingSessionDelegateProtocol arg_delegate) =>
-            ((delegate* unmanaged<nint, nint, MediaPlayer.MPNowPlayingSessionDelegateProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_delegate);
-        private static class Cache_AutomaticallyPublishesNowPlayingInfo { internal static nint Value; }
-        public bool AutomaticallyPublishesNowPlayingInfo() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AutomaticallyPublishesNowPlayingInfo.Value, Native.Library, "automaticallyPublishesNowPlayingInfo"u8));
-        private static class Cache_SetAutomaticallyPublishesNowPlayingInfo { internal static nint Value; }
-        public void SetAutomaticallyPublishesNowPlayingInfo(bool arg_automaticallyPublishesNowPlayingInfo) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAutomaticallyPublishesNowPlayingInfo.Value, Native.Library, "setAutomaticallyPublishesNowPlayingInfo:"u8), arg_automaticallyPublishesNowPlayingInfo);
-        private static class Cache_NowPlayingInfoCenter { internal static nint Value; }
-        public MediaPlayer.MPNowPlayingInfoCenter NowPlayingInfoCenter() =>
-            ((delegate* unmanaged<nint, nint, MediaPlayer.MPNowPlayingInfoCenter>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NowPlayingInfoCenter.Value, Native.Library, "nowPlayingInfoCenter"u8));
-        private static class Cache_RemoteCommandCenter { internal static nint Value; }
-        public MediaPlayer.MPRemoteCommandCenter RemoteCommandCenter() =>
-            ((delegate* unmanaged<nint, nint, MediaPlayer.MPRemoteCommandCenter>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RemoteCommandCenter.Value, Native.Library, "remoteCommandCenter"u8));
-        private static class Cache_CanBecomeActive { internal static nint Value; }
-        public bool CanBecomeActive() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CanBecomeActive.Value, Native.Library, "canBecomeActive"u8));
-        private static class Cache_IsActive { internal static nint Value; }
-        public bool IsActive() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsActive.Value, Native.Library, "isActive"u8));
     }
     public readonly partial struct MPNowPlayingSessionDelegateProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -982,12 +856,6 @@ public static unsafe partial class MediaPlayer
         public static implicit operator ObjCRuntime.ObjCObject(MPNowPlayingSessionDelegateProtocol value) => new(value.Handle);
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MPNowPlayingSessionDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
-        private static class Cache_NowPlayingSessionDidChangeActive { internal static nint Value; }
-        public void NowPlayingSessionDidChangeActive(MediaPlayer.MPNowPlayingSession arg_nowPlayingSession) =>
-            ((delegate* unmanaged<nint, nint, MediaPlayer.MPNowPlayingSession, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NowPlayingSessionDidChangeActive.Value, Native.Library, "nowPlayingSessionDidChangeActive:"u8), arg_nowPlayingSession);
-        private static class Cache_NowPlayingSessionDidChangeCanBecomeActive { internal static nint Value; }
-        public void NowPlayingSessionDidChangeCanBecomeActive(MediaPlayer.MPNowPlayingSession arg_nowPlayingSession) =>
-            ((delegate* unmanaged<nint, nint, MediaPlayer.MPNowPlayingSession, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NowPlayingSessionDidChangeCanBecomeActive.Value, Native.Library, "nowPlayingSessionDidChangeCanBecomeActive:"u8), arg_nowPlayingSession);
     }
     public readonly partial struct MPRemoteCommandCenter(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -999,12 +867,6 @@ public static unsafe partial class MediaPlayer
         private static class Cache_SharedCommandCenter { internal static nint Value; }
         public static MediaPlayer.MPRemoteCommandCenter SharedCommandCenter() =>
             ((delegate* unmanaged<nint, nint, MediaPlayer.MPRemoteCommandCenter>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SharedCommandCenter.Value, Native.Library, "sharedCommandCenter"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static MPRemoteCommandCenter New() =>
-            ((delegate* unmanaged<nint, nint, MPRemoteCommandCenter>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public MPRemoteCommandCenter Init() =>
-            ((delegate* unmanaged<nint, nint, MPRemoteCommandCenter>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_PauseCommand { internal static nint Value; }
         public MediaPlayer.MPRemoteCommand PauseCommand() =>
             ((delegate* unmanaged<nint, nint, MediaPlayer.MPRemoteCommand>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PauseCommand.Value, Native.Library, "pauseCommand"u8));
@@ -1073,12 +935,6 @@ public static unsafe partial class MediaPlayer
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPRemoteCommand"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static MPRemoteCommand New() =>
-            ((delegate* unmanaged<nint, nint, MPRemoteCommand>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public MPRemoteCommand Init() =>
-            ((delegate* unmanaged<nint, nint, MPRemoteCommand>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_AddTargetAction { internal static nint Value; }
         public void AddTargetAction(ObjCRuntime.ObjCObject arg_target, ObjCRuntime.ObjCSelector arg_action) =>
             ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, ObjCRuntime.ObjCSelector, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AddTargetAction.Value, Native.Library, "addTarget:action:"u8), arg_target, arg_action);
@@ -1229,14 +1085,15 @@ public static unsafe partial class MediaPlayer
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MPPlayableContentDataSource"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_BeginLoadingChildItemsAtIndexPathCompletionHandler { internal static nint Value; }
+        public bool CanInvoke_BeginLoadingChildItemsAtIndexPathCompletionHandler() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_BeginLoadingChildItemsAtIndexPathCompletionHandler.Value, Native.Library, "beginLoadingChildItemsAtIndexPath:completionHandler:"u8)));
         public void BeginLoadingChildItemsAtIndexPathCompletionHandler(Foundation.NSIndexPath arg_indexPath, nint arg_completionHandler) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSIndexPath, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BeginLoadingChildItemsAtIndexPathCompletionHandler.Value, Native.Library, "beginLoadingChildItemsAtIndexPath:completionHandler:"u8), arg_indexPath, arg_completionHandler);
         private static class Cache_ChildItemsDisplayPlaybackProgressAtIndexPath { internal static nint Value; }
+        public bool CanInvoke_ChildItemsDisplayPlaybackProgressAtIndexPath() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ChildItemsDisplayPlaybackProgressAtIndexPath.Value, Native.Library, "childItemsDisplayPlaybackProgressAtIndexPath:"u8)));
         public bool ChildItemsDisplayPlaybackProgressAtIndexPath(Foundation.NSIndexPath arg_indexPath) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSIndexPath, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ChildItemsDisplayPlaybackProgressAtIndexPath.Value, Native.Library, "childItemsDisplayPlaybackProgressAtIndexPath:"u8), arg_indexPath);
-        private static class Cache_ContentItemForIdentifierCompletionHandler { internal static nint Value; }
-        public void ContentItemForIdentifierCompletionHandler(Foundation.NSString arg_identifier, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ContentItemForIdentifierCompletionHandler.Value, Native.Library, "contentItemForIdentifier:completionHandler:"u8), arg_identifier, arg_completionHandler);
         private static class Cache_NumberOfChildItemsAtIndexPath { internal static nint Value; }
         public nint NumberOfChildItemsAtIndexPath(Foundation.NSIndexPath arg_indexPath) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSIndexPath, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NumberOfChildItemsAtIndexPath.Value, Native.Library, "numberOfChildItemsAtIndexPath:"u8), arg_indexPath);
@@ -1250,18 +1107,6 @@ public static unsafe partial class MediaPlayer
         public static implicit operator ObjCRuntime.ObjCObject(MPPlayableContentDelegateProtocol value) => new(value.Handle);
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MPPlayableContentDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
-        private static class Cache_PlayableContentManagerInitiatePlaybackOfContentItemAtIndexPathCompletionHandler { internal static nint Value; }
-        public void PlayableContentManagerInitiatePlaybackOfContentItemAtIndexPathCompletionHandler(MediaPlayer.MPPlayableContentManager arg_contentManager, Foundation.NSIndexPath arg_indexPath, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, MediaPlayer.MPPlayableContentManager, Foundation.NSIndexPath, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PlayableContentManagerInitiatePlaybackOfContentItemAtIndexPathCompletionHandler.Value, Native.Library, "playableContentManager:initiatePlaybackOfContentItemAtIndexPath:completionHandler:"u8), arg_contentManager, arg_indexPath, arg_completionHandler);
-        private static class Cache_PlayableContentManagerInitializePlaybackQueueWithCompletionHandler { internal static nint Value; }
-        public void PlayableContentManagerInitializePlaybackQueueWithCompletionHandler(MediaPlayer.MPPlayableContentManager arg_contentManager, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, MediaPlayer.MPPlayableContentManager, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PlayableContentManagerInitializePlaybackQueueWithCompletionHandler.Value, Native.Library, "playableContentManager:initializePlaybackQueueWithCompletionHandler:"u8), arg_contentManager, arg_completionHandler);
-        private static class Cache_PlayableContentManagerInitializePlaybackQueueWithContentItemsCompletionHandler { internal static nint Value; }
-        public void PlayableContentManagerInitializePlaybackQueueWithContentItemsCompletionHandler(MediaPlayer.MPPlayableContentManager arg_contentManager, Foundation.NSArray arg_contentItems, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, MediaPlayer.MPPlayableContentManager, Foundation.NSArray, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PlayableContentManagerInitializePlaybackQueueWithContentItemsCompletionHandler.Value, Native.Library, "playableContentManager:initializePlaybackQueueWithContentItems:completionHandler:"u8), arg_contentManager, arg_contentItems, arg_completionHandler);
-        private static class Cache_PlayableContentManagerDidUpdateContext { internal static nint Value; }
-        public void PlayableContentManagerDidUpdateContext(MediaPlayer.MPPlayableContentManager arg_contentManager, MediaPlayer.MPPlayableContentManagerContext arg_context) =>
-            ((delegate* unmanaged<nint, nint, MediaPlayer.MPPlayableContentManager, MediaPlayer.MPPlayableContentManagerContext, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PlayableContentManagerDidUpdateContext.Value, Native.Library, "playableContentManager:didUpdateContext:"u8), arg_contentManager, arg_context);
     }
     public readonly partial struct MPPlayableContentManager(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1594,12 +1439,6 @@ public static unsafe partial class MediaPlayer
         public static implicit operator ObjCRuntime.ObjCObject(NSUserActivityCategory value) => new(value.Handle);
         public static ObjCRuntime.ObjCClass ClassStatic => Foundation.NSUserActivity.ClassStatic;
         public Foundation.NSUserActivity Receiver => new(Handle);
-        private static class Cache_ExternalMediaContentIdentifier { internal static nint Value; }
-        public Foundation.NSString ExternalMediaContentIdentifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ExternalMediaContentIdentifier.Value, Native.Library, "externalMediaContentIdentifier"u8));
-        private static class Cache_SetExternalMediaContentIdentifier { internal static nint Value; }
-        public void SetExternalMediaContentIdentifier(Foundation.NSString arg_externalMediaContentIdentifier) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetExternalMediaContentIdentifier.Value, Native.Library, "setExternalMediaContentIdentifier:"u8), arg_externalMediaContentIdentifier);
     }
     public static AVPlayerItemCategory AsMediaPlayer(this AVFoundation.AVPlayerItem value) => new(value.Handle);
     public readonly partial struct AVPlayerItemCategory(nint handle) : ObjCRuntime.IObjCObject
@@ -1608,22 +1447,7 @@ public static unsafe partial class MediaPlayer
         public static implicit operator ObjCRuntime.ObjCObject(AVPlayerItemCategory value) => new(value.Handle);
         public static ObjCRuntime.ObjCClass ClassStatic => AVFoundation.AVPlayerItem.ClassStatic;
         public AVFoundation.AVPlayerItem Receiver => new(Handle);
-        private static class Cache_NowPlayingInfo { internal static nint Value; }
-        public Foundation.NSDictionary NowPlayingInfo() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NowPlayingInfo.Value, Native.Library, "nowPlayingInfo"u8));
-        private static class Cache_SetNowPlayingInfo { internal static nint Value; }
-        public void SetNowPlayingInfo(Foundation.NSDictionary arg_nowPlayingInfo) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetNowPlayingInfo.Value, Native.Library, "setNowPlayingInfo:"u8), arg_nowPlayingInfo);
     }
-    private static class Cache_MPVolumeSettingsAlertShow { internal static nint Value; }
-    public static void MPVolumeSettingsAlertShow() =>
-        ((delegate* unmanaged<void>) ObjCRuntime.Export(ref Cache_MPVolumeSettingsAlertShow.Value, Native.Library, "MPVolumeSettingsAlertShow"))();
-    private static class Cache_MPVolumeSettingsAlertHide { internal static nint Value; }
-    public static void MPVolumeSettingsAlertHide() =>
-        ((delegate* unmanaged<void>) ObjCRuntime.Export(ref Cache_MPVolumeSettingsAlertHide.Value, Native.Library, "MPVolumeSettingsAlertHide"))();
-    private static class Cache_MPVolumeSettingsAlertIsVisible { internal static nint Value; }
-    public static bool MPVolumeSettingsAlertIsVisible() =>
-        ((delegate* unmanaged<bool>) ObjCRuntime.Export(ref Cache_MPVolumeSettingsAlertIsVisible.Value, Native.Library, "MPVolumeSettingsAlertIsVisible"))();
     private static class Cache_MPErrorDomain { internal static nint Value; }
     public static Foundation.NSString MPErrorDomain => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_MPErrorDomain.Value, Native.Library, "MPErrorDomain");
     private static class Cache_MPMediaEntityPropertyPersistentID { internal static nint Value; }
@@ -1706,8 +1530,6 @@ public static unsafe partial class MediaPlayer
     public static Foundation.NSString MPMediaItemPropertyPlaybackStoreID => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_MPMediaItemPropertyPlaybackStoreID.Value, Native.Library, "MPMediaItemPropertyPlaybackStoreID");
     private static class Cache_MPMediaItemPropertyIsPreorder { internal static nint Value; }
     public static Foundation.NSString MPMediaItemPropertyIsPreorder => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_MPMediaItemPropertyIsPreorder.Value, Native.Library, "MPMediaItemPropertyIsPreorder");
-    private static class Cache_MPMediaLibraryDidChangeNotification { internal static nint Value; }
-    public static Foundation.NSString MPMediaLibraryDidChangeNotification => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_MPMediaLibraryDidChangeNotification.Value, Native.Library, "MPMediaLibraryDidChangeNotification");
     private static class Cache_MPMediaPlaylistPropertyPersistentID { internal static nint Value; }
     public static Foundation.NSString MPMediaPlaylistPropertyPersistentID => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_MPMediaPlaylistPropertyPersistentID.Value, Native.Library, "MPMediaPlaylistPropertyPersistentID");
     private static class Cache_MPMediaPlaylistPropertyCloudGlobalID { internal static nint Value; }
@@ -1724,14 +1546,6 @@ public static unsafe partial class MediaPlayer
     public static Foundation.NSString MPMediaPlaylistPropertyAuthorDisplayName => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_MPMediaPlaylistPropertyAuthorDisplayName.Value, Native.Library, "MPMediaPlaylistPropertyAuthorDisplayName");
     private static class Cache_MPMediaPlaybackIsPreparedToPlayDidChangeNotification { internal static nint Value; }
     public static Foundation.NSString MPMediaPlaybackIsPreparedToPlayDidChangeNotification => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_MPMediaPlaybackIsPreparedToPlayDidChangeNotification.Value, Native.Library, "MPMediaPlaybackIsPreparedToPlayDidChangeNotification");
-    private static class Cache_MPMusicPlayerControllerPlaybackStateDidChangeNotification { internal static nint Value; }
-    public static Foundation.NSString MPMusicPlayerControllerPlaybackStateDidChangeNotification => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_MPMusicPlayerControllerPlaybackStateDidChangeNotification.Value, Native.Library, "MPMusicPlayerControllerPlaybackStateDidChangeNotification");
-    private static class Cache_MPMusicPlayerControllerNowPlayingItemDidChangeNotification { internal static nint Value; }
-    public static Foundation.NSString MPMusicPlayerControllerNowPlayingItemDidChangeNotification => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_MPMusicPlayerControllerNowPlayingItemDidChangeNotification.Value, Native.Library, "MPMusicPlayerControllerNowPlayingItemDidChangeNotification");
-    private static class Cache_MPMusicPlayerControllerVolumeDidChangeNotification { internal static nint Value; }
-    public static Foundation.NSString MPMusicPlayerControllerVolumeDidChangeNotification => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_MPMusicPlayerControllerVolumeDidChangeNotification.Value, Native.Library, "MPMusicPlayerControllerVolumeDidChangeNotification");
-    private static class Cache_MPMusicPlayerControllerQueueDidChangeNotification { internal static nint Value; }
-    public static Foundation.NSString MPMusicPlayerControllerQueueDidChangeNotification => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_MPMusicPlayerControllerQueueDidChangeNotification.Value, Native.Library, "MPMusicPlayerControllerQueueDidChangeNotification");
     private static class Cache_MPNowPlayingInfoPropertyElapsedPlaybackTime { internal static nint Value; }
     public static Foundation.NSString MPNowPlayingInfoPropertyElapsedPlaybackTime => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_MPNowPlayingInfoPropertyElapsedPlaybackTime.Value, Native.Library, "MPNowPlayingInfoPropertyElapsedPlaybackTime");
     private static class Cache_MPNowPlayingInfoPropertyPlaybackRate { internal static nint Value; }

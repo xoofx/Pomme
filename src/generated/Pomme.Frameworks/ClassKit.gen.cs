@@ -14,12 +14,6 @@ public static unsafe partial class ClassKit
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CLSObject"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static CLSObject New() =>
-            ((delegate* unmanaged<nint, nint, CLSObject>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public CLSObject Init() =>
-            ((delegate* unmanaged<nint, nint, CLSObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_DateCreated { internal static nint Value; }
         public Foundation.NSDate DateCreated() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DateCreated.Value, Native.Library, "dateCreated"u8));
@@ -51,12 +45,6 @@ public static unsafe partial class ClassKit
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CLSContext"u8);
         public ClassKit.CLSObject AsCLSObject => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static CLSContext New() =>
-            ((delegate* unmanaged<nint, nint, CLSContext>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public CLSContext Init() =>
-            ((delegate* unmanaged<nint, nint, CLSContext>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithTypeIdentifierTitle { internal static nint Value; }
         public CLSContext InitWithTypeIdentifierTitle(ClassKit.CLSContextType arg_type, Foundation.NSString arg_identifier, Foundation.NSString arg_title) =>
             ((delegate* unmanaged<nint, nint, ClassKit.CLSContextType, Foundation.NSString, Foundation.NSString, CLSContext>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithTypeIdentifierTitle.Value, Native.Library, "initWithType:identifier:title:"u8), arg_type, arg_identifier, arg_title);
@@ -185,12 +173,6 @@ public static unsafe partial class ClassKit
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CLSActivityItem"u8);
         public ClassKit.CLSObject AsCLSObject => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static CLSActivityItem New() =>
-            ((delegate* unmanaged<nint, nint, CLSActivityItem>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public CLSActivityItem Init() =>
-            ((delegate* unmanaged<nint, nint, CLSActivityItem>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_Title { internal static nint Value; }
         public Foundation.NSString Title() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Title.Value, Native.Library, "title"u8));
@@ -322,12 +304,6 @@ public static unsafe partial class ClassKit
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CLSDataStore"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static CLSDataStore New() =>
-            ((delegate* unmanaged<nint, nint, CLSDataStore>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public CLSDataStore Init() =>
-            ((delegate* unmanaged<nint, nint, CLSDataStore>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_SaveWithCompletion { internal static nint Value; }
         public void SaveWithCompletion(nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SaveWithCompletion.Value, Native.Library, "saveWithCompletion:"u8), arg_completion);

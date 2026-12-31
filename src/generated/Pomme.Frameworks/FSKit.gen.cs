@@ -30,9 +30,6 @@ public static unsafe partial class FSKit
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "FSClient"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public FSClient Init() =>
-            ((delegate* unmanaged<nint, nint, FSClient>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_FetchInstalledExtensionsWithCompletionHandler { internal static nint Value; }
         public void FetchInstalledExtensionsWithCompletionHandler(nint arg_completionHandler) =>
             ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FetchInstalledExtensionsWithCompletionHandler.Value, Native.Library, "fetchInstalledExtensionsWithCompletionHandler:"u8), arg_completionHandler);
@@ -82,9 +79,6 @@ public static unsafe partial class FSKit
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "FSContainerStatus"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public FSContainerStatus Init() =>
-            ((delegate* unmanaged<nint, nint, FSContainerStatus>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_ActiveWithStatus { internal static nint Value; }
         public static FSContainerStatus ActiveWithStatus(Foundation.NSError arg_errorStatus) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSError, FSContainerStatus>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ActiveWithStatus.Value, Native.Library, "activeWithStatus:"u8), arg_errorStatus);
@@ -136,9 +130,6 @@ public static unsafe partial class FSKit
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "FSMutableFileDataBuffer"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public FSMutableFileDataBuffer Init() =>
-            ((delegate* unmanaged<nint, nint, FSMutableFileDataBuffer>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_MutableBytes { internal static nint Value; }
         public void* MutableBytes() =>
             ((delegate* unmanaged<nint, nint, void*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MutableBytes.Value, Native.Library, "mutableBytes"u8));
@@ -155,9 +146,6 @@ public static unsafe partial class FSKit
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public FSFileName Init() =>
-            ((delegate* unmanaged<nint, nint, FSFileName>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithCString { internal static nint Value; }
         public FSFileName InitWithCString(sbyte* arg_name) =>
             ((delegate* unmanaged<nint, nint, sbyte*, FSFileName>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCString.Value, Native.Library, "initWithCString:"u8), arg_name);
@@ -349,9 +337,6 @@ public static unsafe partial class FSKit
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "FSTaskOptions"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public FSTaskOptions Init() =>
-            ((delegate* unmanaged<nint, nint, FSTaskOptions>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_UrlForOption { internal static nint Value; }
         public Foundation.NSURL UrlForOption(Foundation.NSString arg_option) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSURL>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UrlForOption.Value, Native.Library, "urlForOption:"u8), arg_option);
@@ -367,9 +352,6 @@ public static unsafe partial class FSKit
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "FSResource"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public FSResource Init() =>
-            ((delegate* unmanaged<nint, nint, FSResource>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_MakeProxy { internal static nint Value; }
         public FSResource MakeProxy() =>
             ((delegate* unmanaged<nint, nint, FSResource>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MakeProxy.Value, Native.Library, "makeProxy"u8));
@@ -393,9 +375,6 @@ public static unsafe partial class FSKit
         private static class Cache_RangeWithOffsetSegmentLengthSegmentCount { internal static nint Value; }
         public static FSMetadataRange RangeWithOffsetSegmentLengthSegmentCount(long arg_startOffset, ulong arg_segmentLength, ulong arg_segmentCount) =>
             ((delegate* unmanaged<nint, nint, long, ulong, ulong, FSMetadataRange>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_RangeWithOffsetSegmentLengthSegmentCount.Value, Native.Library, "rangeWithOffset:segmentLength:segmentCount:"u8), arg_startOffset, arg_segmentLength, arg_segmentCount);
-        private static class Cache_Init { internal static nint Value; }
-        public FSMetadataRange Init() =>
-            ((delegate* unmanaged<nint, nint, FSMetadataRange>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_StartOffset { internal static nint Value; }
         public long StartOffset() =>
             ((delegate* unmanaged<nint, nint, long>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StartOffset.Value, Native.Library, "startOffset"u8));
@@ -413,9 +392,6 @@ public static unsafe partial class FSKit
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "FSBlockDeviceResource"u8);
         public FSKit.FSResource AsFSResource => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public FSBlockDeviceResource Init() =>
-            ((delegate* unmanaged<nint, nint, FSBlockDeviceResource>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_ReadIntoStartingAtLengthCompletionHandler { internal static nint Value; }
         public void ReadIntoStartingAtLengthCompletionHandler(void* arg_buffer, long arg_offset, nuint arg_length, nint arg_completionHandler) =>
             ((delegate* unmanaged<nint, nint, void*, long, nuint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ReadIntoStartingAtLengthCompletionHandler.Value, Native.Library, "readInto:startingAt:length:completionHandler:"u8), arg_buffer, arg_offset, arg_length, arg_completionHandler);
@@ -475,9 +451,6 @@ public static unsafe partial class FSKit
         private static class Cache_InitWithURL { internal static nint Value; }
         public FSGenericURLResource InitWithURL(Foundation.NSURL arg_url) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSURL, FSGenericURLResource>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithURL.Value, Native.Library, "initWithURL:"u8), arg_url);
-        private static class Cache_Init { internal static nint Value; }
-        public FSGenericURLResource Init() =>
-            ((delegate* unmanaged<nint, nint, FSGenericURLResource>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_Url { internal static nint Value; }
         public Foundation.NSURL Url() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSURL>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Url.Value, Native.Library, "url"u8));
@@ -492,9 +465,6 @@ public static unsafe partial class FSKit
         private static class Cache_InitWithURLWritable { internal static nint Value; }
         public FSPathURLResource InitWithURLWritable(Foundation.NSURL arg_URL, bool arg_writable) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSURL, bool, FSPathURLResource>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithURLWritable.Value, Native.Library, "initWithURL:writable:"u8), arg_URL, arg_writable);
-        private static class Cache_Init { internal static nint Value; }
-        public FSPathURLResource Init() =>
-            ((delegate* unmanaged<nint, nint, FSPathURLResource>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_Url { internal static nint Value; }
         public Foundation.NSURL Url() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSURL>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Url.Value, Native.Library, "url"u8));
@@ -523,9 +493,6 @@ public static unsafe partial class FSKit
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "FSProbeResult"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public FSProbeResult Init() =>
-            ((delegate* unmanaged<nint, nint, FSProbeResult>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_RecognizedProbeResultWithNameContainerID { internal static nint Value; }
         public static FSProbeResult RecognizedProbeResultWithNameContainerID(Foundation.NSString arg_name, FSKit.FSContainerIdentifier arg_containerID) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, FSKit.FSContainerIdentifier, FSProbeResult>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_RecognizedProbeResultWithNameContainerID.Value, Native.Library, "recognizedProbeResultWithName:containerID:"u8), arg_name, arg_containerID);
@@ -558,9 +525,6 @@ public static unsafe partial class FSKit
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "FSDirectoryEntryPacker"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public FSDirectoryEntryPacker Init() =>
-            ((delegate* unmanaged<nint, nint, FSDirectoryEntryPacker>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_PackEntryWithNameItemTypeItemIDNextCookieAttributes { internal static nint Value; }
         public bool PackEntryWithNameItemTypeItemIDNextCookieAttributes(FSKit.FSFileName arg_name, FSKit.FSItemType arg_itemType, FSKit.FSItemID arg_itemID, ulong arg_nextCookie, FSKit.FSItemAttributes arg_attributes) =>
             ((delegate* unmanaged<nint, nint, FSKit.FSFileName, FSKit.FSItemType, FSKit.FSItemID, ulong, FSKit.FSItemAttributes, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PackEntryWithNameItemTypeItemIDNextCookieAttributes.Value, Native.Library, "packEntryWithName:itemType:itemID:nextCookie:attributes:"u8), arg_name, arg_itemType, arg_itemID, arg_nextCookie, arg_attributes);
@@ -701,9 +665,6 @@ public static unsafe partial class FSKit
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "FSVolume"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public FSVolume Init() =>
-            ((delegate* unmanaged<nint, nint, FSVolume>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithVolumeIDVolumeName { internal static nint Value; }
         public FSVolume InitWithVolumeIDVolumeName(FSKit.FSVolumeIdentifier arg_volumeID, FSKit.FSFileName arg_volumeName) =>
             ((delegate* unmanaged<nint, nint, FSKit.FSVolumeIdentifier, FSKit.FSFileName, FSVolume>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithVolumeIDVolumeName.Value, Native.Library, "initWithVolumeID:volumeName:"u8), arg_volumeID, arg_volumeName);
@@ -736,15 +697,23 @@ public static unsafe partial class FSKit
         public bool TruncatesLongNames() =>
             ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TruncatesLongNames.Value, Native.Library, "truncatesLongNames"u8));
         private static class Cache_MaximumXattrSize { internal static nint Value; }
+        public bool CanInvoke_MaximumXattrSize() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_MaximumXattrSize.Value, Native.Library, "maximumXattrSize"u8)));
         public nint MaximumXattrSize() =>
             ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MaximumXattrSize.Value, Native.Library, "maximumXattrSize"u8));
         private static class Cache_MaximumXattrSizeInBits { internal static nint Value; }
+        public bool CanInvoke_MaximumXattrSizeInBits() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_MaximumXattrSizeInBits.Value, Native.Library, "maximumXattrSizeInBits"u8)));
         public nint MaximumXattrSizeInBits() =>
             ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MaximumXattrSizeInBits.Value, Native.Library, "maximumXattrSizeInBits"u8));
         private static class Cache_MaximumFileSize { internal static nint Value; }
+        public bool CanInvoke_MaximumFileSize() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_MaximumFileSize.Value, Native.Library, "maximumFileSize"u8)));
         public ulong MaximumFileSize() =>
             ((delegate* unmanaged<nint, nint, ulong>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MaximumFileSize.Value, Native.Library, "maximumFileSize"u8));
         private static class Cache_MaximumFileSizeInBits { internal static nint Value; }
+        public bool CanInvoke_MaximumFileSizeInBits() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_MaximumFileSizeInBits.Value, Native.Library, "maximumFileSizeInBits"u8)));
         public nint MaximumFileSizeInBits() =>
             ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MaximumFileSizeInBits.Value, Native.Library, "maximumFileSizeInBits"u8));
     }
@@ -759,9 +728,6 @@ public static unsafe partial class FSKit
         private static class Cache_InitWithFileSystemTypeName { internal static nint Value; }
         public FSStatFSResult InitWithFileSystemTypeName(Foundation.NSString arg_fileSystemTypeName) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, FSStatFSResult>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithFileSystemTypeName.Value, Native.Library, "initWithFileSystemTypeName:"u8), arg_fileSystemTypeName);
-        private static class Cache_Init { internal static nint Value; }
-        public FSStatFSResult Init() =>
-            ((delegate* unmanaged<nint, nint, FSStatFSResult>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_BlockSize { internal static nint Value; }
         public nint BlockSize() =>
             ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BlockSize.Value, Native.Library, "blockSize"u8));
@@ -906,15 +872,23 @@ public static unsafe partial class FSKit
         public FSKit.FSStatFSResult VolumeStatistics() =>
             ((delegate* unmanaged<nint, nint, FSKit.FSStatFSResult>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_VolumeStatistics.Value, Native.Library, "volumeStatistics"u8));
         private static class Cache_EnableOpenUnlinkEmulation { internal static nint Value; }
+        public bool CanInvoke_EnableOpenUnlinkEmulation() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_EnableOpenUnlinkEmulation.Value, Native.Library, "enableOpenUnlinkEmulation"u8)));
         public bool EnableOpenUnlinkEmulation() =>
             ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EnableOpenUnlinkEmulation.Value, Native.Library, "enableOpenUnlinkEmulation"u8));
         private static class Cache_SetEnableOpenUnlinkEmulation { internal static nint Value; }
+        public bool CanInvoke_SetEnableOpenUnlinkEmulation() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SetEnableOpenUnlinkEmulation.Value, Native.Library, "setEnableOpenUnlinkEmulation:"u8)));
         public void SetEnableOpenUnlinkEmulation(bool arg_enableOpenUnlinkEmulation) =>
             ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetEnableOpenUnlinkEmulation.Value, Native.Library, "setEnableOpenUnlinkEmulation:"u8), arg_enableOpenUnlinkEmulation);
         private static class Cache_RequestedMountOptions { internal static nint Value; }
+        public bool CanInvoke_RequestedMountOptions() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_RequestedMountOptions.Value, Native.Library, "requestedMountOptions"u8)));
         public FSKit.FSMountOptions RequestedMountOptions() =>
             ((delegate* unmanaged<nint, nint, FSKit.FSMountOptions>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RequestedMountOptions.Value, Native.Library, "requestedMountOptions"u8));
         private static class Cache_SetRequestedMountOptions { internal static nint Value; }
+        public bool CanInvoke_SetRequestedMountOptions() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SetRequestedMountOptions.Value, Native.Library, "setRequestedMountOptions:"u8)));
         public void SetRequestedMountOptions(FSKit.FSMountOptions arg_requestedMountOptions) =>
             ((delegate* unmanaged<nint, nint, FSKit.FSMountOptions, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetRequestedMountOptions.Value, Native.Library, "setRequestedMountOptions:"u8), arg_requestedMountOptions);
     }
@@ -925,6 +899,8 @@ public static unsafe partial class FSKit
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "FSVolumeXattrOperations"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_SupportedXattrNamesForItem { internal static nint Value; }
+        public bool CanInvoke_SupportedXattrNamesForItem() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SupportedXattrNamesForItem.Value, Native.Library, "supportedXattrNamesForItem:"u8)));
         public Foundation.NSArray SupportedXattrNamesForItem(FSKit.FSItem arg_item) =>
             ((delegate* unmanaged<nint, nint, FSKit.FSItem, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SupportedXattrNamesForItem.Value, Native.Library, "supportedXattrNamesForItem:"u8), arg_item);
         private static class Cache_GetXattrNamedOfItemReplyHandler { internal static nint Value; }
@@ -937,9 +913,13 @@ public static unsafe partial class FSKit
         public void ListXattrsOfItemReplyHandler(FSKit.FSItem arg_item, nint arg_reply) =>
             ((delegate* unmanaged<nint, nint, FSKit.FSItem, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ListXattrsOfItemReplyHandler.Value, Native.Library, "listXattrsOfItem:replyHandler:"u8), arg_item, arg_reply);
         private static class Cache_XattrOperationsInhibited { internal static nint Value; }
+        public bool CanInvoke_XattrOperationsInhibited() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_XattrOperationsInhibited.Value, Native.Library, "xattrOperationsInhibited"u8)));
         public bool XattrOperationsInhibited() =>
             ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_XattrOperationsInhibited.Value, Native.Library, "xattrOperationsInhibited"u8));
         private static class Cache_SetXattrOperationsInhibited { internal static nint Value; }
+        public bool CanInvoke_SetXattrOperationsInhibited() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SetXattrOperationsInhibited.Value, Native.Library, "setXattrOperationsInhibited:"u8)));
         public void SetXattrOperationsInhibited(bool arg_xattrOperationsInhibited) =>
             ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetXattrOperationsInhibited.Value, Native.Library, "setXattrOperationsInhibited:"u8), arg_xattrOperationsInhibited);
     }
@@ -956,9 +936,13 @@ public static unsafe partial class FSKit
         public void CloseItemKeepingModesReplyHandler(FSKit.FSItem arg_item, FSKit.FSVolumeOpenModes arg_modes, nint arg_reply) =>
             ((delegate* unmanaged<nint, nint, FSKit.FSItem, FSKit.FSVolumeOpenModes, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CloseItemKeepingModesReplyHandler.Value, Native.Library, "closeItem:keepingModes:replyHandler:"u8), arg_item, arg_modes, arg_reply);
         private static class Cache_IsOpenCloseInhibited { internal static nint Value; }
+        public bool CanInvoke_IsOpenCloseInhibited() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_IsOpenCloseInhibited.Value, Native.Library, "isOpenCloseInhibited"u8)));
         public bool IsOpenCloseInhibited() =>
             ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsOpenCloseInhibited.Value, Native.Library, "isOpenCloseInhibited"u8));
         private static class Cache_SetOpenCloseInhibited { internal static nint Value; }
+        public bool CanInvoke_SetOpenCloseInhibited() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SetOpenCloseInhibited.Value, Native.Library, "setOpenCloseInhibited:"u8)));
         public void SetOpenCloseInhibited(bool arg_openCloseInhibited) =>
             ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetOpenCloseInhibited.Value, Native.Library, "setOpenCloseInhibited:"u8), arg_openCloseInhibited);
     }
@@ -985,9 +969,13 @@ public static unsafe partial class FSKit
         public void CheckAccessToItemRequestedAccessReplyHandler(FSKit.FSItem arg_theItem, FSKit.FSAccessMask arg_access, nint arg_reply) =>
             ((delegate* unmanaged<nint, nint, FSKit.FSItem, FSKit.FSAccessMask, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CheckAccessToItemRequestedAccessReplyHandler.Value, Native.Library, "checkAccessToItem:requestedAccess:replyHandler:"u8), arg_theItem, arg_access, arg_reply);
         private static class Cache_IsAccessCheckInhibited { internal static nint Value; }
+        public bool CanInvoke_IsAccessCheckInhibited() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_IsAccessCheckInhibited.Value, Native.Library, "isAccessCheckInhibited"u8)));
         public bool IsAccessCheckInhibited() =>
             ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsAccessCheckInhibited.Value, Native.Library, "isAccessCheckInhibited"u8));
         private static class Cache_SetAccessCheckInhibited { internal static nint Value; }
+        public bool CanInvoke_SetAccessCheckInhibited() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SetAccessCheckInhibited.Value, Native.Library, "setAccessCheckInhibited:"u8)));
         public void SetAccessCheckInhibited(bool arg_accessCheckInhibited) =>
             ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAccessCheckInhibited.Value, Native.Library, "setAccessCheckInhibited:"u8), arg_accessCheckInhibited);
     }
@@ -1001,9 +989,13 @@ public static unsafe partial class FSKit
         public void SetVolumeNameReplyHandler(FSKit.FSFileName arg_name, nint arg_reply) =>
             ((delegate* unmanaged<nint, nint, FSKit.FSFileName, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetVolumeNameReplyHandler.Value, Native.Library, "setVolumeName:replyHandler:"u8), arg_name, arg_reply);
         private static class Cache_IsVolumeRenameInhibited { internal static nint Value; }
+        public bool CanInvoke_IsVolumeRenameInhibited() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_IsVolumeRenameInhibited.Value, Native.Library, "isVolumeRenameInhibited"u8)));
         public bool IsVolumeRenameInhibited() =>
             ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsVolumeRenameInhibited.Value, Native.Library, "isVolumeRenameInhibited"u8));
         private static class Cache_SetVolumeRenameInhibited { internal static nint Value; }
+        public bool CanInvoke_SetVolumeRenameInhibited() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SetVolumeRenameInhibited.Value, Native.Library, "setVolumeRenameInhibited:"u8)));
         public void SetVolumeRenameInhibited(bool arg_volumeRenameInhibited) =>
             ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetVolumeRenameInhibited.Value, Native.Library, "setVolumeRenameInhibited:"u8), arg_volumeRenameInhibited);
     }
@@ -1017,9 +1009,13 @@ public static unsafe partial class FSKit
         public void PreallocateSpaceForItemAtOffsetLengthFlagsReplyHandler(FSKit.FSItem arg_item, long arg_offset, nuint arg_length, FSKit.FSPreallocateFlags arg_flags, nint arg_reply) =>
             ((delegate* unmanaged<nint, nint, FSKit.FSItem, long, nuint, FSKit.FSPreallocateFlags, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PreallocateSpaceForItemAtOffsetLengthFlagsReplyHandler.Value, Native.Library, "preallocateSpaceForItem:atOffset:length:flags:replyHandler:"u8), arg_item, arg_offset, arg_length, arg_flags, arg_reply);
         private static class Cache_IsPreallocateInhibited { internal static nint Value; }
+        public bool CanInvoke_IsPreallocateInhibited() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_IsPreallocateInhibited.Value, Native.Library, "isPreallocateInhibited"u8)));
         public bool IsPreallocateInhibited() =>
             ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsPreallocateInhibited.Value, Native.Library, "isPreallocateInhibited"u8));
         private static class Cache_SetPreallocateInhibited { internal static nint Value; }
+        public bool CanInvoke_SetPreallocateInhibited() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SetPreallocateInhibited.Value, Native.Library, "setPreallocateInhibited:"u8)));
         public void SetPreallocateInhibited(bool arg_preallocateInhibited) =>
             ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPreallocateInhibited.Value, Native.Library, "setPreallocateInhibited:"u8), arg_preallocateInhibited);
     }
@@ -1043,9 +1039,6 @@ public static unsafe partial class FSKit
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "FSExtentPacker"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public FSExtentPacker Init() =>
-            ((delegate* unmanaged<nint, nint, FSExtentPacker>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_PackExtentWithResourceTypeLogicalOffsetPhysicalOffsetLength { internal static nint Value; }
         public bool PackExtentWithResourceTypeLogicalOffsetPhysicalOffsetLength(FSKit.FSBlockDeviceResource arg_resource, FSKit.FSExtentType arg_type, long arg_logicalOffset, long arg_physicalOffset, nuint arg_length) =>
             ((delegate* unmanaged<nint, nint, FSKit.FSBlockDeviceResource, FSKit.FSExtentType, long, long, nuint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PackExtentWithResourceTypeLogicalOffsetPhysicalOffsetLength.Value, Native.Library, "packExtentWithResource:type:logicalOffset:physicalOffset:length:"u8), arg_resource, arg_type, arg_logicalOffset, arg_physicalOffset, arg_length);
@@ -1069,6 +1062,8 @@ public static unsafe partial class FSKit
         public void LookupItemNamedInDirectoryPackerReplyHandler(FSKit.FSFileName arg_name, FSKit.FSItem arg_directory, FSKit.FSExtentPacker arg_packer, nint arg_reply) =>
             ((delegate* unmanaged<nint, nint, FSKit.FSFileName, FSKit.FSItem, FSKit.FSExtentPacker, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LookupItemNamedInDirectoryPackerReplyHandler.Value, Native.Library, "lookupItemNamed:inDirectory:packer:replyHandler:"u8), arg_name, arg_directory, arg_packer, arg_reply);
         private static class Cache_PreallocateSpaceForFileAtOffsetLengthFlagsPackerReplyHandler { internal static nint Value; }
+        public bool CanInvoke_PreallocateSpaceForFileAtOffsetLengthFlagsPackerReplyHandler() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PreallocateSpaceForFileAtOffsetLengthFlagsPackerReplyHandler.Value, Native.Library, "preallocateSpaceForFile:atOffset:length:flags:packer:replyHandler:"u8)));
         public void PreallocateSpaceForFileAtOffsetLengthFlagsPackerReplyHandler(FSKit.FSItem arg_file, long arg_offset, nuint arg_length, FSKit.FSPreallocateFlags arg_flags, FSKit.FSExtentPacker arg_packer, nint arg_reply) =>
             ((delegate* unmanaged<nint, nint, FSKit.FSItem, long, nuint, FSKit.FSPreallocateFlags, FSKit.FSExtentPacker, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PreallocateSpaceForFileAtOffsetLengthFlagsPackerReplyHandler.Value, Native.Library, "preallocateSpaceForFile:atOffset:length:flags:packer:replyHandler:"u8), arg_file, arg_offset, arg_length, arg_flags, arg_packer, arg_reply);
     }
@@ -1122,6 +1117,8 @@ public static unsafe partial class FSKit
         public void UnloadResourceOptionsReplyHandler(FSKit.FSResource arg_resource, FSKit.FSTaskOptions arg_options, nint arg_reply) =>
             ((delegate* unmanaged<nint, nint, FSKit.FSResource, FSKit.FSTaskOptions, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UnloadResourceOptionsReplyHandler.Value, Native.Library, "unloadResource:options:replyHandler:"u8), arg_resource, arg_options, arg_reply);
         private static class Cache_DidFinishLoading { internal static nint Value; }
+        public bool CanInvoke_DidFinishLoading() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_DidFinishLoading.Value, Native.Library, "didFinishLoading"u8)));
         public void DidFinishLoading() =>
             ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DidFinishLoading.Value, Native.Library, "didFinishLoading"u8));
     }

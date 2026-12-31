@@ -174,9 +174,6 @@ public static unsafe partial class Speech
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "SFSpeechURLRecognitionRequest"u8);
         public Speech.SFSpeechRecognitionRequest AsSFSpeechRecognitionRequest => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public SFSpeechURLRecognitionRequest Init() =>
-            ((delegate* unmanaged<nint, nint, SFSpeechURLRecognitionRequest>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithURL { internal static nint Value; }
         public SFSpeechURLRecognitionRequest InitWithURL(Foundation.NSURL arg_URL) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSURL, SFSpeechURLRecognitionRequest>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithURL.Value, Native.Library, "initWithURL:"u8), arg_URL);
@@ -312,24 +309,38 @@ public static unsafe partial class Speech
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "SFSpeechRecognitionTaskDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_SpeechRecognitionDidDetectSpeech { internal static nint Value; }
+        public bool CanInvoke_SpeechRecognitionDidDetectSpeech() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SpeechRecognitionDidDetectSpeech.Value, Native.Library, "speechRecognitionDidDetectSpeech:"u8)));
         public void SpeechRecognitionDidDetectSpeech(Speech.SFSpeechRecognitionTask arg_task) =>
             ((delegate* unmanaged<nint, nint, Speech.SFSpeechRecognitionTask, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SpeechRecognitionDidDetectSpeech.Value, Native.Library, "speechRecognitionDidDetectSpeech:"u8), arg_task);
         private static class Cache_SpeechRecognitionTaskDidHypothesizeTranscription { internal static nint Value; }
+        public bool CanInvoke_SpeechRecognitionTaskDidHypothesizeTranscription() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SpeechRecognitionTaskDidHypothesizeTranscription.Value, Native.Library, "speechRecognitionTask:didHypothesizeTranscription:"u8)));
         public void SpeechRecognitionTaskDidHypothesizeTranscription(Speech.SFSpeechRecognitionTask arg_task, Speech.SFTranscription arg_transcription) =>
             ((delegate* unmanaged<nint, nint, Speech.SFSpeechRecognitionTask, Speech.SFTranscription, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SpeechRecognitionTaskDidHypothesizeTranscription.Value, Native.Library, "speechRecognitionTask:didHypothesizeTranscription:"u8), arg_task, arg_transcription);
         private static class Cache_SpeechRecognitionTaskDidFinishRecognition { internal static nint Value; }
+        public bool CanInvoke_SpeechRecognitionTaskDidFinishRecognition() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SpeechRecognitionTaskDidFinishRecognition.Value, Native.Library, "speechRecognitionTask:didFinishRecognition:"u8)));
         public void SpeechRecognitionTaskDidFinishRecognition(Speech.SFSpeechRecognitionTask arg_task, Speech.SFSpeechRecognitionResult arg_recognitionResult) =>
             ((delegate* unmanaged<nint, nint, Speech.SFSpeechRecognitionTask, Speech.SFSpeechRecognitionResult, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SpeechRecognitionTaskDidFinishRecognition.Value, Native.Library, "speechRecognitionTask:didFinishRecognition:"u8), arg_task, arg_recognitionResult);
         private static class Cache_SpeechRecognitionTaskFinishedReadingAudio { internal static nint Value; }
+        public bool CanInvoke_SpeechRecognitionTaskFinishedReadingAudio() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SpeechRecognitionTaskFinishedReadingAudio.Value, Native.Library, "speechRecognitionTaskFinishedReadingAudio:"u8)));
         public void SpeechRecognitionTaskFinishedReadingAudio(Speech.SFSpeechRecognitionTask arg_task) =>
             ((delegate* unmanaged<nint, nint, Speech.SFSpeechRecognitionTask, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SpeechRecognitionTaskFinishedReadingAudio.Value, Native.Library, "speechRecognitionTaskFinishedReadingAudio:"u8), arg_task);
         private static class Cache_SpeechRecognitionTaskWasCancelled { internal static nint Value; }
+        public bool CanInvoke_SpeechRecognitionTaskWasCancelled() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SpeechRecognitionTaskWasCancelled.Value, Native.Library, "speechRecognitionTaskWasCancelled:"u8)));
         public void SpeechRecognitionTaskWasCancelled(Speech.SFSpeechRecognitionTask arg_task) =>
             ((delegate* unmanaged<nint, nint, Speech.SFSpeechRecognitionTask, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SpeechRecognitionTaskWasCancelled.Value, Native.Library, "speechRecognitionTaskWasCancelled:"u8), arg_task);
         private static class Cache_SpeechRecognitionTaskDidFinishSuccessfully { internal static nint Value; }
+        public bool CanInvoke_SpeechRecognitionTaskDidFinishSuccessfully() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SpeechRecognitionTaskDidFinishSuccessfully.Value, Native.Library, "speechRecognitionTask:didFinishSuccessfully:"u8)));
         public void SpeechRecognitionTaskDidFinishSuccessfully(Speech.SFSpeechRecognitionTask arg_task, bool arg_successfully) =>
             ((delegate* unmanaged<nint, nint, Speech.SFSpeechRecognitionTask, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SpeechRecognitionTaskDidFinishSuccessfully.Value, Native.Library, "speechRecognitionTask:didFinishSuccessfully:"u8), arg_task, arg_successfully);
         private static class Cache_SpeechRecognitionTaskDidProcessAudioDuration { internal static nint Value; }
+        public bool CanInvoke_SpeechRecognitionTaskDidProcessAudioDuration() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SpeechRecognitionTaskDidProcessAudioDuration.Value, Native.Library, "speechRecognitionTask:didProcessAudioDuration:"u8)));
         public void SpeechRecognitionTaskDidProcessAudioDuration(Speech.SFSpeechRecognitionTask arg_task, double arg_duration) =>
             ((delegate* unmanaged<nint, nint, Speech.SFSpeechRecognitionTask, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SpeechRecognitionTaskDidProcessAudioDuration.Value, Native.Library, "speechRecognitionTask:didProcessAudioDuration:"u8), arg_task, arg_duration);
     }
@@ -399,6 +410,8 @@ public static unsafe partial class Speech
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "SFSpeechRecognizerDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_SpeechRecognizerAvailabilityDidChange { internal static nint Value; }
+        public bool CanInvoke_SpeechRecognizerAvailabilityDidChange() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SpeechRecognizerAvailabilityDidChange.Value, Native.Library, "speechRecognizer:availabilityDidChange:"u8)));
         public void SpeechRecognizerAvailabilityDidChange(Speech.SFSpeechRecognizer arg_speechRecognizer, bool arg_available) =>
             ((delegate* unmanaged<nint, nint, Speech.SFSpeechRecognizer, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SpeechRecognizerAvailabilityDidChange.Value, Native.Library, "speechRecognizer:availabilityDidChange:"u8), arg_speechRecognizer, arg_available);
     }

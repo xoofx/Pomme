@@ -20,12 +20,6 @@ public static unsafe partial class AutomaticAssessmentConfiguration
         private static class Cache_InitWithBundleIdentifierTeamIdentifier { internal static nint Value; }
         public AEAssessmentApplication InitWithBundleIdentifierTeamIdentifier(Foundation.NSString arg_bundleIdentifier, Foundation.NSString arg_teamIdentifier) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSString, AEAssessmentApplication>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithBundleIdentifierTeamIdentifier.Value, Native.Library, "initWithBundleIdentifier:teamIdentifier:"u8), arg_bundleIdentifier, arg_teamIdentifier);
-        private static class Cache_Init { internal static nint Value; }
-        public AEAssessmentApplication Init() =>
-            ((delegate* unmanaged<nint, nint, AEAssessmentApplication>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AEAssessmentApplication New() =>
-            ((delegate* unmanaged<nint, nint, AEAssessmentApplication>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_BundleIdentifier { internal static nint Value; }
         public Foundation.NSString BundleIdentifier() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BundleIdentifier.Value, Native.Library, "bundleIdentifier"u8));
@@ -77,18 +71,6 @@ public static unsafe partial class AutomaticAssessmentConfiguration
         private static class Cache_SetAllowsKeyboardShortcuts { internal static nint Value; }
         public void SetAllowsKeyboardShortcuts(bool arg_allowsKeyboardShortcuts) =>
             ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAllowsKeyboardShortcuts.Value, Native.Library, "setAllowsKeyboardShortcuts:"u8), arg_allowsKeyboardShortcuts);
-        private static class Cache_AllowsActivityContinuation { internal static nint Value; }
-        public bool AllowsActivityContinuation() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AllowsActivityContinuation.Value, Native.Library, "allowsActivityContinuation"u8));
-        private static class Cache_SetAllowsActivityContinuation { internal static nint Value; }
-        public void SetAllowsActivityContinuation(bool arg_allowsActivityContinuation) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAllowsActivityContinuation.Value, Native.Library, "setAllowsActivityContinuation:"u8), arg_allowsActivityContinuation);
-        private static class Cache_AllowsDictation { internal static nint Value; }
-        public bool AllowsDictation() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AllowsDictation.Value, Native.Library, "allowsDictation"u8));
-        private static class Cache_SetAllowsDictation { internal static nint Value; }
-        public void SetAllowsDictation(bool arg_allowsDictation) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAllowsDictation.Value, Native.Library, "setAllowsDictation:"u8), arg_allowsDictation);
         private static class Cache_AllowsAccessibilityKeyboard { internal static nint Value; }
         public bool AllowsAccessibilityKeyboard() =>
             ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AllowsAccessibilityKeyboard.Value, Native.Library, "allowsAccessibilityKeyboard"u8));
@@ -107,42 +89,12 @@ public static unsafe partial class AutomaticAssessmentConfiguration
         private static class Cache_SetAllowsAccessibilityReader { internal static nint Value; }
         public void SetAllowsAccessibilityReader(bool arg_allowsAccessibilityReader) =>
             ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAllowsAccessibilityReader.Value, Native.Library, "setAllowsAccessibilityReader:"u8), arg_allowsAccessibilityReader);
-        private static class Cache_AllowsAccessibilitySpeech { internal static nint Value; }
-        public bool AllowsAccessibilitySpeech() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AllowsAccessibilitySpeech.Value, Native.Library, "allowsAccessibilitySpeech"u8));
-        private static class Cache_SetAllowsAccessibilitySpeech { internal static nint Value; }
-        public void SetAllowsAccessibilitySpeech(bool arg_allowsAccessibilitySpeech) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAllowsAccessibilitySpeech.Value, Native.Library, "setAllowsAccessibilitySpeech:"u8), arg_allowsAccessibilitySpeech);
-        private static class Cache_AllowsAccessibilityTypingFeedback { internal static nint Value; }
-        public bool AllowsAccessibilityTypingFeedback() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AllowsAccessibilityTypingFeedback.Value, Native.Library, "allowsAccessibilityTypingFeedback"u8));
-        private static class Cache_SetAllowsAccessibilityTypingFeedback { internal static nint Value; }
-        public void SetAllowsAccessibilityTypingFeedback(bool arg_allowsAccessibilityTypingFeedback) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAllowsAccessibilityTypingFeedback.Value, Native.Library, "setAllowsAccessibilityTypingFeedback:"u8), arg_allowsAccessibilityTypingFeedback);
-        private static class Cache_AllowsPasswordAutoFill { internal static nint Value; }
-        public bool AllowsPasswordAutoFill() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AllowsPasswordAutoFill.Value, Native.Library, "allowsPasswordAutoFill"u8));
-        private static class Cache_SetAllowsPasswordAutoFill { internal static nint Value; }
-        public void SetAllowsPasswordAutoFill(bool arg_allowsPasswordAutoFill) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAllowsPasswordAutoFill.Value, Native.Library, "setAllowsPasswordAutoFill:"u8), arg_allowsPasswordAutoFill);
-        private static class Cache_AllowsContinuousPathKeyboard { internal static nint Value; }
-        public bool AllowsContinuousPathKeyboard() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AllowsContinuousPathKeyboard.Value, Native.Library, "allowsContinuousPathKeyboard"u8));
-        private static class Cache_SetAllowsContinuousPathKeyboard { internal static nint Value; }
-        public void SetAllowsContinuousPathKeyboard(bool arg_allowsContinuousPathKeyboard) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAllowsContinuousPathKeyboard.Value, Native.Library, "setAllowsContinuousPathKeyboard:"u8), arg_allowsContinuousPathKeyboard);
         private static class Cache_AllowsScreenshots { internal static nint Value; }
         public bool AllowsScreenshots() =>
             ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AllowsScreenshots.Value, Native.Library, "allowsScreenshots"u8));
         private static class Cache_SetAllowsScreenshots { internal static nint Value; }
         public void SetAllowsScreenshots(bool arg_allowsScreenshots) =>
             ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAllowsScreenshots.Value, Native.Library, "setAllowsScreenshots:"u8), arg_allowsScreenshots);
-        private static class Cache_AllowsEmojiKeyboard { internal static nint Value; }
-        public bool AllowsEmojiKeyboard() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AllowsEmojiKeyboard.Value, Native.Library, "allowsEmojiKeyboard"u8));
-        private static class Cache_SetAllowsEmojiKeyboard { internal static nint Value; }
-        public void SetAllowsEmojiKeyboard(bool arg_allowsEmojiKeyboard) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAllowsEmojiKeyboard.Value, Native.Library, "setAllowsEmojiKeyboard:"u8), arg_allowsEmojiKeyboard);
         private static class Cache_MainParticipantConfiguration { internal static nint Value; }
         public AutomaticAssessmentConfiguration.AEAssessmentParticipantConfiguration MainParticipantConfiguration() =>
             ((delegate* unmanaged<nint, nint, AutomaticAssessmentConfiguration.AEAssessmentParticipantConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MainParticipantConfiguration.Value, Native.Library, "mainParticipantConfiguration"u8));
@@ -193,12 +145,6 @@ public static unsafe partial class AutomaticAssessmentConfiguration
         private static class Cache_InitWithConfiguration { internal static nint Value; }
         public AEAssessmentSession InitWithConfiguration(AutomaticAssessmentConfiguration.AEAssessmentConfiguration arg_configuration) =>
             ((delegate* unmanaged<nint, nint, AutomaticAssessmentConfiguration.AEAssessmentConfiguration, AEAssessmentSession>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithConfiguration.Value, Native.Library, "initWithConfiguration:"u8), arg_configuration);
-        private static class Cache_Init { internal static nint Value; }
-        public AEAssessmentSession Init() =>
-            ((delegate* unmanaged<nint, nint, AEAssessmentSession>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AEAssessmentSession New() =>
-            ((delegate* unmanaged<nint, nint, AEAssessmentSession>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_Begin { internal static nint Value; }
         public void Begin() =>
             ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Begin.Value, Native.Library, "begin"u8));
@@ -234,21 +180,33 @@ public static unsafe partial class AutomaticAssessmentConfiguration
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "AEAssessmentSessionDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_AssessmentSessionDidBegin { internal static nint Value; }
+        public bool CanInvoke_AssessmentSessionDidBegin() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_AssessmentSessionDidBegin.Value, Native.Library, "assessmentSessionDidBegin:"u8)));
         public void AssessmentSessionDidBegin(AutomaticAssessmentConfiguration.AEAssessmentSession arg_session) =>
             ((delegate* unmanaged<nint, nint, AutomaticAssessmentConfiguration.AEAssessmentSession, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AssessmentSessionDidBegin.Value, Native.Library, "assessmentSessionDidBegin:"u8), arg_session);
         private static class Cache_AssessmentSessionFailedToBeginWithError { internal static nint Value; }
+        public bool CanInvoke_AssessmentSessionFailedToBeginWithError() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_AssessmentSessionFailedToBeginWithError.Value, Native.Library, "assessmentSession:failedToBeginWithError:"u8)));
         public void AssessmentSessionFailedToBeginWithError(AutomaticAssessmentConfiguration.AEAssessmentSession arg_session, Foundation.NSError arg_error) =>
             ((delegate* unmanaged<nint, nint, AutomaticAssessmentConfiguration.AEAssessmentSession, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AssessmentSessionFailedToBeginWithError.Value, Native.Library, "assessmentSession:failedToBeginWithError:"u8), arg_session, arg_error);
         private static class Cache_AssessmentSessionWasInterruptedWithError { internal static nint Value; }
+        public bool CanInvoke_AssessmentSessionWasInterruptedWithError() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_AssessmentSessionWasInterruptedWithError.Value, Native.Library, "assessmentSession:wasInterruptedWithError:"u8)));
         public void AssessmentSessionWasInterruptedWithError(AutomaticAssessmentConfiguration.AEAssessmentSession arg_session, Foundation.NSError arg_error) =>
             ((delegate* unmanaged<nint, nint, AutomaticAssessmentConfiguration.AEAssessmentSession, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AssessmentSessionWasInterruptedWithError.Value, Native.Library, "assessmentSession:wasInterruptedWithError:"u8), arg_session, arg_error);
         private static class Cache_AssessmentSessionDidEnd { internal static nint Value; }
+        public bool CanInvoke_AssessmentSessionDidEnd() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_AssessmentSessionDidEnd.Value, Native.Library, "assessmentSessionDidEnd:"u8)));
         public void AssessmentSessionDidEnd(AutomaticAssessmentConfiguration.AEAssessmentSession arg_session) =>
             ((delegate* unmanaged<nint, nint, AutomaticAssessmentConfiguration.AEAssessmentSession, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AssessmentSessionDidEnd.Value, Native.Library, "assessmentSessionDidEnd:"u8), arg_session);
         private static class Cache_AssessmentSessionDidUpdate { internal static nint Value; }
+        public bool CanInvoke_AssessmentSessionDidUpdate() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_AssessmentSessionDidUpdate.Value, Native.Library, "assessmentSessionDidUpdate:"u8)));
         public void AssessmentSessionDidUpdate(AutomaticAssessmentConfiguration.AEAssessmentSession arg_session) =>
             ((delegate* unmanaged<nint, nint, AutomaticAssessmentConfiguration.AEAssessmentSession, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AssessmentSessionDidUpdate.Value, Native.Library, "assessmentSessionDidUpdate:"u8), arg_session);
         private static class Cache_AssessmentSessionFailedToUpdateToConfigurationError { internal static nint Value; }
+        public bool CanInvoke_AssessmentSessionFailedToUpdateToConfigurationError() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_AssessmentSessionFailedToUpdateToConfigurationError.Value, Native.Library, "assessmentSession:failedToUpdateToConfiguration:error:"u8)));
         public void AssessmentSessionFailedToUpdateToConfigurationError(AutomaticAssessmentConfiguration.AEAssessmentSession arg_session, AutomaticAssessmentConfiguration.AEAssessmentConfiguration arg_configuration, Foundation.NSError arg_error) =>
             ((delegate* unmanaged<nint, nint, AutomaticAssessmentConfiguration.AEAssessmentSession, AutomaticAssessmentConfiguration.AEAssessmentConfiguration, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AssessmentSessionFailedToUpdateToConfigurationError.Value, Native.Library, "assessmentSession:failedToUpdateToConfiguration:error:"u8), arg_session, arg_configuration, arg_error);
     }

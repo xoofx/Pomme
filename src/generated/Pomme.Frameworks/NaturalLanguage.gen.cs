@@ -134,9 +134,6 @@ public static unsafe partial class NaturalLanguage
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NLContextualEmbedding"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public NLContextualEmbedding Init() =>
-            ((delegate* unmanaged<nint, nint, NLContextualEmbedding>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_ContextualEmbeddingWithModelIdentifier { internal static nint Value; }
         public static NLContextualEmbedding ContextualEmbeddingWithModelIdentifier(Foundation.NSString arg_modelIdentifier) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, NLContextualEmbedding>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ContextualEmbeddingWithModelIdentifier.Value, Native.Library, "contextualEmbeddingWithModelIdentifier:"u8), arg_modelIdentifier);
@@ -190,9 +187,6 @@ public static unsafe partial class NaturalLanguage
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NLContextualEmbeddingResult"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public NLContextualEmbeddingResult Init() =>
-            ((delegate* unmanaged<nint, nint, NLContextualEmbeddingResult>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_EnumerateTokenVectorsInRangeUsingBlock { internal static nint Value; }
         public void EnumerateTokenVectorsInRangeUsingBlock(Foundation.NSRange arg_range, nint arg_block) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSRange, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EnumerateTokenVectorsInRangeUsingBlock.Value, Native.Library, "enumerateTokenVectorsInRange:usingBlock:"u8), arg_range, arg_block);

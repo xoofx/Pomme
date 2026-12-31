@@ -17,9 +17,6 @@ public static unsafe partial class MetricKit
         private static class Cache_JSONRepresentation { internal static nint Value; }
         public Foundation.NSData JSONRepresentation() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_JSONRepresentation.Value, Native.Library, "JSONRepresentation"u8));
-        private static class Cache_DictionaryRepresentation { internal static nint Value; }
-        public Foundation.NSDictionary DictionaryRepresentation() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DictionaryRepresentation.Value, Native.Library, "DictionaryRepresentation"u8));
         private static class Cache_InstanceDictionaryRepresentation { internal static nint Value; }
         public Foundation.NSDictionary InstanceDictionaryRepresentation() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InstanceDictionaryRepresentation.Value, Native.Library, "dictionaryRepresentation"u8));
@@ -126,9 +123,6 @@ public static unsafe partial class MetricKit
         private static class Cache_JSONRepresentation { internal static nint Value; }
         public Foundation.NSData JSONRepresentation() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_JSONRepresentation.Value, Native.Library, "JSONRepresentation"u8));
-        private static class Cache_DictionaryRepresentation { internal static nint Value; }
-        public Foundation.NSDictionary DictionaryRepresentation() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DictionaryRepresentation.Value, Native.Library, "DictionaryRepresentation"u8));
         private static class Cache_InstanceDictionaryRepresentation { internal static nint Value; }
         public Foundation.NSDictionary InstanceDictionaryRepresentation() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InstanceDictionaryRepresentation.Value, Native.Library, "dictionaryRepresentation"u8));
@@ -492,9 +486,6 @@ public static unsafe partial class MetricKit
         private static class Cache_JSONRepresentation { internal static nint Value; }
         public Foundation.NSData JSONRepresentation() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_JSONRepresentation.Value, Native.Library, "JSONRepresentation"u8));
-        private static class Cache_DictionaryRepresentation { internal static nint Value; }
-        public Foundation.NSDictionary DictionaryRepresentation() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DictionaryRepresentation.Value, Native.Library, "DictionaryRepresentation"u8));
         private static class Cache_InstanceDictionaryRepresentation { internal static nint Value; }
         public Foundation.NSDictionary InstanceDictionaryRepresentation() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InstanceDictionaryRepresentation.Value, Native.Library, "dictionaryRepresentation"u8));
@@ -775,9 +766,6 @@ public static unsafe partial class MetricKit
         private static class Cache_HangDiagnostics { internal static nint Value; }
         public Foundation.NSArray HangDiagnostics() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HangDiagnostics.Value, Native.Library, "hangDiagnostics"u8));
-        private static class Cache_AppLaunchDiagnostics { internal static nint Value; }
-        public Foundation.NSArray AppLaunchDiagnostics() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AppLaunchDiagnostics.Value, Native.Library, "appLaunchDiagnostics"u8));
         private static class Cache_CrashDiagnostics { internal static nint Value; }
         public Foundation.NSArray CrashDiagnostics() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CrashDiagnostics.Value, Native.Library, "crashDiagnostics"u8));
@@ -827,9 +815,13 @@ public static unsafe partial class MetricKit
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MXMetricManagerSubscriber"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_DidReceiveMetricPayloads { internal static nint Value; }
+        public bool CanInvoke_DidReceiveMetricPayloads() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_DidReceiveMetricPayloads.Value, Native.Library, "didReceiveMetricPayloads:"u8)));
         public void DidReceiveMetricPayloads(Foundation.NSArray arg_payloads) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DidReceiveMetricPayloads.Value, Native.Library, "didReceiveMetricPayloads:"u8), arg_payloads);
         private static class Cache_DidReceiveDiagnosticPayloads { internal static nint Value; }
+        public bool CanInvoke_DidReceiveDiagnosticPayloads() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_DidReceiveDiagnosticPayloads.Value, Native.Library, "didReceiveDiagnosticPayloads:"u8)));
         public void DidReceiveDiagnosticPayloads(Foundation.NSArray arg_payloads) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DidReceiveDiagnosticPayloads.Value, Native.Library, "didReceiveDiagnosticPayloads:"u8), arg_payloads);
     }
@@ -842,6 +834,4 @@ public static unsafe partial class MetricKit
         MXErrorLaunchTaskUnknown = unchecked((long)4),
         MXErrorLaunchTaskInternalFailure = unchecked((long)5),
     }
-    private static class Cache_MXErrorDomain { internal static nint Value; }
-    public static Foundation.NSString MXErrorDomain => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_MXErrorDomain.Value, Native.Library, "MXErrorDomain");
 }

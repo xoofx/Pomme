@@ -16,12 +16,6 @@ public static unsafe partial class SecurityUI
         private static class Cache_InitWithTrust { internal static nint Value; }
         public SFCertificatePresentation InitWithTrust(void* arg_trust) =>
             ((delegate* unmanaged<nint, nint, void*, SFCertificatePresentation>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithTrust.Value, Native.Library, "initWithTrust:"u8), arg_trust);
-        private static class Cache_Init { internal static nint Value; }
-        public SFCertificatePresentation Init() =>
-            ((delegate* unmanaged<nint, nint, SFCertificatePresentation>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static SFCertificatePresentation New() =>
-            ((delegate* unmanaged<nint, nint, SFCertificatePresentation>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_PresentSheetInWindowDismissHandler { internal static nint Value; }
         public void PresentSheetInWindowDismissHandler(AppKit.NSWindow arg_window, nint arg_dismissHandler) =>
             ((delegate* unmanaged<nint, nint, AppKit.NSWindow, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PresentSheetInWindowDismissHandler.Value, Native.Library, "presentSheetInWindow:dismissHandler:"u8), arg_window, arg_dismissHandler);

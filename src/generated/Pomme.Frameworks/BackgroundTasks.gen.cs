@@ -14,12 +14,6 @@ public static unsafe partial class BackgroundTasks
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "BGTaskRequest"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public BGTaskRequest Init() =>
-            ((delegate* unmanaged<nint, nint, BGTaskRequest>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static BGTaskRequest New() =>
-            ((delegate* unmanaged<nint, nint, BGTaskRequest>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_Identifier { internal static nint Value; }
         public Foundation.NSString Identifier() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Identifier.Value, Native.Library, "identifier"u8));
@@ -120,12 +114,6 @@ public static unsafe partial class BackgroundTasks
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "BGTaskScheduler"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public BGTaskScheduler Init() =>
-            ((delegate* unmanaged<nint, nint, BGTaskScheduler>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static BGTaskScheduler New() =>
-            ((delegate* unmanaged<nint, nint, BGTaskScheduler>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_RegisterForTaskWithIdentifierUsingQueueLaunchHandler { internal static nint Value; }
         public bool RegisterForTaskWithIdentifierUsingQueueLaunchHandler(Foundation.NSString arg_identifier, ObjCRuntime.NSObject arg_queue, nint arg_launchHandler) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, ObjCRuntime.NSObject, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RegisterForTaskWithIdentifierUsingQueueLaunchHandler.Value, Native.Library, "registerForTaskWithIdentifier:usingQueue:launchHandler:"u8), arg_identifier, arg_queue, arg_launchHandler);
@@ -144,9 +132,6 @@ public static unsafe partial class BackgroundTasks
         private static class Cache_SharedScheduler { internal static nint Value; }
         public static BackgroundTasks.BGTaskScheduler SharedScheduler() =>
             ((delegate* unmanaged<nint, nint, BackgroundTasks.BGTaskScheduler>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SharedScheduler.Value, Native.Library, "sharedScheduler"u8));
-        private static class Cache_SupportedResources { internal static nint Value; }
-        public static BackgroundTasks.BGContinuedProcessingTaskRequestResources SupportedResources() =>
-            ((delegate* unmanaged<nint, nint, BackgroundTasks.BGContinuedProcessingTaskRequestResources>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SupportedResources.Value, Native.Library, "supportedResources"u8));
     }
     public readonly partial struct BGTask(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -155,12 +140,6 @@ public static unsafe partial class BackgroundTasks
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "BGTask"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public BGTask Init() =>
-            ((delegate* unmanaged<nint, nint, BGTask>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static BGTask New() =>
-            ((delegate* unmanaged<nint, nint, BGTask>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_SetTaskCompletedWithSuccess { internal static nint Value; }
         public void SetTaskCompletedWithSuccess(bool arg_success) =>
             ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetTaskCompletedWithSuccess.Value, Native.Library, "setTaskCompletedWithSuccess:"u8), arg_success);
@@ -233,6 +212,4 @@ public static unsafe partial class BackgroundTasks
         BGTaskSchedulerErrorCodeNotPermitted = unchecked((long)3),
         BGTaskSchedulerErrorCodeImmediateRunIneligible = unchecked((long)4),
     }
-    private static class Cache_BGTaskSchedulerErrorDomain { internal static nint Value; }
-    public static Foundation.NSString BGTaskSchedulerErrorDomain => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_BGTaskSchedulerErrorDomain.Value, Native.Library, "BGTaskSchedulerErrorDomain");
 }

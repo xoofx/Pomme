@@ -200,9 +200,6 @@ public static unsafe partial class GameKit
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GKLeaderboardEntry"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public GKLeaderboardEntry Init() =>
-            ((delegate* unmanaged<nint, nint, GKLeaderboardEntry>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_Player { internal static nint Value; }
         public GameKit.GKPlayer Player() =>
             ((delegate* unmanaged<nint, nint, GameKit.GKPlayer>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Player.Value, Native.Library, "player"u8));
@@ -315,9 +312,6 @@ public static unsafe partial class GameKit
         private static class Cache_ChallengeComposeControllerWithMessagePlayersCompletion { internal static nint Value; }
         public AppKit.NSViewController ChallengeComposeControllerWithMessagePlayersCompletion(Foundation.NSString arg_message, Foundation.NSArray arg_players, nint arg_completionHandler) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSArray, nint, AppKit.NSViewController>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ChallengeComposeControllerWithMessagePlayersCompletion.Value, Native.Library, "challengeComposeControllerWithMessage:players:completion:"u8), arg_message, arg_players, arg_completionHandler);
-        private static class Cache_ChallengeComposeControllerWithPlayersMessageCompletionHandler { internal static nint Value; }
-        public AppKit.NSViewController ChallengeComposeControllerWithPlayersMessageCompletionHandler(Foundation.NSArray arg_playerIDs, Foundation.NSString arg_message, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, Foundation.NSString, nint, AppKit.NSViewController>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ChallengeComposeControllerWithPlayersMessageCompletionHandler.Value, Native.Library, "challengeComposeControllerWithPlayers:message:completionHandler:"u8), arg_playerIDs, arg_message, arg_completionHandler);
     }
     public readonly partial struct GKAchievement(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -400,9 +394,6 @@ public static unsafe partial class GameKit
         private static class Cache_ChallengeComposeControllerWithMessagePlayersCompletion { internal static nint Value; }
         public AppKit.NSViewController ChallengeComposeControllerWithMessagePlayersCompletion(Foundation.NSString arg_message, Foundation.NSArray arg_players, nint arg_completionHandler) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSArray, nint, AppKit.NSViewController>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ChallengeComposeControllerWithMessagePlayersCompletion.Value, Native.Library, "challengeComposeControllerWithMessage:players:completion:"u8), arg_message, arg_players, arg_completionHandler);
-        private static class Cache_ChallengeComposeControllerWithPlayersMessageCompletionHandler { internal static nint Value; }
-        public AppKit.NSViewController ChallengeComposeControllerWithPlayersMessageCompletionHandler(Foundation.NSArray arg_playerIDs, Foundation.NSString arg_message, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, Foundation.NSString, nint, AppKit.NSViewController>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ChallengeComposeControllerWithPlayersMessageCompletionHandler.Value, Native.Library, "challengeComposeControllerWithPlayers:message:completionHandler:"u8), arg_playerIDs, arg_message, arg_completionHandler);
     }
     public readonly partial struct GKViewControllerProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -555,12 +546,6 @@ public static unsafe partial class GameKit
         private static class Cache_SetActive { internal static nint Value; }
         public void SetActive(bool arg_active) =>
             ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetActive.Value, Native.Library, "setActive:"u8), arg_active);
-        private static class Cache_IsFocused { internal static nint Value; }
-        public bool IsFocused() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsFocused.Value, Native.Library, "isFocused"u8));
-        private static class Cache_SetFocused { internal static nint Value; }
-        public void SetFocused(bool arg_focused) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetFocused.Value, Native.Library, "setFocused:"u8), arg_focused);
         private static class Cache_IsVisible { internal static nint Value; }
         public bool IsVisible() =>
             ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsVisible.Value, Native.Library, "isVisible"u8));
@@ -596,9 +581,6 @@ public static unsafe partial class GameKit
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GKGameActivity"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public GKGameActivity Init() =>
-            ((delegate* unmanaged<nint, nint, GKGameActivity>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_StartWithDefinitionPartyCodeError { internal static nint Value; }
         public static GameKit.GKGameActivity StartWithDefinitionPartyCodeError(GameKit.GKGameActivityDefinition arg_activityDefinition, Foundation.NSString arg_partyCode, Foundation.NSError* arg_error) =>
             ((delegate* unmanaged<nint, nint, GameKit.GKGameActivityDefinition, Foundation.NSString, Foundation.NSError*, GameKit.GKGameActivity>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_StartWithDefinitionPartyCodeError.Value, Native.Library, "startWithDefinition:partyCode:error:"u8), arg_activityDefinition, arg_partyCode, arg_error);
@@ -712,9 +694,6 @@ public static unsafe partial class GameKit
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GKGameActivityDefinition"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public GKGameActivityDefinition Init() =>
-            ((delegate* unmanaged<nint, nint, GKGameActivityDefinition>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_LoadAchievementDescriptionsWithCompletionHandler { internal static nint Value; }
         public void LoadAchievementDescriptionsWithCompletionHandler(nint arg_completionHandler) =>
             ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LoadAchievementDescriptionsWithCompletionHandler.Value, Native.Library, "loadAchievementDescriptionsWithCompletionHandler:"u8), arg_completionHandler);
@@ -997,24 +976,38 @@ public static unsafe partial class GameKit
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "GKChallengeEventHandlerDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_LocalPlayerDidSelectChallenge { internal static nint Value; }
+        public bool CanInvoke_LocalPlayerDidSelectChallenge() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_LocalPlayerDidSelectChallenge.Value, Native.Library, "localPlayerDidSelectChallenge:"u8)));
         public void LocalPlayerDidSelectChallenge(GameKit.GKChallenge arg_challenge) =>
             ((delegate* unmanaged<nint, nint, GameKit.GKChallenge, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LocalPlayerDidSelectChallenge.Value, Native.Library, "localPlayerDidSelectChallenge:"u8), arg_challenge);
         private static class Cache_ShouldShowBannerForLocallyReceivedChallenge { internal static nint Value; }
+        public bool CanInvoke_ShouldShowBannerForLocallyReceivedChallenge() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ShouldShowBannerForLocallyReceivedChallenge.Value, Native.Library, "shouldShowBannerForLocallyReceivedChallenge:"u8)));
         public bool ShouldShowBannerForLocallyReceivedChallenge(GameKit.GKChallenge arg_challenge) =>
             ((delegate* unmanaged<nint, nint, GameKit.GKChallenge, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ShouldShowBannerForLocallyReceivedChallenge.Value, Native.Library, "shouldShowBannerForLocallyReceivedChallenge:"u8), arg_challenge);
         private static class Cache_LocalPlayerDidReceiveChallenge { internal static nint Value; }
+        public bool CanInvoke_LocalPlayerDidReceiveChallenge() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_LocalPlayerDidReceiveChallenge.Value, Native.Library, "localPlayerDidReceiveChallenge:"u8)));
         public void LocalPlayerDidReceiveChallenge(GameKit.GKChallenge arg_challenge) =>
             ((delegate* unmanaged<nint, nint, GameKit.GKChallenge, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LocalPlayerDidReceiveChallenge.Value, Native.Library, "localPlayerDidReceiveChallenge:"u8), arg_challenge);
         private static class Cache_ShouldShowBannerForLocallyCompletedChallenge { internal static nint Value; }
+        public bool CanInvoke_ShouldShowBannerForLocallyCompletedChallenge() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ShouldShowBannerForLocallyCompletedChallenge.Value, Native.Library, "shouldShowBannerForLocallyCompletedChallenge:"u8)));
         public bool ShouldShowBannerForLocallyCompletedChallenge(GameKit.GKChallenge arg_challenge) =>
             ((delegate* unmanaged<nint, nint, GameKit.GKChallenge, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ShouldShowBannerForLocallyCompletedChallenge.Value, Native.Library, "shouldShowBannerForLocallyCompletedChallenge:"u8), arg_challenge);
         private static class Cache_LocalPlayerDidCompleteChallenge { internal static nint Value; }
+        public bool CanInvoke_LocalPlayerDidCompleteChallenge() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_LocalPlayerDidCompleteChallenge.Value, Native.Library, "localPlayerDidCompleteChallenge:"u8)));
         public void LocalPlayerDidCompleteChallenge(GameKit.GKChallenge arg_challenge) =>
             ((delegate* unmanaged<nint, nint, GameKit.GKChallenge, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LocalPlayerDidCompleteChallenge.Value, Native.Library, "localPlayerDidCompleteChallenge:"u8), arg_challenge);
         private static class Cache_ShouldShowBannerForRemotelyCompletedChallenge { internal static nint Value; }
+        public bool CanInvoke_ShouldShowBannerForRemotelyCompletedChallenge() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ShouldShowBannerForRemotelyCompletedChallenge.Value, Native.Library, "shouldShowBannerForRemotelyCompletedChallenge:"u8)));
         public bool ShouldShowBannerForRemotelyCompletedChallenge(GameKit.GKChallenge arg_challenge) =>
             ((delegate* unmanaged<nint, nint, GameKit.GKChallenge, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ShouldShowBannerForRemotelyCompletedChallenge.Value, Native.Library, "shouldShowBannerForRemotelyCompletedChallenge:"u8), arg_challenge);
         private static class Cache_RemotePlayerDidCompleteChallenge { internal static nint Value; }
+        public bool CanInvoke_RemotePlayerDidCompleteChallenge() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_RemotePlayerDidCompleteChallenge.Value, Native.Library, "remotePlayerDidCompleteChallenge:"u8)));
         public void RemotePlayerDidCompleteChallenge(GameKit.GKChallenge arg_challenge) =>
             ((delegate* unmanaged<nint, nint, GameKit.GKChallenge, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RemotePlayerDidCompleteChallenge.Value, Native.Library, "remotePlayerDidCompleteChallenge:"u8), arg_challenge);
     }
@@ -1077,15 +1070,23 @@ public static unsafe partial class GameKit
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "GKChallengeListener"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_PlayerWantsToPlayChallenge { internal static nint Value; }
+        public bool CanInvoke_PlayerWantsToPlayChallenge() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PlayerWantsToPlayChallenge.Value, Native.Library, "player:wantsToPlayChallenge:"u8)));
         public void PlayerWantsToPlayChallenge(GameKit.GKPlayer arg_player, GameKit.GKChallenge arg_challenge) =>
             ((delegate* unmanaged<nint, nint, GameKit.GKPlayer, GameKit.GKChallenge, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PlayerWantsToPlayChallenge.Value, Native.Library, "player:wantsToPlayChallenge:"u8), arg_player, arg_challenge);
         private static class Cache_PlayerDidReceiveChallenge { internal static nint Value; }
+        public bool CanInvoke_PlayerDidReceiveChallenge() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PlayerDidReceiveChallenge.Value, Native.Library, "player:didReceiveChallenge:"u8)));
         public void PlayerDidReceiveChallenge(GameKit.GKPlayer arg_player, GameKit.GKChallenge arg_challenge) =>
             ((delegate* unmanaged<nint, nint, GameKit.GKPlayer, GameKit.GKChallenge, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PlayerDidReceiveChallenge.Value, Native.Library, "player:didReceiveChallenge:"u8), arg_player, arg_challenge);
         private static class Cache_PlayerDidCompleteChallengeIssuedByFriend { internal static nint Value; }
+        public bool CanInvoke_PlayerDidCompleteChallengeIssuedByFriend() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PlayerDidCompleteChallengeIssuedByFriend.Value, Native.Library, "player:didCompleteChallenge:issuedByFriend:"u8)));
         public void PlayerDidCompleteChallengeIssuedByFriend(GameKit.GKPlayer arg_player, GameKit.GKChallenge arg_challenge, GameKit.GKPlayer arg_friendPlayer) =>
             ((delegate* unmanaged<nint, nint, GameKit.GKPlayer, GameKit.GKChallenge, GameKit.GKPlayer, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PlayerDidCompleteChallengeIssuedByFriend.Value, Native.Library, "player:didCompleteChallenge:issuedByFriend:"u8), arg_player, arg_challenge, arg_friendPlayer);
         private static class Cache_PlayerIssuedChallengeWasCompletedByFriend { internal static nint Value; }
+        public bool CanInvoke_PlayerIssuedChallengeWasCompletedByFriend() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PlayerIssuedChallengeWasCompletedByFriend.Value, Native.Library, "player:issuedChallengeWasCompleted:byFriend:"u8)));
         public void PlayerIssuedChallengeWasCompletedByFriend(GameKit.GKPlayer arg_player, GameKit.GKChallenge arg_challenge, GameKit.GKPlayer arg_friendPlayer) =>
             ((delegate* unmanaged<nint, nint, GameKit.GKPlayer, GameKit.GKChallenge, GameKit.GKPlayer, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PlayerIssuedChallengeWasCompletedByFriend.Value, Native.Library, "player:issuedChallengeWasCompleted:byFriend:"u8), arg_player, arg_challenge, arg_friendPlayer);
     }
@@ -1211,11 +1212,11 @@ public static unsafe partial class GameKit
         public void SetQueueName(Foundation.NSString arg_queueName) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetQueueName.Value, Native.Library, "setQueueName:"u8), arg_queueName);
         private static class Cache_Properties { internal static nint Value; }
-        public Foundation.NSDictionary* Properties() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Properties.Value, Native.Library, "properties"u8));
+        public Foundation.NSDictionary Properties() =>
+            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Properties.Value, Native.Library, "properties"u8));
         private static class Cache_SetProperties { internal static nint Value; }
-        public void SetProperties(Foundation.NSDictionary* arg_properties) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary*, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetProperties.Value, Native.Library, "setProperties:"u8), arg_properties);
+        public void SetProperties(Foundation.NSDictionary arg_properties) =>
+            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetProperties.Value, Native.Library, "setProperties:"u8), arg_properties);
         private static class Cache_RecipientProperties { internal static nint Value; }
         public Foundation.NSDictionary RecipientProperties() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RecipientProperties.Value, Native.Library, "recipientProperties"u8));
@@ -1283,27 +1284,43 @@ public static unsafe partial class GameKit
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "GKMatchDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_MatchDidReceiveDataFromRemotePlayer { internal static nint Value; }
+        public bool CanInvoke_MatchDidReceiveDataFromRemotePlayer() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_MatchDidReceiveDataFromRemotePlayer.Value, Native.Library, "match:didReceiveData:fromRemotePlayer:"u8)));
         public void MatchDidReceiveDataFromRemotePlayer(GameKit.GKMatch arg_match, Foundation.NSData arg_data, GameKit.GKPlayer arg_player) =>
             ((delegate* unmanaged<nint, nint, GameKit.GKMatch, Foundation.NSData, GameKit.GKPlayer, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MatchDidReceiveDataFromRemotePlayer.Value, Native.Library, "match:didReceiveData:fromRemotePlayer:"u8), arg_match, arg_data, arg_player);
         private static class Cache_MatchDidReceiveDataForRecipientFromRemotePlayer { internal static nint Value; }
+        public bool CanInvoke_MatchDidReceiveDataForRecipientFromRemotePlayer() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_MatchDidReceiveDataForRecipientFromRemotePlayer.Value, Native.Library, "match:didReceiveData:forRecipient:fromRemotePlayer:"u8)));
         public void MatchDidReceiveDataForRecipientFromRemotePlayer(GameKit.GKMatch arg_match, Foundation.NSData arg_data, GameKit.GKPlayer arg_recipient, GameKit.GKPlayer arg_player) =>
             ((delegate* unmanaged<nint, nint, GameKit.GKMatch, Foundation.NSData, GameKit.GKPlayer, GameKit.GKPlayer, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MatchDidReceiveDataForRecipientFromRemotePlayer.Value, Native.Library, "match:didReceiveData:forRecipient:fromRemotePlayer:"u8), arg_match, arg_data, arg_recipient, arg_player);
         private static class Cache_MatchPlayerDidChangeConnectionState { internal static nint Value; }
+        public bool CanInvoke_MatchPlayerDidChangeConnectionState() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_MatchPlayerDidChangeConnectionState.Value, Native.Library, "match:player:didChangeConnectionState:"u8)));
         public void MatchPlayerDidChangeConnectionState(GameKit.GKMatch arg_match, GameKit.GKPlayer arg_player, GameKit.GKPlayerConnectionState arg_state) =>
             ((delegate* unmanaged<nint, nint, GameKit.GKMatch, GameKit.GKPlayer, GameKit.GKPlayerConnectionState, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MatchPlayerDidChangeConnectionState.Value, Native.Library, "match:player:didChangeConnectionState:"u8), arg_match, arg_player, arg_state);
         private static class Cache_MatchDidFailWithError { internal static nint Value; }
+        public bool CanInvoke_MatchDidFailWithError() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_MatchDidFailWithError.Value, Native.Library, "match:didFailWithError:"u8)));
         public void MatchDidFailWithError(GameKit.GKMatch arg_match, Foundation.NSError arg_error) =>
             ((delegate* unmanaged<nint, nint, GameKit.GKMatch, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MatchDidFailWithError.Value, Native.Library, "match:didFailWithError:"u8), arg_match, arg_error);
         private static class Cache_MatchShouldReinviteDisconnectedPlayer { internal static nint Value; }
+        public bool CanInvoke_MatchShouldReinviteDisconnectedPlayer() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_MatchShouldReinviteDisconnectedPlayer.Value, Native.Library, "match:shouldReinviteDisconnectedPlayer:"u8)));
         public bool MatchShouldReinviteDisconnectedPlayer(GameKit.GKMatch arg_match, GameKit.GKPlayer arg_player) =>
             ((delegate* unmanaged<nint, nint, GameKit.GKMatch, GameKit.GKPlayer, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MatchShouldReinviteDisconnectedPlayer.Value, Native.Library, "match:shouldReinviteDisconnectedPlayer:"u8), arg_match, arg_player);
         private static class Cache_MatchDidReceiveDataFromPlayer { internal static nint Value; }
+        public bool CanInvoke_MatchDidReceiveDataFromPlayer() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_MatchDidReceiveDataFromPlayer.Value, Native.Library, "match:didReceiveData:fromPlayer:"u8)));
         public void MatchDidReceiveDataFromPlayer(GameKit.GKMatch arg_match, Foundation.NSData arg_data, Foundation.NSString arg_playerID) =>
             ((delegate* unmanaged<nint, nint, GameKit.GKMatch, Foundation.NSData, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MatchDidReceiveDataFromPlayer.Value, Native.Library, "match:didReceiveData:fromPlayer:"u8), arg_match, arg_data, arg_playerID);
         private static class Cache_MatchPlayerDidChangeState { internal static nint Value; }
+        public bool CanInvoke_MatchPlayerDidChangeState() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_MatchPlayerDidChangeState.Value, Native.Library, "match:player:didChangeState:"u8)));
         public void MatchPlayerDidChangeState(GameKit.GKMatch arg_match, Foundation.NSString arg_playerID, GameKit.GKPlayerConnectionState arg_state) =>
             ((delegate* unmanaged<nint, nint, GameKit.GKMatch, Foundation.NSString, GameKit.GKPlayerConnectionState, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MatchPlayerDidChangeState.Value, Native.Library, "match:player:didChangeState:"u8), arg_match, arg_playerID, arg_state);
         private static class Cache_MatchShouldReinvitePlayer { internal static nint Value; }
+        public bool CanInvoke_MatchShouldReinvitePlayer() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_MatchShouldReinvitePlayer.Value, Native.Library, "match:shouldReinvitePlayer:"u8)));
         public bool MatchShouldReinvitePlayer(GameKit.GKMatch arg_match, Foundation.NSString arg_playerID) =>
             ((delegate* unmanaged<nint, nint, GameKit.GKMatch, Foundation.NSString, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MatchShouldReinvitePlayer.Value, Native.Library, "match:shouldReinvitePlayer:"u8), arg_match, arg_playerID);
     }
@@ -1369,6 +1386,8 @@ public static unsafe partial class GameKit
         public static implicit operator ObjCRuntime.ObjCObject(GKGameActivityListenerProtocol value) => new(value.Handle);
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "GKGameActivityListener"u8);
         private static class Cache_PlayerWantsToPlayGameActivityCompletionHandler { internal static nint Value; }
+        public bool CanInvoke_PlayerWantsToPlayGameActivityCompletionHandler() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PlayerWantsToPlayGameActivityCompletionHandler.Value, Native.Library, "player:wantsToPlayGameActivity:completionHandler:"u8)));
         public void PlayerWantsToPlayGameActivityCompletionHandler(GameKit.GKPlayer arg_player, GameKit.GKGameActivity arg_activity, nint arg_completionHandler) =>
             ((delegate* unmanaged<nint, nint, GameKit.GKPlayer, GameKit.GKGameActivity, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PlayerWantsToPlayGameActivityCompletionHandler.Value, Native.Library, "player:wantsToPlayGameActivity:completionHandler:"u8), arg_player, arg_activity, arg_completionHandler);
     }
@@ -1453,21 +1472,33 @@ public static unsafe partial class GameKit
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "GKGameSessionEventListener"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_SessionDidAddPlayer { internal static nint Value; }
+        public bool CanInvoke_SessionDidAddPlayer() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SessionDidAddPlayer.Value, Native.Library, "session:didAddPlayer:"u8)));
         public void SessionDidAddPlayer(GameKit.GKGameSession arg_session, GameKit.GKCloudPlayer arg_player) =>
             ((delegate* unmanaged<nint, nint, GameKit.GKGameSession, GameKit.GKCloudPlayer, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SessionDidAddPlayer.Value, Native.Library, "session:didAddPlayer:"u8), arg_session, arg_player);
         private static class Cache_SessionDidRemovePlayer { internal static nint Value; }
+        public bool CanInvoke_SessionDidRemovePlayer() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SessionDidRemovePlayer.Value, Native.Library, "session:didRemovePlayer:"u8)));
         public void SessionDidRemovePlayer(GameKit.GKGameSession arg_session, GameKit.GKCloudPlayer arg_player) =>
             ((delegate* unmanaged<nint, nint, GameKit.GKGameSession, GameKit.GKCloudPlayer, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SessionDidRemovePlayer.Value, Native.Library, "session:didRemovePlayer:"u8), arg_session, arg_player);
         private static class Cache_SessionPlayerDidChangeConnectionState { internal static nint Value; }
+        public bool CanInvoke_SessionPlayerDidChangeConnectionState() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SessionPlayerDidChangeConnectionState.Value, Native.Library, "session:player:didChangeConnectionState:"u8)));
         public void SessionPlayerDidChangeConnectionState(GameKit.GKGameSession arg_session, GameKit.GKCloudPlayer arg_player, GameKit.GKConnectionState arg_newState) =>
             ((delegate* unmanaged<nint, nint, GameKit.GKGameSession, GameKit.GKCloudPlayer, GameKit.GKConnectionState, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SessionPlayerDidChangeConnectionState.Value, Native.Library, "session:player:didChangeConnectionState:"u8), arg_session, arg_player, arg_newState);
         private static class Cache_SessionPlayerDidSaveData { internal static nint Value; }
+        public bool CanInvoke_SessionPlayerDidSaveData() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SessionPlayerDidSaveData.Value, Native.Library, "session:player:didSaveData:"u8)));
         public void SessionPlayerDidSaveData(GameKit.GKGameSession arg_session, GameKit.GKCloudPlayer arg_player, Foundation.NSData arg_data) =>
             ((delegate* unmanaged<nint, nint, GameKit.GKGameSession, GameKit.GKCloudPlayer, Foundation.NSData, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SessionPlayerDidSaveData.Value, Native.Library, "session:player:didSaveData:"u8), arg_session, arg_player, arg_data);
         private static class Cache_SessionDidReceiveDataFromPlayer { internal static nint Value; }
+        public bool CanInvoke_SessionDidReceiveDataFromPlayer() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SessionDidReceiveDataFromPlayer.Value, Native.Library, "session:didReceiveData:fromPlayer:"u8)));
         public void SessionDidReceiveDataFromPlayer(GameKit.GKGameSession arg_session, Foundation.NSData arg_data, GameKit.GKCloudPlayer arg_player) =>
             ((delegate* unmanaged<nint, nint, GameKit.GKGameSession, Foundation.NSData, GameKit.GKCloudPlayer, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SessionDidReceiveDataFromPlayer.Value, Native.Library, "session:didReceiveData:fromPlayer:"u8), arg_session, arg_data, arg_player);
         private static class Cache_SessionDidReceiveMessageWithDataFromPlayer { internal static nint Value; }
+        public bool CanInvoke_SessionDidReceiveMessageWithDataFromPlayer() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SessionDidReceiveMessageWithDataFromPlayer.Value, Native.Library, "session:didReceiveMessage:withData:fromPlayer:"u8)));
         public void SessionDidReceiveMessageWithDataFromPlayer(GameKit.GKGameSession arg_session, Foundation.NSString arg_message, Foundation.NSData arg_data, GameKit.GKCloudPlayer arg_player) =>
             ((delegate* unmanaged<nint, nint, GameKit.GKGameSession, Foundation.NSString, Foundation.NSData, GameKit.GKCloudPlayer, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SessionDidReceiveMessageWithDataFromPlayer.Value, Native.Library, "session:didReceiveMessage:withData:fromPlayer:"u8), arg_session, arg_message, arg_data, arg_player);
     }
@@ -1576,27 +1607,43 @@ public static unsafe partial class GameKit
         public static implicit operator ObjCRuntime.ObjCObject(GKTurnBasedEventListenerProtocol value) => new(value.Handle);
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "GKTurnBasedEventListener"u8);
         private static class Cache_PlayerDidRequestMatchWithOtherPlayers { internal static nint Value; }
+        public bool CanInvoke_PlayerDidRequestMatchWithOtherPlayers() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PlayerDidRequestMatchWithOtherPlayers.Value, Native.Library, "player:didRequestMatchWithOtherPlayers:"u8)));
         public void PlayerDidRequestMatchWithOtherPlayers(GameKit.GKPlayer arg_player, Foundation.NSArray arg_playersToInvite) =>
             ((delegate* unmanaged<nint, nint, GameKit.GKPlayer, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PlayerDidRequestMatchWithOtherPlayers.Value, Native.Library, "player:didRequestMatchWithOtherPlayers:"u8), arg_player, arg_playersToInvite);
         private static class Cache_PlayerReceivedTurnEventForMatchDidBecomeActive { internal static nint Value; }
+        public bool CanInvoke_PlayerReceivedTurnEventForMatchDidBecomeActive() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PlayerReceivedTurnEventForMatchDidBecomeActive.Value, Native.Library, "player:receivedTurnEventForMatch:didBecomeActive:"u8)));
         public void PlayerReceivedTurnEventForMatchDidBecomeActive(GameKit.GKPlayer arg_player, GameKit.GKTurnBasedMatch arg_match, bool arg_didBecomeActive) =>
             ((delegate* unmanaged<nint, nint, GameKit.GKPlayer, GameKit.GKTurnBasedMatch, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PlayerReceivedTurnEventForMatchDidBecomeActive.Value, Native.Library, "player:receivedTurnEventForMatch:didBecomeActive:"u8), arg_player, arg_match, arg_didBecomeActive);
         private static class Cache_PlayerMatchEnded { internal static nint Value; }
+        public bool CanInvoke_PlayerMatchEnded() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PlayerMatchEnded.Value, Native.Library, "player:matchEnded:"u8)));
         public void PlayerMatchEnded(GameKit.GKPlayer arg_player, GameKit.GKTurnBasedMatch arg_match) =>
             ((delegate* unmanaged<nint, nint, GameKit.GKPlayer, GameKit.GKTurnBasedMatch, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PlayerMatchEnded.Value, Native.Library, "player:matchEnded:"u8), arg_player, arg_match);
         private static class Cache_PlayerReceivedExchangeRequestForMatch { internal static nint Value; }
+        public bool CanInvoke_PlayerReceivedExchangeRequestForMatch() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PlayerReceivedExchangeRequestForMatch.Value, Native.Library, "player:receivedExchangeRequest:forMatch:"u8)));
         public void PlayerReceivedExchangeRequestForMatch(GameKit.GKPlayer arg_player, GameKit.GKTurnBasedExchange arg_exchange, GameKit.GKTurnBasedMatch arg_match) =>
             ((delegate* unmanaged<nint, nint, GameKit.GKPlayer, GameKit.GKTurnBasedExchange, GameKit.GKTurnBasedMatch, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PlayerReceivedExchangeRequestForMatch.Value, Native.Library, "player:receivedExchangeRequest:forMatch:"u8), arg_player, arg_exchange, arg_match);
         private static class Cache_PlayerReceivedExchangeCancellationForMatch { internal static nint Value; }
+        public bool CanInvoke_PlayerReceivedExchangeCancellationForMatch() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PlayerReceivedExchangeCancellationForMatch.Value, Native.Library, "player:receivedExchangeCancellation:forMatch:"u8)));
         public void PlayerReceivedExchangeCancellationForMatch(GameKit.GKPlayer arg_player, GameKit.GKTurnBasedExchange arg_exchange, GameKit.GKTurnBasedMatch arg_match) =>
             ((delegate* unmanaged<nint, nint, GameKit.GKPlayer, GameKit.GKTurnBasedExchange, GameKit.GKTurnBasedMatch, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PlayerReceivedExchangeCancellationForMatch.Value, Native.Library, "player:receivedExchangeCancellation:forMatch:"u8), arg_player, arg_exchange, arg_match);
         private static class Cache_PlayerReceivedExchangeRepliesForCompletedExchangeForMatch { internal static nint Value; }
+        public bool CanInvoke_PlayerReceivedExchangeRepliesForCompletedExchangeForMatch() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PlayerReceivedExchangeRepliesForCompletedExchangeForMatch.Value, Native.Library, "player:receivedExchangeReplies:forCompletedExchange:forMatch:"u8)));
         public void PlayerReceivedExchangeRepliesForCompletedExchangeForMatch(GameKit.GKPlayer arg_player, Foundation.NSArray arg_replies, GameKit.GKTurnBasedExchange arg_exchange, GameKit.GKTurnBasedMatch arg_match) =>
             ((delegate* unmanaged<nint, nint, GameKit.GKPlayer, Foundation.NSArray, GameKit.GKTurnBasedExchange, GameKit.GKTurnBasedMatch, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PlayerReceivedExchangeRepliesForCompletedExchangeForMatch.Value, Native.Library, "player:receivedExchangeReplies:forCompletedExchange:forMatch:"u8), arg_player, arg_replies, arg_exchange, arg_match);
         private static class Cache_PlayerWantsToQuitMatch { internal static nint Value; }
+        public bool CanInvoke_PlayerWantsToQuitMatch() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PlayerWantsToQuitMatch.Value, Native.Library, "player:wantsToQuitMatch:"u8)));
         public void PlayerWantsToQuitMatch(GameKit.GKPlayer arg_player, GameKit.GKTurnBasedMatch arg_match) =>
             ((delegate* unmanaged<nint, nint, GameKit.GKPlayer, GameKit.GKTurnBasedMatch, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PlayerWantsToQuitMatch.Value, Native.Library, "player:wantsToQuitMatch:"u8), arg_player, arg_match);
         private static class Cache_PlayerDidRequestMatchWithPlayers { internal static nint Value; }
+        public bool CanInvoke_PlayerDidRequestMatchWithPlayers() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PlayerDidRequestMatchWithPlayers.Value, Native.Library, "player:didRequestMatchWithPlayers:"u8)));
         public void PlayerDidRequestMatchWithPlayers(GameKit.GKPlayer arg_player, Foundation.NSArray arg_playerIDsToInvite) =>
             ((delegate* unmanaged<nint, nint, GameKit.GKPlayer, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PlayerDidRequestMatchWithPlayers.Value, Native.Library, "player:didRequestMatchWithPlayers:"u8), arg_player, arg_playerIDsToInvite);
     }
@@ -1789,9 +1836,13 @@ public static unsafe partial class GameKit
         public void HandleTurnEventForMatchDidBecomeActive(GameKit.GKTurnBasedMatch arg_match, bool arg_didBecomeActive) =>
             ((delegate* unmanaged<nint, nint, GameKit.GKTurnBasedMatch, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HandleTurnEventForMatchDidBecomeActive.Value, Native.Library, "handleTurnEventForMatch:didBecomeActive:"u8), arg_match, arg_didBecomeActive);
         private static class Cache_HandleTurnEventForMatch { internal static nint Value; }
+        public bool CanInvoke_HandleTurnEventForMatch() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_HandleTurnEventForMatch.Value, Native.Library, "handleTurnEventForMatch:"u8)));
         public void HandleTurnEventForMatch(GameKit.GKTurnBasedMatch arg_match) =>
             ((delegate* unmanaged<nint, nint, GameKit.GKTurnBasedMatch, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HandleTurnEventForMatch.Value, Native.Library, "handleTurnEventForMatch:"u8), arg_match);
         private static class Cache_HandleMatchEnded { internal static nint Value; }
+        public bool CanInvoke_HandleMatchEnded() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_HandleMatchEnded.Value, Native.Library, "handleMatchEnded:"u8)));
         public void HandleMatchEnded(GameKit.GKTurnBasedMatch arg_match) =>
             ((delegate* unmanaged<nint, nint, GameKit.GKTurnBasedMatch, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HandleMatchEnded.Value, Native.Library, "handleMatchEnded:"u8), arg_match);
     }
@@ -1841,12 +1892,18 @@ public static unsafe partial class GameKit
         public static implicit operator ObjCRuntime.ObjCObject(GKInviteEventListenerProtocol value) => new(value.Handle);
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "GKInviteEventListener"u8);
         private static class Cache_PlayerDidAcceptInvite { internal static nint Value; }
+        public bool CanInvoke_PlayerDidAcceptInvite() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PlayerDidAcceptInvite.Value, Native.Library, "player:didAcceptInvite:"u8)));
         public void PlayerDidAcceptInvite(GameKit.GKPlayer arg_player, GameKit.GKInvite arg_invite) =>
             ((delegate* unmanaged<nint, nint, GameKit.GKPlayer, GameKit.GKInvite, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PlayerDidAcceptInvite.Value, Native.Library, "player:didAcceptInvite:"u8), arg_player, arg_invite);
         private static class Cache_PlayerDidRequestMatchWithRecipients { internal static nint Value; }
+        public bool CanInvoke_PlayerDidRequestMatchWithRecipients() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PlayerDidRequestMatchWithRecipients.Value, Native.Library, "player:didRequestMatchWithRecipients:"u8)));
         public void PlayerDidRequestMatchWithRecipients(GameKit.GKPlayer arg_player, Foundation.NSArray arg_recipientPlayers) =>
             ((delegate* unmanaged<nint, nint, GameKit.GKPlayer, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PlayerDidRequestMatchWithRecipients.Value, Native.Library, "player:didRequestMatchWithRecipients:"u8), arg_player, arg_recipientPlayers);
         private static class Cache_PlayerDidRequestMatchWithPlayers { internal static nint Value; }
+        public bool CanInvoke_PlayerDidRequestMatchWithPlayers() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PlayerDidRequestMatchWithPlayers.Value, Native.Library, "player:didRequestMatchWithPlayers:"u8)));
         public void PlayerDidRequestMatchWithPlayers(GameKit.GKPlayer arg_player, Foundation.NSArray arg_playerIDsToInvite) =>
             ((delegate* unmanaged<nint, nint, GameKit.GKPlayer, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PlayerDidRequestMatchWithPlayers.Value, Native.Library, "player:didRequestMatchWithPlayers:"u8), arg_player, arg_playerIDsToInvite);
     }
@@ -1858,8 +1915,8 @@ public static unsafe partial class GameKit
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GKMatchedPlayers"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_Properties { internal static nint Value; }
-        public Foundation.NSDictionary* Properties() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Properties.Value, Native.Library, "properties"u8));
+        public Foundation.NSDictionary Properties() =>
+            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Properties.Value, Native.Library, "properties"u8));
         private static class Cache_Players { internal static nint Value; }
         public Foundation.NSArray Players() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Players.Value, Native.Library, "players"u8));
@@ -1945,9 +2002,13 @@ public static unsafe partial class GameKit
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "GKSavedGameListener"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_PlayerDidModifySavedGame { internal static nint Value; }
+        public bool CanInvoke_PlayerDidModifySavedGame() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PlayerDidModifySavedGame.Value, Native.Library, "player:didModifySavedGame:"u8)));
         public void PlayerDidModifySavedGame(GameKit.GKPlayer arg_player, GameKit.GKSavedGame arg_savedGame) =>
             ((delegate* unmanaged<nint, nint, GameKit.GKPlayer, GameKit.GKSavedGame, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PlayerDidModifySavedGame.Value, Native.Library, "player:didModifySavedGame:"u8), arg_player, arg_savedGame);
         private static class Cache_PlayerHasConflictingSavedGames { internal static nint Value; }
+        public bool CanInvoke_PlayerHasConflictingSavedGames() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PlayerHasConflictingSavedGames.Value, Native.Library, "player:hasConflictingSavedGames:"u8)));
         public void PlayerHasConflictingSavedGames(GameKit.GKPlayer arg_player, Foundation.NSArray arg_savedGames) =>
             ((delegate* unmanaged<nint, nint, GameKit.GKPlayer, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PlayerHasConflictingSavedGames.Value, Native.Library, "player:hasConflictingSavedGames:"u8), arg_player, arg_savedGames);
     }
@@ -2052,9 +2113,6 @@ public static unsafe partial class GameKit
         private static class Cache_LoadFriendsWithIdentifiersCompletionHandler { internal static nint Value; }
         public void LoadFriendsWithIdentifiersCompletionHandler(Foundation.NSArray arg_identifiers, nint arg_completionHandler) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LoadFriendsWithIdentifiersCompletionHandler.Value, Native.Library, "loadFriendsWithIdentifiers:completionHandler:"u8), arg_identifiers, arg_completionHandler);
-        private static class Cache_PresentFriendRequestCreatorFromViewControllerError { internal static nint Value; }
-        public bool PresentFriendRequestCreatorFromViewControllerError(AppKit.NSViewController arg_viewController, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSViewController, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PresentFriendRequestCreatorFromViewControllerError.Value, Native.Library, "presentFriendRequestCreatorFromViewController:error:"u8), arg_viewController, arg_error);
         private static class Cache_PresentFriendRequestCreatorFromWindowError { internal static nint Value; }
         public bool PresentFriendRequestCreatorFromWindowError(AppKit.NSWindow arg_window, Foundation.NSError* arg_error) =>
             ((delegate* unmanaged<nint, nint, AppKit.NSWindow, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PresentFriendRequestCreatorFromWindowError.Value, Native.Library, "presentFriendRequestCreatorFromWindow:error:"u8), arg_window, arg_error);
@@ -2147,9 +2205,6 @@ public static unsafe partial class GameKit
         private static class Cache_SetHostedPlayerConnected { internal static nint Value; }
         public void SetHostedPlayerConnected(Foundation.NSString arg_playerID, bool arg_connected) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetHostedPlayerConnected.Value, Native.Library, "setHostedPlayer:connected:"u8), arg_playerID, arg_connected);
-        private static class Cache_SetHostedPlayerReady { internal static nint Value; }
-        public void SetHostedPlayerReady(Foundation.NSString arg_playerID) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetHostedPlayerReady.Value, Native.Library, "setHostedPlayerReady:"u8), arg_playerID);
     }
     public readonly partial struct GKMatchmakerViewControllerDelegateProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -2164,21 +2219,33 @@ public static unsafe partial class GameKit
         public void MatchmakerViewControllerDidFailWithError(GameKit.GKMatchmakerViewController arg_viewController, Foundation.NSError arg_error) =>
             ((delegate* unmanaged<nint, nint, GameKit.GKMatchmakerViewController, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MatchmakerViewControllerDidFailWithError.Value, Native.Library, "matchmakerViewController:didFailWithError:"u8), arg_viewController, arg_error);
         private static class Cache_MatchmakerViewControllerDidFindMatch { internal static nint Value; }
+        public bool CanInvoke_MatchmakerViewControllerDidFindMatch() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_MatchmakerViewControllerDidFindMatch.Value, Native.Library, "matchmakerViewController:didFindMatch:"u8)));
         public void MatchmakerViewControllerDidFindMatch(GameKit.GKMatchmakerViewController arg_viewController, GameKit.GKMatch arg_match) =>
             ((delegate* unmanaged<nint, nint, GameKit.GKMatchmakerViewController, GameKit.GKMatch, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MatchmakerViewControllerDidFindMatch.Value, Native.Library, "matchmakerViewController:didFindMatch:"u8), arg_viewController, arg_match);
         private static class Cache_MatchmakerViewControllerDidFindHostedPlayers { internal static nint Value; }
+        public bool CanInvoke_MatchmakerViewControllerDidFindHostedPlayers() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_MatchmakerViewControllerDidFindHostedPlayers.Value, Native.Library, "matchmakerViewController:didFindHostedPlayers:"u8)));
         public void MatchmakerViewControllerDidFindHostedPlayers(GameKit.GKMatchmakerViewController arg_viewController, Foundation.NSArray arg_players) =>
             ((delegate* unmanaged<nint, nint, GameKit.GKMatchmakerViewController, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MatchmakerViewControllerDidFindHostedPlayers.Value, Native.Library, "matchmakerViewController:didFindHostedPlayers:"u8), arg_viewController, arg_players);
         private static class Cache_MatchmakerViewControllerHostedPlayerDidAccept { internal static nint Value; }
+        public bool CanInvoke_MatchmakerViewControllerHostedPlayerDidAccept() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_MatchmakerViewControllerHostedPlayerDidAccept.Value, Native.Library, "matchmakerViewController:hostedPlayerDidAccept:"u8)));
         public void MatchmakerViewControllerHostedPlayerDidAccept(GameKit.GKMatchmakerViewController arg_viewController, GameKit.GKPlayer arg_player) =>
             ((delegate* unmanaged<nint, nint, GameKit.GKMatchmakerViewController, GameKit.GKPlayer, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MatchmakerViewControllerHostedPlayerDidAccept.Value, Native.Library, "matchmakerViewController:hostedPlayerDidAccept:"u8), arg_viewController, arg_player);
         private static class Cache_MatchmakerViewControllerGetMatchPropertiesForRecipientWithCompletionHandler { internal static nint Value; }
+        public bool CanInvoke_MatchmakerViewControllerGetMatchPropertiesForRecipientWithCompletionHandler() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_MatchmakerViewControllerGetMatchPropertiesForRecipientWithCompletionHandler.Value, Native.Library, "matchmakerViewController:getMatchPropertiesForRecipient:withCompletionHandler:"u8)));
         public void MatchmakerViewControllerGetMatchPropertiesForRecipientWithCompletionHandler(GameKit.GKMatchmakerViewController arg_viewController, GameKit.GKPlayer arg_recipient, nint arg_completionHandler) =>
             ((delegate* unmanaged<nint, nint, GameKit.GKMatchmakerViewController, GameKit.GKPlayer, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MatchmakerViewControllerGetMatchPropertiesForRecipientWithCompletionHandler.Value, Native.Library, "matchmakerViewController:getMatchPropertiesForRecipient:withCompletionHandler:"u8), arg_viewController, arg_recipient, arg_completionHandler);
         private static class Cache_MatchmakerViewControllerDidFindPlayers { internal static nint Value; }
+        public bool CanInvoke_MatchmakerViewControllerDidFindPlayers() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_MatchmakerViewControllerDidFindPlayers.Value, Native.Library, "matchmakerViewController:didFindPlayers:"u8)));
         public void MatchmakerViewControllerDidFindPlayers(GameKit.GKMatchmakerViewController arg_viewController, Foundation.NSArray arg_playerIDs) =>
             ((delegate* unmanaged<nint, nint, GameKit.GKMatchmakerViewController, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MatchmakerViewControllerDidFindPlayers.Value, Native.Library, "matchmakerViewController:didFindPlayers:"u8), arg_viewController, arg_playerIDs);
         private static class Cache_MatchmakerViewControllerDidReceiveAcceptFromHostedPlayer { internal static nint Value; }
+        public bool CanInvoke_MatchmakerViewControllerDidReceiveAcceptFromHostedPlayer() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_MatchmakerViewControllerDidReceiveAcceptFromHostedPlayer.Value, Native.Library, "matchmakerViewController:didReceiveAcceptFromHostedPlayer:"u8)));
         public void MatchmakerViewControllerDidReceiveAcceptFromHostedPlayer(GameKit.GKMatchmakerViewController arg_viewController, Foundation.NSString arg_playerID) =>
             ((delegate* unmanaged<nint, nint, GameKit.GKMatchmakerViewController, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MatchmakerViewControllerDidReceiveAcceptFromHostedPlayer.Value, Native.Library, "matchmakerViewController:didReceiveAcceptFromHostedPlayer:"u8), arg_viewController, arg_playerID);
     }
@@ -2203,15 +2270,23 @@ public static unsafe partial class GameKit
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "GKSessionDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_SessionPeerDidChangeState { internal static nint Value; }
+        public bool CanInvoke_SessionPeerDidChangeState() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SessionPeerDidChangeState.Value, Native.Library, "session:peer:didChangeState:"u8)));
         public void SessionPeerDidChangeState(GameKit.GKSession arg_session, Foundation.NSString arg_peerID, GameKit.GKPeerConnectionState arg_state) =>
             ((delegate* unmanaged<nint, nint, GameKit.GKSession, Foundation.NSString, GameKit.GKPeerConnectionState, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SessionPeerDidChangeState.Value, Native.Library, "session:peer:didChangeState:"u8), arg_session, arg_peerID, arg_state);
         private static class Cache_SessionDidReceiveConnectionRequestFromPeer { internal static nint Value; }
+        public bool CanInvoke_SessionDidReceiveConnectionRequestFromPeer() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SessionDidReceiveConnectionRequestFromPeer.Value, Native.Library, "session:didReceiveConnectionRequestFromPeer:"u8)));
         public void SessionDidReceiveConnectionRequestFromPeer(GameKit.GKSession arg_session, Foundation.NSString arg_peerID) =>
             ((delegate* unmanaged<nint, nint, GameKit.GKSession, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SessionDidReceiveConnectionRequestFromPeer.Value, Native.Library, "session:didReceiveConnectionRequestFromPeer:"u8), arg_session, arg_peerID);
         private static class Cache_SessionConnectionWithPeerFailedWithError { internal static nint Value; }
+        public bool CanInvoke_SessionConnectionWithPeerFailedWithError() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SessionConnectionWithPeerFailedWithError.Value, Native.Library, "session:connectionWithPeerFailed:withError:"u8)));
         public void SessionConnectionWithPeerFailedWithError(GameKit.GKSession arg_session, Foundation.NSString arg_peerID, Foundation.NSError arg_error) =>
             ((delegate* unmanaged<nint, nint, GameKit.GKSession, Foundation.NSString, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SessionConnectionWithPeerFailedWithError.Value, Native.Library, "session:connectionWithPeerFailed:withError:"u8), arg_session, arg_peerID, arg_error);
         private static class Cache_SessionDidFailWithError { internal static nint Value; }
+        public bool CanInvoke_SessionDidFailWithError() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SessionDidFailWithError.Value, Native.Library, "session:didFailWithError:"u8)));
         public void SessionDidFailWithError(GameKit.GKSession arg_session, Foundation.NSError arg_error) =>
             ((delegate* unmanaged<nint, nint, GameKit.GKSession, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SessionDidFailWithError.Value, Native.Library, "session:didFailWithError:"u8), arg_session, arg_error);
     }
@@ -2302,18 +2377,28 @@ public static unsafe partial class GameKit
         public Foundation.NSString ParticipantID() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ParticipantID.Value, Native.Library, "participantID"u8));
         private static class Cache_VoiceChatServiceSendRealTimeDataToParticipantID { internal static nint Value; }
+        public bool CanInvoke_VoiceChatServiceSendRealTimeDataToParticipantID() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_VoiceChatServiceSendRealTimeDataToParticipantID.Value, Native.Library, "voiceChatService:sendRealTimeData:toParticipantID:"u8)));
         public void VoiceChatServiceSendRealTimeDataToParticipantID(GameKit.GKVoiceChatService arg_voiceChatService, Foundation.NSData arg_data, Foundation.NSString arg_participantID) =>
             ((delegate* unmanaged<nint, nint, GameKit.GKVoiceChatService, Foundation.NSData, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_VoiceChatServiceSendRealTimeDataToParticipantID.Value, Native.Library, "voiceChatService:sendRealTimeData:toParticipantID:"u8), arg_voiceChatService, arg_data, arg_participantID);
         private static class Cache_VoiceChatServiceDidStartWithParticipantID { internal static nint Value; }
+        public bool CanInvoke_VoiceChatServiceDidStartWithParticipantID() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_VoiceChatServiceDidStartWithParticipantID.Value, Native.Library, "voiceChatService:didStartWithParticipantID:"u8)));
         public void VoiceChatServiceDidStartWithParticipantID(GameKit.GKVoiceChatService arg_voiceChatService, Foundation.NSString arg_participantID) =>
             ((delegate* unmanaged<nint, nint, GameKit.GKVoiceChatService, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_VoiceChatServiceDidStartWithParticipantID.Value, Native.Library, "voiceChatService:didStartWithParticipantID:"u8), arg_voiceChatService, arg_participantID);
         private static class Cache_VoiceChatServiceDidNotStartWithParticipantIDError { internal static nint Value; }
+        public bool CanInvoke_VoiceChatServiceDidNotStartWithParticipantIDError() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_VoiceChatServiceDidNotStartWithParticipantIDError.Value, Native.Library, "voiceChatService:didNotStartWithParticipantID:error:"u8)));
         public void VoiceChatServiceDidNotStartWithParticipantIDError(GameKit.GKVoiceChatService arg_voiceChatService, Foundation.NSString arg_participantID, Foundation.NSError arg_error) =>
             ((delegate* unmanaged<nint, nint, GameKit.GKVoiceChatService, Foundation.NSString, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_VoiceChatServiceDidNotStartWithParticipantIDError.Value, Native.Library, "voiceChatService:didNotStartWithParticipantID:error:"u8), arg_voiceChatService, arg_participantID, arg_error);
         private static class Cache_VoiceChatServiceDidStopWithParticipantIDError { internal static nint Value; }
+        public bool CanInvoke_VoiceChatServiceDidStopWithParticipantIDError() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_VoiceChatServiceDidStopWithParticipantIDError.Value, Native.Library, "voiceChatService:didStopWithParticipantID:error:"u8)));
         public void VoiceChatServiceDidStopWithParticipantIDError(GameKit.GKVoiceChatService arg_voiceChatService, Foundation.NSString arg_participantID, Foundation.NSError arg_error) =>
             ((delegate* unmanaged<nint, nint, GameKit.GKVoiceChatService, Foundation.NSString, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_VoiceChatServiceDidStopWithParticipantIDError.Value, Native.Library, "voiceChatService:didStopWithParticipantID:error:"u8), arg_voiceChatService, arg_participantID, arg_error);
         private static class Cache_VoiceChatServiceDidReceiveInvitationFromParticipantIDCallID { internal static nint Value; }
+        public bool CanInvoke_VoiceChatServiceDidReceiveInvitationFromParticipantIDCallID() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_VoiceChatServiceDidReceiveInvitationFromParticipantIDCallID.Value, Native.Library, "voiceChatService:didReceiveInvitationFromParticipantID:callID:"u8)));
         public void VoiceChatServiceDidReceiveInvitationFromParticipantIDCallID(GameKit.GKVoiceChatService arg_voiceChatService, Foundation.NSString arg_participantID, nint arg_callID) =>
             ((delegate* unmanaged<nint, nint, GameKit.GKVoiceChatService, Foundation.NSString, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_VoiceChatServiceDidReceiveInvitationFromParticipantIDCallID.Value, Native.Library, "voiceChatService:didReceiveInvitationFromParticipantID:callID:"u8), arg_voiceChatService, arg_participantID, arg_callID);
     }
@@ -2348,12 +2433,6 @@ public static unsafe partial class GameKit
         private static class Cache_ReceivedDataFromParticipantID { internal static nint Value; }
         public void ReceivedDataFromParticipantID(Foundation.NSData arg_arbitraryData, Foundation.NSString arg_participantID) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSData, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ReceivedDataFromParticipantID.Value, Native.Library, "receivedData:fromParticipantID:"u8), arg_arbitraryData, arg_participantID);
-        private static class Cache_Client { internal static nint Value; }
-        public GameKit.GKVoiceChatClientProtocol Client() =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKVoiceChatClientProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Client.Value, Native.Library, "client"u8));
-        private static class Cache_SetClient { internal static nint Value; }
-        public void SetClient(GameKit.GKVoiceChatClientProtocol arg_client) =>
-            ((delegate* unmanaged<nint, nint, GameKit.GKVoiceChatClientProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetClient.Value, Native.Library, "setClient:"u8), arg_client);
         private static class Cache_IsMicrophoneMuted { internal static nint Value; }
         public bool IsMicrophoneMuted() =>
             ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsMicrophoneMuted.Value, Native.Library, "isMicrophoneMuted"u8));
@@ -2428,9 +2507,13 @@ public static unsafe partial class GameKit
         public void TurnBasedMatchmakerViewControllerDidFailWithError(GameKit.GKTurnBasedMatchmakerViewController arg_viewController, Foundation.NSError arg_error) =>
             ((delegate* unmanaged<nint, nint, GameKit.GKTurnBasedMatchmakerViewController, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TurnBasedMatchmakerViewControllerDidFailWithError.Value, Native.Library, "turnBasedMatchmakerViewController:didFailWithError:"u8), arg_viewController, arg_error);
         private static class Cache_TurnBasedMatchmakerViewControllerDidFindMatch { internal static nint Value; }
+        public bool CanInvoke_TurnBasedMatchmakerViewControllerDidFindMatch() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_TurnBasedMatchmakerViewControllerDidFindMatch.Value, Native.Library, "turnBasedMatchmakerViewController:didFindMatch:"u8)));
         public void TurnBasedMatchmakerViewControllerDidFindMatch(GameKit.GKTurnBasedMatchmakerViewController arg_viewController, GameKit.GKTurnBasedMatch arg_match) =>
             ((delegate* unmanaged<nint, nint, GameKit.GKTurnBasedMatchmakerViewController, GameKit.GKTurnBasedMatch, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TurnBasedMatchmakerViewControllerDidFindMatch.Value, Native.Library, "turnBasedMatchmakerViewController:didFindMatch:"u8), arg_viewController, arg_match);
         private static class Cache_TurnBasedMatchmakerViewControllerPlayerQuitForMatch { internal static nint Value; }
+        public bool CanInvoke_TurnBasedMatchmakerViewControllerPlayerQuitForMatch() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_TurnBasedMatchmakerViewControllerPlayerQuitForMatch.Value, Native.Library, "turnBasedMatchmakerViewController:playerQuitForMatch:"u8)));
         public void TurnBasedMatchmakerViewControllerPlayerQuitForMatch(GameKit.GKTurnBasedMatchmakerViewController arg_viewController, GameKit.GKTurnBasedMatch arg_match) =>
             ((delegate* unmanaged<nint, nint, GameKit.GKTurnBasedMatchmakerViewController, GameKit.GKTurnBasedMatch, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TurnBasedMatchmakerViewControllerPlayerQuitForMatch.Value, Native.Library, "turnBasedMatchmakerViewController:playerQuitForMatch:"u8), arg_viewController, arg_match);
     }

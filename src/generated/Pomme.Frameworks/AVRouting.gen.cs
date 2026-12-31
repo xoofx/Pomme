@@ -22,27 +22,6 @@ public static unsafe partial class AVRouting
         private static class Cache_IsRouteActive { internal static nint Value; }
         public bool IsRouteActive(AVRouting.AVCustomDeviceRoute arg_route) =>
             ((delegate* unmanaged<nint, nint, AVRouting.AVCustomDeviceRoute, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsRouteActive.Value, Native.Library, "isRouteActive:"u8), arg_route);
-        private static class Cache_Delegate { internal static nint Value; }
-        public AVRouting.AVCustomRoutingControllerDelegateProtocol Delegate() =>
-            ((delegate* unmanaged<nint, nint, AVRouting.AVCustomRoutingControllerDelegateProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8));
-        private static class Cache_SetDelegate { internal static nint Value; }
-        public void SetDelegate(AVRouting.AVCustomRoutingControllerDelegateProtocol arg_delegate) =>
-            ((delegate* unmanaged<nint, nint, AVRouting.AVCustomRoutingControllerDelegateProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_delegate);
-        private static class Cache_AuthorizedRoutes { internal static nint Value; }
-        public Foundation.NSArray AuthorizedRoutes() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AuthorizedRoutes.Value, Native.Library, "authorizedRoutes"u8));
-        private static class Cache_KnownRouteIPs { internal static nint Value; }
-        public Foundation.NSArray KnownRouteIPs() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_KnownRouteIPs.Value, Native.Library, "knownRouteIPs"u8));
-        private static class Cache_SetKnownRouteIPs { internal static nint Value; }
-        public void SetKnownRouteIPs(Foundation.NSArray arg_knownRouteIPs) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetKnownRouteIPs.Value, Native.Library, "setKnownRouteIPs:"u8), arg_knownRouteIPs);
-        private static class Cache_CustomActionItems { internal static nint Value; }
-        public Foundation.NSArray CustomActionItems() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CustomActionItems.Value, Native.Library, "customActionItems"u8));
-        private static class Cache_SetCustomActionItems { internal static nint Value; }
-        public void SetCustomActionItems(Foundation.NSArray arg_customActionItems) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetCustomActionItems.Value, Native.Library, "setCustomActionItems:"u8), arg_customActionItems);
     }
     public readonly partial struct AVCustomRoutingControllerDelegateProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -54,9 +33,13 @@ public static unsafe partial class AVRouting
         public void CustomRoutingControllerHandleEventCompletionHandler(AVRouting.AVCustomRoutingController arg_controller, AVRouting.AVCustomRoutingEvent arg_event, nint arg_completionHandler) =>
             ((delegate* unmanaged<nint, nint, AVRouting.AVCustomRoutingController, AVRouting.AVCustomRoutingEvent, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CustomRoutingControllerHandleEventCompletionHandler.Value, Native.Library, "customRoutingController:handleEvent:completionHandler:"u8), arg_controller, arg_event, arg_completionHandler);
         private static class Cache_CustomRoutingControllerEventDidTimeOut { internal static nint Value; }
+        public bool CanInvoke_CustomRoutingControllerEventDidTimeOut() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_CustomRoutingControllerEventDidTimeOut.Value, Native.Library, "customRoutingController:eventDidTimeOut:"u8)));
         public void CustomRoutingControllerEventDidTimeOut(AVRouting.AVCustomRoutingController arg_controller, AVRouting.AVCustomRoutingEvent arg_event) =>
             ((delegate* unmanaged<nint, nint, AVRouting.AVCustomRoutingController, AVRouting.AVCustomRoutingEvent, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CustomRoutingControllerEventDidTimeOut.Value, Native.Library, "customRoutingController:eventDidTimeOut:"u8), arg_controller, arg_event);
         private static class Cache_CustomRoutingControllerDidSelectItem { internal static nint Value; }
+        public bool CanInvoke_CustomRoutingControllerDidSelectItem() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_CustomRoutingControllerDidSelectItem.Value, Native.Library, "customRoutingController:didSelectItem:"u8)));
         public void CustomRoutingControllerDidSelectItem(AVRouting.AVCustomRoutingController arg_controller, AVRouting.AVCustomRoutingActionItem arg_customActionItem) =>
             ((delegate* unmanaged<nint, nint, AVRouting.AVCustomRoutingController, AVRouting.AVCustomRoutingActionItem, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CustomRoutingControllerDidSelectItem.Value, Native.Library, "customRoutingController:didSelectItem:"u8), arg_controller, arg_customActionItem);
     }
@@ -67,12 +50,6 @@ public static unsafe partial class AVRouting
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVCustomDeviceRoute"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_NetworkEndpoint { internal static nint Value; }
-        public ObjCRuntime.NSObject NetworkEndpoint() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.NSObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NetworkEndpoint.Value, Native.Library, "networkEndpoint"u8));
-        private static class Cache_BluetoothIdentifier { internal static nint Value; }
-        public Foundation.NSUUID BluetoothIdentifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSUUID>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BluetoothIdentifier.Value, Native.Library, "bluetoothIdentifier"u8));
     }
     public readonly partial struct AVCustomRoutingPartialIP(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -81,21 +58,6 @@ public static unsafe partial class AVRouting
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVCustomRoutingPartialIP"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_InitWithAddressMask { internal static nint Value; }
-        public AVCustomRoutingPartialIP InitWithAddressMask(Foundation.NSData arg_address, Foundation.NSData arg_mask) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData, Foundation.NSData, AVCustomRoutingPartialIP>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithAddressMask.Value, Native.Library, "initWithAddress:mask:"u8), arg_address, arg_mask);
-        private static class Cache_Init { internal static nint Value; }
-        public AVCustomRoutingPartialIP Init() =>
-            ((delegate* unmanaged<nint, nint, AVCustomRoutingPartialIP>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVCustomRoutingPartialIP New() =>
-            ((delegate* unmanaged<nint, nint, AVCustomRoutingPartialIP>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Address { internal static nint Value; }
-        public Foundation.NSData Address() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Address.Value, Native.Library, "address"u8));
-        private static class Cache_Mask { internal static nint Value; }
-        public Foundation.NSData Mask() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Mask.Value, Native.Library, "mask"u8));
     }
     public readonly partial struct AVCustomRoutingActionItem(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -104,18 +66,6 @@ public static unsafe partial class AVRouting
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVCustomRoutingActionItem"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Type { internal static nint Value; }
-        public UniformTypeIdentifiers.UTType Type() =>
-            ((delegate* unmanaged<nint, nint, UniformTypeIdentifiers.UTType>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Type.Value, Native.Library, "type"u8));
-        private static class Cache_SetType { internal static nint Value; }
-        public void SetType(UniformTypeIdentifiers.UTType arg_type) =>
-            ((delegate* unmanaged<nint, nint, UniformTypeIdentifiers.UTType, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetType.Value, Native.Library, "setType:"u8), arg_type);
-        private static class Cache_OverrideTitle { internal static nint Value; }
-        public Foundation.NSString OverrideTitle() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_OverrideTitle.Value, Native.Library, "overrideTitle"u8));
-        private static class Cache_SetOverrideTitle { internal static nint Value; }
-        public void SetOverrideTitle(Foundation.NSString arg_overrideTitle) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetOverrideTitle.Value, Native.Library, "setOverrideTitle:"u8), arg_overrideTitle);
     }
     public readonly partial struct AVCustomRoutingEvent(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -124,12 +74,6 @@ public static unsafe partial class AVRouting
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVCustomRoutingEvent"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Reason { internal static nint Value; }
-        public AVRouting.AVCustomRoutingEventReason Reason() =>
-            ((delegate* unmanaged<nint, nint, AVRouting.AVCustomRoutingEventReason>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Reason.Value, Native.Library, "reason"u8));
-        private static class Cache_Route { internal static nint Value; }
-        public AVRouting.AVCustomDeviceRoute Route() =>
-            ((delegate* unmanaged<nint, nint, AVRouting.AVCustomDeviceRoute>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Route.Value, Native.Library, "route"u8));
     }
     public readonly partial struct AVRoutingPlaybackArbiter(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -138,27 +82,6 @@ public static unsafe partial class AVRouting
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVRoutingPlaybackArbiter"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_SharedRoutingPlaybackArbiter { internal static nint Value; }
-        public static AVRouting.AVRoutingPlaybackArbiter SharedRoutingPlaybackArbiter() =>
-            ((delegate* unmanaged<nint, nint, AVRouting.AVRoutingPlaybackArbiter>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SharedRoutingPlaybackArbiter.Value, Native.Library, "sharedRoutingPlaybackArbiter"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public AVRoutingPlaybackArbiter Init() =>
-            ((delegate* unmanaged<nint, nint, AVRoutingPlaybackArbiter>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVRoutingPlaybackArbiter New() =>
-            ((delegate* unmanaged<nint, nint, AVRoutingPlaybackArbiter>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_PreferredParticipantForNonMixableAudioRoutes { internal static nint Value; }
-        public AVRouting.AVRoutingPlaybackParticipantProtocol PreferredParticipantForNonMixableAudioRoutes() =>
-            ((delegate* unmanaged<nint, nint, AVRouting.AVRoutingPlaybackParticipantProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PreferredParticipantForNonMixableAudioRoutes.Value, Native.Library, "preferredParticipantForNonMixableAudioRoutes"u8));
-        private static class Cache_SetPreferredParticipantForNonMixableAudioRoutes { internal static nint Value; }
-        public void SetPreferredParticipantForNonMixableAudioRoutes(AVRouting.AVRoutingPlaybackParticipantProtocol arg_preferredParticipantForNonMixableAudioRoutes) =>
-            ((delegate* unmanaged<nint, nint, AVRouting.AVRoutingPlaybackParticipantProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPreferredParticipantForNonMixableAudioRoutes.Value, Native.Library, "setPreferredParticipantForNonMixableAudioRoutes:"u8), arg_preferredParticipantForNonMixableAudioRoutes);
-        private static class Cache_PreferredParticipantForExternalPlayback { internal static nint Value; }
-        public AVRouting.AVRoutingPlaybackParticipantProtocol PreferredParticipantForExternalPlayback() =>
-            ((delegate* unmanaged<nint, nint, AVRouting.AVRoutingPlaybackParticipantProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PreferredParticipantForExternalPlayback.Value, Native.Library, "preferredParticipantForExternalPlayback"u8));
-        private static class Cache_SetPreferredParticipantForExternalPlayback { internal static nint Value; }
-        public void SetPreferredParticipantForExternalPlayback(AVRouting.AVRoutingPlaybackParticipantProtocol arg_preferredParticipantForExternalPlayback) =>
-            ((delegate* unmanaged<nint, nint, AVRouting.AVRoutingPlaybackParticipantProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPreferredParticipantForExternalPlayback.Value, Native.Library, "setPreferredParticipantForExternalPlayback:"u8), arg_preferredParticipantForExternalPlayback);
     }
     public readonly partial struct AVRoutingPlaybackParticipantProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -172,6 +95,4 @@ public static unsafe partial class AVRouting
         AVCustomRoutingEventReasonDeactivate = unchecked((long)1),
         AVCustomRoutingEventReasonReactivate = unchecked((long)2),
     }
-    private static class Cache_AVCustomRoutingControllerAuthorizedRoutesDidChangeNotification { internal static nint Value; }
-    public static Foundation.NSString AVCustomRoutingControllerAuthorizedRoutesDidChangeNotification => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVCustomRoutingControllerAuthorizedRoutesDidChangeNotification.Value, Native.Library, "AVCustomRoutingControllerAuthorizedRoutesDidChangeNotification");
 }

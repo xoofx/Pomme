@@ -387,11 +387,11 @@ public static unsafe partial class CalendarStore
         public void SetDueDate(Foundation.NSDate arg_dueDate) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSDate, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDueDate.Value, Native.Library, "setDueDate:"u8), arg_dueDate);
         private static class Cache_Priority { internal static nint Value; }
-        public ulong Priority() =>
-            ((delegate* unmanaged<nint, nint, ulong>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Priority.Value, Native.Library, "priority"u8));
+        public nuint Priority() =>
+            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Priority.Value, Native.Library, "priority"u8));
         private static class Cache_SetPriority { internal static nint Value; }
-        public void SetPriority(ulong arg_priority) =>
-            ((delegate* unmanaged<nint, nint, ulong, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPriority.Value, Native.Library, "setPriority:"u8), arg_priority);
+        public void SetPriority(nuint arg_priority) =>
+            ((delegate* unmanaged<nint, nint, nuint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPriority.Value, Native.Library, "setPriority:"u8), arg_priority);
         private static class Cache_IsCompleted { internal static nint Value; }
         public bool IsCompleted() =>
             ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsCompleted.Value, Native.Library, "isCompleted"u8));

@@ -13,12 +13,6 @@ public static unsafe partial class GameSave
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GSSyncedDirectoryVersion"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public GSSyncedDirectoryVersion Init() =>
-            ((delegate* unmanaged<nint, nint, GSSyncedDirectoryVersion>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public GSSyncedDirectoryVersion New() =>
-            ((delegate* unmanaged<nint, nint, GSSyncedDirectoryVersion>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_IsLocal { internal static nint Value; }
         public bool IsLocal() =>
             ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsLocal.Value, Native.Library, "isLocal"u8));
@@ -42,12 +36,6 @@ public static unsafe partial class GameSave
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GSSyncedDirectoryState"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public GSSyncedDirectoryState Init() =>
-            ((delegate* unmanaged<nint, nint, GSSyncedDirectoryState>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public GSSyncedDirectoryState New() =>
-            ((delegate* unmanaged<nint, nint, GSSyncedDirectoryState>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_State { internal static nint Value; }
         public GameSave.GSSyncState State() =>
             ((delegate* unmanaged<nint, nint, GameSave.GSSyncState>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_State.Value, Native.Library, "state"u8));
@@ -86,12 +74,6 @@ public static unsafe partial class GameSave
         private static class Cache_FinishSyncingCompletionHandler { internal static nint Value; }
         public void FinishSyncingCompletionHandler(AppKit.NSWindow arg_statusDisplay, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, AppKit.NSWindow, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FinishSyncingCompletionHandler.Value, Native.Library, "finishSyncing:completionHandler:"u8), arg_statusDisplay, arg_completion);
-        private static class Cache_Init { internal static nint Value; }
-        public GSSyncedDirectory Init() =>
-            ((delegate* unmanaged<nint, nint, GSSyncedDirectory>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public GSSyncedDirectory New() =>
-            ((delegate* unmanaged<nint, nint, GSSyncedDirectory>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_DirectoryState { internal static nint Value; }
         public GameSave.GSSyncedDirectoryState DirectoryState() =>
             ((delegate* unmanaged<nint, nint, GameSave.GSSyncedDirectoryState>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DirectoryState.Value, Native.Library, "directoryState"u8));

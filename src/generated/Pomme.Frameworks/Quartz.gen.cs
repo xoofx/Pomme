@@ -117,27 +117,43 @@ public static unsafe partial class Quartz
         public void* ImageColorSpace() =>
             ((delegate* unmanaged<nint, nint, void*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ImageColorSpace.Value, Native.Library, "imageColorSpace"u8));
         private static class Cache_ShouldColorMatch { internal static nint Value; }
+        public bool CanInvoke_ShouldColorMatch() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ShouldColorMatch.Value, Native.Library, "shouldColorMatch"u8)));
         public bool ShouldColorMatch() =>
             ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ShouldColorMatch.Value, Native.Library, "shouldColorMatch"u8));
         private static class Cache_SupportedBufferPixelFormats { internal static nint Value; }
+        public bool CanInvoke_SupportedBufferPixelFormats() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SupportedBufferPixelFormats.Value, Native.Library, "supportedBufferPixelFormats"u8)));
         public Foundation.NSArray SupportedBufferPixelFormats() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SupportedBufferPixelFormats.Value, Native.Library, "supportedBufferPixelFormats"u8));
         private static class Cache_RenderToBufferWithBytesPerRowPixelFormatForBounds { internal static nint Value; }
+        public bool CanInvoke_RenderToBufferWithBytesPerRowPixelFormatForBounds() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_RenderToBufferWithBytesPerRowPixelFormatForBounds.Value, Native.Library, "renderToBuffer:withBytesPerRow:pixelFormat:forBounds:"u8)));
         public bool RenderToBufferWithBytesPerRowPixelFormatForBounds(void* arg_baseAddress, nuint arg_rowBytes, Foundation.NSString arg_format, CoreFoundation.CGRect arg_bounds) =>
             ((delegate* unmanaged<nint, nint, void*, nuint, Foundation.NSString, CoreFoundation.CGRect, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RenderToBufferWithBytesPerRowPixelFormatForBounds.Value, Native.Library, "renderToBuffer:withBytesPerRow:pixelFormat:forBounds:"u8), arg_baseAddress, arg_rowBytes, arg_format, arg_bounds);
         private static class Cache_SupportedRenderedTexturePixelFormats { internal static nint Value; }
+        public bool CanInvoke_SupportedRenderedTexturePixelFormats() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SupportedRenderedTexturePixelFormats.Value, Native.Library, "supportedRenderedTexturePixelFormats"u8)));
         public Foundation.NSArray SupportedRenderedTexturePixelFormats() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SupportedRenderedTexturePixelFormats.Value, Native.Library, "supportedRenderedTexturePixelFormats"u8));
         private static class Cache_CopyRenderedTextureForCGLContextPixelFormatBoundsIsFlipped { internal static nint Value; }
+        public bool CanInvoke_CopyRenderedTextureForCGLContextPixelFormatBoundsIsFlipped() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_CopyRenderedTextureForCGLContextPixelFormatBoundsIsFlipped.Value, Native.Library, "copyRenderedTextureForCGLContext:pixelFormat:bounds:isFlipped:"u8)));
         public uint CopyRenderedTextureForCGLContextPixelFormatBoundsIsFlipped(void* arg_cgl_ctx, Foundation.NSString arg_format, CoreFoundation.CGRect arg_bounds, bool* arg_flipped) =>
             ((delegate* unmanaged<nint, nint, void*, Foundation.NSString, CoreFoundation.CGRect, bool*, uint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CopyRenderedTextureForCGLContextPixelFormatBoundsIsFlipped.Value, Native.Library, "copyRenderedTextureForCGLContext:pixelFormat:bounds:isFlipped:"u8), arg_cgl_ctx, arg_format, arg_bounds, arg_flipped);
         private static class Cache_ReleaseRenderedTextureForCGLContext { internal static nint Value; }
+        public bool CanInvoke_ReleaseRenderedTextureForCGLContext() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ReleaseRenderedTextureForCGLContext.Value, Native.Library, "releaseRenderedTexture:forCGLContext:"u8)));
         public void ReleaseRenderedTextureForCGLContext(uint arg_name, void* arg_cgl_ctx) =>
             ((delegate* unmanaged<nint, nint, uint, void*, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ReleaseRenderedTextureForCGLContext.Value, Native.Library, "releaseRenderedTexture:forCGLContext:"u8), arg_name, arg_cgl_ctx);
         private static class Cache_CanRenderWithCGLContext { internal static nint Value; }
+        public bool CanInvoke_CanRenderWithCGLContext() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_CanRenderWithCGLContext.Value, Native.Library, "canRenderWithCGLContext:"u8)));
         public bool CanRenderWithCGLContext(void* arg_cgl_ctx) =>
             ((delegate* unmanaged<nint, nint, void*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CanRenderWithCGLContext.Value, Native.Library, "canRenderWithCGLContext:"u8), arg_cgl_ctx);
         private static class Cache_RenderWithCGLContextForBounds { internal static nint Value; }
+        public bool CanInvoke_RenderWithCGLContextForBounds() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_RenderWithCGLContextForBounds.Value, Native.Library, "renderWithCGLContext:forBounds:"u8)));
         public bool RenderWithCGLContextForBounds(void* arg_cgl_ctx, CoreFoundation.CGRect arg_bounds) =>
             ((delegate* unmanaged<nint, nint, void*, CoreFoundation.CGRect, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RenderWithCGLContextForBounds.Value, Native.Library, "renderWithCGLContext:forBounds:"u8), arg_cgl_ctx, arg_bounds);
     }
@@ -1044,18 +1060,28 @@ public static unsafe partial class Quartz
         public ObjCRuntime.ObjCObject SlideshowItemAtIndex(nuint arg_index) =>
             ((delegate* unmanaged<nint, nint, nuint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SlideshowItemAtIndex.Value, Native.Library, "slideshowItemAtIndex:"u8), arg_index);
         private static class Cache_NameOfSlideshowItemAtIndex { internal static nint Value; }
+        public bool CanInvoke_NameOfSlideshowItemAtIndex() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_NameOfSlideshowItemAtIndex.Value, Native.Library, "nameOfSlideshowItemAtIndex:"u8)));
         public Foundation.NSString NameOfSlideshowItemAtIndex(nuint arg_index) =>
             ((delegate* unmanaged<nint, nint, nuint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NameOfSlideshowItemAtIndex.Value, Native.Library, "nameOfSlideshowItemAtIndex:"u8), arg_index);
         private static class Cache_CanExportSlideshowItemAtIndexToApplication { internal static nint Value; }
+        public bool CanInvoke_CanExportSlideshowItemAtIndexToApplication() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_CanExportSlideshowItemAtIndexToApplication.Value, Native.Library, "canExportSlideshowItemAtIndex:toApplication:"u8)));
         public bool CanExportSlideshowItemAtIndexToApplication(nuint arg_index, Foundation.NSString arg_applicationBundleIdentifier) =>
             ((delegate* unmanaged<nint, nint, nuint, Foundation.NSString, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CanExportSlideshowItemAtIndexToApplication.Value, Native.Library, "canExportSlideshowItemAtIndex:toApplication:"u8), arg_index, arg_applicationBundleIdentifier);
         private static class Cache_SlideshowWillStart { internal static nint Value; }
+        public bool CanInvoke_SlideshowWillStart() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SlideshowWillStart.Value, Native.Library, "slideshowWillStart"u8)));
         public void SlideshowWillStart() =>
             ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SlideshowWillStart.Value, Native.Library, "slideshowWillStart"u8));
         private static class Cache_SlideshowDidStop { internal static nint Value; }
+        public bool CanInvoke_SlideshowDidStop() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SlideshowDidStop.Value, Native.Library, "slideshowDidStop"u8)));
         public void SlideshowDidStop() =>
             ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SlideshowDidStop.Value, Native.Library, "slideshowDidStop"u8));
         private static class Cache_SlideshowDidChangeCurrentIndex { internal static nint Value; }
+        public bool CanInvoke_SlideshowDidChangeCurrentIndex() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SlideshowDidChangeCurrentIndex.Value, Native.Library, "slideshowDidChangeCurrentIndex:"u8)));
         public void SlideshowDidChangeCurrentIndex(nuint arg_newIndex) =>
             ((delegate* unmanaged<nint, nint, nuint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SlideshowDidChangeCurrentIndex.Value, Native.Library, "slideshowDidChangeCurrentIndex:"u8), arg_newIndex);
     }
@@ -1305,21 +1331,31 @@ public static unsafe partial class Quartz
         public void SetImageImageProperties(void* arg_image, Foundation.NSDictionary arg_metaData) =>
             ((delegate* unmanaged<nint, nint, void*, Foundation.NSDictionary, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetImageImageProperties.Value, Native.Library, "setImage:imageProperties:"u8), arg_image, arg_metaData);
         private static class Cache_ThumbnailWithMaximumSize { internal static nint Value; }
+        public bool CanInvoke_ThumbnailWithMaximumSize() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ThumbnailWithMaximumSize.Value, Native.Library, "thumbnailWithMaximumSize:"u8)));
         public void* ThumbnailWithMaximumSize(CoreFoundation.CGSize arg_size) =>
             ((delegate* unmanaged<nint, nint, CoreFoundation.CGSize, void*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ThumbnailWithMaximumSize.Value, Native.Library, "thumbnailWithMaximumSize:"u8), arg_size);
         private static class Cache_Image { internal static nint Value; }
         public void* Image() =>
             ((delegate* unmanaged<nint, nint, void*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Image.Value, Native.Library, "image"u8));
         private static class Cache_ImageProperties { internal static nint Value; }
+        public bool CanInvoke_ImageProperties() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ImageProperties.Value, Native.Library, "imageProperties"u8)));
         public Foundation.NSDictionary ImageProperties() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ImageProperties.Value, Native.Library, "imageProperties"u8));
         private static class Cache_HasAdjustMode { internal static nint Value; }
+        public bool CanInvoke_HasAdjustMode() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_HasAdjustMode.Value, Native.Library, "hasAdjustMode"u8)));
         public bool HasAdjustMode() =>
             ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HasAdjustMode.Value, Native.Library, "hasAdjustMode"u8));
         private static class Cache_HasEffectsMode { internal static nint Value; }
+        public bool CanInvoke_HasEffectsMode() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_HasEffectsMode.Value, Native.Library, "hasEffectsMode"u8)));
         public bool HasEffectsMode() =>
             ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HasEffectsMode.Value, Native.Library, "hasEffectsMode"u8));
         private static class Cache_HasDetailsMode { internal static nint Value; }
+        public bool CanInvoke_HasDetailsMode() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_HasDetailsMode.Value, Native.Library, "hasDetailsMode"u8)));
         public bool HasDetailsMode() =>
             ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HasDetailsMode.Value, Native.Library, "hasDetailsMode"u8));
     }
@@ -1355,6 +1391,8 @@ public static unsafe partial class Quartz
         public void DeviceBrowserViewSelectionDidChange(Quartz.IKDeviceBrowserView arg_deviceBrowserView, ImageCaptureCore.ICDevice arg_device) =>
             ((delegate* unmanaged<nint, nint, Quartz.IKDeviceBrowserView, ImageCaptureCore.ICDevice, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DeviceBrowserViewSelectionDidChange.Value, Native.Library, "deviceBrowserView:selectionDidChange:"u8), arg_deviceBrowserView, arg_device);
         private static class Cache_DeviceBrowserViewDidEncounterError { internal static nint Value; }
+        public bool CanInvoke_DeviceBrowserViewDidEncounterError() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_DeviceBrowserViewDidEncounterError.Value, Native.Library, "deviceBrowserView:didEncounterError:"u8)));
         public void DeviceBrowserViewDidEncounterError(Quartz.IKDeviceBrowserView arg_deviceBrowserView, Foundation.NSError arg_error) =>
             ((delegate* unmanaged<nint, nint, Quartz.IKDeviceBrowserView, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DeviceBrowserViewDidEncounterError.Value, Native.Library, "deviceBrowserView:didEncounterError:"u8), arg_deviceBrowserView, arg_error);
     }
@@ -1411,12 +1449,18 @@ public static unsafe partial class Quartz
         public static implicit operator ObjCRuntime.ObjCObject(IKCameraDeviceViewDelegateProtocol value) => new(value.Handle);
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "IKCameraDeviceViewDelegate"u8);
         private static class Cache_CameraDeviceViewSelectionDidChange { internal static nint Value; }
+        public bool CanInvoke_CameraDeviceViewSelectionDidChange() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_CameraDeviceViewSelectionDidChange.Value, Native.Library, "cameraDeviceViewSelectionDidChange:"u8)));
         public void CameraDeviceViewSelectionDidChange(Quartz.IKCameraDeviceView arg_cameraDeviceView) =>
             ((delegate* unmanaged<nint, nint, Quartz.IKCameraDeviceView, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CameraDeviceViewSelectionDidChange.Value, Native.Library, "cameraDeviceViewSelectionDidChange:"u8), arg_cameraDeviceView);
         private static class Cache_CameraDeviceViewDidDownloadFileLocationFileDataError { internal static nint Value; }
+        public bool CanInvoke_CameraDeviceViewDidDownloadFileLocationFileDataError() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_CameraDeviceViewDidDownloadFileLocationFileDataError.Value, Native.Library, "cameraDeviceView:didDownloadFile:location:fileData:error:"u8)));
         public void CameraDeviceViewDidDownloadFileLocationFileDataError(Quartz.IKCameraDeviceView arg_cameraDeviceView, ImageCaptureCore.ICCameraFile arg_file, Foundation.NSURL arg_url, Foundation.NSData arg_data, Foundation.NSError arg_error) =>
             ((delegate* unmanaged<nint, nint, Quartz.IKCameraDeviceView, ImageCaptureCore.ICCameraFile, Foundation.NSURL, Foundation.NSData, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CameraDeviceViewDidDownloadFileLocationFileDataError.Value, Native.Library, "cameraDeviceView:didDownloadFile:location:fileData:error:"u8), arg_cameraDeviceView, arg_file, arg_url, arg_data, arg_error);
         private static class Cache_CameraDeviceViewDidEncounterError { internal static nint Value; }
+        public bool CanInvoke_CameraDeviceViewDidEncounterError() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_CameraDeviceViewDidEncounterError.Value, Native.Library, "cameraDeviceView:didEncounterError:"u8)));
         public void CameraDeviceViewDidEncounterError(Quartz.IKCameraDeviceView arg_cameraDeviceView, Foundation.NSError arg_error) =>
             ((delegate* unmanaged<nint, nint, Quartz.IKCameraDeviceView, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CameraDeviceViewDidEncounterError.Value, Native.Library, "cameraDeviceView:didEncounterError:"u8), arg_cameraDeviceView, arg_error);
     }
@@ -1563,15 +1607,23 @@ public static unsafe partial class Quartz
         public static implicit operator ObjCRuntime.ObjCObject(IKScannerDeviceViewDelegateProtocol value) => new(value.Handle);
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "IKScannerDeviceViewDelegate"u8);
         private static class Cache_ScannerDeviceViewDidScanToURLFileDataError { internal static nint Value; }
+        public bool CanInvoke_ScannerDeviceViewDidScanToURLFileDataError() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ScannerDeviceViewDidScanToURLFileDataError.Value, Native.Library, "scannerDeviceView:didScanToURL:fileData:error:"u8)));
         public void ScannerDeviceViewDidScanToURLFileDataError(Quartz.IKScannerDeviceView arg_scannerDeviceView, Foundation.NSURL arg_url, Foundation.NSData arg_data, Foundation.NSError arg_error) =>
             ((delegate* unmanaged<nint, nint, Quartz.IKScannerDeviceView, Foundation.NSURL, Foundation.NSData, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ScannerDeviceViewDidScanToURLFileDataError.Value, Native.Library, "scannerDeviceView:didScanToURL:fileData:error:"u8), arg_scannerDeviceView, arg_url, arg_data, arg_error);
         private static class Cache_ScannerDeviceViewDidScanToURLError { internal static nint Value; }
+        public bool CanInvoke_ScannerDeviceViewDidScanToURLError() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ScannerDeviceViewDidScanToURLError.Value, Native.Library, "scannerDeviceView:didScanToURL:error:"u8)));
         public void ScannerDeviceViewDidScanToURLError(Quartz.IKScannerDeviceView arg_scannerDeviceView, Foundation.NSURL arg_url, Foundation.NSError arg_error) =>
             ((delegate* unmanaged<nint, nint, Quartz.IKScannerDeviceView, Foundation.NSURL, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ScannerDeviceViewDidScanToURLError.Value, Native.Library, "scannerDeviceView:didScanToURL:error:"u8), arg_scannerDeviceView, arg_url, arg_error);
         private static class Cache_ScannerDeviceViewDidScanToBandDataScanInfoError { internal static nint Value; }
+        public bool CanInvoke_ScannerDeviceViewDidScanToBandDataScanInfoError() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ScannerDeviceViewDidScanToBandDataScanInfoError.Value, Native.Library, "scannerDeviceView:didScanToBandData:scanInfo:error:"u8)));
         public void ScannerDeviceViewDidScanToBandDataScanInfoError(Quartz.IKScannerDeviceView arg_scannerDeviceView, ImageCaptureCore.ICScannerBandData arg_data, Foundation.NSDictionary arg_scanInfo, Foundation.NSError arg_error) =>
             ((delegate* unmanaged<nint, nint, Quartz.IKScannerDeviceView, ImageCaptureCore.ICScannerBandData, Foundation.NSDictionary, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ScannerDeviceViewDidScanToBandDataScanInfoError.Value, Native.Library, "scannerDeviceView:didScanToBandData:scanInfo:error:"u8), arg_scannerDeviceView, arg_data, arg_scanInfo, arg_error);
         private static class Cache_ScannerDeviceViewDidEncounterError { internal static nint Value; }
+        public bool CanInvoke_ScannerDeviceViewDidEncounterError() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ScannerDeviceViewDidEncounterError.Value, Native.Library, "scannerDeviceView:didEncounterError:"u8)));
         public void ScannerDeviceViewDidEncounterError(Quartz.IKScannerDeviceView arg_scannerDeviceView, Foundation.NSError arg_error) =>
             ((delegate* unmanaged<nint, nint, Quartz.IKScannerDeviceView, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ScannerDeviceViewDidEncounterError.Value, Native.Library, "scannerDeviceView:didEncounterError:"u8), arg_scannerDeviceView, arg_error);
     }

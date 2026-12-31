@@ -6,11 +6,20 @@ using System.Diagnostics;
 using CppAst;
 using Pomme.CodeGen;
 
-if (args.Length != 1)
+if (args.Length is < 1 or > 2)
 {
-    Console.Error.WriteLine("Usage: Pomme.CodeGen <output directory> (SDKROOT overrides xcrun)");
+    Console.Error.WriteLine("Usage: Pomme.CodeGen <output directory> [symbol manifest.tsv] (SDKROOT overrides xcrun)");
     return 2;
 }
+
+#if !CPPAST_DECLARATION_INFO
+if (args.Length == 2)
+{
+    Console.Error.WriteLine("Symbol export requires -p:UseLocalCppAst=true until CppAst ships declaration metadata.");
+    return 2;
+}
+Console.Error.WriteLine("Preview only: the published parser lacks availability metadata. Use -p:UseLocalCppAst=true for release bindings.");
+#endif
 
 var sdk = Environment.GetEnvironmentVariable("SDKROOT") ?? Xcrun("--sdk", "macosx", "--show-sdk-path");
 var clang = Xcrun("clang", "-print-resource-dir");
@@ -18,6 +27,9 @@ var options = new CppParserOptions
 {
     ParserKind = CppParserKind.ObjC,
     ParseMacros = false,
+#if CPPAST_DECLARATION_INFO
+    ParseDeclarationInfo = true,
+#endif
     ParseSystemIncludes = true,
     ParseComments = false,
     AdditionalArguments =
@@ -47,7 +59,9 @@ if (compilation.HasErrors)
     return 1;
 }
 
-new GeneratorApp(compilation.System).Run(args[0]);
+var generator = new GeneratorApp(compilation);
+generator.Run(args[0]);
+if (args.Length == 2) generator.WriteManifest(args[1]);
 return 0;
 
 static string Xcrun(params string[] args)

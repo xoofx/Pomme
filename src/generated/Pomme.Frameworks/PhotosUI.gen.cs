@@ -69,12 +69,18 @@ public static unsafe partial class PhotosUI
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "PHLivePhotoViewDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_LivePhotoViewCanBeginPlaybackWithStyle { internal static nint Value; }
+        public bool CanInvoke_LivePhotoViewCanBeginPlaybackWithStyle() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_LivePhotoViewCanBeginPlaybackWithStyle.Value, Native.Library, "livePhotoView:canBeginPlaybackWithStyle:"u8)));
         public bool LivePhotoViewCanBeginPlaybackWithStyle(PhotosUI.PHLivePhotoView arg_livePhotoView, PhotosUI.PHLivePhotoViewPlaybackStyle arg_playbackStyle) =>
             ((delegate* unmanaged<nint, nint, PhotosUI.PHLivePhotoView, PhotosUI.PHLivePhotoViewPlaybackStyle, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LivePhotoViewCanBeginPlaybackWithStyle.Value, Native.Library, "livePhotoView:canBeginPlaybackWithStyle:"u8), arg_livePhotoView, arg_playbackStyle);
         private static class Cache_LivePhotoViewWillBeginPlaybackWithStyle { internal static nint Value; }
+        public bool CanInvoke_LivePhotoViewWillBeginPlaybackWithStyle() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_LivePhotoViewWillBeginPlaybackWithStyle.Value, Native.Library, "livePhotoView:willBeginPlaybackWithStyle:"u8)));
         public void LivePhotoViewWillBeginPlaybackWithStyle(PhotosUI.PHLivePhotoView arg_livePhotoView, PhotosUI.PHLivePhotoViewPlaybackStyle arg_playbackStyle) =>
             ((delegate* unmanaged<nint, nint, PhotosUI.PHLivePhotoView, PhotosUI.PHLivePhotoViewPlaybackStyle, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LivePhotoViewWillBeginPlaybackWithStyle.Value, Native.Library, "livePhotoView:willBeginPlaybackWithStyle:"u8), arg_livePhotoView, arg_playbackStyle);
         private static class Cache_LivePhotoViewDidEndPlaybackWithStyle { internal static nint Value; }
+        public bool CanInvoke_LivePhotoViewDidEndPlaybackWithStyle() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_LivePhotoViewDidEndPlaybackWithStyle.Value, Native.Library, "livePhotoView:didEndPlaybackWithStyle:"u8)));
         public void LivePhotoViewDidEndPlaybackWithStyle(PhotosUI.PHLivePhotoView arg_livePhotoView, PhotosUI.PHLivePhotoViewPlaybackStyle arg_playbackStyle) =>
             ((delegate* unmanaged<nint, nint, PhotosUI.PHLivePhotoView, PhotosUI.PHLivePhotoViewPlaybackStyle, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LivePhotoViewDidEndPlaybackWithStyle.Value, Native.Library, "livePhotoView:didEndPlaybackWithStyle:"u8), arg_livePhotoView, arg_playbackStyle);
     }
@@ -98,12 +104,6 @@ public static unsafe partial class PhotosUI
         private static class Cache_NotFilterOfSubfilter { internal static nint Value; }
         public static PhotosUI.PHPickerFilter NotFilterOfSubfilter(PhotosUI.PHPickerFilter arg_subfilter) =>
             ((delegate* unmanaged<nint, nint, PhotosUI.PHPickerFilter, PhotosUI.PHPickerFilter>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_NotFilterOfSubfilter.Value, Native.Library, "notFilterOfSubfilter:"u8), arg_subfilter);
-        private static class Cache_New { internal static nint Value; }
-        public static PHPickerFilter New() =>
-            ((delegate* unmanaged<nint, nint, PHPickerFilter>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public PHPickerFilter Init() =>
-            ((delegate* unmanaged<nint, nint, PHPickerFilter>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_ImagesFilter { internal static nint Value; }
         public static PhotosUI.PHPickerFilter ImagesFilter() =>
             ((delegate* unmanaged<nint, nint, PhotosUI.PHPickerFilter>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ImagesFilter.Value, Native.Library, "imagesFilter"u8));
@@ -232,12 +232,6 @@ public static unsafe partial class PhotosUI
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PHPickerResult"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static PHPickerResult New() =>
-            ((delegate* unmanaged<nint, nint, PHPickerResult>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public PHPickerResult Init() =>
-            ((delegate* unmanaged<nint, nint, PHPickerResult>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_ItemProvider { internal static nint Value; }
         public Foundation.NSItemProvider ItemProvider() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSItemProvider>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ItemProvider.Value, Native.Library, "itemProvider"u8));
@@ -283,18 +277,6 @@ public static unsafe partial class PhotosUI
         private static class Cache_ZoomOut { internal static nint Value; }
         public void ZoomOut() =>
             ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ZoomOut.Value, Native.Library, "zoomOut"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static PHPickerViewController New() =>
-            ((delegate* unmanaged<nint, nint, PHPickerViewController>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public PHPickerViewController Init() =>
-            ((delegate* unmanaged<nint, nint, PHPickerViewController>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_InitWithNibNameBundle { internal static nint Value; }
-        public PHPickerViewController InitWithNibNameBundle(Foundation.NSString arg_nibNameOrNil, Foundation.NSBundle arg_nibBundleOrNil) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSBundle, PHPickerViewController>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithNibNameBundle.Value, Native.Library, "initWithNibName:bundle:"u8), arg_nibNameOrNil, arg_nibBundleOrNil);
-        private static class Cache_InitWithCoder { internal static nint Value; }
-        public PHPickerViewController InitWithCoder(Foundation.NSCoder arg_coder) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSCoder, PHPickerViewController>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCoder.Value, Native.Library, "initWithCoder:"u8), arg_coder);
         private static class Cache_Configuration { internal static nint Value; }
         public PhotosUI.PHPickerConfiguration Configuration() =>
             ((delegate* unmanaged<nint, nint, PhotosUI.PHPickerConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Configuration.Value, Native.Library, "configuration"u8));
@@ -355,12 +337,6 @@ public static unsafe partial class PhotosUI
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PHProjectInfo"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public PHProjectInfo Init() =>
-            ((delegate* unmanaged<nint, nint, PHProjectInfo>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static PHProjectInfo New() =>
-            ((delegate* unmanaged<nint, nint, PHProjectInfo>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_CreationSource { internal static nint Value; }
         public PhotosUI.PHProjectCreationSource CreationSource() =>
             ((delegate* unmanaged<nint, nint, PhotosUI.PHProjectCreationSource>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CreationSource.Value, Native.Library, "creationSource"u8));
@@ -391,12 +367,6 @@ public static unsafe partial class PhotosUI
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PHProjectSection"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public PHProjectSection Init() =>
-            ((delegate* unmanaged<nint, nint, PHProjectSection>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static PHProjectSection New() =>
-            ((delegate* unmanaged<nint, nint, PHProjectSection>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_SectionContents { internal static nint Value; }
         public Foundation.NSArray SectionContents() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SectionContents.Value, Native.Library, "sectionContents"u8));
@@ -415,12 +385,6 @@ public static unsafe partial class PhotosUI
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PHProjectSectionContent"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public PHProjectSectionContent Init() =>
-            ((delegate* unmanaged<nint, nint, PHProjectSectionContent>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static PHProjectSectionContent New() =>
-            ((delegate* unmanaged<nint, nint, PHProjectSectionContent>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_Elements { internal static nint Value; }
         public Foundation.NSArray Elements() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Elements.Value, Native.Library, "elements"u8));
@@ -445,12 +409,6 @@ public static unsafe partial class PhotosUI
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PHProjectElement"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public PHProjectElement Init() =>
-            ((delegate* unmanaged<nint, nint, PHProjectElement>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static PHProjectElement New() =>
-            ((delegate* unmanaged<nint, nint, PHProjectElement>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_Weight { internal static nint Value; }
         public double Weight() =>
             ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Weight.Value, Native.Library, "weight"u8));
@@ -481,12 +439,6 @@ public static unsafe partial class PhotosUI
         private static class Cache_InitWithProjectTypeTitleAttributedDescriptionImageCanProvideSubtypes { internal static nint Value; }
         public PHProjectTypeDescription InitWithProjectTypeTitleAttributedDescriptionImageCanProvideSubtypes(Foundation.NSString arg_projectType, Foundation.NSString arg_localizedTitle, Foundation.NSAttributedString arg_localizedAttributedDescription, AppKit.NSImage arg_image, bool arg_canProvideSubtypes) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSString, Foundation.NSAttributedString, AppKit.NSImage, bool, PHProjectTypeDescription>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithProjectTypeTitleAttributedDescriptionImageCanProvideSubtypes.Value, Native.Library, "initWithProjectType:title:attributedDescription:image:canProvideSubtypes:"u8), arg_projectType, arg_localizedTitle, arg_localizedAttributedDescription, arg_image, arg_canProvideSubtypes);
-        private static class Cache_Init { internal static nint Value; }
-        public PHProjectTypeDescription Init() =>
-            ((delegate* unmanaged<nint, nint, PHProjectTypeDescription>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static PHProjectTypeDescription New() =>
-            ((delegate* unmanaged<nint, nint, PHProjectTypeDescription>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_ProjectType { internal static nint Value; }
         public Foundation.NSString ProjectType() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ProjectType.Value, Native.Library, "projectType"u8));
@@ -525,6 +477,8 @@ public static unsafe partial class PhotosUI
         public Foundation.NSAttributedString FooterTextForSubtypesOfProjectType(Foundation.NSString arg_projectType) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSAttributedString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FooterTextForSubtypesOfProjectType.Value, Native.Library, "footerTextForSubtypesOfProjectType:"u8), arg_projectType);
         private static class Cache_ExtensionWillDiscardDataSource { internal static nint Value; }
+        public bool CanInvoke_ExtensionWillDiscardDataSource() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ExtensionWillDiscardDataSource.Value, Native.Library, "extensionWillDiscardDataSource"u8)));
         public void ExtensionWillDiscardDataSource() =>
             ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ExtensionWillDiscardDataSource.Value, Native.Library, "extensionWillDiscardDataSource"u8));
     }
@@ -548,6 +502,8 @@ public static unsafe partial class PhotosUI
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "PHProjectExtensionController"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_TypeDescriptionDataSourceForCategoryInvalidator { internal static nint Value; }
+        public bool CanInvoke_TypeDescriptionDataSourceForCategoryInvalidator() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_TypeDescriptionDataSourceForCategoryInvalidator.Value, Native.Library, "typeDescriptionDataSourceForCategory:invalidator:"u8)));
         public PhotosUI.PHProjectTypeDescriptionDataSourceProtocol TypeDescriptionDataSourceForCategoryInvalidator(Foundation.NSString arg_category, PhotosUI.PHProjectTypeDescriptionInvalidatorProtocol arg_invalidator) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, PhotosUI.PHProjectTypeDescriptionInvalidatorProtocol, PhotosUI.PHProjectTypeDescriptionDataSourceProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TypeDescriptionDataSourceForCategoryInvalidator.Value, Native.Library, "typeDescriptionDataSourceForCategory:invalidator:"u8), arg_category, arg_invalidator);
         private static class Cache_BeginProjectWithExtensionContextProjectInfoCompletion { internal static nint Value; }
@@ -560,6 +516,8 @@ public static unsafe partial class PhotosUI
         public void FinishProjectWithCompletionHandler(nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FinishProjectWithCompletionHandler.Value, Native.Library, "finishProjectWithCompletionHandler:"u8), arg_completion);
         private static class Cache_SupportedProjectTypes { internal static nint Value; }
+        public bool CanInvoke_SupportedProjectTypes() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SupportedProjectTypes.Value, Native.Library, "supportedProjectTypes"u8)));
         public Foundation.NSArray SupportedProjectTypes() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SupportedProjectTypes.Value, Native.Library, "supportedProjectTypes"u8));
     }
@@ -571,12 +529,6 @@ public static unsafe partial class PhotosUI
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PHProjectRegionOfInterest"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public PHProjectRegionOfInterest Init() =>
-            ((delegate* unmanaged<nint, nint, PHProjectRegionOfInterest>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static PHProjectRegionOfInterest New() =>
-            ((delegate* unmanaged<nint, nint, PHProjectRegionOfInterest>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_Rect { internal static nint Value; }
         public CoreFoundation.CGRect Rect() =>
             ((delegate* unmanaged<nint, nint, CoreFoundation.CGRect>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Rect.Value, Native.Library, "rect"u8));

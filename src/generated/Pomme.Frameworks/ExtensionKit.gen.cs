@@ -36,9 +36,13 @@ public static unsafe partial class ExtensionKit
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "EXHostViewControllerDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_HostViewControllerDidActivate { internal static nint Value; }
+        public bool CanInvoke_HostViewControllerDidActivate() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_HostViewControllerDidActivate.Value, Native.Library, "hostViewControllerDidActivate:"u8)));
         public void HostViewControllerDidActivate(ExtensionKit.EXHostViewController arg_viewController) =>
             ((delegate* unmanaged<nint, nint, ExtensionKit.EXHostViewController, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HostViewControllerDidActivate.Value, Native.Library, "hostViewControllerDidActivate:"u8), arg_viewController);
         private static class Cache_HostViewControllerWillDeactivateError { internal static nint Value; }
+        public bool CanInvoke_HostViewControllerWillDeactivateError() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_HostViewControllerWillDeactivateError.Value, Native.Library, "hostViewControllerWillDeactivate:error:"u8)));
         public void HostViewControllerWillDeactivateError(ExtensionKit.EXHostViewController arg_viewController, Foundation.NSError arg_error) =>
             ((delegate* unmanaged<nint, nint, ExtensionKit.EXHostViewController, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HostViewControllerWillDeactivateError.Value, Native.Library, "hostViewControllerWillDeactivate:error:"u8), arg_viewController, arg_error);
     }

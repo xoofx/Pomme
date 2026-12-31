@@ -43,15 +43,23 @@ public static unsafe partial class VideoToolbox
         public Foundation.NSDictionary DestinationPixelBufferAttributes() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DestinationPixelBufferAttributes.Value, Native.Library, "destinationPixelBufferAttributes"u8));
         private static class Cache_NextFrameCount { internal static nint Value; }
+        public bool CanInvoke_NextFrameCount() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_NextFrameCount.Value, Native.Library, "nextFrameCount"u8)));
         public nint NextFrameCount() =>
             ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NextFrameCount.Value, Native.Library, "nextFrameCount"u8));
         private static class Cache_PreviousFrameCount { internal static nint Value; }
+        public bool CanInvoke_PreviousFrameCount() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PreviousFrameCount.Value, Native.Library, "previousFrameCount"u8)));
         public nint PreviousFrameCount() =>
             ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PreviousFrameCount.Value, Native.Library, "previousFrameCount"u8));
         private static class Cache_MaximumDimensions { internal static nint Value; }
+        public static bool CanInvoke_MaximumDimensions(ObjCRuntime.ObjCClass receiver) =>
+            new ObjCRuntime.NSObjectProtocol(receiver.Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_MaximumDimensions.Value, Native.Library, "maximumDimensions"u8)));
         public static CoreMedia.CMVideoDimensions MaximumDimensions(ObjCRuntime.ObjCClass receiver) =>
             ((delegate* unmanaged<nint, nint, CoreMedia.CMVideoDimensions>) ObjCRuntime.MessageSend)(receiver.Handle, ObjCRuntime.Selector(ref Cache_MaximumDimensions.Value, Native.Library, "maximumDimensions"u8));
         private static class Cache_MinimumDimensions { internal static nint Value; }
+        public static bool CanInvoke_MinimumDimensions(ObjCRuntime.ObjCClass receiver) =>
+            new ObjCRuntime.NSObjectProtocol(receiver.Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_MinimumDimensions.Value, Native.Library, "minimumDimensions"u8)));
         public static CoreMedia.CMVideoDimensions MinimumDimensions(ObjCRuntime.ObjCClass receiver) =>
             ((delegate* unmanaged<nint, nint, CoreMedia.CMVideoDimensions>) ObjCRuntime.MessageSend)(receiver.Handle, ObjCRuntime.Selector(ref Cache_MinimumDimensions.Value, Native.Library, "minimumDimensions"u8));
     }
@@ -65,12 +73,6 @@ public static unsafe partial class VideoToolbox
         private static class Cache_InitWithBufferPresentationTimeStamp { internal static nint Value; }
         public VTFrameProcessorFrame InitWithBufferPresentationTimeStamp(void* arg_buffer, CoreMedia.CMTime arg_presentationTimeStamp) =>
             ((delegate* unmanaged<nint, nint, void*, CoreMedia.CMTime, VTFrameProcessorFrame>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithBufferPresentationTimeStamp.Value, Native.Library, "initWithBuffer:presentationTimeStamp:"u8), arg_buffer, arg_presentationTimeStamp);
-        private static class Cache_Init { internal static nint Value; }
-        public VTFrameProcessorFrame Init() =>
-            ((delegate* unmanaged<nint, nint, VTFrameProcessorFrame>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static VTFrameProcessorFrame New() =>
-            ((delegate* unmanaged<nint, nint, VTFrameProcessorFrame>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_Buffer { internal static nint Value; }
         public void* Buffer() =>
             ((delegate* unmanaged<nint, nint, void*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Buffer.Value, Native.Library, "buffer"u8));
@@ -88,12 +90,6 @@ public static unsafe partial class VideoToolbox
         private static class Cache_InitWithForwardFlowBackwardFlow { internal static nint Value; }
         public VTFrameProcessorOpticalFlow InitWithForwardFlowBackwardFlow(void* arg_forwardFlow, void* arg_backwardFlow) =>
             ((delegate* unmanaged<nint, nint, void*, void*, VTFrameProcessorOpticalFlow>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithForwardFlowBackwardFlow.Value, Native.Library, "initWithForwardFlow:backwardFlow:"u8), arg_forwardFlow, arg_backwardFlow);
-        private static class Cache_Init { internal static nint Value; }
-        public VTFrameProcessorOpticalFlow Init() =>
-            ((delegate* unmanaged<nint, nint, VTFrameProcessorOpticalFlow>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static VTFrameProcessorOpticalFlow New() =>
-            ((delegate* unmanaged<nint, nint, VTFrameProcessorOpticalFlow>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_ForwardFlow { internal static nint Value; }
         public void* ForwardFlow() =>
             ((delegate* unmanaged<nint, nint, void*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ForwardFlow.Value, Native.Library, "forwardFlow"u8));
@@ -111,9 +107,13 @@ public static unsafe partial class VideoToolbox
         public VideoToolbox.VTFrameProcessorFrame SourceFrame() =>
             ((delegate* unmanaged<nint, nint, VideoToolbox.VTFrameProcessorFrame>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SourceFrame.Value, Native.Library, "sourceFrame"u8));
         private static class Cache_DestinationFrame { internal static nint Value; }
+        public bool CanInvoke_DestinationFrame() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_DestinationFrame.Value, Native.Library, "destinationFrame"u8)));
         public VideoToolbox.VTFrameProcessorFrame DestinationFrame() =>
             ((delegate* unmanaged<nint, nint, VideoToolbox.VTFrameProcessorFrame>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DestinationFrame.Value, Native.Library, "destinationFrame"u8));
         private static class Cache_DestinationFrames { internal static nint Value; }
+        public bool CanInvoke_DestinationFrames() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_DestinationFrames.Value, Native.Library, "destinationFrames"u8)));
         public Foundation.NSArray DestinationFrames() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DestinationFrames.Value, Native.Library, "destinationFrames"u8));
     }
@@ -128,12 +128,6 @@ public static unsafe partial class VideoToolbox
         private static class Cache_InitWithFrameWidthFrameHeightUsePrecomputedFlowQualityPrioritizationRevision { internal static nint Value; }
         public VTMotionBlurConfiguration InitWithFrameWidthFrameHeightUsePrecomputedFlowQualityPrioritizationRevision(nint arg_frameWidth, nint arg_frameHeight, bool arg_usePrecomputedFlow, VideoToolbox.VTMotionBlurConfigurationQualityPrioritization arg_qualityPrioritization, VideoToolbox.VTMotionBlurConfigurationRevision arg_revision) =>
             ((delegate* unmanaged<nint, nint, nint, nint, bool, VideoToolbox.VTMotionBlurConfigurationQualityPrioritization, VideoToolbox.VTMotionBlurConfigurationRevision, VTMotionBlurConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithFrameWidthFrameHeightUsePrecomputedFlowQualityPrioritizationRevision.Value, Native.Library, "initWithFrameWidth:frameHeight:usePrecomputedFlow:qualityPrioritization:revision:"u8), arg_frameWidth, arg_frameHeight, arg_usePrecomputedFlow, arg_qualityPrioritization, arg_revision);
-        private static class Cache_Init { internal static nint Value; }
-        public VTMotionBlurConfiguration Init() =>
-            ((delegate* unmanaged<nint, nint, VTMotionBlurConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static VTMotionBlurConfiguration New() =>
-            ((delegate* unmanaged<nint, nint, VTMotionBlurConfiguration>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_FrameWidth { internal static nint Value; }
         public nint FrameWidth() =>
             ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FrameWidth.Value, Native.Library, "frameWidth"u8));
@@ -182,12 +176,6 @@ public static unsafe partial class VideoToolbox
         private static class Cache_InitWithSourceFrameNextFramePreviousFrameNextOpticalFlowPreviousOpticalFlowMotionBlurStrengthSubmissionModeDestinationFrame { internal static nint Value; }
         public VTMotionBlurParameters InitWithSourceFrameNextFramePreviousFrameNextOpticalFlowPreviousOpticalFlowMotionBlurStrengthSubmissionModeDestinationFrame(VideoToolbox.VTFrameProcessorFrame arg_sourceFrame, VideoToolbox.VTFrameProcessorFrame arg_nextFrame, VideoToolbox.VTFrameProcessorFrame arg_previousFrame, VideoToolbox.VTFrameProcessorOpticalFlow arg_nextOpticalFlow, VideoToolbox.VTFrameProcessorOpticalFlow arg_previousOpticalFlow, nint arg_motionBlurStrength, VideoToolbox.VTMotionBlurParametersSubmissionMode arg_submissionMode, VideoToolbox.VTFrameProcessorFrame arg_destinationFrame) =>
             ((delegate* unmanaged<nint, nint, VideoToolbox.VTFrameProcessorFrame, VideoToolbox.VTFrameProcessorFrame, VideoToolbox.VTFrameProcessorFrame, VideoToolbox.VTFrameProcessorOpticalFlow, VideoToolbox.VTFrameProcessorOpticalFlow, nint, VideoToolbox.VTMotionBlurParametersSubmissionMode, VideoToolbox.VTFrameProcessorFrame, VTMotionBlurParameters>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithSourceFrameNextFramePreviousFrameNextOpticalFlowPreviousOpticalFlowMotionBlurStrengthSubmissionModeDestinationFrame.Value, Native.Library, "initWithSourceFrame:nextFrame:previousFrame:nextOpticalFlow:previousOpticalFlow:motionBlurStrength:submissionMode:destinationFrame:"u8), arg_sourceFrame, arg_nextFrame, arg_previousFrame, arg_nextOpticalFlow, arg_previousOpticalFlow, arg_motionBlurStrength, arg_submissionMode, arg_destinationFrame);
-        private static class Cache_Init { internal static nint Value; }
-        public VTMotionBlurParameters Init() =>
-            ((delegate* unmanaged<nint, nint, VTMotionBlurParameters>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static VTMotionBlurParameters New() =>
-            ((delegate* unmanaged<nint, nint, VTMotionBlurParameters>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_SourceFrame { internal static nint Value; }
         public VideoToolbox.VTFrameProcessorFrame SourceFrame() =>
             ((delegate* unmanaged<nint, nint, VideoToolbox.VTFrameProcessorFrame>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SourceFrame.Value, Native.Library, "sourceFrame"u8));
@@ -224,12 +212,6 @@ public static unsafe partial class VideoToolbox
         private static class Cache_InitWithFrameWidthFrameHeightUsePrecomputedFlowQualityPrioritizationRevision { internal static nint Value; }
         public VTFrameRateConversionConfiguration InitWithFrameWidthFrameHeightUsePrecomputedFlowQualityPrioritizationRevision(nint arg_frameWidth, nint arg_frameHeight, bool arg_usePrecomputedFlow, VideoToolbox.VTFrameRateConversionConfigurationQualityPrioritization arg_qualityPrioritization, VideoToolbox.VTFrameRateConversionConfigurationRevision arg_revision) =>
             ((delegate* unmanaged<nint, nint, nint, nint, bool, VideoToolbox.VTFrameRateConversionConfigurationQualityPrioritization, VideoToolbox.VTFrameRateConversionConfigurationRevision, VTFrameRateConversionConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithFrameWidthFrameHeightUsePrecomputedFlowQualityPrioritizationRevision.Value, Native.Library, "initWithFrameWidth:frameHeight:usePrecomputedFlow:qualityPrioritization:revision:"u8), arg_frameWidth, arg_frameHeight, arg_usePrecomputedFlow, arg_qualityPrioritization, arg_revision);
-        private static class Cache_Init { internal static nint Value; }
-        public VTFrameRateConversionConfiguration Init() =>
-            ((delegate* unmanaged<nint, nint, VTFrameRateConversionConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static VTFrameRateConversionConfiguration New() =>
-            ((delegate* unmanaged<nint, nint, VTFrameRateConversionConfiguration>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_FrameWidth { internal static nint Value; }
         public nint FrameWidth() =>
             ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FrameWidth.Value, Native.Library, "frameWidth"u8));
@@ -278,12 +260,6 @@ public static unsafe partial class VideoToolbox
         private static class Cache_InitWithSourceFrameNextFrameOpticalFlowInterpolationPhaseSubmissionModeDestinationFrames { internal static nint Value; }
         public VTFrameRateConversionParameters InitWithSourceFrameNextFrameOpticalFlowInterpolationPhaseSubmissionModeDestinationFrames(VideoToolbox.VTFrameProcessorFrame arg_sourceFrame, VideoToolbox.VTFrameProcessorFrame arg_nextFrame, VideoToolbox.VTFrameProcessorOpticalFlow arg_opticalFlow, Foundation.NSArray arg_interpolationPhase, VideoToolbox.VTFrameRateConversionParametersSubmissionMode arg_submissionMode, Foundation.NSArray arg_destinationFrame) =>
             ((delegate* unmanaged<nint, nint, VideoToolbox.VTFrameProcessorFrame, VideoToolbox.VTFrameProcessorFrame, VideoToolbox.VTFrameProcessorOpticalFlow, Foundation.NSArray, VideoToolbox.VTFrameRateConversionParametersSubmissionMode, Foundation.NSArray, VTFrameRateConversionParameters>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithSourceFrameNextFrameOpticalFlowInterpolationPhaseSubmissionModeDestinationFrames.Value, Native.Library, "initWithSourceFrame:nextFrame:opticalFlow:interpolationPhase:submissionMode:destinationFrames:"u8), arg_sourceFrame, arg_nextFrame, arg_opticalFlow, arg_interpolationPhase, arg_submissionMode, arg_destinationFrame);
-        private static class Cache_Init { internal static nint Value; }
-        public VTFrameRateConversionParameters Init() =>
-            ((delegate* unmanaged<nint, nint, VTFrameRateConversionParameters>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static VTFrameRateConversionParameters New() =>
-            ((delegate* unmanaged<nint, nint, VTFrameRateConversionParameters>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_SourceFrame { internal static nint Value; }
         public VideoToolbox.VTFrameProcessorFrame SourceFrame() =>
             ((delegate* unmanaged<nint, nint, VideoToolbox.VTFrameProcessorFrame>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SourceFrame.Value, Native.Library, "sourceFrame"u8));
@@ -314,12 +290,6 @@ public static unsafe partial class VideoToolbox
         private static class Cache_InitWithFrameWidthFrameHeightQualityPrioritizationRevision { internal static nint Value; }
         public VTOpticalFlowConfiguration InitWithFrameWidthFrameHeightQualityPrioritizationRevision(nint arg_frameWidth, nint arg_frameHeight, VideoToolbox.VTOpticalFlowConfigurationQualityPrioritization arg_qualityPrioritization, VideoToolbox.VTOpticalFlowConfigurationRevision arg_revision) =>
             ((delegate* unmanaged<nint, nint, nint, nint, VideoToolbox.VTOpticalFlowConfigurationQualityPrioritization, VideoToolbox.VTOpticalFlowConfigurationRevision, VTOpticalFlowConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithFrameWidthFrameHeightQualityPrioritizationRevision.Value, Native.Library, "initWithFrameWidth:frameHeight:qualityPrioritization:revision:"u8), arg_frameWidth, arg_frameHeight, arg_qualityPrioritization, arg_revision);
-        private static class Cache_Init { internal static nint Value; }
-        public VTOpticalFlowConfiguration Init() =>
-            ((delegate* unmanaged<nint, nint, VTOpticalFlowConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static VTOpticalFlowConfiguration New() =>
-            ((delegate* unmanaged<nint, nint, VTOpticalFlowConfiguration>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_FrameWidth { internal static nint Value; }
         public nint FrameWidth() =>
             ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FrameWidth.Value, Native.Library, "frameWidth"u8));
@@ -365,12 +335,6 @@ public static unsafe partial class VideoToolbox
         private static class Cache_InitWithSourceFrameNextFrameSubmissionModeDestinationOpticalFlow { internal static nint Value; }
         public VTOpticalFlowParameters InitWithSourceFrameNextFrameSubmissionModeDestinationOpticalFlow(VideoToolbox.VTFrameProcessorFrame arg_sourceFrame, VideoToolbox.VTFrameProcessorFrame arg_nextFrame, VideoToolbox.VTOpticalFlowParametersSubmissionMode arg_submissionMode, VideoToolbox.VTFrameProcessorOpticalFlow arg_destinationOpticalFlow) =>
             ((delegate* unmanaged<nint, nint, VideoToolbox.VTFrameProcessorFrame, VideoToolbox.VTFrameProcessorFrame, VideoToolbox.VTOpticalFlowParametersSubmissionMode, VideoToolbox.VTFrameProcessorOpticalFlow, VTOpticalFlowParameters>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithSourceFrameNextFrameSubmissionModeDestinationOpticalFlow.Value, Native.Library, "initWithSourceFrame:nextFrame:submissionMode:destinationOpticalFlow:"u8), arg_sourceFrame, arg_nextFrame, arg_submissionMode, arg_destinationOpticalFlow);
-        private static class Cache_Init { internal static nint Value; }
-        public VTOpticalFlowParameters Init() =>
-            ((delegate* unmanaged<nint, nint, VTOpticalFlowParameters>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static VTOpticalFlowParameters New() =>
-            ((delegate* unmanaged<nint, nint, VTOpticalFlowParameters>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_SourceFrame { internal static nint Value; }
         public VideoToolbox.VTFrameProcessorFrame SourceFrame() =>
             ((delegate* unmanaged<nint, nint, VideoToolbox.VTFrameProcessorFrame>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SourceFrame.Value, Native.Library, "sourceFrame"u8));
@@ -395,12 +359,6 @@ public static unsafe partial class VideoToolbox
         private static class Cache_InitWithFrameWidthFrameHeightSourcePixelFormat { internal static nint Value; }
         public VTTemporalNoiseFilterConfiguration InitWithFrameWidthFrameHeightSourcePixelFormat(nint arg_frameWidth, nint arg_frameHeight, uint arg_sourcePixelFormat) =>
             ((delegate* unmanaged<nint, nint, nint, nint, uint, VTTemporalNoiseFilterConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithFrameWidthFrameHeightSourcePixelFormat.Value, Native.Library, "initWithFrameWidth:frameHeight:sourcePixelFormat:"u8), arg_frameWidth, arg_frameHeight, arg_sourcePixelFormat);
-        private static class Cache_Init { internal static nint Value; }
-        public VTTemporalNoiseFilterConfiguration Init() =>
-            ((delegate* unmanaged<nint, nint, VTTemporalNoiseFilterConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static VTTemporalNoiseFilterConfiguration New() =>
-            ((delegate* unmanaged<nint, nint, VTTemporalNoiseFilterConfiguration>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_FrameWidth { internal static nint Value; }
         public nint FrameWidth() =>
             ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FrameWidth.Value, Native.Library, "frameWidth"u8));
@@ -446,12 +404,6 @@ public static unsafe partial class VideoToolbox
         private static class Cache_InitWithSourceFrameNextFramesPreviousFramesDestinationFrameFilterStrengthHasDiscontinuity { internal static nint Value; }
         public VTTemporalNoiseFilterParameters InitWithSourceFrameNextFramesPreviousFramesDestinationFrameFilterStrengthHasDiscontinuity(VideoToolbox.VTFrameProcessorFrame arg_sourceFrame, Foundation.NSArray arg_nextFrames, Foundation.NSArray arg_previousFrames, VideoToolbox.VTFrameProcessorFrame arg_destinationFrame, float arg_filterStrength, byte arg_hasDiscontinuity) =>
             ((delegate* unmanaged<nint, nint, VideoToolbox.VTFrameProcessorFrame, Foundation.NSArray, Foundation.NSArray, VideoToolbox.VTFrameProcessorFrame, float, byte, VTTemporalNoiseFilterParameters>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithSourceFrameNextFramesPreviousFramesDestinationFrameFilterStrengthHasDiscontinuity.Value, Native.Library, "initWithSourceFrame:nextFrames:previousFrames:destinationFrame:filterStrength:hasDiscontinuity:"u8), arg_sourceFrame, arg_nextFrames, arg_previousFrames, arg_destinationFrame, arg_filterStrength, arg_hasDiscontinuity);
-        private static class Cache_Init { internal static nint Value; }
-        public VTTemporalNoiseFilterParameters Init() =>
-            ((delegate* unmanaged<nint, nint, VTTemporalNoiseFilterParameters>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static VTTemporalNoiseFilterParameters New() =>
-            ((delegate* unmanaged<nint, nint, VTTemporalNoiseFilterParameters>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_SourceFrame { internal static nint Value; }
         public VideoToolbox.VTFrameProcessorFrame SourceFrame() =>
             ((delegate* unmanaged<nint, nint, VideoToolbox.VTFrameProcessorFrame>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SourceFrame.Value, Native.Library, "sourceFrame"u8));
@@ -517,12 +469,6 @@ public static unsafe partial class VideoToolbox
         private static class Cache_InitWithFrameWidthFrameHeightScaleFactorInputTypeUsePrecomputedFlowQualityPrioritizationRevision { internal static nint Value; }
         public VTSuperResolutionScalerConfiguration InitWithFrameWidthFrameHeightScaleFactorInputTypeUsePrecomputedFlowQualityPrioritizationRevision(nint arg_frameWidth, nint arg_frameHeight, nint arg_scaleFactor, VideoToolbox.VTSuperResolutionScalerConfigurationInputType arg_inputType, bool arg_usePrecomputedFlow, VideoToolbox.VTSuperResolutionScalerConfigurationQualityPrioritization arg_qualityPrioritization, VideoToolbox.VTSuperResolutionScalerConfigurationRevision arg_revision) =>
             ((delegate* unmanaged<nint, nint, nint, nint, nint, VideoToolbox.VTSuperResolutionScalerConfigurationInputType, bool, VideoToolbox.VTSuperResolutionScalerConfigurationQualityPrioritization, VideoToolbox.VTSuperResolutionScalerConfigurationRevision, VTSuperResolutionScalerConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithFrameWidthFrameHeightScaleFactorInputTypeUsePrecomputedFlowQualityPrioritizationRevision.Value, Native.Library, "initWithFrameWidth:frameHeight:scaleFactor:inputType:usePrecomputedFlow:qualityPrioritization:revision:"u8), arg_frameWidth, arg_frameHeight, arg_scaleFactor, arg_inputType, arg_usePrecomputedFlow, arg_qualityPrioritization, arg_revision);
-        private static class Cache_Init { internal static nint Value; }
-        public VTSuperResolutionScalerConfiguration Init() =>
-            ((delegate* unmanaged<nint, nint, VTSuperResolutionScalerConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static VTSuperResolutionScalerConfiguration New() =>
-            ((delegate* unmanaged<nint, nint, VTSuperResolutionScalerConfiguration>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_DownloadConfigurationModelWithCompletionHandler { internal static nint Value; }
         public void DownloadConfigurationModelWithCompletionHandler(nint arg_completionHandler) =>
             ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DownloadConfigurationModelWithCompletionHandler.Value, Native.Library, "downloadConfigurationModelWithCompletionHandler:"u8), arg_completionHandler);
@@ -586,12 +532,6 @@ public static unsafe partial class VideoToolbox
         private static class Cache_InitWithSourceFramePreviousFramePreviousOutputFrameOpticalFlowSubmissionModeDestinationFrame { internal static nint Value; }
         public VTSuperResolutionScalerParameters InitWithSourceFramePreviousFramePreviousOutputFrameOpticalFlowSubmissionModeDestinationFrame(VideoToolbox.VTFrameProcessorFrame arg_sourceFrame, VideoToolbox.VTFrameProcessorFrame arg_previousFrame, VideoToolbox.VTFrameProcessorFrame arg_previousOutputFrame, VideoToolbox.VTFrameProcessorOpticalFlow arg_opticalFlow, VideoToolbox.VTSuperResolutionScalerParametersSubmissionMode arg_submissionMode, VideoToolbox.VTFrameProcessorFrame arg_destinationFrame) =>
             ((delegate* unmanaged<nint, nint, VideoToolbox.VTFrameProcessorFrame, VideoToolbox.VTFrameProcessorFrame, VideoToolbox.VTFrameProcessorFrame, VideoToolbox.VTFrameProcessorOpticalFlow, VideoToolbox.VTSuperResolutionScalerParametersSubmissionMode, VideoToolbox.VTFrameProcessorFrame, VTSuperResolutionScalerParameters>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithSourceFramePreviousFramePreviousOutputFrameOpticalFlowSubmissionModeDestinationFrame.Value, Native.Library, "initWithSourceFrame:previousFrame:previousOutputFrame:opticalFlow:submissionMode:destinationFrame:"u8), arg_sourceFrame, arg_previousFrame, arg_previousOutputFrame, arg_opticalFlow, arg_submissionMode, arg_destinationFrame);
-        private static class Cache_Init { internal static nint Value; }
-        public VTSuperResolutionScalerParameters Init() =>
-            ((delegate* unmanaged<nint, nint, VTSuperResolutionScalerParameters>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static VTSuperResolutionScalerParameters New() =>
-            ((delegate* unmanaged<nint, nint, VTSuperResolutionScalerParameters>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_SourceFrame { internal static nint Value; }
         public VideoToolbox.VTFrameProcessorFrame SourceFrame() =>
             ((delegate* unmanaged<nint, nint, VideoToolbox.VTFrameProcessorFrame>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SourceFrame.Value, Native.Library, "sourceFrame"u8));
@@ -622,12 +562,6 @@ public static unsafe partial class VideoToolbox
         private static class Cache_InitWithFrameWidthFrameHeightScaleFactor { internal static nint Value; }
         public VTLowLatencySuperResolutionScalerConfiguration InitWithFrameWidthFrameHeightScaleFactor(nint arg_frameWidth, nint arg_frameHeight, float arg_scaleFactor) =>
             ((delegate* unmanaged<nint, nint, nint, nint, float, VTLowLatencySuperResolutionScalerConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithFrameWidthFrameHeightScaleFactor.Value, Native.Library, "initWithFrameWidth:frameHeight:scaleFactor:"u8), arg_frameWidth, arg_frameHeight, arg_scaleFactor);
-        private static class Cache_Init { internal static nint Value; }
-        public VTLowLatencySuperResolutionScalerConfiguration Init() =>
-            ((delegate* unmanaged<nint, nint, VTLowLatencySuperResolutionScalerConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static VTLowLatencySuperResolutionScalerConfiguration New() =>
-            ((delegate* unmanaged<nint, nint, VTLowLatencySuperResolutionScalerConfiguration>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_SupportedScaleFactorsForFrameWidthFrameHeight { internal static nint Value; }
         public static Foundation.NSArray SupportedScaleFactorsForFrameWidthFrameHeight(nint arg_frameWidth, nint arg_frameHeight) =>
             ((delegate* unmanaged<nint, nint, nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SupportedScaleFactorsForFrameWidthFrameHeight.Value, Native.Library, "supportedScaleFactorsForFrameWidth:frameHeight:"u8), arg_frameWidth, arg_frameHeight);
@@ -670,12 +604,6 @@ public static unsafe partial class VideoToolbox
         private static class Cache_InitWithSourceFrameDestinationFrame { internal static nint Value; }
         public VTLowLatencySuperResolutionScalerParameters InitWithSourceFrameDestinationFrame(VideoToolbox.VTFrameProcessorFrame arg_sourceFrame, VideoToolbox.VTFrameProcessorFrame arg_destinationFrame) =>
             ((delegate* unmanaged<nint, nint, VideoToolbox.VTFrameProcessorFrame, VideoToolbox.VTFrameProcessorFrame, VTLowLatencySuperResolutionScalerParameters>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithSourceFrameDestinationFrame.Value, Native.Library, "initWithSourceFrame:destinationFrame:"u8), arg_sourceFrame, arg_destinationFrame);
-        private static class Cache_Init { internal static nint Value; }
-        public VTLowLatencySuperResolutionScalerParameters Init() =>
-            ((delegate* unmanaged<nint, nint, VTLowLatencySuperResolutionScalerParameters>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static VTLowLatencySuperResolutionScalerParameters New() =>
-            ((delegate* unmanaged<nint, nint, VTLowLatencySuperResolutionScalerParameters>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_SourceFrame { internal static nint Value; }
         public VideoToolbox.VTFrameProcessorFrame SourceFrame() =>
             ((delegate* unmanaged<nint, nint, VideoToolbox.VTFrameProcessorFrame>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SourceFrame.Value, Native.Library, "sourceFrame"u8));
@@ -697,12 +625,6 @@ public static unsafe partial class VideoToolbox
         private static class Cache_InitWithFrameWidthFrameHeightSpatialScaleFactor { internal static nint Value; }
         public VTLowLatencyFrameInterpolationConfiguration InitWithFrameWidthFrameHeightSpatialScaleFactor(nint arg_frameWidth, nint arg_frameHeight, nint arg_spatialScaleFactor) =>
             ((delegate* unmanaged<nint, nint, nint, nint, nint, VTLowLatencyFrameInterpolationConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithFrameWidthFrameHeightSpatialScaleFactor.Value, Native.Library, "initWithFrameWidth:frameHeight:spatialScaleFactor:"u8), arg_frameWidth, arg_frameHeight, arg_spatialScaleFactor);
-        private static class Cache_Init { internal static nint Value; }
-        public VTLowLatencyFrameInterpolationConfiguration Init() =>
-            ((delegate* unmanaged<nint, nint, VTLowLatencyFrameInterpolationConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static VTLowLatencyFrameInterpolationConfiguration New() =>
-            ((delegate* unmanaged<nint, nint, VTLowLatencyFrameInterpolationConfiguration>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_FrameWidth { internal static nint Value; }
         public nint FrameWidth() =>
             ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FrameWidth.Value, Native.Library, "frameWidth"u8));
@@ -739,12 +661,6 @@ public static unsafe partial class VideoToolbox
         private static class Cache_InitWithSourceFramePreviousFrameInterpolationPhaseDestinationFrames { internal static nint Value; }
         public VTLowLatencyFrameInterpolationParameters InitWithSourceFramePreviousFrameInterpolationPhaseDestinationFrames(VideoToolbox.VTFrameProcessorFrame arg_sourceFrame, VideoToolbox.VTFrameProcessorFrame arg_previousFrame, Foundation.NSArray arg_interpolationPhase, Foundation.NSArray arg_destinationFrames) =>
             ((delegate* unmanaged<nint, nint, VideoToolbox.VTFrameProcessorFrame, VideoToolbox.VTFrameProcessorFrame, Foundation.NSArray, Foundation.NSArray, VTLowLatencyFrameInterpolationParameters>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithSourceFramePreviousFrameInterpolationPhaseDestinationFrames.Value, Native.Library, "initWithSourceFrame:previousFrame:interpolationPhase:destinationFrames:"u8), arg_sourceFrame, arg_previousFrame, arg_interpolationPhase, arg_destinationFrames);
-        private static class Cache_Init { internal static nint Value; }
-        public VTLowLatencyFrameInterpolationParameters Init() =>
-            ((delegate* unmanaged<nint, nint, VTLowLatencyFrameInterpolationParameters>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static VTLowLatencyFrameInterpolationParameters New() =>
-            ((delegate* unmanaged<nint, nint, VTLowLatencyFrameInterpolationParameters>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_SourceFrame { internal static nint Value; }
         public VideoToolbox.VTFrameProcessorFrame SourceFrame() =>
             ((delegate* unmanaged<nint, nint, VideoToolbox.VTFrameProcessorFrame>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SourceFrame.Value, Native.Library, "sourceFrame"u8));
@@ -1638,8 +1554,6 @@ public static unsafe partial class VideoToolbox
     public static void* kVTVideoEncoderList_IsHardwareAccelerated => *(void**)ObjCRuntime.Export(ref Cache_kVTVideoEncoderList_IsHardwareAccelerated.Value, Native.Library, "kVTVideoEncoderList_IsHardwareAccelerated");
     private static class Cache_kVTVideoEncoderList_SupportsFrameReordering { internal static nint Value; }
     public static void* kVTVideoEncoderList_SupportsFrameReordering => *(void**)ObjCRuntime.Export(ref Cache_kVTVideoEncoderList_SupportsFrameReordering.Value, Native.Library, "kVTVideoEncoderList_SupportsFrameReordering");
-    private static class Cache_kVTVideoEncoderList_SupportsMultiPass { internal static nint Value; }
-    public static void* kVTVideoEncoderList_SupportsMultiPass => *(void**)ObjCRuntime.Export(ref Cache_kVTVideoEncoderList_SupportsMultiPass.Value, Native.Library, "kVTVideoEncoderList_SupportsMultiPass");
     private static class Cache_kVTExtensionProperties_ExtensionIdentifierKey { internal static nint Value; }
     public static void* kVTExtensionProperties_ExtensionIdentifierKey => *(void**)ObjCRuntime.Export(ref Cache_kVTExtensionProperties_ExtensionIdentifierKey.Value, Native.Library, "kVTExtensionProperties_ExtensionIdentifierKey");
     private static class Cache_kVTExtensionProperties_ExtensionNameKey { internal static nint Value; }
@@ -1752,8 +1666,6 @@ public static unsafe partial class VideoToolbox
     public static void* kVTMotionEstimationSessionCreationOption_MotionVectorSize => *(void**)ObjCRuntime.Export(ref Cache_kVTMotionEstimationSessionCreationOption_MotionVectorSize.Value, Native.Library, "kVTMotionEstimationSessionCreationOption_MotionVectorSize");
     private static class Cache_kVTMotionEstimationSessionCreationOption_UseMultiPassSearch { internal static nint Value; }
     public static void* kVTMotionEstimationSessionCreationOption_UseMultiPassSearch => *(void**)ObjCRuntime.Export(ref Cache_kVTMotionEstimationSessionCreationOption_UseMultiPassSearch.Value, Native.Library, "kVTMotionEstimationSessionCreationOption_UseMultiPassSearch");
-    private static class Cache_kVTMotionEstimationSessionCreationOption_DetectTrueMotion { internal static nint Value; }
-    public static void* kVTMotionEstimationSessionCreationOption_DetectTrueMotion => *(void**)ObjCRuntime.Export(ref Cache_kVTMotionEstimationSessionCreationOption_DetectTrueMotion.Value, Native.Library, "kVTMotionEstimationSessionCreationOption_DetectTrueMotion");
     private static class Cache_kVTMotionEstimationSessionCreationOption_Label { internal static nint Value; }
     public static void* kVTMotionEstimationSessionCreationOption_Label => *(void**)ObjCRuntime.Export(ref Cache_kVTMotionEstimationSessionCreationOption_Label.Value, Native.Library, "kVTMotionEstimationSessionCreationOption_Label");
     private static class Cache_VTFrameProcessorErrorDomain { internal static nint Value; }

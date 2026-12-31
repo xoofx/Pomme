@@ -2591,12 +2591,6 @@ public static unsafe partial class Security
     private static class Cache_sec_protocol_options_get_default_max_dtls_protocol_version { internal static nint Value; }
     public static Security.tls_protocol_version_t sec_protocol_options_get_default_max_dtls_protocol_version() =>
         ((delegate* unmanaged<Security.tls_protocol_version_t>) ObjCRuntime.Export(ref Cache_sec_protocol_options_get_default_max_dtls_protocol_version.Value, Native.Library, "sec_protocol_options_get_default_max_dtls_protocol_version"))();
-    private static class Cache_sec_protocol_options_get_enable_encrypted_client_hello { internal static nint Value; }
-    public static bool sec_protocol_options_get_enable_encrypted_client_hello(ObjCRuntime.NSObject arg_options) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, bool>) ObjCRuntime.Export(ref Cache_sec_protocol_options_get_enable_encrypted_client_hello.Value, Native.Library, "sec_protocol_options_get_enable_encrypted_client_hello"))(arg_options);
-    private static class Cache_sec_protocol_options_get_quic_use_legacy_codepoint { internal static nint Value; }
-    public static bool sec_protocol_options_get_quic_use_legacy_codepoint(ObjCRuntime.NSObject arg_options) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, bool>) ObjCRuntime.Export(ref Cache_sec_protocol_options_get_quic_use_legacy_codepoint.Value, Native.Library, "sec_protocol_options_get_quic_use_legacy_codepoint"))(arg_options);
     private static class Cache_sec_protocol_options_add_tls_application_protocol { internal static nint Value; }
     public static void sec_protocol_options_add_tls_application_protocol(ObjCRuntime.NSObject arg_options, sbyte* arg_application_protocol) =>
         ((delegate* unmanaged<ObjCRuntime.NSObject, sbyte*, void>) ObjCRuntime.Export(ref Cache_sec_protocol_options_add_tls_application_protocol.Value, Native.Library, "sec_protocol_options_add_tls_application_protocol"))(arg_options, arg_application_protocol);
@@ -2639,15 +2633,6 @@ public static unsafe partial class Security
     private static class Cache_sec_protocol_options_set_peer_authentication_required { internal static nint Value; }
     public static void sec_protocol_options_set_peer_authentication_required(ObjCRuntime.NSObject arg_options, bool arg_peer_authentication_required) =>
         ((delegate* unmanaged<ObjCRuntime.NSObject, bool, void>) ObjCRuntime.Export(ref Cache_sec_protocol_options_set_peer_authentication_required.Value, Native.Library, "sec_protocol_options_set_peer_authentication_required"))(arg_options, arg_peer_authentication_required);
-    private static class Cache_sec_protocol_options_set_peer_authentication_optional { internal static nint Value; }
-    public static void sec_protocol_options_set_peer_authentication_optional(ObjCRuntime.NSObject arg_options, bool arg_peer_authentication_optional) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, bool, void>) ObjCRuntime.Export(ref Cache_sec_protocol_options_set_peer_authentication_optional.Value, Native.Library, "sec_protocol_options_set_peer_authentication_optional"))(arg_options, arg_peer_authentication_optional);
-    private static class Cache_sec_protocol_options_set_enable_encrypted_client_hello { internal static nint Value; }
-    public static void sec_protocol_options_set_enable_encrypted_client_hello(ObjCRuntime.NSObject arg_options, bool arg_enable_encrypted_client_hello) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, bool, void>) ObjCRuntime.Export(ref Cache_sec_protocol_options_set_enable_encrypted_client_hello.Value, Native.Library, "sec_protocol_options_set_enable_encrypted_client_hello"))(arg_options, arg_enable_encrypted_client_hello);
-    private static class Cache_sec_protocol_options_set_quic_use_legacy_codepoint { internal static nint Value; }
-    public static void sec_protocol_options_set_quic_use_legacy_codepoint(ObjCRuntime.NSObject arg_options, bool arg_quic_use_legacy_codepoint) =>
-        ((delegate* unmanaged<ObjCRuntime.NSObject, bool, void>) ObjCRuntime.Export(ref Cache_sec_protocol_options_set_quic_use_legacy_codepoint.Value, Native.Library, "sec_protocol_options_set_quic_use_legacy_codepoint"))(arg_options, arg_quic_use_legacy_codepoint);
     private static class Cache_sec_protocol_options_set_key_update_block { internal static nint Value; }
     public static void sec_protocol_options_set_key_update_block(ObjCRuntime.NSObject arg_options, nint arg_key_update_block, ObjCRuntime.NSObject arg_key_update_queue) =>
         ((delegate* unmanaged<ObjCRuntime.NSObject, nint, ObjCRuntime.NSObject, void>) ObjCRuntime.Export(ref Cache_sec_protocol_options_set_key_update_block.Value, Native.Library, "sec_protocol_options_set_key_update_block"))(arg_options, arg_key_update_block, arg_key_update_queue);
@@ -3500,9 +3485,6 @@ public static unsafe partial class Security
     private static class Cache_SecTaskCopySigningIdentifier { internal static nint Value; }
     public static void* SecTaskCopySigningIdentifier(void* arg_task, void** arg_error) =>
         ((delegate* unmanaged<void*, void**, void*>) ObjCRuntime.Export(ref Cache_SecTaskCopySigningIdentifier.Value, Native.Library, "SecTaskCopySigningIdentifier"))(arg_task, arg_error);
-    private static class Cache_SecTaskGetCodeSignStatus { internal static nint Value; }
-    public static uint SecTaskGetCodeSignStatus(void* arg_task) =>
-        ((delegate* unmanaged<void*, uint>) ObjCRuntime.Export(ref Cache_SecTaskGetCodeSignStatus.Value, Native.Library, "SecTaskGetCodeSignStatus"))(arg_task);
     private static class Cache_AuthorizationRightGet { internal static nint Value; }
     public static int AuthorizationRightGet(sbyte* arg_rightName, void** arg_rightDefinition) =>
         ((delegate* unmanaged<sbyte*, void**, int>) ObjCRuntime.Export(ref Cache_AuthorizationRightGet.Value, Native.Library, "AuthorizationRightGet"))(arg_rightName, arg_rightDefinition);
@@ -4297,8 +4279,6 @@ public static unsafe partial class Security
     public static void* kSecUseAuthenticationContext => *(void**)ObjCRuntime.Export(ref Cache_kSecUseAuthenticationContext.Value, Native.Library, "kSecUseAuthenticationContext");
     private static class Cache_kSecUseDataProtectionKeychain { internal static nint Value; }
     public static void* kSecUseDataProtectionKeychain => *(void**)ObjCRuntime.Export(ref Cache_kSecUseDataProtectionKeychain.Value, Native.Library, "kSecUseDataProtectionKeychain");
-    private static class Cache_kSecUseUserIndependentKeychain { internal static nint Value; }
-    public static void* kSecUseUserIndependentKeychain => *(void**)ObjCRuntime.Export(ref Cache_kSecUseUserIndependentKeychain.Value, Native.Library, "kSecUseUserIndependentKeychain");
     private static class Cache_kSecUseAuthenticationUIAllow { internal static nint Value; }
     public static void* kSecUseAuthenticationUIAllow => *(void**)ObjCRuntime.Export(ref Cache_kSecUseAuthenticationUIAllow.Value, Native.Library, "kSecUseAuthenticationUIAllow");
     private static class Cache_kSecUseAuthenticationUIFail { internal static nint Value; }

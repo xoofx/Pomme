@@ -96,12 +96,6 @@ public static unsafe partial class MapKit
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public MKMapItemIdentifier Init() =>
-            ((delegate* unmanaged<nint, nint, MKMapItemIdentifier>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static MKMapItemIdentifier New() =>
-            ((delegate* unmanaged<nint, nint, MKMapItemIdentifier>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_InitWithIdentifierString { internal static nint Value; }
         public MKMapItemIdentifier InitWithIdentifierString(Foundation.NSString arg_string) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, MKMapItemIdentifier>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithIdentifierString.Value, Native.Library, "initWithIdentifierString:"u8), arg_string);
@@ -137,15 +131,21 @@ public static unsafe partial class MapKit
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MKAnnotation"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_SetCoordinate { internal static nint Value; }
+        public bool CanInvoke_SetCoordinate() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SetCoordinate.Value, Native.Library, "setCoordinate:"u8)));
         public void SetCoordinate(_LocationEssentials.CLLocationCoordinate2D arg_newCoordinate) =>
             ((delegate* unmanaged<nint, nint, _LocationEssentials.CLLocationCoordinate2D, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetCoordinate.Value, Native.Library, "setCoordinate:"u8), arg_newCoordinate);
         private static class Cache_Coordinate { internal static nint Value; }
         public _LocationEssentials.CLLocationCoordinate2D Coordinate() =>
             ((delegate* unmanaged<nint, nint, _LocationEssentials.CLLocationCoordinate2D>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Coordinate.Value, Native.Library, "coordinate"u8));
         private static class Cache_Title { internal static nint Value; }
+        public bool CanInvoke_Title() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_Title.Value, Native.Library, "title"u8)));
         public Foundation.NSString Title() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Title.Value, Native.Library, "title"u8));
         private static class Cache_Subtitle { internal static nint Value; }
+        public bool CanInvoke_Subtitle() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_Subtitle.Value, Native.Library, "subtitle"u8)));
         public Foundation.NSString Subtitle() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Subtitle.Value, Native.Library, "subtitle"u8));
     }
@@ -159,12 +159,6 @@ public static unsafe partial class MapKit
         private static class Cache_InitWithFullAddressShortAddress { internal static nint Value; }
         public MKAddress InitWithFullAddressShortAddress(Foundation.NSString arg_fullAddress, Foundation.NSString arg_shortAddress) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSString, MKAddress>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithFullAddressShortAddress.Value, Native.Library, "initWithFullAddress:shortAddress:"u8), arg_fullAddress, arg_shortAddress);
-        private static class Cache_Init { internal static nint Value; }
-        public MKAddress Init() =>
-            ((delegate* unmanaged<nint, nint, MKAddress>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static MKAddress New() =>
-            ((delegate* unmanaged<nint, nint, MKAddress>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_FullAddress { internal static nint Value; }
         public Foundation.NSString FullAddress() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FullAddress.Value, Native.Library, "fullAddress"u8));
@@ -179,12 +173,6 @@ public static unsafe partial class MapKit
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MKAddressRepresentations"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public MKAddressRepresentations Init() =>
-            ((delegate* unmanaged<nint, nint, MKAddressRepresentations>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static MKAddressRepresentations New() =>
-            ((delegate* unmanaged<nint, nint, MKAddressRepresentations>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_FullAddressIncludingRegionSingleLine { internal static nint Value; }
         public Foundation.NSString FullAddressIncludingRegionSingleLine(bool arg_includingRegion, bool arg_singleLine) =>
             ((delegate* unmanaged<nint, nint, bool, bool, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FullAddressIncludingRegionSingleLine.Value, Native.Library, "fullAddressIncludingRegion:singleLine:"u8), arg_includingRegion, arg_singleLine);
@@ -290,9 +278,13 @@ public static unsafe partial class MapKit
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MKOverlay"u8);
         public MapKit.MKAnnotationProtocol AsMKAnnotationProtocol => new(Handle);
         private static class Cache_IntersectsMapRect { internal static nint Value; }
+        public bool CanInvoke_IntersectsMapRect() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_IntersectsMapRect.Value, Native.Library, "intersectsMapRect:"u8)));
         public bool IntersectsMapRect(MapKit.MKMapRect arg_mapRect) =>
             ((delegate* unmanaged<nint, nint, MapKit.MKMapRect, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IntersectsMapRect.Value, Native.Library, "intersectsMapRect:"u8), arg_mapRect);
         private static class Cache_CanReplaceMapContent { internal static nint Value; }
+        public bool CanInvoke_CanReplaceMapContent() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_CanReplaceMapContent.Value, Native.Library, "canReplaceMapContent"u8)));
         public bool CanReplaceMapContent() =>
             ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CanReplaceMapContent.Value, Native.Library, "canReplaceMapContent"u8));
         private static class Cache_Coordinate { internal static nint Value; }
@@ -594,12 +586,6 @@ public static unsafe partial class MapKit
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MKGeocodingRequest"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public MKGeocodingRequest Init() =>
-            ((delegate* unmanaged<nint, nint, MKGeocodingRequest>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static MKGeocodingRequest New() =>
-            ((delegate* unmanaged<nint, nint, MKGeocodingRequest>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_InitWithAddressString { internal static nint Value; }
         public MKGeocodingRequest InitWithAddressString(Foundation.NSString arg_addressString) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, MKGeocodingRequest>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithAddressString.Value, Native.Library, "initWithAddressString:"u8), arg_addressString);
@@ -798,9 +784,6 @@ public static unsafe partial class MapKit
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MKLocalPointsOfInterestRequest"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public MKLocalPointsOfInterestRequest Init() =>
-            ((delegate* unmanaged<nint, nint, MKLocalPointsOfInterestRequest>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithCenterCoordinateRadius { internal static nint Value; }
         public MKLocalPointsOfInterestRequest InitWithCenterCoordinateRadius(_LocationEssentials.CLLocationCoordinate2D arg_coordinate, double arg_radius) =>
             ((delegate* unmanaged<nint, nint, _LocationEssentials.CLLocationCoordinate2D, double, MKLocalPointsOfInterestRequest>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCenterCoordinateRadius.Value, Native.Library, "initWithCenterCoordinate:radius:"u8), arg_coordinate, arg_radius);
@@ -989,9 +972,13 @@ public static unsafe partial class MapKit
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MKLocalSearchCompleterDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_CompleterDidUpdateResults { internal static nint Value; }
+        public bool CanInvoke_CompleterDidUpdateResults() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_CompleterDidUpdateResults.Value, Native.Library, "completerDidUpdateResults:"u8)));
         public void CompleterDidUpdateResults(MapKit.MKLocalSearchCompleter arg_completer) =>
             ((delegate* unmanaged<nint, nint, MapKit.MKLocalSearchCompleter, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CompleterDidUpdateResults.Value, Native.Library, "completerDidUpdateResults:"u8), arg_completer);
         private static class Cache_CompleterDidFailWithError { internal static nint Value; }
+        public bool CanInvoke_CompleterDidFailWithError() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_CompleterDidFailWithError.Value, Native.Library, "completer:didFailWithError:"u8)));
         public void CompleterDidFailWithError(MapKit.MKLocalSearchCompleter arg_completer, Foundation.NSError arg_error) =>
             ((delegate* unmanaged<nint, nint, MapKit.MKLocalSearchCompleter, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CompleterDidFailWithError.Value, Native.Library, "completer:didFailWithError:"u8), arg_completer, arg_error);
     }
@@ -1076,12 +1063,6 @@ public static unsafe partial class MapKit
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public MKMapConfiguration Init() =>
-            ((delegate* unmanaged<nint, nint, MKMapConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static MKMapConfiguration New() =>
-            ((delegate* unmanaged<nint, nint, MKMapConfiguration>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_ElevationStyle { internal static nint Value; }
         public MapKit.MKMapElevationStyle ElevationStyle() =>
             ((delegate* unmanaged<nint, nint, MapKit.MKMapElevationStyle>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ElevationStyle.Value, Native.Library, "elevationStyle"u8));
@@ -1096,18 +1077,9 @@ public static unsafe partial class MapKit
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MKMapItemRequest"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public MKMapItemRequest Init() =>
-            ((delegate* unmanaged<nint, nint, MKMapItemRequest>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static MKMapItemRequest New() =>
-            ((delegate* unmanaged<nint, nint, MKMapItemRequest>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_InitWithMapItemIdentifier { internal static nint Value; }
         public MKMapItemRequest InitWithMapItemIdentifier(MapKit.MKMapItemIdentifier arg_identifier) =>
             ((delegate* unmanaged<nint, nint, MapKit.MKMapItemIdentifier, MKMapItemRequest>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithMapItemIdentifier.Value, Native.Library, "initWithMapItemIdentifier:"u8), arg_identifier);
-        private static class Cache_InitWithMapFeatureAnnotation { internal static nint Value; }
-        public MKMapItemRequest InitWithMapFeatureAnnotation(MapKit.MKMapFeatureAnnotation arg_mapFeatureAnnotation) =>
-            ((delegate* unmanaged<nint, nint, MapKit.MKMapFeatureAnnotation, MKMapItemRequest>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithMapFeatureAnnotation.Value, Native.Library, "initWithMapFeatureAnnotation:"u8), arg_mapFeatureAnnotation);
         private static class Cache_GetMapItemWithCompletionHandler { internal static nint Value; }
         public void GetMapItemWithCompletionHandler(nint arg_completionHandler) =>
             ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GetMapItemWithCompletionHandler.Value, Native.Library, "getMapItemWithCompletionHandler:"u8), arg_completionHandler);
@@ -1117,12 +1089,6 @@ public static unsafe partial class MapKit
         private static class Cache_MapItemIdentifier { internal static nint Value; }
         public MapKit.MKMapItemIdentifier MapItemIdentifier() =>
             ((delegate* unmanaged<nint, nint, MapKit.MKMapItemIdentifier>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MapItemIdentifier.Value, Native.Library, "mapItemIdentifier"u8));
-        private static class Cache_MapFeatureAnnotation { internal static nint Value; }
-        public MapKit.MKMapFeatureAnnotation MapFeatureAnnotation() =>
-            ((delegate* unmanaged<nint, nint, MapKit.MKMapFeatureAnnotation>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MapFeatureAnnotation.Value, Native.Library, "mapFeatureAnnotation"u8));
-        private static class Cache_FeatureAnnotation { internal static nint Value; }
-        public MapKit.MKMapFeatureAnnotation FeatureAnnotation() =>
-            ((delegate* unmanaged<nint, nint, MapKit.MKMapFeatureAnnotation>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FeatureAnnotation.Value, Native.Library, "featureAnnotation"u8));
         private static class Cache_IsCancelled { internal static nint Value; }
         public bool IsCancelled() =>
             ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsCancelled.Value, Native.Library, "isCancelled"u8));
@@ -1361,12 +1327,6 @@ public static unsafe partial class MapKit
         private static class Cache_ContentScaleFactor { internal static nint Value; }
         public double ContentScaleFactor() =>
             ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ContentScaleFactor.Value, Native.Library, "contentScaleFactor"u8));
-        private static class Cache_BlendMode { internal static nint Value; }
-        public CoreGraphics.CGBlendMode BlendMode() =>
-            ((delegate* unmanaged<nint, nint, CoreGraphics.CGBlendMode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BlendMode.Value, Native.Library, "blendMode"u8));
-        private static class Cache_SetBlendMode { internal static nint Value; }
-        public void SetBlendMode(CoreGraphics.CGBlendMode arg_blendMode) =>
-            ((delegate* unmanaged<nint, nint, CoreGraphics.CGBlendMode, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetBlendMode.Value, Native.Library, "setBlendMode:"u8), arg_blendMode);
     }
     public readonly partial struct MKSelectionAccessory(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1375,12 +1335,6 @@ public static unsafe partial class MapKit
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MKSelectionAccessory"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static MKSelectionAccessory New() =>
-            ((delegate* unmanaged<nint, nint, MKSelectionAccessory>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public MKSelectionAccessory Init() =>
-            ((delegate* unmanaged<nint, nint, MKSelectionAccessory>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_MapItemDetailWithPresentationStyle { internal static nint Value; }
         public static MapKit.MKSelectionAccessory MapItemDetailWithPresentationStyle(MapKit.MKMapItemDetailSelectionAccessoryPresentationStyle arg_presentationStyle) =>
             ((delegate* unmanaged<nint, nint, MapKit.MKMapItemDetailSelectionAccessoryPresentationStyle, MapKit.MKSelectionAccessory>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_MapItemDetailWithPresentationStyle.Value, Native.Library, "mapItemDetailWithPresentationStyle:"u8), arg_presentationStyle);
@@ -1392,12 +1346,6 @@ public static unsafe partial class MapKit
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MKMapItemDetailSelectionAccessoryPresentationStyle"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static MKMapItemDetailSelectionAccessoryPresentationStyle New() =>
-            ((delegate* unmanaged<nint, nint, MKMapItemDetailSelectionAccessoryPresentationStyle>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public MKMapItemDetailSelectionAccessoryPresentationStyle Init() =>
-            ((delegate* unmanaged<nint, nint, MKMapItemDetailSelectionAccessoryPresentationStyle>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_AutomaticWithPresentationViewController { internal static nint Value; }
         public static MapKit.MKMapItemDetailSelectionAccessoryPresentationStyle AutomaticWithPresentationViewController(AppKit.NSViewController arg_presentationViewController) =>
             ((delegate* unmanaged<nint, nint, AppKit.NSViewController, MapKit.MKMapItemDetailSelectionAccessoryPresentationStyle>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AutomaticWithPresentationViewController.Value, Native.Library, "automaticWithPresentationViewController:"u8), arg_presentationViewController);
@@ -1724,75 +1672,113 @@ public static unsafe partial class MapKit
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MKMapViewDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_MapViewRegionWillChangeAnimated { internal static nint Value; }
+        public bool CanInvoke_MapViewRegionWillChangeAnimated() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_MapViewRegionWillChangeAnimated.Value, Native.Library, "mapView:regionWillChangeAnimated:"u8)));
         public void MapViewRegionWillChangeAnimated(MapKit.MKMapView arg_mapView, bool arg_animated) =>
             ((delegate* unmanaged<nint, nint, MapKit.MKMapView, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MapViewRegionWillChangeAnimated.Value, Native.Library, "mapView:regionWillChangeAnimated:"u8), arg_mapView, arg_animated);
         private static class Cache_MapViewRegionDidChangeAnimated { internal static nint Value; }
+        public bool CanInvoke_MapViewRegionDidChangeAnimated() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_MapViewRegionDidChangeAnimated.Value, Native.Library, "mapView:regionDidChangeAnimated:"u8)));
         public void MapViewRegionDidChangeAnimated(MapKit.MKMapView arg_mapView, bool arg_animated) =>
             ((delegate* unmanaged<nint, nint, MapKit.MKMapView, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MapViewRegionDidChangeAnimated.Value, Native.Library, "mapView:regionDidChangeAnimated:"u8), arg_mapView, arg_animated);
         private static class Cache_MapViewDidChangeVisibleRegion { internal static nint Value; }
+        public bool CanInvoke_MapViewDidChangeVisibleRegion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_MapViewDidChangeVisibleRegion.Value, Native.Library, "mapViewDidChangeVisibleRegion:"u8)));
         public void MapViewDidChangeVisibleRegion(MapKit.MKMapView arg_mapView) =>
             ((delegate* unmanaged<nint, nint, MapKit.MKMapView, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MapViewDidChangeVisibleRegion.Value, Native.Library, "mapViewDidChangeVisibleRegion:"u8), arg_mapView);
         private static class Cache_MapViewWillStartLoadingMap { internal static nint Value; }
+        public bool CanInvoke_MapViewWillStartLoadingMap() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_MapViewWillStartLoadingMap.Value, Native.Library, "mapViewWillStartLoadingMap:"u8)));
         public void MapViewWillStartLoadingMap(MapKit.MKMapView arg_mapView) =>
             ((delegate* unmanaged<nint, nint, MapKit.MKMapView, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MapViewWillStartLoadingMap.Value, Native.Library, "mapViewWillStartLoadingMap:"u8), arg_mapView);
         private static class Cache_MapViewDidFinishLoadingMap { internal static nint Value; }
+        public bool CanInvoke_MapViewDidFinishLoadingMap() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_MapViewDidFinishLoadingMap.Value, Native.Library, "mapViewDidFinishLoadingMap:"u8)));
         public void MapViewDidFinishLoadingMap(MapKit.MKMapView arg_mapView) =>
             ((delegate* unmanaged<nint, nint, MapKit.MKMapView, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MapViewDidFinishLoadingMap.Value, Native.Library, "mapViewDidFinishLoadingMap:"u8), arg_mapView);
         private static class Cache_MapViewDidFailLoadingMapWithError { internal static nint Value; }
+        public bool CanInvoke_MapViewDidFailLoadingMapWithError() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_MapViewDidFailLoadingMapWithError.Value, Native.Library, "mapViewDidFailLoadingMap:withError:"u8)));
         public void MapViewDidFailLoadingMapWithError(MapKit.MKMapView arg_mapView, Foundation.NSError arg_error) =>
             ((delegate* unmanaged<nint, nint, MapKit.MKMapView, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MapViewDidFailLoadingMapWithError.Value, Native.Library, "mapViewDidFailLoadingMap:withError:"u8), arg_mapView, arg_error);
         private static class Cache_MapViewWillStartRenderingMap { internal static nint Value; }
+        public bool CanInvoke_MapViewWillStartRenderingMap() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_MapViewWillStartRenderingMap.Value, Native.Library, "mapViewWillStartRenderingMap:"u8)));
         public void MapViewWillStartRenderingMap(MapKit.MKMapView arg_mapView) =>
             ((delegate* unmanaged<nint, nint, MapKit.MKMapView, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MapViewWillStartRenderingMap.Value, Native.Library, "mapViewWillStartRenderingMap:"u8), arg_mapView);
         private static class Cache_MapViewDidFinishRenderingMapFullyRendered { internal static nint Value; }
+        public bool CanInvoke_MapViewDidFinishRenderingMapFullyRendered() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_MapViewDidFinishRenderingMapFullyRendered.Value, Native.Library, "mapViewDidFinishRenderingMap:fullyRendered:"u8)));
         public void MapViewDidFinishRenderingMapFullyRendered(MapKit.MKMapView arg_mapView, bool arg_fullyRendered) =>
             ((delegate* unmanaged<nint, nint, MapKit.MKMapView, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MapViewDidFinishRenderingMapFullyRendered.Value, Native.Library, "mapViewDidFinishRenderingMap:fullyRendered:"u8), arg_mapView, arg_fullyRendered);
         private static class Cache_MapViewViewForAnnotation { internal static nint Value; }
+        public bool CanInvoke_MapViewViewForAnnotation() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_MapViewViewForAnnotation.Value, Native.Library, "mapView:viewForAnnotation:"u8)));
         public MapKit.MKAnnotationView MapViewViewForAnnotation(MapKit.MKMapView arg_mapView, MapKit.MKAnnotationProtocol arg_annotation) =>
             ((delegate* unmanaged<nint, nint, MapKit.MKMapView, MapKit.MKAnnotationProtocol, MapKit.MKAnnotationView>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MapViewViewForAnnotation.Value, Native.Library, "mapView:viewForAnnotation:"u8), arg_mapView, arg_annotation);
         private static class Cache_MapViewDidAddAnnotationViews { internal static nint Value; }
+        public bool CanInvoke_MapViewDidAddAnnotationViews() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_MapViewDidAddAnnotationViews.Value, Native.Library, "mapView:didAddAnnotationViews:"u8)));
         public void MapViewDidAddAnnotationViews(MapKit.MKMapView arg_mapView, Foundation.NSArray arg_views) =>
             ((delegate* unmanaged<nint, nint, MapKit.MKMapView, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MapViewDidAddAnnotationViews.Value, Native.Library, "mapView:didAddAnnotationViews:"u8), arg_mapView, arg_views);
         private static class Cache_MapViewDidSelectAnnotationView { internal static nint Value; }
+        public bool CanInvoke_MapViewDidSelectAnnotationView() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_MapViewDidSelectAnnotationView.Value, Native.Library, "mapView:didSelectAnnotationView:"u8)));
         public void MapViewDidSelectAnnotationView(MapKit.MKMapView arg_mapView, MapKit.MKAnnotationView arg_view) =>
             ((delegate* unmanaged<nint, nint, MapKit.MKMapView, MapKit.MKAnnotationView, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MapViewDidSelectAnnotationView.Value, Native.Library, "mapView:didSelectAnnotationView:"u8), arg_mapView, arg_view);
         private static class Cache_MapViewDidDeselectAnnotationView { internal static nint Value; }
+        public bool CanInvoke_MapViewDidDeselectAnnotationView() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_MapViewDidDeselectAnnotationView.Value, Native.Library, "mapView:didDeselectAnnotationView:"u8)));
         public void MapViewDidDeselectAnnotationView(MapKit.MKMapView arg_mapView, MapKit.MKAnnotationView arg_view) =>
             ((delegate* unmanaged<nint, nint, MapKit.MKMapView, MapKit.MKAnnotationView, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MapViewDidDeselectAnnotationView.Value, Native.Library, "mapView:didDeselectAnnotationView:"u8), arg_mapView, arg_view);
-        private static class Cache_MapViewDidSelectAnnotation { internal static nint Value; }
-        public void MapViewDidSelectAnnotation(MapKit.MKMapView arg_mapView, MapKit.MKAnnotationProtocol arg_annotation) =>
-            ((delegate* unmanaged<nint, nint, MapKit.MKMapView, MapKit.MKAnnotationProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MapViewDidSelectAnnotation.Value, Native.Library, "mapView:didSelectAnnotation:"u8), arg_mapView, arg_annotation);
-        private static class Cache_MapViewDidDeselectAnnotation { internal static nint Value; }
-        public void MapViewDidDeselectAnnotation(MapKit.MKMapView arg_mapView, MapKit.MKAnnotationProtocol arg_annotation) =>
-            ((delegate* unmanaged<nint, nint, MapKit.MKMapView, MapKit.MKAnnotationProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MapViewDidDeselectAnnotation.Value, Native.Library, "mapView:didDeselectAnnotation:"u8), arg_mapView, arg_annotation);
         private static class Cache_MapViewSelectionAccessoryForAnnotation { internal static nint Value; }
+        public bool CanInvoke_MapViewSelectionAccessoryForAnnotation() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_MapViewSelectionAccessoryForAnnotation.Value, Native.Library, "mapView:selectionAccessoryForAnnotation:"u8)));
         public MapKit.MKSelectionAccessory MapViewSelectionAccessoryForAnnotation(MapKit.MKMapView arg_mapView, MapKit.MKAnnotationProtocol arg_annotation) =>
             ((delegate* unmanaged<nint, nint, MapKit.MKMapView, MapKit.MKAnnotationProtocol, MapKit.MKSelectionAccessory>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MapViewSelectionAccessoryForAnnotation.Value, Native.Library, "mapView:selectionAccessoryForAnnotation:"u8), arg_mapView, arg_annotation);
         private static class Cache_MapViewWillStartLocatingUser { internal static nint Value; }
+        public bool CanInvoke_MapViewWillStartLocatingUser() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_MapViewWillStartLocatingUser.Value, Native.Library, "mapViewWillStartLocatingUser:"u8)));
         public void MapViewWillStartLocatingUser(MapKit.MKMapView arg_mapView) =>
             ((delegate* unmanaged<nint, nint, MapKit.MKMapView, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MapViewWillStartLocatingUser.Value, Native.Library, "mapViewWillStartLocatingUser:"u8), arg_mapView);
         private static class Cache_MapViewDidStopLocatingUser { internal static nint Value; }
+        public bool CanInvoke_MapViewDidStopLocatingUser() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_MapViewDidStopLocatingUser.Value, Native.Library, "mapViewDidStopLocatingUser:"u8)));
         public void MapViewDidStopLocatingUser(MapKit.MKMapView arg_mapView) =>
             ((delegate* unmanaged<nint, nint, MapKit.MKMapView, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MapViewDidStopLocatingUser.Value, Native.Library, "mapViewDidStopLocatingUser:"u8), arg_mapView);
         private static class Cache_MapViewDidUpdateUserLocation { internal static nint Value; }
+        public bool CanInvoke_MapViewDidUpdateUserLocation() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_MapViewDidUpdateUserLocation.Value, Native.Library, "mapView:didUpdateUserLocation:"u8)));
         public void MapViewDidUpdateUserLocation(MapKit.MKMapView arg_mapView, MapKit.MKUserLocation arg_userLocation) =>
             ((delegate* unmanaged<nint, nint, MapKit.MKMapView, MapKit.MKUserLocation, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MapViewDidUpdateUserLocation.Value, Native.Library, "mapView:didUpdateUserLocation:"u8), arg_mapView, arg_userLocation);
         private static class Cache_MapViewDidFailToLocateUserWithError { internal static nint Value; }
+        public bool CanInvoke_MapViewDidFailToLocateUserWithError() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_MapViewDidFailToLocateUserWithError.Value, Native.Library, "mapView:didFailToLocateUserWithError:"u8)));
         public void MapViewDidFailToLocateUserWithError(MapKit.MKMapView arg_mapView, Foundation.NSError arg_error) =>
             ((delegate* unmanaged<nint, nint, MapKit.MKMapView, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MapViewDidFailToLocateUserWithError.Value, Native.Library, "mapView:didFailToLocateUserWithError:"u8), arg_mapView, arg_error);
         private static class Cache_MapViewAnnotationViewDidChangeDragStateFromOldState { internal static nint Value; }
+        public bool CanInvoke_MapViewAnnotationViewDidChangeDragStateFromOldState() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_MapViewAnnotationViewDidChangeDragStateFromOldState.Value, Native.Library, "mapView:annotationView:didChangeDragState:fromOldState:"u8)));
         public void MapViewAnnotationViewDidChangeDragStateFromOldState(MapKit.MKMapView arg_mapView, MapKit.MKAnnotationView arg_view, MapKit.MKAnnotationViewDragState arg_newState, MapKit.MKAnnotationViewDragState arg_oldState) =>
             ((delegate* unmanaged<nint, nint, MapKit.MKMapView, MapKit.MKAnnotationView, MapKit.MKAnnotationViewDragState, MapKit.MKAnnotationViewDragState, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MapViewAnnotationViewDidChangeDragStateFromOldState.Value, Native.Library, "mapView:annotationView:didChangeDragState:fromOldState:"u8), arg_mapView, arg_view, arg_newState, arg_oldState);
         private static class Cache_MapViewDidChangeUserTrackingModeAnimated { internal static nint Value; }
+        public bool CanInvoke_MapViewDidChangeUserTrackingModeAnimated() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_MapViewDidChangeUserTrackingModeAnimated.Value, Native.Library, "mapView:didChangeUserTrackingMode:animated:"u8)));
         public void MapViewDidChangeUserTrackingModeAnimated(MapKit.MKMapView arg_mapView, MapKit.MKUserTrackingMode arg_mode, bool arg_animated) =>
             ((delegate* unmanaged<nint, nint, MapKit.MKMapView, MapKit.MKUserTrackingMode, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MapViewDidChangeUserTrackingModeAnimated.Value, Native.Library, "mapView:didChangeUserTrackingMode:animated:"u8), arg_mapView, arg_mode, arg_animated);
         private static class Cache_MapViewRendererForOverlay { internal static nint Value; }
+        public bool CanInvoke_MapViewRendererForOverlay() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_MapViewRendererForOverlay.Value, Native.Library, "mapView:rendererForOverlay:"u8)));
         public MapKit.MKOverlayRenderer MapViewRendererForOverlay(MapKit.MKMapView arg_mapView, MapKit.MKOverlayProtocol arg_overlay) =>
             ((delegate* unmanaged<nint, nint, MapKit.MKMapView, MapKit.MKOverlayProtocol, MapKit.MKOverlayRenderer>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MapViewRendererForOverlay.Value, Native.Library, "mapView:rendererForOverlay:"u8), arg_mapView, arg_overlay);
         private static class Cache_MapViewDidAddOverlayRenderers { internal static nint Value; }
+        public bool CanInvoke_MapViewDidAddOverlayRenderers() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_MapViewDidAddOverlayRenderers.Value, Native.Library, "mapView:didAddOverlayRenderers:"u8)));
         public void MapViewDidAddOverlayRenderers(MapKit.MKMapView arg_mapView, Foundation.NSArray arg_renderers) =>
             ((delegate* unmanaged<nint, nint, MapKit.MKMapView, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MapViewDidAddOverlayRenderers.Value, Native.Library, "mapView:didAddOverlayRenderers:"u8), arg_mapView, arg_renderers);
         private static class Cache_MapViewClusterAnnotationForMemberAnnotations { internal static nint Value; }
+        public bool CanInvoke_MapViewClusterAnnotationForMemberAnnotations() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_MapViewClusterAnnotationForMemberAnnotations.Value, Native.Library, "mapView:clusterAnnotationForMemberAnnotations:"u8)));
         public MapKit.MKClusterAnnotation MapViewClusterAnnotationForMemberAnnotations(MapKit.MKMapView arg_mapView, Foundation.NSArray arg_memberAnnotations) =>
             ((delegate* unmanaged<nint, nint, MapKit.MKMapView, Foundation.NSArray, MapKit.MKClusterAnnotation>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MapViewClusterAnnotationForMemberAnnotations.Value, Native.Library, "mapView:clusterAnnotationForMemberAnnotations:"u8), arg_mapView, arg_memberAnnotations);
     }
@@ -1884,9 +1870,6 @@ public static unsafe partial class MapKit
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MKClusterAnnotation"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public MapKit.MKAnnotationProtocol AsMKAnnotationProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public MKClusterAnnotation Init() =>
-            ((delegate* unmanaged<nint, nint, MKClusterAnnotation>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithMemberAnnotations { internal static nint Value; }
         public MKClusterAnnotation InitWithMemberAnnotations(Foundation.NSArray arg_memberAnnotations) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray, MKClusterAnnotation>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithMemberAnnotations.Value, Native.Library, "initWithMemberAnnotations:"u8), arg_memberAnnotations);
@@ -2005,12 +1988,6 @@ public static unsafe partial class MapKit
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MKReverseGeocodingRequest"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public MKReverseGeocodingRequest Init() =>
-            ((delegate* unmanaged<nint, nint, MKReverseGeocodingRequest>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static MKReverseGeocodingRequest New() =>
-            ((delegate* unmanaged<nint, nint, MKReverseGeocodingRequest>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_InitWithLocation { internal static nint Value; }
         public MKReverseGeocodingRequest InitWithLocation(_LocationEssentials.CLLocation arg_location) =>
             ((delegate* unmanaged<nint, nint, _LocationEssentials.CLLocation, MKReverseGeocodingRequest>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithLocation.Value, Native.Library, "initWithLocation:"u8), arg_location);
@@ -2204,12 +2181,6 @@ public static unsafe partial class MapKit
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MKMapItemAnnotation"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public MapKit.MKAnnotationProtocol AsMKAnnotationProtocol => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static MKMapItemAnnotation New() =>
-            ((delegate* unmanaged<nint, nint, MKMapItemAnnotation>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public MKMapItemAnnotation Init() =>
-            ((delegate* unmanaged<nint, nint, MKMapItemAnnotation>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithMapItem { internal static nint Value; }
         public MKMapItemAnnotation InitWithMapItem(MapKit.MKMapItem arg_mapItem) =>
             ((delegate* unmanaged<nint, nint, MapKit.MKMapItem, MKMapItemAnnotation>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithMapItem.Value, Native.Library, "initWithMapItem:"u8), arg_mapItem);
@@ -2581,12 +2552,6 @@ public static unsafe partial class MapKit
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MKLookAroundScene"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static MKLookAroundScene New() =>
-            ((delegate* unmanaged<nint, nint, MKLookAroundScene>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public MKLookAroundScene Init() =>
-            ((delegate* unmanaged<nint, nint, MKLookAroundScene>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
     }
     public readonly partial struct MKLookAroundSceneRequest(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -2595,12 +2560,6 @@ public static unsafe partial class MapKit
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MKLookAroundSceneRequest"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static MKLookAroundSceneRequest New() =>
-            ((delegate* unmanaged<nint, nint, MKLookAroundSceneRequest>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public MKLookAroundSceneRequest Init() =>
-            ((delegate* unmanaged<nint, nint, MKLookAroundSceneRequest>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithCoordinate { internal static nint Value; }
         public MKLookAroundSceneRequest InitWithCoordinate(_LocationEssentials.CLLocationCoordinate2D arg_coordinate) =>
             ((delegate* unmanaged<nint, nint, _LocationEssentials.CLLocationCoordinate2D, MKLookAroundSceneRequest>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCoordinate.Value, Native.Library, "initWithCoordinate:"u8), arg_coordinate);
@@ -2664,12 +2623,6 @@ public static unsafe partial class MapKit
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MKLookAroundSnapshotter"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static MKLookAroundSnapshotter New() =>
-            ((delegate* unmanaged<nint, nint, MKLookAroundSnapshotter>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public MKLookAroundSnapshotter Init() =>
-            ((delegate* unmanaged<nint, nint, MKLookAroundSnapshotter>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithSceneOptions { internal static nint Value; }
         public MKLookAroundSnapshotter InitWithSceneOptions(MapKit.MKLookAroundScene arg_scene, MapKit.MKLookAroundSnapshotOptions arg_options) =>
             ((delegate* unmanaged<nint, nint, MapKit.MKLookAroundScene, MapKit.MKLookAroundSnapshotOptions, MKLookAroundSnapshotter>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithSceneOptions.Value, Native.Library, "initWithScene:options:"u8), arg_scene, arg_options);
@@ -2745,21 +2698,33 @@ public static unsafe partial class MapKit
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MKLookAroundViewControllerDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_LookAroundViewControllerWillUpdateScene { internal static nint Value; }
+        public bool CanInvoke_LookAroundViewControllerWillUpdateScene() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_LookAroundViewControllerWillUpdateScene.Value, Native.Library, "lookAroundViewControllerWillUpdateScene:"u8)));
         public void LookAroundViewControllerWillUpdateScene(MapKit.MKLookAroundViewController arg_viewController) =>
             ((delegate* unmanaged<nint, nint, MapKit.MKLookAroundViewController, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LookAroundViewControllerWillUpdateScene.Value, Native.Library, "lookAroundViewControllerWillUpdateScene:"u8), arg_viewController);
         private static class Cache_LookAroundViewControllerDidUpdateScene { internal static nint Value; }
+        public bool CanInvoke_LookAroundViewControllerDidUpdateScene() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_LookAroundViewControllerDidUpdateScene.Value, Native.Library, "lookAroundViewControllerDidUpdateScene:"u8)));
         public void LookAroundViewControllerDidUpdateScene(MapKit.MKLookAroundViewController arg_viewController) =>
             ((delegate* unmanaged<nint, nint, MapKit.MKLookAroundViewController, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LookAroundViewControllerDidUpdateScene.Value, Native.Library, "lookAroundViewControllerDidUpdateScene:"u8), arg_viewController);
         private static class Cache_LookAroundViewControllerWillPresentFullScreen { internal static nint Value; }
+        public bool CanInvoke_LookAroundViewControllerWillPresentFullScreen() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_LookAroundViewControllerWillPresentFullScreen.Value, Native.Library, "lookAroundViewControllerWillPresentFullScreen:"u8)));
         public void LookAroundViewControllerWillPresentFullScreen(MapKit.MKLookAroundViewController arg_viewController) =>
             ((delegate* unmanaged<nint, nint, MapKit.MKLookAroundViewController, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LookAroundViewControllerWillPresentFullScreen.Value, Native.Library, "lookAroundViewControllerWillPresentFullScreen:"u8), arg_viewController);
         private static class Cache_LookAroundViewControllerDidPresentFullScreen { internal static nint Value; }
+        public bool CanInvoke_LookAroundViewControllerDidPresentFullScreen() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_LookAroundViewControllerDidPresentFullScreen.Value, Native.Library, "lookAroundViewControllerDidPresentFullScreen:"u8)));
         public void LookAroundViewControllerDidPresentFullScreen(MapKit.MKLookAroundViewController arg_viewController) =>
             ((delegate* unmanaged<nint, nint, MapKit.MKLookAroundViewController, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LookAroundViewControllerDidPresentFullScreen.Value, Native.Library, "lookAroundViewControllerDidPresentFullScreen:"u8), arg_viewController);
         private static class Cache_LookAroundViewControllerWillDismissFullScreen { internal static nint Value; }
+        public bool CanInvoke_LookAroundViewControllerWillDismissFullScreen() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_LookAroundViewControllerWillDismissFullScreen.Value, Native.Library, "lookAroundViewControllerWillDismissFullScreen:"u8)));
         public void LookAroundViewControllerWillDismissFullScreen(MapKit.MKLookAroundViewController arg_viewController) =>
             ((delegate* unmanaged<nint, nint, MapKit.MKLookAroundViewController, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LookAroundViewControllerWillDismissFullScreen.Value, Native.Library, "lookAroundViewControllerWillDismissFullScreen:"u8), arg_viewController);
         private static class Cache_LookAroundViewControllerDidDismissFullScreen { internal static nint Value; }
+        public bool CanInvoke_LookAroundViewControllerDidDismissFullScreen() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_LookAroundViewControllerDidDismissFullScreen.Value, Native.Library, "lookAroundViewControllerDidDismissFullScreen:"u8)));
         public void LookAroundViewControllerDidDismissFullScreen(MapKit.MKLookAroundViewController arg_viewController) =>
             ((delegate* unmanaged<nint, nint, MapKit.MKLookAroundViewController, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LookAroundViewControllerDidDismissFullScreen.Value, Native.Library, "lookAroundViewControllerDidDismissFullScreen:"u8), arg_viewController);
     }

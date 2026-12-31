@@ -13,12 +13,6 @@ public static unsafe partial class ScreenCaptureKit
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "SCRunningApplication"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public SCRunningApplication Init() =>
-            ((delegate* unmanaged<nint, nint, SCRunningApplication>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static SCRunningApplication New() =>
-            ((delegate* unmanaged<nint, nint, SCRunningApplication>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_BundleIdentifier { internal static nint Value; }
         public Foundation.NSString BundleIdentifier() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BundleIdentifier.Value, Native.Library, "bundleIdentifier"u8));
@@ -36,12 +30,6 @@ public static unsafe partial class ScreenCaptureKit
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "SCWindow"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public SCWindow Init() =>
-            ((delegate* unmanaged<nint, nint, SCWindow>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static SCWindow New() =>
-            ((delegate* unmanaged<nint, nint, SCWindow>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_WindowID { internal static nint Value; }
         public uint WindowID() =>
             ((delegate* unmanaged<nint, nint, uint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WindowID.Value, Native.Library, "windowID"u8));
@@ -71,12 +59,6 @@ public static unsafe partial class ScreenCaptureKit
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "SCDisplay"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public SCDisplay Init() =>
-            ((delegate* unmanaged<nint, nint, SCDisplay>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static SCDisplay New() =>
-            ((delegate* unmanaged<nint, nint, SCDisplay>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_DisplayID { internal static nint Value; }
         public uint DisplayID() =>
             ((delegate* unmanaged<nint, nint, uint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DisplayID.Value, Native.Library, "displayID"u8));
@@ -132,12 +114,6 @@ public static unsafe partial class ScreenCaptureKit
         private static class Cache_InfoForFilter { internal static nint Value; }
         public static ScreenCaptureKit.SCShareableContentInfo InfoForFilter(ScreenCaptureKit.SCContentFilter arg_filter) =>
             ((delegate* unmanaged<nint, nint, ScreenCaptureKit.SCContentFilter, ScreenCaptureKit.SCShareableContentInfo>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_InfoForFilter.Value, Native.Library, "infoForFilter:"u8), arg_filter);
-        private static class Cache_Init { internal static nint Value; }
-        public SCShareableContent Init() =>
-            ((delegate* unmanaged<nint, nint, SCShareableContent>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static SCShareableContent New() =>
-            ((delegate* unmanaged<nint, nint, SCShareableContent>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_Windows { internal static nint Value; }
         public Foundation.NSArray Windows() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Windows.Value, Native.Library, "windows"u8));
@@ -237,12 +213,18 @@ public static unsafe partial class ScreenCaptureKit
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "SCRecordingOutputDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_RecordingOutputDidStartRecording { internal static nint Value; }
+        public bool CanInvoke_RecordingOutputDidStartRecording() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_RecordingOutputDidStartRecording.Value, Native.Library, "recordingOutputDidStartRecording:"u8)));
         public void RecordingOutputDidStartRecording(ScreenCaptureKit.SCRecordingOutput arg_recordingOutput) =>
             ((delegate* unmanaged<nint, nint, ScreenCaptureKit.SCRecordingOutput, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RecordingOutputDidStartRecording.Value, Native.Library, "recordingOutputDidStartRecording:"u8), arg_recordingOutput);
         private static class Cache_RecordingOutputDidFailWithError { internal static nint Value; }
+        public bool CanInvoke_RecordingOutputDidFailWithError() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_RecordingOutputDidFailWithError.Value, Native.Library, "recordingOutput:didFailWithError:"u8)));
         public void RecordingOutputDidFailWithError(ScreenCaptureKit.SCRecordingOutput arg_recordingOutput, Foundation.NSError arg_error) =>
             ((delegate* unmanaged<nint, nint, ScreenCaptureKit.SCRecordingOutput, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RecordingOutputDidFailWithError.Value, Native.Library, "recordingOutput:didFailWithError:"u8), arg_recordingOutput, arg_error);
         private static class Cache_RecordingOutputDidFinishRecording { internal static nint Value; }
+        public bool CanInvoke_RecordingOutputDidFinishRecording() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_RecordingOutputDidFinishRecording.Value, Native.Library, "recordingOutputDidFinishRecording:"u8)));
         public void RecordingOutputDidFinishRecording(ScreenCaptureKit.SCRecordingOutput arg_recordingOutput) =>
             ((delegate* unmanaged<nint, nint, ScreenCaptureKit.SCRecordingOutput, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RecordingOutputDidFinishRecording.Value, Native.Library, "recordingOutputDidFinishRecording:"u8), arg_recordingOutput);
     }
@@ -467,12 +449,6 @@ public static unsafe partial class ScreenCaptureKit
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "SCStream"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public SCStream Init() =>
-            ((delegate* unmanaged<nint, nint, SCStream>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static SCStream New() =>
-            ((delegate* unmanaged<nint, nint, SCStream>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_InitWithFilterConfigurationDelegate { internal static nint Value; }
         public SCStream InitWithFilterConfigurationDelegate(ScreenCaptureKit.SCContentFilter arg_contentFilter, ScreenCaptureKit.SCStreamConfiguration arg_streamConfig, ScreenCaptureKit.SCStreamDelegateProtocol arg_delegate) =>
             ((delegate* unmanaged<nint, nint, ScreenCaptureKit.SCContentFilter, ScreenCaptureKit.SCStreamConfiguration, ScreenCaptureKit.SCStreamDelegateProtocol, SCStream>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithFilterConfigurationDelegate.Value, Native.Library, "initWithFilter:configuration:delegate:"u8), arg_contentFilter, arg_streamConfig, arg_delegate);
@@ -511,18 +487,28 @@ public static unsafe partial class ScreenCaptureKit
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "SCStreamDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_StreamDidStopWithError { internal static nint Value; }
+        public bool CanInvoke_StreamDidStopWithError() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_StreamDidStopWithError.Value, Native.Library, "stream:didStopWithError:"u8)));
         public void StreamDidStopWithError(ScreenCaptureKit.SCStream arg_stream, Foundation.NSError arg_error) =>
             ((delegate* unmanaged<nint, nint, ScreenCaptureKit.SCStream, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StreamDidStopWithError.Value, Native.Library, "stream:didStopWithError:"u8), arg_stream, arg_error);
         private static class Cache_OutputVideoEffectDidStartForStream { internal static nint Value; }
+        public bool CanInvoke_OutputVideoEffectDidStartForStream() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_OutputVideoEffectDidStartForStream.Value, Native.Library, "outputVideoEffectDidStartForStream:"u8)));
         public void OutputVideoEffectDidStartForStream(ScreenCaptureKit.SCStream arg_stream) =>
             ((delegate* unmanaged<nint, nint, ScreenCaptureKit.SCStream, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_OutputVideoEffectDidStartForStream.Value, Native.Library, "outputVideoEffectDidStartForStream:"u8), arg_stream);
         private static class Cache_OutputVideoEffectDidStopForStream { internal static nint Value; }
+        public bool CanInvoke_OutputVideoEffectDidStopForStream() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_OutputVideoEffectDidStopForStream.Value, Native.Library, "outputVideoEffectDidStopForStream:"u8)));
         public void OutputVideoEffectDidStopForStream(ScreenCaptureKit.SCStream arg_stream) =>
             ((delegate* unmanaged<nint, nint, ScreenCaptureKit.SCStream, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_OutputVideoEffectDidStopForStream.Value, Native.Library, "outputVideoEffectDidStopForStream:"u8), arg_stream);
         private static class Cache_StreamDidBecomeActive { internal static nint Value; }
+        public bool CanInvoke_StreamDidBecomeActive() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_StreamDidBecomeActive.Value, Native.Library, "streamDidBecomeActive:"u8)));
         public void StreamDidBecomeActive(ScreenCaptureKit.SCStream arg_stream) =>
             ((delegate* unmanaged<nint, nint, ScreenCaptureKit.SCStream, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StreamDidBecomeActive.Value, Native.Library, "streamDidBecomeActive:"u8), arg_stream);
         private static class Cache_StreamDidBecomeInactive { internal static nint Value; }
+        public bool CanInvoke_StreamDidBecomeInactive() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_StreamDidBecomeInactive.Value, Native.Library, "streamDidBecomeInactive:"u8)));
         public void StreamDidBecomeInactive(ScreenCaptureKit.SCStream arg_stream) =>
             ((delegate* unmanaged<nint, nint, ScreenCaptureKit.SCStream, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StreamDidBecomeInactive.Value, Native.Library, "streamDidBecomeInactive:"u8), arg_stream);
     }
@@ -533,6 +519,8 @@ public static unsafe partial class ScreenCaptureKit
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "SCStreamOutput"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_StreamDidOutputSampleBufferOfType { internal static nint Value; }
+        public bool CanInvoke_StreamDidOutputSampleBufferOfType() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_StreamDidOutputSampleBufferOfType.Value, Native.Library, "stream:didOutputSampleBuffer:ofType:"u8)));
         public void StreamDidOutputSampleBufferOfType(ScreenCaptureKit.SCStream arg_stream, void* arg_sampleBuffer, ScreenCaptureKit.SCStreamOutputType arg_type) =>
             ((delegate* unmanaged<nint, nint, ScreenCaptureKit.SCStream, void*, ScreenCaptureKit.SCStreamOutputType, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StreamDidOutputSampleBufferOfType.Value, Native.Library, "stream:didOutputSampleBuffer:ofType:"u8), arg_stream, arg_sampleBuffer, arg_type);
     }
@@ -575,12 +563,6 @@ public static unsafe partial class ScreenCaptureKit
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "SCContentSharingPicker"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public SCContentSharingPicker Init() =>
-            ((delegate* unmanaged<nint, nint, SCContentSharingPicker>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static SCContentSharingPicker New() =>
-            ((delegate* unmanaged<nint, nint, SCContentSharingPicker>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_AddObserver { internal static nint Value; }
         public void AddObserver(ScreenCaptureKit.SCContentSharingPickerObserverProtocol arg_observer) =>
             ((delegate* unmanaged<nint, nint, ScreenCaptureKit.SCContentSharingPickerObserverProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AddObserver.Value, Native.Library, "addObserver:"u8), arg_observer);
@@ -756,9 +738,6 @@ public static unsafe partial class ScreenCaptureKit
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "SCScreenshotManager"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public SCScreenshotManager Init() =>
-            ((delegate* unmanaged<nint, nint, SCScreenshotManager>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_CaptureSampleBufferWithFilterConfigurationCompletionHandler { internal static nint Value; }
         public static void CaptureSampleBufferWithFilterConfigurationCompletionHandler(ScreenCaptureKit.SCContentFilter arg_contentFilter, ScreenCaptureKit.SCStreamConfiguration arg_config, nint arg_completionHandler) =>
             ((delegate* unmanaged<nint, nint, ScreenCaptureKit.SCContentFilter, ScreenCaptureKit.SCStreamConfiguration, nint, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CaptureSampleBufferWithFilterConfigurationCompletionHandler.Value, Native.Library, "captureSampleBufferWithFilter:configuration:completionHandler:"u8), arg_contentFilter, arg_config, arg_completionHandler);

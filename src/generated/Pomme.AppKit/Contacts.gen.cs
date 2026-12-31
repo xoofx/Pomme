@@ -383,12 +383,6 @@ public static unsafe partial class Contacts
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CNFetchResult"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public CNFetchResult Init() =>
-            ((delegate* unmanaged<nint, nint, CNFetchResult>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static CNFetchResult New() =>
-            ((delegate* unmanaged<nint, nint, CNFetchResult>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_Value { internal static nint Value; }
         public ObjCRuntime.ObjCObject Value() =>
             ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Value.Value, Native.Library, "value"u8));
@@ -404,12 +398,6 @@ public static unsafe partial class Contacts
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CNContactFetchRequest"u8);
         public Contacts.CNFetchRequest AsCNFetchRequest => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public CNContactFetchRequest Init() =>
-            ((delegate* unmanaged<nint, nint, CNContactFetchRequest>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static CNContactFetchRequest New() =>
-            ((delegate* unmanaged<nint, nint, CNContactFetchRequest>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_InitWithKeysToFetch { internal static nint Value; }
         public CNContactFetchRequest InitWithKeysToFetch(Foundation.NSArray arg_keysToFetch) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray, CNContactFetchRequest>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithKeysToFetch.Value, Native.Library, "initWithKeysToFetch:"u8), arg_keysToFetch);
@@ -484,24 +472,38 @@ public static unsafe partial class Contacts
         public void VisitDeleteContactEvent(Contacts.CNChangeHistoryDeleteContactEvent arg_event) =>
             ((delegate* unmanaged<nint, nint, Contacts.CNChangeHistoryDeleteContactEvent, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_VisitDeleteContactEvent.Value, Native.Library, "visitDeleteContactEvent:"u8), arg_event);
         private static class Cache_VisitAddGroupEvent { internal static nint Value; }
+        public bool CanInvoke_VisitAddGroupEvent() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_VisitAddGroupEvent.Value, Native.Library, "visitAddGroupEvent:"u8)));
         public void VisitAddGroupEvent(Contacts.CNChangeHistoryAddGroupEvent arg_event) =>
             ((delegate* unmanaged<nint, nint, Contacts.CNChangeHistoryAddGroupEvent, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_VisitAddGroupEvent.Value, Native.Library, "visitAddGroupEvent:"u8), arg_event);
         private static class Cache_VisitUpdateGroupEvent { internal static nint Value; }
+        public bool CanInvoke_VisitUpdateGroupEvent() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_VisitUpdateGroupEvent.Value, Native.Library, "visitUpdateGroupEvent:"u8)));
         public void VisitUpdateGroupEvent(Contacts.CNChangeHistoryUpdateGroupEvent arg_event) =>
             ((delegate* unmanaged<nint, nint, Contacts.CNChangeHistoryUpdateGroupEvent, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_VisitUpdateGroupEvent.Value, Native.Library, "visitUpdateGroupEvent:"u8), arg_event);
         private static class Cache_VisitDeleteGroupEvent { internal static nint Value; }
+        public bool CanInvoke_VisitDeleteGroupEvent() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_VisitDeleteGroupEvent.Value, Native.Library, "visitDeleteGroupEvent:"u8)));
         public void VisitDeleteGroupEvent(Contacts.CNChangeHistoryDeleteGroupEvent arg_event) =>
             ((delegate* unmanaged<nint, nint, Contacts.CNChangeHistoryDeleteGroupEvent, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_VisitDeleteGroupEvent.Value, Native.Library, "visitDeleteGroupEvent:"u8), arg_event);
         private static class Cache_VisitAddMemberToGroupEvent { internal static nint Value; }
+        public bool CanInvoke_VisitAddMemberToGroupEvent() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_VisitAddMemberToGroupEvent.Value, Native.Library, "visitAddMemberToGroupEvent:"u8)));
         public void VisitAddMemberToGroupEvent(Contacts.CNChangeHistoryAddMemberToGroupEvent arg_event) =>
             ((delegate* unmanaged<nint, nint, Contacts.CNChangeHistoryAddMemberToGroupEvent, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_VisitAddMemberToGroupEvent.Value, Native.Library, "visitAddMemberToGroupEvent:"u8), arg_event);
         private static class Cache_VisitRemoveMemberFromGroupEvent { internal static nint Value; }
+        public bool CanInvoke_VisitRemoveMemberFromGroupEvent() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_VisitRemoveMemberFromGroupEvent.Value, Native.Library, "visitRemoveMemberFromGroupEvent:"u8)));
         public void VisitRemoveMemberFromGroupEvent(Contacts.CNChangeHistoryRemoveMemberFromGroupEvent arg_event) =>
             ((delegate* unmanaged<nint, nint, Contacts.CNChangeHistoryRemoveMemberFromGroupEvent, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_VisitRemoveMemberFromGroupEvent.Value, Native.Library, "visitRemoveMemberFromGroupEvent:"u8), arg_event);
         private static class Cache_VisitAddSubgroupToGroupEvent { internal static nint Value; }
+        public bool CanInvoke_VisitAddSubgroupToGroupEvent() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_VisitAddSubgroupToGroupEvent.Value, Native.Library, "visitAddSubgroupToGroupEvent:"u8)));
         public void VisitAddSubgroupToGroupEvent(Contacts.CNChangeHistoryAddSubgroupToGroupEvent arg_event) =>
             ((delegate* unmanaged<nint, nint, Contacts.CNChangeHistoryAddSubgroupToGroupEvent, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_VisitAddSubgroupToGroupEvent.Value, Native.Library, "visitAddSubgroupToGroupEvent:"u8), arg_event);
         private static class Cache_VisitRemoveSubgroupFromGroupEvent { internal static nint Value; }
+        public bool CanInvoke_VisitRemoveSubgroupFromGroupEvent() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_VisitRemoveSubgroupFromGroupEvent.Value, Native.Library, "visitRemoveSubgroupFromGroupEvent:"u8)));
         public void VisitRemoveSubgroupFromGroupEvent(Contacts.CNChangeHistoryRemoveSubgroupFromGroupEvent arg_event) =>
             ((delegate* unmanaged<nint, nint, Contacts.CNChangeHistoryRemoveSubgroupFromGroupEvent, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_VisitRemoveSubgroupFromGroupEvent.Value, Native.Library, "visitRemoveSubgroupFromGroupEvent:"u8), arg_event);
     }

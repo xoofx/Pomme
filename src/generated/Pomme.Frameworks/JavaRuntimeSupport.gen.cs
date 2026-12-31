@@ -50,9 +50,13 @@ public static unsafe partial class JavaRuntimeSupport
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "JRSMenuDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_HandleJavaMouseEvent { internal static nint Value; }
+        public bool CanInvoke_HandleJavaMouseEvent() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_HandleJavaMouseEvent.Value, Native.Library, "handleJavaMouseEvent:"u8)));
         public void HandleJavaMouseEvent(AppKit.NSEvent arg_event) =>
             ((delegate* unmanaged<nint, nint, AppKit.NSEvent, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HandleJavaMouseEvent.Value, Native.Library, "handleJavaMouseEvent:"u8), arg_event);
         private static class Cache_HandleJavaMenuItemTargetedAtIndexRect { internal static nint Value; }
+        public bool CanInvoke_HandleJavaMenuItemTargetedAtIndexRect() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_HandleJavaMenuItemTargetedAtIndexRect.Value, Native.Library, "handleJavaMenuItemTargetedAtIndex:rect:"u8)));
         public void HandleJavaMenuItemTargetedAtIndexRect(nuint arg_menuIndex, CoreFoundation.CGRect arg_rect) =>
             ((delegate* unmanaged<nint, nint, nuint, CoreFoundation.CGRect, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HandleJavaMenuItemTargetedAtIndexRect.Value, Native.Library, "handleJavaMenuItemTargetedAtIndex:rect:"u8), arg_menuIndex, arg_rect);
     }

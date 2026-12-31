@@ -38,12 +38,6 @@ public static unsafe partial class SafariServices
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "SFSafariApplication"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static SFSafariApplication New() =>
-            ((delegate* unmanaged<nint, nint, SFSafariApplication>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public SFSafariApplication Init() =>
-            ((delegate* unmanaged<nint, nint, SFSafariApplication>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_GetActiveWindowWithCompletionHandler { internal static nint Value; }
         public static void GetActiveWindowWithCompletionHandler(nint arg_completionHandler) =>
             ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_GetActiveWindowWithCompletionHandler.Value, Native.Library, "getActiveWindowWithCompletionHandler:"u8), arg_completionHandler);
@@ -75,12 +69,6 @@ public static unsafe partial class SafariServices
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static SFSafariWindow New() =>
-            ((delegate* unmanaged<nint, nint, SFSafariWindow>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public SFSafariWindow Init() =>
-            ((delegate* unmanaged<nint, nint, SFSafariWindow>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_GetActiveTabWithCompletionHandler { internal static nint Value; }
         public void GetActiveTabWithCompletionHandler(nint arg_completionHandler) =>
             ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GetActiveTabWithCompletionHandler.Value, Native.Library, "getActiveTabWithCompletionHandler:"u8), arg_completionHandler);
@@ -106,12 +94,6 @@ public static unsafe partial class SafariServices
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static SFSafariTab New() =>
-            ((delegate* unmanaged<nint, nint, SFSafariTab>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public SFSafariTab Init() =>
-            ((delegate* unmanaged<nint, nint, SFSafariTab>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_GetActivePageWithCompletionHandler { internal static nint Value; }
         public void GetActivePageWithCompletionHandler(nint arg_completionHandler) =>
             ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GetActivePageWithCompletionHandler.Value, Native.Library, "getActivePageWithCompletionHandler:"u8), arg_completionHandler);
@@ -140,12 +122,6 @@ public static unsafe partial class SafariServices
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static SFSafariPage New() =>
-            ((delegate* unmanaged<nint, nint, SFSafariPage>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public SFSafariPage Init() =>
-            ((delegate* unmanaged<nint, nint, SFSafariPage>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_DispatchMessageToScriptWithNameUserInfo { internal static nint Value; }
         public void DispatchMessageToScriptWithNameUserInfo(Foundation.NSString arg_messageName, Foundation.NSDictionary arg_userInfo) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSDictionary, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DispatchMessageToScriptWithNameUserInfo.Value, Native.Library, "dispatchMessageToScriptWithName:userInfo:"u8), arg_messageName, arg_userInfo);
@@ -191,12 +167,6 @@ public static unsafe partial class SafariServices
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static SFSafariToolbarItem New() =>
-            ((delegate* unmanaged<nint, nint, SFSafariToolbarItem>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public SFSafariToolbarItem Init() =>
-            ((delegate* unmanaged<nint, nint, SFSafariToolbarItem>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_SetEnabledWithBadgeText { internal static nint Value; }
         public void SetEnabledWithBadgeText(bool arg_enabled, Foundation.NSString arg_badgeText) =>
             ((delegate* unmanaged<nint, nint, bool, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetEnabledWithBadgeText.Value, Native.Library, "setEnabled:withBadgeText:"u8), arg_enabled, arg_badgeText);
@@ -223,12 +193,6 @@ public static unsafe partial class SafariServices
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "SFSafariExtension"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static SFSafariExtension New() =>
-            ((delegate* unmanaged<nint, nint, SFSafariExtension>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public SFSafariExtension Init() =>
-            ((delegate* unmanaged<nint, nint, SFSafariExtension>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_GetBaseURIWithCompletionHandler { internal static nint Value; }
         public static void GetBaseURIWithCompletionHandler(nint arg_completionHandler) =>
             ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_GetBaseURIWithCompletionHandler.Value, Native.Library, "getBaseURIWithCompletionHandler:"u8), arg_completionHandler);
@@ -240,39 +204,63 @@ public static unsafe partial class SafariServices
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "SFSafariExtensionHandling"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_MessageReceivedWithNameFromPageUserInfo { internal static nint Value; }
+        public bool CanInvoke_MessageReceivedWithNameFromPageUserInfo() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_MessageReceivedWithNameFromPageUserInfo.Value, Native.Library, "messageReceivedWithName:fromPage:userInfo:"u8)));
         public void MessageReceivedWithNameFromPageUserInfo(Foundation.NSString arg_messageName, SafariServices.SFSafariPage arg_page, Foundation.NSDictionary arg_userInfo) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, SafariServices.SFSafariPage, Foundation.NSDictionary, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MessageReceivedWithNameFromPageUserInfo.Value, Native.Library, "messageReceivedWithName:fromPage:userInfo:"u8), arg_messageName, arg_page, arg_userInfo);
         private static class Cache_MessageReceivedFromContainingAppWithNameUserInfo { internal static nint Value; }
+        public bool CanInvoke_MessageReceivedFromContainingAppWithNameUserInfo() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_MessageReceivedFromContainingAppWithNameUserInfo.Value, Native.Library, "messageReceivedFromContainingAppWithName:userInfo:"u8)));
         public void MessageReceivedFromContainingAppWithNameUserInfo(Foundation.NSString arg_messageName, Foundation.NSDictionary arg_userInfo) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSDictionary, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MessageReceivedFromContainingAppWithNameUserInfo.Value, Native.Library, "messageReceivedFromContainingAppWithName:userInfo:"u8), arg_messageName, arg_userInfo);
         private static class Cache_ToolbarItemClickedInWindow { internal static nint Value; }
+        public bool CanInvoke_ToolbarItemClickedInWindow() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ToolbarItemClickedInWindow.Value, Native.Library, "toolbarItemClickedInWindow:"u8)));
         public void ToolbarItemClickedInWindow(SafariServices.SFSafariWindow arg_window) =>
             ((delegate* unmanaged<nint, nint, SafariServices.SFSafariWindow, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ToolbarItemClickedInWindow.Value, Native.Library, "toolbarItemClickedInWindow:"u8), arg_window);
         private static class Cache_ValidateToolbarItemInWindowValidationHandler { internal static nint Value; }
+        public bool CanInvoke_ValidateToolbarItemInWindowValidationHandler() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ValidateToolbarItemInWindowValidationHandler.Value, Native.Library, "validateToolbarItemInWindow:validationHandler:"u8)));
         public void ValidateToolbarItemInWindowValidationHandler(SafariServices.SFSafariWindow arg_window, nint arg_validationHandler) =>
             ((delegate* unmanaged<nint, nint, SafariServices.SFSafariWindow, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ValidateToolbarItemInWindowValidationHandler.Value, Native.Library, "validateToolbarItemInWindow:validationHandler:"u8), arg_window, arg_validationHandler);
         private static class Cache_ContextMenuItemSelectedWithCommandInPageUserInfo { internal static nint Value; }
+        public bool CanInvoke_ContextMenuItemSelectedWithCommandInPageUserInfo() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ContextMenuItemSelectedWithCommandInPageUserInfo.Value, Native.Library, "contextMenuItemSelectedWithCommand:inPage:userInfo:"u8)));
         public void ContextMenuItemSelectedWithCommandInPageUserInfo(Foundation.NSString arg_command, SafariServices.SFSafariPage arg_page, Foundation.NSDictionary arg_userInfo) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, SafariServices.SFSafariPage, Foundation.NSDictionary, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ContextMenuItemSelectedWithCommandInPageUserInfo.Value, Native.Library, "contextMenuItemSelectedWithCommand:inPage:userInfo:"u8), arg_command, arg_page, arg_userInfo);
         private static class Cache_ValidateContextMenuItemWithCommandInPageUserInfoValidationHandler { internal static nint Value; }
+        public bool CanInvoke_ValidateContextMenuItemWithCommandInPageUserInfoValidationHandler() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ValidateContextMenuItemWithCommandInPageUserInfoValidationHandler.Value, Native.Library, "validateContextMenuItemWithCommand:inPage:userInfo:validationHandler:"u8)));
         public void ValidateContextMenuItemWithCommandInPageUserInfoValidationHandler(Foundation.NSString arg_command, SafariServices.SFSafariPage arg_page, Foundation.NSDictionary arg_userInfo, nint arg_validationHandler) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, SafariServices.SFSafariPage, Foundation.NSDictionary, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ValidateContextMenuItemWithCommandInPageUserInfoValidationHandler.Value, Native.Library, "validateContextMenuItemWithCommand:inPage:userInfo:validationHandler:"u8), arg_command, arg_page, arg_userInfo, arg_validationHandler);
         private static class Cache_PopoverWillShowInWindow { internal static nint Value; }
+        public bool CanInvoke_PopoverWillShowInWindow() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PopoverWillShowInWindow.Value, Native.Library, "popoverWillShowInWindow:"u8)));
         public void PopoverWillShowInWindow(SafariServices.SFSafariWindow arg_window) =>
             ((delegate* unmanaged<nint, nint, SafariServices.SFSafariWindow, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PopoverWillShowInWindow.Value, Native.Library, "popoverWillShowInWindow:"u8), arg_window);
         private static class Cache_PopoverDidCloseInWindow { internal static nint Value; }
+        public bool CanInvoke_PopoverDidCloseInWindow() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PopoverDidCloseInWindow.Value, Native.Library, "popoverDidCloseInWindow:"u8)));
         public void PopoverDidCloseInWindow(SafariServices.SFSafariWindow arg_window) =>
             ((delegate* unmanaged<nint, nint, SafariServices.SFSafariWindow, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PopoverDidCloseInWindow.Value, Native.Library, "popoverDidCloseInWindow:"u8), arg_window);
         private static class Cache_PopoverViewController { internal static nint Value; }
+        public bool CanInvoke_PopoverViewController() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PopoverViewController.Value, Native.Library, "popoverViewController"u8)));
         public SafariServices.SFSafariExtensionViewController PopoverViewController() =>
             ((delegate* unmanaged<nint, nint, SafariServices.SFSafariExtensionViewController>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PopoverViewController.Value, Native.Library, "popoverViewController"u8));
         private static class Cache_AdditionalRequestHeadersForURLCompletionHandler { internal static nint Value; }
+        public bool CanInvoke_AdditionalRequestHeadersForURLCompletionHandler() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_AdditionalRequestHeadersForURLCompletionHandler.Value, Native.Library, "additionalRequestHeadersForURL:completionHandler:"u8)));
         public void AdditionalRequestHeadersForURLCompletionHandler(Foundation.NSURL arg_url, nint arg_completionHandler) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSURL, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AdditionalRequestHeadersForURLCompletionHandler.Value, Native.Library, "additionalRequestHeadersForURL:completionHandler:"u8), arg_url, arg_completionHandler);
         private static class Cache_ContentBlockerWithIdentifierBlockedResourcesWithURLsOnPage { internal static nint Value; }
+        public bool CanInvoke_ContentBlockerWithIdentifierBlockedResourcesWithURLsOnPage() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ContentBlockerWithIdentifierBlockedResourcesWithURLsOnPage.Value, Native.Library, "contentBlockerWithIdentifier:blockedResourcesWithURLs:onPage:"u8)));
         public void ContentBlockerWithIdentifierBlockedResourcesWithURLsOnPage(Foundation.NSString arg_contentBlockerIdentifier, Foundation.NSArray arg_urls, SafariServices.SFSafariPage arg_page) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSArray, SafariServices.SFSafariPage, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ContentBlockerWithIdentifierBlockedResourcesWithURLsOnPage.Value, Native.Library, "contentBlockerWithIdentifier:blockedResourcesWithURLs:onPage:"u8), arg_contentBlockerIdentifier, arg_urls, arg_page);
         private static class Cache_PageWillNavigateToURL { internal static nint Value; }
+        public bool CanInvoke_PageWillNavigateToURL() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PageWillNavigateToURL.Value, Native.Library, "page:willNavigateToURL:"u8)));
         public void PageWillNavigateToURL(SafariServices.SFSafariPage arg_page, Foundation.NSURL arg_url) =>
             ((delegate* unmanaged<nint, nint, SafariServices.SFSafariPage, Foundation.NSURL, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PageWillNavigateToURL.Value, Native.Library, "page:willNavigateToURL:"u8), arg_page, arg_url);
     }
@@ -326,12 +314,6 @@ public static unsafe partial class SafariServices
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "SFUniversalLink"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static SFUniversalLink New() =>
-            ((delegate* unmanaged<nint, nint, SFUniversalLink>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public SFUniversalLink Init() =>
-            ((delegate* unmanaged<nint, nint, SFUniversalLink>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithWebpageURL { internal static nint Value; }
         public SFUniversalLink InitWithWebpageURL(Foundation.NSURL arg_url) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSURL, SFUniversalLink>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithWebpageURL.Value, Native.Library, "initWithWebpageURL:"u8), arg_url);

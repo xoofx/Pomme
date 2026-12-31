@@ -708,14 +708,10 @@ public static unsafe partial class CoreVideo
     public static void* kCVPixelBufferPlaneAlignmentKey => *(void**)ObjCRuntime.Export(ref Cache_kCVPixelBufferPlaneAlignmentKey.Value, Native.Library, "kCVPixelBufferPlaneAlignmentKey");
     private static class Cache_kCVPixelBufferIOSurfacePropertiesKey { internal static nint Value; }
     public static void* kCVPixelBufferIOSurfacePropertiesKey => *(void**)ObjCRuntime.Export(ref Cache_kCVPixelBufferIOSurfacePropertiesKey.Value, Native.Library, "kCVPixelBufferIOSurfacePropertiesKey");
-    private static class Cache_kCVPixelBufferOpenGLESCompatibilityKey { internal static nint Value; }
-    public static void* kCVPixelBufferOpenGLESCompatibilityKey => *(void**)ObjCRuntime.Export(ref Cache_kCVPixelBufferOpenGLESCompatibilityKey.Value, Native.Library, "kCVPixelBufferOpenGLESCompatibilityKey");
     private static class Cache_kCVPixelBufferMetalCompatibilityKey { internal static nint Value; }
     public static void* kCVPixelBufferMetalCompatibilityKey => *(void**)ObjCRuntime.Export(ref Cache_kCVPixelBufferMetalCompatibilityKey.Value, Native.Library, "kCVPixelBufferMetalCompatibilityKey");
     private static class Cache_kCVPixelBufferOpenGLTextureCacheCompatibilityKey { internal static nint Value; }
     public static void* kCVPixelBufferOpenGLTextureCacheCompatibilityKey => *(void**)ObjCRuntime.Export(ref Cache_kCVPixelBufferOpenGLTextureCacheCompatibilityKey.Value, Native.Library, "kCVPixelBufferOpenGLTextureCacheCompatibilityKey");
-    private static class Cache_kCVPixelBufferOpenGLESTextureCacheCompatibilityKey { internal static nint Value; }
-    public static void* kCVPixelBufferOpenGLESTextureCacheCompatibilityKey => *(void**)ObjCRuntime.Export(ref Cache_kCVPixelBufferOpenGLESTextureCacheCompatibilityKey.Value, Native.Library, "kCVPixelBufferOpenGLESTextureCacheCompatibilityKey");
     private static class Cache_kCVPixelBufferVersatileBayerKey_BayerPattern { internal static nint Value; }
     public static void* kCVPixelBufferVersatileBayerKey_BayerPattern => *(void**)ObjCRuntime.Export(ref Cache_kCVPixelBufferVersatileBayerKey_BayerPattern.Value, Native.Library, "kCVPixelBufferVersatileBayerKey_BayerPattern");
     private static class Cache_kCVPixelBufferProResRAWKey_SenselSitingOffsets { internal static nint Value; }
@@ -746,10 +742,6 @@ public static unsafe partial class CoreVideo
     public static void* kCVPixelBufferIOSurfaceOpenGLFBOCompatibilityKey => *(void**)ObjCRuntime.Export(ref Cache_kCVPixelBufferIOSurfaceOpenGLFBOCompatibilityKey.Value, Native.Library, "kCVPixelBufferIOSurfaceOpenGLFBOCompatibilityKey");
     private static class Cache_kCVPixelBufferIOSurfaceCoreAnimationCompatibilityKey { internal static nint Value; }
     public static void* kCVPixelBufferIOSurfaceCoreAnimationCompatibilityKey => *(void**)ObjCRuntime.Export(ref Cache_kCVPixelBufferIOSurfaceCoreAnimationCompatibilityKey.Value, Native.Library, "kCVPixelBufferIOSurfaceCoreAnimationCompatibilityKey");
-    private static class Cache_kCVPixelBufferIOSurfaceOpenGLESTextureCompatibilityKey { internal static nint Value; }
-    public static void* kCVPixelBufferIOSurfaceOpenGLESTextureCompatibilityKey => *(void**)ObjCRuntime.Export(ref Cache_kCVPixelBufferIOSurfaceOpenGLESTextureCompatibilityKey.Value, Native.Library, "kCVPixelBufferIOSurfaceOpenGLESTextureCompatibilityKey");
-    private static class Cache_kCVPixelBufferIOSurfaceOpenGLESFBOCompatibilityKey { internal static nint Value; }
-    public static void* kCVPixelBufferIOSurfaceOpenGLESFBOCompatibilityKey => *(void**)ObjCRuntime.Export(ref Cache_kCVPixelBufferIOSurfaceOpenGLESFBOCompatibilityKey.Value, Native.Library, "kCVPixelBufferIOSurfaceOpenGLESFBOCompatibilityKey");
     private static class Cache_kCVPixelBufferPoolMinimumBufferCountKey { internal static nint Value; }
     public static void* kCVPixelBufferPoolMinimumBufferCountKey => *(void**)ObjCRuntime.Export(ref Cache_kCVPixelBufferPoolMinimumBufferCountKey.Value, Native.Library, "kCVPixelBufferPoolMinimumBufferCountKey");
     private static class Cache_kCVPixelBufferPoolMaximumBufferAgeKey { internal static nint Value; }
@@ -850,8 +842,6 @@ public static unsafe partial class CoreVideo
     public static void* kCVPixelFormatCGImageCompatibility => *(void**)ObjCRuntime.Export(ref Cache_kCVPixelFormatCGImageCompatibility.Value, Native.Library, "kCVPixelFormatCGImageCompatibility");
     private static class Cache_kCVPixelFormatOpenGLCompatibility { internal static nint Value; }
     public static void* kCVPixelFormatOpenGLCompatibility => *(void**)ObjCRuntime.Export(ref Cache_kCVPixelFormatOpenGLCompatibility.Value, Native.Library, "kCVPixelFormatOpenGLCompatibility");
-    private static class Cache_kCVPixelFormatOpenGLESCompatibility { internal static nint Value; }
-    public static void* kCVPixelFormatOpenGLESCompatibility => *(void**)ObjCRuntime.Export(ref Cache_kCVPixelFormatOpenGLESCompatibility.Value, Native.Library, "kCVPixelFormatOpenGLESCompatibility");
     private static class Cache_kCVPixelFormatFillExtendedPixelsCallback { internal static nint Value; }
     public static void* kCVPixelFormatFillExtendedPixelsCallback => *(void**)ObjCRuntime.Export(ref Cache_kCVPixelFormatFillExtendedPixelsCallback.Value, Native.Library, "kCVPixelFormatFillExtendedPixelsCallback");
 }

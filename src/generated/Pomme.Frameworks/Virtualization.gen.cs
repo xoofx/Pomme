@@ -14,12 +14,6 @@ public static unsafe partial class Virtualization
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZAudioDeviceConfiguration"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static VZAudioDeviceConfiguration New() =>
-            ((delegate* unmanaged<nint, nint, VZAudioDeviceConfiguration>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public VZAudioDeviceConfiguration Init() =>
-            ((delegate* unmanaged<nint, nint, VZAudioDeviceConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
     }
     public readonly partial struct VZAudioInputStreamSource(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -28,12 +22,6 @@ public static unsafe partial class Virtualization
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZAudioInputStreamSource"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static VZAudioInputStreamSource New() =>
-            ((delegate* unmanaged<nint, nint, VZAudioInputStreamSource>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public VZAudioInputStreamSource Init() =>
-            ((delegate* unmanaged<nint, nint, VZAudioInputStreamSource>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
     }
     public readonly partial struct VZAudioOutputStreamSink(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -42,12 +30,6 @@ public static unsafe partial class Virtualization
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZAudioOutputStreamSink"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static VZAudioOutputStreamSink New() =>
-            ((delegate* unmanaged<nint, nint, VZAudioOutputStreamSink>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public VZAudioOutputStreamSink Init() =>
-            ((delegate* unmanaged<nint, nint, VZAudioOutputStreamSink>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
     }
     public readonly partial struct VZBootLoader(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -57,12 +39,6 @@ public static unsafe partial class Virtualization
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZBootLoader"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static VZBootLoader New() =>
-            ((delegate* unmanaged<nint, nint, VZBootLoader>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public VZBootLoader Init() =>
-            ((delegate* unmanaged<nint, nint, VZBootLoader>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
     }
     public readonly partial struct VZNetworkDeviceAttachment(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -71,12 +47,6 @@ public static unsafe partial class Virtualization
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZNetworkDeviceAttachment"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static VZNetworkDeviceAttachment New() =>
-            ((delegate* unmanaged<nint, nint, VZNetworkDeviceAttachment>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public VZNetworkDeviceAttachment Init() =>
-            ((delegate* unmanaged<nint, nint, VZNetworkDeviceAttachment>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
     }
     public readonly partial struct VZBridgedNetworkDeviceAttachment(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -99,12 +69,6 @@ public static unsafe partial class Virtualization
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZBridgedNetworkInterface"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static VZBridgedNetworkInterface New() =>
-            ((delegate* unmanaged<nint, nint, VZBridgedNetworkInterface>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public VZBridgedNetworkInterface Init() =>
-            ((delegate* unmanaged<nint, nint, VZBridgedNetworkInterface>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_NetworkInterfaces { internal static nint Value; }
         public static Foundation.NSArray NetworkInterfaces() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_NetworkInterfaces.Value, Native.Library, "networkInterfaces"u8));
@@ -122,12 +86,6 @@ public static unsafe partial class Virtualization
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZConsoleDevice"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static VZConsoleDevice New() =>
-            ((delegate* unmanaged<nint, nint, VZConsoleDevice>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public VZConsoleDevice Init() =>
-            ((delegate* unmanaged<nint, nint, VZConsoleDevice>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
     }
     public readonly partial struct VZConsoleDeviceConfiguration(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -137,12 +95,6 @@ public static unsafe partial class Virtualization
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZConsoleDeviceConfiguration"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static VZConsoleDeviceConfiguration New() =>
-            ((delegate* unmanaged<nint, nint, VZConsoleDeviceConfiguration>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public VZConsoleDeviceConfiguration Init() =>
-            ((delegate* unmanaged<nint, nint, VZConsoleDeviceConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
     }
     public readonly partial struct VZConsolePortConfiguration(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -152,12 +104,6 @@ public static unsafe partial class Virtualization
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZConsolePortConfiguration"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static VZConsolePortConfiguration New() =>
-            ((delegate* unmanaged<nint, nint, VZConsolePortConfiguration>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public VZConsolePortConfiguration Init() =>
-            ((delegate* unmanaged<nint, nint, VZConsolePortConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_Attachment { internal static nint Value; }
         public Virtualization.VZSerialPortAttachment Attachment() =>
             ((delegate* unmanaged<nint, nint, Virtualization.VZSerialPortAttachment>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Attachment.Value, Native.Library, "attachment"u8));
@@ -172,12 +118,6 @@ public static unsafe partial class Virtualization
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZSerialPortAttachment"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static VZSerialPortAttachment New() =>
-            ((delegate* unmanaged<nint, nint, VZSerialPortAttachment>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public VZSerialPortAttachment Init() =>
-            ((delegate* unmanaged<nint, nint, VZSerialPortAttachment>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
     }
     public readonly partial struct VZDirectoryShare(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -186,12 +126,6 @@ public static unsafe partial class Virtualization
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZDirectoryShare"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static VZDirectoryShare New() =>
-            ((delegate* unmanaged<nint, nint, VZDirectoryShare>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public VZDirectoryShare Init() =>
-            ((delegate* unmanaged<nint, nint, VZDirectoryShare>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
     }
     public readonly partial struct VZDirectorySharingDevice(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -200,12 +134,6 @@ public static unsafe partial class Virtualization
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZDirectorySharingDevice"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static VZDirectorySharingDevice New() =>
-            ((delegate* unmanaged<nint, nint, VZDirectorySharingDevice>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public VZDirectorySharingDevice Init() =>
-            ((delegate* unmanaged<nint, nint, VZDirectorySharingDevice>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
     }
     public readonly partial struct VZDirectorySharingDeviceConfiguration(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -215,12 +143,6 @@ public static unsafe partial class Virtualization
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZDirectorySharingDeviceConfiguration"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static VZDirectorySharingDeviceConfiguration New() =>
-            ((delegate* unmanaged<nint, nint, VZDirectorySharingDeviceConfiguration>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public VZDirectorySharingDeviceConfiguration Init() =>
-            ((delegate* unmanaged<nint, nint, VZDirectorySharingDeviceConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
     }
     public readonly partial struct VZStorageDeviceAttachment(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -229,12 +151,6 @@ public static unsafe partial class Virtualization
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZStorageDeviceAttachment"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static VZStorageDeviceAttachment New() =>
-            ((delegate* unmanaged<nint, nint, VZStorageDeviceAttachment>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public VZStorageDeviceAttachment Init() =>
-            ((delegate* unmanaged<nint, nint, VZStorageDeviceAttachment>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
     }
     public readonly partial struct VZDiskBlockDeviceStorageDeviceAttachment(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -289,12 +205,6 @@ public static unsafe partial class Virtualization
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZEFIVariableStore"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static VZEFIVariableStore New() =>
-            ((delegate* unmanaged<nint, nint, VZEFIVariableStore>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public VZEFIVariableStore Init() =>
-            ((delegate* unmanaged<nint, nint, VZEFIVariableStore>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithURL { internal static nint Value; }
         public VZEFIVariableStore InitWithURL(Foundation.NSURL arg_URL) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSURL, VZEFIVariableStore>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithURL.Value, Native.Library, "initWithURL:"u8), arg_URL);
@@ -330,12 +240,6 @@ public static unsafe partial class Virtualization
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZEntropyDeviceConfiguration"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static VZEntropyDeviceConfiguration New() =>
-            ((delegate* unmanaged<nint, nint, VZEntropyDeviceConfiguration>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public VZEntropyDeviceConfiguration Init() =>
-            ((delegate* unmanaged<nint, nint, VZEntropyDeviceConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
     }
     public readonly partial struct VZFileHandleNetworkDeviceAttachment(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -364,12 +268,6 @@ public static unsafe partial class Virtualization
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZFileHandleSerialPortAttachment"u8);
         public Virtualization.VZSerialPortAttachment AsVZSerialPortAttachment => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static VZFileHandleSerialPortAttachment New() =>
-            ((delegate* unmanaged<nint, nint, VZFileHandleSerialPortAttachment>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public VZFileHandleSerialPortAttachment Init() =>
-            ((delegate* unmanaged<nint, nint, VZFileHandleSerialPortAttachment>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithFileHandleForReadingFileHandleForWriting { internal static nint Value; }
         public VZFileHandleSerialPortAttachment InitWithFileHandleForReadingFileHandleForWriting(Foundation.NSFileHandle arg_fileHandleForReading, Foundation.NSFileHandle arg_fileHandleForWriting) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSFileHandle, Foundation.NSFileHandle, VZFileHandleSerialPortAttachment>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithFileHandleForReadingFileHandleForWriting.Value, Native.Library, "initWithFileHandleForReading:fileHandleForWriting:"u8), arg_fileHandleForReading, arg_fileHandleForWriting);
@@ -387,12 +285,6 @@ public static unsafe partial class Virtualization
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZFileSerialPortAttachment"u8);
         public Virtualization.VZSerialPortAttachment AsVZSerialPortAttachment => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static VZFileSerialPortAttachment New() =>
-            ((delegate* unmanaged<nint, nint, VZFileSerialPortAttachment>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public VZFileSerialPortAttachment Init() =>
-            ((delegate* unmanaged<nint, nint, VZFileSerialPortAttachment>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithURLAppendError { internal static nint Value; }
         public VZFileSerialPortAttachment InitWithURLAppendError(Foundation.NSURL arg_url, bool arg_shouldAppend, Foundation.NSError* arg_error) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSURL, bool, Foundation.NSError*, VZFileSerialPortAttachment>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithURLAppendError.Value, Native.Library, "initWithURL:append:error:"u8), arg_url, arg_shouldAppend, arg_error);
@@ -429,12 +321,6 @@ public static unsafe partial class Virtualization
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZPlatformConfiguration"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static VZPlatformConfiguration New() =>
-            ((delegate* unmanaged<nint, nint, VZPlatformConfiguration>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public VZPlatformConfiguration Init() =>
-            ((delegate* unmanaged<nint, nint, VZPlatformConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
     }
     public readonly partial struct VZGenericPlatformConfiguration(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -469,12 +355,6 @@ public static unsafe partial class Virtualization
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZGraphicsDevice"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static VZGraphicsDevice New() =>
-            ((delegate* unmanaged<nint, nint, VZGraphicsDevice>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public VZGraphicsDevice Init() =>
-            ((delegate* unmanaged<nint, nint, VZGraphicsDevice>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_Displays { internal static nint Value; }
         public Foundation.NSArray Displays() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Displays.Value, Native.Library, "displays"u8));
@@ -486,12 +366,6 @@ public static unsafe partial class Virtualization
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZGraphicsDisplay"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static VZGraphicsDisplay New() =>
-            ((delegate* unmanaged<nint, nint, VZGraphicsDisplay>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public VZGraphicsDisplay Init() =>
-            ((delegate* unmanaged<nint, nint, VZGraphicsDisplay>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_ReconfigureWithSizeInPixelsError { internal static nint Value; }
         public bool ReconfigureWithSizeInPixelsError(CoreFoundation.CGSize arg_sizeInPixels, Foundation.NSError* arg_error) =>
             ((delegate* unmanaged<nint, nint, CoreFoundation.CGSize, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ReconfigureWithSizeInPixelsError.Value, Native.Library, "reconfigureWithSizeInPixels:error:"u8), arg_sizeInPixels, arg_error);
@@ -516,12 +390,6 @@ public static unsafe partial class Virtualization
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZGraphicsDisplayConfiguration"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static VZGraphicsDisplayConfiguration New() =>
-            ((delegate* unmanaged<nint, nint, VZGraphicsDisplayConfiguration>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public VZGraphicsDisplayConfiguration Init() =>
-            ((delegate* unmanaged<nint, nint, VZGraphicsDisplayConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
     }
     public readonly partial struct VZGraphicsDisplayObserverProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -530,9 +398,13 @@ public static unsafe partial class Virtualization
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "VZGraphicsDisplayObserver"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_DisplayDidBeginReconfiguration { internal static nint Value; }
+        public bool CanInvoke_DisplayDidBeginReconfiguration() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_DisplayDidBeginReconfiguration.Value, Native.Library, "displayDidBeginReconfiguration:"u8)));
         public void DisplayDidBeginReconfiguration(Virtualization.VZGraphicsDisplay arg_display) =>
             ((delegate* unmanaged<nint, nint, Virtualization.VZGraphicsDisplay, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DisplayDidBeginReconfiguration.Value, Native.Library, "displayDidBeginReconfiguration:"u8), arg_display);
         private static class Cache_DisplayDidEndReconfiguration { internal static nint Value; }
+        public bool CanInvoke_DisplayDidEndReconfiguration() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_DisplayDidEndReconfiguration.Value, Native.Library, "displayDidEndReconfiguration:"u8)));
         public void DisplayDidEndReconfiguration(Virtualization.VZGraphicsDisplay arg_display) =>
             ((delegate* unmanaged<nint, nint, Virtualization.VZGraphicsDisplay, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DisplayDidEndReconfiguration.Value, Native.Library, "displayDidEndReconfiguration:"u8), arg_display);
     }
@@ -544,12 +416,6 @@ public static unsafe partial class Virtualization
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZGraphicsDeviceConfiguration"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static VZGraphicsDeviceConfiguration New() =>
-            ((delegate* unmanaged<nint, nint, VZGraphicsDeviceConfiguration>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public VZGraphicsDeviceConfiguration Init() =>
-            ((delegate* unmanaged<nint, nint, VZGraphicsDeviceConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
     }
     public readonly partial struct VZHostAudioInputStreamSource(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -581,12 +447,6 @@ public static unsafe partial class Virtualization
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZKeyboardConfiguration"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static VZKeyboardConfiguration New() =>
-            ((delegate* unmanaged<nint, nint, VZKeyboardConfiguration>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public VZKeyboardConfiguration Init() =>
-            ((delegate* unmanaged<nint, nint, VZKeyboardConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
     }
     public readonly partial struct VZLinuxBootLoader(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -624,12 +484,6 @@ public static unsafe partial class Virtualization
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZLinuxRosettaCachingOptions"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static VZLinuxRosettaCachingOptions New() =>
-            ((delegate* unmanaged<nint, nint, VZLinuxRosettaCachingOptions>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public VZLinuxRosettaCachingOptions Init() =>
-            ((delegate* unmanaged<nint, nint, VZLinuxRosettaCachingOptions>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
     }
     public readonly partial struct VZLinuxRosettaAbstractSocketCachingOptions(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -699,12 +553,6 @@ public static unsafe partial class Virtualization
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZMACAddress"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static VZMACAddress New() =>
-            ((delegate* unmanaged<nint, nint, VZMACAddress>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public VZMACAddress Init() =>
-            ((delegate* unmanaged<nint, nint, VZMACAddress>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithString { internal static nint Value; }
         public VZMACAddress InitWithString(Foundation.NSString arg_string) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, VZMACAddress>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithString.Value, Native.Library, "initWithString:"u8), arg_string);
@@ -737,12 +585,6 @@ public static unsafe partial class Virtualization
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZMacAuxiliaryStorage"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static VZMacAuxiliaryStorage New() =>
-            ((delegate* unmanaged<nint, nint, VZMacAuxiliaryStorage>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public VZMacAuxiliaryStorage Init() =>
-            ((delegate* unmanaged<nint, nint, VZMacAuxiliaryStorage>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithURL { internal static nint Value; }
         public VZMacAuxiliaryStorage InitWithURL(Foundation.NSURL arg_URL) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSURL, VZMacAuxiliaryStorage>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithURL.Value, Native.Library, "initWithURL:"u8), arg_URL);
@@ -764,12 +606,6 @@ public static unsafe partial class Virtualization
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZMacHardwareModel"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static VZMacHardwareModel New() =>
-            ((delegate* unmanaged<nint, nint, VZMacHardwareModel>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public VZMacHardwareModel Init() =>
-            ((delegate* unmanaged<nint, nint, VZMacHardwareModel>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithDataRepresentation { internal static nint Value; }
         public VZMacHardwareModel InitWithDataRepresentation(Foundation.NSData arg_dataRepresentation) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSData, VZMacHardwareModel>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithDataRepresentation.Value, Native.Library, "initWithDataRepresentation:"u8), arg_dataRepresentation);
@@ -895,12 +731,6 @@ public static unsafe partial class Virtualization
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZMacOSConfigurationRequirements"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static VZMacOSConfigurationRequirements New() =>
-            ((delegate* unmanaged<nint, nint, VZMacOSConfigurationRequirements>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public VZMacOSConfigurationRequirements Init() =>
-            ((delegate* unmanaged<nint, nint, VZMacOSConfigurationRequirements>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_HardwareModel { internal static nint Value; }
         public Virtualization.VZMacHardwareModel HardwareModel() =>
             ((delegate* unmanaged<nint, nint, Virtualization.VZMacHardwareModel>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HardwareModel.Value, Native.Library, "hardwareModel"u8));
@@ -918,12 +748,6 @@ public static unsafe partial class Virtualization
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZMacOSInstaller"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static VZMacOSInstaller New() =>
-            ((delegate* unmanaged<nint, nint, VZMacOSInstaller>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public VZMacOSInstaller Init() =>
-            ((delegate* unmanaged<nint, nint, VZMacOSInstaller>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithVirtualMachineRestoreImageURL { internal static nint Value; }
         public VZMacOSInstaller InitWithVirtualMachineRestoreImageURL(Virtualization.VZVirtualMachine arg_virtualMachine, Foundation.NSURL arg_restoreImageFileURL) =>
             ((delegate* unmanaged<nint, nint, Virtualization.VZVirtualMachine, Foundation.NSURL, VZMacOSInstaller>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithVirtualMachineRestoreImageURL.Value, Native.Library, "initWithVirtualMachine:restoreImageURL:"u8), arg_virtualMachine, arg_restoreImageFileURL);
@@ -947,12 +771,6 @@ public static unsafe partial class Virtualization
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZVirtualMachine"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static VZVirtualMachine New() =>
-            ((delegate* unmanaged<nint, nint, VZVirtualMachine>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public VZVirtualMachine Init() =>
-            ((delegate* unmanaged<nint, nint, VZVirtualMachine>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithConfiguration { internal static nint Value; }
         public VZVirtualMachine InitWithConfiguration(Virtualization.VZVirtualMachineConfiguration arg_configuration) =>
             ((delegate* unmanaged<nint, nint, Virtualization.VZVirtualMachineConfiguration, VZVirtualMachine>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithConfiguration.Value, Native.Library, "initWithConfiguration:"u8), arg_configuration);
@@ -1172,12 +990,6 @@ public static unsafe partial class Virtualization
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZMemoryBalloonDeviceConfiguration"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static VZMemoryBalloonDeviceConfiguration New() =>
-            ((delegate* unmanaged<nint, nint, VZMemoryBalloonDeviceConfiguration>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public VZMemoryBalloonDeviceConfiguration Init() =>
-            ((delegate* unmanaged<nint, nint, VZMemoryBalloonDeviceConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
     }
     public readonly partial struct VZNetworkDeviceConfiguration(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1187,12 +999,6 @@ public static unsafe partial class Virtualization
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZNetworkDeviceConfiguration"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static VZNetworkDeviceConfiguration New() =>
-            ((delegate* unmanaged<nint, nint, VZNetworkDeviceConfiguration>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public VZNetworkDeviceConfiguration Init() =>
-            ((delegate* unmanaged<nint, nint, VZNetworkDeviceConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_MACAddress { internal static nint Value; }
         public Virtualization.VZMACAddress MACAddress() =>
             ((delegate* unmanaged<nint, nint, Virtualization.VZMACAddress>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MACAddress.Value, Native.Library, "MACAddress"u8));
@@ -1214,12 +1020,6 @@ public static unsafe partial class Virtualization
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZSerialPortConfiguration"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static VZSerialPortConfiguration New() =>
-            ((delegate* unmanaged<nint, nint, VZSerialPortConfiguration>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public VZSerialPortConfiguration Init() =>
-            ((delegate* unmanaged<nint, nint, VZSerialPortConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_Attachment { internal static nint Value; }
         public Virtualization.VZSerialPortAttachment Attachment() =>
             ((delegate* unmanaged<nint, nint, Virtualization.VZSerialPortAttachment>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Attachment.Value, Native.Library, "attachment"u8));
@@ -1235,12 +1035,6 @@ public static unsafe partial class Virtualization
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZSocketDeviceConfiguration"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static VZSocketDeviceConfiguration New() =>
-            ((delegate* unmanaged<nint, nint, VZSocketDeviceConfiguration>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public VZSocketDeviceConfiguration Init() =>
-            ((delegate* unmanaged<nint, nint, VZSocketDeviceConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
     }
     public readonly partial struct VZStorageDeviceConfiguration(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1250,12 +1044,6 @@ public static unsafe partial class Virtualization
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZStorageDeviceConfiguration"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static VZStorageDeviceConfiguration New() =>
-            ((delegate* unmanaged<nint, nint, VZStorageDeviceConfiguration>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public VZStorageDeviceConfiguration Init() =>
-            ((delegate* unmanaged<nint, nint, VZStorageDeviceConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_Attachment { internal static nint Value; }
         public Virtualization.VZStorageDeviceAttachment Attachment() =>
             ((delegate* unmanaged<nint, nint, Virtualization.VZStorageDeviceAttachment>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Attachment.Value, Native.Library, "attachment"u8));
@@ -1268,12 +1056,6 @@ public static unsafe partial class Virtualization
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZPointingDeviceConfiguration"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static VZPointingDeviceConfiguration New() =>
-            ((delegate* unmanaged<nint, nint, VZPointingDeviceConfiguration>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public VZPointingDeviceConfiguration Init() =>
-            ((delegate* unmanaged<nint, nint, VZPointingDeviceConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
     }
     public readonly partial struct VZUSBControllerConfiguration(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1283,12 +1065,6 @@ public static unsafe partial class Virtualization
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZUSBControllerConfiguration"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static VZUSBControllerConfiguration New() =>
-            ((delegate* unmanaged<nint, nint, VZUSBControllerConfiguration>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public VZUSBControllerConfiguration Init() =>
-            ((delegate* unmanaged<nint, nint, VZUSBControllerConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_UsbDevices { internal static nint Value; }
         public Foundation.NSArray UsbDevices() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UsbDevices.Value, Native.Library, "usbDevices"u8));
@@ -1316,12 +1092,18 @@ public static unsafe partial class Virtualization
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "VZVirtualMachineDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_GuestDidStopVirtualMachine { internal static nint Value; }
+        public bool CanInvoke_GuestDidStopVirtualMachine() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_GuestDidStopVirtualMachine.Value, Native.Library, "guestDidStopVirtualMachine:"u8)));
         public void GuestDidStopVirtualMachine(Virtualization.VZVirtualMachine arg_virtualMachine) =>
             ((delegate* unmanaged<nint, nint, Virtualization.VZVirtualMachine, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GuestDidStopVirtualMachine.Value, Native.Library, "guestDidStopVirtualMachine:"u8), arg_virtualMachine);
         private static class Cache_VirtualMachineDidStopWithError { internal static nint Value; }
+        public bool CanInvoke_VirtualMachineDidStopWithError() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_VirtualMachineDidStopWithError.Value, Native.Library, "virtualMachine:didStopWithError:"u8)));
         public void VirtualMachineDidStopWithError(Virtualization.VZVirtualMachine arg_virtualMachine, Foundation.NSError arg_error) =>
             ((delegate* unmanaged<nint, nint, Virtualization.VZVirtualMachine, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_VirtualMachineDidStopWithError.Value, Native.Library, "virtualMachine:didStopWithError:"u8), arg_virtualMachine, arg_error);
         private static class Cache_VirtualMachineNetworkDeviceAttachmentWasDisconnectedWithError { internal static nint Value; }
+        public bool CanInvoke_VirtualMachineNetworkDeviceAttachmentWasDisconnectedWithError() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_VirtualMachineNetworkDeviceAttachmentWasDisconnectedWithError.Value, Native.Library, "virtualMachine:networkDevice:attachmentWasDisconnectedWithError:"u8)));
         public void VirtualMachineNetworkDeviceAttachmentWasDisconnectedWithError(Virtualization.VZVirtualMachine arg_virtualMachine, Virtualization.VZNetworkDevice arg_networkDevice, Foundation.NSError arg_error) =>
             ((delegate* unmanaged<nint, nint, Virtualization.VZVirtualMachine, Virtualization.VZNetworkDevice, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_VirtualMachineNetworkDeviceAttachmentWasDisconnectedWithError.Value, Native.Library, "virtualMachine:networkDevice:attachmentWasDisconnectedWithError:"u8), arg_virtualMachine, arg_networkDevice, arg_error);
     }
@@ -1332,12 +1114,6 @@ public static unsafe partial class Virtualization
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZMemoryBalloonDevice"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static VZMemoryBalloonDevice New() =>
-            ((delegate* unmanaged<nint, nint, VZMemoryBalloonDevice>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public VZMemoryBalloonDevice Init() =>
-            ((delegate* unmanaged<nint, nint, VZMemoryBalloonDevice>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
     }
     public readonly partial struct VZNetworkDevice(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1346,12 +1122,6 @@ public static unsafe partial class Virtualization
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZNetworkDevice"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static VZNetworkDevice New() =>
-            ((delegate* unmanaged<nint, nint, VZNetworkDevice>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public VZNetworkDevice Init() =>
-            ((delegate* unmanaged<nint, nint, VZNetworkDevice>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_Attachment { internal static nint Value; }
         public Virtualization.VZNetworkDeviceAttachment Attachment() =>
             ((delegate* unmanaged<nint, nint, Virtualization.VZNetworkDeviceAttachment>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Attachment.Value, Native.Library, "attachment"u8));
@@ -1366,12 +1136,6 @@ public static unsafe partial class Virtualization
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZSocketDevice"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static VZSocketDevice New() =>
-            ((delegate* unmanaged<nint, nint, VZSocketDevice>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public VZSocketDevice Init() =>
-            ((delegate* unmanaged<nint, nint, VZSocketDevice>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
     }
     public readonly partial struct VZUSBController(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1380,12 +1144,6 @@ public static unsafe partial class Virtualization
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZUSBController"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static VZUSBController New() =>
-            ((delegate* unmanaged<nint, nint, VZUSBController>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public VZUSBController Init() =>
-            ((delegate* unmanaged<nint, nint, VZUSBController>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_AttachDeviceCompletionHandler { internal static nint Value; }
         public void AttachDeviceCompletionHandler(Virtualization.VZUSBDeviceProtocol arg_device, nint arg_completionHandler) =>
             ((delegate* unmanaged<nint, nint, Virtualization.VZUSBDeviceProtocol, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AttachDeviceCompletionHandler.Value, Native.Library, "attachDevice:completionHandler:"u8), arg_device, arg_completionHandler);
@@ -1424,12 +1182,6 @@ public static unsafe partial class Virtualization
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZMacOSRestoreImage"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static VZMacOSRestoreImage New() =>
-            ((delegate* unmanaged<nint, nint, VZMacOSRestoreImage>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public VZMacOSRestoreImage Init() =>
-            ((delegate* unmanaged<nint, nint, VZMacOSRestoreImage>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_LoadFileURLCompletionHandler { internal static nint Value; }
         public static void LoadFileURLCompletionHandler(Foundation.NSURL arg_fileURL, nint arg_completionHandler) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSURL, nint, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LoadFileURLCompletionHandler.Value, Native.Library, "loadFileURL:completionHandler:"u8), arg_fileURL, arg_completionHandler);
@@ -1536,12 +1288,6 @@ public static unsafe partial class Virtualization
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZSharedDirectory"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static VZSharedDirectory New() =>
-            ((delegate* unmanaged<nint, nint, VZSharedDirectory>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public VZSharedDirectory Init() =>
-            ((delegate* unmanaged<nint, nint, VZSharedDirectory>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithURLReadOnly { internal static nint Value; }
         public VZSharedDirectory InitWithURLReadOnly(Foundation.NSURL arg_url, bool arg_readOnly) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSURL, bool, VZSharedDirectory>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithURLReadOnly.Value, Native.Library, "initWithURL:readOnly:"u8), arg_url, arg_readOnly);
@@ -1616,9 +1362,13 @@ public static unsafe partial class Virtualization
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "VZNetworkBlockDeviceStorageDeviceAttachmentDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_AttachmentWasConnected { internal static nint Value; }
+        public bool CanInvoke_AttachmentWasConnected() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_AttachmentWasConnected.Value, Native.Library, "attachmentWasConnected:"u8)));
         public void AttachmentWasConnected(Virtualization.VZNetworkBlockDeviceStorageDeviceAttachment arg_attachment) =>
             ((delegate* unmanaged<nint, nint, Virtualization.VZNetworkBlockDeviceStorageDeviceAttachment, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AttachmentWasConnected.Value, Native.Library, "attachmentWasConnected:"u8), arg_attachment);
         private static class Cache_AttachmentDidEncounterError { internal static nint Value; }
+        public bool CanInvoke_AttachmentDidEncounterError() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_AttachmentDidEncounterError.Value, Native.Library, "attachment:didEncounterError:"u8)));
         public void AttachmentDidEncounterError(Virtualization.VZNetworkBlockDeviceStorageDeviceAttachment arg_attachment, Foundation.NSError arg_error) =>
             ((delegate* unmanaged<nint, nint, Virtualization.VZNetworkBlockDeviceStorageDeviceAttachment, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AttachmentDidEncounterError.Value, Native.Library, "attachment:didEncounterError:"u8), arg_attachment, arg_error);
     }
@@ -1663,12 +1413,6 @@ public static unsafe partial class Virtualization
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZStorageDevice"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static VZStorageDevice New() =>
-            ((delegate* unmanaged<nint, nint, VZStorageDevice>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public VZStorageDevice Init() =>
-            ((delegate* unmanaged<nint, nint, VZStorageDevice>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
     }
     public readonly partial struct VZUSBKeyboardConfiguration(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1743,12 +1487,6 @@ public static unsafe partial class Virtualization
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZVirtioConsolePort"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static VZVirtioConsolePort New() =>
-            ((delegate* unmanaged<nint, nint, VZVirtioConsolePort>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public VZVirtioConsolePort Init() =>
-            ((delegate* unmanaged<nint, nint, VZVirtioConsolePort>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_Name { internal static nint Value; }
         public Foundation.NSString Name() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Name.Value, Native.Library, "name"u8));
@@ -1766,12 +1504,6 @@ public static unsafe partial class Virtualization
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZVirtioConsolePortArray"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static VZVirtioConsolePortArray New() =>
-            ((delegate* unmanaged<nint, nint, VZVirtioConsolePortArray>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public VZVirtioConsolePortArray Init() =>
-            ((delegate* unmanaged<nint, nint, VZVirtioConsolePortArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_ObjectAtIndexedSubscript { internal static nint Value; }
         public Virtualization.VZVirtioConsolePort ObjectAtIndexedSubscript(nuint arg_portIndex) =>
             ((delegate* unmanaged<nint, nint, nuint, Virtualization.VZVirtioConsolePort>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ObjectAtIndexedSubscript.Value, Native.Library, "objectAtIndexedSubscript:"u8), arg_portIndex);
@@ -1786,9 +1518,13 @@ public static unsafe partial class Virtualization
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "VZVirtioConsoleDeviceDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_ConsoleDeviceDidOpenPort { internal static nint Value; }
+        public bool CanInvoke_ConsoleDeviceDidOpenPort() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ConsoleDeviceDidOpenPort.Value, Native.Library, "consoleDevice:didOpenPort:"u8)));
         public void ConsoleDeviceDidOpenPort(Virtualization.VZVirtioConsoleDevice arg_consoleDevice, Virtualization.VZVirtioConsolePort arg_consolePort) =>
             ((delegate* unmanaged<nint, nint, Virtualization.VZVirtioConsoleDevice, Virtualization.VZVirtioConsolePort, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConsoleDeviceDidOpenPort.Value, Native.Library, "consoleDevice:didOpenPort:"u8), arg_consoleDevice, arg_consolePort);
         private static class Cache_ConsoleDeviceDidClosePort { internal static nint Value; }
+        public bool CanInvoke_ConsoleDeviceDidClosePort() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ConsoleDeviceDidClosePort.Value, Native.Library, "consoleDevice:didClosePort:"u8)));
         public void ConsoleDeviceDidClosePort(Virtualization.VZVirtioConsoleDevice arg_consoleDevice, Virtualization.VZVirtioConsolePort arg_consolePort) =>
             ((delegate* unmanaged<nint, nint, Virtualization.VZVirtioConsoleDevice, Virtualization.VZVirtioConsolePort, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConsoleDeviceDidClosePort.Value, Native.Library, "consoleDevice:didClosePort:"u8), arg_consoleDevice, arg_consolePort);
     }
@@ -1799,12 +1535,6 @@ public static unsafe partial class Virtualization
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZVirtioConsoleDevice"u8);
         public Virtualization.VZConsoleDevice AsVZConsoleDevice => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static VZVirtioConsoleDevice New() =>
-            ((delegate* unmanaged<nint, nint, VZVirtioConsoleDevice>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public VZVirtioConsoleDevice Init() =>
-            ((delegate* unmanaged<nint, nint, VZVirtioConsoleDevice>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_Delegate { internal static nint Value; }
         public Virtualization.VZVirtioConsoleDeviceDelegateProtocol Delegate() =>
             ((delegate* unmanaged<nint, nint, Virtualization.VZVirtioConsoleDeviceDelegateProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8));
@@ -1846,12 +1576,6 @@ public static unsafe partial class Virtualization
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZVirtioConsolePortConfigurationArray"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static VZVirtioConsolePortConfigurationArray New() =>
-            ((delegate* unmanaged<nint, nint, VZVirtioConsolePortConfigurationArray>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public VZVirtioConsolePortConfigurationArray Init() =>
-            ((delegate* unmanaged<nint, nint, VZVirtioConsolePortConfigurationArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_ObjectAtIndexedSubscript { internal static nint Value; }
         public Virtualization.VZVirtioConsolePortConfiguration ObjectAtIndexedSubscript(nuint arg_portIndex) =>
             ((delegate* unmanaged<nint, nint, nuint, Virtualization.VZVirtioConsolePortConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ObjectAtIndexedSubscript.Value, Native.Library, "objectAtIndexedSubscript:"u8), arg_portIndex);
@@ -2021,12 +1745,6 @@ public static unsafe partial class Virtualization
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZVirtioSocketConnection"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static VZVirtioSocketConnection New() =>
-            ((delegate* unmanaged<nint, nint, VZVirtioSocketConnection>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public VZVirtioSocketConnection Init() =>
-            ((delegate* unmanaged<nint, nint, VZVirtioSocketConnection>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_Close { internal static nint Value; }
         public void Close() =>
             ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Close.Value, Native.Library, "close"u8));
@@ -2047,12 +1765,6 @@ public static unsafe partial class Virtualization
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZVirtioSocketDevice"u8);
         public Virtualization.VZSocketDevice AsVZSocketDevice => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static VZVirtioSocketDevice New() =>
-            ((delegate* unmanaged<nint, nint, VZVirtioSocketDevice>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public VZVirtioSocketDevice Init() =>
-            ((delegate* unmanaged<nint, nint, VZVirtioSocketDevice>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_SetSocketListenerForPort { internal static nint Value; }
         public void SetSocketListenerForPort(Virtualization.VZVirtioSocketListener arg_listener, uint arg_port) =>
             ((delegate* unmanaged<nint, nint, Virtualization.VZVirtioSocketListener, uint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetSocketListenerForPort.Value, Native.Library, "setSocketListener:forPort:"u8), arg_listener, arg_port);
@@ -2084,6 +1796,8 @@ public static unsafe partial class Virtualization
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "VZVirtioSocketListenerDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_ListenerShouldAcceptNewConnectionFromSocketDevice { internal static nint Value; }
+        public bool CanInvoke_ListenerShouldAcceptNewConnectionFromSocketDevice() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ListenerShouldAcceptNewConnectionFromSocketDevice.Value, Native.Library, "listener:shouldAcceptNewConnection:fromSocketDevice:"u8)));
         public bool ListenerShouldAcceptNewConnectionFromSocketDevice(Virtualization.VZVirtioSocketListener arg_listener, Virtualization.VZVirtioSocketConnection arg_connection, Virtualization.VZVirtioSocketDevice arg_socketDevice) =>
             ((delegate* unmanaged<nint, nint, Virtualization.VZVirtioSocketListener, Virtualization.VZVirtioSocketConnection, Virtualization.VZVirtioSocketDevice, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ListenerShouldAcceptNewConnectionFromSocketDevice.Value, Native.Library, "listener:shouldAcceptNewConnection:fromSocketDevice:"u8), arg_listener, arg_connection, arg_socketDevice);
     }
@@ -2123,12 +1837,6 @@ public static unsafe partial class Virtualization
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZVirtioSoundDeviceStreamConfiguration"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static VZVirtioSoundDeviceStreamConfiguration New() =>
-            ((delegate* unmanaged<nint, nint, VZVirtioSoundDeviceStreamConfiguration>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public VZVirtioSoundDeviceStreamConfiguration Init() =>
-            ((delegate* unmanaged<nint, nint, VZVirtioSoundDeviceStreamConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
     }
     public readonly partial struct VZVirtioSoundDeviceInputStreamConfiguration(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -2171,12 +1879,6 @@ public static unsafe partial class Virtualization
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VZVirtioTraditionalMemoryBalloonDevice"u8);
         public Virtualization.VZMemoryBalloonDevice AsVZMemoryBalloonDevice => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static VZVirtioTraditionalMemoryBalloonDevice New() =>
-            ((delegate* unmanaged<nint, nint, VZVirtioTraditionalMemoryBalloonDevice>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public VZVirtioTraditionalMemoryBalloonDevice Init() =>
-            ((delegate* unmanaged<nint, nint, VZVirtioTraditionalMemoryBalloonDevice>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_TargetVirtualMachineMemorySize { internal static nint Value; }
         public ulong TargetVirtualMachineMemorySize() =>
             ((delegate* unmanaged<nint, nint, ulong>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TargetVirtualMachineMemorySize.Value, Native.Library, "targetVirtualMachineMemorySize"u8));

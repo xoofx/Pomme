@@ -13,18 +13,28 @@ public static unsafe partial class NotificationCenter
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NCWidgetProviding"u8);
         public Foundation.NSExtensionRequestHandlingProtocol AsNSExtensionRequestHandlingProtocol => new(Handle);
         private static class Cache_WidgetPerformUpdateWithCompletionHandler { internal static nint Value; }
+        public bool CanInvoke_WidgetPerformUpdateWithCompletionHandler() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WidgetPerformUpdateWithCompletionHandler.Value, Native.Library, "widgetPerformUpdateWithCompletionHandler:"u8)));
         public void WidgetPerformUpdateWithCompletionHandler(nint arg_completionHandler) =>
             ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WidgetPerformUpdateWithCompletionHandler.Value, Native.Library, "widgetPerformUpdateWithCompletionHandler:"u8), arg_completionHandler);
         private static class Cache_WidgetMarginInsetsForProposedMarginInsets { internal static nint Value; }
+        public bool CanInvoke_WidgetMarginInsetsForProposedMarginInsets() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WidgetMarginInsetsForProposedMarginInsets.Value, Native.Library, "widgetMarginInsetsForProposedMarginInsets:"u8)));
         public Foundation.NSEdgeInsets WidgetMarginInsetsForProposedMarginInsets(Foundation.NSEdgeInsets arg_defaultMarginInset) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSEdgeInsets, Foundation.NSEdgeInsets>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WidgetMarginInsetsForProposedMarginInsets.Value, Native.Library, "widgetMarginInsetsForProposedMarginInsets:"u8), arg_defaultMarginInset);
         private static class Cache_WidgetDidBeginEditing { internal static nint Value; }
+        public bool CanInvoke_WidgetDidBeginEditing() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WidgetDidBeginEditing.Value, Native.Library, "widgetDidBeginEditing"u8)));
         public void WidgetDidBeginEditing() =>
             ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WidgetDidBeginEditing.Value, Native.Library, "widgetDidBeginEditing"u8));
         private static class Cache_WidgetDidEndEditing { internal static nint Value; }
+        public bool CanInvoke_WidgetDidEndEditing() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WidgetDidEndEditing.Value, Native.Library, "widgetDidEndEditing"u8)));
         public void WidgetDidEndEditing() =>
             ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WidgetDidEndEditing.Value, Native.Library, "widgetDidEndEditing"u8));
         private static class Cache_WidgetAllowsEditing { internal static nint Value; }
+        public bool CanInvoke_WidgetAllowsEditing() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WidgetAllowsEditing.Value, Native.Library, "widgetAllowsEditing"u8)));
         public bool WidgetAllowsEditing() =>
             ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WidgetAllowsEditing.Value, Native.Library, "widgetAllowsEditing"u8));
     }
@@ -105,18 +115,28 @@ public static unsafe partial class NotificationCenter
         public AppKit.NSViewController WidgetListViewControllerForRow(NotificationCenter.NCWidgetListViewController arg_list, nuint arg_row) =>
             ((delegate* unmanaged<nint, nint, NotificationCenter.NCWidgetListViewController, nuint, AppKit.NSViewController>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WidgetListViewControllerForRow.Value, Native.Library, "widgetList:viewControllerForRow:"u8), arg_list, arg_row);
         private static class Cache_WidgetListPerformAddAction { internal static nint Value; }
+        public bool CanInvoke_WidgetListPerformAddAction() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WidgetListPerformAddAction.Value, Native.Library, "widgetListPerformAddAction:"u8)));
         public void WidgetListPerformAddAction(NotificationCenter.NCWidgetListViewController arg_list) =>
             ((delegate* unmanaged<nint, nint, NotificationCenter.NCWidgetListViewController, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WidgetListPerformAddAction.Value, Native.Library, "widgetListPerformAddAction:"u8), arg_list);
         private static class Cache_WidgetListShouldReorderRow { internal static nint Value; }
+        public bool CanInvoke_WidgetListShouldReorderRow() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WidgetListShouldReorderRow.Value, Native.Library, "widgetList:shouldReorderRow:"u8)));
         public bool WidgetListShouldReorderRow(NotificationCenter.NCWidgetListViewController arg_list, nuint arg_row) =>
             ((delegate* unmanaged<nint, nint, NotificationCenter.NCWidgetListViewController, nuint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WidgetListShouldReorderRow.Value, Native.Library, "widgetList:shouldReorderRow:"u8), arg_list, arg_row);
         private static class Cache_WidgetListDidReorderRowToRow { internal static nint Value; }
+        public bool CanInvoke_WidgetListDidReorderRowToRow() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WidgetListDidReorderRowToRow.Value, Native.Library, "widgetList:didReorderRow:toRow:"u8)));
         public void WidgetListDidReorderRowToRow(NotificationCenter.NCWidgetListViewController arg_list, nuint arg_row, nuint arg_newIndex) =>
             ((delegate* unmanaged<nint, nint, NotificationCenter.NCWidgetListViewController, nuint, nuint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WidgetListDidReorderRowToRow.Value, Native.Library, "widgetList:didReorderRow:toRow:"u8), arg_list, arg_row, arg_newIndex);
         private static class Cache_WidgetListShouldRemoveRow { internal static nint Value; }
+        public bool CanInvoke_WidgetListShouldRemoveRow() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WidgetListShouldRemoveRow.Value, Native.Library, "widgetList:shouldRemoveRow:"u8)));
         public bool WidgetListShouldRemoveRow(NotificationCenter.NCWidgetListViewController arg_list, nuint arg_row) =>
             ((delegate* unmanaged<nint, nint, NotificationCenter.NCWidgetListViewController, nuint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WidgetListShouldRemoveRow.Value, Native.Library, "widgetList:shouldRemoveRow:"u8), arg_list, arg_row);
         private static class Cache_WidgetListDidRemoveRow { internal static nint Value; }
+        public bool CanInvoke_WidgetListDidRemoveRow() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WidgetListDidRemoveRow.Value, Native.Library, "widgetList:didRemoveRow:"u8)));
         public void WidgetListDidRemoveRow(NotificationCenter.NCWidgetListViewController arg_list, nuint arg_row) =>
             ((delegate* unmanaged<nint, nint, NotificationCenter.NCWidgetListViewController, nuint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WidgetListDidRemoveRow.Value, Native.Library, "widgetList:didRemoveRow:"u8), arg_list, arg_row);
     }

@@ -48,93 +48,133 @@ public static unsafe partial class FileProvider
         public Foundation.NSString Filename() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Filename.Value, Native.Library, "filename"u8));
         private static class Cache_ContentType { internal static nint Value; }
+        public bool CanInvoke_ContentType() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ContentType.Value, Native.Library, "contentType"u8)));
         public UniformTypeIdentifiers.UTType ContentType() =>
             ((delegate* unmanaged<nint, nint, UniformTypeIdentifiers.UTType>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ContentType.Value, Native.Library, "contentType"u8));
-        private static class Cache_TypeIdentifier { internal static nint Value; }
-        public Foundation.NSString TypeIdentifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TypeIdentifier.Value, Native.Library, "typeIdentifier"u8));
         private static class Cache_TypeAndCreator { internal static nint Value; }
+        public bool CanInvoke_TypeAndCreator() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_TypeAndCreator.Value, Native.Library, "typeAndCreator"u8)));
         public FileProvider.NSFileProviderTypeAndCreator TypeAndCreator() =>
             ((delegate* unmanaged<nint, nint, FileProvider.NSFileProviderTypeAndCreator>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TypeAndCreator.Value, Native.Library, "typeAndCreator"u8));
         private static class Cache_Capabilities { internal static nint Value; }
+        public bool CanInvoke_Capabilities() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_Capabilities.Value, Native.Library, "capabilities"u8)));
         public FileProvider.NSFileProviderItemCapabilities Capabilities() =>
             ((delegate* unmanaged<nint, nint, FileProvider.NSFileProviderItemCapabilities>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Capabilities.Value, Native.Library, "capabilities"u8));
         private static class Cache_FileSystemFlags { internal static nint Value; }
+        public bool CanInvoke_FileSystemFlags() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_FileSystemFlags.Value, Native.Library, "fileSystemFlags"u8)));
         public FileProvider.NSFileProviderFileSystemFlags FileSystemFlags() =>
             ((delegate* unmanaged<nint, nint, FileProvider.NSFileProviderFileSystemFlags>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FileSystemFlags.Value, Native.Library, "fileSystemFlags"u8));
         private static class Cache_DocumentSize { internal static nint Value; }
+        public bool CanInvoke_DocumentSize() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_DocumentSize.Value, Native.Library, "documentSize"u8)));
         public Foundation.NSNumber DocumentSize() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSNumber>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DocumentSize.Value, Native.Library, "documentSize"u8));
         private static class Cache_ChildItemCount { internal static nint Value; }
+        public bool CanInvoke_ChildItemCount() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ChildItemCount.Value, Native.Library, "childItemCount"u8)));
         public Foundation.NSNumber ChildItemCount() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSNumber>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ChildItemCount.Value, Native.Library, "childItemCount"u8));
         private static class Cache_CreationDate { internal static nint Value; }
+        public bool CanInvoke_CreationDate() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_CreationDate.Value, Native.Library, "creationDate"u8)));
         public Foundation.NSDate CreationDate() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CreationDate.Value, Native.Library, "creationDate"u8));
         private static class Cache_ContentModificationDate { internal static nint Value; }
+        public bool CanInvoke_ContentModificationDate() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ContentModificationDate.Value, Native.Library, "contentModificationDate"u8)));
         public Foundation.NSDate ContentModificationDate() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ContentModificationDate.Value, Native.Library, "contentModificationDate"u8));
         private static class Cache_ExtendedAttributes { internal static nint Value; }
+        public bool CanInvoke_ExtendedAttributes() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ExtendedAttributes.Value, Native.Library, "extendedAttributes"u8)));
         public Foundation.NSDictionary ExtendedAttributes() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ExtendedAttributes.Value, Native.Library, "extendedAttributes"u8));
         private static class Cache_LastUsedDate { internal static nint Value; }
+        public bool CanInvoke_LastUsedDate() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_LastUsedDate.Value, Native.Library, "lastUsedDate"u8)));
         public Foundation.NSDate LastUsedDate() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LastUsedDate.Value, Native.Library, "lastUsedDate"u8));
         private static class Cache_TagData { internal static nint Value; }
+        public bool CanInvoke_TagData() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_TagData.Value, Native.Library, "tagData"u8)));
         public Foundation.NSData TagData() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TagData.Value, Native.Library, "tagData"u8));
-        private static class Cache_FavoriteRank { internal static nint Value; }
-        public Foundation.NSNumber FavoriteRank() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSNumber>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FavoriteRank.Value, Native.Library, "favoriteRank"u8));
-        private static class Cache_IsTrashed { internal static nint Value; }
-        public bool IsTrashed() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsTrashed.Value, Native.Library, "isTrashed"u8));
         private static class Cache_IsUploaded { internal static nint Value; }
+        public bool CanInvoke_IsUploaded() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_IsUploaded.Value, Native.Library, "isUploaded"u8)));
         public bool IsUploaded() =>
             ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsUploaded.Value, Native.Library, "isUploaded"u8));
         private static class Cache_IsUploading { internal static nint Value; }
+        public bool CanInvoke_IsUploading() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_IsUploading.Value, Native.Library, "isUploading"u8)));
         public bool IsUploading() =>
             ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsUploading.Value, Native.Library, "isUploading"u8));
         private static class Cache_UploadingError { internal static nint Value; }
+        public bool CanInvoke_UploadingError() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_UploadingError.Value, Native.Library, "uploadingError"u8)));
         public Foundation.NSError UploadingError() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSError>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UploadingError.Value, Native.Library, "uploadingError"u8));
         private static class Cache_IsDownloaded { internal static nint Value; }
+        public bool CanInvoke_IsDownloaded() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_IsDownloaded.Value, Native.Library, "isDownloaded"u8)));
         public bool IsDownloaded() =>
             ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsDownloaded.Value, Native.Library, "isDownloaded"u8));
         private static class Cache_IsDownloading { internal static nint Value; }
+        public bool CanInvoke_IsDownloading() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_IsDownloading.Value, Native.Library, "isDownloading"u8)));
         public bool IsDownloading() =>
             ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsDownloading.Value, Native.Library, "isDownloading"u8));
         private static class Cache_DownloadingError { internal static nint Value; }
+        public bool CanInvoke_DownloadingError() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_DownloadingError.Value, Native.Library, "downloadingError"u8)));
         public Foundation.NSError DownloadingError() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSError>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DownloadingError.Value, Native.Library, "downloadingError"u8));
         private static class Cache_IsMostRecentVersionDownloaded { internal static nint Value; }
+        public bool CanInvoke_IsMostRecentVersionDownloaded() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_IsMostRecentVersionDownloaded.Value, Native.Library, "isMostRecentVersionDownloaded"u8)));
         public bool IsMostRecentVersionDownloaded() =>
             ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsMostRecentVersionDownloaded.Value, Native.Library, "isMostRecentVersionDownloaded"u8));
         private static class Cache_IsShared { internal static nint Value; }
+        public bool CanInvoke_IsShared() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_IsShared.Value, Native.Library, "isShared"u8)));
         public bool IsShared() =>
             ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsShared.Value, Native.Library, "isShared"u8));
         private static class Cache_IsSharedByCurrentUser { internal static nint Value; }
+        public bool CanInvoke_IsSharedByCurrentUser() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_IsSharedByCurrentUser.Value, Native.Library, "isSharedByCurrentUser"u8)));
         public bool IsSharedByCurrentUser() =>
             ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsSharedByCurrentUser.Value, Native.Library, "isSharedByCurrentUser"u8));
         private static class Cache_OwnerNameComponents { internal static nint Value; }
+        public bool CanInvoke_OwnerNameComponents() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_OwnerNameComponents.Value, Native.Library, "ownerNameComponents"u8)));
         public Foundation.NSPersonNameComponents OwnerNameComponents() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSPersonNameComponents>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_OwnerNameComponents.Value, Native.Library, "ownerNameComponents"u8));
         private static class Cache_MostRecentEditorNameComponents { internal static nint Value; }
+        public bool CanInvoke_MostRecentEditorNameComponents() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_MostRecentEditorNameComponents.Value, Native.Library, "mostRecentEditorNameComponents"u8)));
         public Foundation.NSPersonNameComponents MostRecentEditorNameComponents() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSPersonNameComponents>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MostRecentEditorNameComponents.Value, Native.Library, "mostRecentEditorNameComponents"u8));
-        private static class Cache_VersionIdentifier { internal static nint Value; }
-        public Foundation.NSData VersionIdentifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_VersionIdentifier.Value, Native.Library, "versionIdentifier"u8));
         private static class Cache_ItemVersion { internal static nint Value; }
+        public bool CanInvoke_ItemVersion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ItemVersion.Value, Native.Library, "itemVersion"u8)));
         public FileProvider.NSFileProviderItemVersion ItemVersion() =>
             ((delegate* unmanaged<nint, nint, FileProvider.NSFileProviderItemVersion>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ItemVersion.Value, Native.Library, "itemVersion"u8));
         private static class Cache_SymlinkTargetPath { internal static nint Value; }
+        public bool CanInvoke_SymlinkTargetPath() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SymlinkTargetPath.Value, Native.Library, "symlinkTargetPath"u8)));
         public Foundation.NSString SymlinkTargetPath() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SymlinkTargetPath.Value, Native.Library, "symlinkTargetPath"u8));
         private static class Cache_UserInfo { internal static nint Value; }
+        public bool CanInvoke_UserInfo() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_UserInfo.Value, Native.Library, "userInfo"u8)));
         public Foundation.NSDictionary UserInfo() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UserInfo.Value, Native.Library, "userInfo"u8));
         private static class Cache_ContentPolicy { internal static nint Value; }
+        public bool CanInvoke_ContentPolicy() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ContentPolicy.Value, Native.Library, "contentPolicy"u8)));
         public FileProvider.NSFileProviderContentPolicy ContentPolicy() =>
             ((delegate* unmanaged<nint, nint, FileProvider.NSFileProviderContentPolicy>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ContentPolicy.Value, Native.Library, "contentPolicy"u8));
     }
@@ -145,9 +185,6 @@ public static unsafe partial class FileProvider
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSFileProviderExtension"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_ItemForIdentifierError { internal static nint Value; }
-        public FileProvider.NSFileProviderItemProtocol ItemForIdentifierError(Foundation.NSString arg_identifier, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSError*, FileProvider.NSFileProviderItemProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ItemForIdentifierError.Value, Native.Library, "itemForIdentifier:error:"u8), arg_identifier, arg_error);
         private static class Cache_URLForItemWithPersistentIdentifier { internal static nint Value; }
         public Foundation.NSURL URLForItemWithPersistentIdentifier(Foundation.NSString arg_identifier) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSURL>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_URLForItemWithPersistentIdentifier.Value, Native.Library, "URLForItemWithPersistentIdentifier:"u8), arg_identifier);
@@ -166,18 +203,6 @@ public static unsafe partial class FileProvider
         private static class Cache_ItemChangedAtURL { internal static nint Value; }
         public void ItemChangedAtURL(Foundation.NSURL arg_url) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSURL, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ItemChangedAtURL.Value, Native.Library, "itemChangedAtURL:"u8), arg_url);
-        private static class Cache_WritePlaceholderAtURLWithMetadataError { internal static nint Value; }
-        public static bool WritePlaceholderAtURLWithMetadataError(Foundation.NSURL arg_placeholderURL, Foundation.NSDictionary arg_metadata, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, Foundation.NSDictionary, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_WritePlaceholderAtURLWithMetadataError.Value, Native.Library, "writePlaceholderAtURL:withMetadata:error:"u8), arg_placeholderURL, arg_metadata, arg_error);
-        private static class Cache_PlaceholderURLForURL { internal static nint Value; }
-        public static Foundation.NSURL PlaceholderURLForURL(Foundation.NSURL arg_url) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, Foundation.NSURL>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PlaceholderURLForURL.Value, Native.Library, "placeholderURLForURL:"u8), arg_url);
-        private static class Cache_ProviderIdentifier { internal static nint Value; }
-        public Foundation.NSString ProviderIdentifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ProviderIdentifier.Value, Native.Library, "providerIdentifier"u8));
-        private static class Cache_DocumentStorageURL { internal static nint Value; }
-        public Foundation.NSURL DocumentStorageURL() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DocumentStorageURL.Value, Native.Library, "documentStorageURL"u8));
         private static class Cache_Domain { internal static nint Value; }
         public FileProvider.NSFileProviderDomain Domain() =>
             ((delegate* unmanaged<nint, nint, FileProvider.NSFileProviderDomain>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Domain.Value, Native.Library, "domain"u8));
@@ -214,12 +239,6 @@ public static unsafe partial class FileProvider
         private static class Cache_SetFavoriteRankForItemIdentifierCompletionHandler { internal static nint Value; }
         public void SetFavoriteRankForItemIdentifierCompletionHandler(Foundation.NSNumber arg_favoriteRank, Foundation.NSString arg_itemIdentifier, nint arg_completionHandler) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSNumber, Foundation.NSString, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetFavoriteRankForItemIdentifierCompletionHandler.Value, Native.Library, "setFavoriteRank:forItemIdentifier:completionHandler:"u8), arg_favoriteRank, arg_itemIdentifier, arg_completionHandler);
-        private static class Cache_SupportedServiceSourcesForItemIdentifierError { internal static nint Value; }
-        public Foundation.NSArray SupportedServiceSourcesForItemIdentifierError(Foundation.NSString arg_itemIdentifier, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSError*, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SupportedServiceSourcesForItemIdentifierError.Value, Native.Library, "supportedServiceSourcesForItemIdentifier:error:"u8), arg_itemIdentifier, arg_error);
-        private static class Cache_FetchThumbnailsForItemIdentifiersRequestedSizePerThumbnailCompletionHandlerCompletionHandler { internal static nint Value; }
-        public Foundation.NSProgress FetchThumbnailsForItemIdentifiersRequestedSizePerThumbnailCompletionHandlerCompletionHandler(Foundation.NSArray arg_itemIdentifiers, CoreFoundation.CGSize arg_size, nint arg_perThumbnailCompletionHandler, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, CoreFoundation.CGSize, nint, nint, Foundation.NSProgress>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FetchThumbnailsForItemIdentifiersRequestedSizePerThumbnailCompletionHandlerCompletionHandler.Value, Native.Library, "fetchThumbnailsForItemIdentifiers:requestedSize:perThumbnailCompletionHandler:completionHandler:"u8), arg_itemIdentifiers, arg_size, arg_perThumbnailCompletionHandler, arg_completionHandler);
     }
     public readonly partial struct NSFileProviderDomainVersion(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -243,9 +262,6 @@ public static unsafe partial class FileProvider
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSFileProviderDomain"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_InitWithIdentifierDisplayNamePathRelativeToDocumentStorage { internal static nint Value; }
-        public NSFileProviderDomain InitWithIdentifierDisplayNamePathRelativeToDocumentStorage(Foundation.NSString arg_identifier, Foundation.NSString arg_displayName, Foundation.NSString arg_pathRelativeToDocumentStorage) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSString, Foundation.NSString, NSFileProviderDomain>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithIdentifierDisplayNamePathRelativeToDocumentStorage.Value, Native.Library, "initWithIdentifier:displayName:pathRelativeToDocumentStorage:"u8), arg_identifier, arg_displayName, arg_pathRelativeToDocumentStorage);
         private static class Cache_InitWithIdentifierDisplayName { internal static nint Value; }
         public NSFileProviderDomain InitWithIdentifierDisplayName(Foundation.NSString arg_identifier, Foundation.NSString arg_displayName) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSString, NSFileProviderDomain>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithIdentifierDisplayName.Value, Native.Library, "initWithIdentifier:displayName:"u8), arg_identifier, arg_displayName);
@@ -258,9 +274,6 @@ public static unsafe partial class FileProvider
         private static class Cache_DisplayName { internal static nint Value; }
         public Foundation.NSString DisplayName() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DisplayName.Value, Native.Library, "displayName"u8));
-        private static class Cache_PathRelativeToDocumentStorage { internal static nint Value; }
-        public Foundation.NSString PathRelativeToDocumentStorage() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PathRelativeToDocumentStorage.Value, Native.Library, "pathRelativeToDocumentStorage"u8));
         private static class Cache_IsDisconnected { internal static nint Value; }
         public bool IsDisconnected() =>
             ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsDisconnected.Value, Native.Library, "isDisconnected"u8));
@@ -332,6 +345,8 @@ public static unsafe partial class FileProvider
         public void FinishEnumeratingWithError(Foundation.NSError arg_error) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FinishEnumeratingWithError.Value, Native.Library, "finishEnumeratingWithError:"u8), arg_error);
         private static class Cache_SuggestedPageSize { internal static nint Value; }
+        public bool CanInvoke_SuggestedPageSize() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SuggestedPageSize.Value, Native.Library, "suggestedPageSize"u8)));
         public nint SuggestedPageSize() =>
             ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SuggestedPageSize.Value, Native.Library, "suggestedPageSize"u8));
     }
@@ -354,6 +369,8 @@ public static unsafe partial class FileProvider
         public void FinishEnumeratingWithError(Foundation.NSError arg_error) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FinishEnumeratingWithError.Value, Native.Library, "finishEnumeratingWithError:"u8), arg_error);
         private static class Cache_SuggestedBatchSize { internal static nint Value; }
+        public bool CanInvoke_SuggestedBatchSize() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SuggestedBatchSize.Value, Native.Library, "suggestedBatchSize"u8)));
         public nint SuggestedBatchSize() =>
             ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SuggestedBatchSize.Value, Native.Library, "suggestedBatchSize"u8));
     }
@@ -370,9 +387,13 @@ public static unsafe partial class FileProvider
         public void EnumerateItemsForObserverStartingAtPage(FileProvider.NSFileProviderEnumerationObserverProtocol arg_observer, Foundation.NSData arg_page) =>
             ((delegate* unmanaged<nint, nint, FileProvider.NSFileProviderEnumerationObserverProtocol, Foundation.NSData, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EnumerateItemsForObserverStartingAtPage.Value, Native.Library, "enumerateItemsForObserver:startingAtPage:"u8), arg_observer, arg_page);
         private static class Cache_EnumerateChangesForObserverFromSyncAnchor { internal static nint Value; }
+        public bool CanInvoke_EnumerateChangesForObserverFromSyncAnchor() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_EnumerateChangesForObserverFromSyncAnchor.Value, Native.Library, "enumerateChangesForObserver:fromSyncAnchor:"u8)));
         public void EnumerateChangesForObserverFromSyncAnchor(FileProvider.NSFileProviderChangeObserverProtocol arg_observer, Foundation.NSData arg_syncAnchor) =>
             ((delegate* unmanaged<nint, nint, FileProvider.NSFileProviderChangeObserverProtocol, Foundation.NSData, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EnumerateChangesForObserverFromSyncAnchor.Value, Native.Library, "enumerateChangesForObserver:fromSyncAnchor:"u8), arg_observer, arg_syncAnchor);
         private static class Cache_CurrentSyncAnchorWithCompletionHandler { internal static nint Value; }
+        public bool CanInvoke_CurrentSyncAnchorWithCompletionHandler() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_CurrentSyncAnchorWithCompletionHandler.Value, Native.Library, "currentSyncAnchorWithCompletionHandler:"u8)));
         public void CurrentSyncAnchorWithCompletionHandler(nint arg_completionHandler) =>
             ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CurrentSyncAnchorWithCompletionHandler.Value, Native.Library, "currentSyncAnchorWithCompletionHandler:"u8), arg_completionHandler);
     }
@@ -383,9 +404,6 @@ public static unsafe partial class FileProvider
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "NSFileProviderManager"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public NSFileProviderManager Init() =>
-            ((delegate* unmanaged<nint, nint, NSFileProviderManager>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_ManagerForDomain { internal static nint Value; }
         public static NSFileProviderManager ManagerForDomain(FileProvider.NSFileProviderDomain arg_domain) =>
             ((delegate* unmanaged<nint, nint, FileProvider.NSFileProviderDomain, NSFileProviderManager>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ManagerForDomain.Value, Native.Library, "managerForDomain:"u8), arg_domain);
@@ -404,12 +422,6 @@ public static unsafe partial class FileProvider
         private static class Cache_TemporaryDirectoryURLWithError { internal static nint Value; }
         public Foundation.NSURL TemporaryDirectoryURLWithError(Foundation.NSError* arg_error) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSError*, Foundation.NSURL>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TemporaryDirectoryURLWithError.Value, Native.Library, "temporaryDirectoryURLWithError:"u8), arg_error);
-        private static class Cache_WritePlaceholderAtURLWithMetadataError { internal static nint Value; }
-        public static bool WritePlaceholderAtURLWithMetadataError(Foundation.NSURL arg_placeholderURL, FileProvider.NSFileProviderItemProtocol arg_metadata, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, FileProvider.NSFileProviderItemProtocol, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_WritePlaceholderAtURLWithMetadataError.Value, Native.Library, "writePlaceholderAtURL:withMetadata:error:"u8), arg_placeholderURL, arg_metadata, arg_error);
-        private static class Cache_PlaceholderURLForURL { internal static nint Value; }
-        public static Foundation.NSURL PlaceholderURLForURL(Foundation.NSURL arg_url) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, Foundation.NSURL>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PlaceholderURLForURL.Value, Native.Library, "placeholderURLForURL:"u8), arg_url);
         private static class Cache_AddDomainCompletionHandler { internal static nint Value; }
         public static void AddDomainCompletionHandler(FileProvider.NSFileProviderDomain arg_domain, nint arg_completionHandler) =>
             ((delegate* unmanaged<nint, nint, FileProvider.NSFileProviderDomain, nint, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AddDomainCompletionHandler.Value, Native.Library, "addDomain:completionHandler:"u8), arg_domain, arg_completionHandler);
@@ -431,15 +443,6 @@ public static unsafe partial class FileProvider
         private static class Cache_GlobalProgressForKind { internal static nint Value; }
         public Foundation.NSProgress GlobalProgressForKind(Foundation.NSString arg_kind) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSProgress>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GlobalProgressForKind.Value, Native.Library, "globalProgressForKind:"u8), arg_kind);
-        private static class Cache_DefaultManager { internal static nint Value; }
-        public static FileProvider.NSFileProviderManager DefaultManager() =>
-            ((delegate* unmanaged<nint, nint, FileProvider.NSFileProviderManager>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DefaultManager.Value, Native.Library, "defaultManager"u8));
-        private static class Cache_ProviderIdentifier { internal static nint Value; }
-        public Foundation.NSString ProviderIdentifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ProviderIdentifier.Value, Native.Library, "providerIdentifier"u8));
-        private static class Cache_DocumentStorageURL { internal static nint Value; }
-        public Foundation.NSURL DocumentStorageURL() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DocumentStorageURL.Value, Native.Library, "documentStorageURL"u8));
         private static class Cache_EnumeratorForMaterializedItems { internal static nint Value; }
         public FileProvider.NSFileProviderEnumeratorProtocol EnumeratorForMaterializedItems() =>
             ((delegate* unmanaged<nint, nint, FileProvider.NSFileProviderEnumeratorProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EnumeratorForMaterializedItems.Value, Native.Library, "enumeratorForMaterializedItems"u8));
@@ -526,6 +529,8 @@ public static unsafe partial class FileProvider
         public Foundation.NSString ServiceName() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ServiceName.Value, Native.Library, "serviceName"u8));
         private static class Cache_IsRestricted { internal static nint Value; }
+        public bool CanInvoke_IsRestricted() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_IsRestricted.Value, Native.Library, "isRestricted"u8)));
         public bool IsRestricted() =>
             ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsRestricted.Value, Native.Library, "isRestricted"u8));
     }
@@ -598,12 +603,18 @@ public static unsafe partial class FileProvider
         public Foundation.NSProgress DeleteItemWithIdentifierBaseVersionOptionsRequestCompletionHandler(Foundation.NSString arg_identifier, FileProvider.NSFileProviderItemVersion arg_version, FileProvider.NSFileProviderDeleteItemOptions arg_options, FileProvider.NSFileProviderRequest arg_request, nint arg_completionHandler) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, FileProvider.NSFileProviderItemVersion, FileProvider.NSFileProviderDeleteItemOptions, FileProvider.NSFileProviderRequest, nint, Foundation.NSProgress>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DeleteItemWithIdentifierBaseVersionOptionsRequestCompletionHandler.Value, Native.Library, "deleteItemWithIdentifier:baseVersion:options:request:completionHandler:"u8), arg_identifier, arg_version, arg_options, arg_request, arg_completionHandler);
         private static class Cache_ImportDidFinishWithCompletionHandler { internal static nint Value; }
+        public bool CanInvoke_ImportDidFinishWithCompletionHandler() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ImportDidFinishWithCompletionHandler.Value, Native.Library, "importDidFinishWithCompletionHandler:"u8)));
         public void ImportDidFinishWithCompletionHandler(nint arg_completionHandler) =>
             ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ImportDidFinishWithCompletionHandler.Value, Native.Library, "importDidFinishWithCompletionHandler:"u8), arg_completionHandler);
         private static class Cache_MaterializedItemsDidChangeWithCompletionHandler { internal static nint Value; }
+        public bool CanInvoke_MaterializedItemsDidChangeWithCompletionHandler() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_MaterializedItemsDidChangeWithCompletionHandler.Value, Native.Library, "materializedItemsDidChangeWithCompletionHandler:"u8)));
         public void MaterializedItemsDidChangeWithCompletionHandler(nint arg_completionHandler) =>
             ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MaterializedItemsDidChangeWithCompletionHandler.Value, Native.Library, "materializedItemsDidChangeWithCompletionHandler:"u8), arg_completionHandler);
         private static class Cache_PendingItemsDidChangeWithCompletionHandler { internal static nint Value; }
+        public bool CanInvoke_PendingItemsDidChangeWithCompletionHandler() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PendingItemsDidChangeWithCompletionHandler.Value, Native.Library, "pendingItemsDidChangeWithCompletionHandler:"u8)));
         public void PendingItemsDidChangeWithCompletionHandler(nint arg_completionHandler) =>
             ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PendingItemsDidChangeWithCompletionHandler.Value, Native.Library, "pendingItemsDidChangeWithCompletionHandler:"u8), arg_completionHandler);
     }
@@ -1168,8 +1179,6 @@ public static unsafe partial class FileProvider
     public static Foundation.NSData NSFileProviderInitialPageSortedByName => *(Foundation.NSData*)ObjCRuntime.Export(ref Cache_NSFileProviderInitialPageSortedByName.Value, Native.Library, "NSFileProviderInitialPageSortedByName");
     private static class Cache_NSFileProviderErrorDomain { internal static nint Value; }
     public static Foundation.NSString NSFileProviderErrorDomain => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_NSFileProviderErrorDomain.Value, Native.Library, "NSFileProviderErrorDomain");
-    private static class Cache_NSFileProviderErrorCollidingItemKey { internal static nint Value; }
-    public static Foundation.NSString NSFileProviderErrorCollidingItemKey => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_NSFileProviderErrorCollidingItemKey.Value, Native.Library, "NSFileProviderErrorCollidingItemKey");
     private static class Cache_NSFileProviderErrorItemKey { internal static nint Value; }
     public static Foundation.NSString NSFileProviderErrorItemKey => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_NSFileProviderErrorItemKey.Value, Native.Library, "NSFileProviderErrorItemKey");
     private static class Cache_NSFileProviderErrorNonExistentItemIdentifierKey { internal static nint Value; }

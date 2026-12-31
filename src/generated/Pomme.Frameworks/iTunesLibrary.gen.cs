@@ -336,9 +336,6 @@ public static unsafe partial class iTunesLibrary
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "ITLibrary"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public ITLibrary Init() =>
-            ((delegate* unmanaged<nint, nint, ITLibrary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_LibraryWithAPIVersionError { internal static nint Value; }
         public static ITLibrary LibraryWithAPIVersionError(Foundation.NSString arg_requestedAPIVersion, Foundation.NSError* arg_error) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSError*, ITLibrary>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LibraryWithAPIVersionError.Value, Native.Library, "libraryWithAPIVersion:error:"u8), arg_requestedAPIVersion, arg_error);

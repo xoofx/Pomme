@@ -275,33 +275,53 @@ public static unsafe partial class CoreWLAN
         public static implicit operator ObjCRuntime.ObjCObject(CWEventDelegateProtocol value) => new(value.Handle);
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "CWEventDelegate"u8);
         private static class Cache_ClientConnectionInterrupted { internal static nint Value; }
+        public bool CanInvoke_ClientConnectionInterrupted() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ClientConnectionInterrupted.Value, Native.Library, "clientConnectionInterrupted"u8)));
         public void ClientConnectionInterrupted() =>
             ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ClientConnectionInterrupted.Value, Native.Library, "clientConnectionInterrupted"u8));
         private static class Cache_ClientConnectionInvalidated { internal static nint Value; }
+        public bool CanInvoke_ClientConnectionInvalidated() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ClientConnectionInvalidated.Value, Native.Library, "clientConnectionInvalidated"u8)));
         public void ClientConnectionInvalidated() =>
             ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ClientConnectionInvalidated.Value, Native.Library, "clientConnectionInvalidated"u8));
         private static class Cache_PowerStateDidChangeForWiFiInterfaceWithName { internal static nint Value; }
+        public bool CanInvoke_PowerStateDidChangeForWiFiInterfaceWithName() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PowerStateDidChangeForWiFiInterfaceWithName.Value, Native.Library, "powerStateDidChangeForWiFiInterfaceWithName:"u8)));
         public void PowerStateDidChangeForWiFiInterfaceWithName(Foundation.NSString arg_interfaceName) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PowerStateDidChangeForWiFiInterfaceWithName.Value, Native.Library, "powerStateDidChangeForWiFiInterfaceWithName:"u8), arg_interfaceName);
         private static class Cache_SsidDidChangeForWiFiInterfaceWithName { internal static nint Value; }
+        public bool CanInvoke_SsidDidChangeForWiFiInterfaceWithName() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SsidDidChangeForWiFiInterfaceWithName.Value, Native.Library, "ssidDidChangeForWiFiInterfaceWithName:"u8)));
         public void SsidDidChangeForWiFiInterfaceWithName(Foundation.NSString arg_interfaceName) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SsidDidChangeForWiFiInterfaceWithName.Value, Native.Library, "ssidDidChangeForWiFiInterfaceWithName:"u8), arg_interfaceName);
         private static class Cache_BssidDidChangeForWiFiInterfaceWithName { internal static nint Value; }
+        public bool CanInvoke_BssidDidChangeForWiFiInterfaceWithName() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_BssidDidChangeForWiFiInterfaceWithName.Value, Native.Library, "bssidDidChangeForWiFiInterfaceWithName:"u8)));
         public void BssidDidChangeForWiFiInterfaceWithName(Foundation.NSString arg_interfaceName) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BssidDidChangeForWiFiInterfaceWithName.Value, Native.Library, "bssidDidChangeForWiFiInterfaceWithName:"u8), arg_interfaceName);
         private static class Cache_CountryCodeDidChangeForWiFiInterfaceWithName { internal static nint Value; }
+        public bool CanInvoke_CountryCodeDidChangeForWiFiInterfaceWithName() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_CountryCodeDidChangeForWiFiInterfaceWithName.Value, Native.Library, "countryCodeDidChangeForWiFiInterfaceWithName:"u8)));
         public void CountryCodeDidChangeForWiFiInterfaceWithName(Foundation.NSString arg_interfaceName) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CountryCodeDidChangeForWiFiInterfaceWithName.Value, Native.Library, "countryCodeDidChangeForWiFiInterfaceWithName:"u8), arg_interfaceName);
         private static class Cache_LinkDidChangeForWiFiInterfaceWithName { internal static nint Value; }
+        public bool CanInvoke_LinkDidChangeForWiFiInterfaceWithName() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_LinkDidChangeForWiFiInterfaceWithName.Value, Native.Library, "linkDidChangeForWiFiInterfaceWithName:"u8)));
         public void LinkDidChangeForWiFiInterfaceWithName(Foundation.NSString arg_interfaceName) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LinkDidChangeForWiFiInterfaceWithName.Value, Native.Library, "linkDidChangeForWiFiInterfaceWithName:"u8), arg_interfaceName);
         private static class Cache_LinkQualityDidChangeForWiFiInterfaceWithNameRssiTransmitRate { internal static nint Value; }
+        public bool CanInvoke_LinkQualityDidChangeForWiFiInterfaceWithNameRssiTransmitRate() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_LinkQualityDidChangeForWiFiInterfaceWithNameRssiTransmitRate.Value, Native.Library, "linkQualityDidChangeForWiFiInterfaceWithName:rssi:transmitRate:"u8)));
         public void LinkQualityDidChangeForWiFiInterfaceWithNameRssiTransmitRate(Foundation.NSString arg_interfaceName, nint arg_rssi, double arg_transmitRate) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LinkQualityDidChangeForWiFiInterfaceWithNameRssiTransmitRate.Value, Native.Library, "linkQualityDidChangeForWiFiInterfaceWithName:rssi:transmitRate:"u8), arg_interfaceName, arg_rssi, arg_transmitRate);
         private static class Cache_ModeDidChangeForWiFiInterfaceWithName { internal static nint Value; }
+        public bool CanInvoke_ModeDidChangeForWiFiInterfaceWithName() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ModeDidChangeForWiFiInterfaceWithName.Value, Native.Library, "modeDidChangeForWiFiInterfaceWithName:"u8)));
         public void ModeDidChangeForWiFiInterfaceWithName(Foundation.NSString arg_interfaceName) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ModeDidChangeForWiFiInterfaceWithName.Value, Native.Library, "modeDidChangeForWiFiInterfaceWithName:"u8), arg_interfaceName);
         private static class Cache_ScanCacheUpdatedForWiFiInterfaceWithName { internal static nint Value; }
+        public bool CanInvoke_ScanCacheUpdatedForWiFiInterfaceWithName() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ScanCacheUpdatedForWiFiInterfaceWithName.Value, Native.Library, "scanCacheUpdatedForWiFiInterfaceWithName:"u8)));
         public void ScanCacheUpdatedForWiFiInterfaceWithName(Foundation.NSString arg_interfaceName) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ScanCacheUpdatedForWiFiInterfaceWithName.Value, Native.Library, "scanCacheUpdatedForWiFiInterfaceWithName:"u8), arg_interfaceName);
     }

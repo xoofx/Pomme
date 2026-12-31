@@ -129,12 +129,6 @@ public static unsafe partial class PassKit
         private static class Cache_Date { internal static nint Value; }
         public Foundation.NSDate Date() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Date.Value, Native.Library, "date"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static PKPassRelevantDate New() =>
-            ((delegate* unmanaged<nint, nint, PKPassRelevantDate>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public PKPassRelevantDate Init() =>
-            ((delegate* unmanaged<nint, nint, PKPassRelevantDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
     }
     public readonly partial struct PKPassLibrary(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -325,12 +319,6 @@ public static unsafe partial class PassKit
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PKStoredValuePassBalance"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public PKStoredValuePassBalance Init() =>
-            ((delegate* unmanaged<nint, nint, PKStoredValuePassBalance>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static PKStoredValuePassBalance New() =>
-            ((delegate* unmanaged<nint, nint, PKStoredValuePassBalance>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_IsEqualToBalance { internal static nint Value; }
         public bool IsEqualToBalance(PassKit.PKStoredValuePassBalance arg_balance) =>
             ((delegate* unmanaged<nint, nint, PassKit.PKStoredValuePassBalance, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsEqualToBalance.Value, Native.Library, "isEqualToBalance:"u8), arg_balance);
@@ -495,9 +483,6 @@ public static unsafe partial class PassKit
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public PKDateComponentsRange Init() =>
-            ((delegate* unmanaged<nint, nint, PKDateComponentsRange>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithStartDateComponentsEndDateComponents { internal static nint Value; }
         public PKDateComponentsRange InitWithStartDateComponentsEndDateComponents(Foundation.NSDateComponents arg_startDateComponents, Foundation.NSDateComponents arg_endDateComponents) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSDateComponents, Foundation.NSDateComponents, PKDateComponentsRange>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithStartDateComponentsEndDateComponents.Value, Native.Library, "initWithStartDateComponents:endDateComponents:"u8), arg_startDateComponents, arg_endDateComponents);
@@ -541,9 +526,6 @@ public static unsafe partial class PassKit
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PKAutomaticReloadPaymentRequest"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public PKAutomaticReloadPaymentRequest Init() =>
-            ((delegate* unmanaged<nint, nint, PKAutomaticReloadPaymentRequest>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithPaymentDescriptionAutomaticReloadBillingManagementURL { internal static nint Value; }
         public PKAutomaticReloadPaymentRequest InitWithPaymentDescriptionAutomaticReloadBillingManagementURL(Foundation.NSString arg_paymentDescription, PassKit.PKAutomaticReloadPaymentSummaryItem arg_automaticReloadBilling, Foundation.NSURL arg_managementURL) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, PassKit.PKAutomaticReloadPaymentSummaryItem, Foundation.NSURL, PKAutomaticReloadPaymentRequest>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithPaymentDescriptionAutomaticReloadBillingManagementURL.Value, Native.Library, "initWithPaymentDescription:automaticReloadBilling:managementURL:"u8), arg_paymentDescription, arg_automaticReloadBilling, arg_managementURL);
@@ -599,9 +581,6 @@ public static unsafe partial class PassKit
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PKRecurringPaymentRequest"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public PKRecurringPaymentRequest Init() =>
-            ((delegate* unmanaged<nint, nint, PKRecurringPaymentRequest>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithPaymentDescriptionRegularBillingManagementURL { internal static nint Value; }
         public PKRecurringPaymentRequest InitWithPaymentDescriptionRegularBillingManagementURL(Foundation.NSString arg_paymentDescription, PassKit.PKRecurringPaymentSummaryItem arg_regularBilling, Foundation.NSURL arg_managementURL) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, PassKit.PKRecurringPaymentSummaryItem, Foundation.NSURL, PKRecurringPaymentRequest>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithPaymentDescriptionRegularBillingManagementURL.Value, Native.Library, "initWithPaymentDescription:regularBilling:managementURL:"u8), arg_paymentDescription, arg_regularBilling, arg_managementURL);
@@ -649,9 +628,6 @@ public static unsafe partial class PassKit
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PKDeferredPaymentRequest"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public PKDeferredPaymentRequest Init() =>
-            ((delegate* unmanaged<nint, nint, PKDeferredPaymentRequest>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithPaymentDescriptionDeferredBillingManagementURL { internal static nint Value; }
         public PKDeferredPaymentRequest InitWithPaymentDescriptionDeferredBillingManagementURL(Foundation.NSString arg_paymentDescription, PassKit.PKDeferredPaymentSummaryItem arg_deferredBilling, Foundation.NSURL arg_managementURL) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, PassKit.PKDeferredPaymentSummaryItem, Foundation.NSURL, PKDeferredPaymentRequest>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithPaymentDescriptionDeferredBillingManagementURL.Value, Native.Library, "initWithPaymentDescription:deferredBilling:managementURL:"u8), arg_paymentDescription, arg_deferredBilling, arg_managementURL);
@@ -896,9 +872,6 @@ public static unsafe partial class PassKit
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PKPaymentTokenContext"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public PKPaymentTokenContext Init() =>
-            ((delegate* unmanaged<nint, nint, PKPaymentTokenContext>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithMerchantIdentifierExternalIdentifierMerchantNameMerchantDomainAmount { internal static nint Value; }
         public PKPaymentTokenContext InitWithMerchantIdentifierExternalIdentifierMerchantNameMerchantDomainAmount(Foundation.NSString arg_merchantIdentifier, Foundation.NSString arg_externalIdentifier, Foundation.NSString arg_merchantName, Foundation.NSString arg_merchantDomain, Foundation.NSDecimalNumber arg_amount) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSString, Foundation.NSString, Foundation.NSString, Foundation.NSDecimalNumber, PKPaymentTokenContext>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithMerchantIdentifierExternalIdentifierMerchantNameMerchantDomainAmount.Value, Native.Library, "initWithMerchantIdentifier:externalIdentifier:merchantName:merchantDomain:amount:"u8), arg_merchantIdentifier, arg_externalIdentifier, arg_merchantName, arg_merchantDomain, arg_amount);
@@ -969,12 +942,6 @@ public static unsafe partial class PassKit
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PKPaymentOrderDetails"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static PKPaymentOrderDetails New() =>
-            ((delegate* unmanaged<nint, nint, PKPaymentOrderDetails>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public PKPaymentOrderDetails Init() =>
-            ((delegate* unmanaged<nint, nint, PKPaymentOrderDetails>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithOrderTypeIdentifierOrderIdentifierWebServiceURLAuthenticationToken { internal static nint Value; }
         public PKPaymentOrderDetails InitWithOrderTypeIdentifierOrderIdentifierWebServiceURLAuthenticationToken(Foundation.NSString arg_orderTypeIdentifier, Foundation.NSString arg_orderIdentifier, Foundation.NSURL arg_webServiceURL, Foundation.NSString arg_authenticationToken) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSString, Foundation.NSURL, Foundation.NSString, PKPaymentOrderDetails>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithOrderTypeIdentifierOrderIdentifierWebServiceURLAuthenticationToken.Value, Native.Library, "initWithOrderTypeIdentifier:orderIdentifier:webServiceURL:authenticationToken:"u8), arg_orderTypeIdentifier, arg_orderIdentifier, arg_webServiceURL, arg_authenticationToken);
@@ -1234,36 +1201,58 @@ public static unsafe partial class PassKit
         public void PaymentAuthorizationViewControllerDidFinish(PassKit.PKPaymentAuthorizationViewController arg_controller) =>
             ((delegate* unmanaged<nint, nint, PassKit.PKPaymentAuthorizationViewController, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PaymentAuthorizationViewControllerDidFinish.Value, Native.Library, "paymentAuthorizationViewControllerDidFinish:"u8), arg_controller);
         private static class Cache_PaymentAuthorizationViewControllerDidAuthorizePaymentHandler { internal static nint Value; }
+        public bool CanInvoke_PaymentAuthorizationViewControllerDidAuthorizePaymentHandler() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PaymentAuthorizationViewControllerDidAuthorizePaymentHandler.Value, Native.Library, "paymentAuthorizationViewController:didAuthorizePayment:handler:"u8)));
         public void PaymentAuthorizationViewControllerDidAuthorizePaymentHandler(PassKit.PKPaymentAuthorizationViewController arg_controller, PassKit.PKPayment arg_payment, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, PassKit.PKPaymentAuthorizationViewController, PassKit.PKPayment, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PaymentAuthorizationViewControllerDidAuthorizePaymentHandler.Value, Native.Library, "paymentAuthorizationViewController:didAuthorizePayment:handler:"u8), arg_controller, arg_payment, arg_completion);
         private static class Cache_PaymentAuthorizationViewControllerWillAuthorizePayment { internal static nint Value; }
+        public bool CanInvoke_PaymentAuthorizationViewControllerWillAuthorizePayment() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PaymentAuthorizationViewControllerWillAuthorizePayment.Value, Native.Library, "paymentAuthorizationViewControllerWillAuthorizePayment:"u8)));
         public void PaymentAuthorizationViewControllerWillAuthorizePayment(PassKit.PKPaymentAuthorizationViewController arg_controller) =>
             ((delegate* unmanaged<nint, nint, PassKit.PKPaymentAuthorizationViewController, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PaymentAuthorizationViewControllerWillAuthorizePayment.Value, Native.Library, "paymentAuthorizationViewControllerWillAuthorizePayment:"u8), arg_controller);
         private static class Cache_PaymentAuthorizationViewControllerDidRequestMerchantSessionUpdate { internal static nint Value; }
+        public bool CanInvoke_PaymentAuthorizationViewControllerDidRequestMerchantSessionUpdate() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PaymentAuthorizationViewControllerDidRequestMerchantSessionUpdate.Value, Native.Library, "paymentAuthorizationViewController:didRequestMerchantSessionUpdate:"u8)));
         public void PaymentAuthorizationViewControllerDidRequestMerchantSessionUpdate(PassKit.PKPaymentAuthorizationViewController arg_controller, nint arg_handler) =>
             ((delegate* unmanaged<nint, nint, PassKit.PKPaymentAuthorizationViewController, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PaymentAuthorizationViewControllerDidRequestMerchantSessionUpdate.Value, Native.Library, "paymentAuthorizationViewController:didRequestMerchantSessionUpdate:"u8), arg_controller, arg_handler);
         private static class Cache_PaymentAuthorizationViewControllerDidChangeCouponCodeHandler { internal static nint Value; }
+        public bool CanInvoke_PaymentAuthorizationViewControllerDidChangeCouponCodeHandler() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PaymentAuthorizationViewControllerDidChangeCouponCodeHandler.Value, Native.Library, "paymentAuthorizationViewController:didChangeCouponCode:handler:"u8)));
         public void PaymentAuthorizationViewControllerDidChangeCouponCodeHandler(PassKit.PKPaymentAuthorizationViewController arg_controller, Foundation.NSString arg_couponCode, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, PassKit.PKPaymentAuthorizationViewController, Foundation.NSString, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PaymentAuthorizationViewControllerDidChangeCouponCodeHandler.Value, Native.Library, "paymentAuthorizationViewController:didChangeCouponCode:handler:"u8), arg_controller, arg_couponCode, arg_completion);
         private static class Cache_PaymentAuthorizationViewControllerDidSelectShippingMethodHandler { internal static nint Value; }
+        public bool CanInvoke_PaymentAuthorizationViewControllerDidSelectShippingMethodHandler() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PaymentAuthorizationViewControllerDidSelectShippingMethodHandler.Value, Native.Library, "paymentAuthorizationViewController:didSelectShippingMethod:handler:"u8)));
         public void PaymentAuthorizationViewControllerDidSelectShippingMethodHandler(PassKit.PKPaymentAuthorizationViewController arg_controller, PassKit.PKShippingMethod arg_shippingMethod, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, PassKit.PKPaymentAuthorizationViewController, PassKit.PKShippingMethod, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PaymentAuthorizationViewControllerDidSelectShippingMethodHandler.Value, Native.Library, "paymentAuthorizationViewController:didSelectShippingMethod:handler:"u8), arg_controller, arg_shippingMethod, arg_completion);
         private static class Cache_PaymentAuthorizationViewControllerDidSelectShippingContactHandler { internal static nint Value; }
+        public bool CanInvoke_PaymentAuthorizationViewControllerDidSelectShippingContactHandler() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PaymentAuthorizationViewControllerDidSelectShippingContactHandler.Value, Native.Library, "paymentAuthorizationViewController:didSelectShippingContact:handler:"u8)));
         public void PaymentAuthorizationViewControllerDidSelectShippingContactHandler(PassKit.PKPaymentAuthorizationViewController arg_controller, PassKit.PKContact arg_contact, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, PassKit.PKPaymentAuthorizationViewController, PassKit.PKContact, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PaymentAuthorizationViewControllerDidSelectShippingContactHandler.Value, Native.Library, "paymentAuthorizationViewController:didSelectShippingContact:handler:"u8), arg_controller, arg_contact, arg_completion);
         private static class Cache_PaymentAuthorizationViewControllerDidSelectPaymentMethodHandler { internal static nint Value; }
+        public bool CanInvoke_PaymentAuthorizationViewControllerDidSelectPaymentMethodHandler() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PaymentAuthorizationViewControllerDidSelectPaymentMethodHandler.Value, Native.Library, "paymentAuthorizationViewController:didSelectPaymentMethod:handler:"u8)));
         public void PaymentAuthorizationViewControllerDidSelectPaymentMethodHandler(PassKit.PKPaymentAuthorizationViewController arg_controller, PassKit.PKPaymentMethod arg_paymentMethod, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, PassKit.PKPaymentAuthorizationViewController, PassKit.PKPaymentMethod, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PaymentAuthorizationViewControllerDidSelectPaymentMethodHandler.Value, Native.Library, "paymentAuthorizationViewController:didSelectPaymentMethod:handler:"u8), arg_controller, arg_paymentMethod, arg_completion);
         private static class Cache_PaymentAuthorizationViewControllerDidAuthorizePaymentCompletion { internal static nint Value; }
+        public bool CanInvoke_PaymentAuthorizationViewControllerDidAuthorizePaymentCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PaymentAuthorizationViewControllerDidAuthorizePaymentCompletion.Value, Native.Library, "paymentAuthorizationViewController:didAuthorizePayment:completion:"u8)));
         public void PaymentAuthorizationViewControllerDidAuthorizePaymentCompletion(PassKit.PKPaymentAuthorizationViewController arg_controller, PassKit.PKPayment arg_payment, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, PassKit.PKPaymentAuthorizationViewController, PassKit.PKPayment, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PaymentAuthorizationViewControllerDidAuthorizePaymentCompletion.Value, Native.Library, "paymentAuthorizationViewController:didAuthorizePayment:completion:"u8), arg_controller, arg_payment, arg_completion);
         private static class Cache_PaymentAuthorizationViewControllerDidSelectShippingMethodCompletion { internal static nint Value; }
+        public bool CanInvoke_PaymentAuthorizationViewControllerDidSelectShippingMethodCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PaymentAuthorizationViewControllerDidSelectShippingMethodCompletion.Value, Native.Library, "paymentAuthorizationViewController:didSelectShippingMethod:completion:"u8)));
         public void PaymentAuthorizationViewControllerDidSelectShippingMethodCompletion(PassKit.PKPaymentAuthorizationViewController arg_controller, PassKit.PKShippingMethod arg_shippingMethod, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, PassKit.PKPaymentAuthorizationViewController, PassKit.PKShippingMethod, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PaymentAuthorizationViewControllerDidSelectShippingMethodCompletion.Value, Native.Library, "paymentAuthorizationViewController:didSelectShippingMethod:completion:"u8), arg_controller, arg_shippingMethod, arg_completion);
         private static class Cache_PaymentAuthorizationViewControllerDidSelectShippingContactCompletion { internal static nint Value; }
+        public bool CanInvoke_PaymentAuthorizationViewControllerDidSelectShippingContactCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PaymentAuthorizationViewControllerDidSelectShippingContactCompletion.Value, Native.Library, "paymentAuthorizationViewController:didSelectShippingContact:completion:"u8)));
         public void PaymentAuthorizationViewControllerDidSelectShippingContactCompletion(PassKit.PKPaymentAuthorizationViewController arg_controller, PassKit.PKContact arg_contact, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, PassKit.PKPaymentAuthorizationViewController, PassKit.PKContact, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PaymentAuthorizationViewControllerDidSelectShippingContactCompletion.Value, Native.Library, "paymentAuthorizationViewController:didSelectShippingContact:completion:"u8), arg_controller, arg_contact, arg_completion);
         private static class Cache_PaymentAuthorizationViewControllerDidSelectPaymentMethodCompletion { internal static nint Value; }
+        public bool CanInvoke_PaymentAuthorizationViewControllerDidSelectPaymentMethodCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PaymentAuthorizationViewControllerDidSelectPaymentMethodCompletion.Value, Native.Library, "paymentAuthorizationViewController:didSelectPaymentMethod:completion:"u8)));
         public void PaymentAuthorizationViewControllerDidSelectPaymentMethodCompletion(PassKit.PKPaymentAuthorizationViewController arg_controller, PassKit.PKPaymentMethod arg_paymentMethod, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, PassKit.PKPaymentAuthorizationViewController, PassKit.PKPaymentMethod, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PaymentAuthorizationViewControllerDidSelectPaymentMethodCompletion.Value, Native.Library, "paymentAuthorizationViewController:didSelectPaymentMethod:completion:"u8), arg_controller, arg_paymentMethod, arg_completion);
     }
@@ -1398,36 +1387,58 @@ public static unsafe partial class PassKit
         public void PaymentAuthorizationControllerDidFinish(PassKit.PKPaymentAuthorizationController arg_controller) =>
             ((delegate* unmanaged<nint, nint, PassKit.PKPaymentAuthorizationController, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PaymentAuthorizationControllerDidFinish.Value, Native.Library, "paymentAuthorizationControllerDidFinish:"u8), arg_controller);
         private static class Cache_PaymentAuthorizationControllerDidAuthorizePaymentHandler { internal static nint Value; }
+        public bool CanInvoke_PaymentAuthorizationControllerDidAuthorizePaymentHandler() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PaymentAuthorizationControllerDidAuthorizePaymentHandler.Value, Native.Library, "paymentAuthorizationController:didAuthorizePayment:handler:"u8)));
         public void PaymentAuthorizationControllerDidAuthorizePaymentHandler(PassKit.PKPaymentAuthorizationController arg_controller, PassKit.PKPayment arg_payment, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, PassKit.PKPaymentAuthorizationController, PassKit.PKPayment, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PaymentAuthorizationControllerDidAuthorizePaymentHandler.Value, Native.Library, "paymentAuthorizationController:didAuthorizePayment:handler:"u8), arg_controller, arg_payment, arg_completion);
         private static class Cache_PaymentAuthorizationControllerDidAuthorizePaymentCompletion { internal static nint Value; }
+        public bool CanInvoke_PaymentAuthorizationControllerDidAuthorizePaymentCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PaymentAuthorizationControllerDidAuthorizePaymentCompletion.Value, Native.Library, "paymentAuthorizationController:didAuthorizePayment:completion:"u8)));
         public void PaymentAuthorizationControllerDidAuthorizePaymentCompletion(PassKit.PKPaymentAuthorizationController arg_controller, PassKit.PKPayment arg_payment, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, PassKit.PKPaymentAuthorizationController, PassKit.PKPayment, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PaymentAuthorizationControllerDidAuthorizePaymentCompletion.Value, Native.Library, "paymentAuthorizationController:didAuthorizePayment:completion:"u8), arg_controller, arg_payment, arg_completion);
         private static class Cache_PaymentAuthorizationControllerWillAuthorizePayment { internal static nint Value; }
+        public bool CanInvoke_PaymentAuthorizationControllerWillAuthorizePayment() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PaymentAuthorizationControllerWillAuthorizePayment.Value, Native.Library, "paymentAuthorizationControllerWillAuthorizePayment:"u8)));
         public void PaymentAuthorizationControllerWillAuthorizePayment(PassKit.PKPaymentAuthorizationController arg_controller) =>
             ((delegate* unmanaged<nint, nint, PassKit.PKPaymentAuthorizationController, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PaymentAuthorizationControllerWillAuthorizePayment.Value, Native.Library, "paymentAuthorizationControllerWillAuthorizePayment:"u8), arg_controller);
         private static class Cache_PaymentAuthorizationControllerDidRequestMerchantSessionUpdate { internal static nint Value; }
+        public bool CanInvoke_PaymentAuthorizationControllerDidRequestMerchantSessionUpdate() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PaymentAuthorizationControllerDidRequestMerchantSessionUpdate.Value, Native.Library, "paymentAuthorizationController:didRequestMerchantSessionUpdate:"u8)));
         public void PaymentAuthorizationControllerDidRequestMerchantSessionUpdate(PassKit.PKPaymentAuthorizationController arg_controller, nint arg_handler) =>
             ((delegate* unmanaged<nint, nint, PassKit.PKPaymentAuthorizationController, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PaymentAuthorizationControllerDidRequestMerchantSessionUpdate.Value, Native.Library, "paymentAuthorizationController:didRequestMerchantSessionUpdate:"u8), arg_controller, arg_handler);
         private static class Cache_PaymentAuthorizationControllerDidChangeCouponCodeHandler { internal static nint Value; }
+        public bool CanInvoke_PaymentAuthorizationControllerDidChangeCouponCodeHandler() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PaymentAuthorizationControllerDidChangeCouponCodeHandler.Value, Native.Library, "paymentAuthorizationController:didChangeCouponCode:handler:"u8)));
         public void PaymentAuthorizationControllerDidChangeCouponCodeHandler(PassKit.PKPaymentAuthorizationController arg_controller, Foundation.NSString arg_couponCode, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, PassKit.PKPaymentAuthorizationController, Foundation.NSString, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PaymentAuthorizationControllerDidChangeCouponCodeHandler.Value, Native.Library, "paymentAuthorizationController:didChangeCouponCode:handler:"u8), arg_controller, arg_couponCode, arg_completion);
         private static class Cache_PaymentAuthorizationControllerDidSelectShippingMethodHandler { internal static nint Value; }
+        public bool CanInvoke_PaymentAuthorizationControllerDidSelectShippingMethodHandler() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PaymentAuthorizationControllerDidSelectShippingMethodHandler.Value, Native.Library, "paymentAuthorizationController:didSelectShippingMethod:handler:"u8)));
         public void PaymentAuthorizationControllerDidSelectShippingMethodHandler(PassKit.PKPaymentAuthorizationController arg_controller, PassKit.PKShippingMethod arg_shippingMethod, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, PassKit.PKPaymentAuthorizationController, PassKit.PKShippingMethod, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PaymentAuthorizationControllerDidSelectShippingMethodHandler.Value, Native.Library, "paymentAuthorizationController:didSelectShippingMethod:handler:"u8), arg_controller, arg_shippingMethod, arg_completion);
         private static class Cache_PaymentAuthorizationControllerDidSelectShippingContactHandler { internal static nint Value; }
+        public bool CanInvoke_PaymentAuthorizationControllerDidSelectShippingContactHandler() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PaymentAuthorizationControllerDidSelectShippingContactHandler.Value, Native.Library, "paymentAuthorizationController:didSelectShippingContact:handler:"u8)));
         public void PaymentAuthorizationControllerDidSelectShippingContactHandler(PassKit.PKPaymentAuthorizationController arg_controller, PassKit.PKContact arg_contact, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, PassKit.PKPaymentAuthorizationController, PassKit.PKContact, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PaymentAuthorizationControllerDidSelectShippingContactHandler.Value, Native.Library, "paymentAuthorizationController:didSelectShippingContact:handler:"u8), arg_controller, arg_contact, arg_completion);
         private static class Cache_PaymentAuthorizationControllerDidSelectPaymentMethodHandler { internal static nint Value; }
+        public bool CanInvoke_PaymentAuthorizationControllerDidSelectPaymentMethodHandler() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PaymentAuthorizationControllerDidSelectPaymentMethodHandler.Value, Native.Library, "paymentAuthorizationController:didSelectPaymentMethod:handler:"u8)));
         public void PaymentAuthorizationControllerDidSelectPaymentMethodHandler(PassKit.PKPaymentAuthorizationController arg_controller, PassKit.PKPaymentMethod arg_paymentMethod, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, PassKit.PKPaymentAuthorizationController, PassKit.PKPaymentMethod, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PaymentAuthorizationControllerDidSelectPaymentMethodHandler.Value, Native.Library, "paymentAuthorizationController:didSelectPaymentMethod:handler:"u8), arg_controller, arg_paymentMethod, arg_completion);
         private static class Cache_PaymentAuthorizationControllerDidSelectShippingMethodCompletion { internal static nint Value; }
+        public bool CanInvoke_PaymentAuthorizationControllerDidSelectShippingMethodCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PaymentAuthorizationControllerDidSelectShippingMethodCompletion.Value, Native.Library, "paymentAuthorizationController:didSelectShippingMethod:completion:"u8)));
         public void PaymentAuthorizationControllerDidSelectShippingMethodCompletion(PassKit.PKPaymentAuthorizationController arg_controller, PassKit.PKShippingMethod arg_shippingMethod, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, PassKit.PKPaymentAuthorizationController, PassKit.PKShippingMethod, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PaymentAuthorizationControllerDidSelectShippingMethodCompletion.Value, Native.Library, "paymentAuthorizationController:didSelectShippingMethod:completion:"u8), arg_controller, arg_shippingMethod, arg_completion);
         private static class Cache_PaymentAuthorizationControllerDidSelectShippingContactCompletion { internal static nint Value; }
+        public bool CanInvoke_PaymentAuthorizationControllerDidSelectShippingContactCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PaymentAuthorizationControllerDidSelectShippingContactCompletion.Value, Native.Library, "paymentAuthorizationController:didSelectShippingContact:completion:"u8)));
         public void PaymentAuthorizationControllerDidSelectShippingContactCompletion(PassKit.PKPaymentAuthorizationController arg_controller, PassKit.PKContact arg_contact, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, PassKit.PKPaymentAuthorizationController, PassKit.PKContact, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PaymentAuthorizationControllerDidSelectShippingContactCompletion.Value, Native.Library, "paymentAuthorizationController:didSelectShippingContact:completion:"u8), arg_controller, arg_contact, arg_completion);
         private static class Cache_PaymentAuthorizationControllerDidSelectPaymentMethodCompletion { internal static nint Value; }
+        public bool CanInvoke_PaymentAuthorizationControllerDidSelectPaymentMethodCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PaymentAuthorizationControllerDidSelectPaymentMethodCompletion.Value, Native.Library, "paymentAuthorizationController:didSelectPaymentMethod:completion:"u8)));
         public void PaymentAuthorizationControllerDidSelectPaymentMethodCompletion(PassKit.PKPaymentAuthorizationController arg_controller, PassKit.PKPaymentMethod arg_paymentMethod, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, PassKit.PKPaymentAuthorizationController, PassKit.PKPaymentMethod, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PaymentAuthorizationControllerDidSelectPaymentMethodCompletion.Value, Native.Library, "paymentAuthorizationController:didSelectPaymentMethod:completion:"u8), arg_controller, arg_paymentMethod, arg_completion);
         private static class Cache_PresentationWindowForPaymentAuthorizationController { internal static nint Value; }
@@ -1491,12 +1502,6 @@ public static unsafe partial class PassKit
         private static class Cache_InitWithPaymentButtonTypePaymentButtonStyle { internal static nint Value; }
         public PKPaymentButton InitWithPaymentButtonTypePaymentButtonStyle(PassKit.PKPaymentButtonType arg_type, PassKit.PKPaymentButtonStyle arg_style) =>
             ((delegate* unmanaged<nint, nint, PassKit.PKPaymentButtonType, PassKit.PKPaymentButtonStyle, PKPaymentButton>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithPaymentButtonTypePaymentButtonStyle.Value, Native.Library, "initWithPaymentButtonType:paymentButtonStyle:"u8), arg_type, arg_style);
-        private static class Cache_ButtonWithTypeStyleDisableCardArt { internal static nint Value; }
-        public static PKPaymentButton ButtonWithTypeStyleDisableCardArt(PassKit.PKPaymentButtonType arg_buttonType, PassKit.PKPaymentButtonStyle arg_buttonStyle, bool arg_disableCardArt) =>
-            ((delegate* unmanaged<nint, nint, PassKit.PKPaymentButtonType, PassKit.PKPaymentButtonStyle, bool, PKPaymentButton>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ButtonWithTypeStyleDisableCardArt.Value, Native.Library, "buttonWithType:style:disableCardArt:"u8), arg_buttonType, arg_buttonStyle, arg_disableCardArt);
-        private static class Cache_InitWithPaymentButtonTypePaymentButtonStyleDisableCardArt { internal static nint Value; }
-        public PKPaymentButton InitWithPaymentButtonTypePaymentButtonStyleDisableCardArt(PassKit.PKPaymentButtonType arg_type, PassKit.PKPaymentButtonStyle arg_style, bool arg_disableCardArt) =>
-            ((delegate* unmanaged<nint, nint, PassKit.PKPaymentButtonType, PassKit.PKPaymentButtonStyle, bool, PKPaymentButton>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithPaymentButtonTypePaymentButtonStyleDisableCardArt.Value, Native.Library, "initWithPaymentButtonType:paymentButtonStyle:disableCardArt:"u8), arg_type, arg_style, arg_disableCardArt);
         private static class Cache_CornerRadius { internal static nint Value; }
         public double CornerRadius() =>
             ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CornerRadius.Value, Native.Library, "cornerRadius"u8));
@@ -1762,12 +1767,6 @@ public static unsafe partial class PassKit
         private static class Cache_PreviewWithPassThumbnailLocalizedDescription { internal static nint Value; }
         public static PKAddPassMetadataPreview PreviewWithPassThumbnailLocalizedDescription(void* arg_passThumbnail, Foundation.NSString arg_description) =>
             ((delegate* unmanaged<nint, nint, void*, Foundation.NSString, PKAddPassMetadataPreview>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PreviewWithPassThumbnailLocalizedDescription.Value, Native.Library, "previewWithPassThumbnail:localizedDescription:"u8), arg_passThumbnail, arg_description);
-        private static class Cache_Init { internal static nint Value; }
-        public PKAddPassMetadataPreview Init() =>
-            ((delegate* unmanaged<nint, nint, PKAddPassMetadataPreview>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static PKAddPassMetadataPreview New() =>
-            ((delegate* unmanaged<nint, nint, PKAddPassMetadataPreview>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_PassThumbnailImage { internal static nint Value; }
         public void* PassThumbnailImage() =>
             ((delegate* unmanaged<nint, nint, void*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PassThumbnailImage.Value, Native.Library, "passThumbnailImage"u8));
@@ -1782,12 +1781,6 @@ public static unsafe partial class PassKit
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PKAddSecureElementPassConfiguration"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public PKAddSecureElementPassConfiguration Init() =>
-            ((delegate* unmanaged<nint, nint, PKAddSecureElementPassConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static PKAddSecureElementPassConfiguration New() =>
-            ((delegate* unmanaged<nint, nint, PKAddSecureElementPassConfiguration>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_IssuerIdentifier { internal static nint Value; }
         public Foundation.NSString IssuerIdentifier() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IssuerIdentifier.Value, Native.Library, "issuerIdentifier"u8));
@@ -1966,12 +1959,6 @@ public static unsafe partial class PassKit
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PKIdentityDocumentMetadata"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public PKIdentityDocumentMetadata Init() =>
-            ((delegate* unmanaged<nint, nint, PKIdentityDocumentMetadata>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static PKIdentityDocumentMetadata New() =>
-            ((delegate* unmanaged<nint, nint, PKIdentityDocumentMetadata>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_CredentialIdentifier { internal static nint Value; }
         public Foundation.NSString CredentialIdentifier() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CredentialIdentifier.Value, Native.Library, "credentialIdentifier"u8));
@@ -2126,9 +2113,6 @@ public static unsafe partial class PassKit
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PKIssuerProvisioningExtensionPassEntry"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public PKIssuerProvisioningExtensionPassEntry Init() =>
-            ((delegate* unmanaged<nint, nint, PKIssuerProvisioningExtensionPassEntry>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_Identifier { internal static nint Value; }
         public Foundation.NSString Identifier() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Identifier.Value, Native.Library, "identifier"u8));
@@ -2173,12 +2157,6 @@ public static unsafe partial class PassKit
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PKVehicleConnectionSession"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public PKVehicleConnectionSession Init() =>
-            ((delegate* unmanaged<nint, nint, PKVehicleConnectionSession>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static PKVehicleConnectionSession New() =>
-            ((delegate* unmanaged<nint, nint, PKVehicleConnectionSession>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_SessionForPassDelegateCompletion { internal static nint Value; }
         public static void SessionForPassDelegateCompletion(PassKit.PKSecureElementPass arg_pass, PassKit.PKVehicleConnectionDelegateProtocol arg_delegate, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, PassKit.PKSecureElementPass, PassKit.PKVehicleConnectionDelegateProtocol, nint, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SessionForPassDelegateCompletion.Value, Native.Library, "sessionForPass:delegate:completion:"u8), arg_pass, arg_delegate, arg_completion);
@@ -2271,12 +2249,6 @@ public static unsafe partial class PassKit
         private static class Cache_AgeThresholdElementWithAge { internal static nint Value; }
         public static PKIdentityElement AgeThresholdElementWithAge(nint arg_age) =>
             ((delegate* unmanaged<nint, nint, nint, PKIdentityElement>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AgeThresholdElementWithAge.Value, Native.Library, "ageThresholdElementWithAge:"u8), arg_age);
-        private static class Cache_Init { internal static nint Value; }
-        public PKIdentityElement Init() =>
-            ((delegate* unmanaged<nint, nint, PKIdentityElement>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static PKIdentityElement New() =>
-            ((delegate* unmanaged<nint, nint, PKIdentityElement>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_GivenNameElement { internal static nint Value; }
         public static PassKit.PKIdentityElement GivenNameElement() =>
             ((delegate* unmanaged<nint, nint, PassKit.PKIdentityElement>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_GivenNameElement.Value, Native.Library, "givenNameElement"u8));
@@ -2358,12 +2330,6 @@ public static unsafe partial class PassKit
         private static class Cache_MayStoreIntentForDays { internal static nint Value; }
         public static PKIdentityIntentToStore MayStoreIntentForDays(nint arg_days) =>
             ((delegate* unmanaged<nint, nint, nint, PKIdentityIntentToStore>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_MayStoreIntentForDays.Value, Native.Library, "mayStoreIntentForDays:"u8), arg_days);
-        private static class Cache_Init { internal static nint Value; }
-        public PKIdentityIntentToStore Init() =>
-            ((delegate* unmanaged<nint, nint, PKIdentityIntentToStore>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static PKIdentityIntentToStore New() =>
-            ((delegate* unmanaged<nint, nint, PKIdentityIntentToStore>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_WillNotStoreIntent { internal static nint Value; }
         public static PassKit.PKIdentityIntentToStore WillNotStoreIntent() =>
             ((delegate* unmanaged<nint, nint, PassKit.PKIdentityIntentToStore>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_WillNotStoreIntent.Value, Native.Library, "willNotStoreIntent"u8));
@@ -2378,12 +2344,6 @@ public static unsafe partial class PassKit
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PKIdentityDocument"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public PKIdentityDocument Init() =>
-            ((delegate* unmanaged<nint, nint, PKIdentityDocument>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static PKIdentityDocument New() =>
-            ((delegate* unmanaged<nint, nint, PKIdentityDocument>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_EncryptedData { internal static nint Value; }
         public Foundation.NSData EncryptedData() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EncryptedData.Value, Native.Library, "encryptedData"u8));
@@ -2432,12 +2392,6 @@ public static unsafe partial class PassKit
         private static class Cache_InitWithDescriptors { internal static nint Value; }
         public PKIdentityAnyOfDescriptor InitWithDescriptors(Foundation.NSArray arg_descriptors) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray, PKIdentityAnyOfDescriptor>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithDescriptors.Value, Native.Library, "initWithDescriptors:"u8), arg_descriptors);
-        private static class Cache_Init { internal static nint Value; }
-        public PKIdentityAnyOfDescriptor Init() =>
-            ((delegate* unmanaged<nint, nint, PKIdentityAnyOfDescriptor>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static PKIdentityAnyOfDescriptor New() =>
-            ((delegate* unmanaged<nint, nint, PKIdentityAnyOfDescriptor>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_Descriptors { internal static nint Value; }
         public Foundation.NSArray Descriptors() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Descriptors.Value, Native.Library, "descriptors"u8));
@@ -2811,6 +2765,4 @@ public static unsafe partial class PassKit
     public static Foundation.NSString PKStoredValuePassBalanceTypeLoyaltyPoints => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_PKStoredValuePassBalanceTypeLoyaltyPoints.Value, Native.Library, "PKStoredValuePassBalanceTypeLoyaltyPoints");
     private static class Cache_PKMerchantCategoryCodeNone { internal static nint Value; }
     public static short PKMerchantCategoryCodeNone => *(short*)ObjCRuntime.Export(ref Cache_PKMerchantCategoryCodeNone.Value, Native.Library, "PKMerchantCategoryCodeNone");
-    private static class Cache_PKIdentityErrorDomain { internal static nint Value; }
-    public static Foundation.NSString PKIdentityErrorDomain => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_PKIdentityErrorDomain.Value, Native.Library, "PKIdentityErrorDomain");
 }

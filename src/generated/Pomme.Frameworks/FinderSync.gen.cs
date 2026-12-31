@@ -59,33 +59,53 @@ public static unsafe partial class FinderSync
         public static implicit operator ObjCRuntime.ObjCObject(FIFinderSyncProtocol value) => new(value.Handle);
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "FIFinderSync"u8);
         private static class Cache_MenuForMenuKind { internal static nint Value; }
+        public bool CanInvoke_MenuForMenuKind() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_MenuForMenuKind.Value, Native.Library, "menuForMenuKind:"u8)));
         public AppKit.NSMenu MenuForMenuKind(FinderSync.FIMenuKind arg_menu) =>
             ((delegate* unmanaged<nint, nint, FinderSync.FIMenuKind, AppKit.NSMenu>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MenuForMenuKind.Value, Native.Library, "menuForMenuKind:"u8), arg_menu);
         private static class Cache_BeginObservingDirectoryAtURL { internal static nint Value; }
+        public bool CanInvoke_BeginObservingDirectoryAtURL() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_BeginObservingDirectoryAtURL.Value, Native.Library, "beginObservingDirectoryAtURL:"u8)));
         public void BeginObservingDirectoryAtURL(Foundation.NSURL arg_url) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSURL, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BeginObservingDirectoryAtURL.Value, Native.Library, "beginObservingDirectoryAtURL:"u8), arg_url);
         private static class Cache_EndObservingDirectoryAtURL { internal static nint Value; }
+        public bool CanInvoke_EndObservingDirectoryAtURL() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_EndObservingDirectoryAtURL.Value, Native.Library, "endObservingDirectoryAtURL:"u8)));
         public void EndObservingDirectoryAtURL(Foundation.NSURL arg_url) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSURL, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EndObservingDirectoryAtURL.Value, Native.Library, "endObservingDirectoryAtURL:"u8), arg_url);
         private static class Cache_RequestBadgeIdentifierForURL { internal static nint Value; }
+        public bool CanInvoke_RequestBadgeIdentifierForURL() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_RequestBadgeIdentifierForURL.Value, Native.Library, "requestBadgeIdentifierForURL:"u8)));
         public void RequestBadgeIdentifierForURL(Foundation.NSURL arg_url) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSURL, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RequestBadgeIdentifierForURL.Value, Native.Library, "requestBadgeIdentifierForURL:"u8), arg_url);
         private static class Cache_SupportedServiceNamesForItemWithURL { internal static nint Value; }
+        public bool CanInvoke_SupportedServiceNamesForItemWithURL() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SupportedServiceNamesForItemWithURL.Value, Native.Library, "supportedServiceNamesForItemWithURL:"u8)));
         public Foundation.NSArray SupportedServiceNamesForItemWithURL(Foundation.NSURL arg_itemURL) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSURL, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SupportedServiceNamesForItemWithURL.Value, Native.Library, "supportedServiceNamesForItemWithURL:"u8), arg_itemURL);
         private static class Cache_MakeListenerEndpointForServiceNameItemURLAndReturnError { internal static nint Value; }
+        public bool CanInvoke_MakeListenerEndpointForServiceNameItemURLAndReturnError() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_MakeListenerEndpointForServiceNameItemURLAndReturnError.Value, Native.Library, "makeListenerEndpointForServiceName:itemURL:andReturnError:"u8)));
         public Foundation.NSXPCListenerEndpoint MakeListenerEndpointForServiceNameItemURLAndReturnError(Foundation.NSString arg_serviceName, Foundation.NSURL arg_itemURL, Foundation.NSError* arg_error) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSURL, Foundation.NSError*, Foundation.NSXPCListenerEndpoint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MakeListenerEndpointForServiceNameItemURLAndReturnError.Value, Native.Library, "makeListenerEndpointForServiceName:itemURL:andReturnError:"u8), arg_serviceName, arg_itemURL, arg_error);
         private static class Cache_ValuesForAttributesForItemWithURLCompletion { internal static nint Value; }
+        public bool CanInvoke_ValuesForAttributesForItemWithURLCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ValuesForAttributesForItemWithURLCompletion.Value, Native.Library, "valuesForAttributes:forItemWithURL:completion:"u8)));
         public void ValuesForAttributesForItemWithURLCompletion(Foundation.NSArray arg_attributes, Foundation.NSURL arg_itemURL, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray, Foundation.NSURL, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ValuesForAttributesForItemWithURLCompletion.Value, Native.Library, "valuesForAttributes:forItemWithURL:completion:"u8), arg_attributes, arg_itemURL, arg_completion);
         private static class Cache_ToolbarItemName { internal static nint Value; }
+        public bool CanInvoke_ToolbarItemName() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ToolbarItemName.Value, Native.Library, "toolbarItemName"u8)));
         public Foundation.NSString ToolbarItemName() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ToolbarItemName.Value, Native.Library, "toolbarItemName"u8));
         private static class Cache_ToolbarItemImage { internal static nint Value; }
+        public bool CanInvoke_ToolbarItemImage() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ToolbarItemImage.Value, Native.Library, "toolbarItemImage"u8)));
         public AppKit.NSImage ToolbarItemImage() =>
             ((delegate* unmanaged<nint, nint, AppKit.NSImage>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ToolbarItemImage.Value, Native.Library, "toolbarItemImage"u8));
         private static class Cache_ToolbarItemToolTip { internal static nint Value; }
+        public bool CanInvoke_ToolbarItemToolTip() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ToolbarItemToolTip.Value, Native.Library, "toolbarItemToolTip"u8)));
         public Foundation.NSString ToolbarItemToolTip() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ToolbarItemToolTip.Value, Native.Library, "toolbarItemToolTip"u8));
     }

@@ -14,9 +14,6 @@ public static unsafe partial class CoreMIDI
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MIDICIProfileState"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public MIDICIProfileState Init() =>
-            ((delegate* unmanaged<nint, nint, MIDICIProfileState>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithChannelEnabledProfilesDisabledProfiles { internal static nint Value; }
         public MIDICIProfileState InitWithChannelEnabledProfilesDisabledProfiles(byte arg_midiChannelNum, Foundation.NSArray arg_enabled, Foundation.NSArray arg_disabled) =>
             ((delegate* unmanaged<nint, nint, byte, Foundation.NSArray, Foundation.NSArray, MIDICIProfileState>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithChannelEnabledProfilesDisabledProfiles.Value, Native.Library, "initWithChannel:enabledProfiles:disabledProfiles:"u8), arg_midiChannelNum, arg_enabled, arg_disabled);
@@ -41,9 +38,6 @@ public static unsafe partial class CoreMIDI
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MIDICIProfile"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public MIDICIProfile Init() =>
-            ((delegate* unmanaged<nint, nint, MIDICIProfile>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithData { internal static nint Value; }
         public MIDICIProfile InitWithData(Foundation.NSData arg_data) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSData, MIDICIProfile>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithData.Value, Native.Library, "initWithData:"u8), arg_data);
@@ -290,9 +284,6 @@ public static unsafe partial class CoreMIDI
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MIDI2DeviceInfo"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public MIDI2DeviceInfo Init() =>
-            ((delegate* unmanaged<nint, nint, MIDI2DeviceInfo>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_Family { internal static nint Value; }
         public ushort Family() =>
             ((delegate* unmanaged<nint, nint, ushort>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Family.Value, Native.Library, "family"u8));
@@ -307,9 +298,6 @@ public static unsafe partial class CoreMIDI
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MIDIUMPEndpoint"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public MIDIUMPEndpoint Init() =>
-            ((delegate* unmanaged<nint, nint, MIDIUMPEndpoint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_Name { internal static nint Value; }
         public Foundation.NSString Name() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Name.Value, Native.Library, "name"u8));
@@ -357,9 +345,6 @@ public static unsafe partial class CoreMIDI
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MIDIUMPFunctionBlock"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public MIDIUMPFunctionBlock Init() =>
-            ((delegate* unmanaged<nint, nint, MIDIUMPFunctionBlock>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_Name { internal static nint Value; }
         public Foundation.NSString Name() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Name.Value, Native.Library, "name"u8));
@@ -401,9 +386,6 @@ public static unsafe partial class CoreMIDI
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MIDICIDevice"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public MIDICIDevice Init() =>
-            ((delegate* unmanaged<nint, nint, MIDICIDevice>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_DeviceInfo { internal static nint Value; }
         public CoreMIDI.MIDI2DeviceInfo DeviceInfo() =>
             ((delegate* unmanaged<nint, nint, CoreMIDI.MIDI2DeviceInfo>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DeviceInfo.Value, Native.Library, "deviceInfo"u8));
@@ -442,9 +424,6 @@ public static unsafe partial class CoreMIDI
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MIDIUMPCIProfile"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public MIDIUMPCIProfile Init() =>
-            ((delegate* unmanaged<nint, nint, MIDIUMPCIProfile>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_SetProfileStateEnabledChannelCountError { internal static nint Value; }
         public bool SetProfileStateEnabledChannelCountError(bool arg_isEnabled, ushort arg_enabledChannelCount, Foundation.NSError* arg_error) =>
             ((delegate* unmanaged<nint, nint, bool, ushort, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetProfileStateEnabledChannelCountError.Value, Native.Library, "setProfileState:enabledChannelCount:error:"u8), arg_isEnabled, arg_enabledChannelCount, arg_error);
@@ -520,9 +499,6 @@ public static unsafe partial class CoreMIDI
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MIDIUMPMutableFunctionBlock"u8);
         public CoreMIDI.MIDIUMPFunctionBlock AsMIDIUMPFunctionBlock => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public MIDIUMPMutableFunctionBlock Init() =>
-            ((delegate* unmanaged<nint, nint, MIDIUMPMutableFunctionBlock>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithNameDirectionFirstGroupTotalGroupsSpannedMaxSysEx8StreamsMIDI1InfoUIHintIsEnabled { internal static nint Value; }
         public MIDIUMPMutableFunctionBlock InitWithNameDirectionFirstGroupTotalGroupsSpannedMaxSysEx8StreamsMIDI1InfoUIHintIsEnabled(Foundation.NSString arg_name, CoreMIDI.MIDIUMPFunctionBlockDirection arg_direction, byte arg_firstGroup, byte arg_totalGroupsSpanned, byte arg_maxSysEx8Streams, CoreMIDI.MIDIUMPFunctionBlockMIDI1Info arg_MIDI1Info, CoreMIDI.MIDIUMPFunctionBlockUIHint arg_UIHint, bool arg_isEnabled) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, CoreMIDI.MIDIUMPFunctionBlockDirection, byte, byte, byte, CoreMIDI.MIDIUMPFunctionBlockMIDI1Info, CoreMIDI.MIDIUMPFunctionBlockUIHint, bool, MIDIUMPMutableFunctionBlock>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithNameDirectionFirstGroupTotalGroupsSpannedMaxSysEx8StreamsMIDI1InfoUIHintIsEnabled.Value, Native.Library, "initWithName:direction:firstGroup:totalGroupsSpanned:maxSysEx8Streams:MIDI1Info:UIHint:isEnabled:"u8), arg_name, arg_direction, arg_firstGroup, arg_totalGroupsSpanned, arg_maxSysEx8Streams, arg_MIDI1Info, arg_UIHint, arg_isEnabled);
@@ -561,9 +537,6 @@ public static unsafe partial class CoreMIDI
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MIDICIDeviceInfo"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public MIDICIDeviceInfo Init() =>
-            ((delegate* unmanaged<nint, nint, MIDICIDeviceInfo>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithDestinationManufacturerFamilyModelRevision { internal static nint Value; }
         public MIDICIDeviceInfo InitWithDestinationManufacturerFamilyModelRevision(uint arg_midiDestination, Foundation.NSData arg_manufacturer, Foundation.NSData arg_family, Foundation.NSData arg_modelNumber, Foundation.NSData arg_revisionLevel) =>
             ((delegate* unmanaged<nint, nint, uint, Foundation.NSData, Foundation.NSData, Foundation.NSData, Foundation.NSData, MIDICIDeviceInfo>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithDestinationManufacturerFamilyModelRevision.Value, Native.Library, "initWithDestination:manufacturer:family:model:revision:"u8), arg_midiDestination, arg_manufacturer, arg_family, arg_modelNumber, arg_revisionLevel);
@@ -591,9 +564,6 @@ public static unsafe partial class CoreMIDI
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MIDICIDiscoveredNode"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public MIDICIDiscoveredNode Init() =>
-            ((delegate* unmanaged<nint, nint, MIDICIDiscoveredNode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_Destination { internal static nint Value; }
         public uint Destination() =>
             ((delegate* unmanaged<nint, nint, uint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Destination.Value, Native.Library, "destination"u8));
@@ -617,9 +587,6 @@ public static unsafe partial class CoreMIDI
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MIDICISession"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public MIDICISession Init() =>
-            ((delegate* unmanaged<nint, nint, MIDICISession>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithDiscoveredNodeDataReadyHandlerDisconnectHandler { internal static nint Value; }
         public MIDICISession InitWithDiscoveredNodeDataReadyHandlerDisconnectHandler(CoreMIDI.MIDICIDiscoveredNode arg_discoveredNode, nint arg_handler, nint arg_disconnectHandler) =>
             ((delegate* unmanaged<nint, nint, CoreMIDI.MIDICIDiscoveredNode, nint, nint, MIDICISession>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithDiscoveredNodeDataReadyHandlerDisconnectHandler.Value, Native.Library, "initWithDiscoveredNode:dataReadyHandler:disconnectHandler:"u8), arg_discoveredNode, arg_handler, arg_disconnectHandler);
@@ -693,9 +660,13 @@ public static unsafe partial class CoreMIDI
         public void InitiatorDisconnected(Foundation.NSNumber arg_initiatorMUID) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSNumber, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitiatorDisconnected.Value, Native.Library, "initiatorDisconnected:"u8), arg_initiatorMUID);
         private static class Cache_WillSetProfileOnChannelEnabled { internal static nint Value; }
+        public bool CanInvoke_WillSetProfileOnChannelEnabled() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WillSetProfileOnChannelEnabled.Value, Native.Library, "willSetProfile:onChannel:enabled:"u8)));
         public bool WillSetProfileOnChannelEnabled(CoreMIDI.MIDICIProfile arg_aProfile, byte arg_channel, bool arg_shouldEnable) =>
             ((delegate* unmanaged<nint, nint, CoreMIDI.MIDICIProfile, byte, bool, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WillSetProfileOnChannelEnabled.Value, Native.Library, "willSetProfile:onChannel:enabled:"u8), arg_aProfile, arg_channel, arg_shouldEnable);
         private static class Cache_HandleDataForProfileOnChannelData { internal static nint Value; }
+        public bool CanInvoke_HandleDataForProfileOnChannelData() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_HandleDataForProfileOnChannelData.Value, Native.Library, "handleDataForProfile:onChannel:data:"u8)));
         public void HandleDataForProfileOnChannelData(CoreMIDI.MIDICIProfile arg_aProfile, byte arg_channel, Foundation.NSData arg_inData) =>
             ((delegate* unmanaged<nint, nint, CoreMIDI.MIDICIProfile, byte, Foundation.NSData, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HandleDataForProfileOnChannelData.Value, Native.Library, "handleDataForProfile:onChannel:data:"u8), arg_aProfile, arg_channel, arg_inData);
     }
@@ -706,12 +677,9 @@ public static unsafe partial class CoreMIDI
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MIDICIResponder"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public MIDICIResponder Init() =>
-            ((delegate* unmanaged<nint, nint, MIDICIResponder>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithDeviceInfoProfileDelegateProfileStatesSupportProperties { internal static nint Value; }
-        public MIDICIResponder InitWithDeviceInfoProfileDelegateProfileStatesSupportProperties(CoreMIDI.MIDICIDeviceInfo arg_deviceInfo, CoreMIDI.MIDICIProfileResponderDelegateProtocol arg_delegate, Foundation.NSArray* arg_profileList, bool arg_propertiesSupported) =>
-            ((delegate* unmanaged<nint, nint, CoreMIDI.MIDICIDeviceInfo, CoreMIDI.MIDICIProfileResponderDelegateProtocol, Foundation.NSArray*, bool, MIDICIResponder>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithDeviceInfoProfileDelegateProfileStatesSupportProperties.Value, Native.Library, "initWithDeviceInfo:profileDelegate:profileStates:supportProperties:"u8), arg_deviceInfo, arg_delegate, arg_profileList, arg_propertiesSupported);
+        public MIDICIResponder InitWithDeviceInfoProfileDelegateProfileStatesSupportProperties(CoreMIDI.MIDICIDeviceInfo arg_deviceInfo, CoreMIDI.MIDICIProfileResponderDelegateProtocol arg_delegate, Foundation.NSArray arg_profileList, bool arg_propertiesSupported) =>
+            ((delegate* unmanaged<nint, nint, CoreMIDI.MIDICIDeviceInfo, CoreMIDI.MIDICIProfileResponderDelegateProtocol, Foundation.NSArray, bool, MIDICIResponder>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithDeviceInfoProfileDelegateProfileStatesSupportProperties.Value, Native.Library, "initWithDeviceInfo:profileDelegate:profileStates:supportProperties:"u8), arg_deviceInfo, arg_delegate, arg_profileList, arg_propertiesSupported);
         private static class Cache_NotifyProfileOnChannelIsEnabled { internal static nint Value; }
         public bool NotifyProfileOnChannelIsEnabled(CoreMIDI.MIDICIProfile arg_aProfile, byte arg_channel, bool arg_enabledState) =>
             ((delegate* unmanaged<nint, nint, CoreMIDI.MIDICIProfile, byte, bool, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NotifyProfileOnChannelIsEnabled.Value, Native.Library, "notifyProfile:onChannel:isEnabled:"u8), arg_aProfile, arg_channel, arg_enabledState);
@@ -1376,8 +1344,6 @@ public static unsafe partial class CoreMIDI
     public static void* kMIDIPropertyUMPCanTransmitGroupless => *(void**)ObjCRuntime.Export(ref Cache_kMIDIPropertyUMPCanTransmitGroupless.Value, Native.Library, "kMIDIPropertyUMPCanTransmitGroupless");
     private static class Cache_kMIDIPropertyAssociatedEndpoint { internal static nint Value; }
     public static void* kMIDIPropertyAssociatedEndpoint => *(void**)ObjCRuntime.Export(ref Cache_kMIDIPropertyAssociatedEndpoint.Value, Native.Library, "kMIDIPropertyAssociatedEndpoint");
-    private static class Cache_kMIDIPropertyUMPEnabled { internal static nint Value; }
-    public static void* kMIDIPropertyUMPEnabled => *(void**)ObjCRuntime.Export(ref Cache_kMIDIPropertyUMPEnabled.Value, Native.Library, "kMIDIPropertyUMPEnabled");
     private static class Cache_kMIDIDriverPropertyUsesSerial { internal static nint Value; }
     public static void* kMIDIDriverPropertyUsesSerial => *(void**)ObjCRuntime.Export(ref Cache_kMIDIDriverPropertyUsesSerial.Value, Native.Library, "kMIDIDriverPropertyUsesSerial");
     private static class Cache_MIDINetworkBonjourServiceType { internal static nint Value; }

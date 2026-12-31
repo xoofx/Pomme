@@ -15,12 +15,6 @@ public static unsafe partial class SafetyKit
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static SACrashDetectionEvent New() =>
-            ((delegate* unmanaged<nint, nint, SACrashDetectionEvent>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public SACrashDetectionEvent Init() =>
-            ((delegate* unmanaged<nint, nint, SACrashDetectionEvent>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_Date { internal static nint Value; }
         public Foundation.NSDate Date() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Date.Value, Native.Library, "date"u8));
@@ -61,6 +55,8 @@ public static unsafe partial class SafetyKit
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "SACrashDetectionDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_CrashDetectionManagerDidDetectEvent { internal static nint Value; }
+        public bool CanInvoke_CrashDetectionManagerDidDetectEvent() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_CrashDetectionManagerDidDetectEvent.Value, Native.Library, "crashDetectionManager:didDetectEvent:"u8)));
         public void CrashDetectionManagerDidDetectEvent(SafetyKit.SACrashDetectionManager arg_crashDetectionManager, SafetyKit.SACrashDetectionEvent arg_event) =>
             ((delegate* unmanaged<nint, nint, SafetyKit.SACrashDetectionManager, SafetyKit.SACrashDetectionEvent, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CrashDetectionManagerDidDetectEvent.Value, Native.Library, "crashDetectionManager:didDetectEvent:"u8), arg_crashDetectionManager, arg_event);
     }
@@ -88,6 +84,8 @@ public static unsafe partial class SafetyKit
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "SAEmergencyResponseDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_EmergencyResponseManagerDidUpdateVoiceCallStatus { internal static nint Value; }
+        public bool CanInvoke_EmergencyResponseManagerDidUpdateVoiceCallStatus() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_EmergencyResponseManagerDidUpdateVoiceCallStatus.Value, Native.Library, "emergencyResponseManager:didUpdateVoiceCallStatus:"u8)));
         public void EmergencyResponseManagerDidUpdateVoiceCallStatus(SafetyKit.SAEmergencyResponseManager arg_emergencyResponseManager, SafetyKit.SAEmergencyResponseManagerVoiceCallStatus arg_voiceCallStatus) =>
             ((delegate* unmanaged<nint, nint, SafetyKit.SAEmergencyResponseManager, SafetyKit.SAEmergencyResponseManagerVoiceCallStatus, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EmergencyResponseManagerDidUpdateVoiceCallStatus.Value, Native.Library, "emergencyResponseManager:didUpdateVoiceCallStatus:"u8), arg_emergencyResponseManager, arg_voiceCallStatus);
     }

@@ -16,9 +16,6 @@ public static unsafe partial class FileProviderUI
         private static class Cache_CompleteRequest { internal static nint Value; }
         public void CompleteRequest() =>
             ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CompleteRequest.Value, Native.Library, "completeRequest"u8));
-        private static class Cache_CompleteRequestReturningItemsCompletionHandler { internal static nint Value; }
-        public void CompleteRequestReturningItemsCompletionHandler(Foundation.NSArray arg_items, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CompleteRequestReturningItemsCompletionHandler.Value, Native.Library, "completeRequestReturningItems:completionHandler:"u8), arg_items, arg_completionHandler);
         private static class Cache_CancelRequestWithError { internal static nint Value; }
         public void CancelRequestWithError(Foundation.NSError arg_error) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CancelRequestWithError.Value, Native.Library, "cancelRequestWithError:"u8), arg_error);

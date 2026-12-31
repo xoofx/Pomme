@@ -18,12 +18,6 @@ public static unsafe partial class CompositorServices
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CP_OBJECT_cp_layer_renderer_capabilities"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public CP_OBJECT_cp_layer_renderer_capabilities Init() =>
-            ((delegate* unmanaged<nint, nint, CP_OBJECT_cp_layer_renderer_capabilities>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static CP_OBJECT_cp_layer_renderer_capabilities New() =>
-            ((delegate* unmanaged<nint, nint, CP_OBJECT_cp_layer_renderer_capabilities>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
     }
     public readonly partial struct CP_OBJECT_cp_layer_renderer_configuration(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -32,12 +26,6 @@ public static unsafe partial class CompositorServices
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CP_OBJECT_cp_layer_renderer_configuration"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public CP_OBJECT_cp_layer_renderer_configuration Init() =>
-            ((delegate* unmanaged<nint, nint, CP_OBJECT_cp_layer_renderer_configuration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static CP_OBJECT_cp_layer_renderer_configuration New() =>
-            ((delegate* unmanaged<nint, nint, CP_OBJECT_cp_layer_renderer_configuration>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
     }
     public readonly partial struct CP_OBJECT_cp_layer_renderer_properties(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -46,12 +34,6 @@ public static unsafe partial class CompositorServices
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CP_OBJECT_cp_layer_renderer_properties"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public CP_OBJECT_cp_layer_renderer_properties Init() =>
-            ((delegate* unmanaged<nint, nint, CP_OBJECT_cp_layer_renderer_properties>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static CP_OBJECT_cp_layer_renderer_properties New() =>
-            ((delegate* unmanaged<nint, nint, CP_OBJECT_cp_layer_renderer_properties>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
     }
     public readonly partial struct CP_OBJECT_cp_layer_renderer(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -60,12 +42,6 @@ public static unsafe partial class CompositorServices
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CP_OBJECT_cp_layer_renderer"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public CP_OBJECT_cp_layer_renderer Init() =>
-            ((delegate* unmanaged<nint, nint, CP_OBJECT_cp_layer_renderer>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static CP_OBJECT_cp_layer_renderer New() =>
-            ((delegate* unmanaged<nint, nint, CP_OBJECT_cp_layer_renderer>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
     }
     public enum cp_layer_renderer_configuration_error_code : long
     {
@@ -166,15 +142,9 @@ public static unsafe partial class CompositorServices
     private static class Cache_cp_layer_renderer_capabilities_supported_color_formats_count_with_options { internal static nint Value; }
     public static nuint cp_layer_renderer_capabilities_supported_color_formats_count_with_options(CompositorServices.CP_OBJECT_cp_layer_renderer_capabilities arg_layer_capabilities, CompositorServices.cp_supported_color_formats_options arg_options) =>
         ((delegate* unmanaged<CompositorServices.CP_OBJECT_cp_layer_renderer_capabilities, CompositorServices.cp_supported_color_formats_options, nuint>) ObjCRuntime.Export(ref Cache_cp_layer_renderer_capabilities_supported_color_formats_count_with_options.Value, Native.Library, "cp_layer_renderer_capabilities_supported_color_formats_count_with_options"))(arg_layer_capabilities, arg_options);
-    private static class Cache_cp_layer_renderer_capabilities_supported_color_formats_count { internal static nint Value; }
-    public static nuint cp_layer_renderer_capabilities_supported_color_formats_count(CompositorServices.CP_OBJECT_cp_layer_renderer_capabilities arg_layer_capabilities) =>
-        ((delegate* unmanaged<CompositorServices.CP_OBJECT_cp_layer_renderer_capabilities, nuint>) ObjCRuntime.Export(ref Cache_cp_layer_renderer_capabilities_supported_color_formats_count.Value, Native.Library, "cp_layer_renderer_capabilities_supported_color_formats_count"))(arg_layer_capabilities);
     private static class Cache_cp_layer_renderer_capabilities_supported_color_format_with_options { internal static nint Value; }
     public static Metal.MTLPixelFormat cp_layer_renderer_capabilities_supported_color_format_with_options(CompositorServices.CP_OBJECT_cp_layer_renderer_capabilities arg_layer_capabilities, CompositorServices.cp_supported_color_formats_options arg_options, nuint arg_index) =>
         ((delegate* unmanaged<CompositorServices.CP_OBJECT_cp_layer_renderer_capabilities, CompositorServices.cp_supported_color_formats_options, nuint, Metal.MTLPixelFormat>) ObjCRuntime.Export(ref Cache_cp_layer_renderer_capabilities_supported_color_format_with_options.Value, Native.Library, "cp_layer_renderer_capabilities_supported_color_format_with_options"))(arg_layer_capabilities, arg_options, arg_index);
-    private static class Cache_cp_layer_renderer_capabilities_supported_color_format { internal static nint Value; }
-    public static Metal.MTLPixelFormat cp_layer_renderer_capabilities_supported_color_format(CompositorServices.CP_OBJECT_cp_layer_renderer_capabilities arg_layer_capabilities, nuint arg_index) =>
-        ((delegate* unmanaged<CompositorServices.CP_OBJECT_cp_layer_renderer_capabilities, nuint, Metal.MTLPixelFormat>) ObjCRuntime.Export(ref Cache_cp_layer_renderer_capabilities_supported_color_format.Value, Native.Library, "cp_layer_renderer_capabilities_supported_color_format"))(arg_layer_capabilities, arg_index);
     private static class Cache_cp_layer_renderer_capabilities_supported_depth_formats_count { internal static nint Value; }
     public static nuint cp_layer_renderer_capabilities_supported_depth_formats_count(CompositorServices.CP_OBJECT_cp_layer_renderer_capabilities arg_layer_capabilities) =>
         ((delegate* unmanaged<CompositorServices.CP_OBJECT_cp_layer_renderer_capabilities, nuint>) ObjCRuntime.Export(ref Cache_cp_layer_renderer_capabilities_supported_depth_formats_count.Value, Native.Library, "cp_layer_renderer_capabilities_supported_depth_formats_count"))(arg_layer_capabilities);
@@ -385,9 +355,6 @@ public static unsafe partial class CompositorServices
     private static class Cache_cp_drawable_get_frame_timing { internal static nint Value; }
     public static void* cp_drawable_get_frame_timing(void* arg_drawable) =>
         ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_cp_drawable_get_frame_timing.Value, Native.Library, "cp_drawable_get_frame_timing"))(arg_drawable);
-    private static class Cache_cp_drawable_is_content_capture_protected { internal static nint Value; }
-    public static bool cp_drawable_is_content_capture_protected(void* arg_drawable) =>
-        ((delegate* unmanaged<void*, bool>) ObjCRuntime.Export(ref Cache_cp_drawable_is_content_capture_protected.Value, Native.Library, "cp_drawable_is_content_capture_protected"))(arg_drawable);
     private static class Cache_cp_drawable_add_render_context { internal static nint Value; }
     public static void* cp_drawable_add_render_context(void* arg_drawable, Metal.MTLCommandBufferProtocol arg_cmd_buffer) =>
         ((delegate* unmanaged<void*, Metal.MTLCommandBufferProtocol, void*>) ObjCRuntime.Export(ref Cache_cp_drawable_add_render_context.Value, Native.Library, "cp_drawable_add_render_context"))(arg_drawable, arg_cmd_buffer);
@@ -406,9 +373,6 @@ public static unsafe partial class CompositorServices
     private static class Cache_cp_frame_predict_timing { internal static nint Value; }
     public static void* cp_frame_predict_timing(void* arg_frame) =>
         ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_cp_frame_predict_timing.Value, Native.Library, "cp_frame_predict_timing"))(arg_frame);
-    private static class Cache_cp_frame_query_drawable { internal static nint Value; }
-    public static void* cp_frame_query_drawable(void* arg_frame) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_cp_frame_query_drawable.Value, Native.Library, "cp_frame_query_drawable"))(arg_frame);
     private static class Cache_cp_frame_query_drawables { internal static nint Value; }
     public static void* cp_frame_query_drawables(void* arg_frame) =>
         ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_cp_frame_query_drawables.Value, Native.Library, "cp_frame_query_drawables"))(arg_frame);

@@ -39,12 +39,6 @@ public static unsafe partial class Accessibility
         private static class Cache_InitWithAttributedTitleSummaryXAxisDescriptorYAxisDescriptorAdditionalAxesSeries { internal static nint Value; }
         public AXChartDescriptor InitWithAttributedTitleSummaryXAxisDescriptorYAxisDescriptorAdditionalAxesSeries(Foundation.NSAttributedString arg_attributedTitle, Foundation.NSString arg_summary, Accessibility.AXDataAxisDescriptorProtocol arg_xAxis, Accessibility.AXNumericDataAxisDescriptor arg_yAxis, Foundation.NSArray arg_additionalAxes, Foundation.NSArray arg_series) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSAttributedString, Foundation.NSString, Accessibility.AXDataAxisDescriptorProtocol, Accessibility.AXNumericDataAxisDescriptor, Foundation.NSArray, Foundation.NSArray, AXChartDescriptor>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithAttributedTitleSummaryXAxisDescriptorYAxisDescriptorAdditionalAxesSeries.Value, Native.Library, "initWithAttributedTitle:summary:xAxisDescriptor:yAxisDescriptor:additionalAxes:series:"u8), arg_attributedTitle, arg_summary, arg_xAxis, arg_yAxis, arg_additionalAxes, arg_series);
-        private static class Cache_Init { internal static nint Value; }
-        public AXChartDescriptor Init() =>
-            ((delegate* unmanaged<nint, nint, AXChartDescriptor>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AXChartDescriptor New() =>
-            ((delegate* unmanaged<nint, nint, AXChartDescriptor>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_Title { internal static nint Value; }
         public Foundation.NSString Title() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Title.Value, Native.Library, "title"u8));
@@ -114,12 +108,6 @@ public static unsafe partial class Accessibility
         private static class Cache_InitWithAttributedNameIsContinuousDataPoints { internal static nint Value; }
         public AXDataSeriesDescriptor InitWithAttributedNameIsContinuousDataPoints(Foundation.NSAttributedString arg_attributedName, bool arg_isContinuous, Foundation.NSArray arg_dataPoints) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSAttributedString, bool, Foundation.NSArray, AXDataSeriesDescriptor>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithAttributedNameIsContinuousDataPoints.Value, Native.Library, "initWithAttributedName:isContinuous:dataPoints:"u8), arg_attributedName, arg_isContinuous, arg_dataPoints);
-        private static class Cache_Init { internal static nint Value; }
-        public AXDataSeriesDescriptor Init() =>
-            ((delegate* unmanaged<nint, nint, AXDataSeriesDescriptor>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AXDataSeriesDescriptor New() =>
-            ((delegate* unmanaged<nint, nint, AXDataSeriesDescriptor>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_Name { internal static nint Value; }
         public Foundation.NSString Name() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Name.Value, Native.Library, "name"u8));
@@ -162,12 +150,6 @@ public static unsafe partial class Accessibility
         private static class Cache_InitWithXYAdditionalValuesLabel { internal static nint Value; }
         public AXDataPoint InitWithXYAdditionalValuesLabel(Accessibility.AXDataPointValue arg_xValue, Accessibility.AXDataPointValue arg_yValue, Foundation.NSArray arg_additionalValues, Foundation.NSString arg_label) =>
             ((delegate* unmanaged<nint, nint, Accessibility.AXDataPointValue, Accessibility.AXDataPointValue, Foundation.NSArray, Foundation.NSString, AXDataPoint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithXYAdditionalValuesLabel.Value, Native.Library, "initWithX:y:additionalValues:label:"u8), arg_xValue, arg_yValue, arg_additionalValues, arg_label);
-        private static class Cache_Init { internal static nint Value; }
-        public AXDataPoint Init() =>
-            ((delegate* unmanaged<nint, nint, AXDataPoint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AXDataPoint New() =>
-            ((delegate* unmanaged<nint, nint, AXDataPoint>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_XValue { internal static nint Value; }
         public Accessibility.AXDataPointValue XValue() =>
             ((delegate* unmanaged<nint, nint, Accessibility.AXDataPointValue>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_XValue.Value, Native.Library, "xValue"u8));
@@ -213,12 +195,6 @@ public static unsafe partial class Accessibility
         private static class Cache_ValueWithCategory { internal static nint Value; }
         public static AXDataPointValue ValueWithCategory(Foundation.NSString arg_category) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, AXDataPointValue>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ValueWithCategory.Value, Native.Library, "valueWithCategory:"u8), arg_category);
-        private static class Cache_Init { internal static nint Value; }
-        public AXDataPointValue Init() =>
-            ((delegate* unmanaged<nint, nint, AXDataPointValue>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AXDataPointValue New() =>
-            ((delegate* unmanaged<nint, nint, AXDataPointValue>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_Number { internal static nint Value; }
         public double Number() =>
             ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Number.Value, Native.Library, "number"u8));
@@ -265,12 +241,6 @@ public static unsafe partial class Accessibility
         private static class Cache_InitWithAttributedTitleLowerBoundUpperBoundGridlinePositionsValueDescriptionProvider { internal static nint Value; }
         public AXNumericDataAxisDescriptor InitWithAttributedTitleLowerBoundUpperBoundGridlinePositionsValueDescriptionProvider(Foundation.NSAttributedString arg_attributedTitle, double arg_lowerbound, double arg_upperBound, Foundation.NSArray arg_gridlinePositions, nint arg_valueDescriptionProvider) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSAttributedString, double, double, Foundation.NSArray, nint, AXNumericDataAxisDescriptor>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithAttributedTitleLowerBoundUpperBoundGridlinePositionsValueDescriptionProvider.Value, Native.Library, "initWithAttributedTitle:lowerBound:upperBound:gridlinePositions:valueDescriptionProvider:"u8), arg_attributedTitle, arg_lowerbound, arg_upperBound, arg_gridlinePositions, arg_valueDescriptionProvider);
-        private static class Cache_Init { internal static nint Value; }
-        public AXNumericDataAxisDescriptor Init() =>
-            ((delegate* unmanaged<nint, nint, AXNumericDataAxisDescriptor>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AXNumericDataAxisDescriptor New() =>
-            ((delegate* unmanaged<nint, nint, AXNumericDataAxisDescriptor>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_ScaleType { internal static nint Value; }
         public Accessibility.AXNumericDataAxisDescriptorScale ScaleType() =>
             ((delegate* unmanaged<nint, nint, Accessibility.AXNumericDataAxisDescriptorScale>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ScaleType.Value, Native.Library, "scaleType"u8));
@@ -316,12 +286,6 @@ public static unsafe partial class Accessibility
         private static class Cache_InitWithAttributedTitleCategoryOrder { internal static nint Value; }
         public AXCategoricalDataAxisDescriptor InitWithAttributedTitleCategoryOrder(Foundation.NSAttributedString arg_attributedTitle, Foundation.NSArray arg_categoryOrder) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSAttributedString, Foundation.NSArray, AXCategoricalDataAxisDescriptor>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithAttributedTitleCategoryOrder.Value, Native.Library, "initWithAttributedTitle:categoryOrder:"u8), arg_attributedTitle, arg_categoryOrder);
-        private static class Cache_Init { internal static nint Value; }
-        public AXCategoricalDataAxisDescriptor Init() =>
-            ((delegate* unmanaged<nint, nint, AXCategoricalDataAxisDescriptor>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AXCategoricalDataAxisDescriptor New() =>
-            ((delegate* unmanaged<nint, nint, AXCategoricalDataAxisDescriptor>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_CategoryOrder { internal static nint Value; }
         public Foundation.NSArray CategoryOrder() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CategoryOrder.Value, Native.Library, "categoryOrder"u8));
@@ -364,12 +328,6 @@ public static unsafe partial class Accessibility
         private static class Cache_PresentImage { internal static nint Value; }
         public void PresentImage(void* arg_image) =>
             ((delegate* unmanaged<nint, nint, void*, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PresentImage.Value, Native.Library, "presentImage:"u8), arg_image);
-        private static class Cache_Init { internal static nint Value; }
-        public AXBrailleMap Init() =>
-            ((delegate* unmanaged<nint, nint, AXBrailleMap>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AXBrailleMap New() =>
-            ((delegate* unmanaged<nint, nint, AXBrailleMap>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_Dimensions { internal static nint Value; }
         public CoreFoundation.CGSize Dimensions() =>
             ((delegate* unmanaged<nint, nint, CoreFoundation.CGSize>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Dimensions.Value, Native.Library, "dimensions"u8));
@@ -381,15 +339,23 @@ public static unsafe partial class Accessibility
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "AXBrailleMapRenderer"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_AccessibilityBrailleMapRenderRegion { internal static nint Value; }
+        public bool CanInvoke_AccessibilityBrailleMapRenderRegion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_AccessibilityBrailleMapRenderRegion.Value, Native.Library, "accessibilityBrailleMapRenderRegion"u8)));
         public CoreFoundation.CGRect AccessibilityBrailleMapRenderRegion() =>
             ((delegate* unmanaged<nint, nint, CoreFoundation.CGRect>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityBrailleMapRenderRegion.Value, Native.Library, "accessibilityBrailleMapRenderRegion"u8));
         private static class Cache_SetAccessibilityBrailleMapRenderRegion { internal static nint Value; }
+        public bool CanInvoke_SetAccessibilityBrailleMapRenderRegion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SetAccessibilityBrailleMapRenderRegion.Value, Native.Library, "setAccessibilityBrailleMapRenderRegion:"u8)));
         public void SetAccessibilityBrailleMapRenderRegion(CoreFoundation.CGRect arg_accessibilityBrailleMapRenderRegion) =>
             ((delegate* unmanaged<nint, nint, CoreFoundation.CGRect, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilityBrailleMapRenderRegion.Value, Native.Library, "setAccessibilityBrailleMapRenderRegion:"u8), arg_accessibilityBrailleMapRenderRegion);
         private static class Cache_AccessibilityBrailleMapRenderer { internal static nint Value; }
+        public bool CanInvoke_AccessibilityBrailleMapRenderer() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_AccessibilityBrailleMapRenderer.Value, Native.Library, "accessibilityBrailleMapRenderer"u8)));
         public nint AccessibilityBrailleMapRenderer() =>
             ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityBrailleMapRenderer.Value, Native.Library, "accessibilityBrailleMapRenderer"u8));
         private static class Cache_SetAccessibilityBrailleMapRenderer { internal static nint Value; }
+        public bool CanInvoke_SetAccessibilityBrailleMapRenderer() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SetAccessibilityBrailleMapRenderer.Value, Native.Library, "setAccessibilityBrailleMapRenderer:"u8)));
         public void SetAccessibilityBrailleMapRenderer(nint arg_accessibilityBrailleMapRenderer) =>
             ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilityBrailleMapRenderer.Value, Native.Library, "setAccessibilityBrailleMapRenderer:"u8), arg_accessibilityBrailleMapRenderer);
     }
@@ -408,12 +374,6 @@ public static unsafe partial class Accessibility
         private static class Cache_CustomContentWithAttributedLabelAttributedValue { internal static nint Value; }
         public static AXCustomContent CustomContentWithAttributedLabelAttributedValue(Foundation.NSAttributedString arg_label, Foundation.NSAttributedString arg_value) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSAttributedString, Foundation.NSAttributedString, AXCustomContent>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CustomContentWithAttributedLabelAttributedValue.Value, Native.Library, "customContentWithAttributedLabel:attributedValue:"u8), arg_label, arg_value);
-        private static class Cache_Init { internal static nint Value; }
-        public AXCustomContent Init() =>
-            ((delegate* unmanaged<nint, nint, AXCustomContent>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AXCustomContent New() =>
-            ((delegate* unmanaged<nint, nint, AXCustomContent>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_Label { internal static nint Value; }
         public Foundation.NSString Label() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Label.Value, Native.Library, "label"u8));
@@ -446,9 +406,13 @@ public static unsafe partial class Accessibility
         public void SetAccessibilityCustomContent(Foundation.NSArray arg_accessibilityCustomContent) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilityCustomContent.Value, Native.Library, "setAccessibilityCustomContent:"u8), arg_accessibilityCustomContent);
         private static class Cache_AccessibilityCustomContentBlock { internal static nint Value; }
+        public bool CanInvoke_AccessibilityCustomContentBlock() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_AccessibilityCustomContentBlock.Value, Native.Library, "accessibilityCustomContentBlock"u8)));
         public nint AccessibilityCustomContentBlock() =>
             ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityCustomContentBlock.Value, Native.Library, "accessibilityCustomContentBlock"u8));
         private static class Cache_SetAccessibilityCustomContentBlock { internal static nint Value; }
+        public bool CanInvoke_SetAccessibilityCustomContentBlock() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SetAccessibilityCustomContentBlock.Value, Native.Library, "setAccessibilityCustomContentBlock:"u8)));
         public void SetAccessibilityCustomContentBlock(nint arg_accessibilityCustomContentBlock) =>
             ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilityCustomContentBlock.Value, Native.Library, "setAccessibilityCustomContentBlock:"u8), arg_accessibilityCustomContentBlock);
     }
@@ -461,12 +425,6 @@ public static unsafe partial class Accessibility
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AXRequest Init() =>
-            ((delegate* unmanaged<nint, nint, AXRequest>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AXRequest New() =>
-            ((delegate* unmanaged<nint, nint, AXRequest>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_CurrentRequest { internal static nint Value; }
         public static Accessibility.AXRequest CurrentRequest() =>
             ((delegate* unmanaged<nint, nint, Accessibility.AXRequest>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CurrentRequest.Value, Native.Library, "currentRequest"u8));
@@ -742,12 +700,6 @@ public static unsafe partial class Accessibility
         private static class Cache_InitWithIdentifier { internal static nint Value; }
         public AXBrailleTable InitWithIdentifier(Foundation.NSString arg_identifier) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, AXBrailleTable>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithIdentifier.Value, Native.Library, "initWithIdentifier:"u8), arg_identifier);
-        private static class Cache_Init { internal static nint Value; }
-        public AXBrailleTable Init() =>
-            ((delegate* unmanaged<nint, nint, AXBrailleTable>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AXBrailleTable New() =>
-            ((delegate* unmanaged<nint, nint, AXBrailleTable>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_Identifier { internal static nint Value; }
         public Foundation.NSString Identifier() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Identifier.Value, Native.Library, "identifier"u8));
@@ -779,12 +731,6 @@ public static unsafe partial class Accessibility
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSCodingProtocol AsNSCodingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AXBrailleTranslationResult Init() =>
-            ((delegate* unmanaged<nint, nint, AXBrailleTranslationResult>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AXBrailleTranslationResult New() =>
-            ((delegate* unmanaged<nint, nint, AXBrailleTranslationResult>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_ResultString { internal static nint Value; }
         public Foundation.NSString ResultString() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResultString.Value, Native.Library, "resultString"u8));
@@ -808,12 +754,6 @@ public static unsafe partial class Accessibility
         private static class Cache_BackTranslateBraille { internal static nint Value; }
         public Accessibility.AXBrailleTranslationResult BackTranslateBraille(Foundation.NSString arg_braille) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, Accessibility.AXBrailleTranslationResult>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BackTranslateBraille.Value, Native.Library, "backTranslateBraille:"u8), arg_braille);
-        private static class Cache_Init { internal static nint Value; }
-        public AXBrailleTranslator Init() =>
-            ((delegate* unmanaged<nint, nint, AXBrailleTranslator>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AXBrailleTranslator New() =>
-            ((delegate* unmanaged<nint, nint, AXBrailleTranslator>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
     }
     public enum AXChartDescriptorContentDirection : long
     {
@@ -854,15 +794,6 @@ public static unsafe partial class Accessibility
     private static class Cache_AXNameFromColor { internal static nint Value; }
     public static Foundation.NSString AXNameFromColor(void* arg_color) =>
         ((delegate* unmanaged<void*, Foundation.NSString>) ObjCRuntime.Export(ref Cache_AXNameFromColor.Value, Native.Library, "AXNameFromColor"))(arg_color);
-    private static class Cache_AXMFiHearingDeviceStreamingEar { internal static nint Value; }
-    public static Accessibility.AXHearingDeviceEar AXMFiHearingDeviceStreamingEar() =>
-        ((delegate* unmanaged<Accessibility.AXHearingDeviceEar>) ObjCRuntime.Export(ref Cache_AXMFiHearingDeviceStreamingEar.Value, Native.Library, "AXMFiHearingDeviceStreamingEar"))();
-    private static class Cache_AXSupportsBidirectionalAXMFiHearingDeviceStreaming { internal static nint Value; }
-    public static bool AXSupportsBidirectionalAXMFiHearingDeviceStreaming() =>
-        ((delegate* unmanaged<bool>) ObjCRuntime.Export(ref Cache_AXSupportsBidirectionalAXMFiHearingDeviceStreaming.Value, Native.Library, "AXSupportsBidirectionalAXMFiHearingDeviceStreaming"))();
-    private static class Cache_AXMFiHearingDevicePairedUUIDs { internal static nint Value; }
-    public static Foundation.NSArray AXMFiHearingDevicePairedUUIDs() =>
-        ((delegate* unmanaged<Foundation.NSArray>) ObjCRuntime.Export(ref Cache_AXMFiHearingDevicePairedUUIDs.Value, Native.Library, "AXMFiHearingDevicePairedUUIDs"))();
     private static class Cache_AXPrefersHorizontalTextLayout { internal static nint Value; }
     public static bool AXPrefersHorizontalTextLayout() =>
         ((delegate* unmanaged<bool>) ObjCRuntime.Export(ref Cache_AXPrefersHorizontalTextLayout.Value, Native.Library, "AXPrefersHorizontalTextLayout"))();
@@ -890,10 +821,6 @@ public static unsafe partial class Accessibility
     private static class Cache_AXOpenSettingsFeatureIsSupported { internal static nint Value; }
     public static byte AXOpenSettingsFeatureIsSupported(Accessibility.AXSettingsFeature arg_feature) =>
         ((delegate* unmanaged<Accessibility.AXSettingsFeature, byte>) ObjCRuntime.Export(ref Cache_AXOpenSettingsFeatureIsSupported.Value, Native.Library, "AXOpenSettingsFeatureIsSupported"))(arg_feature);
-    private static class Cache_AXMFiHearingDeviceStreamingEarDidChangeNotification { internal static nint Value; }
-    public static Foundation.NSString AXMFiHearingDeviceStreamingEarDidChangeNotification => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AXMFiHearingDeviceStreamingEarDidChangeNotification.Value, Native.Library, "AXMFiHearingDeviceStreamingEarDidChangeNotification");
-    private static class Cache_AXMFiHearingDevicePairedUUIDsDidChangeNotification { internal static nint Value; }
-    public static Foundation.NSString AXMFiHearingDevicePairedUUIDsDidChangeNotification => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AXMFiHearingDevicePairedUUIDsDidChangeNotification.Value, Native.Library, "AXMFiHearingDevicePairedUUIDsDidChangeNotification");
     private static class Cache_AXTechnologyVoiceOver { internal static nint Value; }
     public static Foundation.NSString AXTechnologyVoiceOver => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AXTechnologyVoiceOver.Value, Native.Library, "AXTechnologyVoiceOver");
     private static class Cache_AXTechnologySwitchControl { internal static nint Value; }

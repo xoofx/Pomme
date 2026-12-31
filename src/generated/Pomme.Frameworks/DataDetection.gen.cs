@@ -13,9 +13,6 @@ public static unsafe partial class DataDetection
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DDMatch"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public DDMatch Init() =>
-            ((delegate* unmanaged<nint, nint, DDMatch>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_MatchedString { internal static nint Value; }
         public Foundation.NSString MatchedString() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MatchedString.Value, Native.Library, "matchedString"u8));

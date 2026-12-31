@@ -1,6 +1,8 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>Exe</OutputType>
+    <!-- Remove this compatibility switch when the CppAst release includes DeclarationInfo. -->
+    <DefineConstants Condition="'$(UseLocalCppAst)' == 'true'">$(DefineConstants);CPPAST_DECLARATION_INFO</DefineConstants>
     <IsPackable>false</IsPackable>
     <RuntimeIdentifier>$(NETCoreSdkRuntimeIdentifier)</RuntimeIdentifier>
   </PropertyGroup>
@@ -8,7 +10,6 @@
     <PackageReference Include="CppAst.CodeGen" Condition="'$(UseLocalCppAst)' != 'true'" />
   </ItemGroup>
   <ItemGroup Condition="'$(UseLocalCppAst)' == 'true'">
-    <ProjectReference Include="../../../CppAst.NET/src/CppAst/CppAst.csproj" />
     <ProjectReference Include="../../../CppAst.CodeGen/src/CppAst.CodeGen/CppAst.CodeGen.csproj" />
   </ItemGroup>
 </Project>

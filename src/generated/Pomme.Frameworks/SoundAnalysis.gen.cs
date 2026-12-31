@@ -30,9 +30,13 @@ public static unsafe partial class SoundAnalysis
         public void RequestDidProduceResult(SoundAnalysis.SNRequestProtocol arg_request, SoundAnalysis.SNResultProtocol arg_result) =>
             ((delegate* unmanaged<nint, nint, SoundAnalysis.SNRequestProtocol, SoundAnalysis.SNResultProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RequestDidProduceResult.Value, Native.Library, "request:didProduceResult:"u8), arg_request, arg_result);
         private static class Cache_RequestDidFailWithError { internal static nint Value; }
+        public bool CanInvoke_RequestDidFailWithError() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_RequestDidFailWithError.Value, Native.Library, "request:didFailWithError:"u8)));
         public void RequestDidFailWithError(SoundAnalysis.SNRequestProtocol arg_request, Foundation.NSError arg_error) =>
             ((delegate* unmanaged<nint, nint, SoundAnalysis.SNRequestProtocol, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RequestDidFailWithError.Value, Native.Library, "request:didFailWithError:"u8), arg_request, arg_error);
         private static class Cache_RequestDidComplete { internal static nint Value; }
+        public bool CanInvoke_RequestDidComplete() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_RequestDidComplete.Value, Native.Library, "requestDidComplete:"u8)));
         public void RequestDidComplete(SoundAnalysis.SNRequestProtocol arg_request) =>
             ((delegate* unmanaged<nint, nint, SoundAnalysis.SNRequestProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RequestDidComplete.Value, Native.Library, "requestDidComplete:"u8), arg_request);
     }
@@ -46,9 +50,6 @@ public static unsafe partial class SoundAnalysis
         private static class Cache_InitWithFormat { internal static nint Value; }
         public SNAudioStreamAnalyzer InitWithFormat(AVFAudio.AVAudioFormat arg_format) =>
             ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioFormat, SNAudioStreamAnalyzer>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithFormat.Value, Native.Library, "initWithFormat:"u8), arg_format);
-        private static class Cache_Init { internal static nint Value; }
-        public SNAudioStreamAnalyzer Init() =>
-            ((delegate* unmanaged<nint, nint, SNAudioStreamAnalyzer>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_AddRequestWithObserverError { internal static nint Value; }
         public bool AddRequestWithObserverError(SoundAnalysis.SNRequestProtocol arg_request, SoundAnalysis.SNResultsObservingProtocol arg_observer, Foundation.NSError* arg_error) =>
             ((delegate* unmanaged<nint, nint, SoundAnalysis.SNRequestProtocol, SoundAnalysis.SNResultsObservingProtocol, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AddRequestWithObserverError.Value, Native.Library, "addRequest:withObserver:error:"u8), arg_request, arg_observer, arg_error);
@@ -75,9 +76,6 @@ public static unsafe partial class SoundAnalysis
         private static class Cache_InitWithURLError { internal static nint Value; }
         public SNAudioFileAnalyzer InitWithURLError(Foundation.NSURL arg_url, Foundation.NSError* arg_error) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSURL, Foundation.NSError*, SNAudioFileAnalyzer>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithURLError.Value, Native.Library, "initWithURL:error:"u8), arg_url, arg_error);
-        private static class Cache_Init { internal static nint Value; }
-        public SNAudioFileAnalyzer Init() =>
-            ((delegate* unmanaged<nint, nint, SNAudioFileAnalyzer>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_AddRequestWithObserverError { internal static nint Value; }
         public bool AddRequestWithObserverError(SoundAnalysis.SNRequestProtocol arg_request, SoundAnalysis.SNResultsObservingProtocol arg_observer, Foundation.NSError* arg_error) =>
             ((delegate* unmanaged<nint, nint, SoundAnalysis.SNRequestProtocol, SoundAnalysis.SNResultsObservingProtocol, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AddRequestWithObserverError.Value, Native.Library, "addRequest:withObserver:error:"u8), arg_request, arg_observer, arg_error);
@@ -110,12 +108,6 @@ public static unsafe partial class SoundAnalysis
         private static class Cache_InitWithDurationRange { internal static nint Value; }
         public SNTimeDurationConstraint InitWithDurationRange(CoreMedia.CMTimeRange arg_durationRange) =>
             ((delegate* unmanaged<nint, nint, CoreMedia.CMTimeRange, SNTimeDurationConstraint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithDurationRange.Value, Native.Library, "initWithDurationRange:"u8), arg_durationRange);
-        private static class Cache_Init { internal static nint Value; }
-        public SNTimeDurationConstraint Init() =>
-            ((delegate* unmanaged<nint, nint, SNTimeDurationConstraint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static SNTimeDurationConstraint New() =>
-            ((delegate* unmanaged<nint, nint, SNTimeDurationConstraint>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_Type { internal static nint Value; }
         public SoundAnalysis.SNTimeDurationConstraintType Type() =>
             ((delegate* unmanaged<nint, nint, SoundAnalysis.SNTimeDurationConstraintType>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Type.Value, Native.Library, "type"u8));
@@ -140,12 +132,6 @@ public static unsafe partial class SoundAnalysis
         private static class Cache_InitWithClassifierIdentifierError { internal static nint Value; }
         public SNClassifySoundRequest InitWithClassifierIdentifierError(Foundation.NSString arg_classifierIdentifier, Foundation.NSError* arg_error) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSError*, SNClassifySoundRequest>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithClassifierIdentifierError.Value, Native.Library, "initWithClassifierIdentifier:error:"u8), arg_classifierIdentifier, arg_error);
-        private static class Cache_Init { internal static nint Value; }
-        public SNClassifySoundRequest Init() =>
-            ((delegate* unmanaged<nint, nint, SNClassifySoundRequest>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static SNClassifySoundRequest New() =>
-            ((delegate* unmanaged<nint, nint, SNClassifySoundRequest>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_OverlapFactor { internal static nint Value; }
         public double OverlapFactor() =>
             ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_OverlapFactor.Value, Native.Library, "overlapFactor"u8));
@@ -172,12 +158,6 @@ public static unsafe partial class SoundAnalysis
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "SNClassification"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public SNClassification Init() =>
-            ((delegate* unmanaged<nint, nint, SNClassification>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static SNClassification New() =>
-            ((delegate* unmanaged<nint, nint, SNClassification>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_Identifier { internal static nint Value; }
         public Foundation.NSString Identifier() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Identifier.Value, Native.Library, "identifier"u8));
@@ -193,12 +173,6 @@ public static unsafe partial class SoundAnalysis
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "SNClassificationResult"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public SoundAnalysis.SNResultProtocol AsSNResultProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public SNClassificationResult Init() =>
-            ((delegate* unmanaged<nint, nint, SNClassificationResult>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static SNClassificationResult New() =>
-            ((delegate* unmanaged<nint, nint, SNClassificationResult>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_ClassificationForIdentifier { internal static nint Value; }
         public SoundAnalysis.SNClassification ClassificationForIdentifier(Foundation.NSString arg_identifier) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, SoundAnalysis.SNClassification>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ClassificationForIdentifier.Value, Native.Library, "classificationForIdentifier:"u8), arg_identifier);

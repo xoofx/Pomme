@@ -129,21 +129,33 @@ public static unsafe partial class ImageCaptureCore
         public void DeviceDidOpenSessionWithError(ImageCaptureCore.ICDevice arg_device, Foundation.NSError arg_error) =>
             ((delegate* unmanaged<nint, nint, ImageCaptureCore.ICDevice, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DeviceDidOpenSessionWithError.Value, Native.Library, "device:didOpenSessionWithError:"u8), arg_device, arg_error);
         private static class Cache_DeviceDidBecomeReady { internal static nint Value; }
+        public bool CanInvoke_DeviceDidBecomeReady() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_DeviceDidBecomeReady.Value, Native.Library, "deviceDidBecomeReady:"u8)));
         public void DeviceDidBecomeReady(ImageCaptureCore.ICDevice arg_device) =>
             ((delegate* unmanaged<nint, nint, ImageCaptureCore.ICDevice, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DeviceDidBecomeReady.Value, Native.Library, "deviceDidBecomeReady:"u8), arg_device);
         private static class Cache_DeviceDidChangeName { internal static nint Value; }
+        public bool CanInvoke_DeviceDidChangeName() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_DeviceDidChangeName.Value, Native.Library, "deviceDidChangeName:"u8)));
         public void DeviceDidChangeName(ImageCaptureCore.ICDevice arg_device) =>
             ((delegate* unmanaged<nint, nint, ImageCaptureCore.ICDevice, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DeviceDidChangeName.Value, Native.Library, "deviceDidChangeName:"u8), arg_device);
         private static class Cache_DeviceDidReceiveStatusInformation { internal static nint Value; }
+        public bool CanInvoke_DeviceDidReceiveStatusInformation() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_DeviceDidReceiveStatusInformation.Value, Native.Library, "device:didReceiveStatusInformation:"u8)));
         public void DeviceDidReceiveStatusInformation(ImageCaptureCore.ICDevice arg_device, Foundation.NSDictionary arg_status) =>
             ((delegate* unmanaged<nint, nint, ImageCaptureCore.ICDevice, Foundation.NSDictionary, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DeviceDidReceiveStatusInformation.Value, Native.Library, "device:didReceiveStatusInformation:"u8), arg_device, arg_status);
         private static class Cache_DeviceDidEncounterError { internal static nint Value; }
+        public bool CanInvoke_DeviceDidEncounterError() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_DeviceDidEncounterError.Value, Native.Library, "device:didEncounterError:"u8)));
         public void DeviceDidEncounterError(ImageCaptureCore.ICDevice arg_device, Foundation.NSError arg_error) =>
             ((delegate* unmanaged<nint, nint, ImageCaptureCore.ICDevice, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DeviceDidEncounterError.Value, Native.Library, "device:didEncounterError:"u8), arg_device, arg_error);
         private static class Cache_DeviceDidEjectWithError { internal static nint Value; }
+        public bool CanInvoke_DeviceDidEjectWithError() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_DeviceDidEjectWithError.Value, Native.Library, "device:didEjectWithError:"u8)));
         public void DeviceDidEjectWithError(ImageCaptureCore.ICDevice arg_device, Foundation.NSError arg_error) =>
             ((delegate* unmanaged<nint, nint, ImageCaptureCore.ICDevice, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DeviceDidEjectWithError.Value, Native.Library, "device:didEjectWithError:"u8), arg_device, arg_error);
         private static class Cache_DeviceDidChangeSharingState { internal static nint Value; }
+        public bool CanInvoke_DeviceDidChangeSharingState() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_DeviceDidChangeSharingState.Value, Native.Library, "deviceDidChangeSharingState:"u8)));
         public void DeviceDidChangeSharingState(ImageCaptureCore.ICDevice arg_device) =>
             ((delegate* unmanaged<nint, nint, ImageCaptureCore.ICDevice, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DeviceDidChangeSharingState.Value, Native.Library, "deviceDidChangeSharingState:"u8), arg_device);
     }
@@ -430,9 +442,13 @@ public static unsafe partial class ImageCaptureCore
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "ICCameraDeviceDownloadDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_DidDownloadFileErrorOptionsContextInfo { internal static nint Value; }
+        public bool CanInvoke_DidDownloadFileErrorOptionsContextInfo() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_DidDownloadFileErrorOptionsContextInfo.Value, Native.Library, "didDownloadFile:error:options:contextInfo:"u8)));
         public void DidDownloadFileErrorOptionsContextInfo(ImageCaptureCore.ICCameraFile arg_file, Foundation.NSError arg_error, Foundation.NSDictionary arg_options, void* arg_contextInfo) =>
             ((delegate* unmanaged<nint, nint, ImageCaptureCore.ICCameraFile, Foundation.NSError, Foundation.NSDictionary, void*, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DidDownloadFileErrorOptionsContextInfo.Value, Native.Library, "didDownloadFile:error:options:contextInfo:"u8), arg_file, arg_error, arg_options, arg_contextInfo);
         private static class Cache_DidReceiveDownloadProgressForFileDownloadedBytesMaxBytes { internal static nint Value; }
+        public bool CanInvoke_DidReceiveDownloadProgressForFileDownloadedBytesMaxBytes() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_DidReceiveDownloadProgressForFileDownloadedBytesMaxBytes.Value, Native.Library, "didReceiveDownloadProgressForFile:downloadedBytes:maxBytes:"u8)));
         public void DidReceiveDownloadProgressForFileDownloadedBytesMaxBytes(ImageCaptureCore.ICCameraFile arg_file, long arg_downloadedBytes, long arg_maxBytes) =>
             ((delegate* unmanaged<nint, nint, ImageCaptureCore.ICCameraFile, long, long, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DidReceiveDownloadProgressForFileDownloadedBytesMaxBytes.Value, Native.Library, "didReceiveDownloadProgressForFile:downloadedBytes:maxBytes:"u8), arg_file, arg_downloadedBytes, arg_maxBytes);
     }
@@ -484,24 +500,38 @@ public static unsafe partial class ImageCaptureCore
         public void CameraDeviceDidEnableAccessRestriction(ImageCaptureCore.ICDevice arg_device) =>
             ((delegate* unmanaged<nint, nint, ImageCaptureCore.ICDevice, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CameraDeviceDidEnableAccessRestriction.Value, Native.Library, "cameraDeviceDidEnableAccessRestriction:"u8), arg_device);
         private static class Cache_CameraDeviceShouldGetThumbnailOfItem { internal static nint Value; }
+        public bool CanInvoke_CameraDeviceShouldGetThumbnailOfItem() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_CameraDeviceShouldGetThumbnailOfItem.Value, Native.Library, "cameraDevice:shouldGetThumbnailOfItem:"u8)));
         public bool CameraDeviceShouldGetThumbnailOfItem(ImageCaptureCore.ICCameraDevice arg_cameraDevice, ImageCaptureCore.ICCameraItem arg_item) =>
             ((delegate* unmanaged<nint, nint, ImageCaptureCore.ICCameraDevice, ImageCaptureCore.ICCameraItem, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CameraDeviceShouldGetThumbnailOfItem.Value, Native.Library, "cameraDevice:shouldGetThumbnailOfItem:"u8), arg_cameraDevice, arg_item);
         private static class Cache_CameraDeviceShouldGetMetadataOfItem { internal static nint Value; }
+        public bool CanInvoke_CameraDeviceShouldGetMetadataOfItem() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_CameraDeviceShouldGetMetadataOfItem.Value, Native.Library, "cameraDevice:shouldGetMetadataOfItem:"u8)));
         public bool CameraDeviceShouldGetMetadataOfItem(ImageCaptureCore.ICCameraDevice arg_cameraDevice, ImageCaptureCore.ICCameraItem arg_item) =>
             ((delegate* unmanaged<nint, nint, ImageCaptureCore.ICCameraDevice, ImageCaptureCore.ICCameraItem, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CameraDeviceShouldGetMetadataOfItem.Value, Native.Library, "cameraDevice:shouldGetMetadataOfItem:"u8), arg_cameraDevice, arg_item);
         private static class Cache_CameraDeviceDidCompleteDeleteFilesWithError { internal static nint Value; }
+        public bool CanInvoke_CameraDeviceDidCompleteDeleteFilesWithError() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_CameraDeviceDidCompleteDeleteFilesWithError.Value, Native.Library, "cameraDevice:didCompleteDeleteFilesWithError:"u8)));
         public void CameraDeviceDidCompleteDeleteFilesWithError(ImageCaptureCore.ICCameraDevice arg_camera, Foundation.NSError arg_error) =>
             ((delegate* unmanaged<nint, nint, ImageCaptureCore.ICCameraDevice, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CameraDeviceDidCompleteDeleteFilesWithError.Value, Native.Library, "cameraDevice:didCompleteDeleteFilesWithError:"u8), arg_camera, arg_error);
         private static class Cache_CameraDeviceDidAddItem { internal static nint Value; }
+        public bool CanInvoke_CameraDeviceDidAddItem() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_CameraDeviceDidAddItem.Value, Native.Library, "cameraDevice:didAddItem:"u8)));
         public void CameraDeviceDidAddItem(ImageCaptureCore.ICCameraDevice arg_camera, ImageCaptureCore.ICCameraItem arg_item) =>
             ((delegate* unmanaged<nint, nint, ImageCaptureCore.ICCameraDevice, ImageCaptureCore.ICCameraItem, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CameraDeviceDidAddItem.Value, Native.Library, "cameraDevice:didAddItem:"u8), arg_camera, arg_item);
         private static class Cache_CameraDeviceDidRemoveItem { internal static nint Value; }
+        public bool CanInvoke_CameraDeviceDidRemoveItem() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_CameraDeviceDidRemoveItem.Value, Native.Library, "cameraDevice:didRemoveItem:"u8)));
         public void CameraDeviceDidRemoveItem(ImageCaptureCore.ICCameraDevice arg_camera, ImageCaptureCore.ICCameraItem arg_item) =>
             ((delegate* unmanaged<nint, nint, ImageCaptureCore.ICCameraDevice, ImageCaptureCore.ICCameraItem, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CameraDeviceDidRemoveItem.Value, Native.Library, "cameraDevice:didRemoveItem:"u8), arg_camera, arg_item);
         private static class Cache_CameraDeviceDidReceiveThumbnailForItem { internal static nint Value; }
+        public bool CanInvoke_CameraDeviceDidReceiveThumbnailForItem() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_CameraDeviceDidReceiveThumbnailForItem.Value, Native.Library, "cameraDevice:didReceiveThumbnailForItem:"u8)));
         public void CameraDeviceDidReceiveThumbnailForItem(ImageCaptureCore.ICCameraDevice arg_camera, ImageCaptureCore.ICCameraItem arg_item) =>
             ((delegate* unmanaged<nint, nint, ImageCaptureCore.ICCameraDevice, ImageCaptureCore.ICCameraItem, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CameraDeviceDidReceiveThumbnailForItem.Value, Native.Library, "cameraDevice:didReceiveThumbnailForItem:"u8), arg_camera, arg_item);
         private static class Cache_CameraDeviceDidReceiveMetadataForItem { internal static nint Value; }
+        public bool CanInvoke_CameraDeviceDidReceiveMetadataForItem() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_CameraDeviceDidReceiveMetadataForItem.Value, Native.Library, "cameraDevice:didReceiveMetadataForItem:"u8)));
         public void CameraDeviceDidReceiveMetadataForItem(ImageCaptureCore.ICCameraDevice arg_camera, ImageCaptureCore.ICCameraItem arg_item) =>
             ((delegate* unmanaged<nint, nint, ImageCaptureCore.ICCameraDevice, ImageCaptureCore.ICCameraItem, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CameraDeviceDidReceiveMetadataForItem.Value, Native.Library, "cameraDevice:didReceiveMetadataForItem:"u8), arg_camera, arg_item);
     }
@@ -518,29 +548,25 @@ public static unsafe partial class ImageCaptureCore
         public void DeviceBrowserDidRemoveDeviceMoreGoing(ImageCaptureCore.ICDeviceBrowser arg_browser, ImageCaptureCore.ICDevice arg_device, bool arg_moreGoing) =>
             ((delegate* unmanaged<nint, nint, ImageCaptureCore.ICDeviceBrowser, ImageCaptureCore.ICDevice, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DeviceBrowserDidRemoveDeviceMoreGoing.Value, Native.Library, "deviceBrowser:didRemoveDevice:moreGoing:"u8), arg_browser, arg_device, arg_moreGoing);
         private static class Cache_DeviceBrowserDeviceDidChangeName { internal static nint Value; }
+        public bool CanInvoke_DeviceBrowserDeviceDidChangeName() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_DeviceBrowserDeviceDidChangeName.Value, Native.Library, "deviceBrowser:deviceDidChangeName:"u8)));
         public void DeviceBrowserDeviceDidChangeName(ImageCaptureCore.ICDeviceBrowser arg_browser, ImageCaptureCore.ICDevice arg_device) =>
             ((delegate* unmanaged<nint, nint, ImageCaptureCore.ICDeviceBrowser, ImageCaptureCore.ICDevice, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DeviceBrowserDeviceDidChangeName.Value, Native.Library, "deviceBrowser:deviceDidChangeName:"u8), arg_browser, arg_device);
         private static class Cache_DeviceBrowserDeviceDidChangeSharingState { internal static nint Value; }
+        public bool CanInvoke_DeviceBrowserDeviceDidChangeSharingState() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_DeviceBrowserDeviceDidChangeSharingState.Value, Native.Library, "deviceBrowser:deviceDidChangeSharingState:"u8)));
         public void DeviceBrowserDeviceDidChangeSharingState(ImageCaptureCore.ICDeviceBrowser arg_browser, ImageCaptureCore.ICDevice arg_device) =>
             ((delegate* unmanaged<nint, nint, ImageCaptureCore.ICDeviceBrowser, ImageCaptureCore.ICDevice, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DeviceBrowserDeviceDidChangeSharingState.Value, Native.Library, "deviceBrowser:deviceDidChangeSharingState:"u8), arg_browser, arg_device);
         private static class Cache_DeviceBrowserRequestsSelectDevice { internal static nint Value; }
+        public bool CanInvoke_DeviceBrowserRequestsSelectDevice() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_DeviceBrowserRequestsSelectDevice.Value, Native.Library, "deviceBrowser:requestsSelectDevice:"u8)));
         public void DeviceBrowserRequestsSelectDevice(ImageCaptureCore.ICDeviceBrowser arg_browser, ImageCaptureCore.ICDevice arg_device) =>
             ((delegate* unmanaged<nint, nint, ImageCaptureCore.ICDeviceBrowser, ImageCaptureCore.ICDevice, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DeviceBrowserRequestsSelectDevice.Value, Native.Library, "deviceBrowser:requestsSelectDevice:"u8), arg_browser, arg_device);
         private static class Cache_DeviceBrowserDidEnumerateLocalDevices { internal static nint Value; }
+        public bool CanInvoke_DeviceBrowserDidEnumerateLocalDevices() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_DeviceBrowserDidEnumerateLocalDevices.Value, Native.Library, "deviceBrowserDidEnumerateLocalDevices:"u8)));
         public void DeviceBrowserDidEnumerateLocalDevices(ImageCaptureCore.ICDeviceBrowser arg_browser) =>
             ((delegate* unmanaged<nint, nint, ImageCaptureCore.ICDeviceBrowser, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DeviceBrowserDidEnumerateLocalDevices.Value, Native.Library, "deviceBrowserDidEnumerateLocalDevices:"u8), arg_browser);
-        private static class Cache_DeviceBrowserWillSuspendOperations { internal static nint Value; }
-        public void DeviceBrowserWillSuspendOperations(ImageCaptureCore.ICDeviceBrowser arg_browser) =>
-            ((delegate* unmanaged<nint, nint, ImageCaptureCore.ICDeviceBrowser, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DeviceBrowserWillSuspendOperations.Value, Native.Library, "deviceBrowserWillSuspendOperations:"u8), arg_browser);
-        private static class Cache_DeviceBrowserDidSuspendOperations { internal static nint Value; }
-        public void DeviceBrowserDidSuspendOperations(ImageCaptureCore.ICDeviceBrowser arg_browser) =>
-            ((delegate* unmanaged<nint, nint, ImageCaptureCore.ICDeviceBrowser, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DeviceBrowserDidSuspendOperations.Value, Native.Library, "deviceBrowserDidSuspendOperations:"u8), arg_browser);
-        private static class Cache_DeviceBrowserDidCancelSuspendOperations { internal static nint Value; }
-        public void DeviceBrowserDidCancelSuspendOperations(ImageCaptureCore.ICDeviceBrowser arg_browser) =>
-            ((delegate* unmanaged<nint, nint, ImageCaptureCore.ICDeviceBrowser, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DeviceBrowserDidCancelSuspendOperations.Value, Native.Library, "deviceBrowserDidCancelSuspendOperations:"u8), arg_browser);
-        private static class Cache_DeviceBrowserDidResumeOperations { internal static nint Value; }
-        public void DeviceBrowserDidResumeOperations(ImageCaptureCore.ICDeviceBrowser arg_browser) =>
-            ((delegate* unmanaged<nint, nint, ImageCaptureCore.ICDeviceBrowser, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DeviceBrowserDidResumeOperations.Value, Native.Library, "deviceBrowserDidResumeOperations:"u8), arg_browser);
     }
     public readonly partial struct ICDeviceBrowser(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -558,18 +584,6 @@ public static unsafe partial class ImageCaptureCore
         private static class Cache_Stop { internal static nint Value; }
         public void Stop() =>
             ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Stop.Value, Native.Library, "stop"u8));
-        private static class Cache_RequestContentsAuthorizationWithCompletion { internal static nint Value; }
-        public void RequestContentsAuthorizationWithCompletion(nint arg_completion) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RequestContentsAuthorizationWithCompletion.Value, Native.Library, "requestContentsAuthorizationWithCompletion:"u8), arg_completion);
-        private static class Cache_RequestControlAuthorizationWithCompletion { internal static nint Value; }
-        public void RequestControlAuthorizationWithCompletion(nint arg_completion) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RequestControlAuthorizationWithCompletion.Value, Native.Library, "requestControlAuthorizationWithCompletion:"u8), arg_completion);
-        private static class Cache_ResetContentsAuthorizationWithCompletion { internal static nint Value; }
-        public void ResetContentsAuthorizationWithCompletion(nint arg_completion) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResetContentsAuthorizationWithCompletion.Value, Native.Library, "resetContentsAuthorizationWithCompletion:"u8), arg_completion);
-        private static class Cache_ResetControlAuthorizationWithCompletion { internal static nint Value; }
-        public void ResetControlAuthorizationWithCompletion(nint arg_completion) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResetControlAuthorizationWithCompletion.Value, Native.Library, "resetControlAuthorizationWithCompletion:"u8), arg_completion);
         private static class Cache_Delegate { internal static nint Value; }
         public ImageCaptureCore.ICDeviceBrowserDelegateProtocol Delegate() =>
             ((delegate* unmanaged<nint, nint, ImageCaptureCore.ICDeviceBrowserDelegateProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8));
@@ -579,9 +593,6 @@ public static unsafe partial class ImageCaptureCore
         private static class Cache_IsBrowsing { internal static nint Value; }
         public bool IsBrowsing() =>
             ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsBrowsing.Value, Native.Library, "isBrowsing"u8));
-        private static class Cache_IsSuspended { internal static nint Value; }
-        public bool IsSuspended() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsSuspended.Value, Native.Library, "isSuspended"u8));
         private static class Cache_BrowsedDeviceTypeMask { internal static nint Value; }
         public ImageCaptureCore.ICDeviceTypeMask BrowsedDeviceTypeMask() =>
             ((delegate* unmanaged<nint, nint, ImageCaptureCore.ICDeviceTypeMask>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BrowsedDeviceTypeMask.Value, Native.Library, "browsedDeviceTypeMask"u8));
@@ -594,12 +605,6 @@ public static unsafe partial class ImageCaptureCore
         private static class Cache_PreferredDevice { internal static nint Value; }
         public ImageCaptureCore.ICDevice PreferredDevice() =>
             ((delegate* unmanaged<nint, nint, ImageCaptureCore.ICDevice>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PreferredDevice.Value, Native.Library, "preferredDevice"u8));
-        private static class Cache_ContentsAuthorizationStatus { internal static nint Value; }
-        public Foundation.NSString ContentsAuthorizationStatus() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ContentsAuthorizationStatus.Value, Native.Library, "contentsAuthorizationStatus"u8));
-        private static class Cache_ControlAuthorizationStatus { internal static nint Value; }
-        public Foundation.NSString ControlAuthorizationStatus() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ControlAuthorizationStatus.Value, Native.Library, "controlAuthorizationStatus"u8));
     }
     public readonly partial struct ICScannerFeature(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -987,24 +992,38 @@ public static unsafe partial class ImageCaptureCore
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "ICScannerDeviceDelegate"u8);
         public ImageCaptureCore.ICDeviceDelegateProtocol AsICDeviceDelegateProtocol => new(Handle);
         private static class Cache_ScannerDeviceDidBecomeAvailable { internal static nint Value; }
+        public bool CanInvoke_ScannerDeviceDidBecomeAvailable() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ScannerDeviceDidBecomeAvailable.Value, Native.Library, "scannerDeviceDidBecomeAvailable:"u8)));
         public void ScannerDeviceDidBecomeAvailable(ImageCaptureCore.ICScannerDevice arg_scanner) =>
             ((delegate* unmanaged<nint, nint, ImageCaptureCore.ICScannerDevice, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ScannerDeviceDidBecomeAvailable.Value, Native.Library, "scannerDeviceDidBecomeAvailable:"u8), arg_scanner);
         private static class Cache_ScannerDeviceDidSelectFunctionalUnitError { internal static nint Value; }
+        public bool CanInvoke_ScannerDeviceDidSelectFunctionalUnitError() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ScannerDeviceDidSelectFunctionalUnitError.Value, Native.Library, "scannerDevice:didSelectFunctionalUnit:error:"u8)));
         public void ScannerDeviceDidSelectFunctionalUnitError(ImageCaptureCore.ICScannerDevice arg_scanner, ImageCaptureCore.ICScannerFunctionalUnit arg_functionalUnit, Foundation.NSError arg_error) =>
             ((delegate* unmanaged<nint, nint, ImageCaptureCore.ICScannerDevice, ImageCaptureCore.ICScannerFunctionalUnit, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ScannerDeviceDidSelectFunctionalUnitError.Value, Native.Library, "scannerDevice:didSelectFunctionalUnit:error:"u8), arg_scanner, arg_functionalUnit, arg_error);
         private static class Cache_ScannerDeviceDidScanToURLData { internal static nint Value; }
+        public bool CanInvoke_ScannerDeviceDidScanToURLData() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ScannerDeviceDidScanToURLData.Value, Native.Library, "scannerDevice:didScanToURL:data:"u8)));
         public void ScannerDeviceDidScanToURLData(ImageCaptureCore.ICScannerDevice arg_scanner, Foundation.NSURL arg_url, Foundation.NSData arg_data) =>
             ((delegate* unmanaged<nint, nint, ImageCaptureCore.ICScannerDevice, Foundation.NSURL, Foundation.NSData, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ScannerDeviceDidScanToURLData.Value, Native.Library, "scannerDevice:didScanToURL:data:"u8), arg_scanner, arg_url, arg_data);
         private static class Cache_ScannerDeviceDidScanToURL { internal static nint Value; }
+        public bool CanInvoke_ScannerDeviceDidScanToURL() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ScannerDeviceDidScanToURL.Value, Native.Library, "scannerDevice:didScanToURL:"u8)));
         public void ScannerDeviceDidScanToURL(ImageCaptureCore.ICScannerDevice arg_scanner, Foundation.NSURL arg_url) =>
             ((delegate* unmanaged<nint, nint, ImageCaptureCore.ICScannerDevice, Foundation.NSURL, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ScannerDeviceDidScanToURL.Value, Native.Library, "scannerDevice:didScanToURL:"u8), arg_scanner, arg_url);
         private static class Cache_ScannerDeviceDidScanToBandData { internal static nint Value; }
+        public bool CanInvoke_ScannerDeviceDidScanToBandData() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ScannerDeviceDidScanToBandData.Value, Native.Library, "scannerDevice:didScanToBandData:"u8)));
         public void ScannerDeviceDidScanToBandData(ImageCaptureCore.ICScannerDevice arg_scanner, ImageCaptureCore.ICScannerBandData arg_data) =>
             ((delegate* unmanaged<nint, nint, ImageCaptureCore.ICScannerDevice, ImageCaptureCore.ICScannerBandData, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ScannerDeviceDidScanToBandData.Value, Native.Library, "scannerDevice:didScanToBandData:"u8), arg_scanner, arg_data);
         private static class Cache_ScannerDeviceDidCompleteOverviewScanWithError { internal static nint Value; }
+        public bool CanInvoke_ScannerDeviceDidCompleteOverviewScanWithError() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ScannerDeviceDidCompleteOverviewScanWithError.Value, Native.Library, "scannerDevice:didCompleteOverviewScanWithError:"u8)));
         public void ScannerDeviceDidCompleteOverviewScanWithError(ImageCaptureCore.ICScannerDevice arg_scanner, Foundation.NSError arg_error) =>
             ((delegate* unmanaged<nint, nint, ImageCaptureCore.ICScannerDevice, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ScannerDeviceDidCompleteOverviewScanWithError.Value, Native.Library, "scannerDevice:didCompleteOverviewScanWithError:"u8), arg_scanner, arg_error);
         private static class Cache_ScannerDeviceDidCompleteScanWithError { internal static nint Value; }
+        public bool CanInvoke_ScannerDeviceDidCompleteScanWithError() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ScannerDeviceDidCompleteScanWithError.Value, Native.Library, "scannerDevice:didCompleteScanWithError:"u8)));
         public void ScannerDeviceDidCompleteScanWithError(ImageCaptureCore.ICScannerDevice arg_scanner, Foundation.NSError arg_error) =>
             ((delegate* unmanaged<nint, nint, ImageCaptureCore.ICScannerDevice, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ScannerDeviceDidCompleteScanWithError.Value, Native.Library, "scannerDevice:didCompleteScanWithError:"u8), arg_scanner, arg_error);
     }
@@ -1378,8 +1397,6 @@ public static unsafe partial class ImageCaptureCore
     public static Foundation.NSString ICTransportTypeBluetooth => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_ICTransportTypeBluetooth.Value, Native.Library, "ICTransportTypeBluetooth");
     private static class Cache_ICTransportTypeMassStorage { internal static nint Value; }
     public static Foundation.NSString ICTransportTypeMassStorage => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_ICTransportTypeMassStorage.Value, Native.Library, "ICTransportTypeMassStorage");
-    private static class Cache_ICTransportTypeExFAT { internal static nint Value; }
-    public static Foundation.NSString ICTransportTypeExFAT => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_ICTransportTypeExFAT.Value, Native.Library, "ICTransportTypeExFAT");
     private static class Cache_ICTransportTypeTCPIP { internal static nint Value; }
     public static Foundation.NSString ICTransportTypeTCPIP => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_ICTransportTypeTCPIP.Value, Native.Library, "ICTransportTypeTCPIP");
     private static class Cache_ICTransportTypeProximity { internal static nint Value; }
@@ -1456,14 +1473,6 @@ public static unsafe partial class ImageCaptureCore
     public static Foundation.NSString ICDeleteErrorDeviceMissing => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_ICDeleteErrorDeviceMissing.Value, Native.Library, "ICDeleteErrorDeviceMissing");
     private static class Cache_ICDeleteErrorCanceled { internal static nint Value; }
     public static Foundation.NSString ICDeleteErrorCanceled => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_ICDeleteErrorCanceled.Value, Native.Library, "ICDeleteErrorCanceled");
-    private static class Cache_ICAuthorizationStatusNotDetermined { internal static nint Value; }
-    public static Foundation.NSString ICAuthorizationStatusNotDetermined => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_ICAuthorizationStatusNotDetermined.Value, Native.Library, "ICAuthorizationStatusNotDetermined");
-    private static class Cache_ICAuthorizationStatusRestricted { internal static nint Value; }
-    public static Foundation.NSString ICAuthorizationStatusRestricted => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_ICAuthorizationStatusRestricted.Value, Native.Library, "ICAuthorizationStatusRestricted");
-    private static class Cache_ICAuthorizationStatusDenied { internal static nint Value; }
-    public static Foundation.NSString ICAuthorizationStatusDenied => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_ICAuthorizationStatusDenied.Value, Native.Library, "ICAuthorizationStatusDenied");
-    private static class Cache_ICAuthorizationStatusAuthorized { internal static nint Value; }
-    public static Foundation.NSString ICAuthorizationStatusAuthorized => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_ICAuthorizationStatusAuthorized.Value, Native.Library, "ICAuthorizationStatusAuthorized");
     private static class Cache_ICButtonTypeScan { internal static nint Value; }
     public static Foundation.NSString ICButtonTypeScan => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_ICButtonTypeScan.Value, Native.Library, "ICButtonTypeScan");
     private static class Cache_ICButtonTypeMail { internal static nint Value; }

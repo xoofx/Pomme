@@ -16,12 +16,6 @@ public static unsafe partial class AppTrackingTransparency
         private static class Cache_RequestTrackingAuthorizationWithCompletionHandler { internal static nint Value; }
         public static void RequestTrackingAuthorizationWithCompletionHandler(nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_RequestTrackingAuthorizationWithCompletionHandler.Value, Native.Library, "requestTrackingAuthorizationWithCompletionHandler:"u8), arg_completion);
-        private static class Cache_New { internal static nint Value; }
-        public static ATTrackingManager New() =>
-            ((delegate* unmanaged<nint, nint, ATTrackingManager>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public ATTrackingManager Init() =>
-            ((delegate* unmanaged<nint, nint, ATTrackingManager>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_TrackingAuthorizationStatus { internal static nint Value; }
         public static AppTrackingTransparency.ATTrackingManagerAuthorizationStatus TrackingAuthorizationStatus() =>
             ((delegate* unmanaged<nint, nint, AppTrackingTransparency.ATTrackingManagerAuthorizationStatus>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TrackingAuthorizationStatus.Value, Native.Library, "trackingAuthorizationStatus"u8));

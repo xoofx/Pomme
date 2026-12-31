@@ -678,12 +678,6 @@ public static unsafe partial class CoreImage
         private static class Cache_ClearCaches { internal static nint Value; }
         public void ClearCaches() =>
             ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ClearCaches.Value, Native.Library, "clearCaches"u8));
-        private static class Cache_InputImageMaximumSize { internal static nint Value; }
-        public CoreFoundation.CGSize InputImageMaximumSize() =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGSize>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InputImageMaximumSize.Value, Native.Library, "inputImageMaximumSize"u8));
-        private static class Cache_OutputImageMaximumSize { internal static nint Value; }
-        public CoreFoundation.CGSize OutputImageMaximumSize() =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGSize>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_OutputImageMaximumSize.Value, Native.Library, "outputImageMaximumSize"u8));
         private static class Cache_WorkingColorSpace { internal static nint Value; }
         public void* WorkingColorSpace() =>
             ((delegate* unmanaged<nint, nint, void*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WorkingColorSpace.Value, Native.Library, "workingColorSpace"u8));
@@ -896,6 +890,8 @@ public static unsafe partial class CoreImage
         public static implicit operator ObjCRuntime.ObjCObject(CIFilterProtocol value) => new(value.Handle);
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "CIFilter"u8);
         private static class Cache_CustomAttributes { internal static nint Value; }
+        public static bool CanInvoke_CustomAttributes(ObjCRuntime.ObjCClass receiver) =>
+            new ObjCRuntime.NSObjectProtocol(receiver.Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_CustomAttributes.Value, Native.Library, "customAttributes"u8)));
         public static Foundation.NSDictionary CustomAttributes(ObjCRuntime.ObjCClass receiver) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(receiver.Handle, ObjCRuntime.Selector(ref Cache_CustomAttributes.Value, Native.Library, "customAttributes"u8));
         private static class Cache_OutputImage { internal static nint Value; }

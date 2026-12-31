@@ -37,9 +37,6 @@ public static unsafe partial class Accounts
         private static class Cache_SetUsername { internal static nint Value; }
         public void SetUsername(Foundation.NSString arg_username) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetUsername.Value, Native.Library, "setUsername:"u8), arg_username);
-        private static class Cache_UserFullName { internal static nint Value; }
-        public Foundation.NSString UserFullName() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UserFullName.Value, Native.Library, "userFullName"u8));
         private static class Cache_Credential { internal static nint Value; }
         public Accounts.ACAccountCredential Credential() =>
             ((delegate* unmanaged<nint, nint, Accounts.ACAccountCredential>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Credential.Value, Native.Library, "credential"u8));
@@ -103,9 +100,6 @@ public static unsafe partial class Accounts
         private static class Cache_SaveAccountWithCompletionHandler { internal static nint Value; }
         public void SaveAccountWithCompletionHandler(Accounts.ACAccount arg_account, nint arg_completionHandler) =>
             ((delegate* unmanaged<nint, nint, Accounts.ACAccount, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SaveAccountWithCompletionHandler.Value, Native.Library, "saveAccount:withCompletionHandler:"u8), arg_account, arg_completionHandler);
-        private static class Cache_RequestAccessToAccountsWithTypeWithCompletionHandler { internal static nint Value; }
-        public void RequestAccessToAccountsWithTypeWithCompletionHandler(Accounts.ACAccountType arg_accountType, nint arg_handler) =>
-            ((delegate* unmanaged<nint, nint, Accounts.ACAccountType, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RequestAccessToAccountsWithTypeWithCompletionHandler.Value, Native.Library, "requestAccessToAccountsWithType:withCompletionHandler:"u8), arg_accountType, arg_handler);
         private static class Cache_RequestAccessToAccountsWithTypeOptionsCompletion { internal static nint Value; }
         public void RequestAccessToAccountsWithTypeOptionsCompletion(Accounts.ACAccountType arg_accountType, Foundation.NSDictionary arg_options, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Accounts.ACAccountType, Foundation.NSDictionary, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RequestAccessToAccountsWithTypeOptionsCompletion.Value, Native.Library, "requestAccessToAccountsWithType:options:completion:"u8), arg_accountType, arg_options, arg_completion);

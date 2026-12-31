@@ -57,9 +57,6 @@ public static unsafe partial class AudioVideoBridging
         private static class Cache_IsAVBCapableInterfaceNamed { internal static nint Value; }
         public static bool IsAVBCapableInterfaceNamed(Foundation.NSString arg_anInterfaceName) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, bool>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_IsAVBCapableInterfaceNamed.Value, Native.Library, "isAVBCapableInterfaceNamed:"u8), arg_anInterfaceName);
-        private static class Cache_Init { internal static nint Value; }
-        public AVBInterface Init() =>
-            ((delegate* unmanaged<nint, nint, AVBInterface>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithInterfaceName { internal static nint Value; }
         public AVBInterface InitWithInterfaceName(Foundation.NSString arg_anInterfaceName) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, AVBInterface>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithInterfaceName.Value, Native.Library, "initWithInterfaceName:"u8), arg_anInterfaceName);
@@ -350,9 +347,6 @@ public static unsafe partial class AudioVideoBridging
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVB1722ControlInterface"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVB1722ControlInterface Init() =>
-            ((delegate* unmanaged<nint, nint, AVB1722ControlInterface>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithInterfaceName { internal static nint Value; }
         public AVB1722ControlInterface InitWithInterfaceName(Foundation.NSString arg_anInterfaceName) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, AVB1722ControlInterface>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithInterfaceName.Value, Native.Library, "initWithInterfaceName:"u8), arg_anInterfaceName);

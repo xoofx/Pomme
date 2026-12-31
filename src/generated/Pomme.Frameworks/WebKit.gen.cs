@@ -13,9 +13,6 @@ public static unsafe partial class WebKit
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "WKBackForwardListItem"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public WKBackForwardListItem Init() =>
-            ((delegate* unmanaged<nint, nint, WKBackForwardListItem>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_URL { internal static nint Value; }
         public Foundation.NSURL URL() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSURL>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_URL.Value, Native.Library, "URL"u8));
@@ -96,12 +93,6 @@ public static unsafe partial class WebKit
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "WKContentWorld"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static WKContentWorld New() =>
-            ((delegate* unmanaged<nint, nint, WKContentWorld>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public WKContentWorld Init() =>
-            ((delegate* unmanaged<nint, nint, WKContentWorld>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_WorldWithName { internal static nint Value; }
         public static WebKit.WKContentWorld WorldWithName(Foundation.NSString arg_name) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, WebKit.WKContentWorld>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_WorldWithName.Value, Native.Library, "worldWithName:"u8), arg_name);
@@ -623,12 +614,6 @@ public static unsafe partial class WebKit
         private static class Cache_SetInactiveSchedulingPolicy { internal static nint Value; }
         public void SetInactiveSchedulingPolicy(WebKit.WKInactiveSchedulingPolicy arg_inactiveSchedulingPolicy) =>
             ((delegate* unmanaged<nint, nint, WebKit.WKInactiveSchedulingPolicy, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetInactiveSchedulingPolicy.Value, Native.Library, "setInactiveSchedulingPolicy:"u8), arg_inactiveSchedulingPolicy);
-        private static class Cache_IsLookToScrollEnabled { internal static nint Value; }
-        public bool IsLookToScrollEnabled() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsLookToScrollEnabled.Value, Native.Library, "isLookToScrollEnabled"u8));
-        private static class Cache_SetIsLookToScrollEnabled { internal static nint Value; }
-        public void SetIsLookToScrollEnabled(bool arg_isLookToScrollEnabled) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetIsLookToScrollEnabled.Value, Native.Library, "setIsLookToScrollEnabled:"u8), arg_isLookToScrollEnabled);
         private static class Cache_JavaEnabled { internal static nint Value; }
         public bool JavaEnabled() =>
             ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_JavaEnabled.Value, Native.Library, "javaEnabled"u8));
@@ -781,9 +766,6 @@ public static unsafe partial class WebKit
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "WKSecurityOrigin"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public WKSecurityOrigin Init() =>
-            ((delegate* unmanaged<nint, nint, WKSecurityOrigin>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InstanceProtocol { internal static nint Value; }
         public Foundation.NSString InstanceProtocol() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InstanceProtocol.Value, Native.Library, "protocol"u8));
@@ -899,12 +881,6 @@ public static unsafe partial class WebKit
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static WKWebExtensionControllerConfiguration New() =>
-            ((delegate* unmanaged<nint, nint, WKWebExtensionControllerConfiguration>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public WKWebExtensionControllerConfiguration Init() =>
-            ((delegate* unmanaged<nint, nint, WKWebExtensionControllerConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_DefaultConfiguration { internal static nint Value; }
         public static WKWebExtensionControllerConfiguration DefaultConfiguration() =>
             ((delegate* unmanaged<nint, nint, WKWebExtensionControllerConfiguration>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DefaultConfiguration.Value, Native.Library, "defaultConfiguration"u8));
@@ -947,12 +923,6 @@ public static unsafe partial class WebKit
         private static class Cache_NonPersistentDataStore { internal static nint Value; }
         public static WebKit.WKWebsiteDataStore NonPersistentDataStore() =>
             ((delegate* unmanaged<nint, nint, WebKit.WKWebsiteDataStore>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_NonPersistentDataStore.Value, Native.Library, "nonPersistentDataStore"u8));
-        private static class Cache_New { internal static nint Value; }
-        public WKWebsiteDataStore New() =>
-            ((delegate* unmanaged<nint, nint, WKWebsiteDataStore>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public WKWebsiteDataStore Init() =>
-            ((delegate* unmanaged<nint, nint, WKWebsiteDataStore>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_AllWebsiteDataTypes { internal static nint Value; }
         public static Foundation.NSSet AllWebsiteDataTypes() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSSet>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AllWebsiteDataTypes.Value, Native.Library, "allWebsiteDataTypes"u8));
@@ -1017,9 +987,6 @@ public static unsafe partial class WebKit
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "WKHTTPCookieStore"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public WKHTTPCookieStore Init() =>
-            ((delegate* unmanaged<nint, nint, WKHTTPCookieStore>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_GetAllCookies { internal static nint Value; }
         public void GetAllCookies(nint arg_completionHandler) =>
             ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GetAllCookies.Value, Native.Library, "getAllCookies:"u8), arg_completionHandler);
@@ -1052,6 +1019,8 @@ public static unsafe partial class WebKit
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "WKHTTPCookieStoreObserver"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_CookiesDidChangeInCookieStore { internal static nint Value; }
+        public bool CanInvoke_CookiesDidChangeInCookieStore() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_CookiesDidChangeInCookieStore.Value, Native.Library, "cookiesDidChangeInCookieStore:"u8)));
         public void CookiesDidChangeInCookieStore(WebKit.WKHTTPCookieStore arg_cookieStore) =>
             ((delegate* unmanaged<nint, nint, WebKit.WKHTTPCookieStore, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CookiesDidChangeInCookieStore.Value, Native.Library, "cookiesDidChangeInCookieStore:"u8), arg_cookieStore);
     }
@@ -1062,39 +1031,63 @@ public static unsafe partial class WebKit
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "WKWebExtensionControllerDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_WebExtensionControllerOpenWindowsForExtensionContext { internal static nint Value; }
+        public bool CanInvoke_WebExtensionControllerOpenWindowsForExtensionContext() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WebExtensionControllerOpenWindowsForExtensionContext.Value, Native.Library, "webExtensionController:openWindowsForExtensionContext:"u8)));
         public Foundation.NSArray WebExtensionControllerOpenWindowsForExtensionContext(WebKit.WKWebExtensionController arg_controller, WebKit.WKWebExtensionContext arg_extensionContext) =>
             ((delegate* unmanaged<nint, nint, WebKit.WKWebExtensionController, WebKit.WKWebExtensionContext, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebExtensionControllerOpenWindowsForExtensionContext.Value, Native.Library, "webExtensionController:openWindowsForExtensionContext:"u8), arg_controller, arg_extensionContext);
         private static class Cache_WebExtensionControllerFocusedWindowForExtensionContext { internal static nint Value; }
+        public bool CanInvoke_WebExtensionControllerFocusedWindowForExtensionContext() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WebExtensionControllerFocusedWindowForExtensionContext.Value, Native.Library, "webExtensionController:focusedWindowForExtensionContext:"u8)));
         public WebKit.WKWebExtensionWindowProtocol WebExtensionControllerFocusedWindowForExtensionContext(WebKit.WKWebExtensionController arg_controller, WebKit.WKWebExtensionContext arg_extensionContext) =>
             ((delegate* unmanaged<nint, nint, WebKit.WKWebExtensionController, WebKit.WKWebExtensionContext, WebKit.WKWebExtensionWindowProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebExtensionControllerFocusedWindowForExtensionContext.Value, Native.Library, "webExtensionController:focusedWindowForExtensionContext:"u8), arg_controller, arg_extensionContext);
         private static class Cache_WebExtensionControllerOpenNewWindowUsingConfigurationForExtensionContextCompletionHandler { internal static nint Value; }
+        public bool CanInvoke_WebExtensionControllerOpenNewWindowUsingConfigurationForExtensionContextCompletionHandler() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WebExtensionControllerOpenNewWindowUsingConfigurationForExtensionContextCompletionHandler.Value, Native.Library, "webExtensionController:openNewWindowUsingConfiguration:forExtensionContext:completionHandler:"u8)));
         public void WebExtensionControllerOpenNewWindowUsingConfigurationForExtensionContextCompletionHandler(WebKit.WKWebExtensionController arg_controller, WebKit.WKWebExtensionWindowConfiguration arg_configuration, WebKit.WKWebExtensionContext arg_extensionContext, nint arg_completionHandler) =>
             ((delegate* unmanaged<nint, nint, WebKit.WKWebExtensionController, WebKit.WKWebExtensionWindowConfiguration, WebKit.WKWebExtensionContext, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebExtensionControllerOpenNewWindowUsingConfigurationForExtensionContextCompletionHandler.Value, Native.Library, "webExtensionController:openNewWindowUsingConfiguration:forExtensionContext:completionHandler:"u8), arg_controller, arg_configuration, arg_extensionContext, arg_completionHandler);
         private static class Cache_WebExtensionControllerOpenNewTabUsingConfigurationForExtensionContextCompletionHandler { internal static nint Value; }
+        public bool CanInvoke_WebExtensionControllerOpenNewTabUsingConfigurationForExtensionContextCompletionHandler() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WebExtensionControllerOpenNewTabUsingConfigurationForExtensionContextCompletionHandler.Value, Native.Library, "webExtensionController:openNewTabUsingConfiguration:forExtensionContext:completionHandler:"u8)));
         public void WebExtensionControllerOpenNewTabUsingConfigurationForExtensionContextCompletionHandler(WebKit.WKWebExtensionController arg_controller, WebKit.WKWebExtensionTabConfiguration arg_configuration, WebKit.WKWebExtensionContext arg_extensionContext, nint arg_completionHandler) =>
             ((delegate* unmanaged<nint, nint, WebKit.WKWebExtensionController, WebKit.WKWebExtensionTabConfiguration, WebKit.WKWebExtensionContext, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebExtensionControllerOpenNewTabUsingConfigurationForExtensionContextCompletionHandler.Value, Native.Library, "webExtensionController:openNewTabUsingConfiguration:forExtensionContext:completionHandler:"u8), arg_controller, arg_configuration, arg_extensionContext, arg_completionHandler);
         private static class Cache_WebExtensionControllerOpenOptionsPageForExtensionContextCompletionHandler { internal static nint Value; }
+        public bool CanInvoke_WebExtensionControllerOpenOptionsPageForExtensionContextCompletionHandler() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WebExtensionControllerOpenOptionsPageForExtensionContextCompletionHandler.Value, Native.Library, "webExtensionController:openOptionsPageForExtensionContext:completionHandler:"u8)));
         public void WebExtensionControllerOpenOptionsPageForExtensionContextCompletionHandler(WebKit.WKWebExtensionController arg_controller, WebKit.WKWebExtensionContext arg_extensionContext, nint arg_completionHandler) =>
             ((delegate* unmanaged<nint, nint, WebKit.WKWebExtensionController, WebKit.WKWebExtensionContext, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebExtensionControllerOpenOptionsPageForExtensionContextCompletionHandler.Value, Native.Library, "webExtensionController:openOptionsPageForExtensionContext:completionHandler:"u8), arg_controller, arg_extensionContext, arg_completionHandler);
         private static class Cache_WebExtensionControllerPromptForPermissionsInTabForExtensionContextCompletionHandler { internal static nint Value; }
+        public bool CanInvoke_WebExtensionControllerPromptForPermissionsInTabForExtensionContextCompletionHandler() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WebExtensionControllerPromptForPermissionsInTabForExtensionContextCompletionHandler.Value, Native.Library, "webExtensionController:promptForPermissions:inTab:forExtensionContext:completionHandler:"u8)));
         public void WebExtensionControllerPromptForPermissionsInTabForExtensionContextCompletionHandler(WebKit.WKWebExtensionController arg_controller, Foundation.NSSet arg_permissions, WebKit.WKWebExtensionTabProtocol arg_tab, WebKit.WKWebExtensionContext arg_extensionContext, nint arg_completionHandler) =>
             ((delegate* unmanaged<nint, nint, WebKit.WKWebExtensionController, Foundation.NSSet, WebKit.WKWebExtensionTabProtocol, WebKit.WKWebExtensionContext, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebExtensionControllerPromptForPermissionsInTabForExtensionContextCompletionHandler.Value, Native.Library, "webExtensionController:promptForPermissions:inTab:forExtensionContext:completionHandler:"u8), arg_controller, arg_permissions, arg_tab, arg_extensionContext, arg_completionHandler);
         private static class Cache_WebExtensionControllerPromptForPermissionToAccessURLsInTabForExtensionContextCompletionHandler { internal static nint Value; }
+        public bool CanInvoke_WebExtensionControllerPromptForPermissionToAccessURLsInTabForExtensionContextCompletionHandler() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WebExtensionControllerPromptForPermissionToAccessURLsInTabForExtensionContextCompletionHandler.Value, Native.Library, "webExtensionController:promptForPermissionToAccessURLs:inTab:forExtensionContext:completionHandler:"u8)));
         public void WebExtensionControllerPromptForPermissionToAccessURLsInTabForExtensionContextCompletionHandler(WebKit.WKWebExtensionController arg_controller, Foundation.NSSet arg_urls, WebKit.WKWebExtensionTabProtocol arg_tab, WebKit.WKWebExtensionContext arg_extensionContext, nint arg_completionHandler) =>
             ((delegate* unmanaged<nint, nint, WebKit.WKWebExtensionController, Foundation.NSSet, WebKit.WKWebExtensionTabProtocol, WebKit.WKWebExtensionContext, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebExtensionControllerPromptForPermissionToAccessURLsInTabForExtensionContextCompletionHandler.Value, Native.Library, "webExtensionController:promptForPermissionToAccessURLs:inTab:forExtensionContext:completionHandler:"u8), arg_controller, arg_urls, arg_tab, arg_extensionContext, arg_completionHandler);
         private static class Cache_WebExtensionControllerPromptForPermissionMatchPatternsInTabForExtensionContextCompletionHandler { internal static nint Value; }
+        public bool CanInvoke_WebExtensionControllerPromptForPermissionMatchPatternsInTabForExtensionContextCompletionHandler() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WebExtensionControllerPromptForPermissionMatchPatternsInTabForExtensionContextCompletionHandler.Value, Native.Library, "webExtensionController:promptForPermissionMatchPatterns:inTab:forExtensionContext:completionHandler:"u8)));
         public void WebExtensionControllerPromptForPermissionMatchPatternsInTabForExtensionContextCompletionHandler(WebKit.WKWebExtensionController arg_controller, Foundation.NSSet arg_matchPatterns, WebKit.WKWebExtensionTabProtocol arg_tab, WebKit.WKWebExtensionContext arg_extensionContext, nint arg_completionHandler) =>
             ((delegate* unmanaged<nint, nint, WebKit.WKWebExtensionController, Foundation.NSSet, WebKit.WKWebExtensionTabProtocol, WebKit.WKWebExtensionContext, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebExtensionControllerPromptForPermissionMatchPatternsInTabForExtensionContextCompletionHandler.Value, Native.Library, "webExtensionController:promptForPermissionMatchPatterns:inTab:forExtensionContext:completionHandler:"u8), arg_controller, arg_matchPatterns, arg_tab, arg_extensionContext, arg_completionHandler);
         private static class Cache_WebExtensionControllerDidUpdateActionForExtensionContext { internal static nint Value; }
+        public bool CanInvoke_WebExtensionControllerDidUpdateActionForExtensionContext() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WebExtensionControllerDidUpdateActionForExtensionContext.Value, Native.Library, "webExtensionController:didUpdateAction:forExtensionContext:"u8)));
         public void WebExtensionControllerDidUpdateActionForExtensionContext(WebKit.WKWebExtensionController arg_controller, WebKit.WKWebExtensionAction arg_action, WebKit.WKWebExtensionContext arg_context) =>
             ((delegate* unmanaged<nint, nint, WebKit.WKWebExtensionController, WebKit.WKWebExtensionAction, WebKit.WKWebExtensionContext, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebExtensionControllerDidUpdateActionForExtensionContext.Value, Native.Library, "webExtensionController:didUpdateAction:forExtensionContext:"u8), arg_controller, arg_action, arg_context);
         private static class Cache_WebExtensionControllerPresentPopupForActionForExtensionContextCompletionHandler { internal static nint Value; }
+        public bool CanInvoke_WebExtensionControllerPresentPopupForActionForExtensionContextCompletionHandler() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WebExtensionControllerPresentPopupForActionForExtensionContextCompletionHandler.Value, Native.Library, "webExtensionController:presentPopupForAction:forExtensionContext:completionHandler:"u8)));
         public void WebExtensionControllerPresentPopupForActionForExtensionContextCompletionHandler(WebKit.WKWebExtensionController arg_controller, WebKit.WKWebExtensionAction arg_action, WebKit.WKWebExtensionContext arg_context, nint arg_completionHandler) =>
             ((delegate* unmanaged<nint, nint, WebKit.WKWebExtensionController, WebKit.WKWebExtensionAction, WebKit.WKWebExtensionContext, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebExtensionControllerPresentPopupForActionForExtensionContextCompletionHandler.Value, Native.Library, "webExtensionController:presentPopupForAction:forExtensionContext:completionHandler:"u8), arg_controller, arg_action, arg_context, arg_completionHandler);
         private static class Cache_WebExtensionControllerSendMessageToApplicationWithIdentifierForExtensionContextReplyHandler { internal static nint Value; }
+        public bool CanInvoke_WebExtensionControllerSendMessageToApplicationWithIdentifierForExtensionContextReplyHandler() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WebExtensionControllerSendMessageToApplicationWithIdentifierForExtensionContextReplyHandler.Value, Native.Library, "webExtensionController:sendMessage:toApplicationWithIdentifier:forExtensionContext:replyHandler:"u8)));
         public void WebExtensionControllerSendMessageToApplicationWithIdentifierForExtensionContextReplyHandler(WebKit.WKWebExtensionController arg_controller, ObjCRuntime.ObjCObject arg_message, Foundation.NSString arg_applicationIdentifier, WebKit.WKWebExtensionContext arg_extensionContext, nint arg_replyHandler) =>
             ((delegate* unmanaged<nint, nint, WebKit.WKWebExtensionController, ObjCRuntime.ObjCObject, Foundation.NSString, WebKit.WKWebExtensionContext, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebExtensionControllerSendMessageToApplicationWithIdentifierForExtensionContextReplyHandler.Value, Native.Library, "webExtensionController:sendMessage:toApplicationWithIdentifier:forExtensionContext:replyHandler:"u8), arg_controller, arg_message, arg_applicationIdentifier, arg_extensionContext, arg_replyHandler);
         private static class Cache_WebExtensionControllerConnectUsingMessagePortForExtensionContextCompletionHandler { internal static nint Value; }
+        public bool CanInvoke_WebExtensionControllerConnectUsingMessagePortForExtensionContextCompletionHandler() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WebExtensionControllerConnectUsingMessagePortForExtensionContextCompletionHandler.Value, Native.Library, "webExtensionController:connectUsingMessagePort:forExtensionContext:completionHandler:"u8)));
         public void WebExtensionControllerConnectUsingMessagePortForExtensionContextCompletionHandler(WebKit.WKWebExtensionController arg_controller, WebKit.WKWebExtensionMessagePort arg_port, WebKit.WKWebExtensionContext arg_extensionContext, nint arg_completionHandler) =>
             ((delegate* unmanaged<nint, nint, WebKit.WKWebExtensionController, WebKit.WKWebExtensionMessagePort, WebKit.WKWebExtensionContext, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebExtensionControllerConnectUsingMessagePortForExtensionContextCompletionHandler.Value, Native.Library, "webExtensionController:connectUsingMessagePort:forExtensionContext:completionHandler:"u8), arg_controller, arg_port, arg_extensionContext, arg_completionHandler);
     }
@@ -1105,36 +1098,58 @@ public static unsafe partial class WebKit
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "WKWebExtensionWindow"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_TabsForWebExtensionContext { internal static nint Value; }
+        public bool CanInvoke_TabsForWebExtensionContext() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_TabsForWebExtensionContext.Value, Native.Library, "tabsForWebExtensionContext:"u8)));
         public Foundation.NSArray TabsForWebExtensionContext(WebKit.WKWebExtensionContext arg_context) =>
             ((delegate* unmanaged<nint, nint, WebKit.WKWebExtensionContext, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TabsForWebExtensionContext.Value, Native.Library, "tabsForWebExtensionContext:"u8), arg_context);
         private static class Cache_ActiveTabForWebExtensionContext { internal static nint Value; }
+        public bool CanInvoke_ActiveTabForWebExtensionContext() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ActiveTabForWebExtensionContext.Value, Native.Library, "activeTabForWebExtensionContext:"u8)));
         public WebKit.WKWebExtensionTabProtocol ActiveTabForWebExtensionContext(WebKit.WKWebExtensionContext arg_context) =>
             ((delegate* unmanaged<nint, nint, WebKit.WKWebExtensionContext, WebKit.WKWebExtensionTabProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ActiveTabForWebExtensionContext.Value, Native.Library, "activeTabForWebExtensionContext:"u8), arg_context);
         private static class Cache_WindowTypeForWebExtensionContext { internal static nint Value; }
+        public bool CanInvoke_WindowTypeForWebExtensionContext() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WindowTypeForWebExtensionContext.Value, Native.Library, "windowTypeForWebExtensionContext:"u8)));
         public WebKit.WKWebExtensionWindowType WindowTypeForWebExtensionContext(WebKit.WKWebExtensionContext arg_context) =>
             ((delegate* unmanaged<nint, nint, WebKit.WKWebExtensionContext, WebKit.WKWebExtensionWindowType>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WindowTypeForWebExtensionContext.Value, Native.Library, "windowTypeForWebExtensionContext:"u8), arg_context);
         private static class Cache_WindowStateForWebExtensionContext { internal static nint Value; }
+        public bool CanInvoke_WindowStateForWebExtensionContext() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WindowStateForWebExtensionContext.Value, Native.Library, "windowStateForWebExtensionContext:"u8)));
         public WebKit.WKWebExtensionWindowState WindowStateForWebExtensionContext(WebKit.WKWebExtensionContext arg_context) =>
             ((delegate* unmanaged<nint, nint, WebKit.WKWebExtensionContext, WebKit.WKWebExtensionWindowState>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WindowStateForWebExtensionContext.Value, Native.Library, "windowStateForWebExtensionContext:"u8), arg_context);
         private static class Cache_SetWindowStateForWebExtensionContextCompletionHandler { internal static nint Value; }
+        public bool CanInvoke_SetWindowStateForWebExtensionContextCompletionHandler() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SetWindowStateForWebExtensionContextCompletionHandler.Value, Native.Library, "setWindowState:forWebExtensionContext:completionHandler:"u8)));
         public void SetWindowStateForWebExtensionContextCompletionHandler(WebKit.WKWebExtensionWindowState arg_state, WebKit.WKWebExtensionContext arg_context, nint arg_completionHandler) =>
             ((delegate* unmanaged<nint, nint, WebKit.WKWebExtensionWindowState, WebKit.WKWebExtensionContext, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetWindowStateForWebExtensionContextCompletionHandler.Value, Native.Library, "setWindowState:forWebExtensionContext:completionHandler:"u8), arg_state, arg_context, arg_completionHandler);
         private static class Cache_IsPrivateForWebExtensionContext { internal static nint Value; }
+        public bool CanInvoke_IsPrivateForWebExtensionContext() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_IsPrivateForWebExtensionContext.Value, Native.Library, "isPrivateForWebExtensionContext:"u8)));
         public bool IsPrivateForWebExtensionContext(WebKit.WKWebExtensionContext arg_context) =>
             ((delegate* unmanaged<nint, nint, WebKit.WKWebExtensionContext, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsPrivateForWebExtensionContext.Value, Native.Library, "isPrivateForWebExtensionContext:"u8), arg_context);
         private static class Cache_ScreenFrameForWebExtensionContext { internal static nint Value; }
+        public bool CanInvoke_ScreenFrameForWebExtensionContext() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ScreenFrameForWebExtensionContext.Value, Native.Library, "screenFrameForWebExtensionContext:"u8)));
         public CoreFoundation.CGRect ScreenFrameForWebExtensionContext(WebKit.WKWebExtensionContext arg_context) =>
             ((delegate* unmanaged<nint, nint, WebKit.WKWebExtensionContext, CoreFoundation.CGRect>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ScreenFrameForWebExtensionContext.Value, Native.Library, "screenFrameForWebExtensionContext:"u8), arg_context);
         private static class Cache_FrameForWebExtensionContext { internal static nint Value; }
+        public bool CanInvoke_FrameForWebExtensionContext() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_FrameForWebExtensionContext.Value, Native.Library, "frameForWebExtensionContext:"u8)));
         public CoreFoundation.CGRect FrameForWebExtensionContext(WebKit.WKWebExtensionContext arg_context) =>
             ((delegate* unmanaged<nint, nint, WebKit.WKWebExtensionContext, CoreFoundation.CGRect>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FrameForWebExtensionContext.Value, Native.Library, "frameForWebExtensionContext:"u8), arg_context);
         private static class Cache_SetFrameForWebExtensionContextCompletionHandler { internal static nint Value; }
+        public bool CanInvoke_SetFrameForWebExtensionContextCompletionHandler() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SetFrameForWebExtensionContextCompletionHandler.Value, Native.Library, "setFrame:forWebExtensionContext:completionHandler:"u8)));
         public void SetFrameForWebExtensionContextCompletionHandler(CoreFoundation.CGRect arg_frame, WebKit.WKWebExtensionContext arg_context, nint arg_completionHandler) =>
             ((delegate* unmanaged<nint, nint, CoreFoundation.CGRect, WebKit.WKWebExtensionContext, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetFrameForWebExtensionContextCompletionHandler.Value, Native.Library, "setFrame:forWebExtensionContext:completionHandler:"u8), arg_frame, arg_context, arg_completionHandler);
         private static class Cache_FocusForWebExtensionContextCompletionHandler { internal static nint Value; }
+        public bool CanInvoke_FocusForWebExtensionContextCompletionHandler() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_FocusForWebExtensionContextCompletionHandler.Value, Native.Library, "focusForWebExtensionContext:completionHandler:"u8)));
         public void FocusForWebExtensionContextCompletionHandler(WebKit.WKWebExtensionContext arg_context, nint arg_completionHandler) =>
             ((delegate* unmanaged<nint, nint, WebKit.WKWebExtensionContext, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FocusForWebExtensionContextCompletionHandler.Value, Native.Library, "focusForWebExtensionContext:completionHandler:"u8), arg_context, arg_completionHandler);
         private static class Cache_CloseForWebExtensionContextCompletionHandler { internal static nint Value; }
+        public bool CanInvoke_CloseForWebExtensionContextCompletionHandler() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_CloseForWebExtensionContextCompletionHandler.Value, Native.Library, "closeForWebExtensionContext:completionHandler:"u8)));
         public void CloseForWebExtensionContextCompletionHandler(WebKit.WKWebExtensionContext arg_context, nint arg_completionHandler) =>
             ((delegate* unmanaged<nint, nint, WebKit.WKWebExtensionContext, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CloseForWebExtensionContextCompletionHandler.Value, Native.Library, "closeForWebExtensionContext:completionHandler:"u8), arg_context, arg_completionHandler);
     }
@@ -1145,12 +1160,6 @@ public static unsafe partial class WebKit
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "WKWebExtensionContext"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static WKWebExtensionContext New() =>
-            ((delegate* unmanaged<nint, nint, WKWebExtensionContext>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public WKWebExtensionContext Init() =>
-            ((delegate* unmanaged<nint, nint, WKWebExtensionContext>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_ContextForExtension { internal static nint Value; }
         public static WKWebExtensionContext ContextForExtension(WebKit.WKWebExtension arg_extension) =>
             ((delegate* unmanaged<nint, nint, WebKit.WKWebExtension, WKWebExtensionContext>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ContextForExtension.Value, Native.Library, "contextForExtension:"u8), arg_extension);
@@ -1396,12 +1405,6 @@ public static unsafe partial class WebKit
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "WKWebExtension"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static WKWebExtension New() =>
-            ((delegate* unmanaged<nint, nint, WKWebExtension>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public WKWebExtension Init() =>
-            ((delegate* unmanaged<nint, nint, WKWebExtension>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_ExtensionWithAppExtensionBundleCompletionHandler { internal static nint Value; }
         public static void ExtensionWithAppExtensionBundleCompletionHandler(Foundation.NSBundle arg_appExtensionBundle, nint arg_completionHandler) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSBundle, nint, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ExtensionWithAppExtensionBundleCompletionHandler.Value, Native.Library, "extensionWithAppExtensionBundle:completionHandler:"u8), arg_appExtensionBundle, arg_completionHandler);
@@ -1493,12 +1496,6 @@ public static unsafe partial class WebKit
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static WKWebExtensionMatchPattern New() =>
-            ((delegate* unmanaged<nint, nint, WKWebExtensionMatchPattern>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public WKWebExtensionMatchPattern Init() =>
-            ((delegate* unmanaged<nint, nint, WKWebExtensionMatchPattern>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_RegisterCustomURLScheme { internal static nint Value; }
         public static void RegisterCustomURLScheme(Foundation.NSString arg_urlScheme) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_RegisterCustomURLScheme.Value, Native.Library, "registerCustomURLScheme:"u8), arg_urlScheme);
@@ -1558,102 +1555,168 @@ public static unsafe partial class WebKit
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "WKWebExtensionTab"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_WindowForWebExtensionContext { internal static nint Value; }
+        public bool CanInvoke_WindowForWebExtensionContext() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WindowForWebExtensionContext.Value, Native.Library, "windowForWebExtensionContext:"u8)));
         public WebKit.WKWebExtensionWindowProtocol WindowForWebExtensionContext(WebKit.WKWebExtensionContext arg_context) =>
             ((delegate* unmanaged<nint, nint, WebKit.WKWebExtensionContext, WebKit.WKWebExtensionWindowProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WindowForWebExtensionContext.Value, Native.Library, "windowForWebExtensionContext:"u8), arg_context);
         private static class Cache_IndexInWindowForWebExtensionContext { internal static nint Value; }
+        public bool CanInvoke_IndexInWindowForWebExtensionContext() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_IndexInWindowForWebExtensionContext.Value, Native.Library, "indexInWindowForWebExtensionContext:"u8)));
         public nuint IndexInWindowForWebExtensionContext(WebKit.WKWebExtensionContext arg_context) =>
             ((delegate* unmanaged<nint, nint, WebKit.WKWebExtensionContext, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IndexInWindowForWebExtensionContext.Value, Native.Library, "indexInWindowForWebExtensionContext:"u8), arg_context);
         private static class Cache_ParentTabForWebExtensionContext { internal static nint Value; }
+        public bool CanInvoke_ParentTabForWebExtensionContext() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ParentTabForWebExtensionContext.Value, Native.Library, "parentTabForWebExtensionContext:"u8)));
         public WebKit.WKWebExtensionTabProtocol ParentTabForWebExtensionContext(WebKit.WKWebExtensionContext arg_context) =>
             ((delegate* unmanaged<nint, nint, WebKit.WKWebExtensionContext, WebKit.WKWebExtensionTabProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ParentTabForWebExtensionContext.Value, Native.Library, "parentTabForWebExtensionContext:"u8), arg_context);
         private static class Cache_SetParentTabForWebExtensionContextCompletionHandler { internal static nint Value; }
+        public bool CanInvoke_SetParentTabForWebExtensionContextCompletionHandler() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SetParentTabForWebExtensionContextCompletionHandler.Value, Native.Library, "setParentTab:forWebExtensionContext:completionHandler:"u8)));
         public void SetParentTabForWebExtensionContextCompletionHandler(WebKit.WKWebExtensionTabProtocol arg_parentTab, WebKit.WKWebExtensionContext arg_context, nint arg_completionHandler) =>
             ((delegate* unmanaged<nint, nint, WebKit.WKWebExtensionTabProtocol, WebKit.WKWebExtensionContext, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetParentTabForWebExtensionContextCompletionHandler.Value, Native.Library, "setParentTab:forWebExtensionContext:completionHandler:"u8), arg_parentTab, arg_context, arg_completionHandler);
         private static class Cache_WebViewForWebExtensionContext { internal static nint Value; }
+        public bool CanInvoke_WebViewForWebExtensionContext() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WebViewForWebExtensionContext.Value, Native.Library, "webViewForWebExtensionContext:"u8)));
         public WebKit.WKWebView WebViewForWebExtensionContext(WebKit.WKWebExtensionContext arg_context) =>
             ((delegate* unmanaged<nint, nint, WebKit.WKWebExtensionContext, WebKit.WKWebView>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebViewForWebExtensionContext.Value, Native.Library, "webViewForWebExtensionContext:"u8), arg_context);
         private static class Cache_TitleForWebExtensionContext { internal static nint Value; }
+        public bool CanInvoke_TitleForWebExtensionContext() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_TitleForWebExtensionContext.Value, Native.Library, "titleForWebExtensionContext:"u8)));
         public Foundation.NSString TitleForWebExtensionContext(WebKit.WKWebExtensionContext arg_context) =>
             ((delegate* unmanaged<nint, nint, WebKit.WKWebExtensionContext, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TitleForWebExtensionContext.Value, Native.Library, "titleForWebExtensionContext:"u8), arg_context);
         private static class Cache_IsPinnedForWebExtensionContext { internal static nint Value; }
+        public bool CanInvoke_IsPinnedForWebExtensionContext() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_IsPinnedForWebExtensionContext.Value, Native.Library, "isPinnedForWebExtensionContext:"u8)));
         public bool IsPinnedForWebExtensionContext(WebKit.WKWebExtensionContext arg_context) =>
             ((delegate* unmanaged<nint, nint, WebKit.WKWebExtensionContext, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsPinnedForWebExtensionContext.Value, Native.Library, "isPinnedForWebExtensionContext:"u8), arg_context);
         private static class Cache_SetPinnedForWebExtensionContextCompletionHandler { internal static nint Value; }
+        public bool CanInvoke_SetPinnedForWebExtensionContextCompletionHandler() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SetPinnedForWebExtensionContextCompletionHandler.Value, Native.Library, "setPinned:forWebExtensionContext:completionHandler:"u8)));
         public void SetPinnedForWebExtensionContextCompletionHandler(bool arg_pinned, WebKit.WKWebExtensionContext arg_context, nint arg_completionHandler) =>
             ((delegate* unmanaged<nint, nint, bool, WebKit.WKWebExtensionContext, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPinnedForWebExtensionContextCompletionHandler.Value, Native.Library, "setPinned:forWebExtensionContext:completionHandler:"u8), arg_pinned, arg_context, arg_completionHandler);
         private static class Cache_IsReaderModeAvailableForWebExtensionContext { internal static nint Value; }
+        public bool CanInvoke_IsReaderModeAvailableForWebExtensionContext() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_IsReaderModeAvailableForWebExtensionContext.Value, Native.Library, "isReaderModeAvailableForWebExtensionContext:"u8)));
         public bool IsReaderModeAvailableForWebExtensionContext(WebKit.WKWebExtensionContext arg_context) =>
             ((delegate* unmanaged<nint, nint, WebKit.WKWebExtensionContext, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsReaderModeAvailableForWebExtensionContext.Value, Native.Library, "isReaderModeAvailableForWebExtensionContext:"u8), arg_context);
         private static class Cache_IsReaderModeActiveForWebExtensionContext { internal static nint Value; }
+        public bool CanInvoke_IsReaderModeActiveForWebExtensionContext() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_IsReaderModeActiveForWebExtensionContext.Value, Native.Library, "isReaderModeActiveForWebExtensionContext:"u8)));
         public bool IsReaderModeActiveForWebExtensionContext(WebKit.WKWebExtensionContext arg_context) =>
             ((delegate* unmanaged<nint, nint, WebKit.WKWebExtensionContext, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsReaderModeActiveForWebExtensionContext.Value, Native.Library, "isReaderModeActiveForWebExtensionContext:"u8), arg_context);
         private static class Cache_SetReaderModeActiveForWebExtensionContextCompletionHandler { internal static nint Value; }
+        public bool CanInvoke_SetReaderModeActiveForWebExtensionContextCompletionHandler() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SetReaderModeActiveForWebExtensionContextCompletionHandler.Value, Native.Library, "setReaderModeActive:forWebExtensionContext:completionHandler:"u8)));
         public void SetReaderModeActiveForWebExtensionContextCompletionHandler(bool arg_active, WebKit.WKWebExtensionContext arg_context, nint arg_completionHandler) =>
             ((delegate* unmanaged<nint, nint, bool, WebKit.WKWebExtensionContext, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetReaderModeActiveForWebExtensionContextCompletionHandler.Value, Native.Library, "setReaderModeActive:forWebExtensionContext:completionHandler:"u8), arg_active, arg_context, arg_completionHandler);
         private static class Cache_IsPlayingAudioForWebExtensionContext { internal static nint Value; }
+        public bool CanInvoke_IsPlayingAudioForWebExtensionContext() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_IsPlayingAudioForWebExtensionContext.Value, Native.Library, "isPlayingAudioForWebExtensionContext:"u8)));
         public bool IsPlayingAudioForWebExtensionContext(WebKit.WKWebExtensionContext arg_context) =>
             ((delegate* unmanaged<nint, nint, WebKit.WKWebExtensionContext, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsPlayingAudioForWebExtensionContext.Value, Native.Library, "isPlayingAudioForWebExtensionContext:"u8), arg_context);
         private static class Cache_IsMutedForWebExtensionContext { internal static nint Value; }
+        public bool CanInvoke_IsMutedForWebExtensionContext() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_IsMutedForWebExtensionContext.Value, Native.Library, "isMutedForWebExtensionContext:"u8)));
         public bool IsMutedForWebExtensionContext(WebKit.WKWebExtensionContext arg_context) =>
             ((delegate* unmanaged<nint, nint, WebKit.WKWebExtensionContext, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsMutedForWebExtensionContext.Value, Native.Library, "isMutedForWebExtensionContext:"u8), arg_context);
         private static class Cache_SetMutedForWebExtensionContextCompletionHandler { internal static nint Value; }
+        public bool CanInvoke_SetMutedForWebExtensionContextCompletionHandler() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SetMutedForWebExtensionContextCompletionHandler.Value, Native.Library, "setMuted:forWebExtensionContext:completionHandler:"u8)));
         public void SetMutedForWebExtensionContextCompletionHandler(bool arg_muted, WebKit.WKWebExtensionContext arg_context, nint arg_completionHandler) =>
             ((delegate* unmanaged<nint, nint, bool, WebKit.WKWebExtensionContext, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetMutedForWebExtensionContextCompletionHandler.Value, Native.Library, "setMuted:forWebExtensionContext:completionHandler:"u8), arg_muted, arg_context, arg_completionHandler);
         private static class Cache_SizeForWebExtensionContext { internal static nint Value; }
+        public bool CanInvoke_SizeForWebExtensionContext() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SizeForWebExtensionContext.Value, Native.Library, "sizeForWebExtensionContext:"u8)));
         public CoreFoundation.CGSize SizeForWebExtensionContext(WebKit.WKWebExtensionContext arg_context) =>
             ((delegate* unmanaged<nint, nint, WebKit.WKWebExtensionContext, CoreFoundation.CGSize>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SizeForWebExtensionContext.Value, Native.Library, "sizeForWebExtensionContext:"u8), arg_context);
         private static class Cache_ZoomFactorForWebExtensionContext { internal static nint Value; }
+        public bool CanInvoke_ZoomFactorForWebExtensionContext() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ZoomFactorForWebExtensionContext.Value, Native.Library, "zoomFactorForWebExtensionContext:"u8)));
         public double ZoomFactorForWebExtensionContext(WebKit.WKWebExtensionContext arg_context) =>
             ((delegate* unmanaged<nint, nint, WebKit.WKWebExtensionContext, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ZoomFactorForWebExtensionContext.Value, Native.Library, "zoomFactorForWebExtensionContext:"u8), arg_context);
         private static class Cache_SetZoomFactorForWebExtensionContextCompletionHandler { internal static nint Value; }
+        public bool CanInvoke_SetZoomFactorForWebExtensionContextCompletionHandler() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SetZoomFactorForWebExtensionContextCompletionHandler.Value, Native.Library, "setZoomFactor:forWebExtensionContext:completionHandler:"u8)));
         public void SetZoomFactorForWebExtensionContextCompletionHandler(double arg_zoomFactor, WebKit.WKWebExtensionContext arg_context, nint arg_completionHandler) =>
             ((delegate* unmanaged<nint, nint, double, WebKit.WKWebExtensionContext, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetZoomFactorForWebExtensionContextCompletionHandler.Value, Native.Library, "setZoomFactor:forWebExtensionContext:completionHandler:"u8), arg_zoomFactor, arg_context, arg_completionHandler);
         private static class Cache_UrlForWebExtensionContext { internal static nint Value; }
+        public bool CanInvoke_UrlForWebExtensionContext() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_UrlForWebExtensionContext.Value, Native.Library, "urlForWebExtensionContext:"u8)));
         public Foundation.NSURL UrlForWebExtensionContext(WebKit.WKWebExtensionContext arg_context) =>
             ((delegate* unmanaged<nint, nint, WebKit.WKWebExtensionContext, Foundation.NSURL>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UrlForWebExtensionContext.Value, Native.Library, "urlForWebExtensionContext:"u8), arg_context);
         private static class Cache_PendingURLForWebExtensionContext { internal static nint Value; }
+        public bool CanInvoke_PendingURLForWebExtensionContext() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PendingURLForWebExtensionContext.Value, Native.Library, "pendingURLForWebExtensionContext:"u8)));
         public Foundation.NSURL PendingURLForWebExtensionContext(WebKit.WKWebExtensionContext arg_context) =>
             ((delegate* unmanaged<nint, nint, WebKit.WKWebExtensionContext, Foundation.NSURL>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PendingURLForWebExtensionContext.Value, Native.Library, "pendingURLForWebExtensionContext:"u8), arg_context);
         private static class Cache_IsLoadingCompleteForWebExtensionContext { internal static nint Value; }
+        public bool CanInvoke_IsLoadingCompleteForWebExtensionContext() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_IsLoadingCompleteForWebExtensionContext.Value, Native.Library, "isLoadingCompleteForWebExtensionContext:"u8)));
         public bool IsLoadingCompleteForWebExtensionContext(WebKit.WKWebExtensionContext arg_context) =>
             ((delegate* unmanaged<nint, nint, WebKit.WKWebExtensionContext, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsLoadingCompleteForWebExtensionContext.Value, Native.Library, "isLoadingCompleteForWebExtensionContext:"u8), arg_context);
         private static class Cache_DetectWebpageLocaleForWebExtensionContextCompletionHandler { internal static nint Value; }
+        public bool CanInvoke_DetectWebpageLocaleForWebExtensionContextCompletionHandler() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_DetectWebpageLocaleForWebExtensionContextCompletionHandler.Value, Native.Library, "detectWebpageLocaleForWebExtensionContext:completionHandler:"u8)));
         public void DetectWebpageLocaleForWebExtensionContextCompletionHandler(WebKit.WKWebExtensionContext arg_context, nint arg_completionHandler) =>
             ((delegate* unmanaged<nint, nint, WebKit.WKWebExtensionContext, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DetectWebpageLocaleForWebExtensionContextCompletionHandler.Value, Native.Library, "detectWebpageLocaleForWebExtensionContext:completionHandler:"u8), arg_context, arg_completionHandler);
         private static class Cache_TakeSnapshotUsingConfigurationForWebExtensionContextCompletionHandler { internal static nint Value; }
+        public bool CanInvoke_TakeSnapshotUsingConfigurationForWebExtensionContextCompletionHandler() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_TakeSnapshotUsingConfigurationForWebExtensionContextCompletionHandler.Value, Native.Library, "takeSnapshotUsingConfiguration:forWebExtensionContext:completionHandler:"u8)));
         public void TakeSnapshotUsingConfigurationForWebExtensionContextCompletionHandler(WebKit.WKSnapshotConfiguration arg_configuration, WebKit.WKWebExtensionContext arg_context, nint arg_completionHandler) =>
             ((delegate* unmanaged<nint, nint, WebKit.WKSnapshotConfiguration, WebKit.WKWebExtensionContext, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TakeSnapshotUsingConfigurationForWebExtensionContextCompletionHandler.Value, Native.Library, "takeSnapshotUsingConfiguration:forWebExtensionContext:completionHandler:"u8), arg_configuration, arg_context, arg_completionHandler);
         private static class Cache_LoadURLForWebExtensionContextCompletionHandler { internal static nint Value; }
+        public bool CanInvoke_LoadURLForWebExtensionContextCompletionHandler() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_LoadURLForWebExtensionContextCompletionHandler.Value, Native.Library, "loadURL:forWebExtensionContext:completionHandler:"u8)));
         public void LoadURLForWebExtensionContextCompletionHandler(Foundation.NSURL arg_url, WebKit.WKWebExtensionContext arg_context, nint arg_completionHandler) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSURL, WebKit.WKWebExtensionContext, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LoadURLForWebExtensionContextCompletionHandler.Value, Native.Library, "loadURL:forWebExtensionContext:completionHandler:"u8), arg_url, arg_context, arg_completionHandler);
         private static class Cache_ReloadFromOriginForWebExtensionContextCompletionHandler { internal static nint Value; }
+        public bool CanInvoke_ReloadFromOriginForWebExtensionContextCompletionHandler() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ReloadFromOriginForWebExtensionContextCompletionHandler.Value, Native.Library, "reloadFromOrigin:forWebExtensionContext:completionHandler:"u8)));
         public void ReloadFromOriginForWebExtensionContextCompletionHandler(bool arg_fromOrigin, WebKit.WKWebExtensionContext arg_context, nint arg_completionHandler) =>
             ((delegate* unmanaged<nint, nint, bool, WebKit.WKWebExtensionContext, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ReloadFromOriginForWebExtensionContextCompletionHandler.Value, Native.Library, "reloadFromOrigin:forWebExtensionContext:completionHandler:"u8), arg_fromOrigin, arg_context, arg_completionHandler);
         private static class Cache_GoBackForWebExtensionContextCompletionHandler { internal static nint Value; }
+        public bool CanInvoke_GoBackForWebExtensionContextCompletionHandler() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_GoBackForWebExtensionContextCompletionHandler.Value, Native.Library, "goBackForWebExtensionContext:completionHandler:"u8)));
         public void GoBackForWebExtensionContextCompletionHandler(WebKit.WKWebExtensionContext arg_context, nint arg_completionHandler) =>
             ((delegate* unmanaged<nint, nint, WebKit.WKWebExtensionContext, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GoBackForWebExtensionContextCompletionHandler.Value, Native.Library, "goBackForWebExtensionContext:completionHandler:"u8), arg_context, arg_completionHandler);
         private static class Cache_GoForwardForWebExtensionContextCompletionHandler { internal static nint Value; }
+        public bool CanInvoke_GoForwardForWebExtensionContextCompletionHandler() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_GoForwardForWebExtensionContextCompletionHandler.Value, Native.Library, "goForwardForWebExtensionContext:completionHandler:"u8)));
         public void GoForwardForWebExtensionContextCompletionHandler(WebKit.WKWebExtensionContext arg_context, nint arg_completionHandler) =>
             ((delegate* unmanaged<nint, nint, WebKit.WKWebExtensionContext, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GoForwardForWebExtensionContextCompletionHandler.Value, Native.Library, "goForwardForWebExtensionContext:completionHandler:"u8), arg_context, arg_completionHandler);
         private static class Cache_ActivateForWebExtensionContextCompletionHandler { internal static nint Value; }
+        public bool CanInvoke_ActivateForWebExtensionContextCompletionHandler() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ActivateForWebExtensionContextCompletionHandler.Value, Native.Library, "activateForWebExtensionContext:completionHandler:"u8)));
         public void ActivateForWebExtensionContextCompletionHandler(WebKit.WKWebExtensionContext arg_context, nint arg_completionHandler) =>
             ((delegate* unmanaged<nint, nint, WebKit.WKWebExtensionContext, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ActivateForWebExtensionContextCompletionHandler.Value, Native.Library, "activateForWebExtensionContext:completionHandler:"u8), arg_context, arg_completionHandler);
         private static class Cache_IsSelectedForWebExtensionContext { internal static nint Value; }
+        public bool CanInvoke_IsSelectedForWebExtensionContext() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_IsSelectedForWebExtensionContext.Value, Native.Library, "isSelectedForWebExtensionContext:"u8)));
         public bool IsSelectedForWebExtensionContext(WebKit.WKWebExtensionContext arg_context) =>
             ((delegate* unmanaged<nint, nint, WebKit.WKWebExtensionContext, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsSelectedForWebExtensionContext.Value, Native.Library, "isSelectedForWebExtensionContext:"u8), arg_context);
         private static class Cache_SetSelectedForWebExtensionContextCompletionHandler { internal static nint Value; }
+        public bool CanInvoke_SetSelectedForWebExtensionContextCompletionHandler() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SetSelectedForWebExtensionContextCompletionHandler.Value, Native.Library, "setSelected:forWebExtensionContext:completionHandler:"u8)));
         public void SetSelectedForWebExtensionContextCompletionHandler(bool arg_selected, WebKit.WKWebExtensionContext arg_context, nint arg_completionHandler) =>
             ((delegate* unmanaged<nint, nint, bool, WebKit.WKWebExtensionContext, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetSelectedForWebExtensionContextCompletionHandler.Value, Native.Library, "setSelected:forWebExtensionContext:completionHandler:"u8), arg_selected, arg_context, arg_completionHandler);
         private static class Cache_DuplicateUsingConfigurationForWebExtensionContextCompletionHandler { internal static nint Value; }
+        public bool CanInvoke_DuplicateUsingConfigurationForWebExtensionContextCompletionHandler() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_DuplicateUsingConfigurationForWebExtensionContextCompletionHandler.Value, Native.Library, "duplicateUsingConfiguration:forWebExtensionContext:completionHandler:"u8)));
         public void DuplicateUsingConfigurationForWebExtensionContextCompletionHandler(WebKit.WKWebExtensionTabConfiguration arg_configuration, WebKit.WKWebExtensionContext arg_context, nint arg_completionHandler) =>
             ((delegate* unmanaged<nint, nint, WebKit.WKWebExtensionTabConfiguration, WebKit.WKWebExtensionContext, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DuplicateUsingConfigurationForWebExtensionContextCompletionHandler.Value, Native.Library, "duplicateUsingConfiguration:forWebExtensionContext:completionHandler:"u8), arg_configuration, arg_context, arg_completionHandler);
         private static class Cache_CloseForWebExtensionContextCompletionHandler { internal static nint Value; }
+        public bool CanInvoke_CloseForWebExtensionContextCompletionHandler() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_CloseForWebExtensionContextCompletionHandler.Value, Native.Library, "closeForWebExtensionContext:completionHandler:"u8)));
         public void CloseForWebExtensionContextCompletionHandler(WebKit.WKWebExtensionContext arg_context, nint arg_completionHandler) =>
             ((delegate* unmanaged<nint, nint, WebKit.WKWebExtensionContext, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CloseForWebExtensionContextCompletionHandler.Value, Native.Library, "closeForWebExtensionContext:completionHandler:"u8), arg_context, arg_completionHandler);
         private static class Cache_ShouldGrantPermissionsOnUserGestureForWebExtensionContext { internal static nint Value; }
+        public bool CanInvoke_ShouldGrantPermissionsOnUserGestureForWebExtensionContext() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ShouldGrantPermissionsOnUserGestureForWebExtensionContext.Value, Native.Library, "shouldGrantPermissionsOnUserGestureForWebExtensionContext:"u8)));
         public bool ShouldGrantPermissionsOnUserGestureForWebExtensionContext(WebKit.WKWebExtensionContext arg_context) =>
             ((delegate* unmanaged<nint, nint, WebKit.WKWebExtensionContext, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ShouldGrantPermissionsOnUserGestureForWebExtensionContext.Value, Native.Library, "shouldGrantPermissionsOnUserGestureForWebExtensionContext:"u8), arg_context);
         private static class Cache_ShouldBypassPermissionsForWebExtensionContext { internal static nint Value; }
+        public bool CanInvoke_ShouldBypassPermissionsForWebExtensionContext() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ShouldBypassPermissionsForWebExtensionContext.Value, Native.Library, "shouldBypassPermissionsForWebExtensionContext:"u8)));
         public bool ShouldBypassPermissionsForWebExtensionContext(WebKit.WKWebExtensionContext arg_context) =>
             ((delegate* unmanaged<nint, nint, WebKit.WKWebExtensionContext, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ShouldBypassPermissionsForWebExtensionContext.Value, Native.Library, "shouldBypassPermissionsForWebExtensionContext:"u8), arg_context);
     }
@@ -1691,12 +1754,6 @@ public static unsafe partial class WebKit
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "WKWebExtensionTabConfiguration"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static WKWebExtensionTabConfiguration New() =>
-            ((delegate* unmanaged<nint, nint, WKWebExtensionTabConfiguration>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public WKWebExtensionTabConfiguration Init() =>
-            ((delegate* unmanaged<nint, nint, WKWebExtensionTabConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_Window { internal static nint Value; }
         public WebKit.WKWebExtensionWindowProtocol Window() =>
             ((delegate* unmanaged<nint, nint, WebKit.WKWebExtensionWindowProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Window.Value, Native.Library, "window"u8));
@@ -1732,12 +1789,6 @@ public static unsafe partial class WebKit
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "WKWebExtensionAction"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public WKWebExtensionAction Init() =>
-            ((delegate* unmanaged<nint, nint, WKWebExtensionAction>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public WKWebExtensionAction New() =>
-            ((delegate* unmanaged<nint, nint, WKWebExtensionAction>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_IconForSize { internal static nint Value; }
         public AppKit.NSImage IconForSize(CoreFoundation.CGSize arg_size) =>
             ((delegate* unmanaged<nint, nint, CoreFoundation.CGSize, AppKit.NSImage>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IconForSize.Value, Native.Library, "iconForSize:"u8), arg_size);
@@ -1791,12 +1842,6 @@ public static unsafe partial class WebKit
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "WKWebExtensionCommand"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static WKWebExtensionCommand New() =>
-            ((delegate* unmanaged<nint, nint, WKWebExtensionCommand>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public WKWebExtensionCommand Init() =>
-            ((delegate* unmanaged<nint, nint, WKWebExtensionCommand>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_WebExtensionContext { internal static nint Value; }
         public WebKit.WKWebExtensionContext WebExtensionContext() =>
             ((delegate* unmanaged<nint, nint, WebKit.WKWebExtensionContext>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebExtensionContext.Value, Native.Library, "webExtensionContext"u8));
@@ -1829,12 +1874,6 @@ public static unsafe partial class WebKit
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "WKWebExtensionWindowConfiguration"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static WKWebExtensionWindowConfiguration New() =>
-            ((delegate* unmanaged<nint, nint, WKWebExtensionWindowConfiguration>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public WKWebExtensionWindowConfiguration Init() =>
-            ((delegate* unmanaged<nint, nint, WKWebExtensionWindowConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_WindowType { internal static nint Value; }
         public WebKit.WKWebExtensionWindowType WindowType() =>
             ((delegate* unmanaged<nint, nint, WebKit.WKWebExtensionWindowType>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WindowType.Value, Native.Library, "windowType"u8));
@@ -1864,12 +1903,6 @@ public static unsafe partial class WebKit
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "WKWebExtensionMessagePort"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static WKWebExtensionMessagePort New() =>
-            ((delegate* unmanaged<nint, nint, WKWebExtensionMessagePort>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public WKWebExtensionMessagePort Init() =>
-            ((delegate* unmanaged<nint, nint, WKWebExtensionMessagePort>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_SendMessageCompletionHandler { internal static nint Value; }
         public void SendMessageCompletionHandler(ObjCRuntime.ObjCObject arg_message, nint arg_completionHandler) =>
             ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SendMessageCompletionHandler.Value, Native.Library, "sendMessage:completionHandler:"u8), arg_message, arg_completionHandler);
@@ -1905,12 +1938,6 @@ public static unsafe partial class WebKit
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "WKWebExtensionDataRecord"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static WKWebExtensionDataRecord New() =>
-            ((delegate* unmanaged<nint, nint, WKWebExtensionDataRecord>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public WKWebExtensionDataRecord Init() =>
-            ((delegate* unmanaged<nint, nint, WKWebExtensionDataRecord>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_SizeInBytesOfTypes { internal static nint Value; }
         public nuint SizeInBytesOfTypes(Foundation.NSSet arg_dataTypes) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSSet, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SizeInBytesOfTypes.Value, Native.Library, "sizeInBytesOfTypes:"u8), arg_dataTypes);
@@ -2010,48 +2037,78 @@ public static unsafe partial class WebKit
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "WKNavigationDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_WebViewDecidePolicyForNavigationActionDecisionHandler { internal static nint Value; }
+        public bool CanInvoke_WebViewDecidePolicyForNavigationActionDecisionHandler() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WebViewDecidePolicyForNavigationActionDecisionHandler.Value, Native.Library, "webView:decidePolicyForNavigationAction:decisionHandler:"u8)));
         public void WebViewDecidePolicyForNavigationActionDecisionHandler(WebKit.WKWebView arg_webView, WebKit.WKNavigationAction arg_navigationAction, nint arg_decisionHandler) =>
             ((delegate* unmanaged<nint, nint, WebKit.WKWebView, WebKit.WKNavigationAction, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebViewDecidePolicyForNavigationActionDecisionHandler.Value, Native.Library, "webView:decidePolicyForNavigationAction:decisionHandler:"u8), arg_webView, arg_navigationAction, arg_decisionHandler);
         private static class Cache_WebViewDecidePolicyForNavigationActionPreferencesDecisionHandler { internal static nint Value; }
+        public bool CanInvoke_WebViewDecidePolicyForNavigationActionPreferencesDecisionHandler() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WebViewDecidePolicyForNavigationActionPreferencesDecisionHandler.Value, Native.Library, "webView:decidePolicyForNavigationAction:preferences:decisionHandler:"u8)));
         public void WebViewDecidePolicyForNavigationActionPreferencesDecisionHandler(WebKit.WKWebView arg_webView, WebKit.WKNavigationAction arg_navigationAction, WebKit.WKWebpagePreferences arg_preferences, nint arg_decisionHandler) =>
             ((delegate* unmanaged<nint, nint, WebKit.WKWebView, WebKit.WKNavigationAction, WebKit.WKWebpagePreferences, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebViewDecidePolicyForNavigationActionPreferencesDecisionHandler.Value, Native.Library, "webView:decidePolicyForNavigationAction:preferences:decisionHandler:"u8), arg_webView, arg_navigationAction, arg_preferences, arg_decisionHandler);
         private static class Cache_WebViewDecidePolicyForNavigationResponseDecisionHandler { internal static nint Value; }
+        public bool CanInvoke_WebViewDecidePolicyForNavigationResponseDecisionHandler() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WebViewDecidePolicyForNavigationResponseDecisionHandler.Value, Native.Library, "webView:decidePolicyForNavigationResponse:decisionHandler:"u8)));
         public void WebViewDecidePolicyForNavigationResponseDecisionHandler(WebKit.WKWebView arg_webView, WebKit.WKNavigationResponse arg_navigationResponse, nint arg_decisionHandler) =>
             ((delegate* unmanaged<nint, nint, WebKit.WKWebView, WebKit.WKNavigationResponse, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebViewDecidePolicyForNavigationResponseDecisionHandler.Value, Native.Library, "webView:decidePolicyForNavigationResponse:decisionHandler:"u8), arg_webView, arg_navigationResponse, arg_decisionHandler);
         private static class Cache_WebViewDidStartProvisionalNavigation { internal static nint Value; }
+        public bool CanInvoke_WebViewDidStartProvisionalNavigation() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WebViewDidStartProvisionalNavigation.Value, Native.Library, "webView:didStartProvisionalNavigation:"u8)));
         public void WebViewDidStartProvisionalNavigation(WebKit.WKWebView arg_webView, WebKit.WKNavigation arg_navigation) =>
             ((delegate* unmanaged<nint, nint, WebKit.WKWebView, WebKit.WKNavigation, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebViewDidStartProvisionalNavigation.Value, Native.Library, "webView:didStartProvisionalNavigation:"u8), arg_webView, arg_navigation);
         private static class Cache_WebViewDidReceiveServerRedirectForProvisionalNavigation { internal static nint Value; }
+        public bool CanInvoke_WebViewDidReceiveServerRedirectForProvisionalNavigation() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WebViewDidReceiveServerRedirectForProvisionalNavigation.Value, Native.Library, "webView:didReceiveServerRedirectForProvisionalNavigation:"u8)));
         public void WebViewDidReceiveServerRedirectForProvisionalNavigation(WebKit.WKWebView arg_webView, WebKit.WKNavigation arg_navigation) =>
             ((delegate* unmanaged<nint, nint, WebKit.WKWebView, WebKit.WKNavigation, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebViewDidReceiveServerRedirectForProvisionalNavigation.Value, Native.Library, "webView:didReceiveServerRedirectForProvisionalNavigation:"u8), arg_webView, arg_navigation);
         private static class Cache_WebViewDidFailProvisionalNavigationWithError { internal static nint Value; }
+        public bool CanInvoke_WebViewDidFailProvisionalNavigationWithError() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WebViewDidFailProvisionalNavigationWithError.Value, Native.Library, "webView:didFailProvisionalNavigation:withError:"u8)));
         public void WebViewDidFailProvisionalNavigationWithError(WebKit.WKWebView arg_webView, WebKit.WKNavigation arg_navigation, Foundation.NSError arg_error) =>
             ((delegate* unmanaged<nint, nint, WebKit.WKWebView, WebKit.WKNavigation, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebViewDidFailProvisionalNavigationWithError.Value, Native.Library, "webView:didFailProvisionalNavigation:withError:"u8), arg_webView, arg_navigation, arg_error);
         private static class Cache_WebViewDidCommitNavigation { internal static nint Value; }
+        public bool CanInvoke_WebViewDidCommitNavigation() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WebViewDidCommitNavigation.Value, Native.Library, "webView:didCommitNavigation:"u8)));
         public void WebViewDidCommitNavigation(WebKit.WKWebView arg_webView, WebKit.WKNavigation arg_navigation) =>
             ((delegate* unmanaged<nint, nint, WebKit.WKWebView, WebKit.WKNavigation, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebViewDidCommitNavigation.Value, Native.Library, "webView:didCommitNavigation:"u8), arg_webView, arg_navigation);
         private static class Cache_WebViewDidFinishNavigation { internal static nint Value; }
+        public bool CanInvoke_WebViewDidFinishNavigation() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WebViewDidFinishNavigation.Value, Native.Library, "webView:didFinishNavigation:"u8)));
         public void WebViewDidFinishNavigation(WebKit.WKWebView arg_webView, WebKit.WKNavigation arg_navigation) =>
             ((delegate* unmanaged<nint, nint, WebKit.WKWebView, WebKit.WKNavigation, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebViewDidFinishNavigation.Value, Native.Library, "webView:didFinishNavigation:"u8), arg_webView, arg_navigation);
         private static class Cache_WebViewDidFailNavigationWithError { internal static nint Value; }
+        public bool CanInvoke_WebViewDidFailNavigationWithError() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WebViewDidFailNavigationWithError.Value, Native.Library, "webView:didFailNavigation:withError:"u8)));
         public void WebViewDidFailNavigationWithError(WebKit.WKWebView arg_webView, WebKit.WKNavigation arg_navigation, Foundation.NSError arg_error) =>
             ((delegate* unmanaged<nint, nint, WebKit.WKWebView, WebKit.WKNavigation, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebViewDidFailNavigationWithError.Value, Native.Library, "webView:didFailNavigation:withError:"u8), arg_webView, arg_navigation, arg_error);
         private static class Cache_WebViewDidReceiveAuthenticationChallengeCompletionHandler { internal static nint Value; }
+        public bool CanInvoke_WebViewDidReceiveAuthenticationChallengeCompletionHandler() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WebViewDidReceiveAuthenticationChallengeCompletionHandler.Value, Native.Library, "webView:didReceiveAuthenticationChallenge:completionHandler:"u8)));
         public void WebViewDidReceiveAuthenticationChallengeCompletionHandler(WebKit.WKWebView arg_webView, Foundation.NSURLAuthenticationChallenge arg_challenge, nint arg_completionHandler) =>
             ((delegate* unmanaged<nint, nint, WebKit.WKWebView, Foundation.NSURLAuthenticationChallenge, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebViewDidReceiveAuthenticationChallengeCompletionHandler.Value, Native.Library, "webView:didReceiveAuthenticationChallenge:completionHandler:"u8), arg_webView, arg_challenge, arg_completionHandler);
         private static class Cache_WebViewWebContentProcessDidTerminate { internal static nint Value; }
+        public bool CanInvoke_WebViewWebContentProcessDidTerminate() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WebViewWebContentProcessDidTerminate.Value, Native.Library, "webViewWebContentProcessDidTerminate:"u8)));
         public void WebViewWebContentProcessDidTerminate(WebKit.WKWebView arg_webView) =>
             ((delegate* unmanaged<nint, nint, WebKit.WKWebView, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebViewWebContentProcessDidTerminate.Value, Native.Library, "webViewWebContentProcessDidTerminate:"u8), arg_webView);
         private static class Cache_WebViewAuthenticationChallengeShouldAllowDeprecatedTLS { internal static nint Value; }
+        public bool CanInvoke_WebViewAuthenticationChallengeShouldAllowDeprecatedTLS() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WebViewAuthenticationChallengeShouldAllowDeprecatedTLS.Value, Native.Library, "webView:authenticationChallenge:shouldAllowDeprecatedTLS:"u8)));
         public void WebViewAuthenticationChallengeShouldAllowDeprecatedTLS(WebKit.WKWebView arg_webView, Foundation.NSURLAuthenticationChallenge arg_challenge, nint arg_decisionHandler) =>
             ((delegate* unmanaged<nint, nint, WebKit.WKWebView, Foundation.NSURLAuthenticationChallenge, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebViewAuthenticationChallengeShouldAllowDeprecatedTLS.Value, Native.Library, "webView:authenticationChallenge:shouldAllowDeprecatedTLS:"u8), arg_webView, arg_challenge, arg_decisionHandler);
         private static class Cache_WebViewNavigationActionDidBecomeDownload { internal static nint Value; }
+        public bool CanInvoke_WebViewNavigationActionDidBecomeDownload() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WebViewNavigationActionDidBecomeDownload.Value, Native.Library, "webView:navigationAction:didBecomeDownload:"u8)));
         public void WebViewNavigationActionDidBecomeDownload(WebKit.WKWebView arg_webView, WebKit.WKNavigationAction arg_navigationAction, WebKit.WKDownload arg_download) =>
             ((delegate* unmanaged<nint, nint, WebKit.WKWebView, WebKit.WKNavigationAction, WebKit.WKDownload, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebViewNavigationActionDidBecomeDownload.Value, Native.Library, "webView:navigationAction:didBecomeDownload:"u8), arg_webView, arg_navigationAction, arg_download);
         private static class Cache_WebViewNavigationResponseDidBecomeDownload { internal static nint Value; }
+        public bool CanInvoke_WebViewNavigationResponseDidBecomeDownload() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WebViewNavigationResponseDidBecomeDownload.Value, Native.Library, "webView:navigationResponse:didBecomeDownload:"u8)));
         public void WebViewNavigationResponseDidBecomeDownload(WebKit.WKWebView arg_webView, WebKit.WKNavigationResponse arg_navigationResponse, WebKit.WKDownload arg_download) =>
             ((delegate* unmanaged<nint, nint, WebKit.WKWebView, WebKit.WKNavigationResponse, WebKit.WKDownload, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebViewNavigationResponseDidBecomeDownload.Value, Native.Library, "webView:navigationResponse:didBecomeDownload:"u8), arg_webView, arg_navigationResponse, arg_download);
         private static class Cache_WebViewShouldGoToBackForwardListItemWillUseInstantBackCompletionHandler { internal static nint Value; }
+        public bool CanInvoke_WebViewShouldGoToBackForwardListItemWillUseInstantBackCompletionHandler() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WebViewShouldGoToBackForwardListItemWillUseInstantBackCompletionHandler.Value, Native.Library, "webView:shouldGoToBackForwardListItem:willUseInstantBack:completionHandler:"u8)));
         public void WebViewShouldGoToBackForwardListItemWillUseInstantBackCompletionHandler(WebKit.WKWebView arg_webView, WebKit.WKBackForwardListItem arg_backForwardListItem, bool arg_willUseInstantBack, nint arg_completionHandler) =>
             ((delegate* unmanaged<nint, nint, WebKit.WKWebView, WebKit.WKBackForwardListItem, bool, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebViewShouldGoToBackForwardListItemWillUseInstantBackCompletionHandler.Value, Native.Library, "webView:shouldGoToBackForwardListItem:willUseInstantBack:completionHandler:"u8), arg_webView, arg_backForwardListItem, arg_willUseInstantBack, arg_completionHandler);
     }
@@ -2062,27 +2119,38 @@ public static unsafe partial class WebKit
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "WKUIDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_WebViewCreateWebViewWithConfigurationForNavigationActionWindowFeatures { internal static nint Value; }
+        public bool CanInvoke_WebViewCreateWebViewWithConfigurationForNavigationActionWindowFeatures() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WebViewCreateWebViewWithConfigurationForNavigationActionWindowFeatures.Value, Native.Library, "webView:createWebViewWithConfiguration:forNavigationAction:windowFeatures:"u8)));
         public WebKit.WKWebView WebViewCreateWebViewWithConfigurationForNavigationActionWindowFeatures(WebKit.WKWebView arg_webView, WebKit.WKWebViewConfiguration arg_configuration, WebKit.WKNavigationAction arg_navigationAction, WebKit.WKWindowFeatures arg_windowFeatures) =>
             ((delegate* unmanaged<nint, nint, WebKit.WKWebView, WebKit.WKWebViewConfiguration, WebKit.WKNavigationAction, WebKit.WKWindowFeatures, WebKit.WKWebView>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebViewCreateWebViewWithConfigurationForNavigationActionWindowFeatures.Value, Native.Library, "webView:createWebViewWithConfiguration:forNavigationAction:windowFeatures:"u8), arg_webView, arg_configuration, arg_navigationAction, arg_windowFeatures);
         private static class Cache_WebViewDidClose { internal static nint Value; }
+        public bool CanInvoke_WebViewDidClose() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WebViewDidClose.Value, Native.Library, "webViewDidClose:"u8)));
         public void WebViewDidClose(WebKit.WKWebView arg_webView) =>
             ((delegate* unmanaged<nint, nint, WebKit.WKWebView, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebViewDidClose.Value, Native.Library, "webViewDidClose:"u8), arg_webView);
         private static class Cache_WebViewRunJavaScriptAlertPanelWithMessageInitiatedByFrameCompletionHandler { internal static nint Value; }
+        public bool CanInvoke_WebViewRunJavaScriptAlertPanelWithMessageInitiatedByFrameCompletionHandler() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WebViewRunJavaScriptAlertPanelWithMessageInitiatedByFrameCompletionHandler.Value, Native.Library, "webView:runJavaScriptAlertPanelWithMessage:initiatedByFrame:completionHandler:"u8)));
         public void WebViewRunJavaScriptAlertPanelWithMessageInitiatedByFrameCompletionHandler(WebKit.WKWebView arg_webView, Foundation.NSString arg_message, WebKit.WKFrameInfo arg_frame, nint arg_completionHandler) =>
             ((delegate* unmanaged<nint, nint, WebKit.WKWebView, Foundation.NSString, WebKit.WKFrameInfo, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebViewRunJavaScriptAlertPanelWithMessageInitiatedByFrameCompletionHandler.Value, Native.Library, "webView:runJavaScriptAlertPanelWithMessage:initiatedByFrame:completionHandler:"u8), arg_webView, arg_message, arg_frame, arg_completionHandler);
         private static class Cache_WebViewRunJavaScriptConfirmPanelWithMessageInitiatedByFrameCompletionHandler { internal static nint Value; }
+        public bool CanInvoke_WebViewRunJavaScriptConfirmPanelWithMessageInitiatedByFrameCompletionHandler() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WebViewRunJavaScriptConfirmPanelWithMessageInitiatedByFrameCompletionHandler.Value, Native.Library, "webView:runJavaScriptConfirmPanelWithMessage:initiatedByFrame:completionHandler:"u8)));
         public void WebViewRunJavaScriptConfirmPanelWithMessageInitiatedByFrameCompletionHandler(WebKit.WKWebView arg_webView, Foundation.NSString arg_message, WebKit.WKFrameInfo arg_frame, nint arg_completionHandler) =>
             ((delegate* unmanaged<nint, nint, WebKit.WKWebView, Foundation.NSString, WebKit.WKFrameInfo, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebViewRunJavaScriptConfirmPanelWithMessageInitiatedByFrameCompletionHandler.Value, Native.Library, "webView:runJavaScriptConfirmPanelWithMessage:initiatedByFrame:completionHandler:"u8), arg_webView, arg_message, arg_frame, arg_completionHandler);
         private static class Cache_WebViewRunJavaScriptTextInputPanelWithPromptDefaultTextInitiatedByFrameCompletionHandler { internal static nint Value; }
+        public bool CanInvoke_WebViewRunJavaScriptTextInputPanelWithPromptDefaultTextInitiatedByFrameCompletionHandler() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WebViewRunJavaScriptTextInputPanelWithPromptDefaultTextInitiatedByFrameCompletionHandler.Value, Native.Library, "webView:runJavaScriptTextInputPanelWithPrompt:defaultText:initiatedByFrame:completionHandler:"u8)));
         public void WebViewRunJavaScriptTextInputPanelWithPromptDefaultTextInitiatedByFrameCompletionHandler(WebKit.WKWebView arg_webView, Foundation.NSString arg_prompt, Foundation.NSString arg_defaultText, WebKit.WKFrameInfo arg_frame, nint arg_completionHandler) =>
             ((delegate* unmanaged<nint, nint, WebKit.WKWebView, Foundation.NSString, Foundation.NSString, WebKit.WKFrameInfo, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebViewRunJavaScriptTextInputPanelWithPromptDefaultTextInitiatedByFrameCompletionHandler.Value, Native.Library, "webView:runJavaScriptTextInputPanelWithPrompt:defaultText:initiatedByFrame:completionHandler:"u8), arg_webView, arg_prompt, arg_defaultText, arg_frame, arg_completionHandler);
         private static class Cache_WebViewRequestMediaCapturePermissionForOriginInitiatedByFrameTypeDecisionHandler { internal static nint Value; }
+        public bool CanInvoke_WebViewRequestMediaCapturePermissionForOriginInitiatedByFrameTypeDecisionHandler() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WebViewRequestMediaCapturePermissionForOriginInitiatedByFrameTypeDecisionHandler.Value, Native.Library, "webView:requestMediaCapturePermissionForOrigin:initiatedByFrame:type:decisionHandler:"u8)));
         public void WebViewRequestMediaCapturePermissionForOriginInitiatedByFrameTypeDecisionHandler(WebKit.WKWebView arg_webView, WebKit.WKSecurityOrigin arg_origin, WebKit.WKFrameInfo arg_frame, WebKit.WKMediaCaptureType arg_type, nint arg_decisionHandler) =>
             ((delegate* unmanaged<nint, nint, WebKit.WKWebView, WebKit.WKSecurityOrigin, WebKit.WKFrameInfo, WebKit.WKMediaCaptureType, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebViewRequestMediaCapturePermissionForOriginInitiatedByFrameTypeDecisionHandler.Value, Native.Library, "webView:requestMediaCapturePermissionForOrigin:initiatedByFrame:type:decisionHandler:"u8), arg_webView, arg_origin, arg_frame, arg_type, arg_decisionHandler);
-        private static class Cache_WebViewRequestDeviceOrientationAndMotionPermissionForOriginInitiatedByFrameDecisionHandler { internal static nint Value; }
-        public void WebViewRequestDeviceOrientationAndMotionPermissionForOriginInitiatedByFrameDecisionHandler(WebKit.WKWebView arg_webView, WebKit.WKSecurityOrigin arg_origin, WebKit.WKFrameInfo arg_frame, nint arg_decisionHandler) =>
-            ((delegate* unmanaged<nint, nint, WebKit.WKWebView, WebKit.WKSecurityOrigin, WebKit.WKFrameInfo, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebViewRequestDeviceOrientationAndMotionPermissionForOriginInitiatedByFrameDecisionHandler.Value, Native.Library, "webView:requestDeviceOrientationAndMotionPermissionForOrigin:initiatedByFrame:decisionHandler:"u8), arg_webView, arg_origin, arg_frame, arg_decisionHandler);
         private static class Cache_WebViewRunOpenPanelWithParametersInitiatedByFrameCompletionHandler { internal static nint Value; }
+        public bool CanInvoke_WebViewRunOpenPanelWithParametersInitiatedByFrameCompletionHandler() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WebViewRunOpenPanelWithParametersInitiatedByFrameCompletionHandler.Value, Native.Library, "webView:runOpenPanelWithParameters:initiatedByFrame:completionHandler:"u8)));
         public void WebViewRunOpenPanelWithParametersInitiatedByFrameCompletionHandler(WebKit.WKWebView arg_webView, WebKit.WKOpenPanelParameters arg_parameters, WebKit.WKFrameInfo arg_frame, nint arg_completionHandler) =>
             ((delegate* unmanaged<nint, nint, WebKit.WKWebView, WebKit.WKOpenPanelParameters, WebKit.WKFrameInfo, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebViewRunOpenPanelWithParametersInitiatedByFrameCompletionHandler.Value, Native.Library, "webView:runOpenPanelWithParameters:initiatedByFrame:completionHandler:"u8), arg_webView, arg_parameters, arg_frame, arg_completionHandler);
     }
@@ -2153,9 +2221,6 @@ public static unsafe partial class WebKit
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "WKFindResult"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public WKFindResult Init() =>
-            ((delegate* unmanaged<nint, nint, WKFindResult>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_MatchFound { internal static nint Value; }
         public bool MatchFound() =>
             ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MatchFound.Value, Native.Library, "matchFound"u8));
@@ -2170,24 +2235,38 @@ public static unsafe partial class WebKit
         public void DownloadDecideDestinationUsingResponseSuggestedFilenameCompletionHandler(WebKit.WKDownload arg_download, Foundation.NSURLResponse arg_response, Foundation.NSString arg_suggestedFilename, nint arg_completionHandler) =>
             ((delegate* unmanaged<nint, nint, WebKit.WKDownload, Foundation.NSURLResponse, Foundation.NSString, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DownloadDecideDestinationUsingResponseSuggestedFilenameCompletionHandler.Value, Native.Library, "download:decideDestinationUsingResponse:suggestedFilename:completionHandler:"u8), arg_download, arg_response, arg_suggestedFilename, arg_completionHandler);
         private static class Cache_DownloadWillPerformHTTPRedirectionNewRequestDecisionHandler { internal static nint Value; }
+        public bool CanInvoke_DownloadWillPerformHTTPRedirectionNewRequestDecisionHandler() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_DownloadWillPerformHTTPRedirectionNewRequestDecisionHandler.Value, Native.Library, "download:willPerformHTTPRedirection:newRequest:decisionHandler:"u8)));
         public void DownloadWillPerformHTTPRedirectionNewRequestDecisionHandler(WebKit.WKDownload arg_download, Foundation.NSHTTPURLResponse arg_response, Foundation.NSURLRequest arg_request, nint arg_decisionHandler) =>
             ((delegate* unmanaged<nint, nint, WebKit.WKDownload, Foundation.NSHTTPURLResponse, Foundation.NSURLRequest, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DownloadWillPerformHTTPRedirectionNewRequestDecisionHandler.Value, Native.Library, "download:willPerformHTTPRedirection:newRequest:decisionHandler:"u8), arg_download, arg_response, arg_request, arg_decisionHandler);
         private static class Cache_DownloadDidReceiveAuthenticationChallengeCompletionHandler { internal static nint Value; }
+        public bool CanInvoke_DownloadDidReceiveAuthenticationChallengeCompletionHandler() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_DownloadDidReceiveAuthenticationChallengeCompletionHandler.Value, Native.Library, "download:didReceiveAuthenticationChallenge:completionHandler:"u8)));
         public void DownloadDidReceiveAuthenticationChallengeCompletionHandler(WebKit.WKDownload arg_download, Foundation.NSURLAuthenticationChallenge arg_challenge, nint arg_completionHandler) =>
             ((delegate* unmanaged<nint, nint, WebKit.WKDownload, Foundation.NSURLAuthenticationChallenge, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DownloadDidReceiveAuthenticationChallengeCompletionHandler.Value, Native.Library, "download:didReceiveAuthenticationChallenge:completionHandler:"u8), arg_download, arg_challenge, arg_completionHandler);
         private static class Cache_DownloadDidFinish { internal static nint Value; }
+        public bool CanInvoke_DownloadDidFinish() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_DownloadDidFinish.Value, Native.Library, "downloadDidFinish:"u8)));
         public void DownloadDidFinish(WebKit.WKDownload arg_download) =>
             ((delegate* unmanaged<nint, nint, WebKit.WKDownload, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DownloadDidFinish.Value, Native.Library, "downloadDidFinish:"u8), arg_download);
         private static class Cache_DownloadDidFailWithErrorResumeData { internal static nint Value; }
+        public bool CanInvoke_DownloadDidFailWithErrorResumeData() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_DownloadDidFailWithErrorResumeData.Value, Native.Library, "download:didFailWithError:resumeData:"u8)));
         public void DownloadDidFailWithErrorResumeData(WebKit.WKDownload arg_download, Foundation.NSError arg_error, Foundation.NSData arg_resumeData) =>
             ((delegate* unmanaged<nint, nint, WebKit.WKDownload, Foundation.NSError, Foundation.NSData, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DownloadDidFailWithErrorResumeData.Value, Native.Library, "download:didFailWithError:resumeData:"u8), arg_download, arg_error, arg_resumeData);
         private static class Cache_DownloadDecidePlaceholderPolicy { internal static nint Value; }
+        public bool CanInvoke_DownloadDecidePlaceholderPolicy() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_DownloadDecidePlaceholderPolicy.Value, Native.Library, "download:decidePlaceholderPolicy:"u8)));
         public void DownloadDecidePlaceholderPolicy(WebKit.WKDownload arg_download, nint arg_completionHandler) =>
             ((delegate* unmanaged<nint, nint, WebKit.WKDownload, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DownloadDecidePlaceholderPolicy.Value, Native.Library, "download:decidePlaceholderPolicy:"u8), arg_download, arg_completionHandler);
         private static class Cache_DownloadDidReceivePlaceholderURLCompletionHandler { internal static nint Value; }
+        public bool CanInvoke_DownloadDidReceivePlaceholderURLCompletionHandler() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_DownloadDidReceivePlaceholderURLCompletionHandler.Value, Native.Library, "download:didReceivePlaceholderURL:completionHandler:"u8)));
         public void DownloadDidReceivePlaceholderURLCompletionHandler(WebKit.WKDownload arg_download, Foundation.NSURL arg_url, nint arg_completionHandler) =>
             ((delegate* unmanaged<nint, nint, WebKit.WKDownload, Foundation.NSURL, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DownloadDidReceivePlaceholderURLCompletionHandler.Value, Native.Library, "download:didReceivePlaceholderURL:completionHandler:"u8), arg_download, arg_url, arg_completionHandler);
         private static class Cache_DownloadDidReceiveFinalURL { internal static nint Value; }
+        public bool CanInvoke_DownloadDidReceiveFinalURL() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_DownloadDidReceiveFinalURL.Value, Native.Library, "download:didReceiveFinalURL:"u8)));
         public void DownloadDidReceiveFinalURL(WebKit.WKDownload arg_download, Foundation.NSURL arg_url) =>
             ((delegate* unmanaged<nint, nint, WebKit.WKDownload, Foundation.NSURL, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DownloadDidReceiveFinalURL.Value, Native.Library, "download:didReceiveFinalURL:"u8), arg_download, arg_url);
     }
@@ -2345,9 +2424,6 @@ public static unsafe partial class WebKit
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DOMObject"u8);
         public WebKit.WebScriptObject AsWebScriptObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public DOMObject Init() =>
-            ((delegate* unmanaged<nint, nint, DOMObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_Sheet { internal static nint Value; }
         public WebKit.DOMStyleSheet Sheet() =>
             ((delegate* unmanaged<nint, nint, WebKit.DOMStyleSheet>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Sheet.Value, Native.Library, "sheet"u8));
@@ -8309,132 +8385,218 @@ public static unsafe partial class WebKit
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "WebUIDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_WebViewCreateWebViewWithRequest { internal static nint Value; }
+        public bool CanInvoke_WebViewCreateWebViewWithRequest() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WebViewCreateWebViewWithRequest.Value, Native.Library, "webView:createWebViewWithRequest:"u8)));
         public WebKit.WebView WebViewCreateWebViewWithRequest(WebKit.WebView arg_sender, Foundation.NSURLRequest arg_request) =>
             ((delegate* unmanaged<nint, nint, WebKit.WebView, Foundation.NSURLRequest, WebKit.WebView>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebViewCreateWebViewWithRequest.Value, Native.Library, "webView:createWebViewWithRequest:"u8), arg_sender, arg_request);
         private static class Cache_WebViewShow { internal static nint Value; }
+        public bool CanInvoke_WebViewShow() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WebViewShow.Value, Native.Library, "webViewShow:"u8)));
         public void WebViewShow(WebKit.WebView arg_sender) =>
             ((delegate* unmanaged<nint, nint, WebKit.WebView, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebViewShow.Value, Native.Library, "webViewShow:"u8), arg_sender);
         private static class Cache_WebViewCreateWebViewModalDialogWithRequest { internal static nint Value; }
+        public bool CanInvoke_WebViewCreateWebViewModalDialogWithRequest() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WebViewCreateWebViewModalDialogWithRequest.Value, Native.Library, "webView:createWebViewModalDialogWithRequest:"u8)));
         public WebKit.WebView WebViewCreateWebViewModalDialogWithRequest(WebKit.WebView arg_sender, Foundation.NSURLRequest arg_request) =>
             ((delegate* unmanaged<nint, nint, WebKit.WebView, Foundation.NSURLRequest, WebKit.WebView>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebViewCreateWebViewModalDialogWithRequest.Value, Native.Library, "webView:createWebViewModalDialogWithRequest:"u8), arg_sender, arg_request);
         private static class Cache_WebViewRunModal { internal static nint Value; }
+        public bool CanInvoke_WebViewRunModal() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WebViewRunModal.Value, Native.Library, "webViewRunModal:"u8)));
         public void WebViewRunModal(WebKit.WebView arg_sender) =>
             ((delegate* unmanaged<nint, nint, WebKit.WebView, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebViewRunModal.Value, Native.Library, "webViewRunModal:"u8), arg_sender);
         private static class Cache_WebViewClose { internal static nint Value; }
+        public bool CanInvoke_WebViewClose() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WebViewClose.Value, Native.Library, "webViewClose:"u8)));
         public void WebViewClose(WebKit.WebView arg_sender) =>
             ((delegate* unmanaged<nint, nint, WebKit.WebView, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebViewClose.Value, Native.Library, "webViewClose:"u8), arg_sender);
         private static class Cache_WebViewFocus { internal static nint Value; }
+        public bool CanInvoke_WebViewFocus() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WebViewFocus.Value, Native.Library, "webViewFocus:"u8)));
         public void WebViewFocus(WebKit.WebView arg_sender) =>
             ((delegate* unmanaged<nint, nint, WebKit.WebView, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebViewFocus.Value, Native.Library, "webViewFocus:"u8), arg_sender);
         private static class Cache_WebViewUnfocus { internal static nint Value; }
+        public bool CanInvoke_WebViewUnfocus() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WebViewUnfocus.Value, Native.Library, "webViewUnfocus:"u8)));
         public void WebViewUnfocus(WebKit.WebView arg_sender) =>
             ((delegate* unmanaged<nint, nint, WebKit.WebView, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebViewUnfocus.Value, Native.Library, "webViewUnfocus:"u8), arg_sender);
         private static class Cache_WebViewFirstResponder { internal static nint Value; }
+        public bool CanInvoke_WebViewFirstResponder() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WebViewFirstResponder.Value, Native.Library, "webViewFirstResponder:"u8)));
         public AppKit.NSResponder WebViewFirstResponder(WebKit.WebView arg_sender) =>
             ((delegate* unmanaged<nint, nint, WebKit.WebView, AppKit.NSResponder>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebViewFirstResponder.Value, Native.Library, "webViewFirstResponder:"u8), arg_sender);
         private static class Cache_WebViewMakeFirstResponder { internal static nint Value; }
+        public bool CanInvoke_WebViewMakeFirstResponder() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WebViewMakeFirstResponder.Value, Native.Library, "webView:makeFirstResponder:"u8)));
         public void WebViewMakeFirstResponder(WebKit.WebView arg_sender, AppKit.NSResponder arg_responder) =>
             ((delegate* unmanaged<nint, nint, WebKit.WebView, AppKit.NSResponder, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebViewMakeFirstResponder.Value, Native.Library, "webView:makeFirstResponder:"u8), arg_sender, arg_responder);
         private static class Cache_WebViewSetStatusText { internal static nint Value; }
+        public bool CanInvoke_WebViewSetStatusText() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WebViewSetStatusText.Value, Native.Library, "webView:setStatusText:"u8)));
         public void WebViewSetStatusText(WebKit.WebView arg_sender, Foundation.NSString arg_text) =>
             ((delegate* unmanaged<nint, nint, WebKit.WebView, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebViewSetStatusText.Value, Native.Library, "webView:setStatusText:"u8), arg_sender, arg_text);
         private static class Cache_WebViewStatusText { internal static nint Value; }
+        public bool CanInvoke_WebViewStatusText() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WebViewStatusText.Value, Native.Library, "webViewStatusText:"u8)));
         public Foundation.NSString WebViewStatusText(WebKit.WebView arg_sender) =>
             ((delegate* unmanaged<nint, nint, WebKit.WebView, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebViewStatusText.Value, Native.Library, "webViewStatusText:"u8), arg_sender);
         private static class Cache_WebViewAreToolbarsVisible { internal static nint Value; }
+        public bool CanInvoke_WebViewAreToolbarsVisible() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WebViewAreToolbarsVisible.Value, Native.Library, "webViewAreToolbarsVisible:"u8)));
         public bool WebViewAreToolbarsVisible(WebKit.WebView arg_sender) =>
             ((delegate* unmanaged<nint, nint, WebKit.WebView, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebViewAreToolbarsVisible.Value, Native.Library, "webViewAreToolbarsVisible:"u8), arg_sender);
         private static class Cache_WebViewSetToolbarsVisible { internal static nint Value; }
+        public bool CanInvoke_WebViewSetToolbarsVisible() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WebViewSetToolbarsVisible.Value, Native.Library, "webView:setToolbarsVisible:"u8)));
         public void WebViewSetToolbarsVisible(WebKit.WebView arg_sender, bool arg_visible) =>
             ((delegate* unmanaged<nint, nint, WebKit.WebView, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebViewSetToolbarsVisible.Value, Native.Library, "webView:setToolbarsVisible:"u8), arg_sender, arg_visible);
         private static class Cache_WebViewIsStatusBarVisible { internal static nint Value; }
+        public bool CanInvoke_WebViewIsStatusBarVisible() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WebViewIsStatusBarVisible.Value, Native.Library, "webViewIsStatusBarVisible:"u8)));
         public bool WebViewIsStatusBarVisible(WebKit.WebView arg_sender) =>
             ((delegate* unmanaged<nint, nint, WebKit.WebView, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebViewIsStatusBarVisible.Value, Native.Library, "webViewIsStatusBarVisible:"u8), arg_sender);
         private static class Cache_WebViewSetStatusBarVisible { internal static nint Value; }
+        public bool CanInvoke_WebViewSetStatusBarVisible() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WebViewSetStatusBarVisible.Value, Native.Library, "webView:setStatusBarVisible:"u8)));
         public void WebViewSetStatusBarVisible(WebKit.WebView arg_sender, bool arg_visible) =>
             ((delegate* unmanaged<nint, nint, WebKit.WebView, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebViewSetStatusBarVisible.Value, Native.Library, "webView:setStatusBarVisible:"u8), arg_sender, arg_visible);
         private static class Cache_WebViewIsResizable { internal static nint Value; }
+        public bool CanInvoke_WebViewIsResizable() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WebViewIsResizable.Value, Native.Library, "webViewIsResizable:"u8)));
         public bool WebViewIsResizable(WebKit.WebView arg_sender) =>
             ((delegate* unmanaged<nint, nint, WebKit.WebView, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebViewIsResizable.Value, Native.Library, "webViewIsResizable:"u8), arg_sender);
         private static class Cache_WebViewSetResizable { internal static nint Value; }
+        public bool CanInvoke_WebViewSetResizable() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WebViewSetResizable.Value, Native.Library, "webView:setResizable:"u8)));
         public void WebViewSetResizable(WebKit.WebView arg_sender, bool arg_resizable) =>
             ((delegate* unmanaged<nint, nint, WebKit.WebView, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebViewSetResizable.Value, Native.Library, "webView:setResizable:"u8), arg_sender, arg_resizable);
         private static class Cache_WebViewSetFrame { internal static nint Value; }
+        public bool CanInvoke_WebViewSetFrame() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WebViewSetFrame.Value, Native.Library, "webView:setFrame:"u8)));
         public void WebViewSetFrame(WebKit.WebView arg_sender, CoreFoundation.CGRect arg_frame) =>
             ((delegate* unmanaged<nint, nint, WebKit.WebView, CoreFoundation.CGRect, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebViewSetFrame.Value, Native.Library, "webView:setFrame:"u8), arg_sender, arg_frame);
         private static class Cache_WebViewFrame { internal static nint Value; }
+        public bool CanInvoke_WebViewFrame() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WebViewFrame.Value, Native.Library, "webViewFrame:"u8)));
         public CoreFoundation.CGRect WebViewFrame(WebKit.WebView arg_sender) =>
             ((delegate* unmanaged<nint, nint, WebKit.WebView, CoreFoundation.CGRect>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebViewFrame.Value, Native.Library, "webViewFrame:"u8), arg_sender);
         private static class Cache_WebViewRunJavaScriptAlertPanelWithMessageInitiatedByFrame { internal static nint Value; }
+        public bool CanInvoke_WebViewRunJavaScriptAlertPanelWithMessageInitiatedByFrame() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WebViewRunJavaScriptAlertPanelWithMessageInitiatedByFrame.Value, Native.Library, "webView:runJavaScriptAlertPanelWithMessage:initiatedByFrame:"u8)));
         public void WebViewRunJavaScriptAlertPanelWithMessageInitiatedByFrame(WebKit.WebView arg_sender, Foundation.NSString arg_message, WebKit.WebFrame arg_frame) =>
             ((delegate* unmanaged<nint, nint, WebKit.WebView, Foundation.NSString, WebKit.WebFrame, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebViewRunJavaScriptAlertPanelWithMessageInitiatedByFrame.Value, Native.Library, "webView:runJavaScriptAlertPanelWithMessage:initiatedByFrame:"u8), arg_sender, arg_message, arg_frame);
         private static class Cache_WebViewRunJavaScriptConfirmPanelWithMessageInitiatedByFrame { internal static nint Value; }
+        public bool CanInvoke_WebViewRunJavaScriptConfirmPanelWithMessageInitiatedByFrame() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WebViewRunJavaScriptConfirmPanelWithMessageInitiatedByFrame.Value, Native.Library, "webView:runJavaScriptConfirmPanelWithMessage:initiatedByFrame:"u8)));
         public bool WebViewRunJavaScriptConfirmPanelWithMessageInitiatedByFrame(WebKit.WebView arg_sender, Foundation.NSString arg_message, WebKit.WebFrame arg_frame) =>
             ((delegate* unmanaged<nint, nint, WebKit.WebView, Foundation.NSString, WebKit.WebFrame, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebViewRunJavaScriptConfirmPanelWithMessageInitiatedByFrame.Value, Native.Library, "webView:runJavaScriptConfirmPanelWithMessage:initiatedByFrame:"u8), arg_sender, arg_message, arg_frame);
         private static class Cache_WebViewRunJavaScriptTextInputPanelWithPromptDefaultTextInitiatedByFrame { internal static nint Value; }
+        public bool CanInvoke_WebViewRunJavaScriptTextInputPanelWithPromptDefaultTextInitiatedByFrame() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WebViewRunJavaScriptTextInputPanelWithPromptDefaultTextInitiatedByFrame.Value, Native.Library, "webView:runJavaScriptTextInputPanelWithPrompt:defaultText:initiatedByFrame:"u8)));
         public Foundation.NSString WebViewRunJavaScriptTextInputPanelWithPromptDefaultTextInitiatedByFrame(WebKit.WebView arg_sender, Foundation.NSString arg_prompt, Foundation.NSString arg_defaultText, WebKit.WebFrame arg_frame) =>
             ((delegate* unmanaged<nint, nint, WebKit.WebView, Foundation.NSString, Foundation.NSString, WebKit.WebFrame, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebViewRunJavaScriptTextInputPanelWithPromptDefaultTextInitiatedByFrame.Value, Native.Library, "webView:runJavaScriptTextInputPanelWithPrompt:defaultText:initiatedByFrame:"u8), arg_sender, arg_prompt, arg_defaultText, arg_frame);
         private static class Cache_WebViewRunBeforeUnloadConfirmPanelWithMessageInitiatedByFrame { internal static nint Value; }
+        public bool CanInvoke_WebViewRunBeforeUnloadConfirmPanelWithMessageInitiatedByFrame() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WebViewRunBeforeUnloadConfirmPanelWithMessageInitiatedByFrame.Value, Native.Library, "webView:runBeforeUnloadConfirmPanelWithMessage:initiatedByFrame:"u8)));
         public bool WebViewRunBeforeUnloadConfirmPanelWithMessageInitiatedByFrame(WebKit.WebView arg_sender, Foundation.NSString arg_message, WebKit.WebFrame arg_frame) =>
             ((delegate* unmanaged<nint, nint, WebKit.WebView, Foundation.NSString, WebKit.WebFrame, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebViewRunBeforeUnloadConfirmPanelWithMessageInitiatedByFrame.Value, Native.Library, "webView:runBeforeUnloadConfirmPanelWithMessage:initiatedByFrame:"u8), arg_sender, arg_message, arg_frame);
         private static class Cache_WebViewRunOpenPanelForFileButtonWithResultListener { internal static nint Value; }
+        public bool CanInvoke_WebViewRunOpenPanelForFileButtonWithResultListener() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WebViewRunOpenPanelForFileButtonWithResultListener.Value, Native.Library, "webView:runOpenPanelForFileButtonWithResultListener:"u8)));
         public void WebViewRunOpenPanelForFileButtonWithResultListener(WebKit.WebView arg_sender, WebKit.WebOpenPanelResultListenerProtocol arg_resultListener) =>
             ((delegate* unmanaged<nint, nint, WebKit.WebView, WebKit.WebOpenPanelResultListenerProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebViewRunOpenPanelForFileButtonWithResultListener.Value, Native.Library, "webView:runOpenPanelForFileButtonWithResultListener:"u8), arg_sender, arg_resultListener);
         private static class Cache_WebViewRunOpenPanelForFileButtonWithResultListenerAllowMultipleFiles { internal static nint Value; }
+        public bool CanInvoke_WebViewRunOpenPanelForFileButtonWithResultListenerAllowMultipleFiles() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WebViewRunOpenPanelForFileButtonWithResultListenerAllowMultipleFiles.Value, Native.Library, "webView:runOpenPanelForFileButtonWithResultListener:allowMultipleFiles:"u8)));
         public void WebViewRunOpenPanelForFileButtonWithResultListenerAllowMultipleFiles(WebKit.WebView arg_sender, WebKit.WebOpenPanelResultListenerProtocol arg_resultListener, bool arg_allowMultipleFiles) =>
             ((delegate* unmanaged<nint, nint, WebKit.WebView, WebKit.WebOpenPanelResultListenerProtocol, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebViewRunOpenPanelForFileButtonWithResultListenerAllowMultipleFiles.Value, Native.Library, "webView:runOpenPanelForFileButtonWithResultListener:allowMultipleFiles:"u8), arg_sender, arg_resultListener, arg_allowMultipleFiles);
         private static class Cache_WebViewMouseDidMoveOverElementModifierFlags { internal static nint Value; }
+        public bool CanInvoke_WebViewMouseDidMoveOverElementModifierFlags() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WebViewMouseDidMoveOverElementModifierFlags.Value, Native.Library, "webView:mouseDidMoveOverElement:modifierFlags:"u8)));
         public void WebViewMouseDidMoveOverElementModifierFlags(WebKit.WebView arg_sender, Foundation.NSDictionary arg_elementInformation, nuint arg_modifierFlags) =>
             ((delegate* unmanaged<nint, nint, WebKit.WebView, Foundation.NSDictionary, nuint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebViewMouseDidMoveOverElementModifierFlags.Value, Native.Library, "webView:mouseDidMoveOverElement:modifierFlags:"u8), arg_sender, arg_elementInformation, arg_modifierFlags);
         private static class Cache_WebViewContextMenuItemsForElementDefaultMenuItems { internal static nint Value; }
+        public bool CanInvoke_WebViewContextMenuItemsForElementDefaultMenuItems() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WebViewContextMenuItemsForElementDefaultMenuItems.Value, Native.Library, "webView:contextMenuItemsForElement:defaultMenuItems:"u8)));
         public Foundation.NSArray WebViewContextMenuItemsForElementDefaultMenuItems(WebKit.WebView arg_sender, Foundation.NSDictionary arg_element, Foundation.NSArray arg_defaultMenuItems) =>
             ((delegate* unmanaged<nint, nint, WebKit.WebView, Foundation.NSDictionary, Foundation.NSArray, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebViewContextMenuItemsForElementDefaultMenuItems.Value, Native.Library, "webView:contextMenuItemsForElement:defaultMenuItems:"u8), arg_sender, arg_element, arg_defaultMenuItems);
         private static class Cache_WebViewValidateUserInterfaceItemDefaultValidation { internal static nint Value; }
+        public bool CanInvoke_WebViewValidateUserInterfaceItemDefaultValidation() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WebViewValidateUserInterfaceItemDefaultValidation.Value, Native.Library, "webView:validateUserInterfaceItem:defaultValidation:"u8)));
         public bool WebViewValidateUserInterfaceItemDefaultValidation(WebKit.WebView arg_webView, AppKit.NSValidatedUserInterfaceItemProtocol arg_item, bool arg_defaultValidation) =>
             ((delegate* unmanaged<nint, nint, WebKit.WebView, AppKit.NSValidatedUserInterfaceItemProtocol, bool, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebViewValidateUserInterfaceItemDefaultValidation.Value, Native.Library, "webView:validateUserInterfaceItem:defaultValidation:"u8), arg_webView, arg_item, arg_defaultValidation);
         private static class Cache_WebViewShouldPerformActionFromSender { internal static nint Value; }
+        public bool CanInvoke_WebViewShouldPerformActionFromSender() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WebViewShouldPerformActionFromSender.Value, Native.Library, "webView:shouldPerformAction:fromSender:"u8)));
         public bool WebViewShouldPerformActionFromSender(WebKit.WebView arg_webView, ObjCRuntime.ObjCSelector arg_action, ObjCRuntime.ObjCObject arg_sender) =>
             ((delegate* unmanaged<nint, nint, WebKit.WebView, ObjCRuntime.ObjCSelector, ObjCRuntime.ObjCObject, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebViewShouldPerformActionFromSender.Value, Native.Library, "webView:shouldPerformAction:fromSender:"u8), arg_webView, arg_action, arg_sender);
         private static class Cache_WebViewDragDestinationActionMaskForDraggingInfo { internal static nint Value; }
+        public bool CanInvoke_WebViewDragDestinationActionMaskForDraggingInfo() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WebViewDragDestinationActionMaskForDraggingInfo.Value, Native.Library, "webView:dragDestinationActionMaskForDraggingInfo:"u8)));
         public nuint WebViewDragDestinationActionMaskForDraggingInfo(WebKit.WebView arg_webView, AppKit.NSDraggingInfoProtocol arg_draggingInfo) =>
             ((delegate* unmanaged<nint, nint, WebKit.WebView, AppKit.NSDraggingInfoProtocol, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebViewDragDestinationActionMaskForDraggingInfo.Value, Native.Library, "webView:dragDestinationActionMaskForDraggingInfo:"u8), arg_webView, arg_draggingInfo);
         private static class Cache_WebViewWillPerformDragDestinationActionForDraggingInfo { internal static nint Value; }
+        public bool CanInvoke_WebViewWillPerformDragDestinationActionForDraggingInfo() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WebViewWillPerformDragDestinationActionForDraggingInfo.Value, Native.Library, "webView:willPerformDragDestinationAction:forDraggingInfo:"u8)));
         public void WebViewWillPerformDragDestinationActionForDraggingInfo(WebKit.WebView arg_webView, WebKit.WebDragDestinationAction arg_action, AppKit.NSDraggingInfoProtocol arg_draggingInfo) =>
             ((delegate* unmanaged<nint, nint, WebKit.WebView, WebKit.WebDragDestinationAction, AppKit.NSDraggingInfoProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebViewWillPerformDragDestinationActionForDraggingInfo.Value, Native.Library, "webView:willPerformDragDestinationAction:forDraggingInfo:"u8), arg_webView, arg_action, arg_draggingInfo);
         private static class Cache_WebViewDragSourceActionMaskForPoint { internal static nint Value; }
+        public bool CanInvoke_WebViewDragSourceActionMaskForPoint() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WebViewDragSourceActionMaskForPoint.Value, Native.Library, "webView:dragSourceActionMaskForPoint:"u8)));
         public nuint WebViewDragSourceActionMaskForPoint(WebKit.WebView arg_webView, CoreFoundation.CGPoint arg_point) =>
             ((delegate* unmanaged<nint, nint, WebKit.WebView, CoreFoundation.CGPoint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebViewDragSourceActionMaskForPoint.Value, Native.Library, "webView:dragSourceActionMaskForPoint:"u8), arg_webView, arg_point);
         private static class Cache_WebViewWillPerformDragSourceActionFromPointWithPasteboard { internal static nint Value; }
+        public bool CanInvoke_WebViewWillPerformDragSourceActionFromPointWithPasteboard() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WebViewWillPerformDragSourceActionFromPointWithPasteboard.Value, Native.Library, "webView:willPerformDragSourceAction:fromPoint:withPasteboard:"u8)));
         public void WebViewWillPerformDragSourceActionFromPointWithPasteboard(WebKit.WebView arg_webView, WebKit.WebDragSourceAction arg_action, CoreFoundation.CGPoint arg_point, AppKit.NSPasteboard arg_pasteboard) =>
             ((delegate* unmanaged<nint, nint, WebKit.WebView, WebKit.WebDragSourceAction, CoreFoundation.CGPoint, AppKit.NSPasteboard, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebViewWillPerformDragSourceActionFromPointWithPasteboard.Value, Native.Library, "webView:willPerformDragSourceAction:fromPoint:withPasteboard:"u8), arg_webView, arg_action, arg_point, arg_pasteboard);
         private static class Cache_WebViewPrintFrameView { internal static nint Value; }
+        public bool CanInvoke_WebViewPrintFrameView() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WebViewPrintFrameView.Value, Native.Library, "webView:printFrameView:"u8)));
         public void WebViewPrintFrameView(WebKit.WebView arg_sender, WebKit.WebFrameView arg_frameView) =>
             ((delegate* unmanaged<nint, nint, WebKit.WebView, WebKit.WebFrameView, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebViewPrintFrameView.Value, Native.Library, "webView:printFrameView:"u8), arg_sender, arg_frameView);
         private static class Cache_WebViewHeaderHeight { internal static nint Value; }
+        public bool CanInvoke_WebViewHeaderHeight() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WebViewHeaderHeight.Value, Native.Library, "webViewHeaderHeight:"u8)));
         public float WebViewHeaderHeight(WebKit.WebView arg_sender) =>
             ((delegate* unmanaged<nint, nint, WebKit.WebView, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebViewHeaderHeight.Value, Native.Library, "webViewHeaderHeight:"u8), arg_sender);
         private static class Cache_WebViewFooterHeight { internal static nint Value; }
+        public bool CanInvoke_WebViewFooterHeight() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WebViewFooterHeight.Value, Native.Library, "webViewFooterHeight:"u8)));
         public float WebViewFooterHeight(WebKit.WebView arg_sender) =>
             ((delegate* unmanaged<nint, nint, WebKit.WebView, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebViewFooterHeight.Value, Native.Library, "webViewFooterHeight:"u8), arg_sender);
         private static class Cache_WebViewDrawHeaderInRect { internal static nint Value; }
+        public bool CanInvoke_WebViewDrawHeaderInRect() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WebViewDrawHeaderInRect.Value, Native.Library, "webView:drawHeaderInRect:"u8)));
         public void WebViewDrawHeaderInRect(WebKit.WebView arg_sender, CoreFoundation.CGRect arg_rect) =>
             ((delegate* unmanaged<nint, nint, WebKit.WebView, CoreFoundation.CGRect, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebViewDrawHeaderInRect.Value, Native.Library, "webView:drawHeaderInRect:"u8), arg_sender, arg_rect);
         private static class Cache_WebViewDrawFooterInRect { internal static nint Value; }
+        public bool CanInvoke_WebViewDrawFooterInRect() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WebViewDrawFooterInRect.Value, Native.Library, "webView:drawFooterInRect:"u8)));
         public void WebViewDrawFooterInRect(WebKit.WebView arg_sender, CoreFoundation.CGRect arg_rect) =>
             ((delegate* unmanaged<nint, nint, WebKit.WebView, CoreFoundation.CGRect, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebViewDrawFooterInRect.Value, Native.Library, "webView:drawFooterInRect:"u8), arg_sender, arg_rect);
         private static class Cache_WebViewRunJavaScriptAlertPanelWithMessage { internal static nint Value; }
+        public bool CanInvoke_WebViewRunJavaScriptAlertPanelWithMessage() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WebViewRunJavaScriptAlertPanelWithMessage.Value, Native.Library, "webView:runJavaScriptAlertPanelWithMessage:"u8)));
         public void WebViewRunJavaScriptAlertPanelWithMessage(WebKit.WebView arg_sender, Foundation.NSString arg_message) =>
             ((delegate* unmanaged<nint, nint, WebKit.WebView, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebViewRunJavaScriptAlertPanelWithMessage.Value, Native.Library, "webView:runJavaScriptAlertPanelWithMessage:"u8), arg_sender, arg_message);
         private static class Cache_WebViewRunJavaScriptConfirmPanelWithMessage { internal static nint Value; }
+        public bool CanInvoke_WebViewRunJavaScriptConfirmPanelWithMessage() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WebViewRunJavaScriptConfirmPanelWithMessage.Value, Native.Library, "webView:runJavaScriptConfirmPanelWithMessage:"u8)));
         public bool WebViewRunJavaScriptConfirmPanelWithMessage(WebKit.WebView arg_sender, Foundation.NSString arg_message) =>
             ((delegate* unmanaged<nint, nint, WebKit.WebView, Foundation.NSString, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebViewRunJavaScriptConfirmPanelWithMessage.Value, Native.Library, "webView:runJavaScriptConfirmPanelWithMessage:"u8), arg_sender, arg_message);
         private static class Cache_WebViewRunJavaScriptTextInputPanelWithPromptDefaultText { internal static nint Value; }
+        public bool CanInvoke_WebViewRunJavaScriptTextInputPanelWithPromptDefaultText() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WebViewRunJavaScriptTextInputPanelWithPromptDefaultText.Value, Native.Library, "webView:runJavaScriptTextInputPanelWithPrompt:defaultText:"u8)));
         public Foundation.NSString WebViewRunJavaScriptTextInputPanelWithPromptDefaultText(WebKit.WebView arg_sender, Foundation.NSString arg_prompt, Foundation.NSString arg_defaultText) =>
             ((delegate* unmanaged<nint, nint, WebKit.WebView, Foundation.NSString, Foundation.NSString, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebViewRunJavaScriptTextInputPanelWithPromptDefaultText.Value, Native.Library, "webView:runJavaScriptTextInputPanelWithPrompt:defaultText:"u8), arg_sender, arg_prompt, arg_defaultText);
         private static class Cache_WebViewSetContentRect { internal static nint Value; }
+        public bool CanInvoke_WebViewSetContentRect() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WebViewSetContentRect.Value, Native.Library, "webView:setContentRect:"u8)));
         public void WebViewSetContentRect(WebKit.WebView arg_sender, CoreFoundation.CGRect arg_frame) =>
             ((delegate* unmanaged<nint, nint, WebKit.WebView, CoreFoundation.CGRect, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebViewSetContentRect.Value, Native.Library, "webView:setContentRect:"u8), arg_sender, arg_frame);
         private static class Cache_WebViewContentRect { internal static nint Value; }
+        public bool CanInvoke_WebViewContentRect() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WebViewContentRect.Value, Native.Library, "webViewContentRect:"u8)));
         public CoreFoundation.CGRect WebViewContentRect(WebKit.WebView arg_sender) =>
             ((delegate* unmanaged<nint, nint, WebKit.WebView, CoreFoundation.CGRect>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebViewContentRect.Value, Native.Library, "webViewContentRect:"u8), arg_sender);
     }
@@ -8461,30 +8623,48 @@ public static unsafe partial class WebKit
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "WebResourceLoadDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_WebViewIdentifierForInitialRequestFromDataSource { internal static nint Value; }
+        public bool CanInvoke_WebViewIdentifierForInitialRequestFromDataSource() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WebViewIdentifierForInitialRequestFromDataSource.Value, Native.Library, "webView:identifierForInitialRequest:fromDataSource:"u8)));
         public ObjCRuntime.ObjCObject WebViewIdentifierForInitialRequestFromDataSource(WebKit.WebView arg_sender, Foundation.NSURLRequest arg_request, WebKit.WebDataSource arg_dataSource) =>
             ((delegate* unmanaged<nint, nint, WebKit.WebView, Foundation.NSURLRequest, WebKit.WebDataSource, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebViewIdentifierForInitialRequestFromDataSource.Value, Native.Library, "webView:identifierForInitialRequest:fromDataSource:"u8), arg_sender, arg_request, arg_dataSource);
         private static class Cache_WebViewResourceWillSendRequestRedirectResponseFromDataSource { internal static nint Value; }
+        public bool CanInvoke_WebViewResourceWillSendRequestRedirectResponseFromDataSource() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WebViewResourceWillSendRequestRedirectResponseFromDataSource.Value, Native.Library, "webView:resource:willSendRequest:redirectResponse:fromDataSource:"u8)));
         public Foundation.NSURLRequest WebViewResourceWillSendRequestRedirectResponseFromDataSource(WebKit.WebView arg_sender, ObjCRuntime.ObjCObject arg_identifier, Foundation.NSURLRequest arg_request, Foundation.NSURLResponse arg_redirectResponse, WebKit.WebDataSource arg_dataSource) =>
             ((delegate* unmanaged<nint, nint, WebKit.WebView, ObjCRuntime.ObjCObject, Foundation.NSURLRequest, Foundation.NSURLResponse, WebKit.WebDataSource, Foundation.NSURLRequest>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebViewResourceWillSendRequestRedirectResponseFromDataSource.Value, Native.Library, "webView:resource:willSendRequest:redirectResponse:fromDataSource:"u8), arg_sender, arg_identifier, arg_request, arg_redirectResponse, arg_dataSource);
         private static class Cache_WebViewResourceDidReceiveAuthenticationChallengeFromDataSource { internal static nint Value; }
+        public bool CanInvoke_WebViewResourceDidReceiveAuthenticationChallengeFromDataSource() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WebViewResourceDidReceiveAuthenticationChallengeFromDataSource.Value, Native.Library, "webView:resource:didReceiveAuthenticationChallenge:fromDataSource:"u8)));
         public void WebViewResourceDidReceiveAuthenticationChallengeFromDataSource(WebKit.WebView arg_sender, ObjCRuntime.ObjCObject arg_identifier, Foundation.NSURLAuthenticationChallenge arg_challenge, WebKit.WebDataSource arg_dataSource) =>
             ((delegate* unmanaged<nint, nint, WebKit.WebView, ObjCRuntime.ObjCObject, Foundation.NSURLAuthenticationChallenge, WebKit.WebDataSource, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebViewResourceDidReceiveAuthenticationChallengeFromDataSource.Value, Native.Library, "webView:resource:didReceiveAuthenticationChallenge:fromDataSource:"u8), arg_sender, arg_identifier, arg_challenge, arg_dataSource);
         private static class Cache_WebViewResourceDidCancelAuthenticationChallengeFromDataSource { internal static nint Value; }
+        public bool CanInvoke_WebViewResourceDidCancelAuthenticationChallengeFromDataSource() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WebViewResourceDidCancelAuthenticationChallengeFromDataSource.Value, Native.Library, "webView:resource:didCancelAuthenticationChallenge:fromDataSource:"u8)));
         public void WebViewResourceDidCancelAuthenticationChallengeFromDataSource(WebKit.WebView arg_sender, ObjCRuntime.ObjCObject arg_identifier, Foundation.NSURLAuthenticationChallenge arg_challenge, WebKit.WebDataSource arg_dataSource) =>
             ((delegate* unmanaged<nint, nint, WebKit.WebView, ObjCRuntime.ObjCObject, Foundation.NSURLAuthenticationChallenge, WebKit.WebDataSource, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebViewResourceDidCancelAuthenticationChallengeFromDataSource.Value, Native.Library, "webView:resource:didCancelAuthenticationChallenge:fromDataSource:"u8), arg_sender, arg_identifier, arg_challenge, arg_dataSource);
         private static class Cache_WebViewResourceDidReceiveResponseFromDataSource { internal static nint Value; }
+        public bool CanInvoke_WebViewResourceDidReceiveResponseFromDataSource() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WebViewResourceDidReceiveResponseFromDataSource.Value, Native.Library, "webView:resource:didReceiveResponse:fromDataSource:"u8)));
         public void WebViewResourceDidReceiveResponseFromDataSource(WebKit.WebView arg_sender, ObjCRuntime.ObjCObject arg_identifier, Foundation.NSURLResponse arg_response, WebKit.WebDataSource arg_dataSource) =>
             ((delegate* unmanaged<nint, nint, WebKit.WebView, ObjCRuntime.ObjCObject, Foundation.NSURLResponse, WebKit.WebDataSource, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebViewResourceDidReceiveResponseFromDataSource.Value, Native.Library, "webView:resource:didReceiveResponse:fromDataSource:"u8), arg_sender, arg_identifier, arg_response, arg_dataSource);
         private static class Cache_WebViewResourceDidReceiveContentLengthFromDataSource { internal static nint Value; }
+        public bool CanInvoke_WebViewResourceDidReceiveContentLengthFromDataSource() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WebViewResourceDidReceiveContentLengthFromDataSource.Value, Native.Library, "webView:resource:didReceiveContentLength:fromDataSource:"u8)));
         public void WebViewResourceDidReceiveContentLengthFromDataSource(WebKit.WebView arg_sender, ObjCRuntime.ObjCObject arg_identifier, nint arg_length, WebKit.WebDataSource arg_dataSource) =>
             ((delegate* unmanaged<nint, nint, WebKit.WebView, ObjCRuntime.ObjCObject, nint, WebKit.WebDataSource, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebViewResourceDidReceiveContentLengthFromDataSource.Value, Native.Library, "webView:resource:didReceiveContentLength:fromDataSource:"u8), arg_sender, arg_identifier, arg_length, arg_dataSource);
         private static class Cache_WebViewResourceDidFinishLoadingFromDataSource { internal static nint Value; }
+        public bool CanInvoke_WebViewResourceDidFinishLoadingFromDataSource() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WebViewResourceDidFinishLoadingFromDataSource.Value, Native.Library, "webView:resource:didFinishLoadingFromDataSource:"u8)));
         public void WebViewResourceDidFinishLoadingFromDataSource(WebKit.WebView arg_sender, ObjCRuntime.ObjCObject arg_identifier, WebKit.WebDataSource arg_dataSource) =>
             ((delegate* unmanaged<nint, nint, WebKit.WebView, ObjCRuntime.ObjCObject, WebKit.WebDataSource, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebViewResourceDidFinishLoadingFromDataSource.Value, Native.Library, "webView:resource:didFinishLoadingFromDataSource:"u8), arg_sender, arg_identifier, arg_dataSource);
         private static class Cache_WebViewResourceDidFailLoadingWithErrorFromDataSource { internal static nint Value; }
+        public bool CanInvoke_WebViewResourceDidFailLoadingWithErrorFromDataSource() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WebViewResourceDidFailLoadingWithErrorFromDataSource.Value, Native.Library, "webView:resource:didFailLoadingWithError:fromDataSource:"u8)));
         public void WebViewResourceDidFailLoadingWithErrorFromDataSource(WebKit.WebView arg_sender, ObjCRuntime.ObjCObject arg_identifier, Foundation.NSError arg_error, WebKit.WebDataSource arg_dataSource) =>
             ((delegate* unmanaged<nint, nint, WebKit.WebView, ObjCRuntime.ObjCObject, Foundation.NSError, WebKit.WebDataSource, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebViewResourceDidFailLoadingWithErrorFromDataSource.Value, Native.Library, "webView:resource:didFailLoadingWithError:fromDataSource:"u8), arg_sender, arg_identifier, arg_error, arg_dataSource);
         private static class Cache_WebViewPlugInFailedWithErrorDataSource { internal static nint Value; }
+        public bool CanInvoke_WebViewPlugInFailedWithErrorDataSource() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WebViewPlugInFailedWithErrorDataSource.Value, Native.Library, "webView:plugInFailedWithError:dataSource:"u8)));
         public void WebViewPlugInFailedWithErrorDataSource(WebKit.WebView arg_sender, Foundation.NSError arg_error, WebKit.WebDataSource arg_dataSource) =>
             ((delegate* unmanaged<nint, nint, WebKit.WebView, Foundation.NSError, WebKit.WebDataSource, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebViewPlugInFailedWithErrorDataSource.Value, Native.Library, "webView:plugInFailedWithError:dataSource:"u8), arg_sender, arg_error, arg_dataSource);
     }
@@ -8495,6 +8675,8 @@ public static unsafe partial class WebKit
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "WebDownloadDelegate"u8);
         public Foundation.NSURLDownloadDelegateProtocol AsNSURLDownloadDelegateProtocol => new(Handle);
         private static class Cache_DownloadWindowForAuthenticationSheet { internal static nint Value; }
+        public bool CanInvoke_DownloadWindowForAuthenticationSheet() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_DownloadWindowForAuthenticationSheet.Value, Native.Library, "downloadWindowForAuthenticationSheet:"u8)));
         public AppKit.NSWindow DownloadWindowForAuthenticationSheet(WebKit.WebDownload arg_download) =>
             ((delegate* unmanaged<nint, nint, WebKit.WebDownload, AppKit.NSWindow>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DownloadWindowForAuthenticationSheet.Value, Native.Library, "downloadWindowForAuthenticationSheet:"u8), arg_download);
     }
@@ -8513,48 +8695,78 @@ public static unsafe partial class WebKit
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "WebFrameLoadDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_WebViewDidStartProvisionalLoadForFrame { internal static nint Value; }
+        public bool CanInvoke_WebViewDidStartProvisionalLoadForFrame() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WebViewDidStartProvisionalLoadForFrame.Value, Native.Library, "webView:didStartProvisionalLoadForFrame:"u8)));
         public void WebViewDidStartProvisionalLoadForFrame(WebKit.WebView arg_sender, WebKit.WebFrame arg_frame) =>
             ((delegate* unmanaged<nint, nint, WebKit.WebView, WebKit.WebFrame, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebViewDidStartProvisionalLoadForFrame.Value, Native.Library, "webView:didStartProvisionalLoadForFrame:"u8), arg_sender, arg_frame);
         private static class Cache_WebViewDidReceiveServerRedirectForProvisionalLoadForFrame { internal static nint Value; }
+        public bool CanInvoke_WebViewDidReceiveServerRedirectForProvisionalLoadForFrame() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WebViewDidReceiveServerRedirectForProvisionalLoadForFrame.Value, Native.Library, "webView:didReceiveServerRedirectForProvisionalLoadForFrame:"u8)));
         public void WebViewDidReceiveServerRedirectForProvisionalLoadForFrame(WebKit.WebView arg_sender, WebKit.WebFrame arg_frame) =>
             ((delegate* unmanaged<nint, nint, WebKit.WebView, WebKit.WebFrame, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebViewDidReceiveServerRedirectForProvisionalLoadForFrame.Value, Native.Library, "webView:didReceiveServerRedirectForProvisionalLoadForFrame:"u8), arg_sender, arg_frame);
         private static class Cache_WebViewDidFailProvisionalLoadWithErrorForFrame { internal static nint Value; }
+        public bool CanInvoke_WebViewDidFailProvisionalLoadWithErrorForFrame() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WebViewDidFailProvisionalLoadWithErrorForFrame.Value, Native.Library, "webView:didFailProvisionalLoadWithError:forFrame:"u8)));
         public void WebViewDidFailProvisionalLoadWithErrorForFrame(WebKit.WebView arg_sender, Foundation.NSError arg_error, WebKit.WebFrame arg_frame) =>
             ((delegate* unmanaged<nint, nint, WebKit.WebView, Foundation.NSError, WebKit.WebFrame, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebViewDidFailProvisionalLoadWithErrorForFrame.Value, Native.Library, "webView:didFailProvisionalLoadWithError:forFrame:"u8), arg_sender, arg_error, arg_frame);
         private static class Cache_WebViewDidCommitLoadForFrame { internal static nint Value; }
+        public bool CanInvoke_WebViewDidCommitLoadForFrame() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WebViewDidCommitLoadForFrame.Value, Native.Library, "webView:didCommitLoadForFrame:"u8)));
         public void WebViewDidCommitLoadForFrame(WebKit.WebView arg_sender, WebKit.WebFrame arg_frame) =>
             ((delegate* unmanaged<nint, nint, WebKit.WebView, WebKit.WebFrame, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebViewDidCommitLoadForFrame.Value, Native.Library, "webView:didCommitLoadForFrame:"u8), arg_sender, arg_frame);
         private static class Cache_WebViewDidReceiveTitleForFrame { internal static nint Value; }
+        public bool CanInvoke_WebViewDidReceiveTitleForFrame() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WebViewDidReceiveTitleForFrame.Value, Native.Library, "webView:didReceiveTitle:forFrame:"u8)));
         public void WebViewDidReceiveTitleForFrame(WebKit.WebView arg_sender, Foundation.NSString arg_title, WebKit.WebFrame arg_frame) =>
             ((delegate* unmanaged<nint, nint, WebKit.WebView, Foundation.NSString, WebKit.WebFrame, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebViewDidReceiveTitleForFrame.Value, Native.Library, "webView:didReceiveTitle:forFrame:"u8), arg_sender, arg_title, arg_frame);
         private static class Cache_WebViewDidReceiveIconForFrame { internal static nint Value; }
+        public bool CanInvoke_WebViewDidReceiveIconForFrame() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WebViewDidReceiveIconForFrame.Value, Native.Library, "webView:didReceiveIcon:forFrame:"u8)));
         public void WebViewDidReceiveIconForFrame(WebKit.WebView arg_sender, AppKit.NSImage arg_image, WebKit.WebFrame arg_frame) =>
             ((delegate* unmanaged<nint, nint, WebKit.WebView, AppKit.NSImage, WebKit.WebFrame, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebViewDidReceiveIconForFrame.Value, Native.Library, "webView:didReceiveIcon:forFrame:"u8), arg_sender, arg_image, arg_frame);
         private static class Cache_WebViewDidFinishLoadForFrame { internal static nint Value; }
+        public bool CanInvoke_WebViewDidFinishLoadForFrame() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WebViewDidFinishLoadForFrame.Value, Native.Library, "webView:didFinishLoadForFrame:"u8)));
         public void WebViewDidFinishLoadForFrame(WebKit.WebView arg_sender, WebKit.WebFrame arg_frame) =>
             ((delegate* unmanaged<nint, nint, WebKit.WebView, WebKit.WebFrame, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebViewDidFinishLoadForFrame.Value, Native.Library, "webView:didFinishLoadForFrame:"u8), arg_sender, arg_frame);
         private static class Cache_WebViewDidFailLoadWithErrorForFrame { internal static nint Value; }
+        public bool CanInvoke_WebViewDidFailLoadWithErrorForFrame() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WebViewDidFailLoadWithErrorForFrame.Value, Native.Library, "webView:didFailLoadWithError:forFrame:"u8)));
         public void WebViewDidFailLoadWithErrorForFrame(WebKit.WebView arg_sender, Foundation.NSError arg_error, WebKit.WebFrame arg_frame) =>
             ((delegate* unmanaged<nint, nint, WebKit.WebView, Foundation.NSError, WebKit.WebFrame, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebViewDidFailLoadWithErrorForFrame.Value, Native.Library, "webView:didFailLoadWithError:forFrame:"u8), arg_sender, arg_error, arg_frame);
         private static class Cache_WebViewDidChangeLocationWithinPageForFrame { internal static nint Value; }
+        public bool CanInvoke_WebViewDidChangeLocationWithinPageForFrame() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WebViewDidChangeLocationWithinPageForFrame.Value, Native.Library, "webView:didChangeLocationWithinPageForFrame:"u8)));
         public void WebViewDidChangeLocationWithinPageForFrame(WebKit.WebView arg_sender, WebKit.WebFrame arg_frame) =>
             ((delegate* unmanaged<nint, nint, WebKit.WebView, WebKit.WebFrame, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebViewDidChangeLocationWithinPageForFrame.Value, Native.Library, "webView:didChangeLocationWithinPageForFrame:"u8), arg_sender, arg_frame);
         private static class Cache_WebViewWillPerformClientRedirectToURLDelayFireDateForFrame { internal static nint Value; }
+        public bool CanInvoke_WebViewWillPerformClientRedirectToURLDelayFireDateForFrame() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WebViewWillPerformClientRedirectToURLDelayFireDateForFrame.Value, Native.Library, "webView:willPerformClientRedirectToURL:delay:fireDate:forFrame:"u8)));
         public void WebViewWillPerformClientRedirectToURLDelayFireDateForFrame(WebKit.WebView arg_sender, Foundation.NSURL arg_URL, double arg_seconds, Foundation.NSDate arg_date, WebKit.WebFrame arg_frame) =>
             ((delegate* unmanaged<nint, nint, WebKit.WebView, Foundation.NSURL, double, Foundation.NSDate, WebKit.WebFrame, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebViewWillPerformClientRedirectToURLDelayFireDateForFrame.Value, Native.Library, "webView:willPerformClientRedirectToURL:delay:fireDate:forFrame:"u8), arg_sender, arg_URL, arg_seconds, arg_date, arg_frame);
         private static class Cache_WebViewDidCancelClientRedirectForFrame { internal static nint Value; }
+        public bool CanInvoke_WebViewDidCancelClientRedirectForFrame() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WebViewDidCancelClientRedirectForFrame.Value, Native.Library, "webView:didCancelClientRedirectForFrame:"u8)));
         public void WebViewDidCancelClientRedirectForFrame(WebKit.WebView arg_sender, WebKit.WebFrame arg_frame) =>
             ((delegate* unmanaged<nint, nint, WebKit.WebView, WebKit.WebFrame, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebViewDidCancelClientRedirectForFrame.Value, Native.Library, "webView:didCancelClientRedirectForFrame:"u8), arg_sender, arg_frame);
         private static class Cache_WebViewWillCloseFrame { internal static nint Value; }
+        public bool CanInvoke_WebViewWillCloseFrame() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WebViewWillCloseFrame.Value, Native.Library, "webView:willCloseFrame:"u8)));
         public void WebViewWillCloseFrame(WebKit.WebView arg_sender, WebKit.WebFrame arg_frame) =>
             ((delegate* unmanaged<nint, nint, WebKit.WebView, WebKit.WebFrame, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebViewWillCloseFrame.Value, Native.Library, "webView:willCloseFrame:"u8), arg_sender, arg_frame);
         private static class Cache_WebViewDidClearWindowObjectForFrame { internal static nint Value; }
+        public bool CanInvoke_WebViewDidClearWindowObjectForFrame() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WebViewDidClearWindowObjectForFrame.Value, Native.Library, "webView:didClearWindowObject:forFrame:"u8)));
         public void WebViewDidClearWindowObjectForFrame(WebKit.WebView arg_webView, WebKit.WebScriptObject arg_windowObject, WebKit.WebFrame arg_frame) =>
             ((delegate* unmanaged<nint, nint, WebKit.WebView, WebKit.WebScriptObject, WebKit.WebFrame, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebViewDidClearWindowObjectForFrame.Value, Native.Library, "webView:didClearWindowObject:forFrame:"u8), arg_webView, arg_windowObject, arg_frame);
         private static class Cache_WebViewWindowScriptObjectAvailable { internal static nint Value; }
+        public bool CanInvoke_WebViewWindowScriptObjectAvailable() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WebViewWindowScriptObjectAvailable.Value, Native.Library, "webView:windowScriptObjectAvailable:"u8)));
         public void WebViewWindowScriptObjectAvailable(WebKit.WebView arg_webView, WebKit.WebScriptObject arg_windowScriptObject) =>
             ((delegate* unmanaged<nint, nint, WebKit.WebView, WebKit.WebScriptObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebViewWindowScriptObjectAvailable.Value, Native.Library, "webView:windowScriptObjectAvailable:"u8), arg_webView, arg_windowScriptObject);
         private static class Cache_WebViewDidCreateJavaScriptContextForFrame { internal static nint Value; }
+        public bool CanInvoke_WebViewDidCreateJavaScriptContextForFrame() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WebViewDidCreateJavaScriptContextForFrame.Value, Native.Library, "webView:didCreateJavaScriptContext:forFrame:"u8)));
         public void WebViewDidCreateJavaScriptContextForFrame(WebKit.WebView arg_webView, JavaScriptCore.JSContext arg_context, WebKit.WebFrame arg_frame) =>
             ((delegate* unmanaged<nint, nint, WebKit.WebView, JavaScriptCore.JSContext, WebKit.WebFrame, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebViewDidCreateJavaScriptContextForFrame.Value, Native.Library, "webView:didCreateJavaScriptContext:forFrame:"u8), arg_webView, arg_context, arg_frame);
     }
@@ -8565,15 +8777,23 @@ public static unsafe partial class WebKit
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "WebPolicyDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_WebViewDecidePolicyForNavigationActionRequestFrameDecisionListener { internal static nint Value; }
+        public bool CanInvoke_WebViewDecidePolicyForNavigationActionRequestFrameDecisionListener() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WebViewDecidePolicyForNavigationActionRequestFrameDecisionListener.Value, Native.Library, "webView:decidePolicyForNavigationAction:request:frame:decisionListener:"u8)));
         public void WebViewDecidePolicyForNavigationActionRequestFrameDecisionListener(WebKit.WebView arg_webView, Foundation.NSDictionary arg_actionInformation, Foundation.NSURLRequest arg_request, WebKit.WebFrame arg_frame, WebKit.WebPolicyDecisionListenerProtocol arg_listener) =>
             ((delegate* unmanaged<nint, nint, WebKit.WebView, Foundation.NSDictionary, Foundation.NSURLRequest, WebKit.WebFrame, WebKit.WebPolicyDecisionListenerProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebViewDecidePolicyForNavigationActionRequestFrameDecisionListener.Value, Native.Library, "webView:decidePolicyForNavigationAction:request:frame:decisionListener:"u8), arg_webView, arg_actionInformation, arg_request, arg_frame, arg_listener);
         private static class Cache_WebViewDecidePolicyForNewWindowActionRequestNewFrameNameDecisionListener { internal static nint Value; }
+        public bool CanInvoke_WebViewDecidePolicyForNewWindowActionRequestNewFrameNameDecisionListener() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WebViewDecidePolicyForNewWindowActionRequestNewFrameNameDecisionListener.Value, Native.Library, "webView:decidePolicyForNewWindowAction:request:newFrameName:decisionListener:"u8)));
         public void WebViewDecidePolicyForNewWindowActionRequestNewFrameNameDecisionListener(WebKit.WebView arg_webView, Foundation.NSDictionary arg_actionInformation, Foundation.NSURLRequest arg_request, Foundation.NSString arg_frameName, WebKit.WebPolicyDecisionListenerProtocol arg_listener) =>
             ((delegate* unmanaged<nint, nint, WebKit.WebView, Foundation.NSDictionary, Foundation.NSURLRequest, Foundation.NSString, WebKit.WebPolicyDecisionListenerProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebViewDecidePolicyForNewWindowActionRequestNewFrameNameDecisionListener.Value, Native.Library, "webView:decidePolicyForNewWindowAction:request:newFrameName:decisionListener:"u8), arg_webView, arg_actionInformation, arg_request, arg_frameName, arg_listener);
         private static class Cache_WebViewDecidePolicyForMIMETypeRequestFrameDecisionListener { internal static nint Value; }
+        public bool CanInvoke_WebViewDecidePolicyForMIMETypeRequestFrameDecisionListener() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WebViewDecidePolicyForMIMETypeRequestFrameDecisionListener.Value, Native.Library, "webView:decidePolicyForMIMEType:request:frame:decisionListener:"u8)));
         public void WebViewDecidePolicyForMIMETypeRequestFrameDecisionListener(WebKit.WebView arg_webView, Foundation.NSString arg_type, Foundation.NSURLRequest arg_request, WebKit.WebFrame arg_frame, WebKit.WebPolicyDecisionListenerProtocol arg_listener) =>
             ((delegate* unmanaged<nint, nint, WebKit.WebView, Foundation.NSString, Foundation.NSURLRequest, WebKit.WebFrame, WebKit.WebPolicyDecisionListenerProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebViewDecidePolicyForMIMETypeRequestFrameDecisionListener.Value, Native.Library, "webView:decidePolicyForMIMEType:request:frame:decisionListener:"u8), arg_webView, arg_type, arg_request, arg_frame, arg_listener);
         private static class Cache_WebViewUnableToImplementPolicyWithErrorFrame { internal static nint Value; }
+        public bool CanInvoke_WebViewUnableToImplementPolicyWithErrorFrame() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WebViewUnableToImplementPolicyWithErrorFrame.Value, Native.Library, "webView:unableToImplementPolicyWithError:frame:"u8)));
         public void WebViewUnableToImplementPolicyWithErrorFrame(WebKit.WebView arg_webView, Foundation.NSError arg_error, WebKit.WebFrame arg_frame) =>
             ((delegate* unmanaged<nint, nint, WebKit.WebView, Foundation.NSError, WebKit.WebFrame, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebViewUnableToImplementPolicyWithErrorFrame.Value, Native.Library, "webView:unableToImplementPolicyWithError:frame:"u8), arg_webView, arg_error, arg_frame);
     }
@@ -8824,48 +9044,78 @@ public static unsafe partial class WebKit
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "WebEditingDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_WebViewShouldBeginEditingInDOMRange { internal static nint Value; }
+        public bool CanInvoke_WebViewShouldBeginEditingInDOMRange() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WebViewShouldBeginEditingInDOMRange.Value, Native.Library, "webView:shouldBeginEditingInDOMRange:"u8)));
         public bool WebViewShouldBeginEditingInDOMRange(WebKit.WebView arg_webView, WebKit.DOMRange arg_range) =>
             ((delegate* unmanaged<nint, nint, WebKit.WebView, WebKit.DOMRange, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebViewShouldBeginEditingInDOMRange.Value, Native.Library, "webView:shouldBeginEditingInDOMRange:"u8), arg_webView, arg_range);
         private static class Cache_WebViewShouldEndEditingInDOMRange { internal static nint Value; }
+        public bool CanInvoke_WebViewShouldEndEditingInDOMRange() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WebViewShouldEndEditingInDOMRange.Value, Native.Library, "webView:shouldEndEditingInDOMRange:"u8)));
         public bool WebViewShouldEndEditingInDOMRange(WebKit.WebView arg_webView, WebKit.DOMRange arg_range) =>
             ((delegate* unmanaged<nint, nint, WebKit.WebView, WebKit.DOMRange, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebViewShouldEndEditingInDOMRange.Value, Native.Library, "webView:shouldEndEditingInDOMRange:"u8), arg_webView, arg_range);
         private static class Cache_WebViewShouldInsertNodeReplacingDOMRangeGivenAction { internal static nint Value; }
+        public bool CanInvoke_WebViewShouldInsertNodeReplacingDOMRangeGivenAction() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WebViewShouldInsertNodeReplacingDOMRangeGivenAction.Value, Native.Library, "webView:shouldInsertNode:replacingDOMRange:givenAction:"u8)));
         public bool WebViewShouldInsertNodeReplacingDOMRangeGivenAction(WebKit.WebView arg_webView, WebKit.DOMNode arg_node, WebKit.DOMRange arg_range, WebKit.WebViewInsertAction arg_action) =>
             ((delegate* unmanaged<nint, nint, WebKit.WebView, WebKit.DOMNode, WebKit.DOMRange, WebKit.WebViewInsertAction, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebViewShouldInsertNodeReplacingDOMRangeGivenAction.Value, Native.Library, "webView:shouldInsertNode:replacingDOMRange:givenAction:"u8), arg_webView, arg_node, arg_range, arg_action);
         private static class Cache_WebViewShouldInsertTextReplacingDOMRangeGivenAction { internal static nint Value; }
+        public bool CanInvoke_WebViewShouldInsertTextReplacingDOMRangeGivenAction() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WebViewShouldInsertTextReplacingDOMRangeGivenAction.Value, Native.Library, "webView:shouldInsertText:replacingDOMRange:givenAction:"u8)));
         public bool WebViewShouldInsertTextReplacingDOMRangeGivenAction(WebKit.WebView arg_webView, Foundation.NSString arg_text, WebKit.DOMRange arg_range, WebKit.WebViewInsertAction arg_action) =>
             ((delegate* unmanaged<nint, nint, WebKit.WebView, Foundation.NSString, WebKit.DOMRange, WebKit.WebViewInsertAction, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebViewShouldInsertTextReplacingDOMRangeGivenAction.Value, Native.Library, "webView:shouldInsertText:replacingDOMRange:givenAction:"u8), arg_webView, arg_text, arg_range, arg_action);
         private static class Cache_WebViewShouldDeleteDOMRange { internal static nint Value; }
+        public bool CanInvoke_WebViewShouldDeleteDOMRange() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WebViewShouldDeleteDOMRange.Value, Native.Library, "webView:shouldDeleteDOMRange:"u8)));
         public bool WebViewShouldDeleteDOMRange(WebKit.WebView arg_webView, WebKit.DOMRange arg_range) =>
             ((delegate* unmanaged<nint, nint, WebKit.WebView, WebKit.DOMRange, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebViewShouldDeleteDOMRange.Value, Native.Library, "webView:shouldDeleteDOMRange:"u8), arg_webView, arg_range);
         private static class Cache_WebViewShouldChangeSelectedDOMRangeToDOMRangeAffinityStillSelecting { internal static nint Value; }
+        public bool CanInvoke_WebViewShouldChangeSelectedDOMRangeToDOMRangeAffinityStillSelecting() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WebViewShouldChangeSelectedDOMRangeToDOMRangeAffinityStillSelecting.Value, Native.Library, "webView:shouldChangeSelectedDOMRange:toDOMRange:affinity:stillSelecting:"u8)));
         public bool WebViewShouldChangeSelectedDOMRangeToDOMRangeAffinityStillSelecting(WebKit.WebView arg_webView, WebKit.DOMRange arg_currentRange, WebKit.DOMRange arg_proposedRange, AppKit.NSSelectionAffinity arg_selectionAffinity, bool arg_flag) =>
             ((delegate* unmanaged<nint, nint, WebKit.WebView, WebKit.DOMRange, WebKit.DOMRange, AppKit.NSSelectionAffinity, bool, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebViewShouldChangeSelectedDOMRangeToDOMRangeAffinityStillSelecting.Value, Native.Library, "webView:shouldChangeSelectedDOMRange:toDOMRange:affinity:stillSelecting:"u8), arg_webView, arg_currentRange, arg_proposedRange, arg_selectionAffinity, arg_flag);
         private static class Cache_WebViewShouldApplyStyleToElementsInDOMRange { internal static nint Value; }
+        public bool CanInvoke_WebViewShouldApplyStyleToElementsInDOMRange() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WebViewShouldApplyStyleToElementsInDOMRange.Value, Native.Library, "webView:shouldApplyStyle:toElementsInDOMRange:"u8)));
         public bool WebViewShouldApplyStyleToElementsInDOMRange(WebKit.WebView arg_webView, WebKit.DOMCSSStyleDeclaration arg_style, WebKit.DOMRange arg_range) =>
             ((delegate* unmanaged<nint, nint, WebKit.WebView, WebKit.DOMCSSStyleDeclaration, WebKit.DOMRange, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebViewShouldApplyStyleToElementsInDOMRange.Value, Native.Library, "webView:shouldApplyStyle:toElementsInDOMRange:"u8), arg_webView, arg_style, arg_range);
         private static class Cache_WebViewShouldChangeTypingStyleToStyle { internal static nint Value; }
+        public bool CanInvoke_WebViewShouldChangeTypingStyleToStyle() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WebViewShouldChangeTypingStyleToStyle.Value, Native.Library, "webView:shouldChangeTypingStyle:toStyle:"u8)));
         public bool WebViewShouldChangeTypingStyleToStyle(WebKit.WebView arg_webView, WebKit.DOMCSSStyleDeclaration arg_currentStyle, WebKit.DOMCSSStyleDeclaration arg_proposedStyle) =>
             ((delegate* unmanaged<nint, nint, WebKit.WebView, WebKit.DOMCSSStyleDeclaration, WebKit.DOMCSSStyleDeclaration, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebViewShouldChangeTypingStyleToStyle.Value, Native.Library, "webView:shouldChangeTypingStyle:toStyle:"u8), arg_webView, arg_currentStyle, arg_proposedStyle);
         private static class Cache_WebViewDoCommandBySelector { internal static nint Value; }
+        public bool CanInvoke_WebViewDoCommandBySelector() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WebViewDoCommandBySelector.Value, Native.Library, "webView:doCommandBySelector:"u8)));
         public bool WebViewDoCommandBySelector(WebKit.WebView arg_webView, ObjCRuntime.ObjCSelector arg_selector) =>
             ((delegate* unmanaged<nint, nint, WebKit.WebView, ObjCRuntime.ObjCSelector, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebViewDoCommandBySelector.Value, Native.Library, "webView:doCommandBySelector:"u8), arg_webView, arg_selector);
         private static class Cache_WebViewDidBeginEditing { internal static nint Value; }
+        public bool CanInvoke_WebViewDidBeginEditing() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WebViewDidBeginEditing.Value, Native.Library, "webViewDidBeginEditing:"u8)));
         public void WebViewDidBeginEditing(Foundation.NSNotification arg_notification) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSNotification, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebViewDidBeginEditing.Value, Native.Library, "webViewDidBeginEditing:"u8), arg_notification);
         private static class Cache_WebViewDidChange { internal static nint Value; }
+        public bool CanInvoke_WebViewDidChange() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WebViewDidChange.Value, Native.Library, "webViewDidChange:"u8)));
         public void WebViewDidChange(Foundation.NSNotification arg_notification) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSNotification, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebViewDidChange.Value, Native.Library, "webViewDidChange:"u8), arg_notification);
         private static class Cache_WebViewDidEndEditing { internal static nint Value; }
+        public bool CanInvoke_WebViewDidEndEditing() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WebViewDidEndEditing.Value, Native.Library, "webViewDidEndEditing:"u8)));
         public void WebViewDidEndEditing(Foundation.NSNotification arg_notification) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSNotification, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebViewDidEndEditing.Value, Native.Library, "webViewDidEndEditing:"u8), arg_notification);
         private static class Cache_WebViewDidChangeTypingStyle { internal static nint Value; }
+        public bool CanInvoke_WebViewDidChangeTypingStyle() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WebViewDidChangeTypingStyle.Value, Native.Library, "webViewDidChangeTypingStyle:"u8)));
         public void WebViewDidChangeTypingStyle(Foundation.NSNotification arg_notification) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSNotification, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebViewDidChangeTypingStyle.Value, Native.Library, "webViewDidChangeTypingStyle:"u8), arg_notification);
         private static class Cache_WebViewDidChangeSelection { internal static nint Value; }
+        public bool CanInvoke_WebViewDidChangeSelection() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WebViewDidChangeSelection.Value, Native.Library, "webViewDidChangeSelection:"u8)));
         public void WebViewDidChangeSelection(Foundation.NSNotification arg_notification) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSNotification, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WebViewDidChangeSelection.Value, Native.Library, "webViewDidChangeSelection:"u8), arg_notification);
         private static class Cache_UndoManagerForWebView { internal static nint Value; }
+        public bool CanInvoke_UndoManagerForWebView() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_UndoManagerForWebView.Value, Native.Library, "undoManagerForWebView:"u8)));
         public Foundation.NSUndoManager UndoManagerForWebView(WebKit.WebView arg_webView) =>
             ((delegate* unmanaged<nint, nint, WebKit.WebView, Foundation.NSUndoManager>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UndoManagerForWebView.Value, Native.Library, "undoManagerForWebView:"u8), arg_webView);
     }

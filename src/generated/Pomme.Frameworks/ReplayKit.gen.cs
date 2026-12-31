@@ -27,9 +27,13 @@ public static unsafe partial class ReplayKit
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "RPPreviewViewControllerDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_PreviewControllerDidFinish { internal static nint Value; }
+        public bool CanInvoke_PreviewControllerDidFinish() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PreviewControllerDidFinish.Value, Native.Library, "previewControllerDidFinish:"u8)));
         public void PreviewControllerDidFinish(ReplayKit.RPPreviewViewController arg_previewController) =>
             ((delegate* unmanaged<nint, nint, ReplayKit.RPPreviewViewController, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PreviewControllerDidFinish.Value, Native.Library, "previewControllerDidFinish:"u8), arg_previewController);
         private static class Cache_PreviewControllerDidFinishWithActivityTypes { internal static nint Value; }
+        public bool CanInvoke_PreviewControllerDidFinishWithActivityTypes() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PreviewControllerDidFinishWithActivityTypes.Value, Native.Library, "previewController:didFinishWithActivityTypes:"u8)));
         public void PreviewControllerDidFinishWithActivityTypes(ReplayKit.RPPreviewViewController arg_previewController, Foundation.NSSet arg_activityTypes) =>
             ((delegate* unmanaged<nint, nint, ReplayKit.RPPreviewViewController, Foundation.NSSet, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PreviewControllerDidFinishWithActivityTypes.Value, Native.Library, "previewController:didFinishWithActivityTypes:"u8), arg_previewController, arg_activityTypes);
     }
@@ -87,12 +91,6 @@ public static unsafe partial class ReplayKit
         private static class Cache_SharedRecorder { internal static nint Value; }
         public static ReplayKit.RPScreenRecorder SharedRecorder() =>
             ((delegate* unmanaged<nint, nint, ReplayKit.RPScreenRecorder>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SharedRecorder.Value, Native.Library, "sharedRecorder"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public RPScreenRecorder Init() =>
-            ((delegate* unmanaged<nint, nint, RPScreenRecorder>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_StartRecordingWithMicrophoneEnabledHandler { internal static nint Value; }
-        public void StartRecordingWithMicrophoneEnabledHandler(bool arg_microphoneEnabled, nint arg_handler) =>
-            ((delegate* unmanaged<nint, nint, bool, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StartRecordingWithMicrophoneEnabledHandler.Value, Native.Library, "startRecordingWithMicrophoneEnabled:handler:"u8), arg_microphoneEnabled, arg_handler);
         private static class Cache_StartRecordingWithHandler { internal static nint Value; }
         public void StartRecordingWithHandler(nint arg_handler) =>
             ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StartRecordingWithHandler.Value, Native.Library, "startRecordingWithHandler:"u8), arg_handler);
@@ -160,13 +158,14 @@ public static unsafe partial class ReplayKit
         public static implicit operator ObjCRuntime.ObjCObject(RPScreenRecorderDelegateProtocol value) => new(value.Handle);
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "RPScreenRecorderDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
-        private static class Cache_ScreenRecorderDidStopRecordingWithErrorPreviewViewController { internal static nint Value; }
-        public void ScreenRecorderDidStopRecordingWithErrorPreviewViewController(ReplayKit.RPScreenRecorder arg_screenRecorder, Foundation.NSError arg_error, ReplayKit.RPPreviewViewController arg_previewViewController) =>
-            ((delegate* unmanaged<nint, nint, ReplayKit.RPScreenRecorder, Foundation.NSError, ReplayKit.RPPreviewViewController, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ScreenRecorderDidStopRecordingWithErrorPreviewViewController.Value, Native.Library, "screenRecorder:didStopRecordingWithError:previewViewController:"u8), arg_screenRecorder, arg_error, arg_previewViewController);
         private static class Cache_ScreenRecorderDidStopRecordingWithPreviewViewControllerError { internal static nint Value; }
+        public bool CanInvoke_ScreenRecorderDidStopRecordingWithPreviewViewControllerError() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ScreenRecorderDidStopRecordingWithPreviewViewControllerError.Value, Native.Library, "screenRecorder:didStopRecordingWithPreviewViewController:error:"u8)));
         public void ScreenRecorderDidStopRecordingWithPreviewViewControllerError(ReplayKit.RPScreenRecorder arg_screenRecorder, ReplayKit.RPPreviewViewController arg_previewViewController, Foundation.NSError arg_error) =>
             ((delegate* unmanaged<nint, nint, ReplayKit.RPScreenRecorder, ReplayKit.RPPreviewViewController, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ScreenRecorderDidStopRecordingWithPreviewViewControllerError.Value, Native.Library, "screenRecorder:didStopRecordingWithPreviewViewController:error:"u8), arg_screenRecorder, arg_previewViewController, arg_error);
         private static class Cache_ScreenRecorderDidChangeAvailability { internal static nint Value; }
+        public bool CanInvoke_ScreenRecorderDidChangeAvailability() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ScreenRecorderDidChangeAvailability.Value, Native.Library, "screenRecorderDidChangeAvailability:"u8)));
         public void ScreenRecorderDidChangeAvailability(ReplayKit.RPScreenRecorder arg_screenRecorder) =>
             ((delegate* unmanaged<nint, nint, ReplayKit.RPScreenRecorder, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ScreenRecorderDidChangeAvailability.Value, Native.Library, "screenRecorderDidChangeAvailability:"u8), arg_screenRecorder);
     }
@@ -234,9 +233,6 @@ public static unsafe partial class ReplayKit
         private static class Cache_SetDelegate { internal static nint Value; }
         public void SetDelegate(ReplayKit.RPBroadcastControllerDelegateProtocol arg_delegate) =>
             ((delegate* unmanaged<nint, nint, ReplayKit.RPBroadcastControllerDelegateProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_delegate);
-        private static class Cache_BroadcastExtensionBundleID { internal static nint Value; }
-        public Foundation.NSString BroadcastExtensionBundleID() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BroadcastExtensionBundleID.Value, Native.Library, "broadcastExtensionBundleID"u8));
     }
     public readonly partial struct RPBroadcastControllerDelegateProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -245,12 +241,18 @@ public static unsafe partial class ReplayKit
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "RPBroadcastControllerDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_BroadcastControllerDidFinishWithError { internal static nint Value; }
+        public bool CanInvoke_BroadcastControllerDidFinishWithError() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_BroadcastControllerDidFinishWithError.Value, Native.Library, "broadcastController:didFinishWithError:"u8)));
         public void BroadcastControllerDidFinishWithError(ReplayKit.RPBroadcastController arg_broadcastController, Foundation.NSError arg_error) =>
             ((delegate* unmanaged<nint, nint, ReplayKit.RPBroadcastController, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BroadcastControllerDidFinishWithError.Value, Native.Library, "broadcastController:didFinishWithError:"u8), arg_broadcastController, arg_error);
         private static class Cache_BroadcastControllerDidUpdateServiceInfo { internal static nint Value; }
+        public bool CanInvoke_BroadcastControllerDidUpdateServiceInfo() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_BroadcastControllerDidUpdateServiceInfo.Value, Native.Library, "broadcastController:didUpdateServiceInfo:"u8)));
         public void BroadcastControllerDidUpdateServiceInfo(ReplayKit.RPBroadcastController arg_broadcastController, Foundation.NSDictionary arg_serviceInfo) =>
             ((delegate* unmanaged<nint, nint, ReplayKit.RPBroadcastController, Foundation.NSDictionary, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BroadcastControllerDidUpdateServiceInfo.Value, Native.Library, "broadcastController:didUpdateServiceInfo:"u8), arg_broadcastController, arg_serviceInfo);
         private static class Cache_BroadcastControllerDidUpdateBroadcastURL { internal static nint Value; }
+        public bool CanInvoke_BroadcastControllerDidUpdateBroadcastURL() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_BroadcastControllerDidUpdateBroadcastURL.Value, Native.Library, "broadcastController:didUpdateBroadcastURL:"u8)));
         public void BroadcastControllerDidUpdateBroadcastURL(ReplayKit.RPBroadcastController arg_broadcastController, Foundation.NSURL arg_broadcastURL) =>
             ((delegate* unmanaged<nint, nint, ReplayKit.RPBroadcastController, Foundation.NSURL, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BroadcastControllerDidUpdateBroadcastURL.Value, Native.Library, "broadcastController:didUpdateBroadcastURL:"u8), arg_broadcastController, arg_broadcastURL);
     }

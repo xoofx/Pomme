@@ -13,12 +13,6 @@ public static unsafe partial class AVKit
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVPlaybackSpeed"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVPlaybackSpeed Init() =>
-            ((delegate* unmanaged<nint, nint, AVPlaybackSpeed>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVPlaybackSpeed New() =>
-            ((delegate* unmanaged<nint, nint, AVPlaybackSpeed>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_InitWithRateLocalizedName { internal static nint Value; }
         public AVPlaybackSpeed InitWithRateLocalizedName(float arg_rate, Foundation.NSString arg_localizedName) =>
             ((delegate* unmanaged<nint, nint, float, Foundation.NSString, AVPlaybackSpeed>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithRateLocalizedName.Value, Native.Library, "initWithRate:localizedName:"u8), arg_rate, arg_localizedName);
@@ -132,21 +126,12 @@ public static unsafe partial class AVKit
         private static class Cache_IsPictureInPictureSuspended { internal static nint Value; }
         public bool IsPictureInPictureSuspended() =>
             ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsPictureInPictureSuspended.Value, Native.Library, "isPictureInPictureSuspended"u8));
-        private static class Cache_CanStopPictureInPicture { internal static nint Value; }
-        public bool CanStopPictureInPicture() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CanStopPictureInPicture.Value, Native.Library, "canStopPictureInPicture"u8));
         private static class Cache_RequiresLinearPlayback { internal static nint Value; }
         public bool RequiresLinearPlayback() =>
             ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RequiresLinearPlayback.Value, Native.Library, "requiresLinearPlayback"u8));
         private static class Cache_SetRequiresLinearPlayback { internal static nint Value; }
         public void SetRequiresLinearPlayback(bool arg_requiresLinearPlayback) =>
             ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetRequiresLinearPlayback.Value, Native.Library, "setRequiresLinearPlayback:"u8), arg_requiresLinearPlayback);
-        private static class Cache_CanStartPictureInPictureAutomaticallyFromInline { internal static nint Value; }
-        public bool CanStartPictureInPictureAutomaticallyFromInline() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CanStartPictureInPictureAutomaticallyFromInline.Value, Native.Library, "canStartPictureInPictureAutomaticallyFromInline"u8));
-        private static class Cache_SetCanStartPictureInPictureAutomaticallyFromInline { internal static nint Value; }
-        public void SetCanStartPictureInPictureAutomaticallyFromInline(bool arg_canStartPictureInPictureAutomaticallyFromInline) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetCanStartPictureInPictureAutomaticallyFromInline.Value, Native.Library, "setCanStartPictureInPictureAutomaticallyFromInline:"u8), arg_canStartPictureInPictureAutomaticallyFromInline);
         private static class Cache_InvalidatePlaybackState { internal static nint Value; }
         public void InvalidatePlaybackState() =>
             ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InvalidatePlaybackState.Value, Native.Library, "invalidatePlaybackState"u8));
@@ -158,12 +143,6 @@ public static unsafe partial class AVKit
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVPictureInPictureControllerContentSource"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVPictureInPictureControllerContentSource Init() =>
-            ((delegate* unmanaged<nint, nint, AVPictureInPictureControllerContentSource>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVPictureInPictureControllerContentSource New() =>
-            ((delegate* unmanaged<nint, nint, AVPictureInPictureControllerContentSource>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_InitWithPlayerLayer { internal static nint Value; }
         public AVPictureInPictureControllerContentSource InitWithPlayerLayer(AVFoundation.AVPlayerLayer arg_playerLayer) =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVPlayerLayer, AVPictureInPictureControllerContentSource>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithPlayerLayer.Value, Native.Library, "initWithPlayerLayer:"u8), arg_playerLayer);
@@ -187,21 +166,33 @@ public static unsafe partial class AVKit
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "AVPictureInPictureControllerDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_PictureInPictureControllerWillStartPictureInPicture { internal static nint Value; }
+        public bool CanInvoke_PictureInPictureControllerWillStartPictureInPicture() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PictureInPictureControllerWillStartPictureInPicture.Value, Native.Library, "pictureInPictureControllerWillStartPictureInPicture:"u8)));
         public void PictureInPictureControllerWillStartPictureInPicture(AVKit.AVPictureInPictureController arg_pictureInPictureController) =>
             ((delegate* unmanaged<nint, nint, AVKit.AVPictureInPictureController, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PictureInPictureControllerWillStartPictureInPicture.Value, Native.Library, "pictureInPictureControllerWillStartPictureInPicture:"u8), arg_pictureInPictureController);
         private static class Cache_PictureInPictureControllerDidStartPictureInPicture { internal static nint Value; }
+        public bool CanInvoke_PictureInPictureControllerDidStartPictureInPicture() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PictureInPictureControllerDidStartPictureInPicture.Value, Native.Library, "pictureInPictureControllerDidStartPictureInPicture:"u8)));
         public void PictureInPictureControllerDidStartPictureInPicture(AVKit.AVPictureInPictureController arg_pictureInPictureController) =>
             ((delegate* unmanaged<nint, nint, AVKit.AVPictureInPictureController, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PictureInPictureControllerDidStartPictureInPicture.Value, Native.Library, "pictureInPictureControllerDidStartPictureInPicture:"u8), arg_pictureInPictureController);
         private static class Cache_PictureInPictureControllerFailedToStartPictureInPictureWithError { internal static nint Value; }
+        public bool CanInvoke_PictureInPictureControllerFailedToStartPictureInPictureWithError() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PictureInPictureControllerFailedToStartPictureInPictureWithError.Value, Native.Library, "pictureInPictureController:failedToStartPictureInPictureWithError:"u8)));
         public void PictureInPictureControllerFailedToStartPictureInPictureWithError(AVKit.AVPictureInPictureController arg_pictureInPictureController, Foundation.NSError arg_error) =>
             ((delegate* unmanaged<nint, nint, AVKit.AVPictureInPictureController, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PictureInPictureControllerFailedToStartPictureInPictureWithError.Value, Native.Library, "pictureInPictureController:failedToStartPictureInPictureWithError:"u8), arg_pictureInPictureController, arg_error);
         private static class Cache_PictureInPictureControllerWillStopPictureInPicture { internal static nint Value; }
+        public bool CanInvoke_PictureInPictureControllerWillStopPictureInPicture() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PictureInPictureControllerWillStopPictureInPicture.Value, Native.Library, "pictureInPictureControllerWillStopPictureInPicture:"u8)));
         public void PictureInPictureControllerWillStopPictureInPicture(AVKit.AVPictureInPictureController arg_pictureInPictureController) =>
             ((delegate* unmanaged<nint, nint, AVKit.AVPictureInPictureController, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PictureInPictureControllerWillStopPictureInPicture.Value, Native.Library, "pictureInPictureControllerWillStopPictureInPicture:"u8), arg_pictureInPictureController);
         private static class Cache_PictureInPictureControllerDidStopPictureInPicture { internal static nint Value; }
+        public bool CanInvoke_PictureInPictureControllerDidStopPictureInPicture() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PictureInPictureControllerDidStopPictureInPicture.Value, Native.Library, "pictureInPictureControllerDidStopPictureInPicture:"u8)));
         public void PictureInPictureControllerDidStopPictureInPicture(AVKit.AVPictureInPictureController arg_pictureInPictureController) =>
             ((delegate* unmanaged<nint, nint, AVKit.AVPictureInPictureController, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PictureInPictureControllerDidStopPictureInPicture.Value, Native.Library, "pictureInPictureControllerDidStopPictureInPicture:"u8), arg_pictureInPictureController);
         private static class Cache_PictureInPictureControllerRestoreUserInterfaceForPictureInPictureStopWithCompletionHandler { internal static nint Value; }
+        public bool CanInvoke_PictureInPictureControllerRestoreUserInterfaceForPictureInPictureStopWithCompletionHandler() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PictureInPictureControllerRestoreUserInterfaceForPictureInPictureStopWithCompletionHandler.Value, Native.Library, "pictureInPictureController:restoreUserInterfaceForPictureInPictureStopWithCompletionHandler:"u8)));
         public void PictureInPictureControllerRestoreUserInterfaceForPictureInPictureStopWithCompletionHandler(AVKit.AVPictureInPictureController arg_pictureInPictureController, nint arg_completionHandler) =>
             ((delegate* unmanaged<nint, nint, AVKit.AVPictureInPictureController, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PictureInPictureControllerRestoreUserInterfaceForPictureInPictureStopWithCompletionHandler.Value, Native.Library, "pictureInPictureController:restoreUserInterfaceForPictureInPictureStopWithCompletionHandler:"u8), arg_pictureInPictureController, arg_completionHandler);
     }
@@ -227,6 +218,8 @@ public static unsafe partial class AVKit
         public void PictureInPictureControllerSkipByIntervalCompletionHandler(AVKit.AVPictureInPictureController arg_pictureInPictureController, CoreMedia.CMTime arg_skipInterval, nint arg_completionHandler) =>
             ((delegate* unmanaged<nint, nint, AVKit.AVPictureInPictureController, CoreMedia.CMTime, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PictureInPictureControllerSkipByIntervalCompletionHandler.Value, Native.Library, "pictureInPictureController:skipByInterval:completionHandler:"u8), arg_pictureInPictureController, arg_skipInterval, arg_completionHandler);
         private static class Cache_PictureInPictureControllerShouldProhibitBackgroundAudioPlayback { internal static nint Value; }
+        public bool CanInvoke_PictureInPictureControllerShouldProhibitBackgroundAudioPlayback() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PictureInPictureControllerShouldProhibitBackgroundAudioPlayback.Value, Native.Library, "pictureInPictureControllerShouldProhibitBackgroundAudioPlayback:"u8)));
         public bool PictureInPictureControllerShouldProhibitBackgroundAudioPlayback(AVKit.AVPictureInPictureController arg_pictureInPictureController) =>
             ((delegate* unmanaged<nint, nint, AVKit.AVPictureInPictureController, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PictureInPictureControllerShouldProhibitBackgroundAudioPlayback.Value, Native.Library, "pictureInPictureControllerShouldProhibitBackgroundAudioPlayback:"u8), arg_pictureInPictureController);
     }
@@ -380,18 +373,28 @@ public static unsafe partial class AVKit
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "AVPlayerViewDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_PlayerViewWillEnterFullScreen { internal static nint Value; }
+        public bool CanInvoke_PlayerViewWillEnterFullScreen() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PlayerViewWillEnterFullScreen.Value, Native.Library, "playerViewWillEnterFullScreen:"u8)));
         public void PlayerViewWillEnterFullScreen(AVKit.AVPlayerView arg_playerView) =>
             ((delegate* unmanaged<nint, nint, AVKit.AVPlayerView, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PlayerViewWillEnterFullScreen.Value, Native.Library, "playerViewWillEnterFullScreen:"u8), arg_playerView);
         private static class Cache_PlayerViewDidEnterFullScreen { internal static nint Value; }
+        public bool CanInvoke_PlayerViewDidEnterFullScreen() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PlayerViewDidEnterFullScreen.Value, Native.Library, "playerViewDidEnterFullScreen:"u8)));
         public void PlayerViewDidEnterFullScreen(AVKit.AVPlayerView arg_playerView) =>
             ((delegate* unmanaged<nint, nint, AVKit.AVPlayerView, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PlayerViewDidEnterFullScreen.Value, Native.Library, "playerViewDidEnterFullScreen:"u8), arg_playerView);
         private static class Cache_PlayerViewWillExitFullScreen { internal static nint Value; }
+        public bool CanInvoke_PlayerViewWillExitFullScreen() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PlayerViewWillExitFullScreen.Value, Native.Library, "playerViewWillExitFullScreen:"u8)));
         public void PlayerViewWillExitFullScreen(AVKit.AVPlayerView arg_playerView) =>
             ((delegate* unmanaged<nint, nint, AVKit.AVPlayerView, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PlayerViewWillExitFullScreen.Value, Native.Library, "playerViewWillExitFullScreen:"u8), arg_playerView);
         private static class Cache_PlayerViewDidExitFullScreen { internal static nint Value; }
+        public bool CanInvoke_PlayerViewDidExitFullScreen() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PlayerViewDidExitFullScreen.Value, Native.Library, "playerViewDidExitFullScreen:"u8)));
         public void PlayerViewDidExitFullScreen(AVKit.AVPlayerView arg_playerView) =>
             ((delegate* unmanaged<nint, nint, AVKit.AVPlayerView, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PlayerViewDidExitFullScreen.Value, Native.Library, "playerViewDidExitFullScreen:"u8), arg_playerView);
         private static class Cache_PlayerViewRestoreUserInterfaceForFullScreenExitWithCompletionHandler { internal static nint Value; }
+        public bool CanInvoke_PlayerViewRestoreUserInterfaceForFullScreenExitWithCompletionHandler() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PlayerViewRestoreUserInterfaceForFullScreenExitWithCompletionHandler.Value, Native.Library, "playerView:restoreUserInterfaceForFullScreenExitWithCompletionHandler:"u8)));
         public void PlayerViewRestoreUserInterfaceForFullScreenExitWithCompletionHandler(AVKit.AVPlayerView arg_playerView, nint arg_completionHandler) =>
             ((delegate* unmanaged<nint, nint, AVKit.AVPlayerView, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PlayerViewRestoreUserInterfaceForFullScreenExitWithCompletionHandler.Value, Native.Library, "playerView:restoreUserInterfaceForFullScreenExitWithCompletionHandler:"u8), arg_playerView, arg_completionHandler);
     }
@@ -402,24 +405,38 @@ public static unsafe partial class AVKit
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "AVPlayerViewPictureInPictureDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_PlayerViewWillStartPictureInPicture { internal static nint Value; }
+        public bool CanInvoke_PlayerViewWillStartPictureInPicture() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PlayerViewWillStartPictureInPicture.Value, Native.Library, "playerViewWillStartPictureInPicture:"u8)));
         public void PlayerViewWillStartPictureInPicture(AVKit.AVPlayerView arg_playerView) =>
             ((delegate* unmanaged<nint, nint, AVKit.AVPlayerView, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PlayerViewWillStartPictureInPicture.Value, Native.Library, "playerViewWillStartPictureInPicture:"u8), arg_playerView);
         private static class Cache_PlayerViewDidStartPictureInPicture { internal static nint Value; }
+        public bool CanInvoke_PlayerViewDidStartPictureInPicture() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PlayerViewDidStartPictureInPicture.Value, Native.Library, "playerViewDidStartPictureInPicture:"u8)));
         public void PlayerViewDidStartPictureInPicture(AVKit.AVPlayerView arg_playerView) =>
             ((delegate* unmanaged<nint, nint, AVKit.AVPlayerView, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PlayerViewDidStartPictureInPicture.Value, Native.Library, "playerViewDidStartPictureInPicture:"u8), arg_playerView);
         private static class Cache_PlayerViewFailedToStartPictureInPictureWithError { internal static nint Value; }
+        public bool CanInvoke_PlayerViewFailedToStartPictureInPictureWithError() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PlayerViewFailedToStartPictureInPictureWithError.Value, Native.Library, "playerView:failedToStartPictureInPictureWithError:"u8)));
         public void PlayerViewFailedToStartPictureInPictureWithError(AVKit.AVPlayerView arg_playerView, Foundation.NSError arg_error) =>
             ((delegate* unmanaged<nint, nint, AVKit.AVPlayerView, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PlayerViewFailedToStartPictureInPictureWithError.Value, Native.Library, "playerView:failedToStartPictureInPictureWithError:"u8), arg_playerView, arg_error);
         private static class Cache_PlayerViewWillStopPictureInPicture { internal static nint Value; }
+        public bool CanInvoke_PlayerViewWillStopPictureInPicture() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PlayerViewWillStopPictureInPicture.Value, Native.Library, "playerViewWillStopPictureInPicture:"u8)));
         public void PlayerViewWillStopPictureInPicture(AVKit.AVPlayerView arg_playerView) =>
             ((delegate* unmanaged<nint, nint, AVKit.AVPlayerView, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PlayerViewWillStopPictureInPicture.Value, Native.Library, "playerViewWillStopPictureInPicture:"u8), arg_playerView);
         private static class Cache_PlayerViewDidStopPictureInPicture { internal static nint Value; }
+        public bool CanInvoke_PlayerViewDidStopPictureInPicture() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PlayerViewDidStopPictureInPicture.Value, Native.Library, "playerViewDidStopPictureInPicture:"u8)));
         public void PlayerViewDidStopPictureInPicture(AVKit.AVPlayerView arg_playerView) =>
             ((delegate* unmanaged<nint, nint, AVKit.AVPlayerView, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PlayerViewDidStopPictureInPicture.Value, Native.Library, "playerViewDidStopPictureInPicture:"u8), arg_playerView);
         private static class Cache_PlayerViewRestoreUserInterfaceForPictureInPictureStopWithCompletionHandler { internal static nint Value; }
+        public bool CanInvoke_PlayerViewRestoreUserInterfaceForPictureInPictureStopWithCompletionHandler() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PlayerViewRestoreUserInterfaceForPictureInPictureStopWithCompletionHandler.Value, Native.Library, "playerView:restoreUserInterfaceForPictureInPictureStopWithCompletionHandler:"u8)));
         public void PlayerViewRestoreUserInterfaceForPictureInPictureStopWithCompletionHandler(AVKit.AVPlayerView arg_playerView, nint arg_completionHandler) =>
             ((delegate* unmanaged<nint, nint, AVKit.AVPlayerView, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PlayerViewRestoreUserInterfaceForPictureInPictureStopWithCompletionHandler.Value, Native.Library, "playerView:restoreUserInterfaceForPictureInPictureStopWithCompletionHandler:"u8), arg_playerView, arg_completionHandler);
         private static class Cache_PlayerViewShouldAutomaticallyDismissAtPictureInPictureStart { internal static nint Value; }
+        public bool CanInvoke_PlayerViewShouldAutomaticallyDismissAtPictureInPictureStart() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PlayerViewShouldAutomaticallyDismissAtPictureInPictureStart.Value, Native.Library, "playerViewShouldAutomaticallyDismissAtPictureInPictureStart:"u8)));
         public bool PlayerViewShouldAutomaticallyDismissAtPictureInPictureStart(AVKit.AVPlayerView arg_playerView) =>
             ((delegate* unmanaged<nint, nint, AVKit.AVPlayerView, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PlayerViewShouldAutomaticallyDismissAtPictureInPictureStart.Value, Native.Library, "playerViewShouldAutomaticallyDismissAtPictureInPictureStart:"u8), arg_playerView);
     }
@@ -454,30 +471,6 @@ public static unsafe partial class AVKit
         private static class Cache_SetRoutePickerButtonBordered { internal static nint Value; }
         public void SetRoutePickerButtonBordered(bool arg_routePickerButtonBordered) =>
             ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetRoutePickerButtonBordered.Value, Native.Library, "setRoutePickerButtonBordered:"u8), arg_routePickerButtonBordered);
-        private static class Cache_ActiveTintColor { internal static nint Value; }
-        public AppKit.NSColor ActiveTintColor() =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSColor>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ActiveTintColor.Value, Native.Library, "activeTintColor"u8));
-        private static class Cache_SetActiveTintColor { internal static nint Value; }
-        public void SetActiveTintColor(AppKit.NSColor arg_activeTintColor) =>
-            ((delegate* unmanaged<nint, nint, AppKit.NSColor, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetActiveTintColor.Value, Native.Library, "setActiveTintColor:"u8), arg_activeTintColor);
-        private static class Cache_RoutePickerButtonStyle { internal static nint Value; }
-        public AVKit.AVRoutePickerViewButtonStyle RoutePickerButtonStyle() =>
-            ((delegate* unmanaged<nint, nint, AVKit.AVRoutePickerViewButtonStyle>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RoutePickerButtonStyle.Value, Native.Library, "routePickerButtonStyle"u8));
-        private static class Cache_SetRoutePickerButtonStyle { internal static nint Value; }
-        public void SetRoutePickerButtonStyle(AVKit.AVRoutePickerViewButtonStyle arg_routePickerButtonStyle) =>
-            ((delegate* unmanaged<nint, nint, AVKit.AVRoutePickerViewButtonStyle, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetRoutePickerButtonStyle.Value, Native.Library, "setRoutePickerButtonStyle:"u8), arg_routePickerButtonStyle);
-        private static class Cache_PrioritizesVideoDevices { internal static nint Value; }
-        public bool PrioritizesVideoDevices() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PrioritizesVideoDevices.Value, Native.Library, "prioritizesVideoDevices"u8));
-        private static class Cache_SetPrioritizesVideoDevices { internal static nint Value; }
-        public void SetPrioritizesVideoDevices(bool arg_prioritizesVideoDevices) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPrioritizesVideoDevices.Value, Native.Library, "setPrioritizesVideoDevices:"u8), arg_prioritizesVideoDevices);
-        private static class Cache_CustomRoutingController { internal static nint Value; }
-        public AVRouting.AVCustomRoutingController CustomRoutingController() =>
-            ((delegate* unmanaged<nint, nint, AVRouting.AVCustomRoutingController>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CustomRoutingController.Value, Native.Library, "customRoutingController"u8));
-        private static class Cache_SetCustomRoutingController { internal static nint Value; }
-        public void SetCustomRoutingController(AVRouting.AVCustomRoutingController arg_customRoutingController) =>
-            ((delegate* unmanaged<nint, nint, AVRouting.AVCustomRoutingController, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetCustomRoutingController.Value, Native.Library, "setCustomRoutingController:"u8), arg_customRoutingController);
     }
     public readonly partial struct AVRoutePickerViewDelegateProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -486,9 +479,13 @@ public static unsafe partial class AVKit
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "AVRoutePickerViewDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_RoutePickerViewWillBeginPresentingRoutes { internal static nint Value; }
+        public bool CanInvoke_RoutePickerViewWillBeginPresentingRoutes() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_RoutePickerViewWillBeginPresentingRoutes.Value, Native.Library, "routePickerViewWillBeginPresentingRoutes:"u8)));
         public void RoutePickerViewWillBeginPresentingRoutes(AVKit.AVRoutePickerView arg_routePickerView) =>
             ((delegate* unmanaged<nint, nint, AVKit.AVRoutePickerView, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RoutePickerViewWillBeginPresentingRoutes.Value, Native.Library, "routePickerViewWillBeginPresentingRoutes:"u8), arg_routePickerView);
         private static class Cache_RoutePickerViewDidEndPresentingRoutes { internal static nint Value; }
+        public bool CanInvoke_RoutePickerViewDidEndPresentingRoutes() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_RoutePickerViewDidEndPresentingRoutes.Value, Native.Library, "routePickerViewDidEndPresentingRoutes:"u8)));
         public void RoutePickerViewDidEndPresentingRoutes(AVKit.AVRoutePickerView arg_routePickerView) =>
             ((delegate* unmanaged<nint, nint, AVKit.AVRoutePickerView, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RoutePickerViewDidEndPresentingRoutes.Value, Native.Library, "routePickerViewDidEndPresentingRoutes:"u8), arg_routePickerView);
     }
@@ -505,9 +502,6 @@ public static unsafe partial class AVKit
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVLegibleMediaOptionsMenuController"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVLegibleMediaOptionsMenuController Init() =>
-            ((delegate* unmanaged<nint, nint, AVLegibleMediaOptionsMenuController>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithPlayer { internal static nint Value; }
         public AVLegibleMediaOptionsMenuController InitWithPlayer(AVFoundation.AVPlayer arg_player) =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVPlayer, AVLegibleMediaOptionsMenuController>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithPlayer.Value, Native.Library, "initWithPlayer:"u8), arg_player);
@@ -537,12 +531,18 @@ public static unsafe partial class AVKit
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "AVLegibleMediaOptionsMenuControllerDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_LegibleMenuControllerDidChangeMenuState { internal static nint Value; }
+        public bool CanInvoke_LegibleMenuControllerDidChangeMenuState() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_LegibleMenuControllerDidChangeMenuState.Value, Native.Library, "legibleMenuController:didChangeMenuState:"u8)));
         public void LegibleMenuControllerDidChangeMenuState(AVKit.AVLegibleMediaOptionsMenuController arg_menuController, AVKit.AVLegibleMediaOptionsMenuState arg_state) =>
             ((delegate* unmanaged<nint, nint, AVKit.AVLegibleMediaOptionsMenuController, AVKit.AVLegibleMediaOptionsMenuState, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LegibleMenuControllerDidChangeMenuState.Value, Native.Library, "legibleMenuController:didChangeMenuState:"u8), arg_menuController, arg_state);
         private static class Cache_LegibleMenuControllerDidRequestCaptionPreviewForProfileID { internal static nint Value; }
+        public bool CanInvoke_LegibleMenuControllerDidRequestCaptionPreviewForProfileID() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_LegibleMenuControllerDidRequestCaptionPreviewForProfileID.Value, Native.Library, "legibleMenuController:didRequestCaptionPreviewForProfileID:"u8)));
         public void LegibleMenuControllerDidRequestCaptionPreviewForProfileID(AVKit.AVLegibleMediaOptionsMenuController arg_menuController, Foundation.NSString arg_profileID) =>
             ((delegate* unmanaged<nint, nint, AVKit.AVLegibleMediaOptionsMenuController, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LegibleMenuControllerDidRequestCaptionPreviewForProfileID.Value, Native.Library, "legibleMenuController:didRequestCaptionPreviewForProfileID:"u8), arg_menuController, arg_profileID);
         private static class Cache_LegibleMenuControllerDidRequestStoppingSubtitleCaptionPreview { internal static nint Value; }
+        public bool CanInvoke_LegibleMenuControllerDidRequestStoppingSubtitleCaptionPreview() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_LegibleMenuControllerDidRequestStoppingSubtitleCaptionPreview.Value, Native.Library, "legibleMenuControllerDidRequestStoppingSubtitleCaptionPreview:"u8)));
         public void LegibleMenuControllerDidRequestStoppingSubtitleCaptionPreview(AVKit.AVLegibleMediaOptionsMenuController arg_menuController) =>
             ((delegate* unmanaged<nint, nint, AVKit.AVLegibleMediaOptionsMenuController, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LegibleMenuControllerDidRequestStoppingSubtitleCaptionPreview.Value, Native.Library, "legibleMenuControllerDidRequestStoppingSubtitleCaptionPreview:"u8), arg_menuController);
     }

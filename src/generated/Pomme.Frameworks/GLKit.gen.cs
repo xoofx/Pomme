@@ -49,9 +49,6 @@ public static unsafe partial class GLKit
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GLKSubmesh"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public GLKSubmesh Init() =>
-            ((delegate* unmanaged<nint, nint, GLKSubmesh>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_Type { internal static nint Value; }
         public uint Type() =>
             ((delegate* unmanaged<nint, nint, uint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Type.Value, Native.Library, "type"u8));
@@ -78,9 +75,6 @@ public static unsafe partial class GLKit
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "GLKMesh"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public GLKMesh Init() =>
-            ((delegate* unmanaged<nint, nint, GLKMesh>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithMeshError { internal static nint Value; }
         public GLKMesh InitWithMeshError(ModelIO.MDLMesh arg_mesh, Foundation.NSError* arg_error) =>
             ((delegate* unmanaged<nint, nint, ModelIO.MDLMesh, Foundation.NSError*, GLKMesh>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithMeshError.Value, Native.Library, "initWithMesh:error:"u8), arg_mesh, arg_error);

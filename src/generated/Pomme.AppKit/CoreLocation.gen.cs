@@ -52,12 +52,6 @@ public static unsafe partial class CoreLocation
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public CLCondition Init() =>
-            ((delegate* unmanaged<nint, nint, CLCondition>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static CLCondition New() =>
-            ((delegate* unmanaged<nint, nint, CLCondition>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
     }
     public readonly partial struct CLCircularRegion(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -301,12 +295,6 @@ public static unsafe partial class CoreLocation
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CLLocationUpdater"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public CLLocationUpdater Init() =>
-            ((delegate* unmanaged<nint, nint, CLLocationUpdater>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static CLLocationUpdater New() =>
-            ((delegate* unmanaged<nint, nint, CLLocationUpdater>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_LiveUpdaterWithQueueHandler { internal static nint Value; }
         public static CLLocationUpdater LiveUpdaterWithQueueHandler(ObjCRuntime.NSObject arg_queue, nint arg_handler) =>
             ((delegate* unmanaged<nint, nint, ObjCRuntime.NSObject, nint, CLLocationUpdater>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LiveUpdaterWithQueueHandler.Value, Native.Library, "liveUpdaterWithQueue:handler:"u8), arg_queue, arg_handler);
@@ -331,12 +319,6 @@ public static unsafe partial class CoreLocation
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CLMonitoringEvent"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public CLMonitoringEvent Init() =>
-            ((delegate* unmanaged<nint, nint, CLMonitoringEvent>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static CLMonitoringEvent New() =>
-            ((delegate* unmanaged<nint, nint, CLMonitoringEvent>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_Identifier { internal static nint Value; }
         public Foundation.NSString Identifier() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Identifier.Value, Native.Library, "identifier"u8));
@@ -388,12 +370,6 @@ public static unsafe partial class CoreLocation
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CLMonitoringRecord"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public CLMonitoringRecord Init() =>
-            ((delegate* unmanaged<nint, nint, CLMonitoringRecord>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static CLMonitoringRecord New() =>
-            ((delegate* unmanaged<nint, nint, CLMonitoringRecord>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_Condition { internal static nint Value; }
         public CoreLocation.CLCondition Condition() =>
             ((delegate* unmanaged<nint, nint, CoreLocation.CLCondition>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Condition.Value, Native.Library, "condition"u8));
@@ -443,12 +419,6 @@ public static unsafe partial class CoreLocation
         private static class Cache_MonitoringRecordForIdentifier { internal static nint Value; }
         public CoreLocation.CLMonitoringRecord MonitoringRecordForIdentifier(Foundation.NSString arg_identifier) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, CoreLocation.CLMonitoringRecord>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MonitoringRecordForIdentifier.Value, Native.Library, "monitoringRecordForIdentifier:"u8), arg_identifier);
-        private static class Cache_Init { internal static nint Value; }
-        public CLMonitor Init() =>
-            ((delegate* unmanaged<nint, nint, CLMonitor>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static CLMonitor New() =>
-            ((delegate* unmanaged<nint, nint, CLMonitor>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_Name { internal static nint Value; }
         public Foundation.NSString Name() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Name.Value, Native.Library, "name"u8));
@@ -511,9 +481,6 @@ public static unsafe partial class CoreLocation
         private static class Cache_StartUpdatingHeading { internal static nint Value; }
         public void StartUpdatingHeading() =>
             ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StartUpdatingHeading.Value, Native.Library, "startUpdatingHeading"u8));
-        private static class Cache_StopUpdatingHeading { internal static nint Value; }
-        public void StopUpdatingHeading() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StopUpdatingHeading.Value, Native.Library, "stopUpdatingHeading"u8));
         private static class Cache_DismissHeadingCalibrationDisplay { internal static nint Value; }
         public void DismissHeadingCalibrationDisplay() =>
             ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DismissHeadingCalibrationDisplay.Value, Native.Library, "dismissHeadingCalibrationDisplay"u8));
@@ -523,12 +490,6 @@ public static unsafe partial class CoreLocation
         private static class Cache_StopMonitoringSignificantLocationChanges { internal static nint Value; }
         public void StopMonitoringSignificantLocationChanges() =>
             ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StopMonitoringSignificantLocationChanges.Value, Native.Library, "stopMonitoringSignificantLocationChanges"u8));
-        private static class Cache_StartMonitoringLocationPushesWithCompletion { internal static nint Value; }
-        public void StartMonitoringLocationPushesWithCompletion(nint arg_completion) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StartMonitoringLocationPushesWithCompletion.Value, Native.Library, "startMonitoringLocationPushesWithCompletion:"u8), arg_completion);
-        private static class Cache_StopMonitoringLocationPushes { internal static nint Value; }
-        public void StopMonitoringLocationPushes() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StopMonitoringLocationPushes.Value, Native.Library, "stopMonitoringLocationPushes"u8));
         private static class Cache_StartMonitoringForRegionDesiredAccuracy { internal static nint Value; }
         public void StartMonitoringForRegionDesiredAccuracy(CoreLocation.CLRegion arg_region, double arg_accuracy) =>
             ((delegate* unmanaged<nint, nint, CoreLocation.CLRegion, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StartMonitoringForRegionDesiredAccuracy.Value, Native.Library, "startMonitoringForRegion:desiredAccuracy:"u8), arg_region, arg_accuracy);
@@ -562,9 +523,6 @@ public static unsafe partial class CoreLocation
         private static class Cache_DeferredLocationUpdatesAvailable { internal static nint Value; }
         public static bool DeferredLocationUpdatesAvailable() =>
             ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DeferredLocationUpdatesAvailable.Value, Native.Library, "deferredLocationUpdatesAvailable"u8));
-        private static class Cache_RequestHistoricalLocationsWithPurposeKeySampleCountCompletionHandler { internal static nint Value; }
-        public void RequestHistoricalLocationsWithPurposeKeySampleCountCompletionHandler(Foundation.NSString arg_purposeKey, nint arg_sampleCount, nint arg_handler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RequestHistoricalLocationsWithPurposeKeySampleCountCompletionHandler.Value, Native.Library, "requestHistoricalLocationsWithPurposeKey:sampleCount:completionHandler:"u8), arg_purposeKey, arg_sampleCount, arg_handler);
         private static class Cache_InstanceAuthorizationStatus { internal static nint Value; }
         public CoreLocation.CLAuthorizationStatus InstanceAuthorizationStatus() =>
             ((delegate* unmanaged<nint, nint, CoreLocation.CLAuthorizationStatus>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InstanceAuthorizationStatus.Value, Native.Library, "authorizationStatus"u8));
@@ -619,12 +577,6 @@ public static unsafe partial class CoreLocation
         private static class Cache_SetAllowsBackgroundLocationUpdates { internal static nint Value; }
         public void SetAllowsBackgroundLocationUpdates(bool arg_allowsBackgroundLocationUpdates) =>
             ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAllowsBackgroundLocationUpdates.Value, Native.Library, "setAllowsBackgroundLocationUpdates:"u8), arg_allowsBackgroundLocationUpdates);
-        private static class Cache_ShowsBackgroundLocationIndicator { internal static nint Value; }
-        public bool ShowsBackgroundLocationIndicator() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ShowsBackgroundLocationIndicator.Value, Native.Library, "showsBackgroundLocationIndicator"u8));
-        private static class Cache_SetShowsBackgroundLocationIndicator { internal static nint Value; }
-        public void SetShowsBackgroundLocationIndicator(bool arg_showsBackgroundLocationIndicator) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetShowsBackgroundLocationIndicator.Value, Native.Library, "setShowsBackgroundLocationIndicator:"u8), arg_showsBackgroundLocationIndicator);
         private static class Cache_Location { internal static nint Value; }
         public _LocationEssentials.CLLocation Location() =>
             ((delegate* unmanaged<nint, nint, _LocationEssentials.CLLocation>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Location.Value, Native.Library, "location"u8));
@@ -672,63 +624,103 @@ public static unsafe partial class CoreLocation
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "CLLocationManagerDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_LocationManagerDidUpdateToLocationFromLocation { internal static nint Value; }
+        public bool CanInvoke_LocationManagerDidUpdateToLocationFromLocation() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_LocationManagerDidUpdateToLocationFromLocation.Value, Native.Library, "locationManager:didUpdateToLocation:fromLocation:"u8)));
         public void LocationManagerDidUpdateToLocationFromLocation(CoreLocation.CLLocationManager arg_manager, _LocationEssentials.CLLocation arg_newLocation, _LocationEssentials.CLLocation arg_oldLocation) =>
             ((delegate* unmanaged<nint, nint, CoreLocation.CLLocationManager, _LocationEssentials.CLLocation, _LocationEssentials.CLLocation, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LocationManagerDidUpdateToLocationFromLocation.Value, Native.Library, "locationManager:didUpdateToLocation:fromLocation:"u8), arg_manager, arg_newLocation, arg_oldLocation);
         private static class Cache_LocationManagerDidUpdateLocations { internal static nint Value; }
+        public bool CanInvoke_LocationManagerDidUpdateLocations() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_LocationManagerDidUpdateLocations.Value, Native.Library, "locationManager:didUpdateLocations:"u8)));
         public void LocationManagerDidUpdateLocations(CoreLocation.CLLocationManager arg_manager, Foundation.NSArray arg_locations) =>
             ((delegate* unmanaged<nint, nint, CoreLocation.CLLocationManager, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LocationManagerDidUpdateLocations.Value, Native.Library, "locationManager:didUpdateLocations:"u8), arg_manager, arg_locations);
         private static class Cache_LocationManagerDidUpdateHeading { internal static nint Value; }
+        public bool CanInvoke_LocationManagerDidUpdateHeading() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_LocationManagerDidUpdateHeading.Value, Native.Library, "locationManager:didUpdateHeading:"u8)));
         public void LocationManagerDidUpdateHeading(CoreLocation.CLLocationManager arg_manager, CoreLocation.CLHeading arg_newHeading) =>
             ((delegate* unmanaged<nint, nint, CoreLocation.CLLocationManager, CoreLocation.CLHeading, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LocationManagerDidUpdateHeading.Value, Native.Library, "locationManager:didUpdateHeading:"u8), arg_manager, arg_newHeading);
         private static class Cache_LocationManagerShouldDisplayHeadingCalibration { internal static nint Value; }
+        public bool CanInvoke_LocationManagerShouldDisplayHeadingCalibration() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_LocationManagerShouldDisplayHeadingCalibration.Value, Native.Library, "locationManagerShouldDisplayHeadingCalibration:"u8)));
         public bool LocationManagerShouldDisplayHeadingCalibration(CoreLocation.CLLocationManager arg_manager) =>
             ((delegate* unmanaged<nint, nint, CoreLocation.CLLocationManager, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LocationManagerShouldDisplayHeadingCalibration.Value, Native.Library, "locationManagerShouldDisplayHeadingCalibration:"u8), arg_manager);
         private static class Cache_LocationManagerDidDetermineStateForRegion { internal static nint Value; }
+        public bool CanInvoke_LocationManagerDidDetermineStateForRegion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_LocationManagerDidDetermineStateForRegion.Value, Native.Library, "locationManager:didDetermineState:forRegion:"u8)));
         public void LocationManagerDidDetermineStateForRegion(CoreLocation.CLLocationManager arg_manager, CoreLocation.CLRegionState arg_state, CoreLocation.CLRegion arg_region) =>
             ((delegate* unmanaged<nint, nint, CoreLocation.CLLocationManager, CoreLocation.CLRegionState, CoreLocation.CLRegion, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LocationManagerDidDetermineStateForRegion.Value, Native.Library, "locationManager:didDetermineState:forRegion:"u8), arg_manager, arg_state, arg_region);
         private static class Cache_LocationManagerDidRangeBeaconsInRegion { internal static nint Value; }
+        public bool CanInvoke_LocationManagerDidRangeBeaconsInRegion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_LocationManagerDidRangeBeaconsInRegion.Value, Native.Library, "locationManager:didRangeBeacons:inRegion:"u8)));
         public void LocationManagerDidRangeBeaconsInRegion(CoreLocation.CLLocationManager arg_manager, Foundation.NSArray arg_beacons, CoreLocation.CLBeaconRegion arg_region) =>
             ((delegate* unmanaged<nint, nint, CoreLocation.CLLocationManager, Foundation.NSArray, CoreLocation.CLBeaconRegion, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LocationManagerDidRangeBeaconsInRegion.Value, Native.Library, "locationManager:didRangeBeacons:inRegion:"u8), arg_manager, arg_beacons, arg_region);
         private static class Cache_LocationManagerRangingBeaconsDidFailForRegionWithError { internal static nint Value; }
+        public bool CanInvoke_LocationManagerRangingBeaconsDidFailForRegionWithError() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_LocationManagerRangingBeaconsDidFailForRegionWithError.Value, Native.Library, "locationManager:rangingBeaconsDidFailForRegion:withError:"u8)));
         public void LocationManagerRangingBeaconsDidFailForRegionWithError(CoreLocation.CLLocationManager arg_manager, CoreLocation.CLBeaconRegion arg_region, Foundation.NSError arg_error) =>
             ((delegate* unmanaged<nint, nint, CoreLocation.CLLocationManager, CoreLocation.CLBeaconRegion, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LocationManagerRangingBeaconsDidFailForRegionWithError.Value, Native.Library, "locationManager:rangingBeaconsDidFailForRegion:withError:"u8), arg_manager, arg_region, arg_error);
         private static class Cache_LocationManagerDidRangeBeaconsSatisfyingConstraint { internal static nint Value; }
+        public bool CanInvoke_LocationManagerDidRangeBeaconsSatisfyingConstraint() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_LocationManagerDidRangeBeaconsSatisfyingConstraint.Value, Native.Library, "locationManager:didRangeBeacons:satisfyingConstraint:"u8)));
         public void LocationManagerDidRangeBeaconsSatisfyingConstraint(CoreLocation.CLLocationManager arg_manager, Foundation.NSArray arg_beacons, CoreLocation.CLBeaconIdentityConstraint arg_beaconConstraint) =>
             ((delegate* unmanaged<nint, nint, CoreLocation.CLLocationManager, Foundation.NSArray, CoreLocation.CLBeaconIdentityConstraint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LocationManagerDidRangeBeaconsSatisfyingConstraint.Value, Native.Library, "locationManager:didRangeBeacons:satisfyingConstraint:"u8), arg_manager, arg_beacons, arg_beaconConstraint);
         private static class Cache_LocationManagerDidFailRangingBeaconsForConstraintError { internal static nint Value; }
+        public bool CanInvoke_LocationManagerDidFailRangingBeaconsForConstraintError() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_LocationManagerDidFailRangingBeaconsForConstraintError.Value, Native.Library, "locationManager:didFailRangingBeaconsForConstraint:error:"u8)));
         public void LocationManagerDidFailRangingBeaconsForConstraintError(CoreLocation.CLLocationManager arg_manager, CoreLocation.CLBeaconIdentityConstraint arg_beaconConstraint, Foundation.NSError arg_error) =>
             ((delegate* unmanaged<nint, nint, CoreLocation.CLLocationManager, CoreLocation.CLBeaconIdentityConstraint, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LocationManagerDidFailRangingBeaconsForConstraintError.Value, Native.Library, "locationManager:didFailRangingBeaconsForConstraint:error:"u8), arg_manager, arg_beaconConstraint, arg_error);
         private static class Cache_LocationManagerDidEnterRegion { internal static nint Value; }
+        public bool CanInvoke_LocationManagerDidEnterRegion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_LocationManagerDidEnterRegion.Value, Native.Library, "locationManager:didEnterRegion:"u8)));
         public void LocationManagerDidEnterRegion(CoreLocation.CLLocationManager arg_manager, CoreLocation.CLRegion arg_region) =>
             ((delegate* unmanaged<nint, nint, CoreLocation.CLLocationManager, CoreLocation.CLRegion, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LocationManagerDidEnterRegion.Value, Native.Library, "locationManager:didEnterRegion:"u8), arg_manager, arg_region);
         private static class Cache_LocationManagerDidExitRegion { internal static nint Value; }
+        public bool CanInvoke_LocationManagerDidExitRegion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_LocationManagerDidExitRegion.Value, Native.Library, "locationManager:didExitRegion:"u8)));
         public void LocationManagerDidExitRegion(CoreLocation.CLLocationManager arg_manager, CoreLocation.CLRegion arg_region) =>
             ((delegate* unmanaged<nint, nint, CoreLocation.CLLocationManager, CoreLocation.CLRegion, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LocationManagerDidExitRegion.Value, Native.Library, "locationManager:didExitRegion:"u8), arg_manager, arg_region);
         private static class Cache_LocationManagerDidFailWithError { internal static nint Value; }
+        public bool CanInvoke_LocationManagerDidFailWithError() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_LocationManagerDidFailWithError.Value, Native.Library, "locationManager:didFailWithError:"u8)));
         public void LocationManagerDidFailWithError(CoreLocation.CLLocationManager arg_manager, Foundation.NSError arg_error) =>
             ((delegate* unmanaged<nint, nint, CoreLocation.CLLocationManager, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LocationManagerDidFailWithError.Value, Native.Library, "locationManager:didFailWithError:"u8), arg_manager, arg_error);
         private static class Cache_LocationManagerMonitoringDidFailForRegionWithError { internal static nint Value; }
+        public bool CanInvoke_LocationManagerMonitoringDidFailForRegionWithError() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_LocationManagerMonitoringDidFailForRegionWithError.Value, Native.Library, "locationManager:monitoringDidFailForRegion:withError:"u8)));
         public void LocationManagerMonitoringDidFailForRegionWithError(CoreLocation.CLLocationManager arg_manager, CoreLocation.CLRegion arg_region, Foundation.NSError arg_error) =>
             ((delegate* unmanaged<nint, nint, CoreLocation.CLLocationManager, CoreLocation.CLRegion, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LocationManagerMonitoringDidFailForRegionWithError.Value, Native.Library, "locationManager:monitoringDidFailForRegion:withError:"u8), arg_manager, arg_region, arg_error);
         private static class Cache_LocationManagerDidChangeAuthorizationStatus { internal static nint Value; }
+        public bool CanInvoke_LocationManagerDidChangeAuthorizationStatus() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_LocationManagerDidChangeAuthorizationStatus.Value, Native.Library, "locationManager:didChangeAuthorizationStatus:"u8)));
         public void LocationManagerDidChangeAuthorizationStatus(CoreLocation.CLLocationManager arg_manager, CoreLocation.CLAuthorizationStatus arg_status) =>
             ((delegate* unmanaged<nint, nint, CoreLocation.CLLocationManager, CoreLocation.CLAuthorizationStatus, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LocationManagerDidChangeAuthorizationStatus.Value, Native.Library, "locationManager:didChangeAuthorizationStatus:"u8), arg_manager, arg_status);
         private static class Cache_LocationManagerDidChangeAuthorization { internal static nint Value; }
+        public bool CanInvoke_LocationManagerDidChangeAuthorization() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_LocationManagerDidChangeAuthorization.Value, Native.Library, "locationManagerDidChangeAuthorization:"u8)));
         public void LocationManagerDidChangeAuthorization(CoreLocation.CLLocationManager arg_manager) =>
             ((delegate* unmanaged<nint, nint, CoreLocation.CLLocationManager, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LocationManagerDidChangeAuthorization.Value, Native.Library, "locationManagerDidChangeAuthorization:"u8), arg_manager);
         private static class Cache_LocationManagerDidStartMonitoringForRegion { internal static nint Value; }
+        public bool CanInvoke_LocationManagerDidStartMonitoringForRegion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_LocationManagerDidStartMonitoringForRegion.Value, Native.Library, "locationManager:didStartMonitoringForRegion:"u8)));
         public void LocationManagerDidStartMonitoringForRegion(CoreLocation.CLLocationManager arg_manager, CoreLocation.CLRegion arg_region) =>
             ((delegate* unmanaged<nint, nint, CoreLocation.CLLocationManager, CoreLocation.CLRegion, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LocationManagerDidStartMonitoringForRegion.Value, Native.Library, "locationManager:didStartMonitoringForRegion:"u8), arg_manager, arg_region);
         private static class Cache_LocationManagerDidPauseLocationUpdates { internal static nint Value; }
+        public bool CanInvoke_LocationManagerDidPauseLocationUpdates() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_LocationManagerDidPauseLocationUpdates.Value, Native.Library, "locationManagerDidPauseLocationUpdates:"u8)));
         public void LocationManagerDidPauseLocationUpdates(CoreLocation.CLLocationManager arg_manager) =>
             ((delegate* unmanaged<nint, nint, CoreLocation.CLLocationManager, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LocationManagerDidPauseLocationUpdates.Value, Native.Library, "locationManagerDidPauseLocationUpdates:"u8), arg_manager);
         private static class Cache_LocationManagerDidResumeLocationUpdates { internal static nint Value; }
+        public bool CanInvoke_LocationManagerDidResumeLocationUpdates() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_LocationManagerDidResumeLocationUpdates.Value, Native.Library, "locationManagerDidResumeLocationUpdates:"u8)));
         public void LocationManagerDidResumeLocationUpdates(CoreLocation.CLLocationManager arg_manager) =>
             ((delegate* unmanaged<nint, nint, CoreLocation.CLLocationManager, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LocationManagerDidResumeLocationUpdates.Value, Native.Library, "locationManagerDidResumeLocationUpdates:"u8), arg_manager);
         private static class Cache_LocationManagerDidFinishDeferredUpdatesWithError { internal static nint Value; }
+        public bool CanInvoke_LocationManagerDidFinishDeferredUpdatesWithError() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_LocationManagerDidFinishDeferredUpdatesWithError.Value, Native.Library, "locationManager:didFinishDeferredUpdatesWithError:"u8)));
         public void LocationManagerDidFinishDeferredUpdatesWithError(CoreLocation.CLLocationManager arg_manager, Foundation.NSError arg_error) =>
             ((delegate* unmanaged<nint, nint, CoreLocation.CLLocationManager, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LocationManagerDidFinishDeferredUpdatesWithError.Value, Native.Library, "locationManager:didFinishDeferredUpdatesWithError:"u8), arg_manager, arg_error);
         private static class Cache_LocationManagerDidVisit { internal static nint Value; }
+        public bool CanInvoke_LocationManagerDidVisit() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_LocationManagerDidVisit.Value, Native.Library, "locationManager:didVisit:"u8)));
         public void LocationManagerDidVisit(CoreLocation.CLLocationManager arg_manager, CoreLocation.CLVisit arg_visit) =>
             ((delegate* unmanaged<nint, nint, CoreLocation.CLLocationManager, CoreLocation.CLVisit, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LocationManagerDidVisit.Value, Native.Library, "locationManager:didVisit:"u8), arg_manager, arg_visit);
     }
@@ -763,12 +755,6 @@ public static unsafe partial class CoreLocation
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public CLPlacemark Init() =>
-            ((delegate* unmanaged<nint, nint, CLPlacemark>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static CLPlacemark New() =>
-            ((delegate* unmanaged<nint, nint, CLPlacemark>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_InitWithPlacemark { internal static nint Value; }
         public CLPlacemark InitWithPlacemark(CoreLocation.CLPlacemark arg_placemark) =>
             ((delegate* unmanaged<nint, nint, CoreLocation.CLPlacemark, CLPlacemark>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithPlacemark.Value, Native.Library, "initWithPlacemark:"u8), arg_placemark);
@@ -849,9 +835,6 @@ public static unsafe partial class CoreLocation
         private static class Cache_GeocodeAddressStringInRegionPreferredLocaleCompletionHandler { internal static nint Value; }
         public void GeocodeAddressStringInRegionPreferredLocaleCompletionHandler(Foundation.NSString arg_addressString, CoreLocation.CLRegion arg_region, Foundation.NSLocale arg_locale, nint arg_completionHandler) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, CoreLocation.CLRegion, Foundation.NSLocale, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GeocodeAddressStringInRegionPreferredLocaleCompletionHandler.Value, Native.Library, "geocodeAddressString:inRegion:preferredLocale:completionHandler:"u8), arg_addressString, arg_region, arg_locale, arg_completionHandler);
-        private static class Cache_GeocodeAddressStringInRegionCenteredAtInRegionRadiusPreferredLocaleCompletionHandler { internal static nint Value; }
-        public void GeocodeAddressStringInRegionCenteredAtInRegionRadiusPreferredLocaleCompletionHandler(Foundation.NSString arg_addressString, _LocationEssentials.CLLocationCoordinate2D arg_centroid, double arg_radius, Foundation.NSLocale arg_locale, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, _LocationEssentials.CLLocationCoordinate2D, double, Foundation.NSLocale, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GeocodeAddressStringInRegionCenteredAtInRegionRadiusPreferredLocaleCompletionHandler.Value, Native.Library, "geocodeAddressString:inRegionCenteredAt:inRegionRadius:preferredLocale:completionHandler:"u8), arg_addressString, arg_centroid, arg_radius, arg_locale, arg_completionHandler);
         private static class Cache_GeocodeAddressStringCompletionHandler { internal static nint Value; }
         public void GeocodeAddressStringCompletionHandler(Foundation.NSString arg_addressString, nint arg_completionHandler) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GeocodeAddressStringCompletionHandler.Value, Native.Library, "geocodeAddressString:completionHandler:"u8), arg_addressString, arg_completionHandler);
@@ -878,6 +861,8 @@ public static unsafe partial class CoreLocation
         public void DidReceiveLocationPushPayloadCompletion(Foundation.NSDictionary arg_payload, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSDictionary, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DidReceiveLocationPushPayloadCompletion.Value, Native.Library, "didReceiveLocationPushPayload:completion:"u8), arg_payload, arg_completion);
         private static class Cache_ServiceExtensionWillTerminate { internal static nint Value; }
+        public bool CanInvoke_ServiceExtensionWillTerminate() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ServiceExtensionWillTerminate.Value, Native.Library, "serviceExtensionWillTerminate"u8)));
         public void ServiceExtensionWillTerminate() =>
             ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ServiceExtensionWillTerminate.Value, Native.Library, "serviceExtensionWillTerminate"u8));
     }
@@ -914,21 +899,6 @@ public static unsafe partial class CoreLocation
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CLBackgroundActivitySession"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public CLBackgroundActivitySession Init() =>
-            ((delegate* unmanaged<nint, nint, CLBackgroundActivitySession>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static CLBackgroundActivitySession New() =>
-            ((delegate* unmanaged<nint, nint, CLBackgroundActivitySession>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Invalidate { internal static nint Value; }
-        public void Invalidate() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Invalidate.Value, Native.Library, "invalidate"u8));
-        private static class Cache_BackgroundActivitySession { internal static nint Value; }
-        public static CLBackgroundActivitySession BackgroundActivitySession() =>
-            ((delegate* unmanaged<nint, nint, CLBackgroundActivitySession>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_BackgroundActivitySession.Value, Native.Library, "backgroundActivitySession"u8));
-        private static class Cache_BackgroundActivitySessionWithQueueHandler { internal static nint Value; }
-        public static CLBackgroundActivitySession BackgroundActivitySessionWithQueueHandler(ObjCRuntime.NSObject arg_queue, nint arg_handler) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.NSObject, nint, CLBackgroundActivitySession>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_BackgroundActivitySessionWithQueueHandler.Value, Native.Library, "backgroundActivitySessionWithQueue:handler:"u8), arg_queue, arg_handler);
     }
     public readonly partial struct CLServiceSessionDiagnostic(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -969,27 +939,6 @@ public static unsafe partial class CoreLocation
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CLServiceSession"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public CLServiceSession Init() =>
-            ((delegate* unmanaged<nint, nint, CLServiceSession>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static CLServiceSession New() =>
-            ((delegate* unmanaged<nint, nint, CLServiceSession>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_SessionRequiringAuthorization { internal static nint Value; }
-        public static CoreLocation.CLServiceSession SessionRequiringAuthorization(CoreLocation.CLServiceSessionAuthorizationRequirement arg_authorizationRequirement) =>
-            ((delegate* unmanaged<nint, nint, CoreLocation.CLServiceSessionAuthorizationRequirement, CoreLocation.CLServiceSession>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SessionRequiringAuthorization.Value, Native.Library, "sessionRequiringAuthorization:"u8), arg_authorizationRequirement);
-        private static class Cache_SessionRequiringAuthorizationQueueHandler { internal static nint Value; }
-        public static CoreLocation.CLServiceSession SessionRequiringAuthorizationQueueHandler(CoreLocation.CLServiceSessionAuthorizationRequirement arg_authorizationRequirement, ObjCRuntime.NSObject arg_queue, nint arg_handler) =>
-            ((delegate* unmanaged<nint, nint, CoreLocation.CLServiceSessionAuthorizationRequirement, ObjCRuntime.NSObject, nint, CoreLocation.CLServiceSession>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SessionRequiringAuthorizationQueueHandler.Value, Native.Library, "sessionRequiringAuthorization:queue:handler:"u8), arg_authorizationRequirement, arg_queue, arg_handler);
-        private static class Cache_SessionRequiringAuthorizationFullAccuracyPurposeKey { internal static nint Value; }
-        public static CoreLocation.CLServiceSession SessionRequiringAuthorizationFullAccuracyPurposeKey(CoreLocation.CLServiceSessionAuthorizationRequirement arg_authorizationRequirement, Foundation.NSString arg_purposeKey) =>
-            ((delegate* unmanaged<nint, nint, CoreLocation.CLServiceSessionAuthorizationRequirement, Foundation.NSString, CoreLocation.CLServiceSession>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SessionRequiringAuthorizationFullAccuracyPurposeKey.Value, Native.Library, "sessionRequiringAuthorization:fullAccuracyPurposeKey:"u8), arg_authorizationRequirement, arg_purposeKey);
-        private static class Cache_SessionRequiringAuthorizationFullAccuracyPurposeKeyQueueHandler { internal static nint Value; }
-        public static CoreLocation.CLServiceSession SessionRequiringAuthorizationFullAccuracyPurposeKeyQueueHandler(CoreLocation.CLServiceSessionAuthorizationRequirement arg_authorizationRequirement, Foundation.NSString arg_purposeKey, ObjCRuntime.NSObject arg_queue, nint arg_handler) =>
-            ((delegate* unmanaged<nint, nint, CoreLocation.CLServiceSessionAuthorizationRequirement, Foundation.NSString, ObjCRuntime.NSObject, nint, CoreLocation.CLServiceSession>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SessionRequiringAuthorizationFullAccuracyPurposeKeyQueueHandler.Value, Native.Library, "sessionRequiringAuthorization:fullAccuracyPurposeKey:queue:handler:"u8), arg_authorizationRequirement, arg_purposeKey, arg_queue, arg_handler);
-        private static class Cache_Invalidate { internal static nint Value; }
-        public void Invalidate() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Invalidate.Value, Native.Library, "invalidate"u8));
     }
     public enum CLError : long
     {
@@ -1094,6 +1043,4 @@ public static unsafe partial class CoreLocation
     public static Foundation.NSString kCLErrorUserInfoAlternateRegionKey => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_kCLErrorUserInfoAlternateRegionKey.Value, Native.Library, "kCLErrorUserInfoAlternateRegionKey");
     private static class Cache_kCLHeadingFilterNone { internal static nint Value; }
     public static double kCLHeadingFilterNone => *(double*)ObjCRuntime.Export(ref Cache_kCLHeadingFilterNone.Value, Native.Library, "kCLHeadingFilterNone");
-    private static class Cache_CLLocationPushServiceErrorDomain { internal static nint Value; }
-    public static Foundation.NSString CLLocationPushServiceErrorDomain => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_CLLocationPushServiceErrorDomain.Value, Native.Library, "CLLocationPushServiceErrorDomain");
 }

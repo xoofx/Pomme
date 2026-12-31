@@ -186,9 +186,6 @@ public static unsafe partial class MetalKit
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTKTextureLoader"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public MTKTextureLoader Init() =>
-            ((delegate* unmanaged<nint, nint, MTKTextureLoader>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithDevice { internal static nint Value; }
         public MTKTextureLoader InitWithDevice(Metal.MTLDeviceProtocol arg_device) =>
             ((delegate* unmanaged<nint, nint, Metal.MTLDeviceProtocol, MTKTextureLoader>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithDevice.Value, Native.Library, "initWithDevice:"u8), arg_device);
@@ -252,9 +249,6 @@ public static unsafe partial class MetalKit
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTKMeshBufferAllocator"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public ModelIO.MDLMeshBufferAllocatorProtocol AsMDLMeshBufferAllocatorProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public MTKMeshBufferAllocator Init() =>
-            ((delegate* unmanaged<nint, nint, MTKMeshBufferAllocator>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithDevice { internal static nint Value; }
         public MTKMeshBufferAllocator InitWithDevice(Metal.MTLDeviceProtocol arg_device) =>
             ((delegate* unmanaged<nint, nint, Metal.MTLDeviceProtocol, MTKMeshBufferAllocator>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithDevice.Value, Native.Library, "initWithDevice:"u8), arg_device);
@@ -271,9 +265,6 @@ public static unsafe partial class MetalKit
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public ModelIO.MDLMeshBufferProtocol AsMDLMeshBufferProtocol => new(Handle);
         public ModelIO.MDLNamedProtocol AsMDLNamedProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public MTKMeshBuffer Init() =>
-            ((delegate* unmanaged<nint, nint, MTKMeshBuffer>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_Length { internal static nint Value; }
         public nuint Length() =>
             ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Length.Value, Native.Library, "length"u8));
@@ -300,9 +291,6 @@ public static unsafe partial class MetalKit
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTKSubmesh"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public MTKSubmesh Init() =>
-            ((delegate* unmanaged<nint, nint, MTKSubmesh>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_PrimitiveType { internal static nint Value; }
         public Metal.MTLPrimitiveType PrimitiveType() =>
             ((delegate* unmanaged<nint, nint, Metal.MTLPrimitiveType>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PrimitiveType.Value, Native.Library, "primitiveType"u8));
@@ -332,9 +320,6 @@ public static unsafe partial class MetalKit
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTKMesh"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public MTKMesh Init() =>
-            ((delegate* unmanaged<nint, nint, MTKMesh>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithMeshDeviceError { internal static nint Value; }
         public MTKMesh InitWithMeshDeviceError(ModelIO.MDLMesh arg_mesh, Metal.MTLDeviceProtocol arg_device, Foundation.NSError* arg_error) =>
             ((delegate* unmanaged<nint, nint, ModelIO.MDLMesh, Metal.MTLDeviceProtocol, Foundation.NSError*, MTKMesh>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithMeshDeviceError.Value, Native.Library, "initWithMesh:device:error:"u8), arg_mesh, arg_device, arg_error);

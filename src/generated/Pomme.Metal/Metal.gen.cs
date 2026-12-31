@@ -103,12 +103,18 @@ public static unsafe partial class Metal
         public bool IsFramebufferOnly() =>
             ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsFramebufferOnly.Value, Native.Library, "isFramebufferOnly"u8));
         private static class Cache_FirstMipmapInTail { internal static nint Value; }
+        public bool CanInvoke_FirstMipmapInTail() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_FirstMipmapInTail.Value, Native.Library, "firstMipmapInTail"u8)));
         public nuint FirstMipmapInTail() =>
             ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FirstMipmapInTail.Value, Native.Library, "firstMipmapInTail"u8));
         private static class Cache_TailSizeInBytes { internal static nint Value; }
+        public bool CanInvoke_TailSizeInBytes() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_TailSizeInBytes.Value, Native.Library, "tailSizeInBytes"u8)));
         public nuint TailSizeInBytes() =>
             ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TailSizeInBytes.Value, Native.Library, "tailSizeInBytes"u8));
         private static class Cache_IsSparse { internal static nint Value; }
+        public bool CanInvoke_IsSparse() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_IsSparse.Value, Native.Library, "isSparse"u8)));
         public bool IsSparse() =>
             ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsSparse.Value, Native.Library, "isSparse"u8));
         private static class Cache_AllowGPUOptimizedContents { internal static nint Value; }
@@ -373,9 +379,13 @@ public static unsafe partial class Metal
         public Metal.MTLSize SparseTileSizeWithTextureTypePixelFormatSampleCount(Metal.MTLTextureType arg_textureType, Metal.MTLPixelFormat arg_pixelFormat, nuint arg_sampleCount) =>
             ((delegate* unmanaged<nint, nint, Metal.MTLTextureType, Metal.MTLPixelFormat, nuint, Metal.MTLSize>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SparseTileSizeWithTextureTypePixelFormatSampleCount.Value, Native.Library, "sparseTileSizeWithTextureType:pixelFormat:sampleCount:"u8), arg_textureType, arg_pixelFormat, arg_sampleCount);
         private static class Cache_ConvertSparsePixelRegionsToTileRegionsWithTileSizeAlignmentModeNumRegions { internal static nint Value; }
+        public bool CanInvoke_ConvertSparsePixelRegionsToTileRegionsWithTileSizeAlignmentModeNumRegions() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ConvertSparsePixelRegionsToTileRegionsWithTileSizeAlignmentModeNumRegions.Value, Native.Library, "convertSparsePixelRegions:toTileRegions:withTileSize:alignmentMode:numRegions:"u8)));
         public void ConvertSparsePixelRegionsToTileRegionsWithTileSizeAlignmentModeNumRegions(Metal.MTLRegion* arg_pixelRegions, Metal.MTLRegion* arg_tileRegions, Metal.MTLSize arg_tileSize, Metal.MTLSparseTextureRegionAlignmentMode arg_mode, nuint arg_numRegions) =>
             ((delegate* unmanaged<nint, nint, Metal.MTLRegion*, Metal.MTLRegion*, Metal.MTLSize, Metal.MTLSparseTextureRegionAlignmentMode, nuint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConvertSparsePixelRegionsToTileRegionsWithTileSizeAlignmentModeNumRegions.Value, Native.Library, "convertSparsePixelRegions:toTileRegions:withTileSize:alignmentMode:numRegions:"u8), arg_pixelRegions, arg_tileRegions, arg_tileSize, arg_mode, arg_numRegions);
         private static class Cache_ConvertSparseTileRegionsToPixelRegionsWithTileSizeNumRegions { internal static nint Value; }
+        public bool CanInvoke_ConvertSparseTileRegionsToPixelRegionsWithTileSizeNumRegions() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ConvertSparseTileRegionsToPixelRegionsWithTileSizeNumRegions.Value, Native.Library, "convertSparseTileRegions:toPixelRegions:withTileSize:numRegions:"u8)));
         public void ConvertSparseTileRegionsToPixelRegionsWithTileSizeNumRegions(Metal.MTLRegion* arg_tileRegions, Metal.MTLRegion* arg_pixelRegions, Metal.MTLSize arg_tileSize, nuint arg_numRegions) =>
             ((delegate* unmanaged<nint, nint, Metal.MTLRegion*, Metal.MTLRegion*, Metal.MTLSize, nuint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConvertSparseTileRegionsToPixelRegionsWithTileSizeNumRegions.Value, Native.Library, "convertSparseTileRegions:toPixelRegions:withTileSize:numRegions:"u8), arg_tileRegions, arg_pixelRegions, arg_tileSize, arg_numRegions);
         private static class Cache_SparseTileSizeInBytesForSparsePageSize { internal static nint Value; }
@@ -4206,9 +4216,6 @@ public static unsafe partial class Metal
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MTLRasterizationRateLayerDescriptor"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public MTLRasterizationRateLayerDescriptor Init() =>
-            ((delegate* unmanaged<nint, nint, MTLRasterizationRateLayerDescriptor>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithSampleCount { internal static nint Value; }
         public MTLRasterizationRateLayerDescriptor InitWithSampleCount(Metal.MTLSize arg_sampleCount) =>
             ((delegate* unmanaged<nint, nint, Metal.MTLSize, MTLRasterizationRateLayerDescriptor>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithSampleCount.Value, Native.Library, "initWithSampleCount:"u8), arg_sampleCount);
@@ -5192,21 +5199,33 @@ public static unsafe partial class Metal
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MTLResourceStateCommandEncoder"u8);
         public Metal.MTLCommandEncoderProtocol AsMTLCommandEncoderProtocol => new(Handle);
         private static class Cache_UpdateTextureMappingsModeRegionsMipLevelsSlicesNumRegions { internal static nint Value; }
+        public bool CanInvoke_UpdateTextureMappingsModeRegionsMipLevelsSlicesNumRegions() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_UpdateTextureMappingsModeRegionsMipLevelsSlicesNumRegions.Value, Native.Library, "updateTextureMappings:mode:regions:mipLevels:slices:numRegions:"u8)));
         public void UpdateTextureMappingsModeRegionsMipLevelsSlicesNumRegions(Metal.MTLTextureProtocol arg_texture, Metal.MTLSparseTextureMappingMode arg_mode, Metal.MTLRegion* arg_regions, nuint* arg_mipLevels, nuint* arg_slices, nuint arg_numRegions) =>
             ((delegate* unmanaged<nint, nint, Metal.MTLTextureProtocol, Metal.MTLSparseTextureMappingMode, Metal.MTLRegion*, nuint*, nuint*, nuint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UpdateTextureMappingsModeRegionsMipLevelsSlicesNumRegions.Value, Native.Library, "updateTextureMappings:mode:regions:mipLevels:slices:numRegions:"u8), arg_texture, arg_mode, arg_regions, arg_mipLevels, arg_slices, arg_numRegions);
         private static class Cache_UpdateTextureMappingModeRegionMipLevelSlice { internal static nint Value; }
+        public bool CanInvoke_UpdateTextureMappingModeRegionMipLevelSlice() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_UpdateTextureMappingModeRegionMipLevelSlice.Value, Native.Library, "updateTextureMapping:mode:region:mipLevel:slice:"u8)));
         public void UpdateTextureMappingModeRegionMipLevelSlice(Metal.MTLTextureProtocol arg_texture, Metal.MTLSparseTextureMappingMode arg_mode, Metal.MTLRegion arg_region, nuint arg_mipLevel, nuint arg_slice) =>
             ((delegate* unmanaged<nint, nint, Metal.MTLTextureProtocol, Metal.MTLSparseTextureMappingMode, Metal.MTLRegion, nuint, nuint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UpdateTextureMappingModeRegionMipLevelSlice.Value, Native.Library, "updateTextureMapping:mode:region:mipLevel:slice:"u8), arg_texture, arg_mode, arg_region, arg_mipLevel, arg_slice);
         private static class Cache_UpdateTextureMappingModeIndirectBufferIndirectBufferOffset { internal static nint Value; }
+        public bool CanInvoke_UpdateTextureMappingModeIndirectBufferIndirectBufferOffset() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_UpdateTextureMappingModeIndirectBufferIndirectBufferOffset.Value, Native.Library, "updateTextureMapping:mode:indirectBuffer:indirectBufferOffset:"u8)));
         public void UpdateTextureMappingModeIndirectBufferIndirectBufferOffset(Metal.MTLTextureProtocol arg_texture, Metal.MTLSparseTextureMappingMode arg_mode, Metal.MTLBufferProtocol arg_indirectBuffer, nuint arg_indirectBufferOffset) =>
             ((delegate* unmanaged<nint, nint, Metal.MTLTextureProtocol, Metal.MTLSparseTextureMappingMode, Metal.MTLBufferProtocol, nuint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UpdateTextureMappingModeIndirectBufferIndirectBufferOffset.Value, Native.Library, "updateTextureMapping:mode:indirectBuffer:indirectBufferOffset:"u8), arg_texture, arg_mode, arg_indirectBuffer, arg_indirectBufferOffset);
         private static class Cache_UpdateFence { internal static nint Value; }
+        public bool CanInvoke_UpdateFence() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_UpdateFence.Value, Native.Library, "updateFence:"u8)));
         public void UpdateFence(Metal.MTLFenceProtocol arg_fence) =>
             ((delegate* unmanaged<nint, nint, Metal.MTLFenceProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UpdateFence.Value, Native.Library, "updateFence:"u8), arg_fence);
         private static class Cache_WaitForFence { internal static nint Value; }
+        public bool CanInvoke_WaitForFence() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_WaitForFence.Value, Native.Library, "waitForFence:"u8)));
         public void WaitForFence(Metal.MTLFenceProtocol arg_fence) =>
             ((delegate* unmanaged<nint, nint, Metal.MTLFenceProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WaitForFence.Value, Native.Library, "waitForFence:"u8), arg_fence);
         private static class Cache_MoveTextureMappingsFromTextureSourceSliceSourceLevelSourceOriginSourceSizeToTextureDestinationSliceDestinationLevelDestinationOrigin { internal static nint Value; }
+        public bool CanInvoke_MoveTextureMappingsFromTextureSourceSliceSourceLevelSourceOriginSourceSizeToTextureDestinationSliceDestinationLevelDestinationOrigin() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_MoveTextureMappingsFromTextureSourceSliceSourceLevelSourceOriginSourceSizeToTextureDestinationSliceDestinationLevelDestinationOrigin.Value, Native.Library, "moveTextureMappingsFromTexture:sourceSlice:sourceLevel:sourceOrigin:sourceSize:toTexture:destinationSlice:destinationLevel:destinationOrigin:"u8)));
         public void MoveTextureMappingsFromTextureSourceSliceSourceLevelSourceOriginSourceSizeToTextureDestinationSliceDestinationLevelDestinationOrigin(Metal.MTLTextureProtocol arg_sourceTexture, nuint arg_sourceSlice, nuint arg_sourceLevel, Metal.MTLOrigin arg_sourceOrigin, Metal.MTLSize arg_sourceSize, Metal.MTLTextureProtocol arg_destinationTexture, nuint arg_destinationSlice, nuint arg_destinationLevel, Metal.MTLOrigin arg_destinationOrigin) =>
             ((delegate* unmanaged<nint, nint, Metal.MTLTextureProtocol, nuint, nuint, Metal.MTLOrigin, Metal.MTLSize, Metal.MTLTextureProtocol, nuint, nuint, Metal.MTLOrigin, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MoveTextureMappingsFromTextureSourceSliceSourceLevelSourceOriginSourceSizeToTextureDestinationSliceDestinationLevelDestinationOrigin.Value, Native.Library, "moveTextureMappingsFromTexture:sourceSlice:sourceLevel:sourceOrigin:sourceSize:toTexture:destinationSlice:destinationLevel:destinationOrigin:"u8), arg_sourceTexture, arg_sourceSlice, arg_sourceLevel, arg_sourceOrigin, arg_sourceSize, arg_destinationTexture, arg_destinationSlice, arg_destinationLevel, arg_destinationOrigin);
     }
@@ -5627,9 +5646,13 @@ public static unsafe partial class Metal
         public void WaitForFence(Metal.MTLFenceProtocol arg_fence) =>
             ((delegate* unmanaged<nint, nint, Metal.MTLFenceProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WaitForFence.Value, Native.Library, "waitForFence:"u8), arg_fence);
         private static class Cache_GetTextureAccessCountersRegionMipLevelSliceResetCountersCountersBufferCountersBufferOffset { internal static nint Value; }
+        public bool CanInvoke_GetTextureAccessCountersRegionMipLevelSliceResetCountersCountersBufferCountersBufferOffset() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_GetTextureAccessCountersRegionMipLevelSliceResetCountersCountersBufferCountersBufferOffset.Value, Native.Library, "getTextureAccessCounters:region:mipLevel:slice:resetCounters:countersBuffer:countersBufferOffset:"u8)));
         public void GetTextureAccessCountersRegionMipLevelSliceResetCountersCountersBufferCountersBufferOffset(Metal.MTLTextureProtocol arg_texture, Metal.MTLRegion arg_region, nuint arg_mipLevel, nuint arg_slice, bool arg_resetCounters, Metal.MTLBufferProtocol arg_countersBuffer, nuint arg_countersBufferOffset) =>
             ((delegate* unmanaged<nint, nint, Metal.MTLTextureProtocol, Metal.MTLRegion, nuint, nuint, bool, Metal.MTLBufferProtocol, nuint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GetTextureAccessCountersRegionMipLevelSliceResetCountersCountersBufferCountersBufferOffset.Value, Native.Library, "getTextureAccessCounters:region:mipLevel:slice:resetCounters:countersBuffer:countersBufferOffset:"u8), arg_texture, arg_region, arg_mipLevel, arg_slice, arg_resetCounters, arg_countersBuffer, arg_countersBufferOffset);
         private static class Cache_ResetTextureAccessCountersRegionMipLevelSlice { internal static nint Value; }
+        public bool CanInvoke_ResetTextureAccessCountersRegionMipLevelSlice() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResetTextureAccessCountersRegionMipLevelSlice.Value, Native.Library, "resetTextureAccessCounters:region:mipLevel:slice:"u8)));
         public void ResetTextureAccessCountersRegionMipLevelSlice(Metal.MTLTextureProtocol arg_texture, Metal.MTLRegion arg_region, nuint arg_mipLevel, nuint arg_slice) =>
             ((delegate* unmanaged<nint, nint, Metal.MTLTextureProtocol, Metal.MTLRegion, nuint, nuint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResetTextureAccessCountersRegionMipLevelSlice.Value, Native.Library, "resetTextureAccessCounters:region:mipLevel:slice:"u8), arg_texture, arg_region, arg_mipLevel, arg_slice);
         private static class Cache_OptimizeContentsForGPUAccess { internal static nint Value; }
@@ -8128,9 +8151,6 @@ public static unsafe partial class Metal
         private static class Cache_SharedCaptureManager { internal static nint Value; }
         public static Metal.MTLCaptureManager SharedCaptureManager() =>
             ((delegate* unmanaged<nint, nint, Metal.MTLCaptureManager>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SharedCaptureManager.Value, Native.Library, "sharedCaptureManager"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public MTLCaptureManager Init() =>
-            ((delegate* unmanaged<nint, nint, MTLCaptureManager>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_NewCaptureScopeWithDevice { internal static nint Value; }
         public Metal.MTLCaptureScopeProtocol NewCaptureScopeWithDevice(Metal.MTLDeviceProtocol arg_device) =>
             ((delegate* unmanaged<nint, nint, Metal.MTLDeviceProtocol, Metal.MTLCaptureScopeProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NewCaptureScopeWithDevice.Value, Native.Library, "newCaptureScopeWithDevice:"u8), arg_device);

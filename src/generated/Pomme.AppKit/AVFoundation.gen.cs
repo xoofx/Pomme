@@ -25,12 +25,6 @@ public static unsafe partial class AVFoundation
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVContentKeySession"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVContentKeySession Init() =>
-            ((delegate* unmanaged<nint, nint, AVContentKeySession>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVContentKeySession New() =>
-            ((delegate* unmanaged<nint, nint, AVContentKeySession>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_ContentKeySessionWithKeySystem { internal static nint Value; }
         public static AVContentKeySession ContentKeySessionWithKeySystem(Foundation.NSString arg_keySystem) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, AVContentKeySession>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ContentKeySessionWithKeySystem.Value, Native.Library, "contentKeySessionWithKeySystem:"u8), arg_keySystem);
@@ -70,12 +64,6 @@ public static unsafe partial class AVFoundation
         private static class Cache_KeySystem { internal static nint Value; }
         public Foundation.NSString KeySystem() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_KeySystem.Value, Native.Library, "keySystem"u8));
-        private static class Cache_SupportsAdvisoryKeys { internal static nint Value; }
-        public bool SupportsAdvisoryKeys() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SupportsAdvisoryKeys.Value, Native.Library, "supportsAdvisoryKeys"u8));
-        private static class Cache_SetSupportsAdvisoryKeys { internal static nint Value; }
-        public void SetSupportsAdvisoryKeys(bool arg_supportsAdvisoryKeys) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetSupportsAdvisoryKeys.Value, Native.Library, "setSupportsAdvisoryKeys:"u8), arg_supportsAdvisoryKeys);
         private static class Cache_ContentProtectionSessionIdentifier { internal static nint Value; }
         public Foundation.NSData ContentProtectionSessionIdentifier() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ContentProtectionSessionIdentifier.Value, Native.Library, "contentProtectionSessionIdentifier"u8));
@@ -105,33 +93,53 @@ public static unsafe partial class AVFoundation
         public void ContentKeySessionDidProvideContentKeyRequest(AVFoundation.AVContentKeySession arg_session, AVFoundation.AVContentKeyRequest arg_keyRequest) =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVContentKeySession, AVFoundation.AVContentKeyRequest, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ContentKeySessionDidProvideContentKeyRequest.Value, Native.Library, "contentKeySession:didProvideContentKeyRequest:"u8), arg_session, arg_keyRequest);
         private static class Cache_ContentKeySessionDidProvideRenewingContentKeyRequest { internal static nint Value; }
+        public bool CanInvoke_ContentKeySessionDidProvideRenewingContentKeyRequest() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ContentKeySessionDidProvideRenewingContentKeyRequest.Value, Native.Library, "contentKeySession:didProvideRenewingContentKeyRequest:"u8)));
         public void ContentKeySessionDidProvideRenewingContentKeyRequest(AVFoundation.AVContentKeySession arg_session, AVFoundation.AVContentKeyRequest arg_keyRequest) =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVContentKeySession, AVFoundation.AVContentKeyRequest, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ContentKeySessionDidProvideRenewingContentKeyRequest.Value, Native.Library, "contentKeySession:didProvideRenewingContentKeyRequest:"u8), arg_session, arg_keyRequest);
         private static class Cache_ContentKeySessionDidProvidePersistableContentKeyRequest { internal static nint Value; }
+        public bool CanInvoke_ContentKeySessionDidProvidePersistableContentKeyRequest() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ContentKeySessionDidProvidePersistableContentKeyRequest.Value, Native.Library, "contentKeySession:didProvidePersistableContentKeyRequest:"u8)));
         public void ContentKeySessionDidProvidePersistableContentKeyRequest(AVFoundation.AVContentKeySession arg_session, AVFoundation.AVPersistableContentKeyRequest arg_keyRequest) =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVContentKeySession, AVFoundation.AVPersistableContentKeyRequest, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ContentKeySessionDidProvidePersistableContentKeyRequest.Value, Native.Library, "contentKeySession:didProvidePersistableContentKeyRequest:"u8), arg_session, arg_keyRequest);
         private static class Cache_ContentKeySessionDidUpdatePersistableContentKeyForContentKeyIdentifier { internal static nint Value; }
+        public bool CanInvoke_ContentKeySessionDidUpdatePersistableContentKeyForContentKeyIdentifier() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ContentKeySessionDidUpdatePersistableContentKeyForContentKeyIdentifier.Value, Native.Library, "contentKeySession:didUpdatePersistableContentKey:forContentKeyIdentifier:"u8)));
         public void ContentKeySessionDidUpdatePersistableContentKeyForContentKeyIdentifier(AVFoundation.AVContentKeySession arg_session, Foundation.NSData arg_persistableContentKey, ObjCRuntime.ObjCObject arg_keyIdentifier) =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVContentKeySession, Foundation.NSData, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ContentKeySessionDidUpdatePersistableContentKeyForContentKeyIdentifier.Value, Native.Library, "contentKeySession:didUpdatePersistableContentKey:forContentKeyIdentifier:"u8), arg_session, arg_persistableContentKey, arg_keyIdentifier);
         private static class Cache_ContentKeySessionContentKeyRequestDidFailWithError { internal static nint Value; }
+        public bool CanInvoke_ContentKeySessionContentKeyRequestDidFailWithError() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ContentKeySessionContentKeyRequestDidFailWithError.Value, Native.Library, "contentKeySession:contentKeyRequest:didFailWithError:"u8)));
         public void ContentKeySessionContentKeyRequestDidFailWithError(AVFoundation.AVContentKeySession arg_session, AVFoundation.AVContentKeyRequest arg_keyRequest, Foundation.NSError arg_err) =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVContentKeySession, AVFoundation.AVContentKeyRequest, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ContentKeySessionContentKeyRequestDidFailWithError.Value, Native.Library, "contentKeySession:contentKeyRequest:didFailWithError:"u8), arg_session, arg_keyRequest, arg_err);
         private static class Cache_ContentKeySessionShouldRetryContentKeyRequestReason { internal static nint Value; }
+        public bool CanInvoke_ContentKeySessionShouldRetryContentKeyRequestReason() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ContentKeySessionShouldRetryContentKeyRequestReason.Value, Native.Library, "contentKeySession:shouldRetryContentKeyRequest:reason:"u8)));
         public bool ContentKeySessionShouldRetryContentKeyRequestReason(AVFoundation.AVContentKeySession arg_session, AVFoundation.AVContentKeyRequest arg_keyRequest, Foundation.NSString arg_retryReason) =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVContentKeySession, AVFoundation.AVContentKeyRequest, Foundation.NSString, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ContentKeySessionShouldRetryContentKeyRequestReason.Value, Native.Library, "contentKeySession:shouldRetryContentKeyRequest:reason:"u8), arg_session, arg_keyRequest, arg_retryReason);
         private static class Cache_ContentKeySessionContentKeyRequestDidSucceed { internal static nint Value; }
+        public bool CanInvoke_ContentKeySessionContentKeyRequestDidSucceed() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ContentKeySessionContentKeyRequestDidSucceed.Value, Native.Library, "contentKeySession:contentKeyRequestDidSucceed:"u8)));
         public void ContentKeySessionContentKeyRequestDidSucceed(AVFoundation.AVContentKeySession arg_session, AVFoundation.AVContentKeyRequest arg_keyRequest) =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVContentKeySession, AVFoundation.AVContentKeyRequest, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ContentKeySessionContentKeyRequestDidSucceed.Value, Native.Library, "contentKeySession:contentKeyRequestDidSucceed:"u8), arg_session, arg_keyRequest);
         private static class Cache_ContentKeySessionContentProtectionSessionIdentifierDidChange { internal static nint Value; }
+        public bool CanInvoke_ContentKeySessionContentProtectionSessionIdentifierDidChange() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ContentKeySessionContentProtectionSessionIdentifierDidChange.Value, Native.Library, "contentKeySessionContentProtectionSessionIdentifierDidChange:"u8)));
         public void ContentKeySessionContentProtectionSessionIdentifierDidChange(AVFoundation.AVContentKeySession arg_session) =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVContentKeySession, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ContentKeySessionContentProtectionSessionIdentifierDidChange.Value, Native.Library, "contentKeySessionContentProtectionSessionIdentifierDidChange:"u8), arg_session);
         private static class Cache_ContentKeySessionDidGenerateExpiredSessionReport { internal static nint Value; }
+        public bool CanInvoke_ContentKeySessionDidGenerateExpiredSessionReport() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ContentKeySessionDidGenerateExpiredSessionReport.Value, Native.Library, "contentKeySessionDidGenerateExpiredSessionReport:"u8)));
         public void ContentKeySessionDidGenerateExpiredSessionReport(AVFoundation.AVContentKeySession arg_session) =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVContentKeySession, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ContentKeySessionDidGenerateExpiredSessionReport.Value, Native.Library, "contentKeySessionDidGenerateExpiredSessionReport:"u8), arg_session);
         private static class Cache_ContentKeySessionExternalProtectionStatusDidChangeForContentKey { internal static nint Value; }
+        public bool CanInvoke_ContentKeySessionExternalProtectionStatusDidChangeForContentKey() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ContentKeySessionExternalProtectionStatusDidChangeForContentKey.Value, Native.Library, "contentKeySession:externalProtectionStatusDidChangeForContentKey:"u8)));
         public void ContentKeySessionExternalProtectionStatusDidChangeForContentKey(AVFoundation.AVContentKeySession arg_session, AVFoundation.AVContentKey arg_contentKey) =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVContentKeySession, AVFoundation.AVContentKey, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ContentKeySessionExternalProtectionStatusDidChangeForContentKey.Value, Native.Library, "contentKeySession:externalProtectionStatusDidChangeForContentKey:"u8), arg_session, arg_contentKey);
         private static class Cache_ContentKeySessionDidProvideContentKeyRequestsForInitializationData { internal static nint Value; }
+        public bool CanInvoke_ContentKeySessionDidProvideContentKeyRequestsForInitializationData() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ContentKeySessionDidProvideContentKeyRequestsForInitializationData.Value, Native.Library, "contentKeySession:didProvideContentKeyRequests:forInitializationData:"u8)));
         public void ContentKeySessionDidProvideContentKeyRequestsForInitializationData(AVFoundation.AVContentKeySession arg_session, Foundation.NSArray arg_keyRequests, Foundation.NSData arg_initializationData) =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVContentKeySession, Foundation.NSArray, Foundation.NSData, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ContentKeySessionDidProvideContentKeyRequestsForInitializationData.Value, Native.Library, "contentKeySession:didProvideContentKeyRequests:forInitializationData:"u8), arg_session, arg_keyRequests, arg_initializationData);
     }
@@ -151,9 +159,6 @@ public static unsafe partial class AVFoundation
         private static class Cache_ProcessContentKeyResponseError { internal static nint Value; }
         public void ProcessContentKeyResponseError(Foundation.NSError arg_error) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ProcessContentKeyResponseError.Value, Native.Library, "processContentKeyResponseError:"u8), arg_error);
-        private static class Cache_RespondByRequestingPersistableContentKeyRequest { internal static nint Value; }
-        public void RespondByRequestingPersistableContentKeyRequest() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RespondByRequestingPersistableContentKeyRequest.Value, Native.Library, "respondByRequestingPersistableContentKeyRequest"u8));
         private static class Cache_RespondByRequestingPersistableContentKeyRequestAndReturnError { internal static nint Value; }
         public bool RespondByRequestingPersistableContentKeyRequestAndReturnError(Foundation.NSError* arg_outError) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RespondByRequestingPersistableContentKeyRequestAndReturnError.Value, Native.Library, "respondByRequestingPersistableContentKeyRequestAndReturnError:"u8), arg_outError);
@@ -184,9 +189,6 @@ public static unsafe partial class AVFoundation
         private static class Cache_OriginatingRecipient { internal static nint Value; }
         public AVFoundation.AVContentKeyRecipientProtocol OriginatingRecipient() =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVContentKeyRecipientProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_OriginatingRecipient.Value, Native.Library, "originatingRecipient"u8));
-        private static class Cache_CanBeFulfilledWithAdvisoryKey { internal static nint Value; }
-        public bool CanBeFulfilledWithAdvisoryKey() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CanBeFulfilledWithAdvisoryKey.Value, Native.Library, "canBeFulfilledWithAdvisoryKey"u8));
         private static class Cache_RenewsExpiringResponseData { internal static nint Value; }
         public bool RenewsExpiringResponseData() =>
             ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RenewsExpiringResponseData.Value, Native.Library, "renewsExpiringResponseData"u8));
@@ -237,6 +239,8 @@ public static unsafe partial class AVFoundation
         public static implicit operator ObjCRuntime.ObjCObject(AVContentKeyRecipientProtocol value) => new(value.Handle);
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "AVContentKeyRecipient"u8);
         private static class Cache_ContentKeySessionDidProvideContentKey { internal static nint Value; }
+        public bool CanInvoke_ContentKeySessionDidProvideContentKey() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ContentKeySessionDidProvideContentKey.Value, Native.Library, "contentKeySession:didProvideContentKey:"u8)));
         public void ContentKeySessionDidProvideContentKey(AVFoundation.AVContentKeySession arg_contentKeySession, AVFoundation.AVContentKey arg_contentKey) =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVContentKeySession, AVFoundation.AVContentKey, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ContentKeySessionDidProvideContentKey.Value, Native.Library, "contentKeySession:didProvideContentKey:"u8), arg_contentKeySession, arg_contentKey);
         private static class Cache_MayRequireContentKeysForMediaDataProcessing { internal static nint Value; }
@@ -278,12 +282,6 @@ public static unsafe partial class AVFoundation
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAssetVariant"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVAssetVariant Init() =>
-            ((delegate* unmanaged<nint, nint, AVAssetVariant>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVAssetVariant New() =>
-            ((delegate* unmanaged<nint, nint, AVAssetVariant>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_PeakBitRate { internal static nint Value; }
         public double PeakBitRate() =>
             ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PeakBitRate.Value, Native.Library, "peakBitRate"u8));
@@ -307,12 +305,6 @@ public static unsafe partial class AVFoundation
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAssetVariantVideoAttributes"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVAssetVariantVideoAttributes Init() =>
-            ((delegate* unmanaged<nint, nint, AVAssetVariantVideoAttributes>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVAssetVariantVideoAttributes New() =>
-            ((delegate* unmanaged<nint, nint, AVAssetVariantVideoAttributes>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_VideoRange { internal static nint Value; }
         public Foundation.NSString VideoRange() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_VideoRange.Value, Native.Library, "videoRange"u8));
@@ -336,12 +328,6 @@ public static unsafe partial class AVFoundation
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAssetVariantVideoLayoutAttributes"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVAssetVariantVideoLayoutAttributes Init() =>
-            ((delegate* unmanaged<nint, nint, AVAssetVariantVideoLayoutAttributes>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVAssetVariantVideoLayoutAttributes New() =>
-            ((delegate* unmanaged<nint, nint, AVAssetVariantVideoLayoutAttributes>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_StereoViewComponents { internal static nint Value; }
         public CoreMedia.CMStereoViewComponents StereoViewComponents() =>
             ((delegate* unmanaged<nint, nint, CoreMedia.CMStereoViewComponents>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StereoViewComponents.Value, Native.Library, "stereoViewComponents"u8));
@@ -356,12 +342,6 @@ public static unsafe partial class AVFoundation
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAssetVariantAudioAttributes"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVAssetVariantAudioAttributes Init() =>
-            ((delegate* unmanaged<nint, nint, AVAssetVariantAudioAttributes>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVAssetVariantAudioAttributes New() =>
-            ((delegate* unmanaged<nint, nint, AVAssetVariantAudioAttributes>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_RenditionSpecificAttributesForMediaOption { internal static nint Value; }
         public AVFoundation.AVAssetVariantAudioRenditionSpecificAttributes RenditionSpecificAttributesForMediaOption(AVFoundation.AVMediaSelectionOption arg_mediaSelectionOption) =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVMediaSelectionOption, AVFoundation.AVAssetVariantAudioRenditionSpecificAttributes>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RenditionSpecificAttributesForMediaOption.Value, Native.Library, "renditionSpecificAttributesForMediaOption:"u8), arg_mediaSelectionOption);
@@ -576,24 +556,12 @@ public static unsafe partial class AVFoundation
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAssetVariantQualifier"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVAssetVariantQualifier Init() =>
-            ((delegate* unmanaged<nint, nint, AVAssetVariantQualifier>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVAssetVariantQualifier New() =>
-            ((delegate* unmanaged<nint, nint, AVAssetVariantQualifier>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_AssetVariantQualifierWithPredicate { internal static nint Value; }
         public static AVAssetVariantQualifier AssetVariantQualifierWithPredicate(Foundation.NSPredicate arg_predicate) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSPredicate, AVAssetVariantQualifier>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AssetVariantQualifierWithPredicate.Value, Native.Library, "assetVariantQualifierWithPredicate:"u8), arg_predicate);
         private static class Cache_AssetVariantQualifierWithVariant { internal static nint Value; }
         public static AVAssetVariantQualifier AssetVariantQualifierWithVariant(AVFoundation.AVAssetVariant arg_variant) =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVAssetVariant, AVAssetVariantQualifier>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AssetVariantQualifierWithVariant.Value, Native.Library, "assetVariantQualifierWithVariant:"u8), arg_variant);
-        private static class Cache_AssetVariantQualifierForMinimumValueInKeyPath { internal static nint Value; }
-        public static AVAssetVariantQualifier AssetVariantQualifierForMinimumValueInKeyPath(Foundation.NSString arg_keyPath) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, AVAssetVariantQualifier>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AssetVariantQualifierForMinimumValueInKeyPath.Value, Native.Library, "assetVariantQualifierForMinimumValueInKeyPath:"u8), arg_keyPath);
-        private static class Cache_AssetVariantQualifierForMaximumValueInKeyPath { internal static nint Value; }
-        public static AVAssetVariantQualifier AssetVariantQualifierForMaximumValueInKeyPath(Foundation.NSString arg_keyPath) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, AVAssetVariantQualifier>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AssetVariantQualifierForMaximumValueInKeyPath.Value, Native.Library, "assetVariantQualifierForMaximumValueInKeyPath:"u8), arg_keyPath);
         private static class Cache_PredicateForChannelCountMediaSelectionOptionOperatorType { internal static nint Value; }
         public static Foundation.NSPredicate PredicateForChannelCountMediaSelectionOptionOperatorType(nint arg_channelCount, AVFoundation.AVMediaSelectionOption arg_mediaSelectionOption, Foundation.NSPredicateOperatorType arg_operatorType) =>
             ((delegate* unmanaged<nint, nint, nint, AVFoundation.AVMediaSelectionOption, Foundation.NSPredicateOperatorType, Foundation.NSPredicate>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PredicateForChannelCountMediaSelectionOptionOperatorType.Value, Native.Library, "predicateForChannelCount:mediaSelectionOption:operatorType:"u8), arg_channelCount, arg_mediaSelectionOption, arg_operatorType);
@@ -658,9 +626,6 @@ public static unsafe partial class AVFoundation
         private static class Cache_NaturalSize { internal static nint Value; }
         public CoreFoundation.CGSize NaturalSize() =>
             ((delegate* unmanaged<nint, nint, CoreFoundation.CGSize>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NaturalSize.Value, Native.Library, "naturalSize"u8));
-        private static class Cache_PreferredDisplayCriteria { internal static nint Value; }
-        public AVFoundation.AVDisplayCriteria PreferredDisplayCriteria() =>
-            ((delegate* unmanaged<nint, nint, AVFoundation.AVDisplayCriteria>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PreferredDisplayCriteria.Value, Native.Library, "preferredDisplayCriteria"u8));
         private static class Cache_MinimumTimeOffsetFromLive { internal static nint Value; }
         public CoreMedia.CMTime MinimumTimeOffsetFromLive() =>
             ((delegate* unmanaged<nint, nint, CoreMedia.CMTime>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MinimumTimeOffsetFromLive.Value, Native.Library, "minimumTimeOffsetFromLive"u8));
@@ -772,9 +737,6 @@ public static unsafe partial class AVFoundation
         private static class Cache_IsComposable { internal static nint Value; }
         public bool IsComposable() =>
             ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsComposable.Value, Native.Library, "isComposable"u8));
-        private static class Cache_IsCompatibleWithSavedPhotosAlbum { internal static nint Value; }
-        public bool IsCompatibleWithSavedPhotosAlbum() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsCompatibleWithSavedPhotosAlbum.Value, Native.Library, "isCompatibleWithSavedPhotosAlbum"u8));
         private static class Cache_IsCompatibleWithAirPlayVideo { internal static nint Value; }
         public bool IsCompatibleWithAirPlayVideo() =>
             ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsCompatibleWithAirPlayVideo.Value, Native.Library, "isCompatibleWithAirPlayVideo"u8));
@@ -801,12 +763,6 @@ public static unsafe partial class AVFoundation
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public AVFoundation.AVAsynchronousKeyValueLoadingProtocol AsAVAsynchronousKeyValueLoadingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVAssetTrack Init() =>
-            ((delegate* unmanaged<nint, nint, AVAssetTrack>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVAssetTrack New() =>
-            ((delegate* unmanaged<nint, nint, AVAssetTrack>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_Asset { internal static nint Value; }
         public AVFoundation.AVAsset Asset() =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVAsset>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Asset.Value, Native.Library, "asset"u8));
@@ -1008,12 +964,6 @@ public static unsafe partial class AVFoundation
         public Foundation.NSItemProviderReadingProtocol AsNSItemProviderReadingProtocol => new(Handle);
         public Foundation.NSItemProviderWritingProtocol AsNSItemProviderWritingProtocol => new(Handle);
         public AVFoundation.AVContentKeyRecipientProtocol AsAVContentKeyRecipientProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVURLAsset Init() =>
-            ((delegate* unmanaged<nint, nint, AVURLAsset>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVURLAsset New() =>
-            ((delegate* unmanaged<nint, nint, AVURLAsset>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_AudiovisualTypes { internal static nint Value; }
         public static Foundation.NSArray AudiovisualTypes() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AudiovisualTypes.Value, Native.Library, "audiovisualTypes"u8));
@@ -1070,12 +1020,6 @@ public static unsafe partial class AVFoundation
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAssetResourceLoader"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVAssetResourceLoader Init() =>
-            ((delegate* unmanaged<nint, nint, AVAssetResourceLoader>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVAssetResourceLoader New() =>
-            ((delegate* unmanaged<nint, nint, AVAssetResourceLoader>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_SetDelegateQueue { internal static nint Value; }
         public void SetDelegateQueue(AVFoundation.AVAssetResourceLoaderDelegateProtocol arg_delegate, ObjCRuntime.NSObject arg_delegateQueue) =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVAssetResourceLoaderDelegateProtocol, ObjCRuntime.NSObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDelegateQueue.Value, Native.Library, "setDelegate:queue:"u8), arg_delegate, arg_delegateQueue);
@@ -1105,18 +1049,28 @@ public static unsafe partial class AVFoundation
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "AVAssetResourceLoaderDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_ResourceLoaderShouldWaitForLoadingOfRequestedResource { internal static nint Value; }
+        public bool CanInvoke_ResourceLoaderShouldWaitForLoadingOfRequestedResource() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResourceLoaderShouldWaitForLoadingOfRequestedResource.Value, Native.Library, "resourceLoader:shouldWaitForLoadingOfRequestedResource:"u8)));
         public bool ResourceLoaderShouldWaitForLoadingOfRequestedResource(AVFoundation.AVAssetResourceLoader arg_resourceLoader, AVFoundation.AVAssetResourceLoadingRequest arg_loadingRequest) =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVAssetResourceLoader, AVFoundation.AVAssetResourceLoadingRequest, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResourceLoaderShouldWaitForLoadingOfRequestedResource.Value, Native.Library, "resourceLoader:shouldWaitForLoadingOfRequestedResource:"u8), arg_resourceLoader, arg_loadingRequest);
         private static class Cache_ResourceLoaderShouldWaitForRenewalOfRequestedResource { internal static nint Value; }
+        public bool CanInvoke_ResourceLoaderShouldWaitForRenewalOfRequestedResource() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResourceLoaderShouldWaitForRenewalOfRequestedResource.Value, Native.Library, "resourceLoader:shouldWaitForRenewalOfRequestedResource:"u8)));
         public bool ResourceLoaderShouldWaitForRenewalOfRequestedResource(AVFoundation.AVAssetResourceLoader arg_resourceLoader, AVFoundation.AVAssetResourceRenewalRequest arg_renewalRequest) =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVAssetResourceLoader, AVFoundation.AVAssetResourceRenewalRequest, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResourceLoaderShouldWaitForRenewalOfRequestedResource.Value, Native.Library, "resourceLoader:shouldWaitForRenewalOfRequestedResource:"u8), arg_resourceLoader, arg_renewalRequest);
         private static class Cache_ResourceLoaderDidCancelLoadingRequest { internal static nint Value; }
+        public bool CanInvoke_ResourceLoaderDidCancelLoadingRequest() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResourceLoaderDidCancelLoadingRequest.Value, Native.Library, "resourceLoader:didCancelLoadingRequest:"u8)));
         public void ResourceLoaderDidCancelLoadingRequest(AVFoundation.AVAssetResourceLoader arg_resourceLoader, AVFoundation.AVAssetResourceLoadingRequest arg_loadingRequest) =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVAssetResourceLoader, AVFoundation.AVAssetResourceLoadingRequest, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResourceLoaderDidCancelLoadingRequest.Value, Native.Library, "resourceLoader:didCancelLoadingRequest:"u8), arg_resourceLoader, arg_loadingRequest);
         private static class Cache_ResourceLoaderShouldWaitForResponseToAuthenticationChallenge { internal static nint Value; }
+        public bool CanInvoke_ResourceLoaderShouldWaitForResponseToAuthenticationChallenge() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResourceLoaderShouldWaitForResponseToAuthenticationChallenge.Value, Native.Library, "resourceLoader:shouldWaitForResponseToAuthenticationChallenge:"u8)));
         public bool ResourceLoaderShouldWaitForResponseToAuthenticationChallenge(AVFoundation.AVAssetResourceLoader arg_resourceLoader, Foundation.NSURLAuthenticationChallenge arg_authenticationChallenge) =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVAssetResourceLoader, Foundation.NSURLAuthenticationChallenge, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResourceLoaderShouldWaitForResponseToAuthenticationChallenge.Value, Native.Library, "resourceLoader:shouldWaitForResponseToAuthenticationChallenge:"u8), arg_resourceLoader, arg_authenticationChallenge);
         private static class Cache_ResourceLoaderDidCancelAuthenticationChallenge { internal static nint Value; }
+        public bool CanInvoke_ResourceLoaderDidCancelAuthenticationChallenge() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ResourceLoaderDidCancelAuthenticationChallenge.Value, Native.Library, "resourceLoader:didCancelAuthenticationChallenge:"u8)));
         public void ResourceLoaderDidCancelAuthenticationChallenge(AVFoundation.AVAssetResourceLoader arg_resourceLoader, Foundation.NSURLAuthenticationChallenge arg_authenticationChallenge) =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVAssetResourceLoader, Foundation.NSURLAuthenticationChallenge, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResourceLoaderDidCancelAuthenticationChallenge.Value, Native.Library, "resourceLoader:didCancelAuthenticationChallenge:"u8), arg_resourceLoader, arg_authenticationChallenge);
     }
@@ -1130,12 +1084,6 @@ public static unsafe partial class AVFoundation
         private static class Cache_MediaSelectionOptionsInMediaSelectionGroup { internal static nint Value; }
         public Foundation.NSArray MediaSelectionOptionsInMediaSelectionGroup(AVFoundation.AVMediaSelectionGroup arg_mediaSelectionGroup) =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVMediaSelectionGroup, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MediaSelectionOptionsInMediaSelectionGroup.Value, Native.Library, "mediaSelectionOptionsInMediaSelectionGroup:"u8), arg_mediaSelectionGroup);
-        private static class Cache_Init { internal static nint Value; }
-        public AVAssetCache Init() =>
-            ((delegate* unmanaged<nint, nint, AVAssetCache>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVAssetCache New() =>
-            ((delegate* unmanaged<nint, nint, AVAssetCache>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_IsPlayableOffline { internal static nint Value; }
         public bool IsPlayableOffline() =>
             ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsPlayableOffline.Value, Native.Library, "isPlayableOffline"u8));
@@ -1211,12 +1159,6 @@ public static unsafe partial class AVFoundation
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAssetTrackSegment"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVAssetTrackSegment Init() =>
-            ((delegate* unmanaged<nint, nint, AVAssetTrackSegment>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVAssetTrackSegment New() =>
-            ((delegate* unmanaged<nint, nint, AVAssetTrackSegment>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_TimeMapping { internal static nint Value; }
         public CoreMedia.CMTimeMapping TimeMapping() =>
             ((delegate* unmanaged<nint, nint, CoreMedia.CMTimeMapping>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TimeMapping.Value, Native.Library, "timeMapping"u8));
@@ -1247,12 +1189,6 @@ public static unsafe partial class AVFoundation
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVMediaExtensionProperties"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVMediaExtensionProperties Init() =>
-            ((delegate* unmanaged<nint, nint, AVMediaExtensionProperties>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVMediaExtensionProperties New() =>
-            ((delegate* unmanaged<nint, nint, AVMediaExtensionProperties>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_ExtensionIdentifier { internal static nint Value; }
         public Foundation.NSString ExtensionIdentifier() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ExtensionIdentifier.Value, Native.Library, "extensionIdentifier"u8));
@@ -1388,12 +1324,6 @@ public static unsafe partial class AVFoundation
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAssetExportSession"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVAssetExportSession Init() =>
-            ((delegate* unmanaged<nint, nint, AVAssetExportSession>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVAssetExportSession New() =>
-            ((delegate* unmanaged<nint, nint, AVAssetExportSession>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_ExportSessionWithAssetPresetName { internal static nint Value; }
         public static AVAssetExportSession ExportSessionWithAssetPresetName(AVFoundation.AVAsset arg_asset, Foundation.NSString arg_presetName) =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVAsset, Foundation.NSString, AVAssetExportSession>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ExportSessionWithAssetPresetName.Value, Native.Library, "exportSessionWithAsset:presetName:"u8), arg_asset, arg_presetName);
@@ -1597,9 +1527,6 @@ public static unsafe partial class AVFoundation
         private static class Cache_VideoCompositionWithPropertiesOfAssetCompletionHandler { internal static nint Value; }
         public static void VideoCompositionWithPropertiesOfAssetCompletionHandler(AVFoundation.AVAsset arg_asset, nint arg_completionHandler) =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVAsset, nint, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_VideoCompositionWithPropertiesOfAssetCompletionHandler.Value, Native.Library, "videoCompositionWithPropertiesOfAsset:completionHandler:"u8), arg_asset, arg_completionHandler);
-        private static class Cache_VideoCompositionWithVideoComposition { internal static nint Value; }
-        public static AVFoundation.AVVideoComposition VideoCompositionWithVideoComposition(AVFoundation.AVVideoComposition arg_videoComposition) =>
-            ((delegate* unmanaged<nint, nint, AVFoundation.AVVideoComposition, AVFoundation.AVVideoComposition>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_VideoCompositionWithVideoComposition.Value, Native.Library, "videoCompositionWithVideoComposition:"u8), arg_videoComposition);
         private static class Cache_CustomVideoCompositorClass { internal static nint Value; }
         public ObjCRuntime.ObjCClass CustomVideoCompositorClass() =>
             ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCClass>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CustomVideoCompositorClass.Value, Native.Library, "customVideoCompositorClass"u8));
@@ -1671,12 +1598,18 @@ public static unsafe partial class AVFoundation
         public void StartVideoCompositionRequest(AVFoundation.AVAsynchronousVideoCompositionRequest arg_asyncVideoCompositionRequest) =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVAsynchronousVideoCompositionRequest, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StartVideoCompositionRequest.Value, Native.Library, "startVideoCompositionRequest:"u8), arg_asyncVideoCompositionRequest);
         private static class Cache_CancelAllPendingVideoCompositionRequests { internal static nint Value; }
+        public bool CanInvoke_CancelAllPendingVideoCompositionRequests() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_CancelAllPendingVideoCompositionRequests.Value, Native.Library, "cancelAllPendingVideoCompositionRequests"u8)));
         public void CancelAllPendingVideoCompositionRequests() =>
             ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CancelAllPendingVideoCompositionRequests.Value, Native.Library, "cancelAllPendingVideoCompositionRequests"u8));
         private static class Cache_AnticipateRenderingUsingHint { internal static nint Value; }
+        public bool CanInvoke_AnticipateRenderingUsingHint() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_AnticipateRenderingUsingHint.Value, Native.Library, "anticipateRenderingUsingHint:"u8)));
         public void AnticipateRenderingUsingHint(AVFoundation.AVVideoCompositionRenderHint arg_renderHint) =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVVideoCompositionRenderHint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AnticipateRenderingUsingHint.Value, Native.Library, "anticipateRenderingUsingHint:"u8), arg_renderHint);
         private static class Cache_PrerollForRenderingUsingHint { internal static nint Value; }
+        public bool CanInvoke_PrerollForRenderingUsingHint() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PrerollForRenderingUsingHint.Value, Native.Library, "prerollForRenderingUsingHint:"u8)));
         public void PrerollForRenderingUsingHint(AVFoundation.AVVideoCompositionRenderHint arg_renderHint) =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVVideoCompositionRenderHint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PrerollForRenderingUsingHint.Value, Native.Library, "prerollForRenderingUsingHint:"u8), arg_renderHint);
         private static class Cache_SourcePixelBufferAttributes { internal static nint Value; }
@@ -1686,15 +1619,23 @@ public static unsafe partial class AVFoundation
         public Foundation.NSDictionary RequiredPixelBufferAttributesForRenderContext() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RequiredPixelBufferAttributesForRenderContext.Value, Native.Library, "requiredPixelBufferAttributesForRenderContext"u8));
         private static class Cache_SupportsWideColorSourceFrames { internal static nint Value; }
+        public bool CanInvoke_SupportsWideColorSourceFrames() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SupportsWideColorSourceFrames.Value, Native.Library, "supportsWideColorSourceFrames"u8)));
         public bool SupportsWideColorSourceFrames() =>
             ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SupportsWideColorSourceFrames.Value, Native.Library, "supportsWideColorSourceFrames"u8));
         private static class Cache_SupportsHDRSourceFrames { internal static nint Value; }
+        public bool CanInvoke_SupportsHDRSourceFrames() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SupportsHDRSourceFrames.Value, Native.Library, "supportsHDRSourceFrames"u8)));
         public bool SupportsHDRSourceFrames() =>
             ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SupportsHDRSourceFrames.Value, Native.Library, "supportsHDRSourceFrames"u8));
         private static class Cache_SupportsSourceTaggedBuffers { internal static nint Value; }
+        public bool CanInvoke_SupportsSourceTaggedBuffers() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SupportsSourceTaggedBuffers.Value, Native.Library, "supportsSourceTaggedBuffers"u8)));
         public bool SupportsSourceTaggedBuffers() =>
             ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SupportsSourceTaggedBuffers.Value, Native.Library, "supportsSourceTaggedBuffers"u8));
         private static class Cache_CanConformColorOfSourceFrames { internal static nint Value; }
+        public bool CanInvoke_CanConformColorOfSourceFrames() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_CanConformColorOfSourceFrames.Value, Native.Library, "canConformColorOfSourceFrames"u8)));
         public bool CanConformColorOfSourceFrames() =>
             ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CanConformColorOfSourceFrames.Value, Native.Library, "canConformColorOfSourceFrames"u8));
     }
@@ -1720,6 +1661,8 @@ public static unsafe partial class AVFoundation
         public int PassthroughTrackID() =>
             ((delegate* unmanaged<nint, nint, int>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PassthroughTrackID.Value, Native.Library, "passthroughTrackID"u8));
         private static class Cache_RequiredSourceSampleDataTrackIDs { internal static nint Value; }
+        public bool CanInvoke_RequiredSourceSampleDataTrackIDs() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_RequiredSourceSampleDataTrackIDs.Value, Native.Library, "requiredSourceSampleDataTrackIDs"u8)));
         public Foundation.NSArray RequiredSourceSampleDataTrackIDs() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RequiredSourceSampleDataTrackIDs.Value, Native.Library, "requiredSourceSampleDataTrackIDs"u8));
     }
@@ -1785,12 +1728,6 @@ public static unsafe partial class AVFoundation
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAssetImageGenerator"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVAssetImageGenerator Init() =>
-            ((delegate* unmanaged<nint, nint, AVAssetImageGenerator>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVAssetImageGenerator New() =>
-            ((delegate* unmanaged<nint, nint, AVAssetImageGenerator>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_AssetImageGeneratorWithAsset { internal static nint Value; }
         public static AVAssetImageGenerator AssetImageGeneratorWithAsset(AVFoundation.AVAsset arg_asset) =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVAsset, AVAssetImageGenerator>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AssetImageGeneratorWithAsset.Value, Native.Library, "assetImageGeneratorWithAsset:"u8), arg_asset);
@@ -1865,12 +1802,6 @@ public static unsafe partial class AVFoundation
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAssetReader"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVAssetReader Init() =>
-            ((delegate* unmanaged<nint, nint, AVAssetReader>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVAssetReader New() =>
-            ((delegate* unmanaged<nint, nint, AVAssetReader>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_AssetReaderWithAssetError { internal static nint Value; }
         public static AVAssetReader AssetReaderWithAssetError(AVFoundation.AVAsset arg_asset, Foundation.NSError* arg_outError) =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVAsset, Foundation.NSError*, AVAssetReader>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AssetReaderWithAssetError.Value, Native.Library, "assetReaderWithAsset:error:"u8), arg_asset, arg_outError);
@@ -2261,9 +2192,6 @@ public static unsafe partial class AVFoundation
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSMutableCopyingProtocol AsNSMutableCopyingProtocol => new(Handle);
         public AVFoundation.AVVideoCompositionInstructionProtocol AsAVVideoCompositionInstructionProtocol => new(Handle);
-        private static class Cache_VideoCompositionInstructionWithInstruction { internal static nint Value; }
-        public static AVFoundation.AVVideoCompositionInstruction VideoCompositionInstructionWithInstruction(AVFoundation.AVVideoCompositionInstruction arg_instruction) =>
-            ((delegate* unmanaged<nint, nint, AVFoundation.AVVideoCompositionInstruction, AVFoundation.AVVideoCompositionInstruction>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_VideoCompositionInstructionWithInstruction.Value, Native.Library, "videoCompositionInstructionWithInstruction:"u8), arg_instruction);
         private static class Cache_TimeRange { internal static nint Value; }
         public CoreMedia.CMTimeRange TimeRange() =>
             ((delegate* unmanaged<nint, nint, CoreMedia.CMTimeRange>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TimeRange.Value, Native.Library, "timeRange"u8));
@@ -2296,9 +2224,6 @@ public static unsafe partial class AVFoundation
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSMutableCopyingProtocol AsNSMutableCopyingProtocol => new(Handle);
-        private static class Cache_VideoCompositionLayerInstructionWithLayerInstruction { internal static nint Value; }
-        public static AVFoundation.AVVideoCompositionLayerInstruction VideoCompositionLayerInstructionWithLayerInstruction(AVFoundation.AVVideoCompositionLayerInstruction arg_instruction) =>
-            ((delegate* unmanaged<nint, nint, AVFoundation.AVVideoCompositionLayerInstruction, AVFoundation.AVVideoCompositionLayerInstruction>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_VideoCompositionLayerInstructionWithLayerInstruction.Value, Native.Library, "videoCompositionLayerInstructionWithLayerInstruction:"u8), arg_instruction);
         private static class Cache_GetTransformRampForTimeStartTransformEndTransformTimeRange { internal static nint Value; }
         public bool GetTransformRampForTimeStartTransformEndTransformTimeRange(CoreMedia.CMTime arg_time, CoreFoundation.CGAffineTransform* arg_startTransform, CoreFoundation.CGAffineTransform* arg_endTransform, CoreMedia.CMTimeRange* arg_timeRange) =>
             ((delegate* unmanaged<nint, nint, CoreMedia.CMTime, CoreFoundation.CGAffineTransform*, CoreFoundation.CGAffineTransform*, CoreMedia.CMTimeRange*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GetTransformRampForTimeStartTransformEndTransformTimeRange.Value, Native.Library, "getTransformRampForTime:startTransform:endTransform:timeRange:"u8), arg_time, arg_startTransform, arg_endTransform, arg_timeRange);
@@ -2398,15 +2323,23 @@ public static unsafe partial class AVFoundation
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "AVVideoCompositionValidationHandling"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_VideoCompositionShouldContinueValidatingAfterFindingInvalidValueForKey { internal static nint Value; }
+        public bool CanInvoke_VideoCompositionShouldContinueValidatingAfterFindingInvalidValueForKey() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_VideoCompositionShouldContinueValidatingAfterFindingInvalidValueForKey.Value, Native.Library, "videoComposition:shouldContinueValidatingAfterFindingInvalidValueForKey:"u8)));
         public bool VideoCompositionShouldContinueValidatingAfterFindingInvalidValueForKey(AVFoundation.AVVideoComposition arg_videoComposition, Foundation.NSString arg_key) =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVVideoComposition, Foundation.NSString, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_VideoCompositionShouldContinueValidatingAfterFindingInvalidValueForKey.Value, Native.Library, "videoComposition:shouldContinueValidatingAfterFindingInvalidValueForKey:"u8), arg_videoComposition, arg_key);
         private static class Cache_VideoCompositionShouldContinueValidatingAfterFindingEmptyTimeRange { internal static nint Value; }
+        public bool CanInvoke_VideoCompositionShouldContinueValidatingAfterFindingEmptyTimeRange() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_VideoCompositionShouldContinueValidatingAfterFindingEmptyTimeRange.Value, Native.Library, "videoComposition:shouldContinueValidatingAfterFindingEmptyTimeRange:"u8)));
         public bool VideoCompositionShouldContinueValidatingAfterFindingEmptyTimeRange(AVFoundation.AVVideoComposition arg_videoComposition, CoreMedia.CMTimeRange arg_timeRange) =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVVideoComposition, CoreMedia.CMTimeRange, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_VideoCompositionShouldContinueValidatingAfterFindingEmptyTimeRange.Value, Native.Library, "videoComposition:shouldContinueValidatingAfterFindingEmptyTimeRange:"u8), arg_videoComposition, arg_timeRange);
         private static class Cache_VideoCompositionShouldContinueValidatingAfterFindingInvalidTimeRangeInInstruction { internal static nint Value; }
+        public bool CanInvoke_VideoCompositionShouldContinueValidatingAfterFindingInvalidTimeRangeInInstruction() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_VideoCompositionShouldContinueValidatingAfterFindingInvalidTimeRangeInInstruction.Value, Native.Library, "videoComposition:shouldContinueValidatingAfterFindingInvalidTimeRangeInInstruction:"u8)));
         public bool VideoCompositionShouldContinueValidatingAfterFindingInvalidTimeRangeInInstruction(AVFoundation.AVVideoComposition arg_videoComposition, AVFoundation.AVVideoCompositionInstructionProtocol arg_videoCompositionInstruction) =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVVideoComposition, AVFoundation.AVVideoCompositionInstructionProtocol, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_VideoCompositionShouldContinueValidatingAfterFindingInvalidTimeRangeInInstruction.Value, Native.Library, "videoComposition:shouldContinueValidatingAfterFindingInvalidTimeRangeInInstruction:"u8), arg_videoComposition, arg_videoCompositionInstruction);
         private static class Cache_VideoCompositionShouldContinueValidatingAfterFindingInvalidTrackIDInInstructionLayerInstructionAsset { internal static nint Value; }
+        public bool CanInvoke_VideoCompositionShouldContinueValidatingAfterFindingInvalidTrackIDInInstructionLayerInstructionAsset() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_VideoCompositionShouldContinueValidatingAfterFindingInvalidTrackIDInInstructionLayerInstructionAsset.Value, Native.Library, "videoComposition:shouldContinueValidatingAfterFindingInvalidTrackIDInInstruction:layerInstruction:asset:"u8)));
         public bool VideoCompositionShouldContinueValidatingAfterFindingInvalidTrackIDInInstructionLayerInstructionAsset(AVFoundation.AVVideoComposition arg_videoComposition, AVFoundation.AVVideoCompositionInstructionProtocol arg_videoCompositionInstruction, AVFoundation.AVVideoCompositionLayerInstruction arg_layerInstruction, AVFoundation.AVAsset arg_asset) =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVVideoComposition, AVFoundation.AVVideoCompositionInstructionProtocol, AVFoundation.AVVideoCompositionLayerInstruction, AVFoundation.AVAsset, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_VideoCompositionShouldContinueValidatingAfterFindingInvalidTrackIDInInstructionLayerInstructionAsset.Value, Native.Library, "videoComposition:shouldContinueValidatingAfterFindingInvalidTrackIDInInstruction:layerInstruction:asset:"u8), arg_videoComposition, arg_videoCompositionInstruction, arg_layerInstruction, arg_asset);
     }
@@ -2417,12 +2350,6 @@ public static unsafe partial class AVFoundation
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAssetReaderTrackOutput"u8);
         public AVFoundation.AVAssetReaderOutput AsAVAssetReaderOutput => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVAssetReaderTrackOutput Init() =>
-            ((delegate* unmanaged<nint, nint, AVAssetReaderTrackOutput>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVAssetReaderTrackOutput New() =>
-            ((delegate* unmanaged<nint, nint, AVAssetReaderTrackOutput>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_AssetReaderTrackOutputWithTrackOutputSettings { internal static nint Value; }
         public static AVAssetReaderTrackOutput AssetReaderTrackOutputWithTrackOutputSettings(AVFoundation.AVAssetTrack arg_track, Foundation.NSDictionary arg_outputSettings) =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVAssetTrack, Foundation.NSDictionary, AVAssetReaderTrackOutput>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AssetReaderTrackOutputWithTrackOutputSettings.Value, Native.Library, "assetReaderTrackOutputWithTrack:outputSettings:"u8), arg_track, arg_outputSettings);
@@ -2449,12 +2376,6 @@ public static unsafe partial class AVFoundation
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAssetReaderAudioMixOutput"u8);
         public AVFoundation.AVAssetReaderOutput AsAVAssetReaderOutput => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVAssetReaderAudioMixOutput Init() =>
-            ((delegate* unmanaged<nint, nint, AVAssetReaderAudioMixOutput>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVAssetReaderAudioMixOutput New() =>
-            ((delegate* unmanaged<nint, nint, AVAssetReaderAudioMixOutput>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_AssetReaderAudioMixOutputWithAudioTracksAudioSettings { internal static nint Value; }
         public static AVAssetReaderAudioMixOutput AssetReaderAudioMixOutputWithAudioTracksAudioSettings(Foundation.NSArray arg_audioTracks, Foundation.NSDictionary arg_audioSettings) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray, Foundation.NSDictionary, AVAssetReaderAudioMixOutput>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AssetReaderAudioMixOutputWithAudioTracksAudioSettings.Value, Native.Library, "assetReaderAudioMixOutputWithAudioTracks:audioSettings:"u8), arg_audioTracks, arg_audioSettings);
@@ -2487,12 +2408,6 @@ public static unsafe partial class AVFoundation
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAssetReaderVideoCompositionOutput"u8);
         public AVFoundation.AVAssetReaderOutput AsAVAssetReaderOutput => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVAssetReaderVideoCompositionOutput Init() =>
-            ((delegate* unmanaged<nint, nint, AVAssetReaderVideoCompositionOutput>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVAssetReaderVideoCompositionOutput New() =>
-            ((delegate* unmanaged<nint, nint, AVAssetReaderVideoCompositionOutput>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_AssetReaderVideoCompositionOutputWithVideoTracksVideoSettings { internal static nint Value; }
         public static AVAssetReaderVideoCompositionOutput AssetReaderVideoCompositionOutputWithVideoTracksVideoSettings(Foundation.NSArray arg_videoTracks, Foundation.NSDictionary arg_videoSettings) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray, Foundation.NSDictionary, AVAssetReaderVideoCompositionOutput>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AssetReaderVideoCompositionOutputWithVideoTracksVideoSettings.Value, Native.Library, "assetReaderVideoCompositionOutputWithVideoTracks:videoSettings:"u8), arg_videoTracks, arg_videoSettings);
@@ -2522,12 +2437,6 @@ public static unsafe partial class AVFoundation
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAssetReaderOutputMetadataAdaptor"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVAssetReaderOutputMetadataAdaptor Init() =>
-            ((delegate* unmanaged<nint, nint, AVAssetReaderOutputMetadataAdaptor>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVAssetReaderOutputMetadataAdaptor New() =>
-            ((delegate* unmanaged<nint, nint, AVAssetReaderOutputMetadataAdaptor>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_AssetReaderOutputMetadataAdaptorWithAssetReaderTrackOutput { internal static nint Value; }
         public static AVAssetReaderOutputMetadataAdaptor AssetReaderOutputMetadataAdaptorWithAssetReaderTrackOutput(AVFoundation.AVAssetReaderTrackOutput arg_trackOutput) =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVAssetReaderTrackOutput, AVAssetReaderOutputMetadataAdaptor>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AssetReaderOutputMetadataAdaptorWithAssetReaderTrackOutput.Value, Native.Library, "assetReaderOutputMetadataAdaptorWithAssetReaderTrackOutput:"u8), arg_trackOutput);
@@ -2548,12 +2457,6 @@ public static unsafe partial class AVFoundation
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAssetReaderOutputCaptionAdaptor"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVAssetReaderOutputCaptionAdaptor Init() =>
-            ((delegate* unmanaged<nint, nint, AVAssetReaderOutputCaptionAdaptor>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVAssetReaderOutputCaptionAdaptor New() =>
-            ((delegate* unmanaged<nint, nint, AVAssetReaderOutputCaptionAdaptor>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_AssetReaderOutputCaptionAdaptorWithAssetReaderTrackOutput { internal static nint Value; }
         public static AVAssetReaderOutputCaptionAdaptor AssetReaderOutputCaptionAdaptorWithAssetReaderTrackOutput(AVFoundation.AVAssetReaderTrackOutput arg_trackOutput) =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVAssetReaderTrackOutput, AVAssetReaderOutputCaptionAdaptor>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AssetReaderOutputCaptionAdaptorWithAssetReaderTrackOutput.Value, Native.Library, "assetReaderOutputCaptionAdaptorWithAssetReaderTrackOutput:"u8), arg_trackOutput);
@@ -2606,12 +2509,6 @@ public static unsafe partial class AVFoundation
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSMutableCopyingProtocol AsNSMutableCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVCaption Init() =>
-            ((delegate* unmanaged<nint, nint, AVCaption>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVCaption New() =>
-            ((delegate* unmanaged<nint, nint, AVCaption>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_InitWithTextTimeRange { internal static nint Value; }
         public AVCaption InitWithTextTimeRange(Foundation.NSString arg_text, CoreMedia.CMTimeRange arg_timeRange) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, CoreMedia.CMTimeRange, AVCaption>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithTextTimeRange.Value, Native.Library, "initWithText:timeRange:"u8), arg_text, arg_timeRange);
@@ -2659,6 +2556,8 @@ public static unsafe partial class AVFoundation
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "AVAssetReaderCaptionValidationHandling"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_CaptionAdaptorDidVendCaptionSkippingUnsupportedSourceSyntaxElements { internal static nint Value; }
+        public bool CanInvoke_CaptionAdaptorDidVendCaptionSkippingUnsupportedSourceSyntaxElements() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_CaptionAdaptorDidVendCaptionSkippingUnsupportedSourceSyntaxElements.Value, Native.Library, "captionAdaptor:didVendCaption:skippingUnsupportedSourceSyntaxElements:"u8)));
         public void CaptionAdaptorDidVendCaptionSkippingUnsupportedSourceSyntaxElements(AVFoundation.AVAssetReaderOutputCaptionAdaptor arg_adaptor, AVFoundation.AVCaption arg_caption, Foundation.NSArray arg_syntaxElements) =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVAssetReaderOutputCaptionAdaptor, AVFoundation.AVCaption, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CaptionAdaptorDidVendCaptionSkippingUnsupportedSourceSyntaxElements.Value, Native.Library, "captionAdaptor:didVendCaption:skippingUnsupportedSourceSyntaxElements:"u8), arg_adaptor, arg_caption, arg_syntaxElements);
     }
@@ -2669,12 +2568,6 @@ public static unsafe partial class AVFoundation
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAssetReaderSampleReferenceOutput"u8);
         public AVFoundation.AVAssetReaderOutput AsAVAssetReaderOutput => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVAssetReaderSampleReferenceOutput Init() =>
-            ((delegate* unmanaged<nint, nint, AVAssetReaderSampleReferenceOutput>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVAssetReaderSampleReferenceOutput New() =>
-            ((delegate* unmanaged<nint, nint, AVAssetReaderSampleReferenceOutput>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_AssetReaderSampleReferenceOutputWithTrack { internal static nint Value; }
         public static AVAssetReaderSampleReferenceOutput AssetReaderSampleReferenceOutputWithTrack(AVFoundation.AVAssetTrack arg_track) =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVAssetTrack, AVAssetReaderSampleReferenceOutput>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AssetReaderSampleReferenceOutputWithTrack.Value, Native.Library, "assetReaderSampleReferenceOutputWithTrack:"u8), arg_track);
@@ -2692,12 +2585,6 @@ public static unsafe partial class AVFoundation
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAssetResourceLoadingRequest"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVAssetResourceLoadingRequest Init() =>
-            ((delegate* unmanaged<nint, nint, AVAssetResourceLoadingRequest>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVAssetResourceLoadingRequest New() =>
-            ((delegate* unmanaged<nint, nint, AVAssetResourceLoadingRequest>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_FinishLoading { internal static nint Value; }
         public void FinishLoading() =>
             ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FinishLoading.Value, Native.Library, "finishLoading"u8));
@@ -2751,12 +2638,6 @@ public static unsafe partial class AVFoundation
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAssetResourceLoadingContentInformationRequest"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVAssetResourceLoadingContentInformationRequest Init() =>
-            ((delegate* unmanaged<nint, nint, AVAssetResourceLoadingContentInformationRequest>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVAssetResourceLoadingContentInformationRequest New() =>
-            ((delegate* unmanaged<nint, nint, AVAssetResourceLoadingContentInformationRequest>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_ContentType { internal static nint Value; }
         public Foundation.NSString ContentType() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ContentType.Value, Native.Library, "contentType"u8));
@@ -2798,12 +2679,6 @@ public static unsafe partial class AVFoundation
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAssetResourceLoadingDataRequest"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVAssetResourceLoadingDataRequest Init() =>
-            ((delegate* unmanaged<nint, nint, AVAssetResourceLoadingDataRequest>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVAssetResourceLoadingDataRequest New() =>
-            ((delegate* unmanaged<nint, nint, AVAssetResourceLoadingDataRequest>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_RespondWithData { internal static nint Value; }
         public void RespondWithData(Foundation.NSData arg_data) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSData, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RespondWithData.Value, Native.Library, "respondWithData:"u8), arg_data);
@@ -2827,12 +2702,6 @@ public static unsafe partial class AVFoundation
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAssetResourceLoadingRequestor"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVAssetResourceLoadingRequestor Init() =>
-            ((delegate* unmanaged<nint, nint, AVAssetResourceLoadingRequestor>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVAssetResourceLoadingRequestor New() =>
-            ((delegate* unmanaged<nint, nint, AVAssetResourceLoadingRequestor>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_ProvidesExpiredSessionReports { internal static nint Value; }
         public bool ProvidesExpiredSessionReports() =>
             ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ProvidesExpiredSessionReports.Value, Native.Library, "providesExpiredSessionReports"u8));
@@ -2853,12 +2722,6 @@ public static unsafe partial class AVFoundation
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVSampleCursor"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVSampleCursor Init() =>
-            ((delegate* unmanaged<nint, nint, AVSampleCursor>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVSampleCursor New() =>
-            ((delegate* unmanaged<nint, nint, AVSampleCursor>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_StepInDecodeOrderByCount { internal static nint Value; }
         public long StepInDecodeOrderByCount(long arg_stepCount) =>
             ((delegate* unmanaged<nint, nint, long, long>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StepInDecodeOrderByCount.Value, Native.Library, "stepInDecodeOrderByCount:"u8), arg_stepCount);
@@ -2951,12 +2814,6 @@ public static unsafe partial class AVFoundation
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAssetSegmentReport"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVAssetSegmentReport Init() =>
-            ((delegate* unmanaged<nint, nint, AVAssetSegmentReport>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVAssetSegmentReport New() =>
-            ((delegate* unmanaged<nint, nint, AVAssetSegmentReport>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_SegmentType { internal static nint Value; }
         public AVFoundation.AVAssetSegmentType SegmentType() =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVAssetSegmentType>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SegmentType.Value, Native.Library, "segmentType"u8));
@@ -2971,12 +2828,6 @@ public static unsafe partial class AVFoundation
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAssetSegmentTrackReport"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVAssetSegmentTrackReport Init() =>
-            ((delegate* unmanaged<nint, nint, AVAssetSegmentTrackReport>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVAssetSegmentTrackReport New() =>
-            ((delegate* unmanaged<nint, nint, AVAssetSegmentTrackReport>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_TrackID { internal static nint Value; }
         public int TrackID() =>
             ((delegate* unmanaged<nint, nint, int>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TrackID.Value, Native.Library, "trackID"u8));
@@ -3000,12 +2851,6 @@ public static unsafe partial class AVFoundation
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAssetSegmentReportSampleInformation"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVAssetSegmentReportSampleInformation Init() =>
-            ((delegate* unmanaged<nint, nint, AVAssetSegmentReportSampleInformation>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVAssetSegmentReportSampleInformation New() =>
-            ((delegate* unmanaged<nint, nint, AVAssetSegmentReportSampleInformation>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_PresentationTimeStamp { internal static nint Value; }
         public CoreMedia.CMTime PresentationTimeStamp() =>
             ((delegate* unmanaged<nint, nint, CoreMedia.CMTime>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PresentationTimeStamp.Value, Native.Library, "presentationTimeStamp"u8));
@@ -3026,12 +2871,6 @@ public static unsafe partial class AVFoundation
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAssetWriter"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVAssetWriter Init() =>
-            ((delegate* unmanaged<nint, nint, AVAssetWriter>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVAssetWriter New() =>
-            ((delegate* unmanaged<nint, nint, AVAssetWriter>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_AssetWriterWithURLFileTypeError { internal static nint Value; }
         public static AVAssetWriter AssetWriterWithURLFileTypeError(Foundation.NSURL arg_outputURL, Foundation.NSString arg_outputFileType, Foundation.NSError* arg_outError) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSURL, Foundation.NSString, Foundation.NSError*, AVAssetWriter>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AssetWriterWithURLFileTypeError.Value, Native.Library, "assetWriterWithURL:fileType:error:"u8), arg_outputURL, arg_outputFileType, arg_outError);
@@ -3184,12 +3023,6 @@ public static unsafe partial class AVFoundation
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAssetWriterInput"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVAssetWriterInput Init() =>
-            ((delegate* unmanaged<nint, nint, AVAssetWriterInput>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVAssetWriterInput New() =>
-            ((delegate* unmanaged<nint, nint, AVAssetWriterInput>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_AssetWriterInputWithMediaTypeOutputSettings { internal static nint Value; }
         public static AVAssetWriterInput AssetWriterInputWithMediaTypeOutputSettings(Foundation.NSString arg_mediaType, Foundation.NSDictionary arg_outputSettings) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSDictionary, AVAssetWriterInput>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AssetWriterInputWithMediaTypeOutputSettings.Value, Native.Library, "assetWriterInputWithMediaType:outputSettings:"u8), arg_mediaType, arg_outputSettings);
@@ -3333,12 +3166,6 @@ public static unsafe partial class AVFoundation
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAssetWriterInputGroup"u8);
         public AVFoundation.AVMediaSelectionGroup AsAVMediaSelectionGroup => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVAssetWriterInputGroup Init() =>
-            ((delegate* unmanaged<nint, nint, AVAssetWriterInputGroup>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVAssetWriterInputGroup New() =>
-            ((delegate* unmanaged<nint, nint, AVAssetWriterInputGroup>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_AssetWriterInputGroupWithInputsDefaultInput { internal static nint Value; }
         public static AVAssetWriterInputGroup AssetWriterInputGroupWithInputsDefaultInput(Foundation.NSArray arg_inputs, AVFoundation.AVAssetWriterInput arg_defaultInput) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray, AVFoundation.AVAssetWriterInput, AVAssetWriterInputGroup>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AssetWriterInputGroupWithInputsDefaultInput.Value, Native.Library, "assetWriterInputGroupWithInputs:defaultInput:"u8), arg_inputs, arg_defaultInput);
@@ -3359,9 +3186,13 @@ public static unsafe partial class AVFoundation
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "AVAssetWriterDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_AssetWriterDidOutputSegmentDataSegmentTypeSegmentReport { internal static nint Value; }
+        public bool CanInvoke_AssetWriterDidOutputSegmentDataSegmentTypeSegmentReport() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_AssetWriterDidOutputSegmentDataSegmentTypeSegmentReport.Value, Native.Library, "assetWriter:didOutputSegmentData:segmentType:segmentReport:"u8)));
         public void AssetWriterDidOutputSegmentDataSegmentTypeSegmentReport(AVFoundation.AVAssetWriter arg_writer, Foundation.NSData arg_segmentData, AVFoundation.AVAssetSegmentType arg_segmentType, AVFoundation.AVAssetSegmentReport arg_segmentReport) =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVAssetWriter, Foundation.NSData, AVFoundation.AVAssetSegmentType, AVFoundation.AVAssetSegmentReport, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AssetWriterDidOutputSegmentDataSegmentTypeSegmentReport.Value, Native.Library, "assetWriter:didOutputSegmentData:segmentType:segmentReport:"u8), arg_writer, arg_segmentData, arg_segmentType, arg_segmentReport);
         private static class Cache_AssetWriterDidOutputSegmentDataSegmentType { internal static nint Value; }
+        public bool CanInvoke_AssetWriterDidOutputSegmentDataSegmentType() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_AssetWriterDidOutputSegmentDataSegmentType.Value, Native.Library, "assetWriter:didOutputSegmentData:segmentType:"u8)));
         public void AssetWriterDidOutputSegmentDataSegmentType(AVFoundation.AVAssetWriter arg_writer, Foundation.NSData arg_segmentData, AVFoundation.AVAssetSegmentType arg_segmentType) =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVAssetWriter, Foundation.NSData, AVFoundation.AVAssetSegmentType, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AssetWriterDidOutputSegmentDataSegmentType.Value, Native.Library, "assetWriter:didOutputSegmentData:segmentType:"u8), arg_writer, arg_segmentData, arg_segmentType);
     }
@@ -3372,12 +3203,6 @@ public static unsafe partial class AVFoundation
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAssetWriterInputPassDescription"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVAssetWriterInputPassDescription Init() =>
-            ((delegate* unmanaged<nint, nint, AVAssetWriterInputPassDescription>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVAssetWriterInputPassDescription New() =>
-            ((delegate* unmanaged<nint, nint, AVAssetWriterInputPassDescription>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_SourceTimeRanges { internal static nint Value; }
         public Foundation.NSArray SourceTimeRanges() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SourceTimeRanges.Value, Native.Library, "sourceTimeRanges"u8));
@@ -3389,12 +3214,6 @@ public static unsafe partial class AVFoundation
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAssetWriterInputPixelBufferAdaptor"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVAssetWriterInputPixelBufferAdaptor Init() =>
-            ((delegate* unmanaged<nint, nint, AVAssetWriterInputPixelBufferAdaptor>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVAssetWriterInputPixelBufferAdaptor New() =>
-            ((delegate* unmanaged<nint, nint, AVAssetWriterInputPixelBufferAdaptor>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_AssetWriterInputPixelBufferAdaptorWithAssetWriterInputSourcePixelBufferAttributes { internal static nint Value; }
         public static AVAssetWriterInputPixelBufferAdaptor AssetWriterInputPixelBufferAdaptorWithAssetWriterInputSourcePixelBufferAttributes(AVFoundation.AVAssetWriterInput arg_input, Foundation.NSDictionary arg_sourcePixelBufferAttributes) =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVAssetWriterInput, Foundation.NSDictionary, AVAssetWriterInputPixelBufferAdaptor>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AssetWriterInputPixelBufferAdaptorWithAssetWriterInputSourcePixelBufferAttributes.Value, Native.Library, "assetWriterInputPixelBufferAdaptorWithAssetWriterInput:sourcePixelBufferAttributes:"u8), arg_input, arg_sourcePixelBufferAttributes);
@@ -3421,12 +3240,6 @@ public static unsafe partial class AVFoundation
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAssetWriterInputTaggedPixelBufferGroupAdaptor"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVAssetWriterInputTaggedPixelBufferGroupAdaptor Init() =>
-            ((delegate* unmanaged<nint, nint, AVAssetWriterInputTaggedPixelBufferGroupAdaptor>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVAssetWriterInputTaggedPixelBufferGroupAdaptor New() =>
-            ((delegate* unmanaged<nint, nint, AVAssetWriterInputTaggedPixelBufferGroupAdaptor>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_AssetWriterInputTaggedPixelBufferGroupAdaptorWithAssetWriterInputSourcePixelBufferAttributes { internal static nint Value; }
         public static AVAssetWriterInputTaggedPixelBufferGroupAdaptor AssetWriterInputTaggedPixelBufferGroupAdaptorWithAssetWriterInputSourcePixelBufferAttributes(AVFoundation.AVAssetWriterInput arg_input, Foundation.NSDictionary arg_sourcePixelBufferAttributes) =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVAssetWriterInput, Foundation.NSDictionary, AVAssetWriterInputTaggedPixelBufferGroupAdaptor>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AssetWriterInputTaggedPixelBufferGroupAdaptorWithAssetWriterInputSourcePixelBufferAttributes.Value, Native.Library, "assetWriterInputTaggedPixelBufferGroupAdaptorWithAssetWriterInput:sourcePixelBufferAttributes:"u8), arg_input, arg_sourcePixelBufferAttributes);
@@ -3453,12 +3266,6 @@ public static unsafe partial class AVFoundation
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAssetWriterInputMetadataAdaptor"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVAssetWriterInputMetadataAdaptor Init() =>
-            ((delegate* unmanaged<nint, nint, AVAssetWriterInputMetadataAdaptor>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVAssetWriterInputMetadataAdaptor New() =>
-            ((delegate* unmanaged<nint, nint, AVAssetWriterInputMetadataAdaptor>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_AssetWriterInputMetadataAdaptorWithAssetWriterInput { internal static nint Value; }
         public static AVAssetWriterInputMetadataAdaptor AssetWriterInputMetadataAdaptorWithAssetWriterInput(AVFoundation.AVAssetWriterInput arg_input) =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVAssetWriterInput, AVAssetWriterInputMetadataAdaptor>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AssetWriterInputMetadataAdaptorWithAssetWriterInput.Value, Native.Library, "assetWriterInputMetadataAdaptorWithAssetWriterInput:"u8), arg_input);
@@ -3479,12 +3286,6 @@ public static unsafe partial class AVFoundation
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAssetWriterInputCaptionAdaptor"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVAssetWriterInputCaptionAdaptor Init() =>
-            ((delegate* unmanaged<nint, nint, AVAssetWriterInputCaptionAdaptor>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVAssetWriterInputCaptionAdaptor New() =>
-            ((delegate* unmanaged<nint, nint, AVAssetWriterInputCaptionAdaptor>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_AssetWriterInputCaptionAdaptorWithAssetWriterInput { internal static nint Value; }
         public static AVAssetWriterInputCaptionAdaptor AssetWriterInputCaptionAdaptorWithAssetWriterInput(AVFoundation.AVAssetWriterInput arg_input) =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVAssetWriterInput, AVAssetWriterInputCaptionAdaptor>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AssetWriterInputCaptionAdaptorWithAssetWriterInput.Value, Native.Library, "assetWriterInputCaptionAdaptorWithAssetWriterInput:"u8), arg_input);
@@ -3508,12 +3309,6 @@ public static unsafe partial class AVFoundation
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAssetPlaybackAssistant"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVAssetPlaybackAssistant Init() =>
-            ((delegate* unmanaged<nint, nint, AVAssetPlaybackAssistant>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVAssetPlaybackAssistant New() =>
-            ((delegate* unmanaged<nint, nint, AVAssetPlaybackAssistant>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_AssetPlaybackAssistantWithAsset { internal static nint Value; }
         public static AVAssetPlaybackAssistant AssetPlaybackAssistantWithAsset(AVFoundation.AVAsset arg_asset) =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVAsset, AVAssetPlaybackAssistant>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AssetPlaybackAssistantWithAsset.Value, Native.Library, "assetPlaybackAssistantWithAsset:"u8), arg_asset);
@@ -3610,12 +3405,6 @@ public static unsafe partial class AVFoundation
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVMetricEvent"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVMetricEvent Init() =>
-            ((delegate* unmanaged<nint, nint, AVMetricEvent>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVMetricEvent New() =>
-            ((delegate* unmanaged<nint, nint, AVMetricEvent>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_Date { internal static nint Value; }
         public Foundation.NSDate Date() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Date.Value, Native.Library, "date"u8));
@@ -3633,12 +3422,6 @@ public static unsafe partial class AVFoundation
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVMetricEventStream"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVMetricEventStream Init() =>
-            ((delegate* unmanaged<nint, nint, AVMetricEventStream>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVMetricEventStream New() =>
-            ((delegate* unmanaged<nint, nint, AVMetricEventStream>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_EventStream { internal static nint Value; }
         public static AVMetricEventStream EventStream() =>
             ((delegate* unmanaged<nint, nint, AVMetricEventStream>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_EventStream.Value, Native.Library, "eventStream"u8));
@@ -3665,12 +3448,6 @@ public static unsafe partial class AVFoundation
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVMetricErrorEvent"u8);
         public AVFoundation.AVMetricEvent AsAVMetricEvent => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVMetricErrorEvent Init() =>
-            ((delegate* unmanaged<nint, nint, AVMetricErrorEvent>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVMetricErrorEvent New() =>
-            ((delegate* unmanaged<nint, nint, AVMetricErrorEvent>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_DidRecover { internal static nint Value; }
         public bool DidRecover() =>
             ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DidRecover.Value, Native.Library, "didRecover"u8));
@@ -3685,12 +3462,6 @@ public static unsafe partial class AVFoundation
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVMetricMediaResourceRequestEvent"u8);
         public AVFoundation.AVMetricEvent AsAVMetricEvent => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVMetricMediaResourceRequestEvent Init() =>
-            ((delegate* unmanaged<nint, nint, AVMetricMediaResourceRequestEvent>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVMetricMediaResourceRequestEvent New() =>
-            ((delegate* unmanaged<nint, nint, AVMetricMediaResourceRequestEvent>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_Url { internal static nint Value; }
         public Foundation.NSURL Url() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSURL>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Url.Value, Native.Library, "url"u8));
@@ -3729,12 +3500,6 @@ public static unsafe partial class AVFoundation
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVMetricHLSPlaylistRequestEvent"u8);
         public AVFoundation.AVMetricEvent AsAVMetricEvent => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVMetricHLSPlaylistRequestEvent Init() =>
-            ((delegate* unmanaged<nint, nint, AVMetricHLSPlaylistRequestEvent>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVMetricHLSPlaylistRequestEvent New() =>
-            ((delegate* unmanaged<nint, nint, AVMetricHLSPlaylistRequestEvent>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_Url { internal static nint Value; }
         public Foundation.NSURL Url() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSURL>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Url.Value, Native.Library, "url"u8));
@@ -3755,12 +3520,6 @@ public static unsafe partial class AVFoundation
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVMetricHLSMediaSegmentRequestEvent"u8);
         public AVFoundation.AVMetricEvent AsAVMetricEvent => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVMetricHLSMediaSegmentRequestEvent Init() =>
-            ((delegate* unmanaged<nint, nint, AVMetricHLSMediaSegmentRequestEvent>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVMetricHLSMediaSegmentRequestEvent New() =>
-            ((delegate* unmanaged<nint, nint, AVMetricHLSMediaSegmentRequestEvent>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_Url { internal static nint Value; }
         public Foundation.NSURL Url() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSURL>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Url.Value, Native.Library, "url"u8));
@@ -3790,12 +3549,6 @@ public static unsafe partial class AVFoundation
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVMetricContentKeyRequestEvent"u8);
         public AVFoundation.AVMetricEvent AsAVMetricEvent => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVMetricContentKeyRequestEvent Init() =>
-            ((delegate* unmanaged<nint, nint, AVMetricContentKeyRequestEvent>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVMetricContentKeyRequestEvent New() =>
-            ((delegate* unmanaged<nint, nint, AVMetricContentKeyRequestEvent>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_ContentKeySpecifier { internal static nint Value; }
         public AVFoundation.AVContentKeySpecifier ContentKeySpecifier() =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVContentKeySpecifier>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ContentKeySpecifier.Value, Native.Library, "contentKeySpecifier"u8));
@@ -3816,12 +3569,6 @@ public static unsafe partial class AVFoundation
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVMetricPlayerItemLikelyToKeepUpEvent"u8);
         public AVFoundation.AVMetricEvent AsAVMetricEvent => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVMetricPlayerItemLikelyToKeepUpEvent Init() =>
-            ((delegate* unmanaged<nint, nint, AVMetricPlayerItemLikelyToKeepUpEvent>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVMetricPlayerItemLikelyToKeepUpEvent New() =>
-            ((delegate* unmanaged<nint, nint, AVMetricPlayerItemLikelyToKeepUpEvent>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_Variant { internal static nint Value; }
         public AVFoundation.AVAssetVariant Variant() =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVAssetVariant>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Variant.Value, Native.Library, "variant"u8));
@@ -3839,12 +3586,6 @@ public static unsafe partial class AVFoundation
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVMetricPlayerItemInitialLikelyToKeepUpEvent"u8);
         public AVFoundation.AVMetricPlayerItemLikelyToKeepUpEvent AsAVMetricPlayerItemLikelyToKeepUpEvent => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVMetricPlayerItemInitialLikelyToKeepUpEvent Init() =>
-            ((delegate* unmanaged<nint, nint, AVMetricPlayerItemInitialLikelyToKeepUpEvent>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVMetricPlayerItemInitialLikelyToKeepUpEvent New() =>
-            ((delegate* unmanaged<nint, nint, AVMetricPlayerItemInitialLikelyToKeepUpEvent>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_PlaylistRequestEvents { internal static nint Value; }
         public Foundation.NSArray PlaylistRequestEvents() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PlaylistRequestEvents.Value, Native.Library, "playlistRequestEvents"u8));
@@ -3862,12 +3603,6 @@ public static unsafe partial class AVFoundation
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVMetricPlayerItemRateChangeEvent"u8);
         public AVFoundation.AVMetricEvent AsAVMetricEvent => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVMetricPlayerItemRateChangeEvent Init() =>
-            ((delegate* unmanaged<nint, nint, AVMetricPlayerItemRateChangeEvent>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVMetricPlayerItemRateChangeEvent New() =>
-            ((delegate* unmanaged<nint, nint, AVMetricPlayerItemRateChangeEvent>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_Rate { internal static nint Value; }
         public double Rate() =>
             ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Rate.Value, Native.Library, "rate"u8));
@@ -3885,12 +3620,6 @@ public static unsafe partial class AVFoundation
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVMetricPlayerItemStallEvent"u8);
         public AVFoundation.AVMetricPlayerItemRateChangeEvent AsAVMetricPlayerItemRateChangeEvent => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVMetricPlayerItemStallEvent Init() =>
-            ((delegate* unmanaged<nint, nint, AVMetricPlayerItemStallEvent>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVMetricPlayerItemStallEvent New() =>
-            ((delegate* unmanaged<nint, nint, AVMetricPlayerItemStallEvent>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
     }
     public readonly partial struct AVMetricPlayerItemSeekEvent(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -3899,12 +3628,6 @@ public static unsafe partial class AVFoundation
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVMetricPlayerItemSeekEvent"u8);
         public AVFoundation.AVMetricPlayerItemRateChangeEvent AsAVMetricPlayerItemRateChangeEvent => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVMetricPlayerItemSeekEvent Init() =>
-            ((delegate* unmanaged<nint, nint, AVMetricPlayerItemSeekEvent>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVMetricPlayerItemSeekEvent New() =>
-            ((delegate* unmanaged<nint, nint, AVMetricPlayerItemSeekEvent>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
     }
     public readonly partial struct AVMetricPlayerItemSeekDidCompleteEvent(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -3913,12 +3636,6 @@ public static unsafe partial class AVFoundation
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVMetricPlayerItemSeekDidCompleteEvent"u8);
         public AVFoundation.AVMetricPlayerItemRateChangeEvent AsAVMetricPlayerItemRateChangeEvent => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVMetricPlayerItemSeekDidCompleteEvent Init() =>
-            ((delegate* unmanaged<nint, nint, AVMetricPlayerItemSeekDidCompleteEvent>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVMetricPlayerItemSeekDidCompleteEvent New() =>
-            ((delegate* unmanaged<nint, nint, AVMetricPlayerItemSeekDidCompleteEvent>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_DidSeekInBuffer { internal static nint Value; }
         public bool DidSeekInBuffer() =>
             ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DidSeekInBuffer.Value, Native.Library, "didSeekInBuffer"u8));
@@ -3931,12 +3648,6 @@ public static unsafe partial class AVFoundation
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVMetricMediaRendition"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVMetricMediaRendition Init() =>
-            ((delegate* unmanaged<nint, nint, AVMetricMediaRendition>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVMetricMediaRendition New() =>
-            ((delegate* unmanaged<nint, nint, AVMetricMediaRendition>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_StableID { internal static nint Value; }
         public Foundation.NSString StableID() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StableID.Value, Native.Library, "stableID"u8));
@@ -3951,12 +3662,6 @@ public static unsafe partial class AVFoundation
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVMetricPlayerItemVariantSwitchEvent"u8);
         public AVFoundation.AVMetricEvent AsAVMetricEvent => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVMetricPlayerItemVariantSwitchEvent Init() =>
-            ((delegate* unmanaged<nint, nint, AVMetricPlayerItemVariantSwitchEvent>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVMetricPlayerItemVariantSwitchEvent New() =>
-            ((delegate* unmanaged<nint, nint, AVMetricPlayerItemVariantSwitchEvent>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_FromVariant { internal static nint Value; }
         public AVFoundation.AVAssetVariant FromVariant() =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVAssetVariant>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FromVariant.Value, Native.Library, "fromVariant"u8));
@@ -3986,12 +3691,6 @@ public static unsafe partial class AVFoundation
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVMetricPlayerItemVariantSwitchStartEvent"u8);
         public AVFoundation.AVMetricEvent AsAVMetricEvent => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVMetricPlayerItemVariantSwitchStartEvent Init() =>
-            ((delegate* unmanaged<nint, nint, AVMetricPlayerItemVariantSwitchStartEvent>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVMetricPlayerItemVariantSwitchStartEvent New() =>
-            ((delegate* unmanaged<nint, nint, AVMetricPlayerItemVariantSwitchStartEvent>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_FromVariant { internal static nint Value; }
         public AVFoundation.AVAssetVariant FromVariant() =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVAssetVariant>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FromVariant.Value, Native.Library, "fromVariant"u8));
@@ -4018,12 +3717,6 @@ public static unsafe partial class AVFoundation
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVMetricPlayerItemPlaybackSummaryEvent"u8);
         public AVFoundation.AVMetricEvent AsAVMetricEvent => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVMetricPlayerItemPlaybackSummaryEvent Init() =>
-            ((delegate* unmanaged<nint, nint, AVMetricPlayerItemPlaybackSummaryEvent>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVMetricPlayerItemPlaybackSummaryEvent New() =>
-            ((delegate* unmanaged<nint, nint, AVMetricPlayerItemPlaybackSummaryEvent>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_ErrorEvent { internal static nint Value; }
         public AVFoundation.AVMetricErrorEvent ErrorEvent() =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVMetricErrorEvent>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ErrorEvent.Value, Native.Library, "errorEvent"u8));
@@ -4062,12 +3755,6 @@ public static unsafe partial class AVFoundation
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVMetricDownloadSummaryEvent"u8);
         public AVFoundation.AVMetricEvent AsAVMetricEvent => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVMetricDownloadSummaryEvent Init() =>
-            ((delegate* unmanaged<nint, nint, AVMetricDownloadSummaryEvent>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVMetricDownloadSummaryEvent New() =>
-            ((delegate* unmanaged<nint, nint, AVMetricDownloadSummaryEvent>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_ErrorEvent { internal static nint Value; }
         public AVFoundation.AVMetricErrorEvent ErrorEvent() =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVMetricErrorEvent>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ErrorEvent.Value, Native.Library, "errorEvent"u8));
@@ -4117,33 +3804,15 @@ public static unsafe partial class AVFoundation
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAssetDownloadTask"u8);
         public Foundation.NSURLSessionTask AsNSURLSessionTask => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVAssetDownloadTask Init() =>
-            ((delegate* unmanaged<nint, nint, AVAssetDownloadTask>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVAssetDownloadTask New() =>
-            ((delegate* unmanaged<nint, nint, AVAssetDownloadTask>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_URLAsset { internal static nint Value; }
         public AVFoundation.AVURLAsset URLAsset() =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVURLAsset>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_URLAsset.Value, Native.Library, "URLAsset"u8));
-        private static class Cache_DestinationURL { internal static nint Value; }
-        public Foundation.NSURL DestinationURL() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DestinationURL.Value, Native.Library, "destinationURL"u8));
         private static class Cache_Options { internal static nint Value; }
         public Foundation.NSDictionary Options() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Options.Value, Native.Library, "options"u8));
         private static class Cache_LoadedTimeRanges { internal static nint Value; }
         public Foundation.NSArray LoadedTimeRanges() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LoadedTimeRanges.Value, Native.Library, "loadedTimeRanges"u8));
-        private static class Cache_OriginalRequest { internal static nint Value; }
-        public Foundation.NSURLRequest OriginalRequest() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURLRequest>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_OriginalRequest.Value, Native.Library, "originalRequest"u8));
-        private static class Cache_CurrentRequest { internal static nint Value; }
-        public Foundation.NSURLRequest CurrentRequest() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURLRequest>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CurrentRequest.Value, Native.Library, "currentRequest"u8));
-        private static class Cache_Response { internal static nint Value; }
-        public Foundation.NSURLResponse Response() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURLResponse>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Response.Value, Native.Library, "response"u8));
     }
     public readonly partial struct AVAssetDownloadConfiguration(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -4152,12 +3821,6 @@ public static unsafe partial class AVFoundation
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAssetDownloadConfiguration"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVAssetDownloadConfiguration Init() =>
-            ((delegate* unmanaged<nint, nint, AVAssetDownloadConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVAssetDownloadConfiguration New() =>
-            ((delegate* unmanaged<nint, nint, AVAssetDownloadConfiguration>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_DownloadConfigurationWithAssetTitle { internal static nint Value; }
         public static AVAssetDownloadConfiguration DownloadConfigurationWithAssetTitle(AVFoundation.AVURLAsset arg_asset, Foundation.NSString arg_title) =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVURLAsset, Foundation.NSString, AVAssetDownloadConfiguration>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DownloadConfigurationWithAssetTitle.Value, Native.Library, "downloadConfigurationWithAsset:title:"u8), arg_asset, arg_title);
@@ -4220,24 +3883,9 @@ public static unsafe partial class AVFoundation
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAggregateAssetDownloadTask"u8);
         public Foundation.NSURLSessionTask AsNSURLSessionTask => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVAggregateAssetDownloadTask Init() =>
-            ((delegate* unmanaged<nint, nint, AVAggregateAssetDownloadTask>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVAggregateAssetDownloadTask New() =>
-            ((delegate* unmanaged<nint, nint, AVAggregateAssetDownloadTask>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_URLAsset { internal static nint Value; }
         public AVFoundation.AVURLAsset URLAsset() =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVURLAsset>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_URLAsset.Value, Native.Library, "URLAsset"u8));
-        private static class Cache_OriginalRequest { internal static nint Value; }
-        public Foundation.NSURLRequest OriginalRequest() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURLRequest>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_OriginalRequest.Value, Native.Library, "originalRequest"u8));
-        private static class Cache_CurrentRequest { internal static nint Value; }
-        public Foundation.NSURLRequest CurrentRequest() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURLRequest>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CurrentRequest.Value, Native.Library, "currentRequest"u8));
-        private static class Cache_Response { internal static nint Value; }
-        public Foundation.NSURLResponse Response() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURLResponse>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Response.Value, Native.Library, "response"u8));
     }
     public readonly partial struct AVAssetDownloadDelegateProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -4246,30 +3894,48 @@ public static unsafe partial class AVFoundation
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "AVAssetDownloadDelegate"u8);
         public Foundation.NSURLSessionTaskDelegateProtocol AsNSURLSessionTaskDelegateProtocol => new(Handle);
         private static class Cache_URLSessionAssetDownloadTaskDidFinishDownloadingToURL { internal static nint Value; }
+        public bool CanInvoke_URLSessionAssetDownloadTaskDidFinishDownloadingToURL() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_URLSessionAssetDownloadTaskDidFinishDownloadingToURL.Value, Native.Library, "URLSession:assetDownloadTask:didFinishDownloadingToURL:"u8)));
         public void URLSessionAssetDownloadTaskDidFinishDownloadingToURL(Foundation.NSURLSession arg_session, AVFoundation.AVAssetDownloadTask arg_assetDownloadTask, Foundation.NSURL arg_location) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSURLSession, AVFoundation.AVAssetDownloadTask, Foundation.NSURL, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_URLSessionAssetDownloadTaskDidFinishDownloadingToURL.Value, Native.Library, "URLSession:assetDownloadTask:didFinishDownloadingToURL:"u8), arg_session, arg_assetDownloadTask, arg_location);
         private static class Cache_URLSessionAssetDownloadTaskDidLoadTimeRangeTotalTimeRangesLoadedTimeRangeExpectedToLoad { internal static nint Value; }
+        public bool CanInvoke_URLSessionAssetDownloadTaskDidLoadTimeRangeTotalTimeRangesLoadedTimeRangeExpectedToLoad() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_URLSessionAssetDownloadTaskDidLoadTimeRangeTotalTimeRangesLoadedTimeRangeExpectedToLoad.Value, Native.Library, "URLSession:assetDownloadTask:didLoadTimeRange:totalTimeRangesLoaded:timeRangeExpectedToLoad:"u8)));
         public void URLSessionAssetDownloadTaskDidLoadTimeRangeTotalTimeRangesLoadedTimeRangeExpectedToLoad(Foundation.NSURLSession arg_session, AVFoundation.AVAssetDownloadTask arg_assetDownloadTask, CoreMedia.CMTimeRange arg_timeRange, Foundation.NSArray arg_loadedTimeRanges, CoreMedia.CMTimeRange arg_timeRangeExpectedToLoad) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSURLSession, AVFoundation.AVAssetDownloadTask, CoreMedia.CMTimeRange, Foundation.NSArray, CoreMedia.CMTimeRange, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_URLSessionAssetDownloadTaskDidLoadTimeRangeTotalTimeRangesLoadedTimeRangeExpectedToLoad.Value, Native.Library, "URLSession:assetDownloadTask:didLoadTimeRange:totalTimeRangesLoaded:timeRangeExpectedToLoad:"u8), arg_session, arg_assetDownloadTask, arg_timeRange, arg_loadedTimeRanges, arg_timeRangeExpectedToLoad);
         private static class Cache_URLSessionAssetDownloadTaskDidResolveMediaSelection { internal static nint Value; }
+        public bool CanInvoke_URLSessionAssetDownloadTaskDidResolveMediaSelection() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_URLSessionAssetDownloadTaskDidResolveMediaSelection.Value, Native.Library, "URLSession:assetDownloadTask:didResolveMediaSelection:"u8)));
         public void URLSessionAssetDownloadTaskDidResolveMediaSelection(Foundation.NSURLSession arg_session, AVFoundation.AVAssetDownloadTask arg_assetDownloadTask, AVFoundation.AVMediaSelection arg_resolvedMediaSelection) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSURLSession, AVFoundation.AVAssetDownloadTask, AVFoundation.AVMediaSelection, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_URLSessionAssetDownloadTaskDidResolveMediaSelection.Value, Native.Library, "URLSession:assetDownloadTask:didResolveMediaSelection:"u8), arg_session, arg_assetDownloadTask, arg_resolvedMediaSelection);
         private static class Cache_URLSessionAssetDownloadTaskWillDownloadToURL { internal static nint Value; }
+        public bool CanInvoke_URLSessionAssetDownloadTaskWillDownloadToURL() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_URLSessionAssetDownloadTaskWillDownloadToURL.Value, Native.Library, "URLSession:assetDownloadTask:willDownloadToURL:"u8)));
         public void URLSessionAssetDownloadTaskWillDownloadToURL(Foundation.NSURLSession arg_session, AVFoundation.AVAssetDownloadTask arg_assetDownloadTask, Foundation.NSURL arg_location) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSURLSession, AVFoundation.AVAssetDownloadTask, Foundation.NSURL, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_URLSessionAssetDownloadTaskWillDownloadToURL.Value, Native.Library, "URLSession:assetDownloadTask:willDownloadToURL:"u8), arg_session, arg_assetDownloadTask, arg_location);
         private static class Cache_URLSessionAggregateAssetDownloadTaskWillDownloadToURL { internal static nint Value; }
+        public bool CanInvoke_URLSessionAggregateAssetDownloadTaskWillDownloadToURL() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_URLSessionAggregateAssetDownloadTaskWillDownloadToURL.Value, Native.Library, "URLSession:aggregateAssetDownloadTask:willDownloadToURL:"u8)));
         public void URLSessionAggregateAssetDownloadTaskWillDownloadToURL(Foundation.NSURLSession arg_session, AVFoundation.AVAggregateAssetDownloadTask arg_aggregateAssetDownloadTask, Foundation.NSURL arg_location) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSURLSession, AVFoundation.AVAggregateAssetDownloadTask, Foundation.NSURL, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_URLSessionAggregateAssetDownloadTaskWillDownloadToURL.Value, Native.Library, "URLSession:aggregateAssetDownloadTask:willDownloadToURL:"u8), arg_session, arg_aggregateAssetDownloadTask, arg_location);
         private static class Cache_URLSessionAggregateAssetDownloadTaskDidCompleteForMediaSelection { internal static nint Value; }
+        public bool CanInvoke_URLSessionAggregateAssetDownloadTaskDidCompleteForMediaSelection() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_URLSessionAggregateAssetDownloadTaskDidCompleteForMediaSelection.Value, Native.Library, "URLSession:aggregateAssetDownloadTask:didCompleteForMediaSelection:"u8)));
         public void URLSessionAggregateAssetDownloadTaskDidCompleteForMediaSelection(Foundation.NSURLSession arg_session, AVFoundation.AVAggregateAssetDownloadTask arg_aggregateAssetDownloadTask, AVFoundation.AVMediaSelection arg_mediaSelection) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSURLSession, AVFoundation.AVAggregateAssetDownloadTask, AVFoundation.AVMediaSelection, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_URLSessionAggregateAssetDownloadTaskDidCompleteForMediaSelection.Value, Native.Library, "URLSession:aggregateAssetDownloadTask:didCompleteForMediaSelection:"u8), arg_session, arg_aggregateAssetDownloadTask, arg_mediaSelection);
         private static class Cache_URLSessionAggregateAssetDownloadTaskDidLoadTimeRangeTotalTimeRangesLoadedTimeRangeExpectedToLoadForMediaSelection { internal static nint Value; }
+        public bool CanInvoke_URLSessionAggregateAssetDownloadTaskDidLoadTimeRangeTotalTimeRangesLoadedTimeRangeExpectedToLoadForMediaSelection() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_URLSessionAggregateAssetDownloadTaskDidLoadTimeRangeTotalTimeRangesLoadedTimeRangeExpectedToLoadForMediaSelection.Value, Native.Library, "URLSession:aggregateAssetDownloadTask:didLoadTimeRange:totalTimeRangesLoaded:timeRangeExpectedToLoad:forMediaSelection:"u8)));
         public void URLSessionAggregateAssetDownloadTaskDidLoadTimeRangeTotalTimeRangesLoadedTimeRangeExpectedToLoadForMediaSelection(Foundation.NSURLSession arg_session, AVFoundation.AVAggregateAssetDownloadTask arg_aggregateAssetDownloadTask, CoreMedia.CMTimeRange arg_timeRange, Foundation.NSArray arg_loadedTimeRanges, CoreMedia.CMTimeRange arg_timeRangeExpectedToLoad, AVFoundation.AVMediaSelection arg_mediaSelection) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSURLSession, AVFoundation.AVAggregateAssetDownloadTask, CoreMedia.CMTimeRange, Foundation.NSArray, CoreMedia.CMTimeRange, AVFoundation.AVMediaSelection, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_URLSessionAggregateAssetDownloadTaskDidLoadTimeRangeTotalTimeRangesLoadedTimeRangeExpectedToLoadForMediaSelection.Value, Native.Library, "URLSession:aggregateAssetDownloadTask:didLoadTimeRange:totalTimeRangesLoaded:timeRangeExpectedToLoad:forMediaSelection:"u8), arg_session, arg_aggregateAssetDownloadTask, arg_timeRange, arg_loadedTimeRanges, arg_timeRangeExpectedToLoad, arg_mediaSelection);
         private static class Cache_URLSessionAssetDownloadTaskWillDownloadVariants { internal static nint Value; }
+        public bool CanInvoke_URLSessionAssetDownloadTaskWillDownloadVariants() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_URLSessionAssetDownloadTaskWillDownloadVariants.Value, Native.Library, "URLSession:assetDownloadTask:willDownloadVariants:"u8)));
         public void URLSessionAssetDownloadTaskWillDownloadVariants(Foundation.NSURLSession arg_session, AVFoundation.AVAssetDownloadTask arg_assetDownloadTask, Foundation.NSArray arg_variants) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSURLSession, AVFoundation.AVAssetDownloadTask, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_URLSessionAssetDownloadTaskWillDownloadVariants.Value, Native.Library, "URLSession:assetDownloadTask:willDownloadVariants:"u8), arg_session, arg_assetDownloadTask, arg_variants);
         private static class Cache_URLSessionAssetDownloadTaskDidReceiveMetricEvent { internal static nint Value; }
+        public bool CanInvoke_URLSessionAssetDownloadTaskDidReceiveMetricEvent() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_URLSessionAssetDownloadTaskDidReceiveMetricEvent.Value, Native.Library, "URLSession:assetDownloadTask:didReceiveMetricEvent:"u8)));
         public void URLSessionAssetDownloadTaskDidReceiveMetricEvent(Foundation.NSURLSession arg_session, AVFoundation.AVAssetDownloadTask arg_assetDownloadTask, AVFoundation.AVMetricEvent arg_metricEvent) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSURLSession, AVFoundation.AVAssetDownloadTask, AVFoundation.AVMetricEvent, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_URLSessionAssetDownloadTaskDidReceiveMetricEvent.Value, Native.Library, "URLSession:assetDownloadTask:didReceiveMetricEvent:"u8), arg_session, arg_assetDownloadTask, arg_metricEvent);
     }
@@ -4283,9 +3949,6 @@ public static unsafe partial class AVFoundation
         private static class Cache_SessionWithConfigurationAssetDownloadDelegateDelegateQueue { internal static nint Value; }
         public static AVFoundation.AVAssetDownloadURLSession SessionWithConfigurationAssetDownloadDelegateDelegateQueue(Foundation.NSURLSessionConfiguration arg_configuration, AVFoundation.AVAssetDownloadDelegateProtocol arg_delegate, Foundation.NSOperationQueue arg_delegateQueue) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSURLSessionConfiguration, AVFoundation.AVAssetDownloadDelegateProtocol, Foundation.NSOperationQueue, AVFoundation.AVAssetDownloadURLSession>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SessionWithConfigurationAssetDownloadDelegateDelegateQueue.Value, Native.Library, "sessionWithConfiguration:assetDownloadDelegate:delegateQueue:"u8), arg_configuration, arg_delegate, arg_delegateQueue);
-        private static class Cache_AssetDownloadTaskWithURLAssetDestinationURLOptions { internal static nint Value; }
-        public AVFoundation.AVAssetDownloadTask AssetDownloadTaskWithURLAssetDestinationURLOptions(AVFoundation.AVURLAsset arg_URLAsset, Foundation.NSURL arg_destinationURL, Foundation.NSDictionary arg_options) =>
-            ((delegate* unmanaged<nint, nint, AVFoundation.AVURLAsset, Foundation.NSURL, Foundation.NSDictionary, AVFoundation.AVAssetDownloadTask>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AssetDownloadTaskWithURLAssetDestinationURLOptions.Value, Native.Library, "assetDownloadTaskWithURLAsset:destinationURL:options:"u8), arg_URLAsset, arg_destinationURL, arg_options);
         private static class Cache_AssetDownloadTaskWithURLAssetAssetTitleAssetArtworkDataOptions { internal static nint Value; }
         public AVFoundation.AVAssetDownloadTask AssetDownloadTaskWithURLAssetAssetTitleAssetArtworkDataOptions(AVFoundation.AVURLAsset arg_URLAsset, Foundation.NSString arg_title, Foundation.NSData arg_artworkData, Foundation.NSDictionary arg_options) =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVURLAsset, Foundation.NSString, Foundation.NSData, Foundation.NSDictionary, AVFoundation.AVAssetDownloadTask>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AssetDownloadTaskWithURLAssetAssetTitleAssetArtworkDataOptions.Value, Native.Library, "assetDownloadTaskWithURLAsset:assetTitle:assetArtworkData:options:"u8), arg_URLAsset, arg_title, arg_artworkData, arg_options);
@@ -4295,66 +3958,6 @@ public static unsafe partial class AVFoundation
         private static class Cache_AssetDownloadTaskWithConfiguration { internal static nint Value; }
         public AVFoundation.AVAssetDownloadTask AssetDownloadTaskWithConfiguration(AVFoundation.AVAssetDownloadConfiguration arg_downloadConfiguration) =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVAssetDownloadConfiguration, AVFoundation.AVAssetDownloadTask>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AssetDownloadTaskWithConfiguration.Value, Native.Library, "assetDownloadTaskWithConfiguration:"u8), arg_downloadConfiguration);
-        private static class Cache_Init { internal static nint Value; }
-        public AVAssetDownloadURLSession Init() =>
-            ((delegate* unmanaged<nint, nint, AVAssetDownloadURLSession>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVAssetDownloadURLSession New() =>
-            ((delegate* unmanaged<nint, nint, AVAssetDownloadURLSession>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_SharedSession { internal static nint Value; }
-        public static Foundation.NSURLSession SharedSession() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURLSession>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SharedSession.Value, Native.Library, "sharedSession"u8));
-        private static class Cache_SessionWithConfiguration { internal static nint Value; }
-        public static Foundation.NSURLSession SessionWithConfiguration(Foundation.NSURLSessionConfiguration arg_configuration) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURLSessionConfiguration, Foundation.NSURLSession>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SessionWithConfiguration.Value, Native.Library, "sessionWithConfiguration:"u8), arg_configuration);
-        private static class Cache_SessionWithConfigurationDelegateDelegateQueue { internal static nint Value; }
-        public static Foundation.NSURLSession SessionWithConfigurationDelegateDelegateQueue(Foundation.NSURLSessionConfiguration arg_configuration, Foundation.NSURLSessionDelegateProtocol arg_delegate, Foundation.NSOperationQueue arg_queue) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURLSessionConfiguration, Foundation.NSURLSessionDelegateProtocol, Foundation.NSOperationQueue, Foundation.NSURLSession>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SessionWithConfigurationDelegateDelegateQueue.Value, Native.Library, "sessionWithConfiguration:delegate:delegateQueue:"u8), arg_configuration, arg_delegate, arg_queue);
-        private static class Cache_DataTaskWithRequest { internal static nint Value; }
-        public Foundation.NSURLSessionDataTask DataTaskWithRequest(Foundation.NSURLRequest arg_request) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURLRequest, Foundation.NSURLSessionDataTask>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DataTaskWithRequest.Value, Native.Library, "dataTaskWithRequest:"u8), arg_request);
-        private static class Cache_DataTaskWithURL { internal static nint Value; }
-        public Foundation.NSURLSessionDataTask DataTaskWithURL(Foundation.NSURL arg_url) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, Foundation.NSURLSessionDataTask>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DataTaskWithURL.Value, Native.Library, "dataTaskWithURL:"u8), arg_url);
-        private static class Cache_UploadTaskWithRequestFromFile { internal static nint Value; }
-        public Foundation.NSURLSessionUploadTask UploadTaskWithRequestFromFile(Foundation.NSURLRequest arg_request, Foundation.NSURL arg_fileURL) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURLRequest, Foundation.NSURL, Foundation.NSURLSessionUploadTask>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UploadTaskWithRequestFromFile.Value, Native.Library, "uploadTaskWithRequest:fromFile:"u8), arg_request, arg_fileURL);
-        private static class Cache_UploadTaskWithRequestFromData { internal static nint Value; }
-        public Foundation.NSURLSessionUploadTask UploadTaskWithRequestFromData(Foundation.NSURLRequest arg_request, Foundation.NSData arg_bodyData) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURLRequest, Foundation.NSData, Foundation.NSURLSessionUploadTask>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UploadTaskWithRequestFromData.Value, Native.Library, "uploadTaskWithRequest:fromData:"u8), arg_request, arg_bodyData);
-        private static class Cache_UploadTaskWithStreamedRequest { internal static nint Value; }
-        public Foundation.NSURLSessionUploadTask UploadTaskWithStreamedRequest(Foundation.NSURLRequest arg_request) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURLRequest, Foundation.NSURLSessionUploadTask>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UploadTaskWithStreamedRequest.Value, Native.Library, "uploadTaskWithStreamedRequest:"u8), arg_request);
-        private static class Cache_DownloadTaskWithRequest { internal static nint Value; }
-        public Foundation.NSURLSessionDownloadTask DownloadTaskWithRequest(Foundation.NSURLRequest arg_request) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURLRequest, Foundation.NSURLSessionDownloadTask>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DownloadTaskWithRequest.Value, Native.Library, "downloadTaskWithRequest:"u8), arg_request);
-        private static class Cache_DownloadTaskWithURL { internal static nint Value; }
-        public Foundation.NSURLSessionDownloadTask DownloadTaskWithURL(Foundation.NSURL arg_url) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, Foundation.NSURLSessionDownloadTask>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DownloadTaskWithURL.Value, Native.Library, "downloadTaskWithURL:"u8), arg_url);
-        private static class Cache_DownloadTaskWithResumeData { internal static nint Value; }
-        public Foundation.NSURLSessionDownloadTask DownloadTaskWithResumeData(Foundation.NSData arg_resumeData) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData, Foundation.NSURLSessionDownloadTask>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DownloadTaskWithResumeData.Value, Native.Library, "downloadTaskWithResumeData:"u8), arg_resumeData);
-        private static class Cache_DataTaskWithRequestCompletionHandler { internal static nint Value; }
-        public Foundation.NSURLSessionDataTask DataTaskWithRequestCompletionHandler(Foundation.NSURLRequest arg_request, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURLRequest, nint, Foundation.NSURLSessionDataTask>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DataTaskWithRequestCompletionHandler.Value, Native.Library, "dataTaskWithRequest:completionHandler:"u8), arg_request, arg_completionHandler);
-        private static class Cache_DataTaskWithURLCompletionHandler { internal static nint Value; }
-        public Foundation.NSURLSessionDataTask DataTaskWithURLCompletionHandler(Foundation.NSURL arg_url, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, nint, Foundation.NSURLSessionDataTask>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DataTaskWithURLCompletionHandler.Value, Native.Library, "dataTaskWithURL:completionHandler:"u8), arg_url, arg_completionHandler);
-        private static class Cache_UploadTaskWithRequestFromFileCompletionHandler { internal static nint Value; }
-        public Foundation.NSURLSessionUploadTask UploadTaskWithRequestFromFileCompletionHandler(Foundation.NSURLRequest arg_request, Foundation.NSURL arg_fileURL, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURLRequest, Foundation.NSURL, nint, Foundation.NSURLSessionUploadTask>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UploadTaskWithRequestFromFileCompletionHandler.Value, Native.Library, "uploadTaskWithRequest:fromFile:completionHandler:"u8), arg_request, arg_fileURL, arg_completionHandler);
-        private static class Cache_UploadTaskWithRequestFromDataCompletionHandler { internal static nint Value; }
-        public Foundation.NSURLSessionUploadTask UploadTaskWithRequestFromDataCompletionHandler(Foundation.NSURLRequest arg_request, Foundation.NSData arg_bodyData, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURLRequest, Foundation.NSData, nint, Foundation.NSURLSessionUploadTask>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UploadTaskWithRequestFromDataCompletionHandler.Value, Native.Library, "uploadTaskWithRequest:fromData:completionHandler:"u8), arg_request, arg_bodyData, arg_completionHandler);
-        private static class Cache_DownloadTaskWithRequestCompletionHandler { internal static nint Value; }
-        public Foundation.NSURLSessionDownloadTask DownloadTaskWithRequestCompletionHandler(Foundation.NSURLRequest arg_request, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURLRequest, nint, Foundation.NSURLSessionDownloadTask>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DownloadTaskWithRequestCompletionHandler.Value, Native.Library, "downloadTaskWithRequest:completionHandler:"u8), arg_request, arg_completionHandler);
-        private static class Cache_DownloadTaskWithURLCompletionHandler { internal static nint Value; }
-        public Foundation.NSURLSessionDownloadTask DownloadTaskWithURLCompletionHandler(Foundation.NSURL arg_url, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, nint, Foundation.NSURLSessionDownloadTask>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DownloadTaskWithURLCompletionHandler.Value, Native.Library, "downloadTaskWithURL:completionHandler:"u8), arg_url, arg_completionHandler);
-        private static class Cache_DownloadTaskWithResumeDataCompletionHandler { internal static nint Value; }
-        public Foundation.NSURLSessionDownloadTask DownloadTaskWithResumeDataCompletionHandler(Foundation.NSData arg_resumeData, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSData, nint, Foundation.NSURLSessionDownloadTask>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DownloadTaskWithResumeDataCompletionHandler.Value, Native.Library, "downloadTaskWithResumeData:completionHandler:"u8), arg_resumeData, arg_completionHandler);
     }
     public readonly partial struct AVAssetDownloadStorageManager(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -4613,12 +4216,6 @@ public static unsafe partial class AVFoundation
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVCaptionRuby Init() =>
-            ((delegate* unmanaged<nint, nint, AVCaptionRuby>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVCaptionRuby New() =>
-            ((delegate* unmanaged<nint, nint, AVCaptionRuby>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_InitWithText { internal static nint Value; }
         public AVCaptionRuby InitWithText(Foundation.NSString arg_text) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, AVCaptionRuby>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithText.Value, Native.Library, "initWithText:"u8), arg_text);
@@ -4656,12 +4253,6 @@ public static unsafe partial class AVFoundation
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVCaptionConversionValidator"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVCaptionConversionValidator Init() =>
-            ((delegate* unmanaged<nint, nint, AVCaptionConversionValidator>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVCaptionConversionValidator New() =>
-            ((delegate* unmanaged<nint, nint, AVCaptionConversionValidator>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_CaptionConversionValidatorWithCaptionsTimeRangeConversionSettings { internal static nint Value; }
         public static AVCaptionConversionValidator CaptionConversionValidatorWithCaptionsTimeRangeConversionSettings(Foundation.NSArray arg_captions, CoreMedia.CMTimeRange arg_timeRange, Foundation.NSDictionary arg_conversionSettings) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray, CoreMedia.CMTimeRange, Foundation.NSDictionary, AVCaptionConversionValidator>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CaptionConversionValidatorWithCaptionsTimeRangeConversionSettings.Value, Native.Library, "captionConversionValidatorWithCaptions:timeRange:conversionSettings:"u8), arg_captions, arg_timeRange, arg_conversionSettings);
@@ -4694,12 +4285,6 @@ public static unsafe partial class AVFoundation
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVCaptionConversionWarning"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVCaptionConversionWarning Init() =>
-            ((delegate* unmanaged<nint, nint, AVCaptionConversionWarning>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVCaptionConversionWarning New() =>
-            ((delegate* unmanaged<nint, nint, AVCaptionConversionWarning>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_WarningType { internal static nint Value; }
         public Foundation.NSString WarningType() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WarningType.Value, Native.Library, "warningType"u8));
@@ -4717,12 +4302,6 @@ public static unsafe partial class AVFoundation
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVCaptionConversionAdjustment"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVCaptionConversionAdjustment Init() =>
-            ((delegate* unmanaged<nint, nint, AVCaptionConversionAdjustment>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVCaptionConversionAdjustment New() =>
-            ((delegate* unmanaged<nint, nint, AVCaptionConversionAdjustment>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_AdjustmentType { internal static nint Value; }
         public Foundation.NSString AdjustmentType() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AdjustmentType.Value, Native.Library, "adjustmentType"u8));
@@ -4734,12 +4313,6 @@ public static unsafe partial class AVFoundation
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVCaptionConversionTimeRangeAdjustment"u8);
         public AVFoundation.AVCaptionConversionAdjustment AsAVCaptionConversionAdjustment => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVCaptionConversionTimeRangeAdjustment Init() =>
-            ((delegate* unmanaged<nint, nint, AVCaptionConversionTimeRangeAdjustment>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVCaptionConversionTimeRangeAdjustment New() =>
-            ((delegate* unmanaged<nint, nint, AVCaptionConversionTimeRangeAdjustment>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_StartTimeOffset { internal static nint Value; }
         public CoreMedia.CMTime StartTimeOffset() =>
             ((delegate* unmanaged<nint, nint, CoreMedia.CMTime>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StartTimeOffset.Value, Native.Library, "startTimeOffset"u8));
@@ -4754,12 +4327,6 @@ public static unsafe partial class AVFoundation
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVCaptionFormatConformer"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVCaptionFormatConformer Init() =>
-            ((delegate* unmanaged<nint, nint, AVCaptionFormatConformer>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVCaptionFormatConformer New() =>
-            ((delegate* unmanaged<nint, nint, AVCaptionFormatConformer>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_CaptionFormatConformerWithConversionSettings { internal static nint Value; }
         public static AVCaptionFormatConformer CaptionFormatConformerWithConversionSettings(Foundation.NSDictionary arg_conversionSettings) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSDictionary, AVCaptionFormatConformer>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CaptionFormatConformerWithConversionSettings.Value, Native.Library, "captionFormatConformerWithConversionSettings:"u8), arg_conversionSettings);
@@ -4783,12 +4350,6 @@ public static unsafe partial class AVFoundation
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVDepthData"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVDepthData Init() =>
-            ((delegate* unmanaged<nint, nint, AVDepthData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVDepthData New() =>
-            ((delegate* unmanaged<nint, nint, AVDepthData>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_DepthDataFromDictionaryRepresentationError { internal static nint Value; }
         public static AVDepthData DepthDataFromDictionaryRepresentationError(Foundation.NSDictionary arg_imageSourceAuxDataInfoDictionary, Foundation.NSError* arg_outError) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSDictionary, Foundation.NSError*, AVDepthData>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DepthDataFromDictionaryRepresentationError.Value, Native.Library, "depthDataFromDictionaryRepresentation:error:"u8), arg_imageSourceAuxDataInfoDictionary, arg_outError);
@@ -4833,12 +4394,6 @@ public static unsafe partial class AVFoundation
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVCameraCalibrationData"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVCameraCalibrationData Init() =>
-            ((delegate* unmanaged<nint, nint, AVCameraCalibrationData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVCameraCalibrationData New() =>
-            ((delegate* unmanaged<nint, nint, AVCameraCalibrationData>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_IntrinsicMatrixReferenceDimensions { internal static nint Value; }
         public CoreFoundation.CGSize IntrinsicMatrixReferenceDimensions() =>
             ((delegate* unmanaged<nint, nint, CoreFoundation.CGSize>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IntrinsicMatrixReferenceDimensions.Value, Native.Library, "intrinsicMatrixReferenceDimensions"u8));
@@ -4862,12 +4417,6 @@ public static unsafe partial class AVFoundation
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVPortraitEffectsMatte"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVPortraitEffectsMatte Init() =>
-            ((delegate* unmanaged<nint, nint, AVPortraitEffectsMatte>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVPortraitEffectsMatte New() =>
-            ((delegate* unmanaged<nint, nint, AVPortraitEffectsMatte>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_PortraitEffectsMatteFromDictionaryRepresentationError { internal static nint Value; }
         public static AVPortraitEffectsMatte PortraitEffectsMatteFromDictionaryRepresentationError(Foundation.NSDictionary arg_imageSourceAuxDataInfoDictionary, Foundation.NSError* arg_outError) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSDictionary, Foundation.NSError*, AVPortraitEffectsMatte>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PortraitEffectsMatteFromDictionaryRepresentationError.Value, Native.Library, "portraitEffectsMatteFromDictionaryRepresentation:error:"u8), arg_imageSourceAuxDataInfoDictionary, arg_outError);
@@ -4894,12 +4443,6 @@ public static unsafe partial class AVFoundation
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVSemanticSegmentationMatte"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVSemanticSegmentationMatte Init() =>
-            ((delegate* unmanaged<nint, nint, AVSemanticSegmentationMatte>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVSemanticSegmentationMatte New() =>
-            ((delegate* unmanaged<nint, nint, AVSemanticSegmentationMatte>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_SemanticSegmentationMatteFromImageSourceAuxiliaryDataTypeDictionaryRepresentationError { internal static nint Value; }
         public static AVSemanticSegmentationMatte SemanticSegmentationMatteFromImageSourceAuxiliaryDataTypeDictionaryRepresentationError(void* arg_imageSourceAuxiliaryDataType, Foundation.NSDictionary arg_imageSourceAuxiliaryDataInfoDictionary, Foundation.NSError* arg_outError) =>
             ((delegate* unmanaged<nint, nint, void*, Foundation.NSDictionary, Foundation.NSError*, AVSemanticSegmentationMatte>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SemanticSegmentationMatteFromImageSourceAuxiliaryDataTypeDictionaryRepresentationError.Value, Native.Library, "semanticSegmentationMatteFromImageSourceAuxiliaryDataType:dictionaryRepresentation:error:"u8), arg_imageSourceAuxiliaryDataType, arg_imageSourceAuxiliaryDataInfoDictionary, arg_outError);
@@ -4930,12 +4473,6 @@ public static unsafe partial class AVFoundation
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVTextStyleRule"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVTextStyleRule Init() =>
-            ((delegate* unmanaged<nint, nint, AVTextStyleRule>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVTextStyleRule New() =>
-            ((delegate* unmanaged<nint, nint, AVTextStyleRule>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_PropertyListForTextStyleRules { internal static nint Value; }
         public static ObjCRuntime.ObjCObject PropertyListForTextStyleRules(Foundation.NSArray arg_textStyleRules) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PropertyListForTextStyleRules.Value, Native.Library, "propertyListForTextStyleRules:"u8), arg_textStyleRules);
@@ -5001,12 +4538,6 @@ public static unsafe partial class AVFoundation
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVCaptionRendererScene"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVCaptionRendererScene Init() =>
-            ((delegate* unmanaged<nint, nint, AVCaptionRendererScene>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVCaptionRendererScene New() =>
-            ((delegate* unmanaged<nint, nint, AVCaptionRendererScene>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_TimeRange { internal static nint Value; }
         public CoreMedia.CMTimeRange TimeRange() =>
             ((delegate* unmanaged<nint, nint, CoreMedia.CMTimeRange>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TimeRange.Value, Native.Library, "timeRange"u8));
@@ -5331,12 +4862,6 @@ public static unsafe partial class AVFoundation
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVMediaDataStorage"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVMediaDataStorage Init() =>
-            ((delegate* unmanaged<nint, nint, AVMediaDataStorage>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVMediaDataStorage New() =>
-            ((delegate* unmanaged<nint, nint, AVMediaDataStorage>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_InitWithURLOptions { internal static nint Value; }
         public AVMediaDataStorage InitWithURLOptions(Foundation.NSURL arg_URL, Foundation.NSDictionary arg_options) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSURL, Foundation.NSDictionary, AVMediaDataStorage>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithURLOptions.Value, Native.Library, "initWithURL:options:"u8), arg_URL, arg_options);
@@ -5789,12 +5314,6 @@ public static unsafe partial class AVFoundation
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVOutputSettingsAssistant"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVOutputSettingsAssistant Init() =>
-            ((delegate* unmanaged<nint, nint, AVOutputSettingsAssistant>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVOutputSettingsAssistant New() =>
-            ((delegate* unmanaged<nint, nint, AVOutputSettingsAssistant>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_AvailableOutputSettingsPresets { internal static nint Value; }
         public static Foundation.NSArray AvailableOutputSettingsPresets() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AvailableOutputSettingsPresets.Value, Native.Library, "availableOutputSettingsPresets"u8));
@@ -5992,24 +5511,9 @@ public static unsafe partial class AVFoundation
         private static class Cache_IsExternalPlaybackActive { internal static nint Value; }
         public bool IsExternalPlaybackActive() =>
             ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsExternalPlaybackActive.Value, Native.Library, "isExternalPlaybackActive"u8));
-        private static class Cache_UsesExternalPlaybackWhileExternalScreenIsActive { internal static nint Value; }
-        public bool UsesExternalPlaybackWhileExternalScreenIsActive() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UsesExternalPlaybackWhileExternalScreenIsActive.Value, Native.Library, "usesExternalPlaybackWhileExternalScreenIsActive"u8));
-        private static class Cache_SetUsesExternalPlaybackWhileExternalScreenIsActive { internal static nint Value; }
-        public void SetUsesExternalPlaybackWhileExternalScreenIsActive(bool arg_usesExternalPlaybackWhileExternalScreenIsActive) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetUsesExternalPlaybackWhileExternalScreenIsActive.Value, Native.Library, "setUsesExternalPlaybackWhileExternalScreenIsActive:"u8), arg_usesExternalPlaybackWhileExternalScreenIsActive);
-        private static class Cache_ExternalPlaybackVideoGravity { internal static nint Value; }
-        public Foundation.NSString ExternalPlaybackVideoGravity() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ExternalPlaybackVideoGravity.Value, Native.Library, "externalPlaybackVideoGravity"u8));
-        private static class Cache_SetExternalPlaybackVideoGravity { internal static nint Value; }
-        public void SetExternalPlaybackVideoGravity(Foundation.NSString arg_externalPlaybackVideoGravity) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetExternalPlaybackVideoGravity.Value, Native.Library, "setExternalPlaybackVideoGravity:"u8), arg_externalPlaybackVideoGravity);
         private static class Cache_OutputObscuredDueToInsufficientExternalProtection { internal static nint Value; }
         public bool OutputObscuredDueToInsufficientExternalProtection() =>
             ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_OutputObscuredDueToInsufficientExternalProtection.Value, Native.Library, "outputObscuredDueToInsufficientExternalProtection"u8));
-        private static class Cache_AvailableHDRModes { internal static nint Value; }
-        public static AVFoundation.AVPlayerHDRMode AvailableHDRModes() =>
-            ((delegate* unmanaged<nint, nint, AVFoundation.AVPlayerHDRMode>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AvailableHDRModes.Value, Native.Library, "availableHDRModes"u8));
         private static class Cache_EligibleForHDRPlayback { internal static nint Value; }
         public static bool EligibleForHDRPlayback() =>
             ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_EligibleForHDRPlayback.Value, Native.Library, "eligibleForHDRPlayback"u8));
@@ -6025,12 +5529,6 @@ public static unsafe partial class AVFoundation
         private static class Cache_SetPreventsDisplaySleepDuringVideoPlayback { internal static nint Value; }
         public void SetPreventsDisplaySleepDuringVideoPlayback(bool arg_preventsDisplaySleepDuringVideoPlayback) =>
             ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPreventsDisplaySleepDuringVideoPlayback.Value, Native.Library, "setPreventsDisplaySleepDuringVideoPlayback:"u8), arg_preventsDisplaySleepDuringVideoPlayback);
-        private static class Cache_PreventsAutomaticBackgroundingDuringVideoPlayback { internal static nint Value; }
-        public bool PreventsAutomaticBackgroundingDuringVideoPlayback() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PreventsAutomaticBackgroundingDuringVideoPlayback.Value, Native.Library, "preventsAutomaticBackgroundingDuringVideoPlayback"u8));
-        private static class Cache_SetPreventsAutomaticBackgroundingDuringVideoPlayback { internal static nint Value; }
-        public void SetPreventsAutomaticBackgroundingDuringVideoPlayback(bool arg_preventsAutomaticBackgroundingDuringVideoPlayback) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPreventsAutomaticBackgroundingDuringVideoPlayback.Value, Native.Library, "setPreventsAutomaticBackgroundingDuringVideoPlayback:"u8), arg_preventsAutomaticBackgroundingDuringVideoPlayback);
         private static class Cache_AudiovisualBackgroundPlaybackPolicy { internal static nint Value; }
         public AVFoundation.AVPlayerAudiovisualBackgroundPlaybackPolicy AudiovisualBackgroundPlaybackPolicy() =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVPlayerAudiovisualBackgroundPlaybackPolicy>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AudiovisualBackgroundPlaybackPolicy.Value, Native.Library, "audiovisualBackgroundPlaybackPolicy"u8));
@@ -6058,9 +5556,6 @@ public static unsafe partial class AVFoundation
         private static class Cache_SetIntendedSpatialAudioExperience { internal static nint Value; }
         public void SetIntendedSpatialAudioExperience(AudioToolbox.CASpatialAudioExperience arg_intendedSpatialAudioExperience) =>
             ((delegate* unmanaged<nint, nint, AudioToolbox.CASpatialAudioExperience, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetIntendedSpatialAudioExperience.Value, Native.Library, "setIntendedSpatialAudioExperience:"u8), arg_intendedSpatialAudioExperience);
-        private static class Cache_AudioOutputSuppressedDueToNonMixableAudioRoute { internal static nint Value; }
-        public bool AudioOutputSuppressedDueToNonMixableAudioRoute() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AudioOutputSuppressedDueToNonMixableAudioRoute.Value, Native.Library, "audioOutputSuppressedDueToNonMixableAudioRoute"u8));
         private static class Cache_IsObservationEnabled { internal static nint Value; }
         public static bool IsObservationEnabled() =>
             ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_IsObservationEnabled.Value, Native.Library, "isObservationEnabled"u8));
@@ -6095,12 +5590,6 @@ public static unsafe partial class AVFoundation
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public AVFoundation.AVMetricEventStreamPublisherProtocol AsAVMetricEventStreamPublisherProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVPlayerItem Init() =>
-            ((delegate* unmanaged<nint, nint, AVPlayerItem>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVPlayerItem New() =>
-            ((delegate* unmanaged<nint, nint, AVPlayerItem>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_PlayerItemWithURL { internal static nint Value; }
         public static AVPlayerItem PlayerItemWithURL(Foundation.NSURL arg_URL) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSURL, AVPlayerItem>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PlayerItemWithURL.Value, Native.Library, "playerItemWithURL:"u8), arg_URL);
@@ -6448,12 +5937,6 @@ public static unsafe partial class AVFoundation
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVPlayerPlaybackCoordinator"u8);
         public AVFoundation.AVPlaybackCoordinator AsAVPlaybackCoordinator => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVPlayerPlaybackCoordinator Init() =>
-            ((delegate* unmanaged<nint, nint, AVPlayerPlaybackCoordinator>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVPlayerPlaybackCoordinator New() =>
-            ((delegate* unmanaged<nint, nint, AVPlayerPlaybackCoordinator>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_Player { internal static nint Value; }
         public AVFoundation.AVPlayer Player() =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVPlayer>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Player.Value, Native.Library, "player"u8));
@@ -6477,12 +5960,6 @@ public static unsafe partial class AVFoundation
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVPlaybackCoordinator"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVPlaybackCoordinator Init() =>
-            ((delegate* unmanaged<nint, nint, AVPlaybackCoordinator>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVPlaybackCoordinator New() =>
-            ((delegate* unmanaged<nint, nint, AVPlaybackCoordinator>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_BeginSuspensionForReason { internal static nint Value; }
         public AVFoundation.AVCoordinatedPlaybackSuspension BeginSuspensionForReason(Foundation.NSString arg_suspensionReason) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, AVFoundation.AVCoordinatedPlaybackSuspension>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BeginSuspensionForReason.Value, Native.Library, "beginSuspensionForReason:"u8), arg_suspensionReason);
@@ -6538,12 +6015,6 @@ public static unsafe partial class AVFoundation
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVCoordinatedPlaybackSuspension"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVCoordinatedPlaybackSuspension Init() =>
-            ((delegate* unmanaged<nint, nint, AVCoordinatedPlaybackSuspension>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVCoordinatedPlaybackSuspension New() =>
-            ((delegate* unmanaged<nint, nint, AVCoordinatedPlaybackSuspension>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_End { internal static nint Value; }
         public void End() =>
             ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_End.Value, Native.Library, "end"u8));
@@ -6564,9 +6035,13 @@ public static unsafe partial class AVFoundation
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "AVPlayerPlaybackCoordinatorDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_PlaybackCoordinatorIdentifierForPlayerItem { internal static nint Value; }
+        public bool CanInvoke_PlaybackCoordinatorIdentifierForPlayerItem() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PlaybackCoordinatorIdentifierForPlayerItem.Value, Native.Library, "playbackCoordinator:identifierForPlayerItem:"u8)));
         public Foundation.NSString PlaybackCoordinatorIdentifierForPlayerItem(AVFoundation.AVPlayerPlaybackCoordinator arg_coordinator, AVFoundation.AVPlayerItem arg_playerItem) =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVPlayerPlaybackCoordinator, AVFoundation.AVPlayerItem, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PlaybackCoordinatorIdentifierForPlayerItem.Value, Native.Library, "playbackCoordinator:identifierForPlayerItem:"u8), arg_coordinator, arg_playerItem);
         private static class Cache_PlaybackCoordinatorInterstitialTimeRangesForPlayerItem { internal static nint Value; }
+        public bool CanInvoke_PlaybackCoordinatorInterstitialTimeRangesForPlayerItem() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PlaybackCoordinatorInterstitialTimeRangesForPlayerItem.Value, Native.Library, "playbackCoordinator:interstitialTimeRangesForPlayerItem:"u8)));
         public Foundation.NSArray PlaybackCoordinatorInterstitialTimeRangesForPlayerItem(AVFoundation.AVPlayerPlaybackCoordinator arg_coordinator, AVFoundation.AVPlayerItem arg_playerItem) =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVPlayerPlaybackCoordinator, AVFoundation.AVPlayerItem, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PlaybackCoordinatorInterstitialTimeRangesForPlayerItem.Value, Native.Library, "playbackCoordinator:interstitialTimeRangesForPlayerItem:"u8), arg_coordinator, arg_playerItem);
     }
@@ -6577,12 +6052,6 @@ public static unsafe partial class AVFoundation
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVPlayerVideoOutput"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVPlayerVideoOutput Init() =>
-            ((delegate* unmanaged<nint, nint, AVPlayerVideoOutput>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVPlayerVideoOutput New() =>
-            ((delegate* unmanaged<nint, nint, AVPlayerVideoOutput>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_InitWithSpecification { internal static nint Value; }
         public AVPlayerVideoOutput InitWithSpecification(AVFoundation.AVVideoOutputSpecification arg_specification) =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVVideoOutputSpecification, AVPlayerVideoOutput>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithSpecification.Value, Native.Library, "initWithSpecification:"u8), arg_specification);
@@ -6598,12 +6067,6 @@ public static unsafe partial class AVFoundation
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVVideoOutputSpecification"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVVideoOutputSpecification Init() =>
-            ((delegate* unmanaged<nint, nint, AVVideoOutputSpecification>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVVideoOutputSpecification New() =>
-            ((delegate* unmanaged<nint, nint, AVVideoOutputSpecification>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_InitWithTagCollections { internal static nint Value; }
         public AVVideoOutputSpecification InitWithTagCollections(Foundation.NSArray arg_tagCollections) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray, AVVideoOutputSpecification>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithTagCollections.Value, Native.Library, "initWithTagCollections:"u8), arg_tagCollections);
@@ -6636,12 +6099,6 @@ public static unsafe partial class AVFoundation
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVPlayerVideoOutputConfiguration"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVPlayerVideoOutputConfiguration Init() =>
-            ((delegate* unmanaged<nint, nint, AVPlayerVideoOutputConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVPlayerVideoOutputConfiguration New() =>
-            ((delegate* unmanaged<nint, nint, AVPlayerVideoOutputConfiguration>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_SourcePlayerItem { internal static nint Value; }
         public AVFoundation.AVPlayerItem SourcePlayerItem() =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVPlayerItem>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SourcePlayerItem.Value, Native.Library, "sourcePlayerItem"u8));
@@ -6756,12 +6213,6 @@ public static unsafe partial class AVFoundation
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVDelegatingPlaybackCoordinatorPlayCommand"u8);
         public AVFoundation.AVDelegatingPlaybackCoordinatorPlaybackControlCommand AsAVDelegatingPlaybackCoordinatorPlaybackControlCommand => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVDelegatingPlaybackCoordinatorPlayCommand Init() =>
-            ((delegate* unmanaged<nint, nint, AVDelegatingPlaybackCoordinatorPlayCommand>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVDelegatingPlaybackCoordinatorPlayCommand New() =>
-            ((delegate* unmanaged<nint, nint, AVDelegatingPlaybackCoordinatorPlayCommand>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_Rate { internal static nint Value; }
         public float Rate() =>
             ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Rate.Value, Native.Library, "rate"u8));
@@ -6779,12 +6230,6 @@ public static unsafe partial class AVFoundation
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVDelegatingPlaybackCoordinatorPlaybackControlCommand"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVDelegatingPlaybackCoordinatorPlaybackControlCommand Init() =>
-            ((delegate* unmanaged<nint, nint, AVDelegatingPlaybackCoordinatorPlaybackControlCommand>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVDelegatingPlaybackCoordinatorPlaybackControlCommand New() =>
-            ((delegate* unmanaged<nint, nint, AVDelegatingPlaybackCoordinatorPlaybackControlCommand>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_Originator { internal static nint Value; }
         public AVFoundation.AVCoordinatedPlaybackParticipant Originator() =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVCoordinatedPlaybackParticipant>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Originator.Value, Native.Library, "originator"u8));
@@ -6799,12 +6244,6 @@ public static unsafe partial class AVFoundation
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVDelegatingPlaybackCoordinatorPauseCommand"u8);
         public AVFoundation.AVDelegatingPlaybackCoordinatorPlaybackControlCommand AsAVDelegatingPlaybackCoordinatorPlaybackControlCommand => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVDelegatingPlaybackCoordinatorPauseCommand Init() =>
-            ((delegate* unmanaged<nint, nint, AVDelegatingPlaybackCoordinatorPauseCommand>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVDelegatingPlaybackCoordinatorPauseCommand New() =>
-            ((delegate* unmanaged<nint, nint, AVDelegatingPlaybackCoordinatorPauseCommand>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_ShouldBufferInAnticipationOfPlayback { internal static nint Value; }
         public bool ShouldBufferInAnticipationOfPlayback() =>
             ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ShouldBufferInAnticipationOfPlayback.Value, Native.Library, "shouldBufferInAnticipationOfPlayback"u8));
@@ -6819,12 +6258,6 @@ public static unsafe partial class AVFoundation
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVDelegatingPlaybackCoordinatorSeekCommand"u8);
         public AVFoundation.AVDelegatingPlaybackCoordinatorPlaybackControlCommand AsAVDelegatingPlaybackCoordinatorPlaybackControlCommand => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVDelegatingPlaybackCoordinatorSeekCommand Init() =>
-            ((delegate* unmanaged<nint, nint, AVDelegatingPlaybackCoordinatorSeekCommand>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVDelegatingPlaybackCoordinatorSeekCommand New() =>
-            ((delegate* unmanaged<nint, nint, AVDelegatingPlaybackCoordinatorSeekCommand>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_ItemTime { internal static nint Value; }
         public CoreMedia.CMTime ItemTime() =>
             ((delegate* unmanaged<nint, nint, CoreMedia.CMTime>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ItemTime.Value, Native.Library, "itemTime"u8));
@@ -6845,12 +6278,6 @@ public static unsafe partial class AVFoundation
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVDelegatingPlaybackCoordinatorBufferingCommand"u8);
         public AVFoundation.AVDelegatingPlaybackCoordinatorPlaybackControlCommand AsAVDelegatingPlaybackCoordinatorPlaybackControlCommand => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVDelegatingPlaybackCoordinatorBufferingCommand Init() =>
-            ((delegate* unmanaged<nint, nint, AVDelegatingPlaybackCoordinatorBufferingCommand>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVDelegatingPlaybackCoordinatorBufferingCommand New() =>
-            ((delegate* unmanaged<nint, nint, AVDelegatingPlaybackCoordinatorBufferingCommand>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_AnticipatedPlaybackRate { internal static nint Value; }
         public float AnticipatedPlaybackRate() =>
             ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AnticipatedPlaybackRate.Value, Native.Library, "anticipatedPlaybackRate"u8));
@@ -6892,12 +6319,6 @@ public static unsafe partial class AVFoundation
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVPlayerItemAccessLog"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVPlayerItemAccessLog Init() =>
-            ((delegate* unmanaged<nint, nint, AVPlayerItemAccessLog>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVPlayerItemAccessLog New() =>
-            ((delegate* unmanaged<nint, nint, AVPlayerItemAccessLog>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_ExtendedLogData { internal static nint Value; }
         public Foundation.NSData ExtendedLogData() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ExtendedLogData.Value, Native.Library, "extendedLogData"u8));
@@ -6916,12 +6337,6 @@ public static unsafe partial class AVFoundation
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVPlayerItemAccessLogEvent"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVPlayerItemAccessLogEvent Init() =>
-            ((delegate* unmanaged<nint, nint, AVPlayerItemAccessLogEvent>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVPlayerItemAccessLogEvent New() =>
-            ((delegate* unmanaged<nint, nint, AVPlayerItemAccessLogEvent>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_NumberOfSegmentsDownloaded { internal static nint Value; }
         public nint NumberOfSegmentsDownloaded() =>
             ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NumberOfSegmentsDownloaded.Value, Native.Library, "numberOfSegmentsDownloaded"u8));
@@ -7012,12 +6427,6 @@ public static unsafe partial class AVFoundation
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVPlayerItemErrorLog"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVPlayerItemErrorLog Init() =>
-            ((delegate* unmanaged<nint, nint, AVPlayerItemErrorLog>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVPlayerItemErrorLog New() =>
-            ((delegate* unmanaged<nint, nint, AVPlayerItemErrorLog>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_ExtendedLogData { internal static nint Value; }
         public Foundation.NSData ExtendedLogData() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ExtendedLogData.Value, Native.Library, "extendedLogData"u8));
@@ -7036,12 +6445,6 @@ public static unsafe partial class AVFoundation
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVPlayerItemErrorLogEvent"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVPlayerItemErrorLogEvent Init() =>
-            ((delegate* unmanaged<nint, nint, AVPlayerItemErrorLogEvent>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVPlayerItemErrorLogEvent New() =>
-            ((delegate* unmanaged<nint, nint, AVPlayerItemErrorLogEvent>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_Date { internal static nint Value; }
         public Foundation.NSDate Date() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Date.Value, Native.Library, "date"u8));
@@ -7167,9 +6570,13 @@ public static unsafe partial class AVFoundation
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "AVPlayerItemOutputPullDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_OutputMediaDataWillChange { internal static nint Value; }
+        public bool CanInvoke_OutputMediaDataWillChange() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_OutputMediaDataWillChange.Value, Native.Library, "outputMediaDataWillChange:"u8)));
         public void OutputMediaDataWillChange(AVFoundation.AVPlayerItemOutput arg_sender) =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVPlayerItemOutput, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_OutputMediaDataWillChange.Value, Native.Library, "outputMediaDataWillChange:"u8), arg_sender);
         private static class Cache_OutputSequenceWasFlushed { internal static nint Value; }
+        public bool CanInvoke_OutputSequenceWasFlushed() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_OutputSequenceWasFlushed.Value, Native.Library, "outputSequenceWasFlushed:"u8)));
         public void OutputSequenceWasFlushed(AVFoundation.AVPlayerItemOutput arg_output) =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVPlayerItemOutput, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_OutputSequenceWasFlushed.Value, Native.Library, "outputSequenceWasFlushed:"u8), arg_output);
     }
@@ -7212,6 +6619,8 @@ public static unsafe partial class AVFoundation
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "AVPlayerItemLegibleOutputPushDelegate"u8);
         public AVFoundation.AVPlayerItemOutputPushDelegateProtocol AsAVPlayerItemOutputPushDelegateProtocol => new(Handle);
         private static class Cache_LegibleOutputDidOutputAttributedStringsNativeSampleBuffersForItemTime { internal static nint Value; }
+        public bool CanInvoke_LegibleOutputDidOutputAttributedStringsNativeSampleBuffersForItemTime() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_LegibleOutputDidOutputAttributedStringsNativeSampleBuffersForItemTime.Value, Native.Library, "legibleOutput:didOutputAttributedStrings:nativeSampleBuffers:forItemTime:"u8)));
         public void LegibleOutputDidOutputAttributedStringsNativeSampleBuffersForItemTime(AVFoundation.AVPlayerItemLegibleOutput arg_output, Foundation.NSArray arg_strings, Foundation.NSArray arg_nativeSamples, CoreMedia.CMTime arg_itemTime) =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVPlayerItemLegibleOutput, Foundation.NSArray, Foundation.NSArray, CoreMedia.CMTime, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LegibleOutputDidOutputAttributedStringsNativeSampleBuffersForItemTime.Value, Native.Library, "legibleOutput:didOutputAttributedStrings:nativeSampleBuffers:forItemTime:"u8), arg_output, arg_strings, arg_nativeSamples, arg_itemTime);
     }
@@ -7222,6 +6631,8 @@ public static unsafe partial class AVFoundation
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "AVPlayerItemOutputPushDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_OutputSequenceWasFlushed { internal static nint Value; }
+        public bool CanInvoke_OutputSequenceWasFlushed() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_OutputSequenceWasFlushed.Value, Native.Library, "outputSequenceWasFlushed:"u8)));
         public void OutputSequenceWasFlushed(AVFoundation.AVPlayerItemOutput arg_output) =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVPlayerItemOutput, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_OutputSequenceWasFlushed.Value, Native.Library, "outputSequenceWasFlushed:"u8), arg_output);
     }
@@ -7258,6 +6669,8 @@ public static unsafe partial class AVFoundation
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "AVPlayerItemMetadataOutputPushDelegate"u8);
         public AVFoundation.AVPlayerItemOutputPushDelegateProtocol AsAVPlayerItemOutputPushDelegateProtocol => new(Handle);
         private static class Cache_MetadataOutputDidOutputTimedMetadataGroupsFromPlayerItemTrack { internal static nint Value; }
+        public bool CanInvoke_MetadataOutputDidOutputTimedMetadataGroupsFromPlayerItemTrack() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_MetadataOutputDidOutputTimedMetadataGroupsFromPlayerItemTrack.Value, Native.Library, "metadataOutput:didOutputTimedMetadataGroups:fromPlayerItemTrack:"u8)));
         public void MetadataOutputDidOutputTimedMetadataGroupsFromPlayerItemTrack(AVFoundation.AVPlayerItemMetadataOutput arg_output, Foundation.NSArray arg_groups, AVFoundation.AVPlayerItemTrack arg_track) =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVPlayerItemMetadataOutput, Foundation.NSArray, AVFoundation.AVPlayerItemTrack, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MetadataOutputDidOutputTimedMetadataGroupsFromPlayerItemTrack.Value, Native.Library, "metadataOutput:didOutputTimedMetadataGroups:fromPlayerItemTrack:"u8), arg_output, arg_groups, arg_track);
     }
@@ -7268,12 +6681,6 @@ public static unsafe partial class AVFoundation
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVPlayerItemRenderedLegibleOutput"u8);
         public AVFoundation.AVPlayerItemOutput AsAVPlayerItemOutput => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVPlayerItemRenderedLegibleOutput Init() =>
-            ((delegate* unmanaged<nint, nint, AVPlayerItemRenderedLegibleOutput>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVPlayerItemRenderedLegibleOutput New() =>
-            ((delegate* unmanaged<nint, nint, AVPlayerItemRenderedLegibleOutput>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_InitWithVideoDisplaySize { internal static nint Value; }
         public AVPlayerItemRenderedLegibleOutput InitWithVideoDisplaySize(CoreFoundation.CGSize arg_videoDisplaySize) =>
             ((delegate* unmanaged<nint, nint, CoreFoundation.CGSize, AVPlayerItemRenderedLegibleOutput>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithVideoDisplaySize.Value, Native.Library, "initWithVideoDisplaySize:"u8), arg_videoDisplaySize);
@@ -7306,6 +6713,8 @@ public static unsafe partial class AVFoundation
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "AVPlayerItemRenderedLegibleOutputPushDelegate"u8);
         public AVFoundation.AVPlayerItemOutputPushDelegateProtocol AsAVPlayerItemOutputPushDelegateProtocol => new(Handle);
         private static class Cache_RenderedLegibleOutputDidOutputRenderedCaptionImagesForItemTime { internal static nint Value; }
+        public bool CanInvoke_RenderedLegibleOutputDidOutputRenderedCaptionImagesForItemTime() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_RenderedLegibleOutputDidOutputRenderedCaptionImagesForItemTime.Value, Native.Library, "renderedLegibleOutput:didOutputRenderedCaptionImages:forItemTime:"u8)));
         public void RenderedLegibleOutputDidOutputRenderedCaptionImagesForItemTime(AVFoundation.AVPlayerItemRenderedLegibleOutput arg_output, Foundation.NSArray arg_captionImages, CoreMedia.CMTime arg_itemTime) =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVPlayerItemRenderedLegibleOutput, Foundation.NSArray, CoreMedia.CMTime, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RenderedLegibleOutputDidOutputRenderedCaptionImagesForItemTime.Value, Native.Library, "renderedLegibleOutput:didOutputRenderedCaptionImages:forItemTime:"u8), arg_output, arg_captionImages, arg_itemTime);
     }
@@ -7316,12 +6725,6 @@ public static unsafe partial class AVFoundation
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVRenderedCaptionImage"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVRenderedCaptionImage Init() =>
-            ((delegate* unmanaged<nint, nint, AVRenderedCaptionImage>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVRenderedCaptionImage New() =>
-            ((delegate* unmanaged<nint, nint, AVRenderedCaptionImage>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_PixelBuffer { internal static nint Value; }
         public void* PixelBuffer() =>
             ((delegate* unmanaged<nint, nint, void*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PixelBuffer.Value, Native.Library, "pixelBuffer"u8));
@@ -7380,12 +6783,6 @@ public static unsafe partial class AVFoundation
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVPlayerLooper"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVPlayerLooper Init() =>
-            ((delegate* unmanaged<nint, nint, AVPlayerLooper>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVPlayerLooper New() =>
-            ((delegate* unmanaged<nint, nint, AVPlayerLooper>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_PlayerLooperWithPlayerTemplateItemTimeRange { internal static nint Value; }
         public static AVPlayerLooper PlayerLooperWithPlayerTemplateItemTimeRange(AVFoundation.AVQueuePlayer arg_player, AVFoundation.AVPlayerItem arg_itemToLoop, CoreMedia.CMTimeRange arg_loopRange) =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVQueuePlayer, AVFoundation.AVPlayerItem, CoreMedia.CMTimeRange, AVPlayerLooper>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PlayerLooperWithPlayerTemplateItemTimeRange.Value, Native.Library, "playerLooperWithPlayer:templateItem:timeRange:"u8), arg_player, arg_itemToLoop, arg_loopRange);
@@ -7422,12 +6819,6 @@ public static unsafe partial class AVFoundation
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVPlayerInterstitialEvent"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVPlayerInterstitialEvent Init() =>
-            ((delegate* unmanaged<nint, nint, AVPlayerInterstitialEvent>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVPlayerInterstitialEvent New() =>
-            ((delegate* unmanaged<nint, nint, AVPlayerInterstitialEvent>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_InterstitialEventWithPrimaryItemIdentifierTimeTemplateItemsRestrictionsResumptionOffsetPlayoutLimitUserDefinedAttributes { internal static nint Value; }
         public static AVPlayerInterstitialEvent InterstitialEventWithPrimaryItemIdentifierTimeTemplateItemsRestrictionsResumptionOffsetPlayoutLimitUserDefinedAttributes(AVFoundation.AVPlayerItem arg_primaryItem, Foundation.NSString arg_identifier, CoreMedia.CMTime arg_time, Foundation.NSArray arg_templateItems, AVFoundation.AVPlayerInterstitialEventRestrictions arg_restrictions, CoreMedia.CMTime arg_resumptionOffset, CoreMedia.CMTime arg_playoutLimit, Foundation.NSDictionary arg_userDefinedAttributes) =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVPlayerItem, Foundation.NSString, CoreMedia.CMTime, Foundation.NSArray, AVFoundation.AVPlayerInterstitialEventRestrictions, CoreMedia.CMTime, CoreMedia.CMTime, Foundation.NSDictionary, AVPlayerInterstitialEvent>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_InterstitialEventWithPrimaryItemIdentifierTimeTemplateItemsRestrictionsResumptionOffsetPlayoutLimitUserDefinedAttributes.Value, Native.Library, "interstitialEventWithPrimaryItem:identifier:time:templateItems:restrictions:resumptionOffset:playoutLimit:userDefinedAttributes:"u8), arg_primaryItem, arg_identifier, arg_time, arg_templateItems, arg_restrictions, arg_resumptionOffset, arg_playoutLimit, arg_userDefinedAttributes);
@@ -7638,12 +7029,6 @@ public static unsafe partial class AVFoundation
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVPlayerItemSegment"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVPlayerItemSegment Init() =>
-            ((delegate* unmanaged<nint, nint, AVPlayerItemSegment>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVPlayerItemSegment New() =>
-            ((delegate* unmanaged<nint, nint, AVPlayerItemSegment>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_SegmentType { internal static nint Value; }
         public AVFoundation.AVPlayerItemSegmentType SegmentType() =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVPlayerItemSegmentType>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SegmentType.Value, Native.Library, "segmentType"u8));
@@ -7667,12 +7052,6 @@ public static unsafe partial class AVFoundation
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVPlayerItemIntegratedTimelineSnapshot"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVPlayerItemIntegratedTimelineSnapshot Init() =>
-            ((delegate* unmanaged<nint, nint, AVPlayerItemIntegratedTimelineSnapshot>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVPlayerItemIntegratedTimelineSnapshot New() =>
-            ((delegate* unmanaged<nint, nint, AVPlayerItemIntegratedTimelineSnapshot>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_MapTimeToSegmentAtSegmentOffset { internal static nint Value; }
         public void MapTimeToSegmentAtSegmentOffset(CoreMedia.CMTime arg_time, AVFoundation.AVPlayerItemSegment* arg_timeSegmentOut, CoreMedia.CMTime* arg_segmentOffsetOut) =>
             ((delegate* unmanaged<nint, nint, CoreMedia.CMTime, AVFoundation.AVPlayerItemSegment*, CoreMedia.CMTime*, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MapTimeToSegmentAtSegmentOffset.Value, Native.Library, "mapTime:toSegment:atSegmentOffset:"u8), arg_time, arg_timeSegmentOut, arg_segmentOffsetOut);
@@ -7699,12 +7078,6 @@ public static unsafe partial class AVFoundation
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVPlayerItemIntegratedTimeline"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVPlayerItemIntegratedTimeline Init() =>
-            ((delegate* unmanaged<nint, nint, AVPlayerItemIntegratedTimeline>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVPlayerItemIntegratedTimeline New() =>
-            ((delegate* unmanaged<nint, nint, AVPlayerItemIntegratedTimeline>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_CurrentSnapshot { internal static nint Value; }
         public AVFoundation.AVPlayerItemIntegratedTimelineSnapshot CurrentSnapshot() =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVPlayerItemIntegratedTimelineSnapshot>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CurrentSnapshot.Value, Native.Library, "currentSnapshot"u8));
@@ -7781,12 +7154,6 @@ public static unsafe partial class AVFoundation
         private static class Cache_MultipleRoutesDetected { internal static nint Value; }
         public bool MultipleRoutesDetected() =>
             ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MultipleRoutesDetected.Value, Native.Library, "multipleRoutesDetected"u8));
-        private static class Cache_DetectsCustomRoutes { internal static nint Value; }
-        public bool DetectsCustomRoutes() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DetectsCustomRoutes.Value, Native.Library, "detectsCustomRoutes"u8));
-        private static class Cache_SetDetectsCustomRoutes { internal static nint Value; }
-        public void SetDetectsCustomRoutes(bool arg_detectsCustomRoutes) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDetectsCustomRoutes.Value, Native.Library, "setDetectsCustomRoutes:"u8), arg_detectsCustomRoutes);
     }
     public readonly partial struct AVSampleBufferAudioRenderer(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -7904,12 +7271,6 @@ public static unsafe partial class AVFoundation
         private static class Cache_SetPreventsDisplaySleepDuringVideoPlayback { internal static nint Value; }
         public void SetPreventsDisplaySleepDuringVideoPlayback(bool arg_preventsDisplaySleepDuringVideoPlayback) =>
             ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPreventsDisplaySleepDuringVideoPlayback.Value, Native.Library, "setPreventsDisplaySleepDuringVideoPlayback:"u8), arg_preventsDisplaySleepDuringVideoPlayback);
-        private static class Cache_PreventsAutomaticBackgroundingDuringVideoPlayback { internal static nint Value; }
-        public bool PreventsAutomaticBackgroundingDuringVideoPlayback() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PreventsAutomaticBackgroundingDuringVideoPlayback.Value, Native.Library, "preventsAutomaticBackgroundingDuringVideoPlayback"u8));
-        private static class Cache_SetPreventsAutomaticBackgroundingDuringVideoPlayback { internal static nint Value; }
-        public void SetPreventsAutomaticBackgroundingDuringVideoPlayback(bool arg_preventsAutomaticBackgroundingDuringVideoPlayback) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPreventsAutomaticBackgroundingDuringVideoPlayback.Value, Native.Library, "setPreventsAutomaticBackgroundingDuringVideoPlayback:"u8), arg_preventsAutomaticBackgroundingDuringVideoPlayback);
         private static class Cache_OutputObscuredDueToInsufficientExternalProtection { internal static nint Value; }
         public bool OutputObscuredDueToInsufficientExternalProtection() =>
             ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_OutputObscuredDueToInsufficientExternalProtection.Value, Native.Library, "outputObscuredDueToInsufficientExternalProtection"u8));
@@ -8056,12 +7417,6 @@ public static unsafe partial class AVFoundation
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVSampleBufferGenerator"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVSampleBufferGenerator Init() =>
-            ((delegate* unmanaged<nint, nint, AVSampleBufferGenerator>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVSampleBufferGenerator New() =>
-            ((delegate* unmanaged<nint, nint, AVSampleBufferGenerator>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_InitWithAssetTimebase { internal static nint Value; }
         public AVSampleBufferGenerator InitWithAssetTimebase(AVFoundation.AVAsset arg_asset, void* arg_timebase) =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVAsset, void*, AVSampleBufferGenerator>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithAssetTimebase.Value, Native.Library, "initWithAsset:timebase:"u8), arg_asset, arg_timebase);
@@ -8088,12 +7443,6 @@ public static unsafe partial class AVFoundation
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVSampleBufferRequest"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVSampleBufferRequest Init() =>
-            ((delegate* unmanaged<nint, nint, AVSampleBufferRequest>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVSampleBufferRequest New() =>
-            ((delegate* unmanaged<nint, nint, AVSampleBufferRequest>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_InitWithStartCursor { internal static nint Value; }
         public AVSampleBufferRequest InitWithStartCursor(AVFoundation.AVSampleCursor arg_startCursor) =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVSampleCursor, AVSampleBufferRequest>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithStartCursor.Value, Native.Library, "initWithStartCursor:"u8), arg_startCursor);
@@ -8144,12 +7493,6 @@ public static unsafe partial class AVFoundation
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVSampleBufferGeneratorBatch"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVSampleBufferGeneratorBatch Init() =>
-            ((delegate* unmanaged<nint, nint, AVSampleBufferGeneratorBatch>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVSampleBufferGeneratorBatch New() =>
-            ((delegate* unmanaged<nint, nint, AVSampleBufferGeneratorBatch>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_MakeDataReadyWithCompletionHandler { internal static nint Value; }
         public void MakeDataReadyWithCompletionHandler(nint arg_completionHandler) =>
             ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MakeDataReadyWithCompletionHandler.Value, Native.Library, "makeDataReadyWithCompletionHandler:"u8), arg_completionHandler);
@@ -8164,12 +7507,6 @@ public static unsafe partial class AVFoundation
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVVideoPerformanceMetrics"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVVideoPerformanceMetrics Init() =>
-            ((delegate* unmanaged<nint, nint, AVVideoPerformanceMetrics>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVVideoPerformanceMetrics New() =>
-            ((delegate* unmanaged<nint, nint, AVVideoPerformanceMetrics>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_TotalNumberOfFrames { internal static nint Value; }
         public nint TotalNumberOfFrames() =>
             ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TotalNumberOfFrames.Value, Native.Library, "totalNumberOfFrames"u8));
@@ -8185,24 +7522,6 @@ public static unsafe partial class AVFoundation
         private static class Cache_TotalAccumulatedFrameDelay { internal static nint Value; }
         public double TotalAccumulatedFrameDelay() =>
             ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TotalAccumulatedFrameDelay.Value, Native.Library, "totalAccumulatedFrameDelay"u8));
-        private static class Cache_TotalNumberOfVideoFrames { internal static nint Value; }
-        public ulong TotalNumberOfVideoFrames() =>
-            ((delegate* unmanaged<nint, nint, ulong>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TotalNumberOfVideoFrames.Value, Native.Library, "totalNumberOfVideoFrames"u8));
-        private static class Cache_NumberOfDroppedVideoFrames { internal static nint Value; }
-        public ulong NumberOfDroppedVideoFrames() =>
-            ((delegate* unmanaged<nint, nint, ulong>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NumberOfDroppedVideoFrames.Value, Native.Library, "numberOfDroppedVideoFrames"u8));
-        private static class Cache_NumberOfCorruptedVideoFrames { internal static nint Value; }
-        public ulong NumberOfCorruptedVideoFrames() =>
-            ((delegate* unmanaged<nint, nint, ulong>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NumberOfCorruptedVideoFrames.Value, Native.Library, "numberOfCorruptedVideoFrames"u8));
-        private static class Cache_NumberOfDisplayCompositedVideoFrames { internal static nint Value; }
-        public ulong NumberOfDisplayCompositedVideoFrames() =>
-            ((delegate* unmanaged<nint, nint, ulong>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NumberOfDisplayCompositedVideoFrames.Value, Native.Library, "numberOfDisplayCompositedVideoFrames"u8));
-        private static class Cache_NumberOfNonDisplayCompositedVideoFrames { internal static nint Value; }
-        public ulong NumberOfNonDisplayCompositedVideoFrames() =>
-            ((delegate* unmanaged<nint, nint, ulong>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NumberOfNonDisplayCompositedVideoFrames.Value, Native.Library, "numberOfNonDisplayCompositedVideoFrames"u8));
-        private static class Cache_TotalFrameDelay { internal static nint Value; }
-        public double TotalFrameDelay() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TotalFrameDelay.Value, Native.Library, "totalFrameDelay"u8));
     }
     public readonly partial struct AVSynchronizedLayer(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -8245,12 +7564,6 @@ public static unsafe partial class AVFoundation
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVCaptureDevice"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVCaptureDevice Init() =>
-            ((delegate* unmanaged<nint, nint, AVCaptureDevice>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVCaptureDevice New() =>
-            ((delegate* unmanaged<nint, nint, AVCaptureDevice>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_Devices { internal static nint Value; }
         public static Foundation.NSArray Devices() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Devices.Value, Native.Library, "devices"u8));
@@ -8368,21 +7681,9 @@ public static unsafe partial class AVFoundation
         private static class Cache_SystemPreferredCamera { internal static nint Value; }
         public static AVFoundation.AVCaptureDevice SystemPreferredCamera() =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVCaptureDevice>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SystemPreferredCamera.Value, Native.Library, "systemPreferredCamera"u8));
-        private static class Cache_SystemPressureState { internal static nint Value; }
-        public AVFoundation.AVCaptureSystemPressureState SystemPressureState() =>
-            ((delegate* unmanaged<nint, nint, AVFoundation.AVCaptureSystemPressureState>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SystemPressureState.Value, Native.Library, "systemPressureState"u8));
         private static class Cache_SetPrimaryConstituentDeviceSwitchingBehaviorRestrictedSwitchingBehaviorConditions { internal static nint Value; }
         public void SetPrimaryConstituentDeviceSwitchingBehaviorRestrictedSwitchingBehaviorConditions(AVFoundation.AVCapturePrimaryConstituentDeviceSwitchingBehavior arg_switchingBehavior, AVFoundation.AVCapturePrimaryConstituentDeviceRestrictedSwitchingBehaviorConditions arg_restrictedSwitchingBehaviorConditions) =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVCapturePrimaryConstituentDeviceSwitchingBehavior, AVFoundation.AVCapturePrimaryConstituentDeviceRestrictedSwitchingBehaviorConditions, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPrimaryConstituentDeviceSwitchingBehaviorRestrictedSwitchingBehaviorConditions.Value, Native.Library, "setPrimaryConstituentDeviceSwitchingBehavior:restrictedSwitchingBehaviorConditions:"u8), arg_switchingBehavior, arg_restrictedSwitchingBehaviorConditions);
-        private static class Cache_IsVirtualDevice { internal static nint Value; }
-        public bool IsVirtualDevice() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsVirtualDevice.Value, Native.Library, "isVirtualDevice"u8));
-        private static class Cache_ConstituentDevices { internal static nint Value; }
-        public Foundation.NSArray ConstituentDevices() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConstituentDevices.Value, Native.Library, "constituentDevices"u8));
-        private static class Cache_VirtualDeviceSwitchOverVideoZoomFactors { internal static nint Value; }
-        public Foundation.NSArray VirtualDeviceSwitchOverVideoZoomFactors() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_VirtualDeviceSwitchOverVideoZoomFactors.Value, Native.Library, "virtualDeviceSwitchOverVideoZoomFactors"u8));
         private static class Cache_PrimaryConstituentDeviceSwitchingBehavior { internal static nint Value; }
         public AVFoundation.AVCapturePrimaryConstituentDeviceSwitchingBehavior PrimaryConstituentDeviceSwitchingBehavior() =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVCapturePrimaryConstituentDeviceSwitchingBehavior>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PrimaryConstituentDeviceSwitchingBehavior.Value, Native.Library, "primaryConstituentDeviceSwitchingBehavior"u8));
@@ -8416,9 +7717,6 @@ public static unsafe partial class AVFoundation
         private static class Cache_IsFlashAvailable { internal static nint Value; }
         public bool IsFlashAvailable() =>
             ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsFlashAvailable.Value, Native.Library, "isFlashAvailable"u8));
-        private static class Cache_IsFlashActive { internal static nint Value; }
-        public bool IsFlashActive() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsFlashActive.Value, Native.Library, "isFlashActive"u8));
         private static class Cache_FlashMode { internal static nint Value; }
         public AVFoundation.AVCaptureFlashMode FlashMode() =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVCaptureFlashMode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FlashMode.Value, Native.Library, "flashMode"u8));
@@ -8455,9 +7753,6 @@ public static unsafe partial class AVFoundation
         private static class Cache_DefaultRectForFocusPointOfInterest { internal static nint Value; }
         public CoreFoundation.CGRect DefaultRectForFocusPointOfInterest(CoreFoundation.CGPoint arg_pointOfInterest) =>
             ((delegate* unmanaged<nint, nint, CoreFoundation.CGPoint, CoreFoundation.CGRect>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DefaultRectForFocusPointOfInterest.Value, Native.Library, "defaultRectForFocusPointOfInterest:"u8), arg_pointOfInterest);
-        private static class Cache_SetFocusModeLockedWithLensPositionCompletionHandler { internal static nint Value; }
-        public void SetFocusModeLockedWithLensPositionCompletionHandler(float arg_lensPosition, nint arg_handler) =>
-            ((delegate* unmanaged<nint, nint, float, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetFocusModeLockedWithLensPositionCompletionHandler.Value, Native.Library, "setFocusModeLockedWithLensPosition:completionHandler:"u8), arg_lensPosition, arg_handler);
         private static class Cache_SetCinematicVideoTrackingFocusWithDetectedObjectIDFocusMode { internal static nint Value; }
         public void SetCinematicVideoTrackingFocusWithDetectedObjectIDFocusMode(nint arg_detectedObjectID, AVFoundation.AVCaptureCinematicVideoFocusMode arg_focusMode) =>
             ((delegate* unmanaged<nint, nint, nint, AVFoundation.AVCaptureCinematicVideoFocusMode, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetCinematicVideoTrackingFocusWithDetectedObjectIDFocusMode.Value, Native.Library, "setCinematicVideoTrackingFocusWithDetectedObjectID:focusMode:"u8), arg_detectedObjectID, arg_focusMode);
@@ -8467,9 +7762,6 @@ public static unsafe partial class AVFoundation
         private static class Cache_SetCinematicVideoFixedFocusAtPointFocusMode { internal static nint Value; }
         public void SetCinematicVideoFixedFocusAtPointFocusMode(CoreFoundation.CGPoint arg_point, AVFoundation.AVCaptureCinematicVideoFocusMode arg_focusMode) =>
             ((delegate* unmanaged<nint, nint, CoreFoundation.CGPoint, AVFoundation.AVCaptureCinematicVideoFocusMode, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetCinematicVideoFixedFocusAtPointFocusMode.Value, Native.Library, "setCinematicVideoFixedFocusAtPoint:focusMode:"u8), arg_point, arg_focusMode);
-        private static class Cache_IsLockingFocusWithCustomLensPositionSupported { internal static nint Value; }
-        public bool IsLockingFocusWithCustomLensPositionSupported() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsLockingFocusWithCustomLensPositionSupported.Value, Native.Library, "isLockingFocusWithCustomLensPositionSupported"u8));
         private static class Cache_FocusMode { internal static nint Value; }
         public AVFoundation.AVCaptureFocusMode FocusMode() =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVCaptureFocusMode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FocusMode.Value, Native.Library, "focusMode"u8));
@@ -8500,39 +7792,6 @@ public static unsafe partial class AVFoundation
         private static class Cache_IsAdjustingFocus { internal static nint Value; }
         public bool IsAdjustingFocus() =>
             ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsAdjustingFocus.Value, Native.Library, "isAdjustingFocus"u8));
-        private static class Cache_IsAutoFocusRangeRestrictionSupported { internal static nint Value; }
-        public bool IsAutoFocusRangeRestrictionSupported() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsAutoFocusRangeRestrictionSupported.Value, Native.Library, "isAutoFocusRangeRestrictionSupported"u8));
-        private static class Cache_AutoFocusRangeRestriction { internal static nint Value; }
-        public AVFoundation.AVCaptureAutoFocusRangeRestriction AutoFocusRangeRestriction() =>
-            ((delegate* unmanaged<nint, nint, AVFoundation.AVCaptureAutoFocusRangeRestriction>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AutoFocusRangeRestriction.Value, Native.Library, "autoFocusRangeRestriction"u8));
-        private static class Cache_SetAutoFocusRangeRestriction { internal static nint Value; }
-        public void SetAutoFocusRangeRestriction(AVFoundation.AVCaptureAutoFocusRangeRestriction arg_autoFocusRangeRestriction) =>
-            ((delegate* unmanaged<nint, nint, AVFoundation.AVCaptureAutoFocusRangeRestriction, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAutoFocusRangeRestriction.Value, Native.Library, "setAutoFocusRangeRestriction:"u8), arg_autoFocusRangeRestriction);
-        private static class Cache_IsSmoothAutoFocusSupported { internal static nint Value; }
-        public bool IsSmoothAutoFocusSupported() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsSmoothAutoFocusSupported.Value, Native.Library, "isSmoothAutoFocusSupported"u8));
-        private static class Cache_IsSmoothAutoFocusEnabled { internal static nint Value; }
-        public bool IsSmoothAutoFocusEnabled() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsSmoothAutoFocusEnabled.Value, Native.Library, "isSmoothAutoFocusEnabled"u8));
-        private static class Cache_SetSmoothAutoFocusEnabled { internal static nint Value; }
-        public void SetSmoothAutoFocusEnabled(bool arg_smoothAutoFocusEnabled) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetSmoothAutoFocusEnabled.Value, Native.Library, "setSmoothAutoFocusEnabled:"u8), arg_smoothAutoFocusEnabled);
-        private static class Cache_AutomaticallyAdjustsFaceDrivenAutoFocusEnabled { internal static nint Value; }
-        public bool AutomaticallyAdjustsFaceDrivenAutoFocusEnabled() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AutomaticallyAdjustsFaceDrivenAutoFocusEnabled.Value, Native.Library, "automaticallyAdjustsFaceDrivenAutoFocusEnabled"u8));
-        private static class Cache_SetAutomaticallyAdjustsFaceDrivenAutoFocusEnabled { internal static nint Value; }
-        public void SetAutomaticallyAdjustsFaceDrivenAutoFocusEnabled(bool arg_automaticallyAdjustsFaceDrivenAutoFocusEnabled) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAutomaticallyAdjustsFaceDrivenAutoFocusEnabled.Value, Native.Library, "setAutomaticallyAdjustsFaceDrivenAutoFocusEnabled:"u8), arg_automaticallyAdjustsFaceDrivenAutoFocusEnabled);
-        private static class Cache_IsFaceDrivenAutoFocusEnabled { internal static nint Value; }
-        public bool IsFaceDrivenAutoFocusEnabled() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsFaceDrivenAutoFocusEnabled.Value, Native.Library, "isFaceDrivenAutoFocusEnabled"u8));
-        private static class Cache_SetFaceDrivenAutoFocusEnabled { internal static nint Value; }
-        public void SetFaceDrivenAutoFocusEnabled(bool arg_faceDrivenAutoFocusEnabled) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetFaceDrivenAutoFocusEnabled.Value, Native.Library, "setFaceDrivenAutoFocusEnabled:"u8), arg_faceDrivenAutoFocusEnabled);
-        private static class Cache_LensPosition { internal static nint Value; }
-        public float LensPosition() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LensPosition.Value, Native.Library, "lensPosition"u8));
         private static class Cache_MinimumFocusDistance { internal static nint Value; }
         public nint MinimumFocusDistance() =>
             ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MinimumFocusDistance.Value, Native.Library, "minimumFocusDistance"u8));
@@ -8542,12 +7801,6 @@ public static unsafe partial class AVFoundation
         private static class Cache_DefaultRectForExposurePointOfInterest { internal static nint Value; }
         public CoreFoundation.CGRect DefaultRectForExposurePointOfInterest(CoreFoundation.CGPoint arg_pointOfInterest) =>
             ((delegate* unmanaged<nint, nint, CoreFoundation.CGPoint, CoreFoundation.CGRect>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DefaultRectForExposurePointOfInterest.Value, Native.Library, "defaultRectForExposurePointOfInterest:"u8), arg_pointOfInterest);
-        private static class Cache_SetExposureModeCustomWithDurationISOCompletionHandler { internal static nint Value; }
-        public void SetExposureModeCustomWithDurationISOCompletionHandler(CoreMedia.CMTime arg_duration, float arg_ISO, nint arg_handler) =>
-            ((delegate* unmanaged<nint, nint, CoreMedia.CMTime, float, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetExposureModeCustomWithDurationISOCompletionHandler.Value, Native.Library, "setExposureModeCustomWithDuration:ISO:completionHandler:"u8), arg_duration, arg_ISO, arg_handler);
-        private static class Cache_SetExposureTargetBiasCompletionHandler { internal static nint Value; }
-        public void SetExposureTargetBiasCompletionHandler(float arg_bias, nint arg_handler) =>
-            ((delegate* unmanaged<nint, nint, float, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetExposureTargetBiasCompletionHandler.Value, Native.Library, "setExposureTargetBias:completionHandler:"u8), arg_bias, arg_handler);
         private static class Cache_ExposureMode { internal static nint Value; }
         public AVFoundation.AVCaptureExposureMode ExposureMode() =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVCaptureExposureMode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ExposureMode.Value, Native.Library, "exposureMode"u8));
@@ -8575,78 +7828,12 @@ public static unsafe partial class AVFoundation
         private static class Cache_SetExposureRectOfInterest { internal static nint Value; }
         public void SetExposureRectOfInterest(CoreFoundation.CGRect arg_exposureRectOfInterest) =>
             ((delegate* unmanaged<nint, nint, CoreFoundation.CGRect, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetExposureRectOfInterest.Value, Native.Library, "setExposureRectOfInterest:"u8), arg_exposureRectOfInterest);
-        private static class Cache_AutomaticallyAdjustsFaceDrivenAutoExposureEnabled { internal static nint Value; }
-        public bool AutomaticallyAdjustsFaceDrivenAutoExposureEnabled() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AutomaticallyAdjustsFaceDrivenAutoExposureEnabled.Value, Native.Library, "automaticallyAdjustsFaceDrivenAutoExposureEnabled"u8));
-        private static class Cache_SetAutomaticallyAdjustsFaceDrivenAutoExposureEnabled { internal static nint Value; }
-        public void SetAutomaticallyAdjustsFaceDrivenAutoExposureEnabled(bool arg_automaticallyAdjustsFaceDrivenAutoExposureEnabled) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAutomaticallyAdjustsFaceDrivenAutoExposureEnabled.Value, Native.Library, "setAutomaticallyAdjustsFaceDrivenAutoExposureEnabled:"u8), arg_automaticallyAdjustsFaceDrivenAutoExposureEnabled);
-        private static class Cache_IsFaceDrivenAutoExposureEnabled { internal static nint Value; }
-        public bool IsFaceDrivenAutoExposureEnabled() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsFaceDrivenAutoExposureEnabled.Value, Native.Library, "isFaceDrivenAutoExposureEnabled"u8));
-        private static class Cache_SetFaceDrivenAutoExposureEnabled { internal static nint Value; }
-        public void SetFaceDrivenAutoExposureEnabled(bool arg_faceDrivenAutoExposureEnabled) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetFaceDrivenAutoExposureEnabled.Value, Native.Library, "setFaceDrivenAutoExposureEnabled:"u8), arg_faceDrivenAutoExposureEnabled);
-        private static class Cache_ActiveMaxExposureDuration { internal static nint Value; }
-        public CoreMedia.CMTime ActiveMaxExposureDuration() =>
-            ((delegate* unmanaged<nint, nint, CoreMedia.CMTime>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ActiveMaxExposureDuration.Value, Native.Library, "activeMaxExposureDuration"u8));
-        private static class Cache_SetActiveMaxExposureDuration { internal static nint Value; }
-        public void SetActiveMaxExposureDuration(CoreMedia.CMTime arg_activeMaxExposureDuration) =>
-            ((delegate* unmanaged<nint, nint, CoreMedia.CMTime, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetActiveMaxExposureDuration.Value, Native.Library, "setActiveMaxExposureDuration:"u8), arg_activeMaxExposureDuration);
         private static class Cache_IsAdjustingExposure { internal static nint Value; }
         public bool IsAdjustingExposure() =>
             ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsAdjustingExposure.Value, Native.Library, "isAdjustingExposure"u8));
-        private static class Cache_LensAperture { internal static nint Value; }
-        public float LensAperture() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LensAperture.Value, Native.Library, "lensAperture"u8));
-        private static class Cache_ExposureDuration { internal static nint Value; }
-        public CoreMedia.CMTime ExposureDuration() =>
-            ((delegate* unmanaged<nint, nint, CoreMedia.CMTime>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ExposureDuration.Value, Native.Library, "exposureDuration"u8));
-        private static class Cache_ISO { internal static nint Value; }
-        public float ISO() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ISO.Value, Native.Library, "ISO"u8));
-        private static class Cache_ExposureTargetOffset { internal static nint Value; }
-        public float ExposureTargetOffset() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ExposureTargetOffset.Value, Native.Library, "exposureTargetOffset"u8));
-        private static class Cache_ExposureTargetBias { internal static nint Value; }
-        public float ExposureTargetBias() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ExposureTargetBias.Value, Native.Library, "exposureTargetBias"u8));
-        private static class Cache_MinExposureTargetBias { internal static nint Value; }
-        public float MinExposureTargetBias() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MinExposureTargetBias.Value, Native.Library, "minExposureTargetBias"u8));
-        private static class Cache_MaxExposureTargetBias { internal static nint Value; }
-        public float MaxExposureTargetBias() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MaxExposureTargetBias.Value, Native.Library, "maxExposureTargetBias"u8));
-        private static class Cache_IsGlobalToneMappingEnabled { internal static nint Value; }
-        public bool IsGlobalToneMappingEnabled() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsGlobalToneMappingEnabled.Value, Native.Library, "isGlobalToneMappingEnabled"u8));
-        private static class Cache_SetGlobalToneMappingEnabled { internal static nint Value; }
-        public void SetGlobalToneMappingEnabled(bool arg_globalToneMappingEnabled) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetGlobalToneMappingEnabled.Value, Native.Library, "setGlobalToneMappingEnabled:"u8), arg_globalToneMappingEnabled);
         private static class Cache_IsWhiteBalanceModeSupported { internal static nint Value; }
         public bool IsWhiteBalanceModeSupported(AVFoundation.AVCaptureWhiteBalanceMode arg_whiteBalanceMode) =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVCaptureWhiteBalanceMode, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsWhiteBalanceModeSupported.Value, Native.Library, "isWhiteBalanceModeSupported:"u8), arg_whiteBalanceMode);
-        private static class Cache_SetWhiteBalanceModeLockedWithDeviceWhiteBalanceTemperatureAndTintValuesCompletionHandler { internal static nint Value; }
-        public void SetWhiteBalanceModeLockedWithDeviceWhiteBalanceTemperatureAndTintValuesCompletionHandler(AVFoundation.AVCaptureWhiteBalanceTemperatureAndTintValues arg_whiteBalanceTemperatureAndTintValues, nint arg_handler) =>
-            ((delegate* unmanaged<nint, nint, AVFoundation.AVCaptureWhiteBalanceTemperatureAndTintValues, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetWhiteBalanceModeLockedWithDeviceWhiteBalanceTemperatureAndTintValuesCompletionHandler.Value, Native.Library, "setWhiteBalanceModeLockedWithDeviceWhiteBalanceTemperatureAndTintValues:completionHandler:"u8), arg_whiteBalanceTemperatureAndTintValues, arg_handler);
-        private static class Cache_SetWhiteBalanceModeLockedWithDeviceWhiteBalanceGainsCompletionHandler { internal static nint Value; }
-        public void SetWhiteBalanceModeLockedWithDeviceWhiteBalanceGainsCompletionHandler(AVFoundation.AVCaptureWhiteBalanceGains arg_whiteBalanceGains, nint arg_handler) =>
-            ((delegate* unmanaged<nint, nint, AVFoundation.AVCaptureWhiteBalanceGains, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetWhiteBalanceModeLockedWithDeviceWhiteBalanceGainsCompletionHandler.Value, Native.Library, "setWhiteBalanceModeLockedWithDeviceWhiteBalanceGains:completionHandler:"u8), arg_whiteBalanceGains, arg_handler);
-        private static class Cache_ChromaticityValuesForDeviceWhiteBalanceGains { internal static nint Value; }
-        public AVFoundation.AVCaptureWhiteBalanceChromaticityValues ChromaticityValuesForDeviceWhiteBalanceGains(AVFoundation.AVCaptureWhiteBalanceGains arg_whiteBalanceGains) =>
-            ((delegate* unmanaged<nint, nint, AVFoundation.AVCaptureWhiteBalanceGains, AVFoundation.AVCaptureWhiteBalanceChromaticityValues>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ChromaticityValuesForDeviceWhiteBalanceGains.Value, Native.Library, "chromaticityValuesForDeviceWhiteBalanceGains:"u8), arg_whiteBalanceGains);
-        private static class Cache_DeviceWhiteBalanceGainsForChromaticityValues { internal static nint Value; }
-        public AVFoundation.AVCaptureWhiteBalanceGains DeviceWhiteBalanceGainsForChromaticityValues(AVFoundation.AVCaptureWhiteBalanceChromaticityValues arg_chromaticityValues) =>
-            ((delegate* unmanaged<nint, nint, AVFoundation.AVCaptureWhiteBalanceChromaticityValues, AVFoundation.AVCaptureWhiteBalanceGains>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DeviceWhiteBalanceGainsForChromaticityValues.Value, Native.Library, "deviceWhiteBalanceGainsForChromaticityValues:"u8), arg_chromaticityValues);
-        private static class Cache_TemperatureAndTintValuesForDeviceWhiteBalanceGains { internal static nint Value; }
-        public AVFoundation.AVCaptureWhiteBalanceTemperatureAndTintValues TemperatureAndTintValuesForDeviceWhiteBalanceGains(AVFoundation.AVCaptureWhiteBalanceGains arg_whiteBalanceGains) =>
-            ((delegate* unmanaged<nint, nint, AVFoundation.AVCaptureWhiteBalanceGains, AVFoundation.AVCaptureWhiteBalanceTemperatureAndTintValues>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TemperatureAndTintValuesForDeviceWhiteBalanceGains.Value, Native.Library, "temperatureAndTintValuesForDeviceWhiteBalanceGains:"u8), arg_whiteBalanceGains);
-        private static class Cache_DeviceWhiteBalanceGainsForTemperatureAndTintValues { internal static nint Value; }
-        public AVFoundation.AVCaptureWhiteBalanceGains DeviceWhiteBalanceGainsForTemperatureAndTintValues(AVFoundation.AVCaptureWhiteBalanceTemperatureAndTintValues arg_tempAndTintValues) =>
-            ((delegate* unmanaged<nint, nint, AVFoundation.AVCaptureWhiteBalanceTemperatureAndTintValues, AVFoundation.AVCaptureWhiteBalanceGains>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DeviceWhiteBalanceGainsForTemperatureAndTintValues.Value, Native.Library, "deviceWhiteBalanceGainsForTemperatureAndTintValues:"u8), arg_tempAndTintValues);
-        private static class Cache_IsLockingWhiteBalanceWithCustomDeviceGainsSupported { internal static nint Value; }
-        public bool IsLockingWhiteBalanceWithCustomDeviceGainsSupported() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsLockingWhiteBalanceWithCustomDeviceGainsSupported.Value, Native.Library, "isLockingWhiteBalanceWithCustomDeviceGainsSupported"u8));
         private static class Cache_WhiteBalanceMode { internal static nint Value; }
         public AVFoundation.AVCaptureWhiteBalanceMode WhiteBalanceMode() =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVCaptureWhiteBalanceMode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WhiteBalanceMode.Value, Native.Library, "whiteBalanceMode"u8));
@@ -8656,51 +7843,6 @@ public static unsafe partial class AVFoundation
         private static class Cache_IsAdjustingWhiteBalance { internal static nint Value; }
         public bool IsAdjustingWhiteBalance() =>
             ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsAdjustingWhiteBalance.Value, Native.Library, "isAdjustingWhiteBalance"u8));
-        private static class Cache_DeviceWhiteBalanceGains { internal static nint Value; }
-        public AVFoundation.AVCaptureWhiteBalanceGains DeviceWhiteBalanceGains() =>
-            ((delegate* unmanaged<nint, nint, AVFoundation.AVCaptureWhiteBalanceGains>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DeviceWhiteBalanceGains.Value, Native.Library, "deviceWhiteBalanceGains"u8));
-        private static class Cache_GrayWorldDeviceWhiteBalanceGains { internal static nint Value; }
-        public AVFoundation.AVCaptureWhiteBalanceGains GrayWorldDeviceWhiteBalanceGains() =>
-            ((delegate* unmanaged<nint, nint, AVFoundation.AVCaptureWhiteBalanceGains>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GrayWorldDeviceWhiteBalanceGains.Value, Native.Library, "grayWorldDeviceWhiteBalanceGains"u8));
-        private static class Cache_MaxWhiteBalanceGain { internal static nint Value; }
-        public float MaxWhiteBalanceGain() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MaxWhiteBalanceGain.Value, Native.Library, "maxWhiteBalanceGain"u8));
-        private static class Cache_IsSubjectAreaChangeMonitoringEnabled { internal static nint Value; }
-        public bool IsSubjectAreaChangeMonitoringEnabled() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsSubjectAreaChangeMonitoringEnabled.Value, Native.Library, "isSubjectAreaChangeMonitoringEnabled"u8));
-        private static class Cache_SetSubjectAreaChangeMonitoringEnabled { internal static nint Value; }
-        public void SetSubjectAreaChangeMonitoringEnabled(bool arg_subjectAreaChangeMonitoringEnabled) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetSubjectAreaChangeMonitoringEnabled.Value, Native.Library, "setSubjectAreaChangeMonitoringEnabled:"u8), arg_subjectAreaChangeMonitoringEnabled);
-        private static class Cache_IsLowLightBoostSupported { internal static nint Value; }
-        public bool IsLowLightBoostSupported() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsLowLightBoostSupported.Value, Native.Library, "isLowLightBoostSupported"u8));
-        private static class Cache_IsLowLightBoostEnabled { internal static nint Value; }
-        public bool IsLowLightBoostEnabled() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsLowLightBoostEnabled.Value, Native.Library, "isLowLightBoostEnabled"u8));
-        private static class Cache_AutomaticallyEnablesLowLightBoostWhenAvailable { internal static nint Value; }
-        public bool AutomaticallyEnablesLowLightBoostWhenAvailable() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AutomaticallyEnablesLowLightBoostWhenAvailable.Value, Native.Library, "automaticallyEnablesLowLightBoostWhenAvailable"u8));
-        private static class Cache_SetAutomaticallyEnablesLowLightBoostWhenAvailable { internal static nint Value; }
-        public void SetAutomaticallyEnablesLowLightBoostWhenAvailable(bool arg_automaticallyEnablesLowLightBoostWhenAvailable) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAutomaticallyEnablesLowLightBoostWhenAvailable.Value, Native.Library, "setAutomaticallyEnablesLowLightBoostWhenAvailable:"u8), arg_automaticallyEnablesLowLightBoostWhenAvailable);
-        private static class Cache_RampToVideoZoomFactorWithRate { internal static nint Value; }
-        public void RampToVideoZoomFactorWithRate(double arg_factor, float arg_rate) =>
-            ((delegate* unmanaged<nint, nint, double, float, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RampToVideoZoomFactorWithRate.Value, Native.Library, "rampToVideoZoomFactor:withRate:"u8), arg_factor, arg_rate);
-        private static class Cache_CancelVideoZoomRamp { internal static nint Value; }
-        public void CancelVideoZoomRamp() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CancelVideoZoomRamp.Value, Native.Library, "cancelVideoZoomRamp"u8));
-        private static class Cache_VideoZoomFactor { internal static nint Value; }
-        public double VideoZoomFactor() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_VideoZoomFactor.Value, Native.Library, "videoZoomFactor"u8));
-        private static class Cache_SetVideoZoomFactor { internal static nint Value; }
-        public void SetVideoZoomFactor(double arg_videoZoomFactor) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetVideoZoomFactor.Value, Native.Library, "setVideoZoomFactor:"u8), arg_videoZoomFactor);
-        private static class Cache_IsRampingVideoZoom { internal static nint Value; }
-        public bool IsRampingVideoZoom() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsRampingVideoZoom.Value, Native.Library, "isRampingVideoZoom"u8));
-        private static class Cache_DualCameraSwitchOverVideoZoomFactor { internal static nint Value; }
-        public double DualCameraSwitchOverVideoZoomFactor() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DualCameraSwitchOverVideoZoomFactor.Value, Native.Library, "dualCameraSwitchOverVideoZoomFactor"u8));
         private static class Cache_DisplayVideoZoomFactorMultiplier { internal static nint Value; }
         public double DisplayVideoZoomFactorMultiplier() =>
             ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DisplayVideoZoomFactorMultiplier.Value, Native.Library, "displayVideoZoomFactorMultiplier"u8));
@@ -8722,54 +7864,12 @@ public static unsafe partial class AVFoundation
         private static class Cache_TransportControlsSpeed { internal static nint Value; }
         public float TransportControlsSpeed() =>
             ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TransportControlsSpeed.Value, Native.Library, "transportControlsSpeed"u8));
-        private static class Cache_AutomaticallyAdjustsVideoHDREnabled { internal static nint Value; }
-        public bool AutomaticallyAdjustsVideoHDREnabled() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AutomaticallyAdjustsVideoHDREnabled.Value, Native.Library, "automaticallyAdjustsVideoHDREnabled"u8));
-        private static class Cache_SetAutomaticallyAdjustsVideoHDREnabled { internal static nint Value; }
-        public void SetAutomaticallyAdjustsVideoHDREnabled(bool arg_automaticallyAdjustsVideoHDREnabled) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAutomaticallyAdjustsVideoHDREnabled.Value, Native.Library, "setAutomaticallyAdjustsVideoHDREnabled:"u8), arg_automaticallyAdjustsVideoHDREnabled);
-        private static class Cache_IsVideoHDREnabled { internal static nint Value; }
-        public bool IsVideoHDREnabled() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsVideoHDREnabled.Value, Native.Library, "isVideoHDREnabled"u8));
-        private static class Cache_SetVideoHDREnabled { internal static nint Value; }
-        public void SetVideoHDREnabled(bool arg_videoHDREnabled) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetVideoHDREnabled.Value, Native.Library, "setVideoHDREnabled:"u8), arg_videoHDREnabled);
         private static class Cache_ActiveColorSpace { internal static nint Value; }
         public AVFoundation.AVCaptureColorSpace ActiveColorSpace() =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVCaptureColorSpace>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ActiveColorSpace.Value, Native.Library, "activeColorSpace"u8));
         private static class Cache_SetActiveColorSpace { internal static nint Value; }
         public void SetActiveColorSpace(AVFoundation.AVCaptureColorSpace arg_activeColorSpace) =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVCaptureColorSpace, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetActiveColorSpace.Value, Native.Library, "setActiveColorSpace:"u8), arg_activeColorSpace);
-        private static class Cache_ActiveDepthDataFormat { internal static nint Value; }
-        public AVFoundation.AVCaptureDeviceFormat ActiveDepthDataFormat() =>
-            ((delegate* unmanaged<nint, nint, AVFoundation.AVCaptureDeviceFormat>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ActiveDepthDataFormat.Value, Native.Library, "activeDepthDataFormat"u8));
-        private static class Cache_SetActiveDepthDataFormat { internal static nint Value; }
-        public void SetActiveDepthDataFormat(AVFoundation.AVCaptureDeviceFormat arg_activeDepthDataFormat) =>
-            ((delegate* unmanaged<nint, nint, AVFoundation.AVCaptureDeviceFormat, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetActiveDepthDataFormat.Value, Native.Library, "setActiveDepthDataFormat:"u8), arg_activeDepthDataFormat);
-        private static class Cache_ActiveDepthDataMinFrameDuration { internal static nint Value; }
-        public CoreMedia.CMTime ActiveDepthDataMinFrameDuration() =>
-            ((delegate* unmanaged<nint, nint, CoreMedia.CMTime>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ActiveDepthDataMinFrameDuration.Value, Native.Library, "activeDepthDataMinFrameDuration"u8));
-        private static class Cache_SetActiveDepthDataMinFrameDuration { internal static nint Value; }
-        public void SetActiveDepthDataMinFrameDuration(CoreMedia.CMTime arg_activeDepthDataMinFrameDuration) =>
-            ((delegate* unmanaged<nint, nint, CoreMedia.CMTime, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetActiveDepthDataMinFrameDuration.Value, Native.Library, "setActiveDepthDataMinFrameDuration:"u8), arg_activeDepthDataMinFrameDuration);
-        private static class Cache_MinAvailableVideoZoomFactor { internal static nint Value; }
-        public double MinAvailableVideoZoomFactor() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MinAvailableVideoZoomFactor.Value, Native.Library, "minAvailableVideoZoomFactor"u8));
-        private static class Cache_MaxAvailableVideoZoomFactor { internal static nint Value; }
-        public double MaxAvailableVideoZoomFactor() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MaxAvailableVideoZoomFactor.Value, Native.Library, "maxAvailableVideoZoomFactor"u8));
-        private static class Cache_IsGeometricDistortionCorrectionSupported { internal static nint Value; }
-        public bool IsGeometricDistortionCorrectionSupported() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsGeometricDistortionCorrectionSupported.Value, Native.Library, "isGeometricDistortionCorrectionSupported"u8));
-        private static class Cache_IsGeometricDistortionCorrectionEnabled { internal static nint Value; }
-        public bool IsGeometricDistortionCorrectionEnabled() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsGeometricDistortionCorrectionEnabled.Value, Native.Library, "isGeometricDistortionCorrectionEnabled"u8));
-        private static class Cache_SetGeometricDistortionCorrectionEnabled { internal static nint Value; }
-        public void SetGeometricDistortionCorrectionEnabled(bool arg_geometricDistortionCorrectionEnabled) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetGeometricDistortionCorrectionEnabled.Value, Native.Library, "setGeometricDistortionCorrectionEnabled:"u8), arg_geometricDistortionCorrectionEnabled);
-        private static class Cache_ExtrinsicMatrixFromDeviceToDevice { internal static nint Value; }
-        public static Foundation.NSData ExtrinsicMatrixFromDeviceToDevice(AVFoundation.AVCaptureDevice arg_fromDevice, AVFoundation.AVCaptureDevice arg_toDevice) =>
-            ((delegate* unmanaged<nint, nint, AVFoundation.AVCaptureDevice, AVFoundation.AVCaptureDevice, Foundation.NSData>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ExtrinsicMatrixFromDeviceToDevice.Value, Native.Library, "extrinsicMatrixFromDevice:toDevice:"u8), arg_fromDevice, arg_toDevice);
         private static class Cache_CenterStageControlMode { internal static nint Value; }
         public static AVFoundation.AVCaptureCenterStageControlMode CenterStageControlMode() =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVCaptureCenterStageControlMode>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CenterStageControlMode.Value, Native.Library, "centerStageControlMode"u8));
@@ -8785,9 +7885,6 @@ public static unsafe partial class AVFoundation
         private static class Cache_IsCenterStageActive { internal static nint Value; }
         public bool IsCenterStageActive() =>
             ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsCenterStageActive.Value, Native.Library, "isCenterStageActive"u8));
-        private static class Cache_IsCenterStageRectOfInterestSupported { internal static nint Value; }
-        public bool IsCenterStageRectOfInterestSupported() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsCenterStageRectOfInterestSupported.Value, Native.Library, "isCenterStageRectOfInterestSupported"u8));
         private static class Cache_CenterStageRectOfInterest { internal static nint Value; }
         public CoreFoundation.CGRect CenterStageRectOfInterest() =>
             ((delegate* unmanaged<nint, nint, CoreFoundation.CGRect>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CenterStageRectOfInterest.Value, Native.Library, "centerStageRectOfInterest"u8));
@@ -8857,9 +7954,6 @@ public static unsafe partial class AVFoundation
         private static class Cache_SmartFramingMonitor { internal static nint Value; }
         public AVFoundation.AVCaptureSmartFramingMonitor SmartFramingMonitor() =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVCaptureSmartFramingMonitor>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SmartFramingMonitor.Value, Native.Library, "smartFramingMonitor"u8));
-        private static class Cache_NominalFocalLengthIn35mmFilm { internal static nint Value; }
-        public float NominalFocalLengthIn35mmFilm() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NominalFocalLengthIn35mmFilm.Value, Native.Library, "nominalFocalLengthIn35mmFilm"u8));
         private static class Cache_IsStudioLightEnabled { internal static nint Value; }
         public static bool IsStudioLightEnabled() =>
             ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_IsStudioLightEnabled.Value, Native.Library, "isStudioLightEnabled"u8));
@@ -8892,15 +7986,6 @@ public static unsafe partial class AVFoundation
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVCaptureDeviceFormat"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVCaptureDeviceFormat Init() =>
-            ((delegate* unmanaged<nint, nint, AVCaptureDeviceFormat>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVCaptureDeviceFormat New() =>
-            ((delegate* unmanaged<nint, nint, AVCaptureDeviceFormat>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_IsVideoStabilizationModeSupported { internal static nint Value; }
-        public bool IsVideoStabilizationModeSupported(AVFoundation.AVCaptureVideoStabilizationMode arg_videoStabilizationMode) =>
-            ((delegate* unmanaged<nint, nint, AVFoundation.AVCaptureVideoStabilizationMode, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsVideoStabilizationModeSupported.Value, Native.Library, "isVideoStabilizationModeSupported:"u8), arg_videoStabilizationMode);
         private static class Cache_MediaType { internal static nint Value; }
         public Foundation.NSString MediaType() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MediaType.Value, Native.Library, "mediaType"u8));
@@ -8910,81 +7995,27 @@ public static unsafe partial class AVFoundation
         private static class Cache_VideoSupportedFrameRateRanges { internal static nint Value; }
         public Foundation.NSArray VideoSupportedFrameRateRanges() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_VideoSupportedFrameRateRanges.Value, Native.Library, "videoSupportedFrameRateRanges"u8));
-        private static class Cache_VideoFieldOfView { internal static nint Value; }
-        public float VideoFieldOfView() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_VideoFieldOfView.Value, Native.Library, "videoFieldOfView"u8));
-        private static class Cache_IsVideoBinned { internal static nint Value; }
-        public bool IsVideoBinned() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsVideoBinned.Value, Native.Library, "isVideoBinned"u8));
-        private static class Cache_IsVideoStabilizationSupported { internal static nint Value; }
-        public bool IsVideoStabilizationSupported() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsVideoStabilizationSupported.Value, Native.Library, "isVideoStabilizationSupported"u8));
-        private static class Cache_VideoMaxZoomFactor { internal static nint Value; }
-        public double VideoMaxZoomFactor() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_VideoMaxZoomFactor.Value, Native.Library, "videoMaxZoomFactor"u8));
-        private static class Cache_VideoZoomFactorUpscaleThreshold { internal static nint Value; }
-        public double VideoZoomFactorUpscaleThreshold() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_VideoZoomFactorUpscaleThreshold.Value, Native.Library, "videoZoomFactorUpscaleThreshold"u8));
         private static class Cache_SystemRecommendedVideoZoomRange { internal static nint Value; }
         public AVFoundation.AVZoomRange SystemRecommendedVideoZoomRange() =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVZoomRange>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SystemRecommendedVideoZoomRange.Value, Native.Library, "systemRecommendedVideoZoomRange"u8));
-        private static class Cache_MinExposureDuration { internal static nint Value; }
-        public CoreMedia.CMTime MinExposureDuration() =>
-            ((delegate* unmanaged<nint, nint, CoreMedia.CMTime>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MinExposureDuration.Value, Native.Library, "minExposureDuration"u8));
-        private static class Cache_MaxExposureDuration { internal static nint Value; }
-        public CoreMedia.CMTime MaxExposureDuration() =>
-            ((delegate* unmanaged<nint, nint, CoreMedia.CMTime>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MaxExposureDuration.Value, Native.Library, "maxExposureDuration"u8));
         private static class Cache_SystemRecommendedExposureBiasRange { internal static nint Value; }
         public AVFoundation.AVExposureBiasRange SystemRecommendedExposureBiasRange() =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVExposureBiasRange>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SystemRecommendedExposureBiasRange.Value, Native.Library, "systemRecommendedExposureBiasRange"u8));
-        private static class Cache_MinISO { internal static nint Value; }
-        public float MinISO() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MinISO.Value, Native.Library, "minISO"u8));
-        private static class Cache_MaxISO { internal static nint Value; }
-        public float MaxISO() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MaxISO.Value, Native.Library, "maxISO"u8));
-        private static class Cache_IsGlobalToneMappingSupported { internal static nint Value; }
-        public bool IsGlobalToneMappingSupported() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsGlobalToneMappingSupported.Value, Native.Library, "isGlobalToneMappingSupported"u8));
-        private static class Cache_IsVideoHDRSupported { internal static nint Value; }
-        public bool IsVideoHDRSupported() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsVideoHDRSupported.Value, Native.Library, "isVideoHDRSupported"u8));
-        private static class Cache_HighResolutionStillImageDimensions { internal static nint Value; }
-        public CoreMedia.CMVideoDimensions HighResolutionStillImageDimensions() =>
-            ((delegate* unmanaged<nint, nint, CoreMedia.CMVideoDimensions>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HighResolutionStillImageDimensions.Value, Native.Library, "highResolutionStillImageDimensions"u8));
         private static class Cache_IsHighPhotoQualitySupported { internal static nint Value; }
         public bool IsHighPhotoQualitySupported() =>
             ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsHighPhotoQualitySupported.Value, Native.Library, "isHighPhotoQualitySupported"u8));
-        private static class Cache_IsHighestPhotoQualitySupported { internal static nint Value; }
-        public bool IsHighestPhotoQualitySupported() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsHighestPhotoQualitySupported.Value, Native.Library, "isHighestPhotoQualitySupported"u8));
         private static class Cache_AutoFocusSystem { internal static nint Value; }
         public AVFoundation.AVCaptureAutoFocusSystem AutoFocusSystem() =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVCaptureAutoFocusSystem>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AutoFocusSystem.Value, Native.Library, "autoFocusSystem"u8));
         private static class Cache_SupportedColorSpaces { internal static nint Value; }
         public Foundation.NSArray SupportedColorSpaces() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SupportedColorSpaces.Value, Native.Library, "supportedColorSpaces"u8));
-        private static class Cache_VideoMinZoomFactorForDepthDataDelivery { internal static nint Value; }
-        public double VideoMinZoomFactorForDepthDataDelivery() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_VideoMinZoomFactorForDepthDataDelivery.Value, Native.Library, "videoMinZoomFactorForDepthDataDelivery"u8));
-        private static class Cache_VideoMaxZoomFactorForDepthDataDelivery { internal static nint Value; }
-        public double VideoMaxZoomFactorForDepthDataDelivery() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_VideoMaxZoomFactorForDepthDataDelivery.Value, Native.Library, "videoMaxZoomFactorForDepthDataDelivery"u8));
-        private static class Cache_SupportedVideoZoomFactorsForDepthDataDelivery { internal static nint Value; }
-        public Foundation.NSArray SupportedVideoZoomFactorsForDepthDataDelivery() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SupportedVideoZoomFactorsForDepthDataDelivery.Value, Native.Library, "supportedVideoZoomFactorsForDepthDataDelivery"u8));
         private static class Cache_SupportedVideoZoomRangesForDepthDataDelivery { internal static nint Value; }
         public Foundation.NSArray SupportedVideoZoomRangesForDepthDataDelivery() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SupportedVideoZoomRangesForDepthDataDelivery.Value, Native.Library, "supportedVideoZoomRangesForDepthDataDelivery"u8));
         private static class Cache_ZoomFactorsOutsideOfVideoZoomRangesForDepthDeliverySupported { internal static nint Value; }
         public bool ZoomFactorsOutsideOfVideoZoomRangesForDepthDeliverySupported() =>
             ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ZoomFactorsOutsideOfVideoZoomRangesForDepthDeliverySupported.Value, Native.Library, "zoomFactorsOutsideOfVideoZoomRangesForDepthDeliverySupported"u8));
-        private static class Cache_SupportedDepthDataFormats { internal static nint Value; }
-        public Foundation.NSArray SupportedDepthDataFormats() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SupportedDepthDataFormats.Value, Native.Library, "supportedDepthDataFormats"u8));
-        private static class Cache_UnsupportedCaptureOutputClasses { internal static nint Value; }
-        public Foundation.NSArray UnsupportedCaptureOutputClasses() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UnsupportedCaptureOutputClasses.Value, Native.Library, "unsupportedCaptureOutputClasses"u8));
         private static class Cache_SupportedMaxPhotoDimensions { internal static nint Value; }
         public Foundation.NSArray SupportedMaxPhotoDimensions() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SupportedMaxPhotoDimensions.Value, Native.Library, "supportedMaxPhotoDimensions"u8));
@@ -8994,18 +8025,9 @@ public static unsafe partial class AVFoundation
         private static class Cache_IsAutoVideoFrameRateSupported { internal static nint Value; }
         public bool IsAutoVideoFrameRateSupported() =>
             ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsAutoVideoFrameRateSupported.Value, Native.Library, "isAutoVideoFrameRateSupported"u8));
-        private static class Cache_IsPortraitEffectsMatteStillImageDeliverySupported { internal static nint Value; }
-        public bool IsPortraitEffectsMatteStillImageDeliverySupported() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsPortraitEffectsMatteStillImageDeliverySupported.Value, Native.Library, "isPortraitEffectsMatteStillImageDeliverySupported"u8));
-        private static class Cache_IsMultiCamSupported { internal static nint Value; }
-        public bool IsMultiCamSupported() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsMultiCamSupported.Value, Native.Library, "isMultiCamSupported"u8));
         private static class Cache_IsSpatialVideoCaptureSupported { internal static nint Value; }
         public bool IsSpatialVideoCaptureSupported() =>
             ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsSpatialVideoCaptureSupported.Value, Native.Library, "isSpatialVideoCaptureSupported"u8));
-        private static class Cache_GeometricDistortionCorrectedVideoFieldOfView { internal static nint Value; }
-        public float GeometricDistortionCorrectedVideoFieldOfView() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GeometricDistortionCorrectedVideoFieldOfView.Value, Native.Library, "geometricDistortionCorrectedVideoFieldOfView"u8));
         private static class Cache_IsCenterStageSupported { internal static nint Value; }
         public bool IsCenterStageSupported() =>
             ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsCenterStageSupported.Value, Native.Library, "isCenterStageSupported"u8));
@@ -9086,12 +8108,6 @@ public static unsafe partial class AVFoundation
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVFrameRateRange"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVFrameRateRange Init() =>
-            ((delegate* unmanaged<nint, nint, AVFrameRateRange>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVFrameRateRange New() =>
-            ((delegate* unmanaged<nint, nint, AVFrameRateRange>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_MinFrameRate { internal static nint Value; }
         public double MinFrameRate() =>
             ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MinFrameRate.Value, Native.Library, "minFrameRate"u8));
@@ -9112,12 +8128,6 @@ public static unsafe partial class AVFoundation
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVZoomRange"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVZoomRange Init() =>
-            ((delegate* unmanaged<nint, nint, AVZoomRange>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVZoomRange New() =>
-            ((delegate* unmanaged<nint, nint, AVZoomRange>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_ContainsZoomFactor { internal static nint Value; }
         public bool ContainsZoomFactor(double arg_zoomFactor) =>
             ((delegate* unmanaged<nint, nint, double, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ContainsZoomFactor.Value, Native.Library, "containsZoomFactor:"u8), arg_zoomFactor);
@@ -9135,12 +8145,6 @@ public static unsafe partial class AVFoundation
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVExposureBiasRange"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVExposureBiasRange Init() =>
-            ((delegate* unmanaged<nint, nint, AVExposureBiasRange>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVExposureBiasRange New() =>
-            ((delegate* unmanaged<nint, nint, AVExposureBiasRange>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_ContainsExposureBias { internal static nint Value; }
         public bool ContainsExposureBias(float arg_exposureBias) =>
             ((delegate* unmanaged<nint, nint, float, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ContainsExposureBias.Value, Native.Library, "containsExposureBias:"u8), arg_exposureBias);
@@ -9158,12 +8162,6 @@ public static unsafe partial class AVFoundation
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVCaptureDeviceInputSource"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVCaptureDeviceInputSource Init() =>
-            ((delegate* unmanaged<nint, nint, AVCaptureDeviceInputSource>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVCaptureDeviceInputSource New() =>
-            ((delegate* unmanaged<nint, nint, AVCaptureDeviceInputSource>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_InputSourceID { internal static nint Value; }
         public Foundation.NSString InputSourceID() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InputSourceID.Value, Native.Library, "inputSourceID"u8));
@@ -9178,12 +8176,6 @@ public static unsafe partial class AVFoundation
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVCaptureSystemPressureState"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVCaptureSystemPressureState Init() =>
-            ((delegate* unmanaged<nint, nint, AVCaptureSystemPressureState>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVCaptureSystemPressureState New() =>
-            ((delegate* unmanaged<nint, nint, AVCaptureSystemPressureState>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_Level { internal static nint Value; }
         public Foundation.NSString Level() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Level.Value, Native.Library, "level"u8));
@@ -9217,12 +8209,6 @@ public static unsafe partial class AVFoundation
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVCaptureSmartFramingMonitor"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVCaptureSmartFramingMonitor Init() =>
-            ((delegate* unmanaged<nint, nint, AVCaptureSmartFramingMonitor>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVCaptureSmartFramingMonitor New() =>
-            ((delegate* unmanaged<nint, nint, AVCaptureSmartFramingMonitor>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_StartMonitoringWithError { internal static nint Value; }
         public bool StartMonitoringWithError(Foundation.NSError* arg_outError) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StartMonitoringWithError.Value, Native.Library, "startMonitoringWithError:"u8), arg_outError);
@@ -9252,12 +8238,6 @@ public static unsafe partial class AVFoundation
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVCaptureFraming"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVCaptureFraming Init() =>
-            ((delegate* unmanaged<nint, nint, AVCaptureFraming>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVCaptureFraming New() =>
-            ((delegate* unmanaged<nint, nint, AVCaptureFraming>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_AspectRatio { internal static nint Value; }
         public Foundation.NSString AspectRatio() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AspectRatio.Value, Native.Library, "aspectRatio"u8));
@@ -9272,21 +8252,12 @@ public static unsafe partial class AVFoundation
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVCaptureDeviceDiscoverySession"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVCaptureDeviceDiscoverySession Init() =>
-            ((delegate* unmanaged<nint, nint, AVCaptureDeviceDiscoverySession>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVCaptureDeviceDiscoverySession New() =>
-            ((delegate* unmanaged<nint, nint, AVCaptureDeviceDiscoverySession>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_DiscoverySessionWithDeviceTypesMediaTypePosition { internal static nint Value; }
         public static AVCaptureDeviceDiscoverySession DiscoverySessionWithDeviceTypesMediaTypePosition(Foundation.NSArray arg_deviceTypes, Foundation.NSString arg_mediaType, AVFoundation.AVCaptureDevicePosition arg_position) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray, Foundation.NSString, AVFoundation.AVCaptureDevicePosition, AVCaptureDeviceDiscoverySession>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DiscoverySessionWithDeviceTypesMediaTypePosition.Value, Native.Library, "discoverySessionWithDeviceTypes:mediaType:position:"u8), arg_deviceTypes, arg_mediaType, arg_position);
         private static class Cache_Devices { internal static nint Value; }
         public Foundation.NSArray Devices() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Devices.Value, Native.Library, "devices"u8));
-        private static class Cache_SupportedMultiCamDeviceSets { internal static nint Value; }
-        public Foundation.NSArray SupportedMultiCamDeviceSets() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SupportedMultiCamDeviceSets.Value, Native.Library, "supportedMultiCamDeviceSets"u8));
     }
     public readonly partial struct AVCaptureDeviceRotationCoordinator(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -9295,12 +8266,6 @@ public static unsafe partial class AVFoundation
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVCaptureDeviceRotationCoordinator"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVCaptureDeviceRotationCoordinator Init() =>
-            ((delegate* unmanaged<nint, nint, AVCaptureDeviceRotationCoordinator>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVCaptureDeviceRotationCoordinator New() =>
-            ((delegate* unmanaged<nint, nint, AVCaptureDeviceRotationCoordinator>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_InitWithDevicePreviewLayer { internal static nint Value; }
         public AVCaptureDeviceRotationCoordinator InitWithDevicePreviewLayer(AVFoundation.AVCaptureDevice arg_device, QuartzCore.CALayer arg_previewLayer) =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVCaptureDevice, QuartzCore.CALayer, AVCaptureDeviceRotationCoordinator>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithDevicePreviewLayer.Value, Native.Library, "initWithDevice:previewLayer:"u8), arg_device, arg_previewLayer);
@@ -9423,57 +8388,12 @@ public static unsafe partial class AVFoundation
         private static class Cache_IsRunning { internal static nint Value; }
         public bool IsRunning() =>
             ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsRunning.Value, Native.Library, "isRunning"u8));
-        private static class Cache_IsInterrupted { internal static nint Value; }
-        public bool IsInterrupted() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsInterrupted.Value, Native.Library, "isInterrupted"u8));
-        private static class Cache_IsMultitaskingCameraAccessSupported { internal static nint Value; }
-        public bool IsMultitaskingCameraAccessSupported() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsMultitaskingCameraAccessSupported.Value, Native.Library, "isMultitaskingCameraAccessSupported"u8));
-        private static class Cache_IsMultitaskingCameraAccessEnabled { internal static nint Value; }
-        public bool IsMultitaskingCameraAccessEnabled() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsMultitaskingCameraAccessEnabled.Value, Native.Library, "isMultitaskingCameraAccessEnabled"u8));
-        private static class Cache_SetMultitaskingCameraAccessEnabled { internal static nint Value; }
-        public void SetMultitaskingCameraAccessEnabled(bool arg_multitaskingCameraAccessEnabled) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetMultitaskingCameraAccessEnabled.Value, Native.Library, "setMultitaskingCameraAccessEnabled:"u8), arg_multitaskingCameraAccessEnabled);
-        private static class Cache_UsesApplicationAudioSession { internal static nint Value; }
-        public bool UsesApplicationAudioSession() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UsesApplicationAudioSession.Value, Native.Library, "usesApplicationAudioSession"u8));
-        private static class Cache_SetUsesApplicationAudioSession { internal static nint Value; }
-        public void SetUsesApplicationAudioSession(bool arg_usesApplicationAudioSession) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetUsesApplicationAudioSession.Value, Native.Library, "setUsesApplicationAudioSession:"u8), arg_usesApplicationAudioSession);
-        private static class Cache_AutomaticallyConfiguresApplicationAudioSession { internal static nint Value; }
-        public bool AutomaticallyConfiguresApplicationAudioSession() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AutomaticallyConfiguresApplicationAudioSession.Value, Native.Library, "automaticallyConfiguresApplicationAudioSession"u8));
-        private static class Cache_SetAutomaticallyConfiguresApplicationAudioSession { internal static nint Value; }
-        public void SetAutomaticallyConfiguresApplicationAudioSession(bool arg_automaticallyConfiguresApplicationAudioSession) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAutomaticallyConfiguresApplicationAudioSession.Value, Native.Library, "setAutomaticallyConfiguresApplicationAudioSession:"u8), arg_automaticallyConfiguresApplicationAudioSession);
-        private static class Cache_ConfiguresApplicationAudioSessionToMixWithOthers { internal static nint Value; }
-        public bool ConfiguresApplicationAudioSessionToMixWithOthers() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConfiguresApplicationAudioSessionToMixWithOthers.Value, Native.Library, "configuresApplicationAudioSessionToMixWithOthers"u8));
-        private static class Cache_SetConfiguresApplicationAudioSessionToMixWithOthers { internal static nint Value; }
-        public void SetConfiguresApplicationAudioSessionToMixWithOthers(bool arg_configuresApplicationAudioSessionToMixWithOthers) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetConfiguresApplicationAudioSessionToMixWithOthers.Value, Native.Library, "setConfiguresApplicationAudioSessionToMixWithOthers:"u8), arg_configuresApplicationAudioSessionToMixWithOthers);
-        private static class Cache_ConfiguresApplicationAudioSessionForBluetoothHighQualityRecording { internal static nint Value; }
-        public bool ConfiguresApplicationAudioSessionForBluetoothHighQualityRecording() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConfiguresApplicationAudioSessionForBluetoothHighQualityRecording.Value, Native.Library, "configuresApplicationAudioSessionForBluetoothHighQualityRecording"u8));
-        private static class Cache_SetConfiguresApplicationAudioSessionForBluetoothHighQualityRecording { internal static nint Value; }
-        public void SetConfiguresApplicationAudioSessionForBluetoothHighQualityRecording(bool arg_configuresApplicationAudioSessionForBluetoothHighQualityRecording) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetConfiguresApplicationAudioSessionForBluetoothHighQualityRecording.Value, Native.Library, "setConfiguresApplicationAudioSessionForBluetoothHighQualityRecording:"u8), arg_configuresApplicationAudioSessionForBluetoothHighQualityRecording);
-        private static class Cache_AutomaticallyConfiguresCaptureDeviceForWideColor { internal static nint Value; }
-        public bool AutomaticallyConfiguresCaptureDeviceForWideColor() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AutomaticallyConfiguresCaptureDeviceForWideColor.Value, Native.Library, "automaticallyConfiguresCaptureDeviceForWideColor"u8));
-        private static class Cache_SetAutomaticallyConfiguresCaptureDeviceForWideColor { internal static nint Value; }
-        public void SetAutomaticallyConfiguresCaptureDeviceForWideColor(bool arg_automaticallyConfiguresCaptureDeviceForWideColor) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAutomaticallyConfiguresCaptureDeviceForWideColor.Value, Native.Library, "setAutomaticallyConfiguresCaptureDeviceForWideColor:"u8), arg_automaticallyConfiguresCaptureDeviceForWideColor);
         private static class Cache_SynchronizationClock { internal static nint Value; }
         public void* SynchronizationClock() =>
             ((delegate* unmanaged<nint, nint, void*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SynchronizationClock.Value, Native.Library, "synchronizationClock"u8));
         private static class Cache_MasterClock { internal static nint Value; }
         public void* MasterClock() =>
             ((delegate* unmanaged<nint, nint, void*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MasterClock.Value, Native.Library, "masterClock"u8));
-        private static class Cache_HardwareCost { internal static nint Value; }
-        public float HardwareCost() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HardwareCost.Value, Native.Library, "hardwareCost"u8));
         private static class Cache_IsManualDeferredStartSupported { internal static nint Value; }
         public bool IsManualDeferredStartSupported() =>
             ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsManualDeferredStartSupported.Value, Native.Library, "isManualDeferredStartSupported"u8));
@@ -9497,12 +8417,6 @@ public static unsafe partial class AVFoundation
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVCaptureInput"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVCaptureInput Init() =>
-            ((delegate* unmanaged<nint, nint, AVCaptureInput>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVCaptureInput New() =>
-            ((delegate* unmanaged<nint, nint, AVCaptureInput>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_Ports { internal static nint Value; }
         public Foundation.NSArray Ports() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Ports.Value, Native.Library, "ports"u8));
@@ -9514,12 +8428,6 @@ public static unsafe partial class AVFoundation
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVCaptureInputPort"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVCaptureInputPort Init() =>
-            ((delegate* unmanaged<nint, nint, AVCaptureInputPort>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVCaptureInputPort New() =>
-            ((delegate* unmanaged<nint, nint, AVCaptureInputPort>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_Input { internal static nint Value; }
         public AVFoundation.AVCaptureInput Input() =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVCaptureInput>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Input.Value, Native.Library, "input"u8));
@@ -9538,12 +8446,6 @@ public static unsafe partial class AVFoundation
         private static class Cache_Clock { internal static nint Value; }
         public void* Clock() =>
             ((delegate* unmanaged<nint, nint, void*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Clock.Value, Native.Library, "clock"u8));
-        private static class Cache_SourceDeviceType { internal static nint Value; }
-        public Foundation.NSString SourceDeviceType() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SourceDeviceType.Value, Native.Library, "sourceDeviceType"u8));
-        private static class Cache_SourceDevicePosition { internal static nint Value; }
-        public AVFoundation.AVCaptureDevicePosition SourceDevicePosition() =>
-            ((delegate* unmanaged<nint, nint, AVFoundation.AVCaptureDevicePosition>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SourceDevicePosition.Value, Native.Library, "sourceDevicePosition"u8));
     }
     public readonly partial struct AVCaptureOutput(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -9552,12 +8454,6 @@ public static unsafe partial class AVFoundation
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVCaptureOutput"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVCaptureOutput Init() =>
-            ((delegate* unmanaged<nint, nint, AVCaptureOutput>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVCaptureOutput New() =>
-            ((delegate* unmanaged<nint, nint, AVCaptureOutput>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_ConnectionWithMediaType { internal static nint Value; }
         public AVFoundation.AVCaptureConnection ConnectionWithMediaType(Foundation.NSString arg_mediaType) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, AVFoundation.AVCaptureConnection>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConnectionWithMediaType.Value, Native.Library, "connectionWithMediaType:"u8), arg_mediaType);
@@ -9590,12 +8486,6 @@ public static unsafe partial class AVFoundation
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVCaptureConnection"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVCaptureConnection Init() =>
-            ((delegate* unmanaged<nint, nint, AVCaptureConnection>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVCaptureConnection New() =>
-            ((delegate* unmanaged<nint, nint, AVCaptureConnection>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_ConnectionWithInputPortsOutput { internal static nint Value; }
         public static AVCaptureConnection ConnectionWithInputPortsOutput(Foundation.NSArray arg_ports, AVFoundation.AVCaptureOutput arg_output) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray, AVFoundation.AVCaptureOutput, AVCaptureConnection>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ConnectionWithInputPortsOutput.Value, Native.Library, "connectionWithInputPorts:output:"u8), arg_ports, arg_output);
@@ -9689,45 +8579,6 @@ public static unsafe partial class AVFoundation
         private static class Cache_SetVideoMaxFrameDuration { internal static nint Value; }
         public void SetVideoMaxFrameDuration(CoreMedia.CMTime arg_videoMaxFrameDuration) =>
             ((delegate* unmanaged<nint, nint, CoreMedia.CMTime, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetVideoMaxFrameDuration.Value, Native.Library, "setVideoMaxFrameDuration:"u8), arg_videoMaxFrameDuration);
-        private static class Cache_VideoMaxScaleAndCropFactor { internal static nint Value; }
-        public double VideoMaxScaleAndCropFactor() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_VideoMaxScaleAndCropFactor.Value, Native.Library, "videoMaxScaleAndCropFactor"u8));
-        private static class Cache_VideoScaleAndCropFactor { internal static nint Value; }
-        public double VideoScaleAndCropFactor() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_VideoScaleAndCropFactor.Value, Native.Library, "videoScaleAndCropFactor"u8));
-        private static class Cache_SetVideoScaleAndCropFactor { internal static nint Value; }
-        public void SetVideoScaleAndCropFactor(double arg_videoScaleAndCropFactor) =>
-            ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetVideoScaleAndCropFactor.Value, Native.Library, "setVideoScaleAndCropFactor:"u8), arg_videoScaleAndCropFactor);
-        private static class Cache_PreferredVideoStabilizationMode { internal static nint Value; }
-        public AVFoundation.AVCaptureVideoStabilizationMode PreferredVideoStabilizationMode() =>
-            ((delegate* unmanaged<nint, nint, AVFoundation.AVCaptureVideoStabilizationMode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PreferredVideoStabilizationMode.Value, Native.Library, "preferredVideoStabilizationMode"u8));
-        private static class Cache_SetPreferredVideoStabilizationMode { internal static nint Value; }
-        public void SetPreferredVideoStabilizationMode(AVFoundation.AVCaptureVideoStabilizationMode arg_preferredVideoStabilizationMode) =>
-            ((delegate* unmanaged<nint, nint, AVFoundation.AVCaptureVideoStabilizationMode, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPreferredVideoStabilizationMode.Value, Native.Library, "setPreferredVideoStabilizationMode:"u8), arg_preferredVideoStabilizationMode);
-        private static class Cache_ActiveVideoStabilizationMode { internal static nint Value; }
-        public AVFoundation.AVCaptureVideoStabilizationMode ActiveVideoStabilizationMode() =>
-            ((delegate* unmanaged<nint, nint, AVFoundation.AVCaptureVideoStabilizationMode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ActiveVideoStabilizationMode.Value, Native.Library, "activeVideoStabilizationMode"u8));
-        private static class Cache_IsVideoStabilizationSupported { internal static nint Value; }
-        public bool IsVideoStabilizationSupported() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsVideoStabilizationSupported.Value, Native.Library, "isVideoStabilizationSupported"u8));
-        private static class Cache_IsVideoStabilizationEnabled { internal static nint Value; }
-        public bool IsVideoStabilizationEnabled() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsVideoStabilizationEnabled.Value, Native.Library, "isVideoStabilizationEnabled"u8));
-        private static class Cache_EnablesVideoStabilizationWhenAvailable { internal static nint Value; }
-        public bool EnablesVideoStabilizationWhenAvailable() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EnablesVideoStabilizationWhenAvailable.Value, Native.Library, "enablesVideoStabilizationWhenAvailable"u8));
-        private static class Cache_SetEnablesVideoStabilizationWhenAvailable { internal static nint Value; }
-        public void SetEnablesVideoStabilizationWhenAvailable(bool arg_enablesVideoStabilizationWhenAvailable) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetEnablesVideoStabilizationWhenAvailable.Value, Native.Library, "setEnablesVideoStabilizationWhenAvailable:"u8), arg_enablesVideoStabilizationWhenAvailable);
-        private static class Cache_IsCameraIntrinsicMatrixDeliverySupported { internal static nint Value; }
-        public bool IsCameraIntrinsicMatrixDeliverySupported() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsCameraIntrinsicMatrixDeliverySupported.Value, Native.Library, "isCameraIntrinsicMatrixDeliverySupported"u8));
-        private static class Cache_IsCameraIntrinsicMatrixDeliveryEnabled { internal static nint Value; }
-        public bool IsCameraIntrinsicMatrixDeliveryEnabled() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsCameraIntrinsicMatrixDeliveryEnabled.Value, Native.Library, "isCameraIntrinsicMatrixDeliveryEnabled"u8));
-        private static class Cache_SetCameraIntrinsicMatrixDeliveryEnabled { internal static nint Value; }
-        public void SetCameraIntrinsicMatrixDeliveryEnabled(bool arg_cameraIntrinsicMatrixDeliveryEnabled) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetCameraIntrinsicMatrixDeliveryEnabled.Value, Native.Library, "setCameraIntrinsicMatrixDeliveryEnabled:"u8), arg_cameraIntrinsicMatrixDeliveryEnabled);
     }
     public readonly partial struct AVCaptureVideoPreviewLayer(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -9781,33 +8632,6 @@ public static unsafe partial class AVFoundation
         private static class Cache_SetVideoGravity { internal static nint Value; }
         public void SetVideoGravity(Foundation.NSString arg_videoGravity) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetVideoGravity.Value, Native.Library, "setVideoGravity:"u8), arg_videoGravity);
-        private static class Cache_IsPreviewing { internal static nint Value; }
-        public bool IsPreviewing() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsPreviewing.Value, Native.Library, "isPreviewing"u8));
-        private static class Cache_IsOrientationSupported { internal static nint Value; }
-        public bool IsOrientationSupported() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsOrientationSupported.Value, Native.Library, "isOrientationSupported"u8));
-        private static class Cache_Orientation { internal static nint Value; }
-        public AVFoundation.AVCaptureVideoOrientation Orientation() =>
-            ((delegate* unmanaged<nint, nint, AVFoundation.AVCaptureVideoOrientation>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Orientation.Value, Native.Library, "orientation"u8));
-        private static class Cache_SetOrientation { internal static nint Value; }
-        public void SetOrientation(AVFoundation.AVCaptureVideoOrientation arg_orientation) =>
-            ((delegate* unmanaged<nint, nint, AVFoundation.AVCaptureVideoOrientation, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetOrientation.Value, Native.Library, "setOrientation:"u8), arg_orientation);
-        private static class Cache_IsMirroringSupported { internal static nint Value; }
-        public bool IsMirroringSupported() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsMirroringSupported.Value, Native.Library, "isMirroringSupported"u8));
-        private static class Cache_AutomaticallyAdjustsMirroring { internal static nint Value; }
-        public bool AutomaticallyAdjustsMirroring() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AutomaticallyAdjustsMirroring.Value, Native.Library, "automaticallyAdjustsMirroring"u8));
-        private static class Cache_SetAutomaticallyAdjustsMirroring { internal static nint Value; }
-        public void SetAutomaticallyAdjustsMirroring(bool arg_automaticallyAdjustsMirroring) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAutomaticallyAdjustsMirroring.Value, Native.Library, "setAutomaticallyAdjustsMirroring:"u8), arg_automaticallyAdjustsMirroring);
-        private static class Cache_IsMirrored { internal static nint Value; }
-        public bool IsMirrored() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsMirrored.Value, Native.Library, "isMirrored"u8));
-        private static class Cache_SetMirrored { internal static nint Value; }
-        public void SetMirrored(bool arg_mirrored) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetMirrored.Value, Native.Library, "setMirrored:"u8), arg_mirrored);
         private static class Cache_IsDeferredStartSupported { internal static nint Value; }
         public bool IsDeferredStartSupported() =>
             ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsDeferredStartSupported.Value, Native.Library, "isDeferredStartSupported"u8));
@@ -9825,12 +8649,6 @@ public static unsafe partial class AVFoundation
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVMetadataObject"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVMetadataObject Init() =>
-            ((delegate* unmanaged<nint, nint, AVMetadataObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVMetadataObject New() =>
-            ((delegate* unmanaged<nint, nint, AVMetadataObject>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_Time { internal static nint Value; }
         public CoreMedia.CMTime Time() =>
             ((delegate* unmanaged<nint, nint, CoreMedia.CMTime>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Time.Value, Native.Library, "time"u8));
@@ -9863,12 +8681,6 @@ public static unsafe partial class AVFoundation
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVCaptureAudioChannel"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVCaptureAudioChannel Init() =>
-            ((delegate* unmanaged<nint, nint, AVCaptureAudioChannel>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVCaptureAudioChannel New() =>
-            ((delegate* unmanaged<nint, nint, AVCaptureAudioChannel>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_AveragePowerLevel { internal static nint Value; }
         public float AveragePowerLevel() =>
             ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AveragePowerLevel.Value, Native.Library, "averagePowerLevel"u8));
@@ -9914,12 +8726,6 @@ public static unsafe partial class AVFoundation
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVCaptureControl"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVCaptureControl Init() =>
-            ((delegate* unmanaged<nint, nint, AVCaptureControl>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVCaptureControl New() =>
-            ((delegate* unmanaged<nint, nint, AVCaptureControl>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_IsEnabled { internal static nint Value; }
         public bool IsEnabled() =>
             ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsEnabled.Value, Native.Library, "isEnabled"u8));
@@ -10002,6 +8808,8 @@ public static unsafe partial class AVFoundation
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "AVCaptureAudioDataOutputSampleBufferDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_CaptureOutputDidOutputSampleBufferFromConnection { internal static nint Value; }
+        public bool CanInvoke_CaptureOutputDidOutputSampleBufferFromConnection() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_CaptureOutputDidOutputSampleBufferFromConnection.Value, Native.Library, "captureOutput:didOutputSampleBuffer:fromConnection:"u8)));
         public void CaptureOutputDidOutputSampleBufferFromConnection(AVFoundation.AVCaptureOutput arg_output, void* arg_sampleBuffer, AVFoundation.AVCaptureConnection arg_connection) =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVCaptureOutput, void*, AVFoundation.AVCaptureConnection, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CaptureOutputDidOutputSampleBufferFromConnection.Value, Native.Library, "captureOutput:didOutputSampleBuffer:fromConnection:"u8), arg_output, arg_sampleBuffer, arg_connection);
     }
@@ -10073,9 +8881,13 @@ public static unsafe partial class AVFoundation
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "AVCaptureDepthDataOutputDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_DepthDataOutputDidOutputDepthDataTimestampConnection { internal static nint Value; }
+        public bool CanInvoke_DepthDataOutputDidOutputDepthDataTimestampConnection() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_DepthDataOutputDidOutputDepthDataTimestampConnection.Value, Native.Library, "depthDataOutput:didOutputDepthData:timestamp:connection:"u8)));
         public void DepthDataOutputDidOutputDepthDataTimestampConnection(AVFoundation.AVCaptureDepthDataOutput arg_output, AVFoundation.AVDepthData arg_depthData, CoreMedia.CMTime arg_timestamp, AVFoundation.AVCaptureConnection arg_connection) =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVCaptureDepthDataOutput, AVFoundation.AVDepthData, CoreMedia.CMTime, AVFoundation.AVCaptureConnection, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DepthDataOutputDidOutputDepthDataTimestampConnection.Value, Native.Library, "depthDataOutput:didOutputDepthData:timestamp:connection:"u8), arg_output, arg_depthData, arg_timestamp, arg_connection);
         private static class Cache_DepthDataOutputDidDropDepthDataTimestampConnectionReason { internal static nint Value; }
+        public bool CanInvoke_DepthDataOutputDidDropDepthDataTimestampConnectionReason() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_DepthDataOutputDidDropDepthDataTimestampConnectionReason.Value, Native.Library, "depthDataOutput:didDropDepthData:timestamp:connection:reason:"u8)));
         public void DepthDataOutputDidDropDepthDataTimestampConnectionReason(AVFoundation.AVCaptureDepthDataOutput arg_output, AVFoundation.AVDepthData arg_depthData, CoreMedia.CMTime arg_timestamp, AVFoundation.AVCaptureConnection arg_connection, AVFoundation.AVCaptureOutputDataDroppedReason arg_reason) =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVCaptureDepthDataOutput, AVFoundation.AVDepthData, CoreMedia.CMTime, AVFoundation.AVCaptureConnection, AVFoundation.AVCaptureOutputDataDroppedReason, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DepthDataOutputDidDropDepthDataTimestampConnectionReason.Value, Native.Library, "depthDataOutput:didDropDepthData:timestamp:connection:reason:"u8), arg_output, arg_depthData, arg_timestamp, arg_connection, arg_reason);
     }
@@ -10148,6 +8960,8 @@ public static unsafe partial class AVFoundation
         public bool CaptureOutputShouldProvideSampleAccurateRecordingStart(AVFoundation.AVCaptureOutput arg_output) =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVCaptureOutput, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CaptureOutputShouldProvideSampleAccurateRecordingStart.Value, Native.Library, "captureOutputShouldProvideSampleAccurateRecordingStart:"u8), arg_output);
         private static class Cache_CaptureOutputDidOutputSampleBufferFromConnection { internal static nint Value; }
+        public bool CanInvoke_CaptureOutputDidOutputSampleBufferFromConnection() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_CaptureOutputDidOutputSampleBufferFromConnection.Value, Native.Library, "captureOutput:didOutputSampleBuffer:fromConnection:"u8)));
         public void CaptureOutputDidOutputSampleBufferFromConnection(AVFoundation.AVCaptureFileOutput arg_output, void* arg_sampleBuffer, AVFoundation.AVCaptureConnection arg_connection) =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVCaptureFileOutput, void*, AVFoundation.AVCaptureConnection, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CaptureOutputDidOutputSampleBufferFromConnection.Value, Native.Library, "captureOutput:didOutputSampleBuffer:fromConnection:"u8), arg_output, arg_sampleBuffer, arg_connection);
     }
@@ -10158,18 +8972,28 @@ public static unsafe partial class AVFoundation
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "AVCaptureFileOutputRecordingDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_CaptureOutputDidStartRecordingToOutputFileAtURLFromConnections { internal static nint Value; }
+        public bool CanInvoke_CaptureOutputDidStartRecordingToOutputFileAtURLFromConnections() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_CaptureOutputDidStartRecordingToOutputFileAtURLFromConnections.Value, Native.Library, "captureOutput:didStartRecordingToOutputFileAtURL:fromConnections:"u8)));
         public void CaptureOutputDidStartRecordingToOutputFileAtURLFromConnections(AVFoundation.AVCaptureFileOutput arg_output, Foundation.NSURL arg_fileURL, Foundation.NSArray arg_connections) =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVCaptureFileOutput, Foundation.NSURL, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CaptureOutputDidStartRecordingToOutputFileAtURLFromConnections.Value, Native.Library, "captureOutput:didStartRecordingToOutputFileAtURL:fromConnections:"u8), arg_output, arg_fileURL, arg_connections);
         private static class Cache_CaptureOutputDidStartRecordingToOutputFileAtURLStartPTSFromConnections { internal static nint Value; }
+        public bool CanInvoke_CaptureOutputDidStartRecordingToOutputFileAtURLStartPTSFromConnections() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_CaptureOutputDidStartRecordingToOutputFileAtURLStartPTSFromConnections.Value, Native.Library, "captureOutput:didStartRecordingToOutputFileAtURL:startPTS:fromConnections:"u8)));
         public void CaptureOutputDidStartRecordingToOutputFileAtURLStartPTSFromConnections(AVFoundation.AVCaptureFileOutput arg_output, Foundation.NSURL arg_fileURL, CoreMedia.CMTime arg_startPTS, Foundation.NSArray arg_connections) =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVCaptureFileOutput, Foundation.NSURL, CoreMedia.CMTime, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CaptureOutputDidStartRecordingToOutputFileAtURLStartPTSFromConnections.Value, Native.Library, "captureOutput:didStartRecordingToOutputFileAtURL:startPTS:fromConnections:"u8), arg_output, arg_fileURL, arg_startPTS, arg_connections);
         private static class Cache_CaptureOutputDidPauseRecordingToOutputFileAtURLFromConnections { internal static nint Value; }
+        public bool CanInvoke_CaptureOutputDidPauseRecordingToOutputFileAtURLFromConnections() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_CaptureOutputDidPauseRecordingToOutputFileAtURLFromConnections.Value, Native.Library, "captureOutput:didPauseRecordingToOutputFileAtURL:fromConnections:"u8)));
         public void CaptureOutputDidPauseRecordingToOutputFileAtURLFromConnections(AVFoundation.AVCaptureFileOutput arg_output, Foundation.NSURL arg_fileURL, Foundation.NSArray arg_connections) =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVCaptureFileOutput, Foundation.NSURL, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CaptureOutputDidPauseRecordingToOutputFileAtURLFromConnections.Value, Native.Library, "captureOutput:didPauseRecordingToOutputFileAtURL:fromConnections:"u8), arg_output, arg_fileURL, arg_connections);
         private static class Cache_CaptureOutputDidResumeRecordingToOutputFileAtURLFromConnections { internal static nint Value; }
+        public bool CanInvoke_CaptureOutputDidResumeRecordingToOutputFileAtURLFromConnections() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_CaptureOutputDidResumeRecordingToOutputFileAtURLFromConnections.Value, Native.Library, "captureOutput:didResumeRecordingToOutputFileAtURL:fromConnections:"u8)));
         public void CaptureOutputDidResumeRecordingToOutputFileAtURLFromConnections(AVFoundation.AVCaptureFileOutput arg_output, Foundation.NSURL arg_fileURL, Foundation.NSArray arg_connections) =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVCaptureFileOutput, Foundation.NSURL, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CaptureOutputDidResumeRecordingToOutputFileAtURLFromConnections.Value, Native.Library, "captureOutput:didResumeRecordingToOutputFileAtURL:fromConnections:"u8), arg_output, arg_fileURL, arg_connections);
         private static class Cache_CaptureOutputWillFinishRecordingToOutputFileAtURLFromConnectionsError { internal static nint Value; }
+        public bool CanInvoke_CaptureOutputWillFinishRecordingToOutputFileAtURLFromConnectionsError() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_CaptureOutputWillFinishRecordingToOutputFileAtURLFromConnectionsError.Value, Native.Library, "captureOutput:willFinishRecordingToOutputFileAtURL:fromConnections:error:"u8)));
         public void CaptureOutputWillFinishRecordingToOutputFileAtURLFromConnectionsError(AVFoundation.AVCaptureFileOutput arg_output, Foundation.NSURL arg_fileURL, Foundation.NSArray arg_connections, Foundation.NSError arg_error) =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVCaptureFileOutput, Foundation.NSURL, Foundation.NSArray, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CaptureOutputWillFinishRecordingToOutputFileAtURLFromConnectionsError.Value, Native.Library, "captureOutput:willFinishRecordingToOutputFileAtURL:fromConnections:error:"u8), arg_output, arg_fileURL, arg_connections, arg_error);
         private static class Cache_CaptureOutputDidFinishRecordingToOutputFileAtURLFromConnectionsError { internal static nint Value; }
@@ -10189,21 +9013,12 @@ public static unsafe partial class AVFoundation
         private static class Cache_New { internal static nint Value; }
         public static AVCaptureMovieFileOutput New() =>
             ((delegate* unmanaged<nint, nint, AVCaptureMovieFileOutput>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_SupportedOutputSettingsKeysForConnection { internal static nint Value; }
-        public Foundation.NSArray SupportedOutputSettingsKeysForConnection(AVFoundation.AVCaptureConnection arg_connection) =>
-            ((delegate* unmanaged<nint, nint, AVFoundation.AVCaptureConnection, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SupportedOutputSettingsKeysForConnection.Value, Native.Library, "supportedOutputSettingsKeysForConnection:"u8), arg_connection);
         private static class Cache_OutputSettingsForConnection { internal static nint Value; }
         public Foundation.NSDictionary OutputSettingsForConnection(AVFoundation.AVCaptureConnection arg_connection) =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVCaptureConnection, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_OutputSettingsForConnection.Value, Native.Library, "outputSettingsForConnection:"u8), arg_connection);
         private static class Cache_SetOutputSettingsForConnection { internal static nint Value; }
         public void SetOutputSettingsForConnection(Foundation.NSDictionary arg_outputSettings, AVFoundation.AVCaptureConnection arg_connection) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSDictionary, AVFoundation.AVCaptureConnection, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetOutputSettingsForConnection.Value, Native.Library, "setOutputSettings:forConnection:"u8), arg_outputSettings, arg_connection);
-        private static class Cache_RecordsVideoOrientationAndMirroringChangesAsMetadataTrackForConnection { internal static nint Value; }
-        public bool RecordsVideoOrientationAndMirroringChangesAsMetadataTrackForConnection(AVFoundation.AVCaptureConnection arg_connection) =>
-            ((delegate* unmanaged<nint, nint, AVFoundation.AVCaptureConnection, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RecordsVideoOrientationAndMirroringChangesAsMetadataTrackForConnection.Value, Native.Library, "recordsVideoOrientationAndMirroringChangesAsMetadataTrackForConnection:"u8), arg_connection);
-        private static class Cache_SetRecordsVideoOrientationAndMirroringChangesAsMetadataTrackForConnection { internal static nint Value; }
-        public void SetRecordsVideoOrientationAndMirroringChangesAsMetadataTrackForConnection(bool arg_doRecordChanges, AVFoundation.AVCaptureConnection arg_connection) =>
-            ((delegate* unmanaged<nint, nint, bool, AVFoundation.AVCaptureConnection, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetRecordsVideoOrientationAndMirroringChangesAsMetadataTrackForConnection.Value, Native.Library, "setRecordsVideoOrientationAndMirroringChanges:asMetadataTrackForConnection:"u8), arg_doRecordChanges, arg_connection);
         private static class Cache_SetPrimaryConstituentDeviceSwitchingBehaviorForRecordingRestrictedSwitchingBehaviorConditions { internal static nint Value; }
         public void SetPrimaryConstituentDeviceSwitchingBehaviorForRecordingRestrictedSwitchingBehaviorConditions(AVFoundation.AVCapturePrimaryConstituentDeviceSwitchingBehavior arg_switchingBehavior, AVFoundation.AVCapturePrimaryConstituentDeviceRestrictedSwitchingBehaviorConditions arg_restrictedSwitchingBehaviorConditions) =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVCapturePrimaryConstituentDeviceSwitchingBehavior, AVFoundation.AVCapturePrimaryConstituentDeviceRestrictedSwitchingBehaviorConditions, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPrimaryConstituentDeviceSwitchingBehaviorForRecordingRestrictedSwitchingBehaviorConditions.Value, Native.Library, "setPrimaryConstituentDeviceSwitchingBehaviorForRecording:restrictedSwitchingBehaviorConditions:"u8), arg_switchingBehavior, arg_restrictedSwitchingBehaviorConditions);
@@ -10219,9 +9034,6 @@ public static unsafe partial class AVFoundation
         private static class Cache_SetMetadata { internal static nint Value; }
         public void SetMetadata(Foundation.NSArray arg_metadata) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetMetadata.Value, Native.Library, "setMetadata:"u8), arg_metadata);
-        private static class Cache_AvailableVideoCodecTypes { internal static nint Value; }
-        public Foundation.NSArray AvailableVideoCodecTypes() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AvailableVideoCodecTypes.Value, Native.Library, "availableVideoCodecTypes"u8));
         private static class Cache_IsPrimaryConstituentDeviceSwitchingBehaviorForRecordingEnabled { internal static nint Value; }
         public bool IsPrimaryConstituentDeviceSwitchingBehaviorForRecordingEnabled() =>
             ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsPrimaryConstituentDeviceSwitchingBehaviorForRecordingEnabled.Value, Native.Library, "isPrimaryConstituentDeviceSwitchingBehaviorForRecordingEnabled"u8));
@@ -10443,6 +9255,8 @@ public static unsafe partial class AVFoundation
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "AVCaptureMetadataOutputObjectsDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_CaptureOutputDidOutputMetadataObjectsFromConnection { internal static nint Value; }
+        public bool CanInvoke_CaptureOutputDidOutputMetadataObjectsFromConnection() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_CaptureOutputDidOutputMetadataObjectsFromConnection.Value, Native.Library, "captureOutput:didOutputMetadataObjects:fromConnection:"u8)));
         public void CaptureOutputDidOutputMetadataObjectsFromConnection(AVFoundation.AVCaptureOutput arg_output, Foundation.NSArray arg_metadataObjects, AVFoundation.AVCaptureConnection arg_connection) =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVCaptureOutput, Foundation.NSArray, AVFoundation.AVCaptureConnection, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CaptureOutputDidOutputMetadataObjectsFromConnection.Value, Native.Library, "captureOutput:didOutputMetadataObjects:fromConnection:"u8), arg_output, arg_metadataObjects, arg_connection);
     }
@@ -10462,63 +9276,21 @@ public static unsafe partial class AVFoundation
         private static class Cache_CapturePhotoWithSettingsDelegate { internal static nint Value; }
         public void CapturePhotoWithSettingsDelegate(AVFoundation.AVCapturePhotoSettings arg_settings, AVFoundation.AVCapturePhotoCaptureDelegateProtocol arg_delegate) =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVCapturePhotoSettings, AVFoundation.AVCapturePhotoCaptureDelegateProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CapturePhotoWithSettingsDelegate.Value, Native.Library, "capturePhotoWithSettings:delegate:"u8), arg_settings, arg_delegate);
-        private static class Cache_SetPreparedPhotoSettingsArrayCompletionHandler { internal static nint Value; }
-        public void SetPreparedPhotoSettingsArrayCompletionHandler(Foundation.NSArray arg_preparedPhotoSettingsArray, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPreparedPhotoSettingsArrayCompletionHandler.Value, Native.Library, "setPreparedPhotoSettingsArray:completionHandler:"u8), arg_preparedPhotoSettingsArray, arg_completionHandler);
-        private static class Cache_IsBayerRAWPixelFormat { internal static nint Value; }
-        public static bool IsBayerRAWPixelFormat(uint arg_pixelFormat) =>
-            ((delegate* unmanaged<nint, nint, uint, bool>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_IsBayerRAWPixelFormat.Value, Native.Library, "isBayerRAWPixelFormat:"u8), arg_pixelFormat);
-        private static class Cache_IsAppleProRAWPixelFormat { internal static nint Value; }
-        public static bool IsAppleProRAWPixelFormat(uint arg_pixelFormat) =>
-            ((delegate* unmanaged<nint, nint, uint, bool>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_IsAppleProRAWPixelFormat.Value, Native.Library, "isAppleProRAWPixelFormat:"u8), arg_pixelFormat);
         private static class Cache_SupportedPhotoPixelFormatTypesForFileType { internal static nint Value; }
         public Foundation.NSArray SupportedPhotoPixelFormatTypesForFileType(Foundation.NSString arg_fileType) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SupportedPhotoPixelFormatTypesForFileType.Value, Native.Library, "supportedPhotoPixelFormatTypesForFileType:"u8), arg_fileType);
         private static class Cache_SupportedPhotoCodecTypesForFileType { internal static nint Value; }
         public Foundation.NSArray SupportedPhotoCodecTypesForFileType(Foundation.NSString arg_fileType) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SupportedPhotoCodecTypesForFileType.Value, Native.Library, "supportedPhotoCodecTypesForFileType:"u8), arg_fileType);
-        private static class Cache_SupportedRawPhotoCodecTypesForRawPhotoPixelFormatTypeFileType { internal static nint Value; }
-        public Foundation.NSArray SupportedRawPhotoCodecTypesForRawPhotoPixelFormatTypeFileType(uint arg_pixelFormatType, Foundation.NSString arg_fileType) =>
-            ((delegate* unmanaged<nint, nint, uint, Foundation.NSString, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SupportedRawPhotoCodecTypesForRawPhotoPixelFormatTypeFileType.Value, Native.Library, "supportedRawPhotoCodecTypesForRawPhotoPixelFormatType:fileType:"u8), arg_pixelFormatType, arg_fileType);
-        private static class Cache_SupportedRawPhotoPixelFormatTypesForFileType { internal static nint Value; }
-        public Foundation.NSArray SupportedRawPhotoPixelFormatTypesForFileType(Foundation.NSString arg_fileType) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SupportedRawPhotoPixelFormatTypesForFileType.Value, Native.Library, "supportedRawPhotoPixelFormatTypesForFileType:"u8), arg_fileType);
-        private static class Cache_JPEGPhotoDataRepresentationForJPEGSampleBufferPreviewPhotoSampleBuffer { internal static nint Value; }
-        public static Foundation.NSData JPEGPhotoDataRepresentationForJPEGSampleBufferPreviewPhotoSampleBuffer(void* arg_JPEGSampleBuffer, void* arg_previewPhotoSampleBuffer) =>
-            ((delegate* unmanaged<nint, nint, void*, void*, Foundation.NSData>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_JPEGPhotoDataRepresentationForJPEGSampleBufferPreviewPhotoSampleBuffer.Value, Native.Library, "JPEGPhotoDataRepresentationForJPEGSampleBuffer:previewPhotoSampleBuffer:"u8), arg_JPEGSampleBuffer, arg_previewPhotoSampleBuffer);
-        private static class Cache_DNGPhotoDataRepresentationForRawSampleBufferPreviewPhotoSampleBuffer { internal static nint Value; }
-        public static Foundation.NSData DNGPhotoDataRepresentationForRawSampleBufferPreviewPhotoSampleBuffer(void* arg_rawSampleBuffer, void* arg_previewPhotoSampleBuffer) =>
-            ((delegate* unmanaged<nint, nint, void*, void*, Foundation.NSData>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DNGPhotoDataRepresentationForRawSampleBufferPreviewPhotoSampleBuffer.Value, Native.Library, "DNGPhotoDataRepresentationForRawSampleBuffer:previewPhotoSampleBuffer:"u8), arg_rawSampleBuffer, arg_previewPhotoSampleBuffer);
-        private static class Cache_PreparedPhotoSettingsArray { internal static nint Value; }
-        public Foundation.NSArray PreparedPhotoSettingsArray() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PreparedPhotoSettingsArray.Value, Native.Library, "preparedPhotoSettingsArray"u8));
         private static class Cache_AvailablePhotoPixelFormatTypes { internal static nint Value; }
         public Foundation.NSArray AvailablePhotoPixelFormatTypes() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AvailablePhotoPixelFormatTypes.Value, Native.Library, "availablePhotoPixelFormatTypes"u8));
         private static class Cache_AvailablePhotoCodecTypes { internal static nint Value; }
         public Foundation.NSArray AvailablePhotoCodecTypes() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AvailablePhotoCodecTypes.Value, Native.Library, "availablePhotoCodecTypes"u8));
-        private static class Cache_AvailableRawPhotoCodecTypes { internal static nint Value; }
-        public Foundation.NSArray AvailableRawPhotoCodecTypes() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AvailableRawPhotoCodecTypes.Value, Native.Library, "availableRawPhotoCodecTypes"u8));
-        private static class Cache_IsAppleProRAWSupported { internal static nint Value; }
-        public bool IsAppleProRAWSupported() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsAppleProRAWSupported.Value, Native.Library, "isAppleProRAWSupported"u8));
-        private static class Cache_IsAppleProRAWEnabled { internal static nint Value; }
-        public bool IsAppleProRAWEnabled() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsAppleProRAWEnabled.Value, Native.Library, "isAppleProRAWEnabled"u8));
-        private static class Cache_SetAppleProRAWEnabled { internal static nint Value; }
-        public void SetAppleProRAWEnabled(bool arg_appleProRAWEnabled) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAppleProRAWEnabled.Value, Native.Library, "setAppleProRAWEnabled:"u8), arg_appleProRAWEnabled);
-        private static class Cache_AvailableRawPhotoPixelFormatTypes { internal static nint Value; }
-        public Foundation.NSArray AvailableRawPhotoPixelFormatTypes() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AvailableRawPhotoPixelFormatTypes.Value, Native.Library, "availableRawPhotoPixelFormatTypes"u8));
         private static class Cache_AvailablePhotoFileTypes { internal static nint Value; }
         public Foundation.NSArray AvailablePhotoFileTypes() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AvailablePhotoFileTypes.Value, Native.Library, "availablePhotoFileTypes"u8));
-        private static class Cache_AvailableRawPhotoFileTypes { internal static nint Value; }
-        public Foundation.NSArray AvailableRawPhotoFileTypes() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AvailableRawPhotoFileTypes.Value, Native.Library, "availableRawPhotoFileTypes"u8));
         private static class Cache_MaxPhotoQualityPrioritization { internal static nint Value; }
         public AVFoundation.AVCapturePhotoQualityPrioritization MaxPhotoQualityPrioritization() =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVCapturePhotoQualityPrioritization>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MaxPhotoQualityPrioritization.Value, Native.Library, "maxPhotoQualityPrioritization"u8));
@@ -10537,63 +9309,9 @@ public static unsafe partial class AVFoundation
         private static class Cache_SetFastCapturePrioritizationEnabled { internal static nint Value; }
         public void SetFastCapturePrioritizationEnabled(bool arg_fastCapturePrioritizationEnabled) =>
             ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetFastCapturePrioritizationEnabled.Value, Native.Library, "setFastCapturePrioritizationEnabled:"u8), arg_fastCapturePrioritizationEnabled);
-        private static class Cache_IsAutoDeferredPhotoDeliverySupported { internal static nint Value; }
-        public bool IsAutoDeferredPhotoDeliverySupported() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsAutoDeferredPhotoDeliverySupported.Value, Native.Library, "isAutoDeferredPhotoDeliverySupported"u8));
-        private static class Cache_IsAutoDeferredPhotoDeliveryEnabled { internal static nint Value; }
-        public bool IsAutoDeferredPhotoDeliveryEnabled() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsAutoDeferredPhotoDeliveryEnabled.Value, Native.Library, "isAutoDeferredPhotoDeliveryEnabled"u8));
-        private static class Cache_SetAutoDeferredPhotoDeliveryEnabled { internal static nint Value; }
-        public void SetAutoDeferredPhotoDeliveryEnabled(bool arg_autoDeferredPhotoDeliveryEnabled) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAutoDeferredPhotoDeliveryEnabled.Value, Native.Library, "setAutoDeferredPhotoDeliveryEnabled:"u8), arg_autoDeferredPhotoDeliveryEnabled);
-        private static class Cache_IsStillImageStabilizationSupported { internal static nint Value; }
-        public bool IsStillImageStabilizationSupported() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsStillImageStabilizationSupported.Value, Native.Library, "isStillImageStabilizationSupported"u8));
-        private static class Cache_IsStillImageStabilizationScene { internal static nint Value; }
-        public bool IsStillImageStabilizationScene() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsStillImageStabilizationScene.Value, Native.Library, "isStillImageStabilizationScene"u8));
-        private static class Cache_IsVirtualDeviceFusionSupported { internal static nint Value; }
-        public bool IsVirtualDeviceFusionSupported() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsVirtualDeviceFusionSupported.Value, Native.Library, "isVirtualDeviceFusionSupported"u8));
-        private static class Cache_IsDualCameraFusionSupported { internal static nint Value; }
-        public bool IsDualCameraFusionSupported() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsDualCameraFusionSupported.Value, Native.Library, "isDualCameraFusionSupported"u8));
-        private static class Cache_IsVirtualDeviceConstituentPhotoDeliverySupported { internal static nint Value; }
-        public bool IsVirtualDeviceConstituentPhotoDeliverySupported() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsVirtualDeviceConstituentPhotoDeliverySupported.Value, Native.Library, "isVirtualDeviceConstituentPhotoDeliverySupported"u8));
-        private static class Cache_IsDualCameraDualPhotoDeliverySupported { internal static nint Value; }
-        public bool IsDualCameraDualPhotoDeliverySupported() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsDualCameraDualPhotoDeliverySupported.Value, Native.Library, "isDualCameraDualPhotoDeliverySupported"u8));
-        private static class Cache_IsVirtualDeviceConstituentPhotoDeliveryEnabled { internal static nint Value; }
-        public bool IsVirtualDeviceConstituentPhotoDeliveryEnabled() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsVirtualDeviceConstituentPhotoDeliveryEnabled.Value, Native.Library, "isVirtualDeviceConstituentPhotoDeliveryEnabled"u8));
-        private static class Cache_SetVirtualDeviceConstituentPhotoDeliveryEnabled { internal static nint Value; }
-        public void SetVirtualDeviceConstituentPhotoDeliveryEnabled(bool arg_virtualDeviceConstituentPhotoDeliveryEnabled) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetVirtualDeviceConstituentPhotoDeliveryEnabled.Value, Native.Library, "setVirtualDeviceConstituentPhotoDeliveryEnabled:"u8), arg_virtualDeviceConstituentPhotoDeliveryEnabled);
-        private static class Cache_IsDualCameraDualPhotoDeliveryEnabled { internal static nint Value; }
-        public bool IsDualCameraDualPhotoDeliveryEnabled() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsDualCameraDualPhotoDeliveryEnabled.Value, Native.Library, "isDualCameraDualPhotoDeliveryEnabled"u8));
-        private static class Cache_SetDualCameraDualPhotoDeliveryEnabled { internal static nint Value; }
-        public void SetDualCameraDualPhotoDeliveryEnabled(bool arg_dualCameraDualPhotoDeliveryEnabled) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDualCameraDualPhotoDeliveryEnabled.Value, Native.Library, "setDualCameraDualPhotoDeliveryEnabled:"u8), arg_dualCameraDualPhotoDeliveryEnabled);
-        private static class Cache_IsCameraCalibrationDataDeliverySupported { internal static nint Value; }
-        public bool IsCameraCalibrationDataDeliverySupported() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsCameraCalibrationDataDeliverySupported.Value, Native.Library, "isCameraCalibrationDataDeliverySupported"u8));
         private static class Cache_SupportedFlashModes { internal static nint Value; }
         public Foundation.NSArray SupportedFlashModes() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SupportedFlashModes.Value, Native.Library, "supportedFlashModes"u8));
-        private static class Cache_IsAutoRedEyeReductionSupported { internal static nint Value; }
-        public bool IsAutoRedEyeReductionSupported() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsAutoRedEyeReductionSupported.Value, Native.Library, "isAutoRedEyeReductionSupported"u8));
-        private static class Cache_IsFlashScene { internal static nint Value; }
-        public bool IsFlashScene() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsFlashScene.Value, Native.Library, "isFlashScene"u8));
-        private static class Cache_PhotoSettingsForSceneMonitoring { internal static nint Value; }
-        public AVFoundation.AVCapturePhotoSettings PhotoSettingsForSceneMonitoring() =>
-            ((delegate* unmanaged<nint, nint, AVFoundation.AVCapturePhotoSettings>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PhotoSettingsForSceneMonitoring.Value, Native.Library, "photoSettingsForSceneMonitoring"u8));
-        private static class Cache_SetPhotoSettingsForSceneMonitoring { internal static nint Value; }
-        public void SetPhotoSettingsForSceneMonitoring(AVFoundation.AVCapturePhotoSettings arg_photoSettingsForSceneMonitoring) =>
-            ((delegate* unmanaged<nint, nint, AVFoundation.AVCapturePhotoSettings, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPhotoSettingsForSceneMonitoring.Value, Native.Library, "setPhotoSettingsForSceneMonitoring:"u8), arg_photoSettingsForSceneMonitoring);
         private static class Cache_IsHighResolutionCaptureEnabled { internal static nint Value; }
         public bool IsHighResolutionCaptureEnabled() =>
             ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsHighResolutionCaptureEnabled.Value, Native.Library, "isHighResolutionCaptureEnabled"u8));
@@ -10606,51 +9324,12 @@ public static unsafe partial class AVFoundation
         private static class Cache_SetMaxPhotoDimensions { internal static nint Value; }
         public void SetMaxPhotoDimensions(CoreMedia.CMVideoDimensions arg_maxPhotoDimensions) =>
             ((delegate* unmanaged<nint, nint, CoreMedia.CMVideoDimensions, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetMaxPhotoDimensions.Value, Native.Library, "setMaxPhotoDimensions:"u8), arg_maxPhotoDimensions);
-        private static class Cache_MaxBracketedCapturePhotoCount { internal static nint Value; }
-        public nuint MaxBracketedCapturePhotoCount() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MaxBracketedCapturePhotoCount.Value, Native.Library, "maxBracketedCapturePhotoCount"u8));
-        private static class Cache_IsLensStabilizationDuringBracketedCaptureSupported { internal static nint Value; }
-        public bool IsLensStabilizationDuringBracketedCaptureSupported() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsLensStabilizationDuringBracketedCaptureSupported.Value, Native.Library, "isLensStabilizationDuringBracketedCaptureSupported"u8));
-        private static class Cache_IsLivePhotoCaptureSupported { internal static nint Value; }
-        public bool IsLivePhotoCaptureSupported() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsLivePhotoCaptureSupported.Value, Native.Library, "isLivePhotoCaptureSupported"u8));
-        private static class Cache_IsLivePhotoCaptureEnabled { internal static nint Value; }
-        public bool IsLivePhotoCaptureEnabled() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsLivePhotoCaptureEnabled.Value, Native.Library, "isLivePhotoCaptureEnabled"u8));
-        private static class Cache_SetLivePhotoCaptureEnabled { internal static nint Value; }
-        public void SetLivePhotoCaptureEnabled(bool arg_livePhotoCaptureEnabled) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetLivePhotoCaptureEnabled.Value, Native.Library, "setLivePhotoCaptureEnabled:"u8), arg_livePhotoCaptureEnabled);
-        private static class Cache_IsLivePhotoCaptureSuspended { internal static nint Value; }
-        public bool IsLivePhotoCaptureSuspended() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsLivePhotoCaptureSuspended.Value, Native.Library, "isLivePhotoCaptureSuspended"u8));
-        private static class Cache_SetLivePhotoCaptureSuspended { internal static nint Value; }
-        public void SetLivePhotoCaptureSuspended(bool arg_livePhotoCaptureSuspended) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetLivePhotoCaptureSuspended.Value, Native.Library, "setLivePhotoCaptureSuspended:"u8), arg_livePhotoCaptureSuspended);
         private static class Cache_PreservesLivePhotoCaptureSuspendedOnSessionStop { internal static nint Value; }
         public bool PreservesLivePhotoCaptureSuspendedOnSessionStop() =>
             ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PreservesLivePhotoCaptureSuspendedOnSessionStop.Value, Native.Library, "preservesLivePhotoCaptureSuspendedOnSessionStop"u8));
         private static class Cache_SetPreservesLivePhotoCaptureSuspendedOnSessionStop { internal static nint Value; }
         public void SetPreservesLivePhotoCaptureSuspendedOnSessionStop(bool arg_preservesLivePhotoCaptureSuspendedOnSessionStop) =>
             ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPreservesLivePhotoCaptureSuspendedOnSessionStop.Value, Native.Library, "setPreservesLivePhotoCaptureSuspendedOnSessionStop:"u8), arg_preservesLivePhotoCaptureSuspendedOnSessionStop);
-        private static class Cache_IsLivePhotoAutoTrimmingEnabled { internal static nint Value; }
-        public bool IsLivePhotoAutoTrimmingEnabled() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsLivePhotoAutoTrimmingEnabled.Value, Native.Library, "isLivePhotoAutoTrimmingEnabled"u8));
-        private static class Cache_SetLivePhotoAutoTrimmingEnabled { internal static nint Value; }
-        public void SetLivePhotoAutoTrimmingEnabled(bool arg_livePhotoAutoTrimmingEnabled) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetLivePhotoAutoTrimmingEnabled.Value, Native.Library, "setLivePhotoAutoTrimmingEnabled:"u8), arg_livePhotoAutoTrimmingEnabled);
-        private static class Cache_AvailableLivePhotoVideoCodecTypes { internal static nint Value; }
-        public Foundation.NSArray AvailableLivePhotoVideoCodecTypes() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AvailableLivePhotoVideoCodecTypes.Value, Native.Library, "availableLivePhotoVideoCodecTypes"u8));
-        private static class Cache_IsContentAwareDistortionCorrectionSupported { internal static nint Value; }
-        public bool IsContentAwareDistortionCorrectionSupported() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsContentAwareDistortionCorrectionSupported.Value, Native.Library, "isContentAwareDistortionCorrectionSupported"u8));
-        private static class Cache_IsContentAwareDistortionCorrectionEnabled { internal static nint Value; }
-        public bool IsContentAwareDistortionCorrectionEnabled() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsContentAwareDistortionCorrectionEnabled.Value, Native.Library, "isContentAwareDistortionCorrectionEnabled"u8));
-        private static class Cache_SetContentAwareDistortionCorrectionEnabled { internal static nint Value; }
-        public void SetContentAwareDistortionCorrectionEnabled(bool arg_contentAwareDistortionCorrectionEnabled) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetContentAwareDistortionCorrectionEnabled.Value, Native.Library, "setContentAwareDistortionCorrectionEnabled:"u8), arg_contentAwareDistortionCorrectionEnabled);
         private static class Cache_IsZeroShutterLagSupported { internal static nint Value; }
         public bool IsZeroShutterLagSupported() =>
             ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsZeroShutterLagSupported.Value, Native.Library, "isZeroShutterLagSupported"u8));
@@ -10684,42 +9363,6 @@ public static unsafe partial class AVFoundation
         private static class Cache_IsShutterSoundSuppressionSupported { internal static nint Value; }
         public bool IsShutterSoundSuppressionSupported() =>
             ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsShutterSoundSuppressionSupported.Value, Native.Library, "isShutterSoundSuppressionSupported"u8));
-        private static class Cache_IsCameraSensorOrientationCompensationSupported { internal static nint Value; }
-        public bool IsCameraSensorOrientationCompensationSupported() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsCameraSensorOrientationCompensationSupported.Value, Native.Library, "isCameraSensorOrientationCompensationSupported"u8));
-        private static class Cache_IsCameraSensorOrientationCompensationEnabled { internal static nint Value; }
-        public bool IsCameraSensorOrientationCompensationEnabled() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsCameraSensorOrientationCompensationEnabled.Value, Native.Library, "isCameraSensorOrientationCompensationEnabled"u8));
-        private static class Cache_SetCameraSensorOrientationCompensationEnabled { internal static nint Value; }
-        public void SetCameraSensorOrientationCompensationEnabled(bool arg_cameraSensorOrientationCompensationEnabled) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetCameraSensorOrientationCompensationEnabled.Value, Native.Library, "setCameraSensorOrientationCompensationEnabled:"u8), arg_cameraSensorOrientationCompensationEnabled);
-        private static class Cache_IsDepthDataDeliverySupported { internal static nint Value; }
-        public bool IsDepthDataDeliverySupported() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsDepthDataDeliverySupported.Value, Native.Library, "isDepthDataDeliverySupported"u8));
-        private static class Cache_IsDepthDataDeliveryEnabled { internal static nint Value; }
-        public bool IsDepthDataDeliveryEnabled() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsDepthDataDeliveryEnabled.Value, Native.Library, "isDepthDataDeliveryEnabled"u8));
-        private static class Cache_SetDepthDataDeliveryEnabled { internal static nint Value; }
-        public void SetDepthDataDeliveryEnabled(bool arg_depthDataDeliveryEnabled) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDepthDataDeliveryEnabled.Value, Native.Library, "setDepthDataDeliveryEnabled:"u8), arg_depthDataDeliveryEnabled);
-        private static class Cache_IsPortraitEffectsMatteDeliverySupported { internal static nint Value; }
-        public bool IsPortraitEffectsMatteDeliverySupported() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsPortraitEffectsMatteDeliverySupported.Value, Native.Library, "isPortraitEffectsMatteDeliverySupported"u8));
-        private static class Cache_IsPortraitEffectsMatteDeliveryEnabled { internal static nint Value; }
-        public bool IsPortraitEffectsMatteDeliveryEnabled() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsPortraitEffectsMatteDeliveryEnabled.Value, Native.Library, "isPortraitEffectsMatteDeliveryEnabled"u8));
-        private static class Cache_SetPortraitEffectsMatteDeliveryEnabled { internal static nint Value; }
-        public void SetPortraitEffectsMatteDeliveryEnabled(bool arg_portraitEffectsMatteDeliveryEnabled) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPortraitEffectsMatteDeliveryEnabled.Value, Native.Library, "setPortraitEffectsMatteDeliveryEnabled:"u8), arg_portraitEffectsMatteDeliveryEnabled);
-        private static class Cache_AvailableSemanticSegmentationMatteTypes { internal static nint Value; }
-        public Foundation.NSArray AvailableSemanticSegmentationMatteTypes() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AvailableSemanticSegmentationMatteTypes.Value, Native.Library, "availableSemanticSegmentationMatteTypes"u8));
-        private static class Cache_EnabledSemanticSegmentationMatteTypes { internal static nint Value; }
-        public Foundation.NSArray EnabledSemanticSegmentationMatteTypes() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EnabledSemanticSegmentationMatteTypes.Value, Native.Library, "enabledSemanticSegmentationMatteTypes"u8));
-        private static class Cache_SetEnabledSemanticSegmentationMatteTypes { internal static nint Value; }
-        public void SetEnabledSemanticSegmentationMatteTypes(Foundation.NSArray arg_enabledSemanticSegmentationMatteTypes) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetEnabledSemanticSegmentationMatteTypes.Value, Native.Library, "setEnabledSemanticSegmentationMatteTypes:"u8), arg_enabledSemanticSegmentationMatteTypes);
     }
     public readonly partial struct AVCapturePhotoSettings(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -10735,15 +9378,6 @@ public static unsafe partial class AVFoundation
         private static class Cache_PhotoSettingsWithFormat { internal static nint Value; }
         public static AVCapturePhotoSettings PhotoSettingsWithFormat(Foundation.NSDictionary arg_format) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSDictionary, AVCapturePhotoSettings>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PhotoSettingsWithFormat.Value, Native.Library, "photoSettingsWithFormat:"u8), arg_format);
-        private static class Cache_PhotoSettingsWithRawPixelFormatType { internal static nint Value; }
-        public static AVCapturePhotoSettings PhotoSettingsWithRawPixelFormatType(uint arg_rawPixelFormatType) =>
-            ((delegate* unmanaged<nint, nint, uint, AVCapturePhotoSettings>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PhotoSettingsWithRawPixelFormatType.Value, Native.Library, "photoSettingsWithRawPixelFormatType:"u8), arg_rawPixelFormatType);
-        private static class Cache_PhotoSettingsWithRawPixelFormatTypeProcessedFormat { internal static nint Value; }
-        public static AVCapturePhotoSettings PhotoSettingsWithRawPixelFormatTypeProcessedFormat(uint arg_rawPixelFormatType, Foundation.NSDictionary arg_processedFormat) =>
-            ((delegate* unmanaged<nint, nint, uint, Foundation.NSDictionary, AVCapturePhotoSettings>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PhotoSettingsWithRawPixelFormatTypeProcessedFormat.Value, Native.Library, "photoSettingsWithRawPixelFormatType:processedFormat:"u8), arg_rawPixelFormatType, arg_processedFormat);
-        private static class Cache_PhotoSettingsWithRawPixelFormatTypeRawFileTypeProcessedFormatProcessedFileType { internal static nint Value; }
-        public static AVCapturePhotoSettings PhotoSettingsWithRawPixelFormatTypeRawFileTypeProcessedFormatProcessedFileType(uint arg_rawPixelFormatType, Foundation.NSString arg_rawFileType, Foundation.NSDictionary arg_processedFormat, Foundation.NSString arg_processedFileType) =>
-            ((delegate* unmanaged<nint, nint, uint, Foundation.NSString, Foundation.NSDictionary, Foundation.NSString, AVCapturePhotoSettings>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PhotoSettingsWithRawPixelFormatTypeRawFileTypeProcessedFormatProcessedFileType.Value, Native.Library, "photoSettingsWithRawPixelFormatType:rawFileType:processedFormat:processedFileType:"u8), arg_rawPixelFormatType, arg_rawFileType, arg_processedFormat, arg_processedFileType);
         private static class Cache_PhotoSettingsFromPhotoSettings { internal static nint Value; }
         public static AVCapturePhotoSettings PhotoSettingsFromPhotoSettings(AVFoundation.AVCapturePhotoSettings arg_photoSettings) =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVCapturePhotoSettings, AVCapturePhotoSettings>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PhotoSettingsFromPhotoSettings.Value, Native.Library, "photoSettingsFromPhotoSettings:"u8), arg_photoSettings);
@@ -10753,69 +9387,21 @@ public static unsafe partial class AVFoundation
         private static class Cache_Format { internal static nint Value; }
         public Foundation.NSDictionary Format() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Format.Value, Native.Library, "format"u8));
-        private static class Cache_RawFileFormat { internal static nint Value; }
-        public Foundation.NSDictionary RawFileFormat() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RawFileFormat.Value, Native.Library, "rawFileFormat"u8));
-        private static class Cache_SetRawFileFormat { internal static nint Value; }
-        public void SetRawFileFormat(Foundation.NSDictionary arg_rawFileFormat) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetRawFileFormat.Value, Native.Library, "setRawFileFormat:"u8), arg_rawFileFormat);
         private static class Cache_ProcessedFileType { internal static nint Value; }
         public Foundation.NSString ProcessedFileType() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ProcessedFileType.Value, Native.Library, "processedFileType"u8));
-        private static class Cache_RawPhotoPixelFormatType { internal static nint Value; }
-        public uint RawPhotoPixelFormatType() =>
-            ((delegate* unmanaged<nint, nint, uint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RawPhotoPixelFormatType.Value, Native.Library, "rawPhotoPixelFormatType"u8));
-        private static class Cache_RawFileType { internal static nint Value; }
-        public Foundation.NSString RawFileType() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RawFileType.Value, Native.Library, "rawFileType"u8));
         private static class Cache_FlashMode { internal static nint Value; }
         public AVFoundation.AVCaptureFlashMode FlashMode() =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVCaptureFlashMode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FlashMode.Value, Native.Library, "flashMode"u8));
         private static class Cache_SetFlashMode { internal static nint Value; }
         public void SetFlashMode(AVFoundation.AVCaptureFlashMode arg_flashMode) =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVCaptureFlashMode, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetFlashMode.Value, Native.Library, "setFlashMode:"u8), arg_flashMode);
-        private static class Cache_IsAutoRedEyeReductionEnabled { internal static nint Value; }
-        public bool IsAutoRedEyeReductionEnabled() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsAutoRedEyeReductionEnabled.Value, Native.Library, "isAutoRedEyeReductionEnabled"u8));
-        private static class Cache_SetAutoRedEyeReductionEnabled { internal static nint Value; }
-        public void SetAutoRedEyeReductionEnabled(bool arg_autoRedEyeReductionEnabled) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAutoRedEyeReductionEnabled.Value, Native.Library, "setAutoRedEyeReductionEnabled:"u8), arg_autoRedEyeReductionEnabled);
         private static class Cache_PhotoQualityPrioritization { internal static nint Value; }
         public AVFoundation.AVCapturePhotoQualityPrioritization PhotoQualityPrioritization() =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVCapturePhotoQualityPrioritization>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PhotoQualityPrioritization.Value, Native.Library, "photoQualityPrioritization"u8));
         private static class Cache_SetPhotoQualityPrioritization { internal static nint Value; }
         public void SetPhotoQualityPrioritization(AVFoundation.AVCapturePhotoQualityPrioritization arg_photoQualityPrioritization) =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVCapturePhotoQualityPrioritization, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPhotoQualityPrioritization.Value, Native.Library, "setPhotoQualityPrioritization:"u8), arg_photoQualityPrioritization);
-        private static class Cache_IsAutoStillImageStabilizationEnabled { internal static nint Value; }
-        public bool IsAutoStillImageStabilizationEnabled() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsAutoStillImageStabilizationEnabled.Value, Native.Library, "isAutoStillImageStabilizationEnabled"u8));
-        private static class Cache_SetAutoStillImageStabilizationEnabled { internal static nint Value; }
-        public void SetAutoStillImageStabilizationEnabled(bool arg_autoStillImageStabilizationEnabled) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAutoStillImageStabilizationEnabled.Value, Native.Library, "setAutoStillImageStabilizationEnabled:"u8), arg_autoStillImageStabilizationEnabled);
-        private static class Cache_IsAutoVirtualDeviceFusionEnabled { internal static nint Value; }
-        public bool IsAutoVirtualDeviceFusionEnabled() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsAutoVirtualDeviceFusionEnabled.Value, Native.Library, "isAutoVirtualDeviceFusionEnabled"u8));
-        private static class Cache_SetAutoVirtualDeviceFusionEnabled { internal static nint Value; }
-        public void SetAutoVirtualDeviceFusionEnabled(bool arg_autoVirtualDeviceFusionEnabled) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAutoVirtualDeviceFusionEnabled.Value, Native.Library, "setAutoVirtualDeviceFusionEnabled:"u8), arg_autoVirtualDeviceFusionEnabled);
-        private static class Cache_IsAutoDualCameraFusionEnabled { internal static nint Value; }
-        public bool IsAutoDualCameraFusionEnabled() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsAutoDualCameraFusionEnabled.Value, Native.Library, "isAutoDualCameraFusionEnabled"u8));
-        private static class Cache_SetAutoDualCameraFusionEnabled { internal static nint Value; }
-        public void SetAutoDualCameraFusionEnabled(bool arg_autoDualCameraFusionEnabled) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAutoDualCameraFusionEnabled.Value, Native.Library, "setAutoDualCameraFusionEnabled:"u8), arg_autoDualCameraFusionEnabled);
-        private static class Cache_VirtualDeviceConstituentPhotoDeliveryEnabledDevices { internal static nint Value; }
-        public Foundation.NSArray VirtualDeviceConstituentPhotoDeliveryEnabledDevices() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_VirtualDeviceConstituentPhotoDeliveryEnabledDevices.Value, Native.Library, "virtualDeviceConstituentPhotoDeliveryEnabledDevices"u8));
-        private static class Cache_SetVirtualDeviceConstituentPhotoDeliveryEnabledDevices { internal static nint Value; }
-        public void SetVirtualDeviceConstituentPhotoDeliveryEnabledDevices(Foundation.NSArray arg_virtualDeviceConstituentPhotoDeliveryEnabledDevices) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetVirtualDeviceConstituentPhotoDeliveryEnabledDevices.Value, Native.Library, "setVirtualDeviceConstituentPhotoDeliveryEnabledDevices:"u8), arg_virtualDeviceConstituentPhotoDeliveryEnabledDevices);
-        private static class Cache_IsDualCameraDualPhotoDeliveryEnabled { internal static nint Value; }
-        public bool IsDualCameraDualPhotoDeliveryEnabled() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsDualCameraDualPhotoDeliveryEnabled.Value, Native.Library, "isDualCameraDualPhotoDeliveryEnabled"u8));
-        private static class Cache_SetDualCameraDualPhotoDeliveryEnabled { internal static nint Value; }
-        public void SetDualCameraDualPhotoDeliveryEnabled(bool arg_dualCameraDualPhotoDeliveryEnabled) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDualCameraDualPhotoDeliveryEnabled.Value, Native.Library, "setDualCameraDualPhotoDeliveryEnabled:"u8), arg_dualCameraDualPhotoDeliveryEnabled);
         private static class Cache_IsHighResolutionPhotoEnabled { internal static nint Value; }
         public bool IsHighResolutionPhotoEnabled() =>
             ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsHighResolutionPhotoEnabled.Value, Native.Library, "isHighResolutionPhotoEnabled"u8));
@@ -10828,111 +9414,6 @@ public static unsafe partial class AVFoundation
         private static class Cache_SetMaxPhotoDimensions { internal static nint Value; }
         public void SetMaxPhotoDimensions(CoreMedia.CMVideoDimensions arg_maxPhotoDimensions) =>
             ((delegate* unmanaged<nint, nint, CoreMedia.CMVideoDimensions, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetMaxPhotoDimensions.Value, Native.Library, "setMaxPhotoDimensions:"u8), arg_maxPhotoDimensions);
-        private static class Cache_IsDepthDataDeliveryEnabled { internal static nint Value; }
-        public bool IsDepthDataDeliveryEnabled() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsDepthDataDeliveryEnabled.Value, Native.Library, "isDepthDataDeliveryEnabled"u8));
-        private static class Cache_SetDepthDataDeliveryEnabled { internal static nint Value; }
-        public void SetDepthDataDeliveryEnabled(bool arg_depthDataDeliveryEnabled) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDepthDataDeliveryEnabled.Value, Native.Library, "setDepthDataDeliveryEnabled:"u8), arg_depthDataDeliveryEnabled);
-        private static class Cache_EmbedsDepthDataInPhoto { internal static nint Value; }
-        public bool EmbedsDepthDataInPhoto() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EmbedsDepthDataInPhoto.Value, Native.Library, "embedsDepthDataInPhoto"u8));
-        private static class Cache_SetEmbedsDepthDataInPhoto { internal static nint Value; }
-        public void SetEmbedsDepthDataInPhoto(bool arg_embedsDepthDataInPhoto) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetEmbedsDepthDataInPhoto.Value, Native.Library, "setEmbedsDepthDataInPhoto:"u8), arg_embedsDepthDataInPhoto);
-        private static class Cache_IsDepthDataFiltered { internal static nint Value; }
-        public bool IsDepthDataFiltered() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsDepthDataFiltered.Value, Native.Library, "isDepthDataFiltered"u8));
-        private static class Cache_SetDepthDataFiltered { internal static nint Value; }
-        public void SetDepthDataFiltered(bool arg_depthDataFiltered) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDepthDataFiltered.Value, Native.Library, "setDepthDataFiltered:"u8), arg_depthDataFiltered);
-        private static class Cache_IsCameraCalibrationDataDeliveryEnabled { internal static nint Value; }
-        public bool IsCameraCalibrationDataDeliveryEnabled() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsCameraCalibrationDataDeliveryEnabled.Value, Native.Library, "isCameraCalibrationDataDeliveryEnabled"u8));
-        private static class Cache_SetCameraCalibrationDataDeliveryEnabled { internal static nint Value; }
-        public void SetCameraCalibrationDataDeliveryEnabled(bool arg_cameraCalibrationDataDeliveryEnabled) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetCameraCalibrationDataDeliveryEnabled.Value, Native.Library, "setCameraCalibrationDataDeliveryEnabled:"u8), arg_cameraCalibrationDataDeliveryEnabled);
-        private static class Cache_IsPortraitEffectsMatteDeliveryEnabled { internal static nint Value; }
-        public bool IsPortraitEffectsMatteDeliveryEnabled() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsPortraitEffectsMatteDeliveryEnabled.Value, Native.Library, "isPortraitEffectsMatteDeliveryEnabled"u8));
-        private static class Cache_SetPortraitEffectsMatteDeliveryEnabled { internal static nint Value; }
-        public void SetPortraitEffectsMatteDeliveryEnabled(bool arg_portraitEffectsMatteDeliveryEnabled) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPortraitEffectsMatteDeliveryEnabled.Value, Native.Library, "setPortraitEffectsMatteDeliveryEnabled:"u8), arg_portraitEffectsMatteDeliveryEnabled);
-        private static class Cache_EmbedsPortraitEffectsMatteInPhoto { internal static nint Value; }
-        public bool EmbedsPortraitEffectsMatteInPhoto() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EmbedsPortraitEffectsMatteInPhoto.Value, Native.Library, "embedsPortraitEffectsMatteInPhoto"u8));
-        private static class Cache_SetEmbedsPortraitEffectsMatteInPhoto { internal static nint Value; }
-        public void SetEmbedsPortraitEffectsMatteInPhoto(bool arg_embedsPortraitEffectsMatteInPhoto) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetEmbedsPortraitEffectsMatteInPhoto.Value, Native.Library, "setEmbedsPortraitEffectsMatteInPhoto:"u8), arg_embedsPortraitEffectsMatteInPhoto);
-        private static class Cache_EnabledSemanticSegmentationMatteTypes { internal static nint Value; }
-        public Foundation.NSArray EnabledSemanticSegmentationMatteTypes() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EnabledSemanticSegmentationMatteTypes.Value, Native.Library, "enabledSemanticSegmentationMatteTypes"u8));
-        private static class Cache_SetEnabledSemanticSegmentationMatteTypes { internal static nint Value; }
-        public void SetEnabledSemanticSegmentationMatteTypes(Foundation.NSArray arg_enabledSemanticSegmentationMatteTypes) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetEnabledSemanticSegmentationMatteTypes.Value, Native.Library, "setEnabledSemanticSegmentationMatteTypes:"u8), arg_enabledSemanticSegmentationMatteTypes);
-        private static class Cache_EmbedsSemanticSegmentationMattesInPhoto { internal static nint Value; }
-        public bool EmbedsSemanticSegmentationMattesInPhoto() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EmbedsSemanticSegmentationMattesInPhoto.Value, Native.Library, "embedsSemanticSegmentationMattesInPhoto"u8));
-        private static class Cache_SetEmbedsSemanticSegmentationMattesInPhoto { internal static nint Value; }
-        public void SetEmbedsSemanticSegmentationMattesInPhoto(bool arg_embedsSemanticSegmentationMattesInPhoto) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetEmbedsSemanticSegmentationMattesInPhoto.Value, Native.Library, "setEmbedsSemanticSegmentationMattesInPhoto:"u8), arg_embedsSemanticSegmentationMattesInPhoto);
-        private static class Cache_Metadata { internal static nint Value; }
-        public Foundation.NSDictionary Metadata() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Metadata.Value, Native.Library, "metadata"u8));
-        private static class Cache_SetMetadata { internal static nint Value; }
-        public void SetMetadata(Foundation.NSDictionary arg_metadata) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetMetadata.Value, Native.Library, "setMetadata:"u8), arg_metadata);
-        private static class Cache_LivePhotoMovieFileURL { internal static nint Value; }
-        public Foundation.NSURL LivePhotoMovieFileURL() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LivePhotoMovieFileURL.Value, Native.Library, "livePhotoMovieFileURL"u8));
-        private static class Cache_SetLivePhotoMovieFileURL { internal static nint Value; }
-        public void SetLivePhotoMovieFileURL(Foundation.NSURL arg_livePhotoMovieFileURL) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetLivePhotoMovieFileURL.Value, Native.Library, "setLivePhotoMovieFileURL:"u8), arg_livePhotoMovieFileURL);
-        private static class Cache_LivePhotoVideoCodecType { internal static nint Value; }
-        public Foundation.NSString LivePhotoVideoCodecType() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LivePhotoVideoCodecType.Value, Native.Library, "livePhotoVideoCodecType"u8));
-        private static class Cache_SetLivePhotoVideoCodecType { internal static nint Value; }
-        public void SetLivePhotoVideoCodecType(Foundation.NSString arg_livePhotoVideoCodecType) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetLivePhotoVideoCodecType.Value, Native.Library, "setLivePhotoVideoCodecType:"u8), arg_livePhotoVideoCodecType);
-        private static class Cache_LivePhotoMovieMetadata { internal static nint Value; }
-        public Foundation.NSArray LivePhotoMovieMetadata() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LivePhotoMovieMetadata.Value, Native.Library, "livePhotoMovieMetadata"u8));
-        private static class Cache_SetLivePhotoMovieMetadata { internal static nint Value; }
-        public void SetLivePhotoMovieMetadata(Foundation.NSArray arg_livePhotoMovieMetadata) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetLivePhotoMovieMetadata.Value, Native.Library, "setLivePhotoMovieMetadata:"u8), arg_livePhotoMovieMetadata);
-        private static class Cache_AvailablePreviewPhotoPixelFormatTypes { internal static nint Value; }
-        public Foundation.NSArray AvailablePreviewPhotoPixelFormatTypes() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AvailablePreviewPhotoPixelFormatTypes.Value, Native.Library, "availablePreviewPhotoPixelFormatTypes"u8));
-        private static class Cache_PreviewPhotoFormat { internal static nint Value; }
-        public Foundation.NSDictionary PreviewPhotoFormat() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PreviewPhotoFormat.Value, Native.Library, "previewPhotoFormat"u8));
-        private static class Cache_SetPreviewPhotoFormat { internal static nint Value; }
-        public void SetPreviewPhotoFormat(Foundation.NSDictionary arg_previewPhotoFormat) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPreviewPhotoFormat.Value, Native.Library, "setPreviewPhotoFormat:"u8), arg_previewPhotoFormat);
-        private static class Cache_AvailableEmbeddedThumbnailPhotoCodecTypes { internal static nint Value; }
-        public Foundation.NSArray AvailableEmbeddedThumbnailPhotoCodecTypes() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AvailableEmbeddedThumbnailPhotoCodecTypes.Value, Native.Library, "availableEmbeddedThumbnailPhotoCodecTypes"u8));
-        private static class Cache_EmbeddedThumbnailPhotoFormat { internal static nint Value; }
-        public Foundation.NSDictionary EmbeddedThumbnailPhotoFormat() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EmbeddedThumbnailPhotoFormat.Value, Native.Library, "embeddedThumbnailPhotoFormat"u8));
-        private static class Cache_SetEmbeddedThumbnailPhotoFormat { internal static nint Value; }
-        public void SetEmbeddedThumbnailPhotoFormat(Foundation.NSDictionary arg_embeddedThumbnailPhotoFormat) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetEmbeddedThumbnailPhotoFormat.Value, Native.Library, "setEmbeddedThumbnailPhotoFormat:"u8), arg_embeddedThumbnailPhotoFormat);
-        private static class Cache_AvailableRawEmbeddedThumbnailPhotoCodecTypes { internal static nint Value; }
-        public Foundation.NSArray AvailableRawEmbeddedThumbnailPhotoCodecTypes() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AvailableRawEmbeddedThumbnailPhotoCodecTypes.Value, Native.Library, "availableRawEmbeddedThumbnailPhotoCodecTypes"u8));
-        private static class Cache_RawEmbeddedThumbnailPhotoFormat { internal static nint Value; }
-        public Foundation.NSDictionary RawEmbeddedThumbnailPhotoFormat() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RawEmbeddedThumbnailPhotoFormat.Value, Native.Library, "rawEmbeddedThumbnailPhotoFormat"u8));
-        private static class Cache_SetRawEmbeddedThumbnailPhotoFormat { internal static nint Value; }
-        public void SetRawEmbeddedThumbnailPhotoFormat(Foundation.NSDictionary arg_rawEmbeddedThumbnailPhotoFormat) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetRawEmbeddedThumbnailPhotoFormat.Value, Native.Library, "setRawEmbeddedThumbnailPhotoFormat:"u8), arg_rawEmbeddedThumbnailPhotoFormat);
-        private static class Cache_IsAutoContentAwareDistortionCorrectionEnabled { internal static nint Value; }
-        public bool IsAutoContentAwareDistortionCorrectionEnabled() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsAutoContentAwareDistortionCorrectionEnabled.Value, Native.Library, "isAutoContentAwareDistortionCorrectionEnabled"u8));
-        private static class Cache_SetAutoContentAwareDistortionCorrectionEnabled { internal static nint Value; }
-        public void SetAutoContentAwareDistortionCorrectionEnabled(bool arg_autoContentAwareDistortionCorrectionEnabled) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAutoContentAwareDistortionCorrectionEnabled.Value, Native.Library, "setAutoContentAwareDistortionCorrectionEnabled:"u8), arg_autoContentAwareDistortionCorrectionEnabled);
         private static class Cache_IsConstantColorEnabled { internal static nint Value; }
         public bool IsConstantColorEnabled() =>
             ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsConstantColorEnabled.Value, Native.Library, "isConstantColorEnabled"u8));
@@ -10959,33 +9440,28 @@ public static unsafe partial class AVFoundation
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "AVCapturePhotoCaptureDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_CaptureOutputWillBeginCaptureForResolvedSettings { internal static nint Value; }
+        public bool CanInvoke_CaptureOutputWillBeginCaptureForResolvedSettings() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_CaptureOutputWillBeginCaptureForResolvedSettings.Value, Native.Library, "captureOutput:willBeginCaptureForResolvedSettings:"u8)));
         public void CaptureOutputWillBeginCaptureForResolvedSettings(AVFoundation.AVCapturePhotoOutput arg_output, AVFoundation.AVCaptureResolvedPhotoSettings arg_resolvedSettings) =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVCapturePhotoOutput, AVFoundation.AVCaptureResolvedPhotoSettings, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CaptureOutputWillBeginCaptureForResolvedSettings.Value, Native.Library, "captureOutput:willBeginCaptureForResolvedSettings:"u8), arg_output, arg_resolvedSettings);
         private static class Cache_CaptureOutputWillCapturePhotoForResolvedSettings { internal static nint Value; }
+        public bool CanInvoke_CaptureOutputWillCapturePhotoForResolvedSettings() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_CaptureOutputWillCapturePhotoForResolvedSettings.Value, Native.Library, "captureOutput:willCapturePhotoForResolvedSettings:"u8)));
         public void CaptureOutputWillCapturePhotoForResolvedSettings(AVFoundation.AVCapturePhotoOutput arg_output, AVFoundation.AVCaptureResolvedPhotoSettings arg_resolvedSettings) =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVCapturePhotoOutput, AVFoundation.AVCaptureResolvedPhotoSettings, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CaptureOutputWillCapturePhotoForResolvedSettings.Value, Native.Library, "captureOutput:willCapturePhotoForResolvedSettings:"u8), arg_output, arg_resolvedSettings);
         private static class Cache_CaptureOutputDidCapturePhotoForResolvedSettings { internal static nint Value; }
+        public bool CanInvoke_CaptureOutputDidCapturePhotoForResolvedSettings() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_CaptureOutputDidCapturePhotoForResolvedSettings.Value, Native.Library, "captureOutput:didCapturePhotoForResolvedSettings:"u8)));
         public void CaptureOutputDidCapturePhotoForResolvedSettings(AVFoundation.AVCapturePhotoOutput arg_output, AVFoundation.AVCaptureResolvedPhotoSettings arg_resolvedSettings) =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVCapturePhotoOutput, AVFoundation.AVCaptureResolvedPhotoSettings, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CaptureOutputDidCapturePhotoForResolvedSettings.Value, Native.Library, "captureOutput:didCapturePhotoForResolvedSettings:"u8), arg_output, arg_resolvedSettings);
         private static class Cache_CaptureOutputDidFinishProcessingPhotoError { internal static nint Value; }
+        public bool CanInvoke_CaptureOutputDidFinishProcessingPhotoError() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_CaptureOutputDidFinishProcessingPhotoError.Value, Native.Library, "captureOutput:didFinishProcessingPhoto:error:"u8)));
         public void CaptureOutputDidFinishProcessingPhotoError(AVFoundation.AVCapturePhotoOutput arg_output, AVFoundation.AVCapturePhoto arg_photo, Foundation.NSError arg_error) =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVCapturePhotoOutput, AVFoundation.AVCapturePhoto, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CaptureOutputDidFinishProcessingPhotoError.Value, Native.Library, "captureOutput:didFinishProcessingPhoto:error:"u8), arg_output, arg_photo, arg_error);
-        private static class Cache_CaptureOutputDidFinishCapturingDeferredPhotoProxyError { internal static nint Value; }
-        public void CaptureOutputDidFinishCapturingDeferredPhotoProxyError(AVFoundation.AVCapturePhotoOutput arg_output, AVFoundation.AVCaptureDeferredPhotoProxy arg_deferredPhotoProxy, Foundation.NSError arg_error) =>
-            ((delegate* unmanaged<nint, nint, AVFoundation.AVCapturePhotoOutput, AVFoundation.AVCaptureDeferredPhotoProxy, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CaptureOutputDidFinishCapturingDeferredPhotoProxyError.Value, Native.Library, "captureOutput:didFinishCapturingDeferredPhotoProxy:error:"u8), arg_output, arg_deferredPhotoProxy, arg_error);
-        private static class Cache_CaptureOutputDidFinishProcessingPhotoSampleBufferPreviewPhotoSampleBufferResolvedSettingsBracketSettingsError { internal static nint Value; }
-        public void CaptureOutputDidFinishProcessingPhotoSampleBufferPreviewPhotoSampleBufferResolvedSettingsBracketSettingsError(AVFoundation.AVCapturePhotoOutput arg_output, void* arg_photoSampleBuffer, void* arg_previewPhotoSampleBuffer, AVFoundation.AVCaptureResolvedPhotoSettings arg_resolvedSettings, AVFoundation.AVCaptureBracketedStillImageSettings arg_bracketSettings, Foundation.NSError arg_error) =>
-            ((delegate* unmanaged<nint, nint, AVFoundation.AVCapturePhotoOutput, void*, void*, AVFoundation.AVCaptureResolvedPhotoSettings, AVFoundation.AVCaptureBracketedStillImageSettings, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CaptureOutputDidFinishProcessingPhotoSampleBufferPreviewPhotoSampleBufferResolvedSettingsBracketSettingsError.Value, Native.Library, "captureOutput:didFinishProcessingPhotoSampleBuffer:previewPhotoSampleBuffer:resolvedSettings:bracketSettings:error:"u8), arg_output, arg_photoSampleBuffer, arg_previewPhotoSampleBuffer, arg_resolvedSettings, arg_bracketSettings, arg_error);
-        private static class Cache_CaptureOutputDidFinishProcessingRawPhotoSampleBufferPreviewPhotoSampleBufferResolvedSettingsBracketSettingsError { internal static nint Value; }
-        public void CaptureOutputDidFinishProcessingRawPhotoSampleBufferPreviewPhotoSampleBufferResolvedSettingsBracketSettingsError(AVFoundation.AVCapturePhotoOutput arg_output, void* arg_rawSampleBuffer, void* arg_previewPhotoSampleBuffer, AVFoundation.AVCaptureResolvedPhotoSettings arg_resolvedSettings, AVFoundation.AVCaptureBracketedStillImageSettings arg_bracketSettings, Foundation.NSError arg_error) =>
-            ((delegate* unmanaged<nint, nint, AVFoundation.AVCapturePhotoOutput, void*, void*, AVFoundation.AVCaptureResolvedPhotoSettings, AVFoundation.AVCaptureBracketedStillImageSettings, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CaptureOutputDidFinishProcessingRawPhotoSampleBufferPreviewPhotoSampleBufferResolvedSettingsBracketSettingsError.Value, Native.Library, "captureOutput:didFinishProcessingRawPhotoSampleBuffer:previewPhotoSampleBuffer:resolvedSettings:bracketSettings:error:"u8), arg_output, arg_rawSampleBuffer, arg_previewPhotoSampleBuffer, arg_resolvedSettings, arg_bracketSettings, arg_error);
-        private static class Cache_CaptureOutputDidFinishRecordingLivePhotoMovieForEventualFileAtURLResolvedSettings { internal static nint Value; }
-        public void CaptureOutputDidFinishRecordingLivePhotoMovieForEventualFileAtURLResolvedSettings(AVFoundation.AVCapturePhotoOutput arg_output, Foundation.NSURL arg_outputFileURL, AVFoundation.AVCaptureResolvedPhotoSettings arg_resolvedSettings) =>
-            ((delegate* unmanaged<nint, nint, AVFoundation.AVCapturePhotoOutput, Foundation.NSURL, AVFoundation.AVCaptureResolvedPhotoSettings, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CaptureOutputDidFinishRecordingLivePhotoMovieForEventualFileAtURLResolvedSettings.Value, Native.Library, "captureOutput:didFinishRecordingLivePhotoMovieForEventualFileAtURL:resolvedSettings:"u8), arg_output, arg_outputFileURL, arg_resolvedSettings);
-        private static class Cache_CaptureOutputDidFinishProcessingLivePhotoToMovieFileAtURLDurationPhotoDisplayTimeResolvedSettingsError { internal static nint Value; }
-        public void CaptureOutputDidFinishProcessingLivePhotoToMovieFileAtURLDurationPhotoDisplayTimeResolvedSettingsError(AVFoundation.AVCapturePhotoOutput arg_output, Foundation.NSURL arg_outputFileURL, CoreMedia.CMTime arg_duration, CoreMedia.CMTime arg_photoDisplayTime, AVFoundation.AVCaptureResolvedPhotoSettings arg_resolvedSettings, Foundation.NSError arg_error) =>
-            ((delegate* unmanaged<nint, nint, AVFoundation.AVCapturePhotoOutput, Foundation.NSURL, CoreMedia.CMTime, CoreMedia.CMTime, AVFoundation.AVCaptureResolvedPhotoSettings, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CaptureOutputDidFinishProcessingLivePhotoToMovieFileAtURLDurationPhotoDisplayTimeResolvedSettingsError.Value, Native.Library, "captureOutput:didFinishProcessingLivePhotoToMovieFileAtURL:duration:photoDisplayTime:resolvedSettings:error:"u8), arg_output, arg_outputFileURL, arg_duration, arg_photoDisplayTime, arg_resolvedSettings, arg_error);
         private static class Cache_CaptureOutputDidFinishCaptureForResolvedSettingsError { internal static nint Value; }
+        public bool CanInvoke_CaptureOutputDidFinishCaptureForResolvedSettingsError() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_CaptureOutputDidFinishCaptureForResolvedSettingsError.Value, Native.Library, "captureOutput:didFinishCaptureForResolvedSettings:error:"u8)));
         public void CaptureOutputDidFinishCaptureForResolvedSettingsError(AVFoundation.AVCapturePhotoOutput arg_output, AVFoundation.AVCaptureResolvedPhotoSettings arg_resolvedSettings, Foundation.NSError arg_error) =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVCapturePhotoOutput, AVFoundation.AVCaptureResolvedPhotoSettings, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CaptureOutputDidFinishCaptureForResolvedSettingsError.Value, Native.Library, "captureOutput:didFinishCaptureForResolvedSettings:error:"u8), arg_output, arg_resolvedSettings, arg_error);
     }
@@ -10996,12 +9472,6 @@ public static unsafe partial class AVFoundation
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVCapturePhotoOutputReadinessCoordinator"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVCapturePhotoOutputReadinessCoordinator Init() =>
-            ((delegate* unmanaged<nint, nint, AVCapturePhotoOutputReadinessCoordinator>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVCapturePhotoOutputReadinessCoordinator New() =>
-            ((delegate* unmanaged<nint, nint, AVCapturePhotoOutputReadinessCoordinator>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_InitWithPhotoOutput { internal static nint Value; }
         public AVCapturePhotoOutputReadinessCoordinator InitWithPhotoOutput(AVFoundation.AVCapturePhotoOutput arg_photoOutput) =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVCapturePhotoOutput, AVCapturePhotoOutputReadinessCoordinator>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithPhotoOutput.Value, Native.Library, "initWithPhotoOutput:"u8), arg_photoOutput);
@@ -11028,6 +9498,8 @@ public static unsafe partial class AVFoundation
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "AVCapturePhotoOutputReadinessCoordinatorDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_ReadinessCoordinatorCaptureReadinessDidChange { internal static nint Value; }
+        public bool CanInvoke_ReadinessCoordinatorCaptureReadinessDidChange() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ReadinessCoordinatorCaptureReadinessDidChange.Value, Native.Library, "readinessCoordinator:captureReadinessDidChange:"u8)));
         public void ReadinessCoordinatorCaptureReadinessDidChange(AVFoundation.AVCapturePhotoOutputReadinessCoordinator arg_coordinator, AVFoundation.AVCapturePhotoOutputCaptureReadiness arg_captureReadiness) =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVCapturePhotoOutputReadinessCoordinator, AVFoundation.AVCapturePhotoOutputCaptureReadiness, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ReadinessCoordinatorCaptureReadinessDidChange.Value, Native.Library, "readinessCoordinator:captureReadinessDidChange:"u8), arg_coordinator, arg_captureReadiness);
     }
@@ -11038,66 +9510,15 @@ public static unsafe partial class AVFoundation
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVCaptureResolvedPhotoSettings"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVCaptureResolvedPhotoSettings Init() =>
-            ((delegate* unmanaged<nint, nint, AVCaptureResolvedPhotoSettings>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVCaptureResolvedPhotoSettings New() =>
-            ((delegate* unmanaged<nint, nint, AVCaptureResolvedPhotoSettings>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_DimensionsForSemanticSegmentationMatteOfType { internal static nint Value; }
-        public CoreMedia.CMVideoDimensions DimensionsForSemanticSegmentationMatteOfType(Foundation.NSString arg_semanticSegmentationMatteType) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, CoreMedia.CMVideoDimensions>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DimensionsForSemanticSegmentationMatteOfType.Value, Native.Library, "dimensionsForSemanticSegmentationMatteOfType:"u8), arg_semanticSegmentationMatteType);
         private static class Cache_UniqueID { internal static nint Value; }
         public long UniqueID() =>
             ((delegate* unmanaged<nint, nint, long>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UniqueID.Value, Native.Library, "uniqueID"u8));
         private static class Cache_PhotoDimensions { internal static nint Value; }
         public CoreMedia.CMVideoDimensions PhotoDimensions() =>
             ((delegate* unmanaged<nint, nint, CoreMedia.CMVideoDimensions>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PhotoDimensions.Value, Native.Library, "photoDimensions"u8));
-        private static class Cache_RawPhotoDimensions { internal static nint Value; }
-        public CoreMedia.CMVideoDimensions RawPhotoDimensions() =>
-            ((delegate* unmanaged<nint, nint, CoreMedia.CMVideoDimensions>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RawPhotoDimensions.Value, Native.Library, "rawPhotoDimensions"u8));
-        private static class Cache_PreviewDimensions { internal static nint Value; }
-        public CoreMedia.CMVideoDimensions PreviewDimensions() =>
-            ((delegate* unmanaged<nint, nint, CoreMedia.CMVideoDimensions>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PreviewDimensions.Value, Native.Library, "previewDimensions"u8));
-        private static class Cache_EmbeddedThumbnailDimensions { internal static nint Value; }
-        public CoreMedia.CMVideoDimensions EmbeddedThumbnailDimensions() =>
-            ((delegate* unmanaged<nint, nint, CoreMedia.CMVideoDimensions>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EmbeddedThumbnailDimensions.Value, Native.Library, "embeddedThumbnailDimensions"u8));
-        private static class Cache_RawEmbeddedThumbnailDimensions { internal static nint Value; }
-        public CoreMedia.CMVideoDimensions RawEmbeddedThumbnailDimensions() =>
-            ((delegate* unmanaged<nint, nint, CoreMedia.CMVideoDimensions>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RawEmbeddedThumbnailDimensions.Value, Native.Library, "rawEmbeddedThumbnailDimensions"u8));
-        private static class Cache_PortraitEffectsMatteDimensions { internal static nint Value; }
-        public CoreMedia.CMVideoDimensions PortraitEffectsMatteDimensions() =>
-            ((delegate* unmanaged<nint, nint, CoreMedia.CMVideoDimensions>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PortraitEffectsMatteDimensions.Value, Native.Library, "portraitEffectsMatteDimensions"u8));
-        private static class Cache_LivePhotoMovieDimensions { internal static nint Value; }
-        public CoreMedia.CMVideoDimensions LivePhotoMovieDimensions() =>
-            ((delegate* unmanaged<nint, nint, CoreMedia.CMVideoDimensions>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LivePhotoMovieDimensions.Value, Native.Library, "livePhotoMovieDimensions"u8));
-        private static class Cache_IsFlashEnabled { internal static nint Value; }
-        public bool IsFlashEnabled() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsFlashEnabled.Value, Native.Library, "isFlashEnabled"u8));
-        private static class Cache_IsRedEyeReductionEnabled { internal static nint Value; }
-        public bool IsRedEyeReductionEnabled() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsRedEyeReductionEnabled.Value, Native.Library, "isRedEyeReductionEnabled"u8));
-        private static class Cache_DeferredPhotoProxyDimensions { internal static nint Value; }
-        public CoreMedia.CMVideoDimensions DeferredPhotoProxyDimensions() =>
-            ((delegate* unmanaged<nint, nint, CoreMedia.CMVideoDimensions>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DeferredPhotoProxyDimensions.Value, Native.Library, "deferredPhotoProxyDimensions"u8));
-        private static class Cache_IsStillImageStabilizationEnabled { internal static nint Value; }
-        public bool IsStillImageStabilizationEnabled() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsStillImageStabilizationEnabled.Value, Native.Library, "isStillImageStabilizationEnabled"u8));
-        private static class Cache_IsVirtualDeviceFusionEnabled { internal static nint Value; }
-        public bool IsVirtualDeviceFusionEnabled() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsVirtualDeviceFusionEnabled.Value, Native.Library, "isVirtualDeviceFusionEnabled"u8));
-        private static class Cache_IsDualCameraFusionEnabled { internal static nint Value; }
-        public bool IsDualCameraFusionEnabled() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsDualCameraFusionEnabled.Value, Native.Library, "isDualCameraFusionEnabled"u8));
         private static class Cache_ExpectedPhotoCount { internal static nint Value; }
         public nuint ExpectedPhotoCount() =>
             ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ExpectedPhotoCount.Value, Native.Library, "expectedPhotoCount"u8));
-        private static class Cache_PhotoProcessingTimeRange { internal static nint Value; }
-        public CoreMedia.CMTimeRange PhotoProcessingTimeRange() =>
-            ((delegate* unmanaged<nint, nint, CoreMedia.CMTimeRange>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PhotoProcessingTimeRange.Value, Native.Library, "photoProcessingTimeRange"u8));
-        private static class Cache_IsContentAwareDistortionCorrectionEnabled { internal static nint Value; }
-        public bool IsContentAwareDistortionCorrectionEnabled() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsContentAwareDistortionCorrectionEnabled.Value, Native.Library, "isContentAwareDistortionCorrectionEnabled"u8));
         private static class Cache_IsFastCapturePrioritizationEnabled { internal static nint Value; }
         public bool IsFastCapturePrioritizationEnabled() =>
             ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsFastCapturePrioritizationEnabled.Value, Native.Library, "isFastCapturePrioritizationEnabled"u8));
@@ -11109,51 +9530,18 @@ public static unsafe partial class AVFoundation
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVCapturePhoto"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVCapturePhoto Init() =>
-            ((delegate* unmanaged<nint, nint, AVCapturePhoto>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVCapturePhoto New() =>
-            ((delegate* unmanaged<nint, nint, AVCapturePhoto>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_SemanticSegmentationMatteForType { internal static nint Value; }
-        public AVFoundation.AVSemanticSegmentationMatte SemanticSegmentationMatteForType(Foundation.NSString arg_semanticSegmentationMatteType) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, AVFoundation.AVSemanticSegmentationMatte>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SemanticSegmentationMatteForType.Value, Native.Library, "semanticSegmentationMatteForType:"u8), arg_semanticSegmentationMatteType);
         private static class Cache_Timestamp { internal static nint Value; }
         public CoreMedia.CMTime Timestamp() =>
             ((delegate* unmanaged<nint, nint, CoreMedia.CMTime>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Timestamp.Value, Native.Library, "timestamp"u8));
-        private static class Cache_IsRawPhoto { internal static nint Value; }
-        public bool IsRawPhoto() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsRawPhoto.Value, Native.Library, "isRawPhoto"u8));
         private static class Cache_PixelBuffer { internal static nint Value; }
         public void* PixelBuffer() =>
             ((delegate* unmanaged<nint, nint, void*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PixelBuffer.Value, Native.Library, "pixelBuffer"u8));
-        private static class Cache_PreviewPixelBuffer { internal static nint Value; }
-        public void* PreviewPixelBuffer() =>
-            ((delegate* unmanaged<nint, nint, void*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PreviewPixelBuffer.Value, Native.Library, "previewPixelBuffer"u8));
-        private static class Cache_EmbeddedThumbnailPhotoFormat { internal static nint Value; }
-        public Foundation.NSDictionary EmbeddedThumbnailPhotoFormat() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EmbeddedThumbnailPhotoFormat.Value, Native.Library, "embeddedThumbnailPhotoFormat"u8));
-        private static class Cache_DepthData { internal static nint Value; }
-        public AVFoundation.AVDepthData DepthData() =>
-            ((delegate* unmanaged<nint, nint, AVFoundation.AVDepthData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DepthData.Value, Native.Library, "depthData"u8));
-        private static class Cache_PortraitEffectsMatte { internal static nint Value; }
-        public AVFoundation.AVPortraitEffectsMatte PortraitEffectsMatte() =>
-            ((delegate* unmanaged<nint, nint, AVFoundation.AVPortraitEffectsMatte>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PortraitEffectsMatte.Value, Native.Library, "portraitEffectsMatte"u8));
-        private static class Cache_Metadata { internal static nint Value; }
-        public Foundation.NSDictionary Metadata() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Metadata.Value, Native.Library, "metadata"u8));
-        private static class Cache_CameraCalibrationData { internal static nint Value; }
-        public AVFoundation.AVCameraCalibrationData CameraCalibrationData() =>
-            ((delegate* unmanaged<nint, nint, AVFoundation.AVCameraCalibrationData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CameraCalibrationData.Value, Native.Library, "cameraCalibrationData"u8));
         private static class Cache_ResolvedSettings { internal static nint Value; }
         public AVFoundation.AVCaptureResolvedPhotoSettings ResolvedSettings() =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVCaptureResolvedPhotoSettings>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResolvedSettings.Value, Native.Library, "resolvedSettings"u8));
         private static class Cache_PhotoCount { internal static nint Value; }
         public nint PhotoCount() =>
             ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PhotoCount.Value, Native.Library, "photoCount"u8));
-        private static class Cache_SourceDeviceType { internal static nint Value; }
-        public Foundation.NSString SourceDeviceType() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SourceDeviceType.Value, Native.Library, "sourceDeviceType"u8));
         private static class Cache_ConstantColorConfidenceMap { internal static nint Value; }
         public void* ConstantColorConfidenceMap() =>
             ((delegate* unmanaged<nint, nint, void*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConstantColorConfidenceMap.Value, Native.Library, "constantColorConfidenceMap"u8));
@@ -11166,27 +9554,9 @@ public static unsafe partial class AVFoundation
         private static class Cache_FileDataRepresentation { internal static nint Value; }
         public Foundation.NSData FileDataRepresentation() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FileDataRepresentation.Value, Native.Library, "fileDataRepresentation"u8));
-        private static class Cache_FileDataRepresentationWithCustomizer { internal static nint Value; }
-        public Foundation.NSData FileDataRepresentationWithCustomizer(AVFoundation.AVCapturePhotoFileDataRepresentationCustomizerProtocol arg_customizer) =>
-            ((delegate* unmanaged<nint, nint, AVFoundation.AVCapturePhotoFileDataRepresentationCustomizerProtocol, Foundation.NSData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FileDataRepresentationWithCustomizer.Value, Native.Library, "fileDataRepresentationWithCustomizer:"u8), arg_customizer);
-        private static class Cache_FileDataRepresentationWithReplacementMetadataReplacementEmbeddedThumbnailPhotoFormatReplacementEmbeddedThumbnailPixelBufferReplacementDepthData { internal static nint Value; }
-        public Foundation.NSData FileDataRepresentationWithReplacementMetadataReplacementEmbeddedThumbnailPhotoFormatReplacementEmbeddedThumbnailPixelBufferReplacementDepthData(Foundation.NSDictionary arg_replacementMetadata, Foundation.NSDictionary arg_replacementEmbeddedThumbnailPhotoFormat, void* arg_replacementEmbeddedThumbnailPixelBuffer, AVFoundation.AVDepthData arg_replacementDepthData) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary, Foundation.NSDictionary, void*, AVFoundation.AVDepthData, Foundation.NSData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FileDataRepresentationWithReplacementMetadataReplacementEmbeddedThumbnailPhotoFormatReplacementEmbeddedThumbnailPixelBufferReplacementDepthData.Value, Native.Library, "fileDataRepresentationWithReplacementMetadata:replacementEmbeddedThumbnailPhotoFormat:replacementEmbeddedThumbnailPixelBuffer:replacementDepthData:"u8), arg_replacementMetadata, arg_replacementEmbeddedThumbnailPhotoFormat, arg_replacementEmbeddedThumbnailPixelBuffer, arg_replacementDepthData);
         private static class Cache_CGImageRepresentation { internal static nint Value; }
         public void* CGImageRepresentation() =>
             ((delegate* unmanaged<nint, nint, void*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CGImageRepresentation.Value, Native.Library, "CGImageRepresentation"u8));
-        private static class Cache_PreviewCGImageRepresentation { internal static nint Value; }
-        public void* PreviewCGImageRepresentation() =>
-            ((delegate* unmanaged<nint, nint, void*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PreviewCGImageRepresentation.Value, Native.Library, "previewCGImageRepresentation"u8));
-        private static class Cache_BracketSettings { internal static nint Value; }
-        public AVFoundation.AVCaptureBracketedStillImageSettings BracketSettings() =>
-            ((delegate* unmanaged<nint, nint, AVFoundation.AVCaptureBracketedStillImageSettings>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BracketSettings.Value, Native.Library, "bracketSettings"u8));
-        private static class Cache_SequenceCount { internal static nint Value; }
-        public nint SequenceCount() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SequenceCount.Value, Native.Library, "sequenceCount"u8));
-        private static class Cache_LensStabilizationStatus { internal static nint Value; }
-        public AVFoundation.AVCaptureLensStabilizationStatus LensStabilizationStatus() =>
-            ((delegate* unmanaged<nint, nint, AVFoundation.AVCaptureLensStabilizationStatus>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LensStabilizationStatus.Value, Native.Library, "lensStabilizationStatus"u8));
     }
     public readonly partial struct AVCaptureDeferredPhotoProxy(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -11195,12 +9565,6 @@ public static unsafe partial class AVFoundation
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVCaptureDeferredPhotoProxy"u8);
         public AVFoundation.AVCapturePhoto AsAVCapturePhoto => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVCaptureDeferredPhotoProxy Init() =>
-            ((delegate* unmanaged<nint, nint, AVCaptureDeferredPhotoProxy>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVCaptureDeferredPhotoProxy New() =>
-            ((delegate* unmanaged<nint, nint, AVCaptureDeferredPhotoProxy>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
     }
     public readonly partial struct AVCaptureBracketedStillImageSettings(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -11209,12 +9573,6 @@ public static unsafe partial class AVFoundation
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVCaptureBracketedStillImageSettings"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVCaptureBracketedStillImageSettings Init() =>
-            ((delegate* unmanaged<nint, nint, AVCaptureBracketedStillImageSettings>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVCaptureBracketedStillImageSettings New() =>
-            ((delegate* unmanaged<nint, nint, AVCaptureBracketedStillImageSettings>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
     }
     public readonly partial struct AVCapturePhotoBracketSettings(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -11246,23 +9604,30 @@ public static unsafe partial class AVFoundation
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "AVCapturePhotoFileDataRepresentationCustomizer"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_ReplacementMetadataForPhoto { internal static nint Value; }
+        public bool CanInvoke_ReplacementMetadataForPhoto() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ReplacementMetadataForPhoto.Value, Native.Library, "replacementMetadataForPhoto:"u8)));
         public Foundation.NSDictionary ReplacementMetadataForPhoto(AVFoundation.AVCapturePhoto arg_photo) =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVCapturePhoto, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ReplacementMetadataForPhoto.Value, Native.Library, "replacementMetadataForPhoto:"u8), arg_photo);
         private static class Cache_ReplacementEmbeddedThumbnailPixelBufferWithPhotoFormatForPhoto { internal static nint Value; }
+        public bool CanInvoke_ReplacementEmbeddedThumbnailPixelBufferWithPhotoFormatForPhoto() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ReplacementEmbeddedThumbnailPixelBufferWithPhotoFormatForPhoto.Value, Native.Library, "replacementEmbeddedThumbnailPixelBufferWithPhotoFormat:forPhoto:"u8)));
         public void* ReplacementEmbeddedThumbnailPixelBufferWithPhotoFormatForPhoto(Foundation.NSDictionary* arg_replacementEmbeddedThumbnailPhotoFormatOut, AVFoundation.AVCapturePhoto arg_photo) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSDictionary*, AVFoundation.AVCapturePhoto, void*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ReplacementEmbeddedThumbnailPixelBufferWithPhotoFormatForPhoto.Value, Native.Library, "replacementEmbeddedThumbnailPixelBufferWithPhotoFormat:forPhoto:"u8), arg_replacementEmbeddedThumbnailPhotoFormatOut, arg_photo);
         private static class Cache_ReplacementDepthDataForPhoto { internal static nint Value; }
+        public bool CanInvoke_ReplacementDepthDataForPhoto() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ReplacementDepthDataForPhoto.Value, Native.Library, "replacementDepthDataForPhoto:"u8)));
         public AVFoundation.AVDepthData ReplacementDepthDataForPhoto(AVFoundation.AVCapturePhoto arg_photo) =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVCapturePhoto, AVFoundation.AVDepthData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ReplacementDepthDataForPhoto.Value, Native.Library, "replacementDepthDataForPhoto:"u8), arg_photo);
         private static class Cache_ReplacementPortraitEffectsMatteForPhoto { internal static nint Value; }
+        public bool CanInvoke_ReplacementPortraitEffectsMatteForPhoto() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ReplacementPortraitEffectsMatteForPhoto.Value, Native.Library, "replacementPortraitEffectsMatteForPhoto:"u8)));
         public AVFoundation.AVPortraitEffectsMatte ReplacementPortraitEffectsMatteForPhoto(AVFoundation.AVCapturePhoto arg_photo) =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVCapturePhoto, AVFoundation.AVPortraitEffectsMatte>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ReplacementPortraitEffectsMatteForPhoto.Value, Native.Library, "replacementPortraitEffectsMatteForPhoto:"u8), arg_photo);
         private static class Cache_ReplacementSemanticSegmentationMatteOfTypeForPhoto { internal static nint Value; }
+        public bool CanInvoke_ReplacementSemanticSegmentationMatteOfTypeForPhoto() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ReplacementSemanticSegmentationMatteOfTypeForPhoto.Value, Native.Library, "replacementSemanticSegmentationMatteOfType:forPhoto:"u8)));
         public AVFoundation.AVSemanticSegmentationMatte ReplacementSemanticSegmentationMatteOfTypeForPhoto(Foundation.NSString arg_semanticSegmentationMatteType, AVFoundation.AVCapturePhoto arg_photo) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, AVFoundation.AVCapturePhoto, AVFoundation.AVSemanticSegmentationMatte>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ReplacementSemanticSegmentationMatteOfTypeForPhoto.Value, Native.Library, "replacementSemanticSegmentationMatteOfType:forPhoto:"u8), arg_semanticSegmentationMatteType, arg_photo);
-        private static class Cache_ReplacementAppleProRAWCompressionSettingsForPhotoDefaultSettingsMaximumBitDepth { internal static nint Value; }
-        public Foundation.NSDictionary ReplacementAppleProRAWCompressionSettingsForPhotoDefaultSettingsMaximumBitDepth(AVFoundation.AVCapturePhoto arg_photo, Foundation.NSDictionary arg_defaultSettings, nint arg_maximumBitDepth) =>
-            ((delegate* unmanaged<nint, nint, AVFoundation.AVCapturePhoto, Foundation.NSDictionary, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ReplacementAppleProRAWCompressionSettingsForPhotoDefaultSettingsMaximumBitDepth.Value, Native.Library, "replacementAppleProRAWCompressionSettingsForPhoto:defaultSettings:maximumBitDepth:"u8), arg_photo, arg_defaultSettings, arg_maximumBitDepth);
     }
     public readonly partial struct AVCaptureStillImageOutput(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -11295,54 +9660,15 @@ public static unsafe partial class AVFoundation
         private static class Cache_AvailableImageDataCodecTypes { internal static nint Value; }
         public Foundation.NSArray AvailableImageDataCodecTypes() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AvailableImageDataCodecTypes.Value, Native.Library, "availableImageDataCodecTypes"u8));
-        private static class Cache_IsStillImageStabilizationSupported { internal static nint Value; }
-        public bool IsStillImageStabilizationSupported() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsStillImageStabilizationSupported.Value, Native.Library, "isStillImageStabilizationSupported"u8));
-        private static class Cache_AutomaticallyEnablesStillImageStabilizationWhenAvailable { internal static nint Value; }
-        public bool AutomaticallyEnablesStillImageStabilizationWhenAvailable() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AutomaticallyEnablesStillImageStabilizationWhenAvailable.Value, Native.Library, "automaticallyEnablesStillImageStabilizationWhenAvailable"u8));
-        private static class Cache_SetAutomaticallyEnablesStillImageStabilizationWhenAvailable { internal static nint Value; }
-        public void SetAutomaticallyEnablesStillImageStabilizationWhenAvailable(bool arg_automaticallyEnablesStillImageStabilizationWhenAvailable) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAutomaticallyEnablesStillImageStabilizationWhenAvailable.Value, Native.Library, "setAutomaticallyEnablesStillImageStabilizationWhenAvailable:"u8), arg_automaticallyEnablesStillImageStabilizationWhenAvailable);
-        private static class Cache_IsStillImageStabilizationActive { internal static nint Value; }
-        public bool IsStillImageStabilizationActive() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsStillImageStabilizationActive.Value, Native.Library, "isStillImageStabilizationActive"u8));
         private static class Cache_IsHighResolutionStillImageOutputEnabled { internal static nint Value; }
         public bool IsHighResolutionStillImageOutputEnabled() =>
             ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsHighResolutionStillImageOutputEnabled.Value, Native.Library, "isHighResolutionStillImageOutputEnabled"u8));
         private static class Cache_SetHighResolutionStillImageOutputEnabled { internal static nint Value; }
         public void SetHighResolutionStillImageOutputEnabled(bool arg_highResolutionStillImageOutputEnabled) =>
             ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetHighResolutionStillImageOutputEnabled.Value, Native.Library, "setHighResolutionStillImageOutputEnabled:"u8), arg_highResolutionStillImageOutputEnabled);
-        private static class Cache_IsCameraSensorOrientationCompensationSupported { internal static nint Value; }
-        public bool IsCameraSensorOrientationCompensationSupported() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsCameraSensorOrientationCompensationSupported.Value, Native.Library, "isCameraSensorOrientationCompensationSupported"u8));
-        private static class Cache_IsCameraSensorOrientationCompensationEnabled { internal static nint Value; }
-        public bool IsCameraSensorOrientationCompensationEnabled() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsCameraSensorOrientationCompensationEnabled.Value, Native.Library, "isCameraSensorOrientationCompensationEnabled"u8));
-        private static class Cache_SetCameraSensorOrientationCompensationEnabled { internal static nint Value; }
-        public void SetCameraSensorOrientationCompensationEnabled(bool arg_cameraSensorOrientationCompensationEnabled) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetCameraSensorOrientationCompensationEnabled.Value, Native.Library, "setCameraSensorOrientationCompensationEnabled:"u8), arg_cameraSensorOrientationCompensationEnabled);
         private static class Cache_IsCapturingStillImage { internal static nint Value; }
         public bool IsCapturingStillImage() =>
             ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsCapturingStillImage.Value, Native.Library, "isCapturingStillImage"u8));
-        private static class Cache_PrepareToCaptureStillImageBracketFromConnectionWithSettingsArrayCompletionHandler { internal static nint Value; }
-        public void PrepareToCaptureStillImageBracketFromConnectionWithSettingsArrayCompletionHandler(AVFoundation.AVCaptureConnection arg_connection, Foundation.NSArray arg_settings, nint arg_handler) =>
-            ((delegate* unmanaged<nint, nint, AVFoundation.AVCaptureConnection, Foundation.NSArray, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PrepareToCaptureStillImageBracketFromConnectionWithSettingsArrayCompletionHandler.Value, Native.Library, "prepareToCaptureStillImageBracketFromConnection:withSettingsArray:completionHandler:"u8), arg_connection, arg_settings, arg_handler);
-        private static class Cache_CaptureStillImageBracketAsynchronouslyFromConnectionWithSettingsArrayCompletionHandler { internal static nint Value; }
-        public void CaptureStillImageBracketAsynchronouslyFromConnectionWithSettingsArrayCompletionHandler(AVFoundation.AVCaptureConnection arg_connection, Foundation.NSArray arg_settings, nint arg_handler) =>
-            ((delegate* unmanaged<nint, nint, AVFoundation.AVCaptureConnection, Foundation.NSArray, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CaptureStillImageBracketAsynchronouslyFromConnectionWithSettingsArrayCompletionHandler.Value, Native.Library, "captureStillImageBracketAsynchronouslyFromConnection:withSettingsArray:completionHandler:"u8), arg_connection, arg_settings, arg_handler);
-        private static class Cache_MaxBracketedCaptureStillImageCount { internal static nint Value; }
-        public nuint MaxBracketedCaptureStillImageCount() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MaxBracketedCaptureStillImageCount.Value, Native.Library, "maxBracketedCaptureStillImageCount"u8));
-        private static class Cache_IsLensStabilizationDuringBracketedCaptureSupported { internal static nint Value; }
-        public bool IsLensStabilizationDuringBracketedCaptureSupported() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsLensStabilizationDuringBracketedCaptureSupported.Value, Native.Library, "isLensStabilizationDuringBracketedCaptureSupported"u8));
-        private static class Cache_IsLensStabilizationDuringBracketedCaptureEnabled { internal static nint Value; }
-        public bool IsLensStabilizationDuringBracketedCaptureEnabled() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsLensStabilizationDuringBracketedCaptureEnabled.Value, Native.Library, "isLensStabilizationDuringBracketedCaptureEnabled"u8));
-        private static class Cache_SetLensStabilizationDuringBracketedCaptureEnabled { internal static nint Value; }
-        public void SetLensStabilizationDuringBracketedCaptureEnabled(bool arg_lensStabilizationDuringBracketedCaptureEnabled) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetLensStabilizationDuringBracketedCaptureEnabled.Value, Native.Library, "setLensStabilizationDuringBracketedCaptureEnabled:"u8), arg_lensStabilizationDuringBracketedCaptureEnabled);
     }
     public readonly partial struct AVCaptureManualExposureBracketedStillImageSettings(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -11427,36 +9753,12 @@ public static unsafe partial class AVFoundation
         private static class Cache_AvailableVideoCodecTypes { internal static nint Value; }
         public Foundation.NSArray AvailableVideoCodecTypes() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AvailableVideoCodecTypes.Value, Native.Library, "availableVideoCodecTypes"u8));
-        private static class Cache_MinFrameDuration { internal static nint Value; }
-        public CoreMedia.CMTime MinFrameDuration() =>
-            ((delegate* unmanaged<nint, nint, CoreMedia.CMTime>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MinFrameDuration.Value, Native.Library, "minFrameDuration"u8));
-        private static class Cache_SetMinFrameDuration { internal static nint Value; }
-        public void SetMinFrameDuration(CoreMedia.CMTime arg_minFrameDuration) =>
-            ((delegate* unmanaged<nint, nint, CoreMedia.CMTime, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetMinFrameDuration.Value, Native.Library, "setMinFrameDuration:"u8), arg_minFrameDuration);
         private static class Cache_AlwaysDiscardsLateVideoFrames { internal static nint Value; }
         public bool AlwaysDiscardsLateVideoFrames() =>
             ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AlwaysDiscardsLateVideoFrames.Value, Native.Library, "alwaysDiscardsLateVideoFrames"u8));
         private static class Cache_SetAlwaysDiscardsLateVideoFrames { internal static nint Value; }
         public void SetAlwaysDiscardsLateVideoFrames(bool arg_alwaysDiscardsLateVideoFrames) =>
             ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAlwaysDiscardsLateVideoFrames.Value, Native.Library, "setAlwaysDiscardsLateVideoFrames:"u8), arg_alwaysDiscardsLateVideoFrames);
-        private static class Cache_AutomaticallyConfiguresOutputBufferDimensions { internal static nint Value; }
-        public bool AutomaticallyConfiguresOutputBufferDimensions() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AutomaticallyConfiguresOutputBufferDimensions.Value, Native.Library, "automaticallyConfiguresOutputBufferDimensions"u8));
-        private static class Cache_SetAutomaticallyConfiguresOutputBufferDimensions { internal static nint Value; }
-        public void SetAutomaticallyConfiguresOutputBufferDimensions(bool arg_automaticallyConfiguresOutputBufferDimensions) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAutomaticallyConfiguresOutputBufferDimensions.Value, Native.Library, "setAutomaticallyConfiguresOutputBufferDimensions:"u8), arg_automaticallyConfiguresOutputBufferDimensions);
-        private static class Cache_DeliversPreviewSizedOutputBuffers { internal static nint Value; }
-        public bool DeliversPreviewSizedOutputBuffers() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DeliversPreviewSizedOutputBuffers.Value, Native.Library, "deliversPreviewSizedOutputBuffers"u8));
-        private static class Cache_SetDeliversPreviewSizedOutputBuffers { internal static nint Value; }
-        public void SetDeliversPreviewSizedOutputBuffers(bool arg_deliversPreviewSizedOutputBuffers) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDeliversPreviewSizedOutputBuffers.Value, Native.Library, "setDeliversPreviewSizedOutputBuffers:"u8), arg_deliversPreviewSizedOutputBuffers);
-        private static class Cache_PreparesCellularRadioForNetworkConnection { internal static nint Value; }
-        public bool PreparesCellularRadioForNetworkConnection() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PreparesCellularRadioForNetworkConnection.Value, Native.Library, "preparesCellularRadioForNetworkConnection"u8));
-        private static class Cache_SetPreparesCellularRadioForNetworkConnection { internal static nint Value; }
-        public void SetPreparesCellularRadioForNetworkConnection(bool arg_preparesCellularRadioForNetworkConnection) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPreparesCellularRadioForNetworkConnection.Value, Native.Library, "setPreparesCellularRadioForNetworkConnection:"u8), arg_preparesCellularRadioForNetworkConnection);
         private static class Cache_PreservesDynamicHDRMetadata { internal static nint Value; }
         public bool PreservesDynamicHDRMetadata() =>
             ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PreservesDynamicHDRMetadata.Value, Native.Library, "preservesDynamicHDRMetadata"u8));
@@ -11471,9 +9773,13 @@ public static unsafe partial class AVFoundation
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "AVCaptureVideoDataOutputSampleBufferDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_CaptureOutputDidOutputSampleBufferFromConnection { internal static nint Value; }
+        public bool CanInvoke_CaptureOutputDidOutputSampleBufferFromConnection() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_CaptureOutputDidOutputSampleBufferFromConnection.Value, Native.Library, "captureOutput:didOutputSampleBuffer:fromConnection:"u8)));
         public void CaptureOutputDidOutputSampleBufferFromConnection(AVFoundation.AVCaptureOutput arg_output, void* arg_sampleBuffer, AVFoundation.AVCaptureConnection arg_connection) =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVCaptureOutput, void*, AVFoundation.AVCaptureConnection, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CaptureOutputDidOutputSampleBufferFromConnection.Value, Native.Library, "captureOutput:didOutputSampleBuffer:fromConnection:"u8), arg_output, arg_sampleBuffer, arg_connection);
         private static class Cache_CaptureOutputDidDropSampleBufferFromConnection { internal static nint Value; }
+        public bool CanInvoke_CaptureOutputDidDropSampleBufferFromConnection() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_CaptureOutputDidDropSampleBufferFromConnection.Value, Native.Library, "captureOutput:didDropSampleBuffer:fromConnection:"u8)));
         public void CaptureOutputDidDropSampleBufferFromConnection(AVFoundation.AVCaptureOutput arg_output, void* arg_sampleBuffer, AVFoundation.AVCaptureConnection arg_connection) =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVCaptureOutput, void*, AVFoundation.AVCaptureConnection, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CaptureOutputDidDropSampleBufferFromConnection.Value, Native.Library, "captureOutput:didDropSampleBuffer:fromConnection:"u8), arg_output, arg_sampleBuffer, arg_connection);
     }
@@ -11484,12 +9790,6 @@ public static unsafe partial class AVFoundation
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVCaptureDataOutputSynchronizer"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVCaptureDataOutputSynchronizer Init() =>
-            ((delegate* unmanaged<nint, nint, AVCaptureDataOutputSynchronizer>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVCaptureDataOutputSynchronizer New() =>
-            ((delegate* unmanaged<nint, nint, AVCaptureDataOutputSynchronizer>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_InitWithDataOutputs { internal static nint Value; }
         public AVCaptureDataOutputSynchronizer InitWithDataOutputs(Foundation.NSArray arg_dataOutputs) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray, AVCaptureDataOutputSynchronizer>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithDataOutputs.Value, Native.Library, "initWithDataOutputs:"u8), arg_dataOutputs);
@@ -11524,12 +9824,6 @@ public static unsafe partial class AVFoundation
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVCaptureSynchronizedDataCollection"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSFastEnumerationProtocol AsNSFastEnumerationProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVCaptureSynchronizedDataCollection Init() =>
-            ((delegate* unmanaged<nint, nint, AVCaptureSynchronizedDataCollection>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVCaptureSynchronizedDataCollection New() =>
-            ((delegate* unmanaged<nint, nint, AVCaptureSynchronizedDataCollection>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_SynchronizedDataForCaptureOutput { internal static nint Value; }
         public AVFoundation.AVCaptureSynchronizedData SynchronizedDataForCaptureOutput(AVFoundation.AVCaptureOutput arg_captureOutput) =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVCaptureOutput, AVFoundation.AVCaptureSynchronizedData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SynchronizedDataForCaptureOutput.Value, Native.Library, "synchronizedDataForCaptureOutput:"u8), arg_captureOutput);
@@ -11547,12 +9841,6 @@ public static unsafe partial class AVFoundation
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVCaptureSynchronizedData"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVCaptureSynchronizedData Init() =>
-            ((delegate* unmanaged<nint, nint, AVCaptureSynchronizedData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVCaptureSynchronizedData New() =>
-            ((delegate* unmanaged<nint, nint, AVCaptureSynchronizedData>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_Timestamp { internal static nint Value; }
         public CoreMedia.CMTime Timestamp() =>
             ((delegate* unmanaged<nint, nint, CoreMedia.CMTime>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Timestamp.Value, Native.Library, "timestamp"u8));
@@ -11669,12 +9957,6 @@ public static unsafe partial class AVFoundation
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVCaptureExternalDisplayConfigurator"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVCaptureExternalDisplayConfigurator Init() =>
-            ((delegate* unmanaged<nint, nint, AVCaptureExternalDisplayConfigurator>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVCaptureExternalDisplayConfigurator New() =>
-            ((delegate* unmanaged<nint, nint, AVCaptureExternalDisplayConfigurator>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_InitWithDevicePreviewLayerConfiguration { internal static nint Value; }
         public AVCaptureExternalDisplayConfigurator InitWithDevicePreviewLayerConfiguration(AVFoundation.AVCaptureDevice arg_device, QuartzCore.CALayer arg_previewLayer, AVFoundation.AVCaptureExternalDisplayConfiguration arg_configuration) =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVCaptureDevice, QuartzCore.CALayer, AVFoundation.AVCaptureExternalDisplayConfiguration, AVCaptureExternalDisplayConfigurator>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithDevicePreviewLayerConfiguration.Value, Native.Library, "initWithDevice:previewLayer:configuration:"u8), arg_device, arg_previewLayer, arg_configuration);
@@ -11754,12 +10036,6 @@ public static unsafe partial class AVFoundation
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVExternalSyncDevice"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVExternalSyncDevice Init() =>
-            ((delegate* unmanaged<nint, nint, AVExternalSyncDevice>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVExternalSyncDevice New() =>
-            ((delegate* unmanaged<nint, nint, AVExternalSyncDevice>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_Status { internal static nint Value; }
         public AVFoundation.AVExternalSyncDeviceStatus Status() =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVExternalSyncDeviceStatus>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Status.Value, Native.Library, "status"u8));
@@ -11789,12 +10065,6 @@ public static unsafe partial class AVFoundation
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVExternalSyncDeviceDiscoverySession"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVExternalSyncDeviceDiscoverySession Init() =>
-            ((delegate* unmanaged<nint, nint, AVExternalSyncDeviceDiscoverySession>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVExternalSyncDeviceDiscoverySession New() =>
-            ((delegate* unmanaged<nint, nint, AVExternalSyncDeviceDiscoverySession>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_SharedSession { internal static nint Value; }
         public static AVFoundation.AVExternalSyncDeviceDiscoverySession SharedSession() =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVExternalSyncDeviceDiscoverySession>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SharedSession.Value, Native.Library, "sharedSession"u8));
@@ -11812,9 +10082,13 @@ public static unsafe partial class AVFoundation
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "AVExternalSyncDeviceDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_ExternalSyncDeviceStatusDidChange { internal static nint Value; }
+        public bool CanInvoke_ExternalSyncDeviceStatusDidChange() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ExternalSyncDeviceStatusDidChange.Value, Native.Library, "externalSyncDeviceStatusDidChange:"u8)));
         public void ExternalSyncDeviceStatusDidChange(AVFoundation.AVExternalSyncDevice arg_device) =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVExternalSyncDevice, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ExternalSyncDeviceStatusDidChange.Value, Native.Library, "externalSyncDeviceStatusDidChange:"u8), arg_device);
         private static class Cache_ExternalSyncDeviceFailedWithError { internal static nint Value; }
+        public bool CanInvoke_ExternalSyncDeviceFailedWithError() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ExternalSyncDeviceFailedWithError.Value, Native.Library, "externalSyncDevice:failedWithError:"u8)));
         public void ExternalSyncDeviceFailedWithError(AVFoundation.AVExternalSyncDevice arg_device, Foundation.NSError arg_error) =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVExternalSyncDevice, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ExternalSyncDeviceFailedWithError.Value, Native.Library, "externalSyncDevice:failedWithError:"u8), arg_device, arg_error);
     }
@@ -11831,9 +10105,6 @@ public static unsafe partial class AVFoundation
         private static class Cache_InitWithDeviceError { internal static nint Value; }
         public AVCaptureDeviceInput InitWithDeviceError(AVFoundation.AVCaptureDevice arg_device, Foundation.NSError* arg_outError) =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVCaptureDevice, Foundation.NSError*, AVCaptureDeviceInput>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithDeviceError.Value, Native.Library, "initWithDevice:error:"u8), arg_device, arg_outError);
-        private static class Cache_PortsWithMediaTypeSourceDeviceTypeSourceDevicePosition { internal static nint Value; }
-        public Foundation.NSArray PortsWithMediaTypeSourceDeviceTypeSourceDevicePosition(Foundation.NSString arg_mediaType, Foundation.NSString arg_sourceDeviceType, AVFoundation.AVCaptureDevicePosition arg_sourceDevicePosition) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSString, AVFoundation.AVCaptureDevicePosition, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PortsWithMediaTypeSourceDeviceTypeSourceDevicePosition.Value, Native.Library, "portsWithMediaType:sourceDeviceType:sourceDevicePosition:"u8), arg_mediaType, arg_sourceDeviceType, arg_sourceDevicePosition);
         private static class Cache_FollowExternalSyncDeviceVideoFrameDurationDelegate { internal static nint Value; }
         public void FollowExternalSyncDeviceVideoFrameDurationDelegate(AVFoundation.AVExternalSyncDevice arg_externalSyncDevice, CoreMedia.CMTime arg_frameDuration, AVFoundation.AVExternalSyncDeviceDelegateProtocol arg_delegate) =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVExternalSyncDevice, CoreMedia.CMTime, AVFoundation.AVExternalSyncDeviceDelegateProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FollowExternalSyncDeviceVideoFrameDurationDelegate.Value, Native.Library, "followExternalSyncDevice:videoFrameDuration:delegate:"u8), arg_externalSyncDevice, arg_frameDuration, arg_delegate);
@@ -11846,18 +10117,6 @@ public static unsafe partial class AVFoundation
         private static class Cache_Device { internal static nint Value; }
         public AVFoundation.AVCaptureDevice Device() =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVCaptureDevice>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Device.Value, Native.Library, "device"u8));
-        private static class Cache_UnifiedAutoExposureDefaultsEnabled { internal static nint Value; }
-        public bool UnifiedAutoExposureDefaultsEnabled() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UnifiedAutoExposureDefaultsEnabled.Value, Native.Library, "unifiedAutoExposureDefaultsEnabled"u8));
-        private static class Cache_SetUnifiedAutoExposureDefaultsEnabled { internal static nint Value; }
-        public void SetUnifiedAutoExposureDefaultsEnabled(bool arg_unifiedAutoExposureDefaultsEnabled) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetUnifiedAutoExposureDefaultsEnabled.Value, Native.Library, "setUnifiedAutoExposureDefaultsEnabled:"u8), arg_unifiedAutoExposureDefaultsEnabled);
-        private static class Cache_VideoMinFrameDurationOverride { internal static nint Value; }
-        public CoreMedia.CMTime VideoMinFrameDurationOverride() =>
-            ((delegate* unmanaged<nint, nint, CoreMedia.CMTime>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_VideoMinFrameDurationOverride.Value, Native.Library, "videoMinFrameDurationOverride"u8));
-        private static class Cache_SetVideoMinFrameDurationOverride { internal static nint Value; }
-        public void SetVideoMinFrameDurationOverride(CoreMedia.CMTime arg_videoMinFrameDurationOverride) =>
-            ((delegate* unmanaged<nint, nint, CoreMedia.CMTime, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetVideoMinFrameDurationOverride.Value, Native.Library, "setVideoMinFrameDurationOverride:"u8), arg_videoMinFrameDurationOverride);
         private static class Cache_IsLockedVideoFrameDurationSupported { internal static nint Value; }
         public bool IsLockedVideoFrameDurationSupported() =>
             ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsLockedVideoFrameDurationSupported.Value, Native.Library, "isLockedVideoFrameDurationSupported"u8));
@@ -12169,12 +10428,6 @@ public static unsafe partial class AVFoundation
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVContinuityDevice"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVContinuityDevice Init() =>
-            ((delegate* unmanaged<nint, nint, AVContinuityDevice>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVContinuityDevice New() =>
-            ((delegate* unmanaged<nint, nint, AVContinuityDevice>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_ConnectionID { internal static nint Value; }
         public Foundation.NSUUID ConnectionID() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSUUID>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConnectionID.Value, Native.Library, "connectionID"u8));
@@ -12195,12 +10448,6 @@ public static unsafe partial class AVFoundation
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVExternalStorageDevice"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVExternalStorageDevice Init() =>
-            ((delegate* unmanaged<nint, nint, AVExternalStorageDevice>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVExternalStorageDevice New() =>
-            ((delegate* unmanaged<nint, nint, AVExternalStorageDevice>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_NextAvailableURLsWithPathExtensionsError { internal static nint Value; }
         public Foundation.NSArray NextAvailableURLsWithPathExtensionsError(Foundation.NSArray arg_extensionArray, Foundation.NSError* arg_outError) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray, Foundation.NSError*, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NextAvailableURLsWithPathExtensionsError.Value, Native.Library, "nextAvailableURLsWithPathExtensions:error:"u8), arg_extensionArray, arg_outError);
@@ -12236,12 +10483,6 @@ public static unsafe partial class AVFoundation
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVExternalStorageDeviceDiscoverySession"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVExternalStorageDeviceDiscoverySession Init() =>
-            ((delegate* unmanaged<nint, nint, AVExternalStorageDeviceDiscoverySession>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVExternalStorageDeviceDiscoverySession New() =>
-            ((delegate* unmanaged<nint, nint, AVExternalStorageDeviceDiscoverySession>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_SharedSession { internal static nint Value; }
         public static AVFoundation.AVExternalStorageDeviceDiscoverySession SharedSession() =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVExternalStorageDeviceDiscoverySession>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SharedSession.Value, Native.Library, "sharedSession"u8));
@@ -13028,8 +11269,6 @@ public static unsafe partial class AVFoundation
     public static Foundation.NSString AVVideoRangeHLG => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVVideoRangeHLG.Value, Native.Library, "AVVideoRangeHLG");
     private static class Cache_AVVideoRangePQ { internal static nint Value; }
     public static Foundation.NSString AVVideoRangePQ => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVVideoRangePQ.Value, Native.Library, "AVVideoRangePQ");
-    private static class Cache_AVMediaTypeMetadataObject { internal static nint Value; }
-    public static Foundation.NSString AVMediaTypeMetadataObject => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVMediaTypeMetadataObject.Value, Native.Library, "AVMediaTypeMetadataObject");
     private static class Cache_AVMediaTypeDepthData { internal static nint Value; }
     public static Foundation.NSString AVMediaTypeDepthData => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVMediaTypeDepthData.Value, Native.Library, "AVMediaTypeDepthData");
     private static class Cache_AVMediaTypeAuxiliaryPicture { internal static nint Value; }
@@ -13942,8 +12181,6 @@ public static unsafe partial class AVFoundation
     public static Foundation.NSString AVAssetChapterMetadataGroupsDidChangeNotification => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVAssetChapterMetadataGroupsDidChangeNotification.Value, Native.Library, "AVAssetChapterMetadataGroupsDidChangeNotification");
     private static class Cache_AVAssetMediaSelectionGroupsDidChangeNotification { internal static nint Value; }
     public static Foundation.NSString AVAssetMediaSelectionGroupsDidChangeNotification => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVAssetMediaSelectionGroupsDidChangeNotification.Value, Native.Library, "AVAssetMediaSelectionGroupsDidChangeNotification");
-    private static class Cache_AVAudioTimePitchAlgorithmLowQualityZeroLatency { internal static nint Value; }
-    public static Foundation.NSString AVAudioTimePitchAlgorithmLowQualityZeroLatency => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVAudioTimePitchAlgorithmLowQualityZeroLatency.Value, Native.Library, "AVAudioTimePitchAlgorithmLowQualityZeroLatency");
     private static class Cache_AVAudioTimePitchAlgorithmTimeDomain { internal static nint Value; }
     public static Foundation.NSString AVAudioTimePitchAlgorithmTimeDomain => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVAudioTimePitchAlgorithmTimeDomain.Value, Native.Library, "AVAudioTimePitchAlgorithmTimeDomain");
     private static class Cache_AVAudioTimePitchAlgorithmSpectral { internal static nint Value; }
@@ -14776,8 +13013,6 @@ public static unsafe partial class AVFoundation
     public static Foundation.NSString AVPlayerWaitingWithNoItemToPlayReason => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVPlayerWaitingWithNoItemToPlayReason.Value, Native.Library, "AVPlayerWaitingWithNoItemToPlayReason");
     private static class Cache_AVPlayerWaitingForCoordinatedPlaybackReason { internal static nint Value; }
     public static Foundation.NSString AVPlayerWaitingForCoordinatedPlaybackReason => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVPlayerWaitingForCoordinatedPlaybackReason.Value, Native.Library, "AVPlayerWaitingForCoordinatedPlaybackReason");
-    private static class Cache_AVPlayerAvailableHDRModesDidChangeNotification { internal static nint Value; }
-    public static Foundation.NSString AVPlayerAvailableHDRModesDidChangeNotification => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVPlayerAvailableHDRModesDidChangeNotification.Value, Native.Library, "AVPlayerAvailableHDRModesDidChangeNotification");
     private static class Cache_AVPlayerEligibleForHDRPlaybackDidChangeNotification { internal static nint Value; }
     public static Foundation.NSString AVPlayerEligibleForHDRPlaybackDidChangeNotification => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVPlayerEligibleForHDRPlaybackDidChangeNotification.Value, Native.Library, "AVPlayerEligibleForHDRPlaybackDidChangeNotification");
     private static class Cache_AVCoordinatedPlaybackSuspensionReasonAudioSessionInterrupted { internal static nint Value; }
@@ -14938,8 +13173,6 @@ public static unsafe partial class AVFoundation
     public static Foundation.NSString AVCaptureSessionPresetiFrame960x540 => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVCaptureSessionPresetiFrame960x540.Value, Native.Library, "AVCaptureSessionPresetiFrame960x540");
     private static class Cache_AVCaptureSessionPresetiFrame1280x720 { internal static nint Value; }
     public static Foundation.NSString AVCaptureSessionPresetiFrame1280x720 => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVCaptureSessionPresetiFrame1280x720.Value, Native.Library, "AVCaptureSessionPresetiFrame1280x720");
-    private static class Cache_AVCaptureSessionPresetInputPriority { internal static nint Value; }
-    public static Foundation.NSString AVCaptureSessionPresetInputPriority => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVCaptureSessionPresetInputPriority.Value, Native.Library, "AVCaptureSessionPresetInputPriority");
     private static class Cache_AVCaptureReactionTypeThumbsUp { internal static nint Value; }
     public static Foundation.NSString AVCaptureReactionTypeThumbsUp => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVCaptureReactionTypeThumbsUp.Value, Native.Library, "AVCaptureReactionTypeThumbsUp");
     private static class Cache_AVCaptureReactionTypeThumbsDown { internal static nint Value; }
@@ -14960,76 +13193,28 @@ public static unsafe partial class AVFoundation
     public static Foundation.NSString AVCaptureDeviceWasConnectedNotification => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVCaptureDeviceWasConnectedNotification.Value, Native.Library, "AVCaptureDeviceWasConnectedNotification");
     private static class Cache_AVCaptureDeviceWasDisconnectedNotification { internal static nint Value; }
     public static Foundation.NSString AVCaptureDeviceWasDisconnectedNotification => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVCaptureDeviceWasDisconnectedNotification.Value, Native.Library, "AVCaptureDeviceWasDisconnectedNotification");
-    private static class Cache_AVCaptureDeviceSubjectAreaDidChangeNotification { internal static nint Value; }
-    public static Foundation.NSString AVCaptureDeviceSubjectAreaDidChangeNotification => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVCaptureDeviceSubjectAreaDidChangeNotification.Value, Native.Library, "AVCaptureDeviceSubjectAreaDidChangeNotification");
     private static class Cache_AVCaptureDeviceTypeExternal { internal static nint Value; }
     public static Foundation.NSString AVCaptureDeviceTypeExternal => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVCaptureDeviceTypeExternal.Value, Native.Library, "AVCaptureDeviceTypeExternal");
     private static class Cache_AVCaptureDeviceTypeMicrophone { internal static nint Value; }
     public static Foundation.NSString AVCaptureDeviceTypeMicrophone => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVCaptureDeviceTypeMicrophone.Value, Native.Library, "AVCaptureDeviceTypeMicrophone");
     private static class Cache_AVCaptureDeviceTypeBuiltInWideAngleCamera { internal static nint Value; }
     public static Foundation.NSString AVCaptureDeviceTypeBuiltInWideAngleCamera => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVCaptureDeviceTypeBuiltInWideAngleCamera.Value, Native.Library, "AVCaptureDeviceTypeBuiltInWideAngleCamera");
-    private static class Cache_AVCaptureDeviceTypeBuiltInTelephotoCamera { internal static nint Value; }
-    public static Foundation.NSString AVCaptureDeviceTypeBuiltInTelephotoCamera => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVCaptureDeviceTypeBuiltInTelephotoCamera.Value, Native.Library, "AVCaptureDeviceTypeBuiltInTelephotoCamera");
-    private static class Cache_AVCaptureDeviceTypeBuiltInUltraWideCamera { internal static nint Value; }
-    public static Foundation.NSString AVCaptureDeviceTypeBuiltInUltraWideCamera => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVCaptureDeviceTypeBuiltInUltraWideCamera.Value, Native.Library, "AVCaptureDeviceTypeBuiltInUltraWideCamera");
-    private static class Cache_AVCaptureDeviceTypeBuiltInDualCamera { internal static nint Value; }
-    public static Foundation.NSString AVCaptureDeviceTypeBuiltInDualCamera => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVCaptureDeviceTypeBuiltInDualCamera.Value, Native.Library, "AVCaptureDeviceTypeBuiltInDualCamera");
-    private static class Cache_AVCaptureDeviceTypeBuiltInDualWideCamera { internal static nint Value; }
-    public static Foundation.NSString AVCaptureDeviceTypeBuiltInDualWideCamera => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVCaptureDeviceTypeBuiltInDualWideCamera.Value, Native.Library, "AVCaptureDeviceTypeBuiltInDualWideCamera");
-    private static class Cache_AVCaptureDeviceTypeBuiltInTripleCamera { internal static nint Value; }
-    public static Foundation.NSString AVCaptureDeviceTypeBuiltInTripleCamera => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVCaptureDeviceTypeBuiltInTripleCamera.Value, Native.Library, "AVCaptureDeviceTypeBuiltInTripleCamera");
-    private static class Cache_AVCaptureDeviceTypeBuiltInTrueDepthCamera { internal static nint Value; }
-    public static Foundation.NSString AVCaptureDeviceTypeBuiltInTrueDepthCamera => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVCaptureDeviceTypeBuiltInTrueDepthCamera.Value, Native.Library, "AVCaptureDeviceTypeBuiltInTrueDepthCamera");
-    private static class Cache_AVCaptureDeviceTypeBuiltInLiDARDepthCamera { internal static nint Value; }
-    public static Foundation.NSString AVCaptureDeviceTypeBuiltInLiDARDepthCamera => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVCaptureDeviceTypeBuiltInLiDARDepthCamera.Value, Native.Library, "AVCaptureDeviceTypeBuiltInLiDARDepthCamera");
     private static class Cache_AVCaptureDeviceTypeContinuityCamera { internal static nint Value; }
     public static Foundation.NSString AVCaptureDeviceTypeContinuityCamera => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVCaptureDeviceTypeContinuityCamera.Value, Native.Library, "AVCaptureDeviceTypeContinuityCamera");
     private static class Cache_AVCaptureDeviceTypeDeskViewCamera { internal static nint Value; }
     public static Foundation.NSString AVCaptureDeviceTypeDeskViewCamera => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVCaptureDeviceTypeDeskViewCamera.Value, Native.Library, "AVCaptureDeviceTypeDeskViewCamera");
     private static class Cache_AVCaptureDeviceTypeExternalUnknown { internal static nint Value; }
     public static Foundation.NSString AVCaptureDeviceTypeExternalUnknown => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVCaptureDeviceTypeExternalUnknown.Value, Native.Library, "AVCaptureDeviceTypeExternalUnknown");
-    private static class Cache_AVCaptureDeviceTypeBuiltInDuoCamera { internal static nint Value; }
-    public static Foundation.NSString AVCaptureDeviceTypeBuiltInDuoCamera => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVCaptureDeviceTypeBuiltInDuoCamera.Value, Native.Library, "AVCaptureDeviceTypeBuiltInDuoCamera");
     private static class Cache_AVCaptureDeviceTypeBuiltInMicrophone { internal static nint Value; }
     public static Foundation.NSString AVCaptureDeviceTypeBuiltInMicrophone => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVCaptureDeviceTypeBuiltInMicrophone.Value, Native.Library, "AVCaptureDeviceTypeBuiltInMicrophone");
     private static class Cache_AVCaptureMaxAvailableTorchLevel { internal static nint Value; }
     public static float AVCaptureMaxAvailableTorchLevel => *(float*)ObjCRuntime.Export(ref Cache_AVCaptureMaxAvailableTorchLevel.Value, Native.Library, "AVCaptureMaxAvailableTorchLevel");
-    private static class Cache_AVCaptureLensPositionCurrent { internal static nint Value; }
-    public static float AVCaptureLensPositionCurrent => *(float*)ObjCRuntime.Export(ref Cache_AVCaptureLensPositionCurrent.Value, Native.Library, "AVCaptureLensPositionCurrent");
-    private static class Cache_AVCaptureExposureDurationCurrent { internal static nint Value; }
-    public static CoreMedia.CMTime AVCaptureExposureDurationCurrent => *(CoreMedia.CMTime*)ObjCRuntime.Export(ref Cache_AVCaptureExposureDurationCurrent.Value, Native.Library, "AVCaptureExposureDurationCurrent");
-    private static class Cache_AVCaptureISOCurrent { internal static nint Value; }
-    public static float AVCaptureISOCurrent => *(float*)ObjCRuntime.Export(ref Cache_AVCaptureISOCurrent.Value, Native.Library, "AVCaptureISOCurrent");
-    private static class Cache_AVCaptureExposureTargetBiasCurrent { internal static nint Value; }
-    public static float AVCaptureExposureTargetBiasCurrent => *(float*)ObjCRuntime.Export(ref Cache_AVCaptureExposureTargetBiasCurrent.Value, Native.Library, "AVCaptureExposureTargetBiasCurrent");
-    private static class Cache_AVCaptureWhiteBalanceTemperatureAndTintValuesTungsten { internal static nint Value; }
-    public static AVFoundation.AVCaptureWhiteBalanceTemperatureAndTintValues AVCaptureWhiteBalanceTemperatureAndTintValuesTungsten => *(AVFoundation.AVCaptureWhiteBalanceTemperatureAndTintValues*)ObjCRuntime.Export(ref Cache_AVCaptureWhiteBalanceTemperatureAndTintValuesTungsten.Value, Native.Library, "AVCaptureWhiteBalanceTemperatureAndTintValuesTungsten");
-    private static class Cache_AVCaptureWhiteBalanceTemperatureAndTintValuesFluorescent { internal static nint Value; }
-    public static AVFoundation.AVCaptureWhiteBalanceTemperatureAndTintValues AVCaptureWhiteBalanceTemperatureAndTintValuesFluorescent => *(AVFoundation.AVCaptureWhiteBalanceTemperatureAndTintValues*)ObjCRuntime.Export(ref Cache_AVCaptureWhiteBalanceTemperatureAndTintValuesFluorescent.Value, Native.Library, "AVCaptureWhiteBalanceTemperatureAndTintValuesFluorescent");
-    private static class Cache_AVCaptureWhiteBalanceTemperatureAndTintValuesDaylight { internal static nint Value; }
-    public static AVFoundation.AVCaptureWhiteBalanceTemperatureAndTintValues AVCaptureWhiteBalanceTemperatureAndTintValuesDaylight => *(AVFoundation.AVCaptureWhiteBalanceTemperatureAndTintValues*)ObjCRuntime.Export(ref Cache_AVCaptureWhiteBalanceTemperatureAndTintValuesDaylight.Value, Native.Library, "AVCaptureWhiteBalanceTemperatureAndTintValuesDaylight");
-    private static class Cache_AVCaptureWhiteBalanceTemperatureAndTintValuesCloudy { internal static nint Value; }
-    public static AVFoundation.AVCaptureWhiteBalanceTemperatureAndTintValues AVCaptureWhiteBalanceTemperatureAndTintValuesCloudy => *(AVFoundation.AVCaptureWhiteBalanceTemperatureAndTintValues*)ObjCRuntime.Export(ref Cache_AVCaptureWhiteBalanceTemperatureAndTintValuesCloudy.Value, Native.Library, "AVCaptureWhiteBalanceTemperatureAndTintValuesCloudy");
-    private static class Cache_AVCaptureWhiteBalanceTemperatureAndTintValuesShadow { internal static nint Value; }
-    public static AVFoundation.AVCaptureWhiteBalanceTemperatureAndTintValues AVCaptureWhiteBalanceTemperatureAndTintValuesShadow => *(AVFoundation.AVCaptureWhiteBalanceTemperatureAndTintValues*)ObjCRuntime.Export(ref Cache_AVCaptureWhiteBalanceTemperatureAndTintValuesShadow.Value, Native.Library, "AVCaptureWhiteBalanceTemperatureAndTintValuesShadow");
-    private static class Cache_AVCaptureWhiteBalanceGainsCurrent { internal static nint Value; }
-    public static AVFoundation.AVCaptureWhiteBalanceGains AVCaptureWhiteBalanceGainsCurrent => *(AVFoundation.AVCaptureWhiteBalanceGains*)ObjCRuntime.Export(ref Cache_AVCaptureWhiteBalanceGainsCurrent.Value, Native.Library, "AVCaptureWhiteBalanceGainsCurrent");
     private static class Cache_AVSpatialCaptureDiscomfortReasonNotEnoughLight { internal static nint Value; }
     public static Foundation.NSString AVSpatialCaptureDiscomfortReasonNotEnoughLight => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVSpatialCaptureDiscomfortReasonNotEnoughLight.Value, Native.Library, "AVSpatialCaptureDiscomfortReasonNotEnoughLight");
     private static class Cache_AVSpatialCaptureDiscomfortReasonSubjectTooClose { internal static nint Value; }
     public static Foundation.NSString AVSpatialCaptureDiscomfortReasonSubjectTooClose => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVSpatialCaptureDiscomfortReasonSubjectTooClose.Value, Native.Library, "AVSpatialCaptureDiscomfortReasonSubjectTooClose");
     private static class Cache_AVCaptureSceneMonitoringStatusNotEnoughLight { internal static nint Value; }
     public static Foundation.NSString AVCaptureSceneMonitoringStatusNotEnoughLight => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVCaptureSceneMonitoringStatusNotEnoughLight.Value, Native.Library, "AVCaptureSceneMonitoringStatusNotEnoughLight");
-    private static class Cache_AVCaptureAspectRatio1x1 { internal static nint Value; }
-    public static Foundation.NSString AVCaptureAspectRatio1x1 => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVCaptureAspectRatio1x1.Value, Native.Library, "AVCaptureAspectRatio1x1");
-    private static class Cache_AVCaptureAspectRatio16x9 { internal static nint Value; }
-    public static Foundation.NSString AVCaptureAspectRatio16x9 => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVCaptureAspectRatio16x9.Value, Native.Library, "AVCaptureAspectRatio16x9");
-    private static class Cache_AVCaptureAspectRatio9x16 { internal static nint Value; }
-    public static Foundation.NSString AVCaptureAspectRatio9x16 => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVCaptureAspectRatio9x16.Value, Native.Library, "AVCaptureAspectRatio9x16");
-    private static class Cache_AVCaptureAspectRatio4x3 { internal static nint Value; }
-    public static Foundation.NSString AVCaptureAspectRatio4x3 => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVCaptureAspectRatio4x3.Value, Native.Library, "AVCaptureAspectRatio4x3");
-    private static class Cache_AVCaptureAspectRatio3x4 { internal static nint Value; }
-    public static Foundation.NSString AVCaptureAspectRatio3x4 => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVCaptureAspectRatio3x4.Value, Native.Library, "AVCaptureAspectRatio3x4");
     private static class Cache_AVCaptureSessionRuntimeErrorNotification { internal static nint Value; }
     public static Foundation.NSString AVCaptureSessionRuntimeErrorNotification => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVCaptureSessionRuntimeErrorNotification.Value, Native.Library, "AVCaptureSessionRuntimeErrorNotification");
     private static class Cache_AVCaptureSessionErrorKey { internal static nint Value; }
@@ -15040,10 +13225,6 @@ public static unsafe partial class AVFoundation
     public static Foundation.NSString AVCaptureSessionDidStopRunningNotification => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVCaptureSessionDidStopRunningNotification.Value, Native.Library, "AVCaptureSessionDidStopRunningNotification");
     private static class Cache_AVCaptureSessionWasInterruptedNotification { internal static nint Value; }
     public static Foundation.NSString AVCaptureSessionWasInterruptedNotification => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVCaptureSessionWasInterruptedNotification.Value, Native.Library, "AVCaptureSessionWasInterruptedNotification");
-    private static class Cache_AVCaptureSessionInterruptionReasonKey { internal static nint Value; }
-    public static Foundation.NSString AVCaptureSessionInterruptionReasonKey => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVCaptureSessionInterruptionReasonKey.Value, Native.Library, "AVCaptureSessionInterruptionReasonKey");
-    private static class Cache_AVCaptureSessionInterruptionSystemPressureStateKey { internal static nint Value; }
-    public static Foundation.NSString AVCaptureSessionInterruptionSystemPressureStateKey => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVCaptureSessionInterruptionSystemPressureStateKey.Value, Native.Library, "AVCaptureSessionInterruptionSystemPressureStateKey");
     private static class Cache_AVCaptureSessionInterruptionEndedNotification { internal static nint Value; }
     public static Foundation.NSString AVCaptureSessionInterruptionEndedNotification => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVCaptureSessionInterruptionEndedNotification.Value, Native.Library, "AVCaptureSessionInterruptionEndedNotification");
     private static class Cache_AVMetadataObjectTypeHumanBody { internal static nint Value; }
@@ -15110,14 +13291,4 @@ public static unsafe partial class AVFoundation
     public static Foundation.NSString AVSemanticSegmentationMatteTypeGlasses => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVSemanticSegmentationMatteTypeGlasses.Value, Native.Library, "AVSemanticSegmentationMatteTypeGlasses");
     private static class Cache_AVCaptureInputPortFormatDescriptionDidChangeNotification { internal static nint Value; }
     public static Foundation.NSString AVCaptureInputPortFormatDescriptionDidChangeNotification => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVCaptureInputPortFormatDescriptionDidChangeNotification.Value, Native.Library, "AVCaptureInputPortFormatDescriptionDidChangeNotification");
-    private static class Cache_AVCaptureSystemPressureLevelNominal { internal static nint Value; }
-    public static Foundation.NSString AVCaptureSystemPressureLevelNominal => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVCaptureSystemPressureLevelNominal.Value, Native.Library, "AVCaptureSystemPressureLevelNominal");
-    private static class Cache_AVCaptureSystemPressureLevelFair { internal static nint Value; }
-    public static Foundation.NSString AVCaptureSystemPressureLevelFair => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVCaptureSystemPressureLevelFair.Value, Native.Library, "AVCaptureSystemPressureLevelFair");
-    private static class Cache_AVCaptureSystemPressureLevelSerious { internal static nint Value; }
-    public static Foundation.NSString AVCaptureSystemPressureLevelSerious => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVCaptureSystemPressureLevelSerious.Value, Native.Library, "AVCaptureSystemPressureLevelSerious");
-    private static class Cache_AVCaptureSystemPressureLevelCritical { internal static nint Value; }
-    public static Foundation.NSString AVCaptureSystemPressureLevelCritical => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVCaptureSystemPressureLevelCritical.Value, Native.Library, "AVCaptureSystemPressureLevelCritical");
-    private static class Cache_AVCaptureSystemPressureLevelShutdown { internal static nint Value; }
-    public static Foundation.NSString AVCaptureSystemPressureLevelShutdown => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVCaptureSystemPressureLevelShutdown.Value, Native.Library, "AVCaptureSystemPressureLevelShutdown");
 }

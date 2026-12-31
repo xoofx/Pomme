@@ -65,12 +65,6 @@ public static unsafe partial class LinkPresentation
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "LPLinkView"u8);
         public AppKit.NSView AsNSView => new(Handle);
-        private static class Cache_InitWithCoder { internal static nint Value; }
-        public LPLinkView InitWithCoder(Foundation.NSCoder arg_coder) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSCoder, LPLinkView>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCoder.Value, Native.Library, "initWithCoder:"u8), arg_coder);
-        private static class Cache_EncodeWithCoder { internal static nint Value; }
-        public void EncodeWithCoder(Foundation.NSCoder arg_coder) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSCoder, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EncodeWithCoder.Value, Native.Library, "encodeWithCoder:"u8), arg_coder);
         private static class Cache_InitWithURL { internal static nint Value; }
         public LPLinkView InitWithURL(Foundation.NSURL arg_URL) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSURL, LPLinkView>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithURL.Value, Native.Library, "initWithURL:"u8), arg_URL);

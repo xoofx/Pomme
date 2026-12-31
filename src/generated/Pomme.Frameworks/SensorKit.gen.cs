@@ -14,12 +14,6 @@ public static unsafe partial class SensorKit
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "SRFetchResult"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public SRFetchResult Init() =>
-            ((delegate* unmanaged<nint, nint, SRFetchResult>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static SRFetchResult New() =>
-            ((delegate* unmanaged<nint, nint, SRFetchResult>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_Sample { internal static nint Value; }
         public ObjCRuntime.ObjCObject Sample() =>
             ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Sample.Value, Native.Library, "sample"u8));
@@ -51,9 +45,6 @@ public static unsafe partial class SensorKit
         private static class Cache_SystemVersion { internal static nint Value; }
         public Foundation.NSString SystemVersion() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SystemVersion.Value, Native.Library, "systemVersion"u8));
-        private static class Cache_ProductType { internal static nint Value; }
-        public Foundation.NSString ProductType() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ProductType.Value, Native.Library, "productType"u8));
     }
     public readonly partial struct SRFetchRequest(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -88,33 +79,53 @@ public static unsafe partial class SensorKit
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "SRSensorReaderDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_SensorReaderFetchingRequestDidFetchResult { internal static nint Value; }
+        public bool CanInvoke_SensorReaderFetchingRequestDidFetchResult() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SensorReaderFetchingRequestDidFetchResult.Value, Native.Library, "sensorReader:fetchingRequest:didFetchResult:"u8)));
         public bool SensorReaderFetchingRequestDidFetchResult(SensorKit.SRSensorReader arg_reader, SensorKit.SRFetchRequest arg_fetchRequest, SensorKit.SRFetchResult arg_result) =>
             ((delegate* unmanaged<nint, nint, SensorKit.SRSensorReader, SensorKit.SRFetchRequest, SensorKit.SRFetchResult, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SensorReaderFetchingRequestDidFetchResult.Value, Native.Library, "sensorReader:fetchingRequest:didFetchResult:"u8), arg_reader, arg_fetchRequest, arg_result);
         private static class Cache_SensorReaderDidCompleteFetch { internal static nint Value; }
+        public bool CanInvoke_SensorReaderDidCompleteFetch() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SensorReaderDidCompleteFetch.Value, Native.Library, "sensorReader:didCompleteFetch:"u8)));
         public void SensorReaderDidCompleteFetch(SensorKit.SRSensorReader arg_reader, SensorKit.SRFetchRequest arg_fetchRequest) =>
             ((delegate* unmanaged<nint, nint, SensorKit.SRSensorReader, SensorKit.SRFetchRequest, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SensorReaderDidCompleteFetch.Value, Native.Library, "sensorReader:didCompleteFetch:"u8), arg_reader, arg_fetchRequest);
         private static class Cache_SensorReaderFetchingRequestFailedWithError { internal static nint Value; }
+        public bool CanInvoke_SensorReaderFetchingRequestFailedWithError() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SensorReaderFetchingRequestFailedWithError.Value, Native.Library, "sensorReader:fetchingRequest:failedWithError:"u8)));
         public void SensorReaderFetchingRequestFailedWithError(SensorKit.SRSensorReader arg_reader, SensorKit.SRFetchRequest arg_fetchRequest, Foundation.NSError arg_error) =>
             ((delegate* unmanaged<nint, nint, SensorKit.SRSensorReader, SensorKit.SRFetchRequest, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SensorReaderFetchingRequestFailedWithError.Value, Native.Library, "sensorReader:fetchingRequest:failedWithError:"u8), arg_reader, arg_fetchRequest, arg_error);
         private static class Cache_SensorReaderDidChangeAuthorizationStatus { internal static nint Value; }
+        public bool CanInvoke_SensorReaderDidChangeAuthorizationStatus() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SensorReaderDidChangeAuthorizationStatus.Value, Native.Library, "sensorReader:didChangeAuthorizationStatus:"u8)));
         public void SensorReaderDidChangeAuthorizationStatus(SensorKit.SRSensorReader arg_reader, SensorKit.SRAuthorizationStatus arg_authorizationStatus) =>
             ((delegate* unmanaged<nint, nint, SensorKit.SRSensorReader, SensorKit.SRAuthorizationStatus, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SensorReaderDidChangeAuthorizationStatus.Value, Native.Library, "sensorReader:didChangeAuthorizationStatus:"u8), arg_reader, arg_authorizationStatus);
         private static class Cache_SensorReaderWillStartRecording { internal static nint Value; }
+        public bool CanInvoke_SensorReaderWillStartRecording() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SensorReaderWillStartRecording.Value, Native.Library, "sensorReaderWillStartRecording:"u8)));
         public void SensorReaderWillStartRecording(SensorKit.SRSensorReader arg_reader) =>
             ((delegate* unmanaged<nint, nint, SensorKit.SRSensorReader, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SensorReaderWillStartRecording.Value, Native.Library, "sensorReaderWillStartRecording:"u8), arg_reader);
         private static class Cache_SensorReaderStartRecordingFailedWithError { internal static nint Value; }
+        public bool CanInvoke_SensorReaderStartRecordingFailedWithError() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SensorReaderStartRecordingFailedWithError.Value, Native.Library, "sensorReader:startRecordingFailedWithError:"u8)));
         public void SensorReaderStartRecordingFailedWithError(SensorKit.SRSensorReader arg_reader, Foundation.NSError arg_error) =>
             ((delegate* unmanaged<nint, nint, SensorKit.SRSensorReader, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SensorReaderStartRecordingFailedWithError.Value, Native.Library, "sensorReader:startRecordingFailedWithError:"u8), arg_reader, arg_error);
         private static class Cache_SensorReaderDidStopRecording { internal static nint Value; }
+        public bool CanInvoke_SensorReaderDidStopRecording() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SensorReaderDidStopRecording.Value, Native.Library, "sensorReaderDidStopRecording:"u8)));
         public void SensorReaderDidStopRecording(SensorKit.SRSensorReader arg_reader) =>
             ((delegate* unmanaged<nint, nint, SensorKit.SRSensorReader, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SensorReaderDidStopRecording.Value, Native.Library, "sensorReaderDidStopRecording:"u8), arg_reader);
         private static class Cache_SensorReaderStopRecordingFailedWithError { internal static nint Value; }
+        public bool CanInvoke_SensorReaderStopRecordingFailedWithError() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SensorReaderStopRecordingFailedWithError.Value, Native.Library, "sensorReader:stopRecordingFailedWithError:"u8)));
         public void SensorReaderStopRecordingFailedWithError(SensorKit.SRSensorReader arg_reader, Foundation.NSError arg_error) =>
             ((delegate* unmanaged<nint, nint, SensorKit.SRSensorReader, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SensorReaderStopRecordingFailedWithError.Value, Native.Library, "sensorReader:stopRecordingFailedWithError:"u8), arg_reader, arg_error);
         private static class Cache_SensorReaderDidFetchDevices { internal static nint Value; }
+        public bool CanInvoke_SensorReaderDidFetchDevices() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SensorReaderDidFetchDevices.Value, Native.Library, "sensorReader:didFetchDevices:"u8)));
         public void SensorReaderDidFetchDevices(SensorKit.SRSensorReader arg_reader, Foundation.NSArray arg_devices) =>
             ((delegate* unmanaged<nint, nint, SensorKit.SRSensorReader, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SensorReaderDidFetchDevices.Value, Native.Library, "sensorReader:didFetchDevices:"u8), arg_reader, arg_devices);
         private static class Cache_SensorReaderFetchDevicesDidFailWithError { internal static nint Value; }
+        public bool CanInvoke_SensorReaderFetchDevicesDidFailWithError() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SensorReaderFetchDevicesDidFailWithError.Value, Native.Library, "sensorReader:fetchDevicesDidFailWithError:"u8)));
         public void SensorReaderFetchDevicesDidFailWithError(SensorKit.SRSensorReader arg_reader, Foundation.NSError arg_error) =>
             ((delegate* unmanaged<nint, nint, SensorKit.SRSensorReader, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SensorReaderFetchDevicesDidFailWithError.Value, Native.Library, "sensorReader:fetchDevicesDidFailWithError:"u8), arg_reader, arg_error);
     }
@@ -128,12 +139,6 @@ public static unsafe partial class SensorKit
         private static class Cache_InitWithSensor { internal static nint Value; }
         public SRSensorReader InitWithSensor(Foundation.NSString arg_sensor) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, SRSensorReader>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithSensor.Value, Native.Library, "initWithSensor:"u8), arg_sensor);
-        private static class Cache_Init { internal static nint Value; }
-        public SRSensorReader Init() =>
-            ((delegate* unmanaged<nint, nint, SRSensorReader>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static SRSensorReader New() =>
-            ((delegate* unmanaged<nint, nint, SRSensorReader>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_StartRecording { internal static nint Value; }
         public void StartRecording() =>
             ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StartRecording.Value, Native.Library, "startRecording"u8));
@@ -217,12 +222,6 @@ public static unsafe partial class SensorKit
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public SRSupplementalCategory Init() =>
-            ((delegate* unmanaged<nint, nint, SRSupplementalCategory>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static SRSupplementalCategory New() =>
-            ((delegate* unmanaged<nint, nint, SRSupplementalCategory>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_Identifier { internal static nint Value; }
         public Foundation.NSString Identifier() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Identifier.Value, Native.Library, "identifier"u8));
@@ -255,9 +254,6 @@ public static unsafe partial class SensorKit
         private static class Cache_TotalUnlockDuration { internal static nint Value; }
         public double TotalUnlockDuration() =>
             ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TotalUnlockDuration.Value, Native.Library, "totalUnlockDuration"u8));
-        private static class Cache_Version { internal static nint Value; }
-        public Foundation.NSString Version() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Version.Value, Native.Library, "version"u8));
     }
     public readonly partial struct SRApplicationUsage(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -272,18 +268,6 @@ public static unsafe partial class SensorKit
         private static class Cache_UsageTime { internal static nint Value; }
         public double UsageTime() =>
             ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UsageTime.Value, Native.Library, "usageTime"u8));
-        private static class Cache_ReportApplicationIdentifier { internal static nint Value; }
-        public Foundation.NSString ReportApplicationIdentifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ReportApplicationIdentifier.Value, Native.Library, "reportApplicationIdentifier"u8));
-        private static class Cache_TextInputSessions { internal static nint Value; }
-        public Foundation.NSArray TextInputSessions() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TextInputSessions.Value, Native.Library, "textInputSessions"u8));
-        private static class Cache_SupplementalCategories { internal static nint Value; }
-        public Foundation.NSArray SupplementalCategories() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SupplementalCategories.Value, Native.Library, "supplementalCategories"u8));
-        private static class Cache_RelativeStartTime { internal static nint Value; }
-        public double RelativeStartTime() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RelativeStartTime.Value, Native.Library, "relativeStartTime"u8));
     }
     public readonly partial struct SRTextInputSession(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -298,9 +282,6 @@ public static unsafe partial class SensorKit
         private static class Cache_SessionType { internal static nint Value; }
         public SensorKit.SRTextInputSessionType SessionType() =>
             ((delegate* unmanaged<nint, nint, SensorKit.SRTextInputSessionType>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SessionType.Value, Native.Library, "sessionType"u8));
-        private static class Cache_SessionIdentifier { internal static nint Value; }
-        public Foundation.NSString SessionIdentifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SessionIdentifier.Value, Native.Library, "sessionIdentifier"u8));
     }
     public readonly partial struct SRNotificationUsage(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -392,12 +373,6 @@ public static unsafe partial class SensorKit
         private static class Cache_Height { internal static nint Value; }
         public Foundation.NSMeasurement Height() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSMeasurement>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Height.Value, Native.Library, "height"u8));
-        private static class Cache_InputModes { internal static nint Value; }
-        public Foundation.NSArray InputModes() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InputModes.Value, Native.Library, "inputModes"u8));
-        private static class Cache_SessionIdentifiers { internal static nint Value; }
-        public Foundation.NSArray SessionIdentifiers() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SessionIdentifiers.Value, Native.Library, "sessionIdentifiers"u8));
         private static class Cache_TotalWords { internal static nint Value; }
         public nint TotalWords() =>
             ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TotalWords.Value, Native.Library, "totalWords"u8));
@@ -494,9 +469,6 @@ public static unsafe partial class SensorKit
         private static class Cache_TouchDownDown { internal static nint Value; }
         public SensorKit.SRKeyboardProbabilityMetric TouchDownDown() =>
             ((delegate* unmanaged<nint, nint, SensorKit.SRKeyboardProbabilityMetric>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TouchDownDown.Value, Native.Library, "touchDownDown"u8));
-        private static class Cache_TouchUpDown { internal static nint Value; }
-        public SensorKit.SRKeyboardProbabilityMetric TouchUpDown() =>
-            ((delegate* unmanaged<nint, nint, SensorKit.SRKeyboardProbabilityMetric>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TouchUpDown.Value, Native.Library, "touchUpDown"u8));
         private static class Cache_CharKeyToPrediction { internal static nint Value; }
         public SensorKit.SRKeyboardProbabilityMetric CharKeyToPrediction() =>
             ((delegate* unmanaged<nint, nint, SensorKit.SRKeyboardProbabilityMetric>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CharKeyToPrediction.Value, Native.Library, "charKeyToPrediction"u8));
@@ -590,9 +562,6 @@ public static unsafe partial class SensorKit
         private static class Cache_LongWordTouchDownDown { internal static nint Value; }
         public Foundation.NSArray LongWordTouchDownDown() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LongWordTouchDownDown.Value, Native.Library, "longWordTouchDownDown"u8));
-        private static class Cache_LongWordTouchUpDown { internal static nint Value; }
-        public Foundation.NSArray LongWordTouchUpDown() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LongWordTouchUpDown.Value, Native.Library, "longWordTouchUpDown"u8));
         private static class Cache_DeleteToDeletes { internal static nint Value; }
         public Foundation.NSArray DeleteToDeletes() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DeleteToDeletes.Value, Native.Library, "deleteToDeletes"u8));
@@ -663,12 +632,6 @@ public static unsafe partial class SensorKit
         private static class Cache_CrownOrientation { internal static nint Value; }
         public SensorKit.SRCrownOrientation CrownOrientation() =>
             ((delegate* unmanaged<nint, nint, SensorKit.SRCrownOrientation>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CrownOrientation.Value, Native.Library, "crownOrientation"u8));
-        private static class Cache_OnWristDate { internal static nint Value; }
-        public Foundation.NSDate OnWristDate() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_OnWristDate.Value, Native.Library, "onWristDate"u8));
-        private static class Cache_OffWristDate { internal static nint Value; }
-        public Foundation.NSDate OffWristDate() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_OffWristDate.Value, Native.Library, "offWristDate"u8));
     }
     public readonly partial struct SRWristTemperature(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -679,12 +642,6 @@ public static unsafe partial class SensorKit
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public SRWristTemperature Init() =>
-            ((delegate* unmanaged<nint, nint, SRWristTemperature>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static SRWristTemperature New() =>
-            ((delegate* unmanaged<nint, nint, SRWristTemperature>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_Timestamp { internal static nint Value; }
         public Foundation.NSDate Timestamp() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Timestamp.Value, Native.Library, "timestamp"u8));
@@ -707,12 +664,6 @@ public static unsafe partial class SensorKit
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public SRWristTemperatureSession Init() =>
-            ((delegate* unmanaged<nint, nint, SRWristTemperatureSession>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static SRWristTemperatureSession New() =>
-            ((delegate* unmanaged<nint, nint, SRWristTemperatureSession>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_StartDate { internal static nint Value; }
         public Foundation.NSDate StartDate() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StartDate.Value, Native.Library, "startDate"u8));
@@ -751,12 +702,6 @@ public static unsafe partial class SensorKit
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public SRSpeechExpression Init() =>
-            ((delegate* unmanaged<nint, nint, SRSpeechExpression>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static SRSpeechExpression New() =>
-            ((delegate* unmanaged<nint, nint, SRSpeechExpression>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_Version { internal static nint Value; }
         public Foundation.NSString Version() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Version.Value, Native.Library, "version"u8));
@@ -788,12 +733,6 @@ public static unsafe partial class SensorKit
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public SRAudioLevel Init() =>
-            ((delegate* unmanaged<nint, nint, SRAudioLevel>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static SRAudioLevel New() =>
-            ((delegate* unmanaged<nint, nint, SRAudioLevel>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_TimeRange { internal static nint Value; }
         public CoreMedia.CMTimeRange TimeRange() =>
             ((delegate* unmanaged<nint, nint, CoreMedia.CMTimeRange>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TimeRange.Value, Native.Library, "timeRange"u8));
@@ -810,12 +749,6 @@ public static unsafe partial class SensorKit
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public SRSpeechMetrics Init() =>
-            ((delegate* unmanaged<nint, nint, SRSpeechMetrics>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static SRSpeechMetrics New() =>
-            ((delegate* unmanaged<nint, nint, SRSpeechMetrics>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_SessionIdentifier { internal static nint Value; }
         public Foundation.NSString SessionIdentifier() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SessionIdentifier.Value, Native.Library, "sessionIdentifier"u8));
@@ -825,9 +758,6 @@ public static unsafe partial class SensorKit
         private static class Cache_Timestamp { internal static nint Value; }
         public Foundation.NSDate Timestamp() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Timestamp.Value, Native.Library, "timestamp"u8));
-        private static class Cache_TimeSinceAudioStart { internal static nint Value; }
-        public double TimeSinceAudioStart() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TimeSinceAudioStart.Value, Native.Library, "timeSinceAudioStart"u8));
         private static class Cache_AudioLevel { internal static nint Value; }
         public SensorKit.SRAudioLevel AudioLevel() =>
             ((delegate* unmanaged<nint, nint, SensorKit.SRAudioLevel>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AudioLevel.Value, Native.Library, "audioLevel"u8));
@@ -850,12 +780,6 @@ public static unsafe partial class SensorKit
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public SRFaceMetricsExpression Init() =>
-            ((delegate* unmanaged<nint, nint, SRFaceMetricsExpression>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static SRFaceMetricsExpression New() =>
-            ((delegate* unmanaged<nint, nint, SRFaceMetricsExpression>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_Identifier { internal static nint Value; }
         public Foundation.NSString Identifier() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Identifier.Value, Native.Library, "identifier"u8));
@@ -872,12 +796,6 @@ public static unsafe partial class SensorKit
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public SRFaceMetrics Init() =>
-            ((delegate* unmanaged<nint, nint, SRFaceMetrics>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static SRFaceMetrics New() =>
-            ((delegate* unmanaged<nint, nint, SRFaceMetrics>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_Version { internal static nint Value; }
         public Foundation.NSString Version() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Version.Value, Native.Library, "version"u8));
@@ -903,12 +821,6 @@ public static unsafe partial class SensorKit
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public SRElectrocardiogramSession Init() =>
-            ((delegate* unmanaged<nint, nint, SRElectrocardiogramSession>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static SRElectrocardiogramSession New() =>
-            ((delegate* unmanaged<nint, nint, SRElectrocardiogramSession>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_State { internal static nint Value; }
         public SensorKit.SRElectrocardiogramSessionState State() =>
             ((delegate* unmanaged<nint, nint, SensorKit.SRElectrocardiogramSessionState>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_State.Value, Native.Library, "state"u8));
@@ -928,12 +840,6 @@ public static unsafe partial class SensorKit
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public SRElectrocardiogramData Init() =>
-            ((delegate* unmanaged<nint, nint, SRElectrocardiogramData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static SRElectrocardiogramData New() =>
-            ((delegate* unmanaged<nint, nint, SRElectrocardiogramData>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_Flags { internal static nint Value; }
         public SensorKit.SRElectrocardiogramDataFlags Flags() =>
             ((delegate* unmanaged<nint, nint, SensorKit.SRElectrocardiogramDataFlags>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Flags.Value, Native.Library, "flags"u8));
@@ -950,12 +856,6 @@ public static unsafe partial class SensorKit
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public SRElectrocardiogramSample Init() =>
-            ((delegate* unmanaged<nint, nint, SRElectrocardiogramSample>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static SRElectrocardiogramSample New() =>
-            ((delegate* unmanaged<nint, nint, SRElectrocardiogramSample>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_Date { internal static nint Value; }
         public Foundation.NSDate Date() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Date.Value, Native.Library, "date"u8));
@@ -981,12 +881,6 @@ public static unsafe partial class SensorKit
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public SRPhotoplethysmogramOpticalSample Init() =>
-            ((delegate* unmanaged<nint, nint, SRPhotoplethysmogramOpticalSample>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static SRPhotoplethysmogramOpticalSample New() =>
-            ((delegate* unmanaged<nint, nint, SRPhotoplethysmogramOpticalSample>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_Emitter { internal static nint Value; }
         public nint Emitter() =>
             ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Emitter.Value, Native.Library, "emitter"u8));
@@ -1036,12 +930,6 @@ public static unsafe partial class SensorKit
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public SRPhotoplethysmogramAccelerometerSample Init() =>
-            ((delegate* unmanaged<nint, nint, SRPhotoplethysmogramAccelerometerSample>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static SRPhotoplethysmogramAccelerometerSample New() =>
-            ((delegate* unmanaged<nint, nint, SRPhotoplethysmogramAccelerometerSample>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_NanosecondsSinceStart { internal static nint Value; }
         public long NanosecondsSinceStart() =>
             ((delegate* unmanaged<nint, nint, long>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NanosecondsSinceStart.Value, Native.Library, "nanosecondsSinceStart"u8));
@@ -1067,12 +955,6 @@ public static unsafe partial class SensorKit
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public SRPhotoplethysmogramSample Init() =>
-            ((delegate* unmanaged<nint, nint, SRPhotoplethysmogramSample>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static SRPhotoplethysmogramSample New() =>
-            ((delegate* unmanaged<nint, nint, SRPhotoplethysmogramSample>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_StartDate { internal static nint Value; }
         public Foundation.NSDate StartDate() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StartDate.Value, Native.Library, "startDate"u8));
@@ -1189,12 +1071,6 @@ public static unsafe partial class SensorKit
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public SRAcousticSettings Init() =>
-            ((delegate* unmanaged<nint, nint, SRAcousticSettings>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static SRAcousticSettings New() =>
-            ((delegate* unmanaged<nint, nint, SRAcousticSettings>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_IsEnvironmentalSoundMeasurementsEnabled { internal static nint Value; }
         public bool IsEnvironmentalSoundMeasurementsEnabled() =>
             ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsEnvironmentalSoundMeasurementsEnabled.Value, Native.Library, "isEnvironmentalSoundMeasurementsEnabled"u8));
@@ -1220,12 +1096,6 @@ public static unsafe partial class SensorKit
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public SRSleepSession Init() =>
-            ((delegate* unmanaged<nint, nint, SRSleepSession>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static SRSleepSession New() =>
-            ((delegate* unmanaged<nint, nint, SRSleepSession>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_StartDate { internal static nint Value; }
         public Foundation.NSDate StartDate() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StartDate.Value, Native.Library, "startDate"u8));
@@ -1445,132 +1315,4 @@ public static unsafe partial class SensorKit
         public Foundation.NSString Sr_sensorForDeletionRecordsFromSensor() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Sr_sensorForDeletionRecordsFromSensor.Value, Native.Library, "sr_sensorForDeletionRecordsFromSensor"u8));
     }
-    private static class Cache_SRAbsoluteTimeGetCurrent { internal static nint Value; }
-    public static double SRAbsoluteTimeGetCurrent() =>
-        ((delegate* unmanaged<double>) ObjCRuntime.Export(ref Cache_SRAbsoluteTimeGetCurrent.Value, Native.Library, "SRAbsoluteTimeGetCurrent"))();
-    private static class Cache_SRAbsoluteTimeFromContinuousTime { internal static nint Value; }
-    public static double SRAbsoluteTimeFromContinuousTime(ulong arg_cont) =>
-        ((delegate* unmanaged<ulong, double>) ObjCRuntime.Export(ref Cache_SRAbsoluteTimeFromContinuousTime.Value, Native.Library, "SRAbsoluteTimeFromContinuousTime"))(arg_cont);
-    private static class Cache_SRAbsoluteTimeToCFAbsoluteTime { internal static nint Value; }
-    public static double SRAbsoluteTimeToCFAbsoluteTime(double arg_sr) =>
-        ((delegate* unmanaged<double, double>) ObjCRuntime.Export(ref Cache_SRAbsoluteTimeToCFAbsoluteTime.Value, Native.Library, "SRAbsoluteTimeToCFAbsoluteTime"))(arg_sr);
-    private static class Cache_SRAbsoluteTimeFromCFAbsoluteTime { internal static nint Value; }
-    public static double SRAbsoluteTimeFromCFAbsoluteTime(double arg_cf) =>
-        ((delegate* unmanaged<double, double>) ObjCRuntime.Export(ref Cache_SRAbsoluteTimeFromCFAbsoluteTime.Value, Native.Library, "SRAbsoluteTimeFromCFAbsoluteTime"))(arg_cf);
-    private static class Cache_SRSensorAmbientLightSensor { internal static nint Value; }
-    public static Foundation.NSString SRSensorAmbientLightSensor => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_SRSensorAmbientLightSensor.Value, Native.Library, "SRSensorAmbientLightSensor");
-    private static class Cache_SRSensorAccelerometer { internal static nint Value; }
-    public static Foundation.NSString SRSensorAccelerometer => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_SRSensorAccelerometer.Value, Native.Library, "SRSensorAccelerometer");
-    private static class Cache_SRSensorRotationRate { internal static nint Value; }
-    public static Foundation.NSString SRSensorRotationRate => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_SRSensorRotationRate.Value, Native.Library, "SRSensorRotationRate");
-    private static class Cache_SRSensorVisits { internal static nint Value; }
-    public static Foundation.NSString SRSensorVisits => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_SRSensorVisits.Value, Native.Library, "SRSensorVisits");
-    private static class Cache_SRSensorPedometerData { internal static nint Value; }
-    public static Foundation.NSString SRSensorPedometerData => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_SRSensorPedometerData.Value, Native.Library, "SRSensorPedometerData");
-    private static class Cache_SRSensorDeviceUsageReport { internal static nint Value; }
-    public static Foundation.NSString SRSensorDeviceUsageReport => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_SRSensorDeviceUsageReport.Value, Native.Library, "SRSensorDeviceUsageReport");
-    private static class Cache_SRSensorMessagesUsageReport { internal static nint Value; }
-    public static Foundation.NSString SRSensorMessagesUsageReport => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_SRSensorMessagesUsageReport.Value, Native.Library, "SRSensorMessagesUsageReport");
-    private static class Cache_SRSensorPhoneUsageReport { internal static nint Value; }
-    public static Foundation.NSString SRSensorPhoneUsageReport => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_SRSensorPhoneUsageReport.Value, Native.Library, "SRSensorPhoneUsageReport");
-    private static class Cache_SRSensorOnWristState { internal static nint Value; }
-    public static Foundation.NSString SRSensorOnWristState => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_SRSensorOnWristState.Value, Native.Library, "SRSensorOnWristState");
-    private static class Cache_SRSensorKeyboardMetrics { internal static nint Value; }
-    public static Foundation.NSString SRSensorKeyboardMetrics => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_SRSensorKeyboardMetrics.Value, Native.Library, "SRSensorKeyboardMetrics");
-    private static class Cache_SRSensorSiriSpeechMetrics { internal static nint Value; }
-    public static Foundation.NSString SRSensorSiriSpeechMetrics => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_SRSensorSiriSpeechMetrics.Value, Native.Library, "SRSensorSiriSpeechMetrics");
-    private static class Cache_SRSensorTelephonySpeechMetrics { internal static nint Value; }
-    public static Foundation.NSString SRSensorTelephonySpeechMetrics => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_SRSensorTelephonySpeechMetrics.Value, Native.Library, "SRSensorTelephonySpeechMetrics");
-    private static class Cache_SRSensorAmbientPressure { internal static nint Value; }
-    public static Foundation.NSString SRSensorAmbientPressure => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_SRSensorAmbientPressure.Value, Native.Library, "SRSensorAmbientPressure");
-    private static class Cache_SRSensorMediaEvents { internal static nint Value; }
-    public static Foundation.NSString SRSensorMediaEvents => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_SRSensorMediaEvents.Value, Native.Library, "SRSensorMediaEvents");
-    private static class Cache_SRSensorWristTemperature { internal static nint Value; }
-    public static Foundation.NSString SRSensorWristTemperature => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_SRSensorWristTemperature.Value, Native.Library, "SRSensorWristTemperature");
-    private static class Cache_SRSensorHeartRate { internal static nint Value; }
-    public static Foundation.NSString SRSensorHeartRate => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_SRSensorHeartRate.Value, Native.Library, "SRSensorHeartRate");
-    private static class Cache_SRSensorFaceMetrics { internal static nint Value; }
-    public static Foundation.NSString SRSensorFaceMetrics => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_SRSensorFaceMetrics.Value, Native.Library, "SRSensorFaceMetrics");
-    private static class Cache_SRSensorOdometer { internal static nint Value; }
-    public static Foundation.NSString SRSensorOdometer => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_SRSensorOdometer.Value, Native.Library, "SRSensorOdometer");
-    private static class Cache_SRSensorElectrocardiogram { internal static nint Value; }
-    public static Foundation.NSString SRSensorElectrocardiogram => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_SRSensorElectrocardiogram.Value, Native.Library, "SRSensorElectrocardiogram");
-    private static class Cache_SRSensorPhotoplethysmogram { internal static nint Value; }
-    public static Foundation.NSString SRSensorPhotoplethysmogram => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_SRSensorPhotoplethysmogram.Value, Native.Library, "SRSensorPhotoplethysmogram");
-    private static class Cache_SRSensorAcousticSettings { internal static nint Value; }
-    public static Foundation.NSString SRSensorAcousticSettings => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_SRSensorAcousticSettings.Value, Native.Library, "SRSensorAcousticSettings");
-    private static class Cache_SRSensorSleepSessions { internal static nint Value; }
-    public static Foundation.NSString SRSensorSleepSessions => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_SRSensorSleepSessions.Value, Native.Library, "SRSensorSleepSessions");
-    private static class Cache_SRErrorDomain { internal static nint Value; }
-    public static Foundation.NSString SRErrorDomain => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_SRErrorDomain.Value, Native.Library, "SRErrorDomain");
-    private static class Cache_SRDeviceUsageCategoryGames { internal static nint Value; }
-    public static Foundation.NSString SRDeviceUsageCategoryGames => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_SRDeviceUsageCategoryGames.Value, Native.Library, "SRDeviceUsageCategoryGames");
-    private static class Cache_SRDeviceUsageCategoryBusiness { internal static nint Value; }
-    public static Foundation.NSString SRDeviceUsageCategoryBusiness => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_SRDeviceUsageCategoryBusiness.Value, Native.Library, "SRDeviceUsageCategoryBusiness");
-    private static class Cache_SRDeviceUsageCategoryWeather { internal static nint Value; }
-    public static Foundation.NSString SRDeviceUsageCategoryWeather => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_SRDeviceUsageCategoryWeather.Value, Native.Library, "SRDeviceUsageCategoryWeather");
-    private static class Cache_SRDeviceUsageCategoryUtilities { internal static nint Value; }
-    public static Foundation.NSString SRDeviceUsageCategoryUtilities => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_SRDeviceUsageCategoryUtilities.Value, Native.Library, "SRDeviceUsageCategoryUtilities");
-    private static class Cache_SRDeviceUsageCategoryTravel { internal static nint Value; }
-    public static Foundation.NSString SRDeviceUsageCategoryTravel => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_SRDeviceUsageCategoryTravel.Value, Native.Library, "SRDeviceUsageCategoryTravel");
-    private static class Cache_SRDeviceUsageCategorySports { internal static nint Value; }
-    public static Foundation.NSString SRDeviceUsageCategorySports => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_SRDeviceUsageCategorySports.Value, Native.Library, "SRDeviceUsageCategorySports");
-    private static class Cache_SRDeviceUsageCategorySocialNetworking { internal static nint Value; }
-    public static Foundation.NSString SRDeviceUsageCategorySocialNetworking => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_SRDeviceUsageCategorySocialNetworking.Value, Native.Library, "SRDeviceUsageCategorySocialNetworking");
-    private static class Cache_SRDeviceUsageCategoryReference { internal static nint Value; }
-    public static Foundation.NSString SRDeviceUsageCategoryReference => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_SRDeviceUsageCategoryReference.Value, Native.Library, "SRDeviceUsageCategoryReference");
-    private static class Cache_SRDeviceUsageCategoryProductivity { internal static nint Value; }
-    public static Foundation.NSString SRDeviceUsageCategoryProductivity => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_SRDeviceUsageCategoryProductivity.Value, Native.Library, "SRDeviceUsageCategoryProductivity");
-    private static class Cache_SRDeviceUsageCategoryPhotoAndVideo { internal static nint Value; }
-    public static Foundation.NSString SRDeviceUsageCategoryPhotoAndVideo => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_SRDeviceUsageCategoryPhotoAndVideo.Value, Native.Library, "SRDeviceUsageCategoryPhotoAndVideo");
-    private static class Cache_SRDeviceUsageCategoryNews { internal static nint Value; }
-    public static Foundation.NSString SRDeviceUsageCategoryNews => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_SRDeviceUsageCategoryNews.Value, Native.Library, "SRDeviceUsageCategoryNews");
-    private static class Cache_SRDeviceUsageCategoryNavigation { internal static nint Value; }
-    public static Foundation.NSString SRDeviceUsageCategoryNavigation => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_SRDeviceUsageCategoryNavigation.Value, Native.Library, "SRDeviceUsageCategoryNavigation");
-    private static class Cache_SRDeviceUsageCategoryMusic { internal static nint Value; }
-    public static Foundation.NSString SRDeviceUsageCategoryMusic => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_SRDeviceUsageCategoryMusic.Value, Native.Library, "SRDeviceUsageCategoryMusic");
-    private static class Cache_SRDeviceUsageCategoryLifestyle { internal static nint Value; }
-    public static Foundation.NSString SRDeviceUsageCategoryLifestyle => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_SRDeviceUsageCategoryLifestyle.Value, Native.Library, "SRDeviceUsageCategoryLifestyle");
-    private static class Cache_SRDeviceUsageCategoryHealthAndFitness { internal static nint Value; }
-    public static Foundation.NSString SRDeviceUsageCategoryHealthAndFitness => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_SRDeviceUsageCategoryHealthAndFitness.Value, Native.Library, "SRDeviceUsageCategoryHealthAndFitness");
-    private static class Cache_SRDeviceUsageCategoryFinance { internal static nint Value; }
-    public static Foundation.NSString SRDeviceUsageCategoryFinance => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_SRDeviceUsageCategoryFinance.Value, Native.Library, "SRDeviceUsageCategoryFinance");
-    private static class Cache_SRDeviceUsageCategoryEntertainment { internal static nint Value; }
-    public static Foundation.NSString SRDeviceUsageCategoryEntertainment => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_SRDeviceUsageCategoryEntertainment.Value, Native.Library, "SRDeviceUsageCategoryEntertainment");
-    private static class Cache_SRDeviceUsageCategoryEducation { internal static nint Value; }
-    public static Foundation.NSString SRDeviceUsageCategoryEducation => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_SRDeviceUsageCategoryEducation.Value, Native.Library, "SRDeviceUsageCategoryEducation");
-    private static class Cache_SRDeviceUsageCategoryBooks { internal static nint Value; }
-    public static Foundation.NSString SRDeviceUsageCategoryBooks => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_SRDeviceUsageCategoryBooks.Value, Native.Library, "SRDeviceUsageCategoryBooks");
-    private static class Cache_SRDeviceUsageCategoryMedical { internal static nint Value; }
-    public static Foundation.NSString SRDeviceUsageCategoryMedical => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_SRDeviceUsageCategoryMedical.Value, Native.Library, "SRDeviceUsageCategoryMedical");
-    private static class Cache_SRDeviceUsageCategoryNewsstand { internal static nint Value; }
-    public static Foundation.NSString SRDeviceUsageCategoryNewsstand => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_SRDeviceUsageCategoryNewsstand.Value, Native.Library, "SRDeviceUsageCategoryNewsstand");
-    private static class Cache_SRDeviceUsageCategoryCatalogs { internal static nint Value; }
-    public static Foundation.NSString SRDeviceUsageCategoryCatalogs => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_SRDeviceUsageCategoryCatalogs.Value, Native.Library, "SRDeviceUsageCategoryCatalogs");
-    private static class Cache_SRDeviceUsageCategoryKids { internal static nint Value; }
-    public static Foundation.NSString SRDeviceUsageCategoryKids => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_SRDeviceUsageCategoryKids.Value, Native.Library, "SRDeviceUsageCategoryKids");
-    private static class Cache_SRDeviceUsageCategoryMiscellaneous { internal static nint Value; }
-    public static Foundation.NSString SRDeviceUsageCategoryMiscellaneous => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_SRDeviceUsageCategoryMiscellaneous.Value, Native.Library, "SRDeviceUsageCategoryMiscellaneous");
-    private static class Cache_SRDeviceUsageCategoryFoodAndDrink { internal static nint Value; }
-    public static Foundation.NSString SRDeviceUsageCategoryFoodAndDrink => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_SRDeviceUsageCategoryFoodAndDrink.Value, Native.Library, "SRDeviceUsageCategoryFoodAndDrink");
-    private static class Cache_SRDeviceUsageCategoryDeveloperTools { internal static nint Value; }
-    public static Foundation.NSString SRDeviceUsageCategoryDeveloperTools => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_SRDeviceUsageCategoryDeveloperTools.Value, Native.Library, "SRDeviceUsageCategoryDeveloperTools");
-    private static class Cache_SRDeviceUsageCategoryGraphicsAndDesign { internal static nint Value; }
-    public static Foundation.NSString SRDeviceUsageCategoryGraphicsAndDesign => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_SRDeviceUsageCategoryGraphicsAndDesign.Value, Native.Library, "SRDeviceUsageCategoryGraphicsAndDesign");
-    private static class Cache_SRDeviceUsageCategoryShopping { internal static nint Value; }
-    public static Foundation.NSString SRDeviceUsageCategoryShopping => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_SRDeviceUsageCategoryShopping.Value, Native.Library, "SRDeviceUsageCategoryShopping");
-    private static class Cache_SRDeviceUsageCategoryStickers { internal static nint Value; }
-    public static Foundation.NSString SRDeviceUsageCategoryStickers => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_SRDeviceUsageCategoryStickers.Value, Native.Library, "SRDeviceUsageCategoryStickers");
-    private static class Cache_SRPhotoplethysmogramOpticalSampleConditionSignalSaturation { internal static nint Value; }
-    public static Foundation.NSString SRPhotoplethysmogramOpticalSampleConditionSignalSaturation => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_SRPhotoplethysmogramOpticalSampleConditionSignalSaturation.Value, Native.Library, "SRPhotoplethysmogramOpticalSampleConditionSignalSaturation");
-    private static class Cache_SRPhotoplethysmogramOpticalSampleConditionUnreliableNoise { internal static nint Value; }
-    public static Foundation.NSString SRPhotoplethysmogramOpticalSampleConditionUnreliableNoise => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_SRPhotoplethysmogramOpticalSampleConditionUnreliableNoise.Value, Native.Library, "SRPhotoplethysmogramOpticalSampleConditionUnreliableNoise");
-    private static class Cache_SRPhotoplethysmogramSampleUsageForegroundHeartRate { internal static nint Value; }
-    public static Foundation.NSString SRPhotoplethysmogramSampleUsageForegroundHeartRate => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_SRPhotoplethysmogramSampleUsageForegroundHeartRate.Value, Native.Library, "SRPhotoplethysmogramSampleUsageForegroundHeartRate");
-    private static class Cache_SRPhotoplethysmogramSampleUsageDeepBreathing { internal static nint Value; }
-    public static Foundation.NSString SRPhotoplethysmogramSampleUsageDeepBreathing => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_SRPhotoplethysmogramSampleUsageDeepBreathing.Value, Native.Library, "SRPhotoplethysmogramSampleUsageDeepBreathing");
-    private static class Cache_SRPhotoplethysmogramSampleUsageForegroundBloodOxygen { internal static nint Value; }
-    public static Foundation.NSString SRPhotoplethysmogramSampleUsageForegroundBloodOxygen => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_SRPhotoplethysmogramSampleUsageForegroundBloodOxygen.Value, Native.Library, "SRPhotoplethysmogramSampleUsageForegroundBloodOxygen");
-    private static class Cache_SRPhotoplethysmogramSampleUsageBackgroundSystem { internal static nint Value; }
-    public static Foundation.NSString SRPhotoplethysmogramSampleUsageBackgroundSystem => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_SRPhotoplethysmogramSampleUsageBackgroundSystem.Value, Native.Library, "SRPhotoplethysmogramSampleUsageBackgroundSystem");
 }

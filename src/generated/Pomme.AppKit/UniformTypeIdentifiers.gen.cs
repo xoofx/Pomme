@@ -15,12 +15,6 @@ public static unsafe partial class UniformTypeIdentifiers
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static UTType New() =>
-            ((delegate* unmanaged<nint, nint, UTType>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public UTType Init() =>
-            ((delegate* unmanaged<nint, nint, UTType>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_TypeWithIdentifier { internal static nint Value; }
         public static UTType TypeWithIdentifier(Foundation.NSString arg_identifier) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, UTType>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TypeWithIdentifier.Value, Native.Library, "typeWithIdentifier:"u8), arg_identifier);

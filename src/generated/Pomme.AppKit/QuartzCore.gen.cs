@@ -303,12 +303,6 @@ public static unsafe partial class QuartzCore
         private static class Cache_SetContentsHeadroom { internal static nint Value; }
         public void SetContentsHeadroom(double arg_contentsHeadroom) =>
             ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetContentsHeadroom.Value, Native.Library, "setContentsHeadroom:"u8), arg_contentsHeadroom);
-        private static class Cache_WantsDynamicContentScaling { internal static nint Value; }
-        public bool WantsDynamicContentScaling() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WantsDynamicContentScaling.Value, Native.Library, "wantsDynamicContentScaling"u8));
-        private static class Cache_SetWantsDynamicContentScaling { internal static nint Value; }
-        public void SetWantsDynamicContentScaling(bool arg_wantsDynamicContentScaling) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetWantsDynamicContentScaling.Value, Native.Library, "setWantsDynamicContentScaling:"u8), arg_wantsDynamicContentScaling);
         private static class Cache_MinificationFilter { internal static nint Value; }
         public Foundation.NSString MinificationFilter() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MinificationFilter.Value, Native.Library, "minificationFilter"u8));
@@ -604,12 +598,18 @@ public static unsafe partial class QuartzCore
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "CALayoutManager"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_PreferredSizeOfLayer { internal static nint Value; }
+        public bool CanInvoke_PreferredSizeOfLayer() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PreferredSizeOfLayer.Value, Native.Library, "preferredSizeOfLayer:"u8)));
         public CoreFoundation.CGSize PreferredSizeOfLayer(QuartzCore.CALayer arg_layer) =>
             ((delegate* unmanaged<nint, nint, QuartzCore.CALayer, CoreFoundation.CGSize>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PreferredSizeOfLayer.Value, Native.Library, "preferredSizeOfLayer:"u8), arg_layer);
         private static class Cache_InvalidateLayoutOfLayer { internal static nint Value; }
+        public bool CanInvoke_InvalidateLayoutOfLayer() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_InvalidateLayoutOfLayer.Value, Native.Library, "invalidateLayoutOfLayer:"u8)));
         public void InvalidateLayoutOfLayer(QuartzCore.CALayer arg_layer) =>
             ((delegate* unmanaged<nint, nint, QuartzCore.CALayer, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InvalidateLayoutOfLayer.Value, Native.Library, "invalidateLayoutOfLayer:"u8), arg_layer);
         private static class Cache_LayoutSublayersOfLayer { internal static nint Value; }
+        public bool CanInvoke_LayoutSublayersOfLayer() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_LayoutSublayersOfLayer.Value, Native.Library, "layoutSublayersOfLayer:"u8)));
         public void LayoutSublayersOfLayer(QuartzCore.CALayer arg_layer) =>
             ((delegate* unmanaged<nint, nint, QuartzCore.CALayer, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LayoutSublayersOfLayer.Value, Native.Library, "layoutSublayersOfLayer:"u8), arg_layer);
     }
@@ -695,9 +695,13 @@ public static unsafe partial class QuartzCore
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "CAAnimationDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_AnimationDidStart { internal static nint Value; }
+        public bool CanInvoke_AnimationDidStart() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_AnimationDidStart.Value, Native.Library, "animationDidStart:"u8)));
         public void AnimationDidStart(QuartzCore.CAAnimation arg_anim) =>
             ((delegate* unmanaged<nint, nint, QuartzCore.CAAnimation, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AnimationDidStart.Value, Native.Library, "animationDidStart:"u8), arg_anim);
         private static class Cache_AnimationDidStopFinished { internal static nint Value; }
+        public bool CanInvoke_AnimationDidStopFinished() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_AnimationDidStopFinished.Value, Native.Library, "animationDidStop:finished:"u8)));
         public void AnimationDidStopFinished(QuartzCore.CAAnimation arg_anim, bool arg_flag) =>
             ((delegate* unmanaged<nint, nint, QuartzCore.CAAnimation, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AnimationDidStopFinished.Value, Native.Library, "animationDidStop:finished:"u8), arg_anim, arg_flag);
     }
@@ -715,18 +719,28 @@ public static unsafe partial class QuartzCore
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "CALayerDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_DisplayLayer { internal static nint Value; }
+        public bool CanInvoke_DisplayLayer() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_DisplayLayer.Value, Native.Library, "displayLayer:"u8)));
         public void DisplayLayer(QuartzCore.CALayer arg_layer) =>
             ((delegate* unmanaged<nint, nint, QuartzCore.CALayer, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DisplayLayer.Value, Native.Library, "displayLayer:"u8), arg_layer);
         private static class Cache_DrawLayerInContext { internal static nint Value; }
+        public bool CanInvoke_DrawLayerInContext() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_DrawLayerInContext.Value, Native.Library, "drawLayer:inContext:"u8)));
         public void DrawLayerInContext(QuartzCore.CALayer arg_layer, void* arg_ctx) =>
             ((delegate* unmanaged<nint, nint, QuartzCore.CALayer, void*, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DrawLayerInContext.Value, Native.Library, "drawLayer:inContext:"u8), arg_layer, arg_ctx);
         private static class Cache_LayerWillDraw { internal static nint Value; }
+        public bool CanInvoke_LayerWillDraw() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_LayerWillDraw.Value, Native.Library, "layerWillDraw:"u8)));
         public void LayerWillDraw(QuartzCore.CALayer arg_layer) =>
             ((delegate* unmanaged<nint, nint, QuartzCore.CALayer, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LayerWillDraw.Value, Native.Library, "layerWillDraw:"u8), arg_layer);
         private static class Cache_LayoutSublayersOfLayer { internal static nint Value; }
+        public bool CanInvoke_LayoutSublayersOfLayer() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_LayoutSublayersOfLayer.Value, Native.Library, "layoutSublayersOfLayer:"u8)));
         public void LayoutSublayersOfLayer(QuartzCore.CALayer arg_layer) =>
             ((delegate* unmanaged<nint, nint, QuartzCore.CALayer, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LayoutSublayersOfLayer.Value, Native.Library, "layoutSublayersOfLayer:"u8), arg_layer);
         private static class Cache_ActionForLayerForKey { internal static nint Value; }
+        public bool CanInvoke_ActionForLayerForKey() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ActionForLayerForKey.Value, Native.Library, "actionForLayer:forKey:"u8)));
         public QuartzCore.CAActionProtocol ActionForLayerForKey(QuartzCore.CALayer arg_layer, Foundation.NSString arg_event) =>
             ((delegate* unmanaged<nint, nint, QuartzCore.CALayer, Foundation.NSString, QuartzCore.CAActionProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ActionForLayerForKey.Value, Native.Library, "actionForLayer:forKey:"u8), arg_layer, arg_event);
     }
@@ -1025,9 +1039,6 @@ public static unsafe partial class QuartzCore
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CADisplayLink"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_DisplayLinkWithTargetSelector { internal static nint Value; }
-        public static QuartzCore.CADisplayLink DisplayLinkWithTargetSelector(ObjCRuntime.ObjCObject arg_target, ObjCRuntime.ObjCSelector arg_sel) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, ObjCRuntime.ObjCSelector, QuartzCore.CADisplayLink>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DisplayLinkWithTargetSelector.Value, Native.Library, "displayLinkWithTarget:selector:"u8), arg_target, arg_sel);
         private static class Cache_AddToRunLoopForMode { internal static nint Value; }
         public void AddToRunLoopForMode(Foundation.NSRunLoop arg_runloop, Foundation.NSString arg_mode) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSRunLoop, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AddToRunLoopForMode.Value, Native.Library, "addToRunLoop:forMode:"u8), arg_runloop, arg_mode);
@@ -1052,18 +1063,6 @@ public static unsafe partial class QuartzCore
         private static class Cache_SetPaused { internal static nint Value; }
         public void SetPaused(bool arg_paused) =>
             ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPaused.Value, Native.Library, "setPaused:"u8), arg_paused);
-        private static class Cache_FrameInterval { internal static nint Value; }
-        public nint FrameInterval() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FrameInterval.Value, Native.Library, "frameInterval"u8));
-        private static class Cache_SetFrameInterval { internal static nint Value; }
-        public void SetFrameInterval(nint arg_frameInterval) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetFrameInterval.Value, Native.Library, "setFrameInterval:"u8), arg_frameInterval);
-        private static class Cache_PreferredFramesPerSecond { internal static nint Value; }
-        public nint PreferredFramesPerSecond() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PreferredFramesPerSecond.Value, Native.Library, "preferredFramesPerSecond"u8));
-        private static class Cache_SetPreferredFramesPerSecond { internal static nint Value; }
-        public void SetPreferredFramesPerSecond(nint arg_preferredFramesPerSecond) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPreferredFramesPerSecond.Value, Native.Library, "setPreferredFramesPerSecond:"u8), arg_preferredFramesPerSecond);
         private static class Cache_PreferredFrameRateRange { internal static nint Value; }
         public QuartzCore.CAFrameRateRange PreferredFrameRateRange() =>
             ((delegate* unmanaged<nint, nint, QuartzCore.CAFrameRateRange>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PreferredFrameRateRange.Value, Native.Library, "preferredFrameRateRange"u8));
@@ -1080,12 +1079,6 @@ public static unsafe partial class QuartzCore
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static CAEDRMetadata New() =>
-            ((delegate* unmanaged<nint, nint, CAEDRMetadata>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public CAEDRMetadata Init() =>
-            ((delegate* unmanaged<nint, nint, CAEDRMetadata>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_HDR10MetadataWithDisplayInfoContentInfoOpticalOutputScale { internal static nint Value; }
         public static QuartzCore.CAEDRMetadata HDR10MetadataWithDisplayInfoContentInfoOpticalOutputScale(Foundation.NSData arg_displayData, Foundation.NSData arg_contentData, float arg_scale) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSData, Foundation.NSData, float, QuartzCore.CAEDRMetadata>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_HDR10MetadataWithDisplayInfoContentInfoOpticalOutputScale.Value, Native.Library, "HDR10MetadataWithDisplayInfo:contentInfo:opticalOutputScale:"u8), arg_displayData, arg_contentData, arg_scale);

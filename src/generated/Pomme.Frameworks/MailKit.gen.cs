@@ -15,12 +15,6 @@ public static unsafe partial class MailKit
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static MEEmailAddress New() =>
-            ((delegate* unmanaged<nint, nint, MEEmailAddress>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public MEEmailAddress Init() =>
-            ((delegate* unmanaged<nint, nint, MEEmailAddress>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithRawString { internal static nint Value; }
         public MEEmailAddress InitWithRawString(Foundation.NSString arg_rawString) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, MEEmailAddress>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithRawString.Value, Native.Library, "initWithRawString:"u8), arg_rawString);
@@ -38,15 +32,23 @@ public static unsafe partial class MailKit
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MEExtension"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_HandlerForComposeSession { internal static nint Value; }
+        public bool CanInvoke_HandlerForComposeSession() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_HandlerForComposeSession.Value, Native.Library, "handlerForComposeSession:"u8)));
         public MailKit.MEComposeSessionHandlerProtocol HandlerForComposeSession(MailKit.MEComposeSession arg_session) =>
             ((delegate* unmanaged<nint, nint, MailKit.MEComposeSession, MailKit.MEComposeSessionHandlerProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HandlerForComposeSession.Value, Native.Library, "handlerForComposeSession:"u8), arg_session);
         private static class Cache_HandlerForMessageActions { internal static nint Value; }
+        public bool CanInvoke_HandlerForMessageActions() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_HandlerForMessageActions.Value, Native.Library, "handlerForMessageActions"u8)));
         public MailKit.MEMessageActionHandlerProtocol HandlerForMessageActions() =>
             ((delegate* unmanaged<nint, nint, MailKit.MEMessageActionHandlerProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HandlerForMessageActions.Value, Native.Library, "handlerForMessageActions"u8));
         private static class Cache_HandlerForContentBlocker { internal static nint Value; }
+        public bool CanInvoke_HandlerForContentBlocker() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_HandlerForContentBlocker.Value, Native.Library, "handlerForContentBlocker"u8)));
         public MailKit.MEContentBlockerProtocol HandlerForContentBlocker() =>
             ((delegate* unmanaged<nint, nint, MailKit.MEContentBlockerProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HandlerForContentBlocker.Value, Native.Library, "handlerForContentBlocker"u8));
         private static class Cache_HandlerForMessageSecurity { internal static nint Value; }
+        public bool CanInvoke_HandlerForMessageSecurity() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_HandlerForMessageSecurity.Value, Native.Library, "handlerForMessageSecurity"u8)));
         public MailKit.MEMessageSecurityHandlerProtocol HandlerForMessageSecurity() =>
             ((delegate* unmanaged<nint, nint, MailKit.MEMessageSecurityHandlerProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HandlerForMessageSecurity.Value, Native.Library, "handlerForMessageSecurity"u8));
     }
@@ -66,12 +68,18 @@ public static unsafe partial class MailKit
         public MailKit.MEExtensionViewController ViewControllerForSession(MailKit.MEComposeSession arg_session) =>
             ((delegate* unmanaged<nint, nint, MailKit.MEComposeSession, MailKit.MEExtensionViewController>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ViewControllerForSession.Value, Native.Library, "viewControllerForSession:"u8), arg_session);
         private static class Cache_SessionAnnotateAddressesWithCompletionHandler { internal static nint Value; }
+        public bool CanInvoke_SessionAnnotateAddressesWithCompletionHandler() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SessionAnnotateAddressesWithCompletionHandler.Value, Native.Library, "session:annotateAddressesWithCompletionHandler:"u8)));
         public void SessionAnnotateAddressesWithCompletionHandler(MailKit.MEComposeSession arg_session, nint arg_completionHandler) =>
             ((delegate* unmanaged<nint, nint, MailKit.MEComposeSession, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SessionAnnotateAddressesWithCompletionHandler.Value, Native.Library, "session:annotateAddressesWithCompletionHandler:"u8), arg_session, arg_completionHandler);
         private static class Cache_SessionCanSendMessageWithCompletionHandler { internal static nint Value; }
+        public bool CanInvoke_SessionCanSendMessageWithCompletionHandler() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SessionCanSendMessageWithCompletionHandler.Value, Native.Library, "session:canSendMessageWithCompletionHandler:"u8)));
         public void SessionCanSendMessageWithCompletionHandler(MailKit.MEComposeSession arg_session, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, MailKit.MEComposeSession, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SessionCanSendMessageWithCompletionHandler.Value, Native.Library, "session:canSendMessageWithCompletionHandler:"u8), arg_session, arg_completion);
         private static class Cache_AdditionalHeadersForSession { internal static nint Value; }
+        public bool CanInvoke_AdditionalHeadersForSession() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_AdditionalHeadersForSession.Value, Native.Library, "additionalHeadersForSession:"u8)));
         public Foundation.NSDictionary AdditionalHeadersForSession(MailKit.MEComposeSession arg_session) =>
             ((delegate* unmanaged<nint, nint, MailKit.MEComposeSession, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AdditionalHeadersForSession.Value, Native.Library, "additionalHeadersForSession:"u8), arg_session);
     }
@@ -83,12 +91,6 @@ public static unsafe partial class MailKit
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MEComposeSession"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static MEComposeSession New() =>
-            ((delegate* unmanaged<nint, nint, MEComposeSession>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public MEComposeSession Init() =>
-            ((delegate* unmanaged<nint, nint, MEComposeSession>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_ReloadSession { internal static nint Value; }
         public void ReloadSession() =>
             ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ReloadSession.Value, Native.Library, "reloadSession"u8));
@@ -110,12 +112,6 @@ public static unsafe partial class MailKit
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MEMessage"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public MEMessage Init() =>
-            ((delegate* unmanaged<nint, nint, MEMessage>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static MEMessage New() =>
-            ((delegate* unmanaged<nint, nint, MEMessage>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_State { internal static nint Value; }
         public MailKit.MEMessageState State() =>
             ((delegate* unmanaged<nint, nint, MailKit.MEMessageState>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_State.Value, Native.Library, "state"u8));
@@ -195,6 +191,8 @@ public static unsafe partial class MailKit
         public void DecideActionForMessageCompletionHandler(MailKit.MEMessage arg_message, nint arg_completionHandler) =>
             ((delegate* unmanaged<nint, nint, MailKit.MEMessage, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DecideActionForMessageCompletionHandler.Value, Native.Library, "decideActionForMessage:completionHandler:"u8), arg_message, arg_completionHandler);
         private static class Cache_RequiredHeaders { internal static nint Value; }
+        public bool CanInvoke_RequiredHeaders() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_RequiredHeaders.Value, Native.Library, "requiredHeaders"u8)));
         public Foundation.NSArray RequiredHeaders() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RequiredHeaders.Value, Native.Library, "requiredHeaders"u8));
     }
@@ -247,12 +245,6 @@ public static unsafe partial class MailKit
         private static class Cache_DecisionApplyingActions { internal static nint Value; }
         public static MEMessageActionDecision DecisionApplyingActions(Foundation.NSArray arg_actions) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray, MEMessageActionDecision>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DecisionApplyingActions.Value, Native.Library, "decisionApplyingActions:"u8), arg_actions);
-        private static class Cache_New { internal static nint Value; }
-        public static MEMessageActionDecision New() =>
-            ((delegate* unmanaged<nint, nint, MEMessageActionDecision>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public MEMessageActionDecision Init() =>
-            ((delegate* unmanaged<nint, nint, MEMessageActionDecision>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InvokeAgainWithBody { internal static nint Value; }
         public static MailKit.MEMessageActionDecision InvokeAgainWithBody() =>
             ((delegate* unmanaged<nint, nint, MailKit.MEMessageActionDecision>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_InvokeAgainWithBody.Value, Native.Library, "invokeAgainWithBody"u8));
@@ -271,12 +263,6 @@ public static unsafe partial class MailKit
         private static class Cache_SetBackgroundColorActionWithColor { internal static nint Value; }
         public static MEMessageAction SetBackgroundColorActionWithColor(MailKit.MEMessageActionMessageColor arg_color) =>
             ((delegate* unmanaged<nint, nint, MailKit.MEMessageActionMessageColor, MEMessageAction>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SetBackgroundColorActionWithColor.Value, Native.Library, "setBackgroundColorActionWithColor:"u8), arg_color);
-        private static class Cache_Init { internal static nint Value; }
-        public MEMessageAction Init() =>
-            ((delegate* unmanaged<nint, nint, MEMessageAction>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static MEMessageAction New() =>
-            ((delegate* unmanaged<nint, nint, MEMessageAction>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_MoveToTrashAction { internal static nint Value; }
         public static MailKit.MEMessageAction MoveToTrashAction() =>
             ((delegate* unmanaged<nint, nint, MailKit.MEMessageAction>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_MoveToTrashAction.Value, Native.Library, "moveToTrashAction"u8));
@@ -301,12 +287,6 @@ public static unsafe partial class MailKit
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MEAddressAnnotation"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public MEAddressAnnotation Init() =>
-            ((delegate* unmanaged<nint, nint, MEAddressAnnotation>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static MEAddressAnnotation New() =>
-            ((delegate* unmanaged<nint, nint, MEAddressAnnotation>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_ErrorWithLocalizedDescription { internal static nint Value; }
         public static MailKit.MEAddressAnnotation ErrorWithLocalizedDescription(Foundation.NSString arg_localizedDescription) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, MailKit.MEAddressAnnotation>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ErrorWithLocalizedDescription.Value, Native.Library, "errorWithLocalizedDescription:"u8), arg_localizedDescription);
@@ -324,12 +304,6 @@ public static unsafe partial class MailKit
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MEExtensionManager"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static MEExtensionManager New() =>
-            ((delegate* unmanaged<nint, nint, MEExtensionManager>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public MEExtensionManager Init() =>
-            ((delegate* unmanaged<nint, nint, MEExtensionManager>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_ReloadContentBlockerWithIdentifierCompletionHandler { internal static nint Value; }
         public static void ReloadContentBlockerWithIdentifierCompletionHandler(Foundation.NSString arg_identifier, nint arg_completionHandler) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, nint, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ReloadContentBlockerWithIdentifierCompletionHandler.Value, Native.Library, "reloadContentBlockerWithIdentifier:completionHandler:"u8), arg_identifier, arg_completionHandler);
@@ -358,12 +332,6 @@ public static unsafe partial class MailKit
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MEOutgoingMessageEncodingStatus"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static MEOutgoingMessageEncodingStatus New() =>
-            ((delegate* unmanaged<nint, nint, MEOutgoingMessageEncodingStatus>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public MEOutgoingMessageEncodingStatus Init() =>
-            ((delegate* unmanaged<nint, nint, MEOutgoingMessageEncodingStatus>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithCanSignCanEncryptSecurityErrorAddressesFailingEncryption { internal static nint Value; }
         public MEOutgoingMessageEncodingStatus InitWithCanSignCanEncryptSecurityErrorAddressesFailingEncryption(bool arg_canSign, bool arg_canEncrypt, Foundation.NSError arg_securityError, Foundation.NSArray arg_addressesFailingEncryption) =>
             ((delegate* unmanaged<nint, nint, bool, bool, Foundation.NSError, Foundation.NSArray, MEOutgoingMessageEncodingStatus>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCanSignCanEncryptSecurityErrorAddressesFailingEncryption.Value, Native.Library, "initWithCanSign:canEncrypt:securityError:addressesFailingEncryption:"u8), arg_canSign, arg_canEncrypt, arg_securityError, arg_addressesFailingEncryption);
@@ -388,12 +356,6 @@ public static unsafe partial class MailKit
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MEMessageEncodingResult"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static MEMessageEncodingResult New() =>
-            ((delegate* unmanaged<nint, nint, MEMessageEncodingResult>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public MEMessageEncodingResult Init() =>
-            ((delegate* unmanaged<nint, nint, MEMessageEncodingResult>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithEncodedMessageSigningErrorEncryptionError { internal static nint Value; }
         public MEMessageEncodingResult InitWithEncodedMessageSigningErrorEncryptionError(MailKit.MEEncodedOutgoingMessage arg_encodedMessage, Foundation.NSError arg_signingError, Foundation.NSError arg_encryptionError) =>
             ((delegate* unmanaged<nint, nint, MailKit.MEEncodedOutgoingMessage, Foundation.NSError, Foundation.NSError, MEMessageEncodingResult>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithEncodedMessageSigningErrorEncryptionError.Value, Native.Library, "initWithEncodedMessage:signingError:encryptionError:"u8), arg_encodedMessage, arg_signingError, arg_encryptionError);
@@ -436,12 +398,6 @@ public static unsafe partial class MailKit
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MEDecodedMessage"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static MEDecodedMessage New() =>
-            ((delegate* unmanaged<nint, nint, MEDecodedMessage>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public MEDecodedMessage Init() =>
-            ((delegate* unmanaged<nint, nint, MEDecodedMessage>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithDataSecurityInformationContext { internal static nint Value; }
         public MEDecodedMessage InitWithDataSecurityInformationContext(Foundation.NSData arg_rawData, MailKit.MEMessageSecurityInformation arg_securityInformation, Foundation.NSData arg_context) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSData, MailKit.MEMessageSecurityInformation, Foundation.NSData, MEDecodedMessage>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithDataSecurityInformationContext.Value, Native.Library, "initWithData:securityInformation:context:"u8), arg_rawData, arg_securityInformation, arg_context);
@@ -469,12 +425,6 @@ public static unsafe partial class MailKit
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MEMessageSecurityInformation"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static MEMessageSecurityInformation New() =>
-            ((delegate* unmanaged<nint, nint, MEMessageSecurityInformation>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public MEMessageSecurityInformation Init() =>
-            ((delegate* unmanaged<nint, nint, MEMessageSecurityInformation>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithSignersIsEncryptedSigningErrorEncryptionError { internal static nint Value; }
         public MEMessageSecurityInformation InitWithSignersIsEncryptedSigningErrorEncryptionError(Foundation.NSArray arg_signers, bool arg_isEncrypted, Foundation.NSError arg_signingError, Foundation.NSError arg_encryptionError) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray, bool, Foundation.NSError, Foundation.NSError, MEMessageSecurityInformation>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithSignersIsEncryptedSigningErrorEncryptionError.Value, Native.Library, "initWithSigners:isEncrypted:signingError:encryptionError:"u8), arg_signers, arg_isEncrypted, arg_signingError, arg_encryptionError);
@@ -508,12 +458,6 @@ public static unsafe partial class MailKit
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MEMessageSigner"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static MEMessageSigner New() =>
-            ((delegate* unmanaged<nint, nint, MEMessageSigner>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public MEMessageSigner Init() =>
-            ((delegate* unmanaged<nint, nint, MEMessageSigner>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithEmailAddressesSignatureLabelContext { internal static nint Value; }
         public MEMessageSigner InitWithEmailAddressesSignatureLabelContext(Foundation.NSArray arg_emailAddresses, Foundation.NSString arg_label, Foundation.NSData arg_context) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray, Foundation.NSString, Foundation.NSData, MEMessageSigner>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithEmailAddressesSignatureLabelContext.Value, Native.Library, "initWithEmailAddresses:signatureLabel:context:"u8), arg_emailAddresses, arg_label, arg_context);
@@ -536,12 +480,6 @@ public static unsafe partial class MailKit
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static MEDecodedMessageBanner New() =>
-            ((delegate* unmanaged<nint, nint, MEDecodedMessageBanner>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public MEDecodedMessageBanner Init() =>
-            ((delegate* unmanaged<nint, nint, MEDecodedMessageBanner>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithTitlePrimaryActionTitleDismissable { internal static nint Value; }
         public MEDecodedMessageBanner InitWithTitlePrimaryActionTitleDismissable(Foundation.NSString arg_title, Foundation.NSString arg_primaryActionTitle, bool arg_dismissable) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSString, bool, MEDecodedMessageBanner>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithTitlePrimaryActionTitleDismissable.Value, Native.Library, "initWithTitle:primaryActionTitle:dismissable:"u8), arg_title, arg_primaryActionTitle, arg_dismissable);

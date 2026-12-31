@@ -811,9 +811,6 @@ public static unsafe partial class IOKit
     private static class Cache_IOKitGetBusyState { internal static nint Value; }
     public static int IOKitGetBusyState(uint arg_mainPort, uint* arg_busyState) =>
         ((delegate* unmanaged<uint, uint*, int>) ObjCRuntime.Export(ref Cache_IOKitGetBusyState.Value, Native.Library, "IOKitGetBusyState"))(arg_mainPort, arg_busyState);
-    private static class Cache_IOKitWaitQuietWithOptions { internal static nint Value; }
-    public static int IOKitWaitQuietWithOptions(uint arg_mainPort, void* arg_waitTime, uint arg_options) =>
-        ((delegate* unmanaged<uint, void*, uint, int>) ObjCRuntime.Export(ref Cache_IOKitWaitQuietWithOptions.Value, Native.Library, "IOKitWaitQuietWithOptions"))(arg_mainPort, arg_waitTime, arg_options);
     private static class Cache_IOKitWaitQuiet { internal static nint Value; }
     public static int IOKitWaitQuiet(uint arg_mainPort, void* arg_waitTime) =>
         ((delegate* unmanaged<uint, void*, int>) ObjCRuntime.Export(ref Cache_IOKitWaitQuiet.Value, Native.Library, "IOKitWaitQuiet"))(arg_mainPort, arg_waitTime);

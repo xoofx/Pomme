@@ -25,12 +25,6 @@ public static unsafe partial class AuthenticationServices
         private static class Cache_Cancel { internal static nint Value; }
         public void Cancel() =>
             ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Cancel.Value, Native.Library, "cancel"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static ASWebAuthenticationSession New() =>
-            ((delegate* unmanaged<nint, nint, ASWebAuthenticationSession>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public ASWebAuthenticationSession Init() =>
-            ((delegate* unmanaged<nint, nint, ASWebAuthenticationSession>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_PresentationContextProvider { internal static nint Value; }
         public AuthenticationServices.ASWebAuthenticationPresentationContextProvidingProtocol PresentationContextProvider() =>
             ((delegate* unmanaged<nint, nint, AuthenticationServices.ASWebAuthenticationPresentationContextProvidingProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PresentationContextProvider.Value, Native.Library, "presentationContextProvider"u8));
@@ -66,12 +60,6 @@ public static unsafe partial class AuthenticationServices
         private static class Cache_CallbackWithHTTPSHostPath { internal static nint Value; }
         public static ASWebAuthenticationSessionCallback CallbackWithHTTPSHostPath(Foundation.NSString arg_host, Foundation.NSString arg_path) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSString, ASWebAuthenticationSessionCallback>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CallbackWithHTTPSHostPath.Value, Native.Library, "callbackWithHTTPSHost:path:"u8), arg_host, arg_path);
-        private static class Cache_Init { internal static nint Value; }
-        public ASWebAuthenticationSessionCallback Init() =>
-            ((delegate* unmanaged<nint, nint, ASWebAuthenticationSessionCallback>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static ASWebAuthenticationSessionCallback New() =>
-            ((delegate* unmanaged<nint, nint, ASWebAuthenticationSessionCallback>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_MatchesURL { internal static nint Value; }
         public bool MatchesURL(Foundation.NSURL arg_url) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSURL, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MatchesURL.Value, Native.Library, "matchesURL:"u8), arg_url);
@@ -93,9 +81,13 @@ public static unsafe partial class AuthenticationServices
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "ASWebAuthenticationSessionRequestDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_AuthenticationSessionRequestDidCompleteWithCallbackURL { internal static nint Value; }
+        public bool CanInvoke_AuthenticationSessionRequestDidCompleteWithCallbackURL() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_AuthenticationSessionRequestDidCompleteWithCallbackURL.Value, Native.Library, "authenticationSessionRequest:didCompleteWithCallbackURL:"u8)));
         public void AuthenticationSessionRequestDidCompleteWithCallbackURL(AuthenticationServices.ASWebAuthenticationSessionRequest arg_authenticationSessionRequest, Foundation.NSURL arg_callbackURL) =>
             ((delegate* unmanaged<nint, nint, AuthenticationServices.ASWebAuthenticationSessionRequest, Foundation.NSURL, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AuthenticationSessionRequestDidCompleteWithCallbackURL.Value, Native.Library, "authenticationSessionRequest:didCompleteWithCallbackURL:"u8), arg_authenticationSessionRequest, arg_callbackURL);
         private static class Cache_AuthenticationSessionRequestDidCancelWithError { internal static nint Value; }
+        public bool CanInvoke_AuthenticationSessionRequestDidCancelWithError() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_AuthenticationSessionRequestDidCancelWithError.Value, Native.Library, "authenticationSessionRequest:didCancelWithError:"u8)));
         public void AuthenticationSessionRequestDidCancelWithError(AuthenticationServices.ASWebAuthenticationSessionRequest arg_authenticationSessionRequest, Foundation.NSError arg_error) =>
             ((delegate* unmanaged<nint, nint, AuthenticationServices.ASWebAuthenticationSessionRequest, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AuthenticationSessionRequestDidCancelWithError.Value, Native.Library, "authenticationSessionRequest:didCancelWithError:"u8), arg_authenticationSessionRequest, arg_error);
     }
@@ -108,12 +100,6 @@ public static unsafe partial class AuthenticationServices
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static ASWebAuthenticationSessionRequest New() =>
-            ((delegate* unmanaged<nint, nint, ASWebAuthenticationSessionRequest>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public ASWebAuthenticationSessionRequest Init() =>
-            ((delegate* unmanaged<nint, nint, ASWebAuthenticationSessionRequest>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_CancelWithError { internal static nint Value; }
         public void CancelWithError(Foundation.NSError arg_error) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CancelWithError.Value, Native.Library, "cancelWithError:"u8), arg_error);
@@ -184,9 +170,6 @@ public static unsafe partial class AuthenticationServices
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "ASCredentialIdentityStore"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public ASCredentialIdentityStore Init() =>
-            ((delegate* unmanaged<nint, nint, ASCredentialIdentityStore>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_GetCredentialIdentityStoreStateWithCompletion { internal static nint Value; }
         public void GetCredentialIdentityStoreStateWithCompletion(nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GetCredentialIdentityStoreStateWithCompletion.Value, Native.Library, "getCredentialIdentityStoreStateWithCompletion:"u8), arg_completion);
@@ -289,9 +272,6 @@ public static unsafe partial class AuthenticationServices
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public AuthenticationServices.ASCredentialIdentityProtocol AsASCredentialIdentityProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public ASPasswordCredentialIdentity Init() =>
-            ((delegate* unmanaged<nint, nint, ASPasswordCredentialIdentity>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithServiceIdentifierUserRecordIdentifier { internal static nint Value; }
         public ASPasswordCredentialIdentity InitWithServiceIdentifierUserRecordIdentifier(AuthenticationServices.ASCredentialServiceIdentifier arg_serviceIdentifier, Foundation.NSString arg_user, Foundation.NSString arg_recordIdentifier) =>
             ((delegate* unmanaged<nint, nint, AuthenticationServices.ASCredentialServiceIdentifier, Foundation.NSString, Foundation.NSString, ASPasswordCredentialIdentity>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithServiceIdentifierUserRecordIdentifier.Value, Native.Library, "initWithServiceIdentifier:user:recordIdentifier:"u8), arg_serviceIdentifier, arg_user, arg_recordIdentifier);
@@ -333,18 +313,9 @@ public static unsafe partial class AuthenticationServices
         private static class Cache_CompleteOneTimeCodeRequestWithSelectedCredentialCompletionHandler { internal static nint Value; }
         public void CompleteOneTimeCodeRequestWithSelectedCredentialCompletionHandler(AuthenticationServices.ASOneTimeCodeCredential arg_credential, nint arg_completionHandler) =>
             ((delegate* unmanaged<nint, nint, AuthenticationServices.ASOneTimeCodeCredential, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CompleteOneTimeCodeRequestWithSelectedCredentialCompletionHandler.Value, Native.Library, "completeOneTimeCodeRequestWithSelectedCredential:completionHandler:"u8), arg_credential, arg_completionHandler);
-        private static class Cache_CompleteSavePasswordRequestWithCompletionHandler { internal static nint Value; }
-        public void CompleteSavePasswordRequestWithCompletionHandler(nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CompleteSavePasswordRequestWithCompletionHandler.Value, Native.Library, "completeSavePasswordRequestWithCompletionHandler:"u8), arg_completionHandler);
-        private static class Cache_CompleteGeneratePasswordRequestWithResultsCompletionHandler { internal static nint Value; }
-        public void CompleteGeneratePasswordRequestWithResultsCompletionHandler(Foundation.NSArray arg_results, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CompleteGeneratePasswordRequestWithResultsCompletionHandler.Value, Native.Library, "completeGeneratePasswordRequestWithResults:completionHandler:"u8), arg_results, arg_completionHandler);
         private static class Cache_CompleteExtensionConfigurationRequest { internal static nint Value; }
         public void CompleteExtensionConfigurationRequest() =>
             ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CompleteExtensionConfigurationRequest.Value, Native.Library, "completeExtensionConfigurationRequest"u8));
-        private static class Cache_CompleteRequestReturningItemsCompletionHandler { internal static nint Value; }
-        public void CompleteRequestReturningItemsCompletionHandler(Foundation.NSArray arg_items, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CompleteRequestReturningItemsCompletionHandler.Value, Native.Library, "completeRequestReturningItems:completionHandler:"u8), arg_items, arg_completionHandler);
         private static class Cache_CancelRequestWithError { internal static nint Value; }
         public void CancelRequestWithError(Foundation.NSError arg_error) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CancelRequestWithError.Value, Native.Library, "cancelRequestWithError:"u8), arg_error);
@@ -444,12 +415,6 @@ public static unsafe partial class AuthenticationServices
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "ASAuthorizationPublicKeyCredentialLargeBlobAssertionOutput"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static ASAuthorizationPublicKeyCredentialLargeBlobAssertionOutput New() =>
-            ((delegate* unmanaged<nint, nint, ASAuthorizationPublicKeyCredentialLargeBlobAssertionOutput>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public ASAuthorizationPublicKeyCredentialLargeBlobAssertionOutput Init() =>
-            ((delegate* unmanaged<nint, nint, ASAuthorizationPublicKeyCredentialLargeBlobAssertionOutput>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_ReadData { internal static nint Value; }
         public Foundation.NSData ReadData() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ReadData.Value, Native.Library, "readData"u8));
@@ -530,9 +495,6 @@ public static unsafe partial class AuthenticationServices
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "ASOneTimeCodeCredential"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public AuthenticationServices.ASAuthorizationCredentialProtocol AsASAuthorizationCredentialProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public ASOneTimeCodeCredential Init() =>
-            ((delegate* unmanaged<nint, nint, ASOneTimeCodeCredential>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_CredentialWithCode { internal static nint Value; }
         public static ASOneTimeCodeCredential CredentialWithCode(Foundation.NSString arg_code) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, ASOneTimeCodeCredential>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CredentialWithCode.Value, Native.Library, "credentialWithCode:"u8), arg_code);
@@ -552,12 +514,6 @@ public static unsafe partial class AuthenticationServices
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public ASGeneratedPassword Init() =>
-            ((delegate* unmanaged<nint, nint, ASGeneratedPassword>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static ASGeneratedPassword New() =>
-            ((delegate* unmanaged<nint, nint, ASGeneratedPassword>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_InitWithKindValue { internal static nint Value; }
         public ASGeneratedPassword InitWithKindValue(Foundation.NSString arg_kind, Foundation.NSString arg_value) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSString, ASGeneratedPassword>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithKindValue.Value, Native.Library, "initWithKind:value:"u8), arg_kind, arg_value);
@@ -578,12 +534,6 @@ public static unsafe partial class AuthenticationServices
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "ASAuthorization"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static ASAuthorization New() =>
-            ((delegate* unmanaged<nint, nint, ASAuthorization>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public ASAuthorization Init() =>
-            ((delegate* unmanaged<nint, nint, ASAuthorization>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_Provider { internal static nint Value; }
         public AuthenticationServices.ASAuthorizationProviderProtocol Provider() =>
             ((delegate* unmanaged<nint, nint, AuthenticationServices.ASAuthorizationProviderProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Provider.Value, Native.Library, "provider"u8));
@@ -606,12 +556,6 @@ public static unsafe partial class AuthenticationServices
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "ASAuthorizationAppleIDCredential"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public AuthenticationServices.ASAuthorizationCredentialProtocol AsASAuthorizationCredentialProtocol => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static ASAuthorizationAppleIDCredential New() =>
-            ((delegate* unmanaged<nint, nint, ASAuthorizationAppleIDCredential>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public ASAuthorizationAppleIDCredential Init() =>
-            ((delegate* unmanaged<nint, nint, ASAuthorizationAppleIDCredential>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_User { internal static nint Value; }
         public Foundation.NSString User() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_User.Value, Native.Library, "user"u8));
@@ -649,12 +593,6 @@ public static unsafe partial class AuthenticationServices
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static ASAuthorizationRequest New() =>
-            ((delegate* unmanaged<nint, nint, ASAuthorizationRequest>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public ASAuthorizationRequest Init() =>
-            ((delegate* unmanaged<nint, nint, ASAuthorizationRequest>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_Provider { internal static nint Value; }
         public AuthenticationServices.ASAuthorizationProviderProtocol Provider() =>
             ((delegate* unmanaged<nint, nint, AuthenticationServices.ASAuthorizationProviderProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Provider.Value, Native.Library, "provider"u8));
@@ -727,14 +665,15 @@ public static unsafe partial class AuthenticationServices
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "ASAuthorizationControllerDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_AuthorizationControllerDidCompleteWithAuthorization { internal static nint Value; }
+        public bool CanInvoke_AuthorizationControllerDidCompleteWithAuthorization() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_AuthorizationControllerDidCompleteWithAuthorization.Value, Native.Library, "authorizationController:didCompleteWithAuthorization:"u8)));
         public void AuthorizationControllerDidCompleteWithAuthorization(AuthenticationServices.ASAuthorizationController arg_controller, AuthenticationServices.ASAuthorization arg_authorization) =>
             ((delegate* unmanaged<nint, nint, AuthenticationServices.ASAuthorizationController, AuthenticationServices.ASAuthorization, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AuthorizationControllerDidCompleteWithAuthorization.Value, Native.Library, "authorizationController:didCompleteWithAuthorization:"u8), arg_controller, arg_authorization);
         private static class Cache_AuthorizationControllerDidCompleteWithError { internal static nint Value; }
+        public bool CanInvoke_AuthorizationControllerDidCompleteWithError() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_AuthorizationControllerDidCompleteWithError.Value, Native.Library, "authorizationController:didCompleteWithError:"u8)));
         public void AuthorizationControllerDidCompleteWithError(AuthenticationServices.ASAuthorizationController arg_controller, Foundation.NSError arg_error) =>
             ((delegate* unmanaged<nint, nint, AuthenticationServices.ASAuthorizationController, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AuthorizationControllerDidCompleteWithError.Value, Native.Library, "authorizationController:didCompleteWithError:"u8), arg_controller, arg_error);
-        private static class Cache_AuthorizationControllerDidCompleteWithCustomMethod { internal static nint Value; }
-        public void AuthorizationControllerDidCompleteWithCustomMethod(AuthenticationServices.ASAuthorizationController arg_controller, Foundation.NSString arg_method) =>
-            ((delegate* unmanaged<nint, nint, AuthenticationServices.ASAuthorizationController, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AuthorizationControllerDidCompleteWithCustomMethod.Value, Native.Library, "authorizationController:didCompleteWithCustomMethod:"u8), arg_controller, arg_method);
     }
     public readonly partial struct ASAuthorizationController(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -749,21 +688,12 @@ public static unsafe partial class AuthenticationServices
         private static class Cache_PerformRequests { internal static nint Value; }
         public void PerformRequests() =>
             ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PerformRequests.Value, Native.Library, "performRequests"u8));
-        private static class Cache_PerformAutoFillAssistedRequests { internal static nint Value; }
-        public void PerformAutoFillAssistedRequests() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PerformAutoFillAssistedRequests.Value, Native.Library, "performAutoFillAssistedRequests"u8));
         private static class Cache_PerformRequestsWithOptions { internal static nint Value; }
         public void PerformRequestsWithOptions(AuthenticationServices.ASAuthorizationControllerRequestOptions arg_options) =>
             ((delegate* unmanaged<nint, nint, AuthenticationServices.ASAuthorizationControllerRequestOptions, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PerformRequestsWithOptions.Value, Native.Library, "performRequestsWithOptions:"u8), arg_options);
         private static class Cache_Cancel { internal static nint Value; }
         public void Cancel() =>
             ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Cancel.Value, Native.Library, "cancel"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static ASAuthorizationController New() =>
-            ((delegate* unmanaged<nint, nint, ASAuthorizationController>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public ASAuthorizationController Init() =>
-            ((delegate* unmanaged<nint, nint, ASAuthorizationController>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_AuthorizationRequests { internal static nint Value; }
         public Foundation.NSArray AuthorizationRequests() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AuthorizationRequests.Value, Native.Library, "authorizationRequests"u8));
@@ -779,12 +709,6 @@ public static unsafe partial class AuthenticationServices
         private static class Cache_SetPresentationContextProvider { internal static nint Value; }
         public void SetPresentationContextProvider(AuthenticationServices.ASAuthorizationControllerPresentationContextProvidingProtocol arg_presentationContextProvider) =>
             ((delegate* unmanaged<nint, nint, AuthenticationServices.ASAuthorizationControllerPresentationContextProvidingProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPresentationContextProvider.Value, Native.Library, "setPresentationContextProvider:"u8), arg_presentationContextProvider);
-        private static class Cache_CustomAuthorizationMethods { internal static nint Value; }
-        public Foundation.NSArray CustomAuthorizationMethods() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CustomAuthorizationMethods.Value, Native.Library, "customAuthorizationMethods"u8));
-        private static class Cache_SetCustomAuthorizationMethods { internal static nint Value; }
-        public void SetCustomAuthorizationMethods(Foundation.NSArray arg_customAuthorizationMethods) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetCustomAuthorizationMethods.Value, Native.Library, "setCustomAuthorizationMethods:"u8), arg_customAuthorizationMethods);
     }
     public readonly partial struct ASAuthorizationControllerPresentationContextProvidingProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -824,12 +748,6 @@ public static unsafe partial class AuthenticationServices
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "ASAuthorizationSingleSignOnCredential"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public AuthenticationServices.ASAuthorizationCredentialProtocol AsASAuthorizationCredentialProtocol => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static ASAuthorizationSingleSignOnCredential New() =>
-            ((delegate* unmanaged<nint, nint, ASAuthorizationSingleSignOnCredential>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public ASAuthorizationSingleSignOnCredential Init() =>
-            ((delegate* unmanaged<nint, nint, ASAuthorizationSingleSignOnCredential>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_State { internal static nint Value; }
         public Foundation.NSString State() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_State.Value, Native.Library, "state"u8));
@@ -883,12 +801,6 @@ public static unsafe partial class AuthenticationServices
         private static class Cache_CreateRequest { internal static nint Value; }
         public AuthenticationServices.ASAuthorizationSingleSignOnRequest CreateRequest() =>
             ((delegate* unmanaged<nint, nint, AuthenticationServices.ASAuthorizationSingleSignOnRequest>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CreateRequest.Value, Native.Library, "createRequest"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static ASAuthorizationSingleSignOnProvider New() =>
-            ((delegate* unmanaged<nint, nint, ASAuthorizationSingleSignOnProvider>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public ASAuthorizationSingleSignOnProvider Init() =>
-            ((delegate* unmanaged<nint, nint, ASAuthorizationSingleSignOnProvider>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_Url { internal static nint Value; }
         public Foundation.NSURL Url() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSURL>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Url.Value, Native.Library, "url"u8));
@@ -906,6 +818,8 @@ public static unsafe partial class AuthenticationServices
         public void BeginAuthorizationWithRequest(AuthenticationServices.ASAuthorizationProviderExtensionAuthorizationRequest arg_request) =>
             ((delegate* unmanaged<nint, nint, AuthenticationServices.ASAuthorizationProviderExtensionAuthorizationRequest, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BeginAuthorizationWithRequest.Value, Native.Library, "beginAuthorizationWithRequest:"u8), arg_request);
         private static class Cache_CancelAuthorizationWithRequest { internal static nint Value; }
+        public bool CanInvoke_CancelAuthorizationWithRequest() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_CancelAuthorizationWithRequest.Value, Native.Library, "cancelAuthorizationWithRequest:"u8)));
         public void CancelAuthorizationWithRequest(AuthenticationServices.ASAuthorizationProviderExtensionAuthorizationRequest arg_request) =>
             ((delegate* unmanaged<nint, nint, AuthenticationServices.ASAuthorizationProviderExtensionAuthorizationRequest, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CancelAuthorizationWithRequest.Value, Native.Library, "cancelAuthorizationWithRequest:"u8), arg_request);
     }
@@ -1028,12 +942,6 @@ public static unsafe partial class AuthenticationServices
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "ASAuthorizationProviderExtensionLoginManager"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public ASAuthorizationProviderExtensionLoginManager Init() =>
-            ((delegate* unmanaged<nint, nint, ASAuthorizationProviderExtensionLoginManager>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static ASAuthorizationProviderExtensionLoginManager New() =>
-            ((delegate* unmanaged<nint, nint, ASAuthorizationProviderExtensionLoginManager>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_SaveUserLoginConfigurationError { internal static nint Value; }
         public bool SaveUserLoginConfigurationError(AuthenticationServices.ASAuthorizationProviderExtensionUserLoginConfiguration arg_userLoginConfiguration, Foundation.NSError* arg_error) =>
             ((delegate* unmanaged<nint, nint, AuthenticationServices.ASAuthorizationProviderExtensionUserLoginConfiguration, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SaveUserLoginConfigurationError.Value, Native.Library, "saveUserLoginConfiguration:error:"u8), arg_userLoginConfiguration, arg_error);
@@ -1126,12 +1034,6 @@ public static unsafe partial class AuthenticationServices
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "ASAuthorizationProviderExtensionUserLoginConfiguration"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public ASAuthorizationProviderExtensionUserLoginConfiguration Init() =>
-            ((delegate* unmanaged<nint, nint, ASAuthorizationProviderExtensionUserLoginConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static ASAuthorizationProviderExtensionUserLoginConfiguration New() =>
-            ((delegate* unmanaged<nint, nint, ASAuthorizationProviderExtensionUserLoginConfiguration>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_InitWithLoginUserName { internal static nint Value; }
         public ASAuthorizationProviderExtensionUserLoginConfiguration InitWithLoginUserName(Foundation.NSString arg_loginUserName) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, ASAuthorizationProviderExtensionUserLoginConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithLoginUserName.Value, Native.Library, "initWithLoginUserName:"u8), arg_loginUserName);
@@ -1161,12 +1063,6 @@ public static unsafe partial class AuthenticationServices
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "ASAuthorizationProviderExtensionLoginConfiguration"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static ASAuthorizationProviderExtensionLoginConfiguration New() =>
-            ((delegate* unmanaged<nint, nint, ASAuthorizationProviderExtensionLoginConfiguration>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public ASAuthorizationProviderExtensionLoginConfiguration Init() =>
-            ((delegate* unmanaged<nint, nint, ASAuthorizationProviderExtensionLoginConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithClientIDIssuerTokenEndpointURLJwksEndpointURLAudience { internal static nint Value; }
         public ASAuthorizationProviderExtensionLoginConfiguration InitWithClientIDIssuerTokenEndpointURLJwksEndpointURLAudience(Foundation.NSString arg_clientID, Foundation.NSString arg_issuer, Foundation.NSURL arg_tokenEndpointURL, Foundation.NSURL arg_jwksEndpointURL, Foundation.NSString arg_audience) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSString, Foundation.NSURL, Foundation.NSURL, Foundation.NSString, ASAuthorizationProviderExtensionLoginConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithClientIDIssuerTokenEndpointURLJwksEndpointURLAudience.Value, Native.Library, "initWithClientID:issuer:tokenEndpointURL:jwksEndpointURL:audience:"u8), arg_clientID, arg_issuer, arg_tokenEndpointURL, arg_jwksEndpointURL, arg_audience);
@@ -1522,9 +1418,6 @@ public static unsafe partial class AuthenticationServices
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public AuthenticationServices.ASCredentialIdentityProtocol AsASCredentialIdentityProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public ASOneTimeCodeCredentialIdentity Init() =>
-            ((delegate* unmanaged<nint, nint, ASOneTimeCodeCredentialIdentity>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithServiceIdentifierLabelRecordIdentifier { internal static nint Value; }
         public ASOneTimeCodeCredentialIdentity InitWithServiceIdentifierLabelRecordIdentifier(AuthenticationServices.ASCredentialServiceIdentifier arg_serviceIdentifier, Foundation.NSString arg_label, Foundation.NSString arg_recordIdentifier) =>
             ((delegate* unmanaged<nint, nint, AuthenticationServices.ASCredentialServiceIdentifier, Foundation.NSString, Foundation.NSString, ASOneTimeCodeCredentialIdentity>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithServiceIdentifierLabelRecordIdentifier.Value, Native.Library, "initWithServiceIdentifier:label:recordIdentifier:"u8), arg_serviceIdentifier, arg_label, arg_recordIdentifier);
@@ -1604,9 +1497,6 @@ public static unsafe partial class AuthenticationServices
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public ASPasskeyCredentialRequestParameters Init() =>
-            ((delegate* unmanaged<nint, nint, ASPasskeyCredentialRequestParameters>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_RelyingPartyIdentifier { internal static nint Value; }
         public Foundation.NSString RelyingPartyIdentifier() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RelyingPartyIdentifier.Value, Native.Library, "relyingPartyIdentifier"u8));
@@ -1632,12 +1522,6 @@ public static unsafe partial class AuthenticationServices
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public ASPasskeyAssertionCredentialExtensionInput Init() =>
-            ((delegate* unmanaged<nint, nint, ASPasskeyAssertionCredentialExtensionInput>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static ASPasskeyAssertionCredentialExtensionInput New() =>
-            ((delegate* unmanaged<nint, nint, ASPasskeyAssertionCredentialExtensionInput>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_LargeBlob { internal static nint Value; }
         public AuthenticationServices.ASAuthorizationPublicKeyCredentialLargeBlobAssertionInput LargeBlob() =>
             ((delegate* unmanaged<nint, nint, AuthenticationServices.ASAuthorizationPublicKeyCredentialLargeBlobAssertionInput>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LargeBlob.Value, Native.Library, "largeBlob"u8));
@@ -1649,12 +1533,6 @@ public static unsafe partial class AuthenticationServices
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "ASAuthorizationPublicKeyCredentialLargeBlobAssertionInput"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static ASAuthorizationPublicKeyCredentialLargeBlobAssertionInput New() =>
-            ((delegate* unmanaged<nint, nint, ASAuthorizationPublicKeyCredentialLargeBlobAssertionInput>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public ASAuthorizationPublicKeyCredentialLargeBlobAssertionInput Init() =>
-            ((delegate* unmanaged<nint, nint, ASAuthorizationPublicKeyCredentialLargeBlobAssertionInput>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithOperation { internal static nint Value; }
         public ASAuthorizationPublicKeyCredentialLargeBlobAssertionInput InitWithOperation(AuthenticationServices.ASAuthorizationPublicKeyCredentialLargeBlobAssertionOperation arg_operation) =>
             ((delegate* unmanaged<nint, nint, AuthenticationServices.ASAuthorizationPublicKeyCredentialLargeBlobAssertionOperation, ASAuthorizationPublicKeyCredentialLargeBlobAssertionInput>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithOperation.Value, Native.Library, "initWithOperation:"u8), arg_operation);
@@ -1677,12 +1555,6 @@ public static unsafe partial class AuthenticationServices
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public ASSavePasswordRequest Init() =>
-            ((delegate* unmanaged<nint, nint, ASSavePasswordRequest>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static ASSavePasswordRequest New() =>
-            ((delegate* unmanaged<nint, nint, ASSavePasswordRequest>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_InitWithServiceIdentifierCredentialSessionIDEvent { internal static nint Value; }
         public ASSavePasswordRequest InitWithServiceIdentifierCredentialSessionIDEvent(AuthenticationServices.ASCredentialServiceIdentifier arg_serviceIdentifier, AuthenticationServices.ASPasswordCredential arg_credential, Foundation.NSString arg_sessionID, AuthenticationServices.ASSavePasswordRequestEvent arg_event) =>
             ((delegate* unmanaged<nint, nint, AuthenticationServices.ASCredentialServiceIdentifier, AuthenticationServices.ASPasswordCredential, Foundation.NSString, AuthenticationServices.ASSavePasswordRequestEvent, ASSavePasswordRequest>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithServiceIdentifierCredentialSessionIDEvent.Value, Native.Library, "initWithServiceIdentifier:credential:sessionID:event:"u8), arg_serviceIdentifier, arg_credential, arg_sessionID, arg_event);
@@ -1723,12 +1595,6 @@ public static unsafe partial class AuthenticationServices
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public ASGeneratePasswordsRequest Init() =>
-            ((delegate* unmanaged<nint, nint, ASGeneratePasswordsRequest>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static ASGeneratePasswordsRequest New() =>
-            ((delegate* unmanaged<nint, nint, ASGeneratePasswordsRequest>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_InitWithServiceIdentifierPasswordFieldPasswordRulesConfirmPasswordFieldPasswordRulesPasswordRulesFromQuirks { internal static nint Value; }
         public ASGeneratePasswordsRequest InitWithServiceIdentifierPasswordFieldPasswordRulesConfirmPasswordFieldPasswordRulesPasswordRulesFromQuirks(AuthenticationServices.ASCredentialServiceIdentifier arg_serviceIdentifier, Foundation.NSString arg_passwordFieldPasswordRules, Foundation.NSString arg_confirmPasswordFieldPasswordRules, Foundation.NSString arg_passwordRulesFromQuirks) =>
             ((delegate* unmanaged<nint, nint, AuthenticationServices.ASCredentialServiceIdentifier, Foundation.NSString, Foundation.NSString, Foundation.NSString, ASGeneratePasswordsRequest>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithServiceIdentifierPasswordFieldPasswordRulesConfirmPasswordFieldPasswordRulesPasswordRulesFromQuirks.Value, Native.Library, "initWithServiceIdentifier:passwordFieldPasswordRules:confirmPasswordFieldPasswordRules:passwordRulesFromQuirks:"u8), arg_serviceIdentifier, arg_passwordFieldPasswordRules, arg_confirmPasswordFieldPasswordRules, arg_passwordRulesFromQuirks);
@@ -1794,18 +1660,6 @@ public static unsafe partial class AuthenticationServices
         private static class Cache_ReportUnusedPasswordCredentialForDomainUserName { internal static nint Value; }
         public void ReportUnusedPasswordCredentialForDomainUserName(Foundation.NSString arg_domain, Foundation.NSString arg_userName) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ReportUnusedPasswordCredentialForDomainUserName.Value, Native.Library, "reportUnusedPasswordCredentialForDomain:userName:"u8), arg_domain, arg_userName);
-        private static class Cache_PerformSavePasswordRequestWithoutUserInteractionIfPossible { internal static nint Value; }
-        public void PerformSavePasswordRequestWithoutUserInteractionIfPossible(AuthenticationServices.ASSavePasswordRequest arg_savePasswordRequest) =>
-            ((delegate* unmanaged<nint, nint, AuthenticationServices.ASSavePasswordRequest, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PerformSavePasswordRequestWithoutUserInteractionIfPossible.Value, Native.Library, "performSavePasswordRequestWithoutUserInteractionIfPossible:"u8), arg_savePasswordRequest);
-        private static class Cache_PrepareInterfaceForSavePasswordRequest { internal static nint Value; }
-        public void PrepareInterfaceForSavePasswordRequest(AuthenticationServices.ASSavePasswordRequest arg_savePasswordRequest) =>
-            ((delegate* unmanaged<nint, nint, AuthenticationServices.ASSavePasswordRequest, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PrepareInterfaceForSavePasswordRequest.Value, Native.Library, "prepareInterfaceForSavePasswordRequest:"u8), arg_savePasswordRequest);
-        private static class Cache_PerformGeneratePasswordsRequestWithoutUserInteraction { internal static nint Value; }
-        public void PerformGeneratePasswordsRequestWithoutUserInteraction(AuthenticationServices.ASGeneratePasswordsRequest arg_generatePasswordsRequest) =>
-            ((delegate* unmanaged<nint, nint, AuthenticationServices.ASGeneratePasswordsRequest, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PerformGeneratePasswordsRequestWithoutUserInteraction.Value, Native.Library, "performGeneratePasswordsRequestWithoutUserInteraction:"u8), arg_generatePasswordsRequest);
-        private static class Cache_PrepareInterfaceForGeneratePasswordsRequest { internal static nint Value; }
-        public void PrepareInterfaceForGeneratePasswordsRequest(AuthenticationServices.ASGeneratePasswordsRequest arg_generatePasswordsRequest) =>
-            ((delegate* unmanaged<nint, nint, AuthenticationServices.ASGeneratePasswordsRequest, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PrepareInterfaceForGeneratePasswordsRequest.Value, Native.Library, "prepareInterfaceForGeneratePasswordsRequest:"u8), arg_generatePasswordsRequest);
         private static class Cache_ExtensionContext { internal static nint Value; }
         public AuthenticationServices.ASCredentialProviderExtensionContext ExtensionContext() =>
             ((delegate* unmanaged<nint, nint, AuthenticationServices.ASCredentialProviderExtensionContext>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ExtensionContext.Value, Native.Library, "extensionContext"u8));
@@ -1818,9 +1672,6 @@ public static unsafe partial class AuthenticationServices
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "ASPasskeyCredentialRequest"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public AuthenticationServices.ASCredentialRequestProtocol AsASCredentialRequestProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public ASPasskeyCredentialRequest Init() =>
-            ((delegate* unmanaged<nint, nint, ASPasskeyCredentialRequest>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithCredentialIdentityClientDataHashUserVerificationPreferenceSupportedAlgorithms { internal static nint Value; }
         public ASPasskeyCredentialRequest InitWithCredentialIdentityClientDataHashUserVerificationPreferenceSupportedAlgorithms(AuthenticationServices.ASPasskeyCredentialIdentity arg_credentialIdentity, Foundation.NSData arg_clientDataHash, Foundation.NSString arg_userVerificationPreference, Foundation.NSArray arg_supportedAlgorithms) =>
             ((delegate* unmanaged<nint, nint, AuthenticationServices.ASPasskeyCredentialIdentity, Foundation.NSData, Foundation.NSString, Foundation.NSArray, ASPasskeyCredentialRequest>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCredentialIdentityClientDataHashUserVerificationPreferenceSupportedAlgorithms.Value, Native.Library, "initWithCredentialIdentity:clientDataHash:userVerificationPreference:supportedAlgorithms:"u8), arg_credentialIdentity, arg_clientDataHash, arg_userVerificationPreference, arg_supportedAlgorithms);
@@ -1865,9 +1716,6 @@ public static unsafe partial class AuthenticationServices
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public AuthenticationServices.ASCredentialIdentityProtocol AsASCredentialIdentityProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public ASPasskeyCredentialIdentity Init() =>
-            ((delegate* unmanaged<nint, nint, ASPasskeyCredentialIdentity>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithRelyingPartyIdentifierUserNameCredentialIDUserHandleRecordIdentifier { internal static nint Value; }
         public ASPasskeyCredentialIdentity InitWithRelyingPartyIdentifierUserNameCredentialIDUserHandleRecordIdentifier(Foundation.NSString arg_relyingPartyIdentifier, Foundation.NSString arg_userName, Foundation.NSData arg_credentialID, Foundation.NSData arg_userHandle, Foundation.NSString arg_recordIdentifier) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSString, Foundation.NSData, Foundation.NSData, Foundation.NSString, ASPasskeyCredentialIdentity>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithRelyingPartyIdentifierUserNameCredentialIDUserHandleRecordIdentifier.Value, Native.Library, "initWithRelyingPartyIdentifier:userName:credentialID:userHandle:recordIdentifier:"u8), arg_relyingPartyIdentifier, arg_userName, arg_credentialID, arg_userHandle, arg_recordIdentifier);
@@ -1905,12 +1753,6 @@ public static unsafe partial class AuthenticationServices
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public ASPasskeyRegistrationCredentialExtensionInput Init() =>
-            ((delegate* unmanaged<nint, nint, ASPasskeyRegistrationCredentialExtensionInput>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static ASPasskeyRegistrationCredentialExtensionInput New() =>
-            ((delegate* unmanaged<nint, nint, ASPasskeyRegistrationCredentialExtensionInput>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_LargeBlob { internal static nint Value; }
         public AuthenticationServices.ASAuthorizationPublicKeyCredentialLargeBlobRegistrationInput LargeBlob() =>
             ((delegate* unmanaged<nint, nint, AuthenticationServices.ASAuthorizationPublicKeyCredentialLargeBlobRegistrationInput>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LargeBlob.Value, Native.Library, "largeBlob"u8));
@@ -1925,12 +1767,6 @@ public static unsafe partial class AuthenticationServices
         private static class Cache_InitWithSupportRequirement { internal static nint Value; }
         public ASAuthorizationPublicKeyCredentialLargeBlobRegistrationInput InitWithSupportRequirement(AuthenticationServices.ASAuthorizationPublicKeyCredentialLargeBlobSupportRequirement arg_requirement) =>
             ((delegate* unmanaged<nint, nint, AuthenticationServices.ASAuthorizationPublicKeyCredentialLargeBlobSupportRequirement, ASAuthorizationPublicKeyCredentialLargeBlobRegistrationInput>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithSupportRequirement.Value, Native.Library, "initWithSupportRequirement:"u8), arg_requirement);
-        private static class Cache_New { internal static nint Value; }
-        public static ASAuthorizationPublicKeyCredentialLargeBlobRegistrationInput New() =>
-            ((delegate* unmanaged<nint, nint, ASAuthorizationPublicKeyCredentialLargeBlobRegistrationInput>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public ASAuthorizationPublicKeyCredentialLargeBlobRegistrationInput Init() =>
-            ((delegate* unmanaged<nint, nint, ASAuthorizationPublicKeyCredentialLargeBlobRegistrationInput>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_SupportRequirement { internal static nint Value; }
         public AuthenticationServices.ASAuthorizationPublicKeyCredentialLargeBlobSupportRequirement SupportRequirement() =>
             ((delegate* unmanaged<nint, nint, AuthenticationServices.ASAuthorizationPublicKeyCredentialLargeBlobSupportRequirement>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SupportRequirement.Value, Native.Library, "supportRequirement"u8));
@@ -1949,12 +1785,6 @@ public static unsafe partial class AuthenticationServices
         private static class Cache_InitWithCredentialID { internal static nint Value; }
         public ASAuthorizationPlatformPublicKeyCredentialDescriptor InitWithCredentialID(Foundation.NSData arg_credentialID) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSData, ASAuthorizationPlatformPublicKeyCredentialDescriptor>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCredentialID.Value, Native.Library, "initWithCredentialID:"u8), arg_credentialID);
-        private static class Cache_New { internal static nint Value; }
-        public static ASAuthorizationPlatformPublicKeyCredentialDescriptor New() =>
-            ((delegate* unmanaged<nint, nint, ASAuthorizationPlatformPublicKeyCredentialDescriptor>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public ASAuthorizationPlatformPublicKeyCredentialDescriptor Init() =>
-            ((delegate* unmanaged<nint, nint, ASAuthorizationPlatformPublicKeyCredentialDescriptor>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
     }
     public readonly partial struct ASAuthorizationPublicKeyCredentialDescriptorProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1978,9 +1808,13 @@ public static unsafe partial class AuthenticationServices
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "ASAccountAuthenticationModificationControllerDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_AccountAuthenticationModificationControllerDidSuccessfullyCompleteRequestWithUserInfo { internal static nint Value; }
+        public bool CanInvoke_AccountAuthenticationModificationControllerDidSuccessfullyCompleteRequestWithUserInfo() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_AccountAuthenticationModificationControllerDidSuccessfullyCompleteRequestWithUserInfo.Value, Native.Library, "accountAuthenticationModificationController:didSuccessfullyCompleteRequest:withUserInfo:"u8)));
         public void AccountAuthenticationModificationControllerDidSuccessfullyCompleteRequestWithUserInfo(AuthenticationServices.ASAccountAuthenticationModificationController arg_controller, AuthenticationServices.ASAccountAuthenticationModificationRequest arg_request, Foundation.NSDictionary arg_userInfo) =>
             ((delegate* unmanaged<nint, nint, AuthenticationServices.ASAccountAuthenticationModificationController, AuthenticationServices.ASAccountAuthenticationModificationRequest, Foundation.NSDictionary, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccountAuthenticationModificationControllerDidSuccessfullyCompleteRequestWithUserInfo.Value, Native.Library, "accountAuthenticationModificationController:didSuccessfullyCompleteRequest:withUserInfo:"u8), arg_controller, arg_request, arg_userInfo);
         private static class Cache_AccountAuthenticationModificationControllerDidFailRequestWithError { internal static nint Value; }
+        public bool CanInvoke_AccountAuthenticationModificationControllerDidFailRequestWithError() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_AccountAuthenticationModificationControllerDidFailRequestWithError.Value, Native.Library, "accountAuthenticationModificationController:didFailRequest:withError:"u8)));
         public void AccountAuthenticationModificationControllerDidFailRequestWithError(AuthenticationServices.ASAccountAuthenticationModificationController arg_controller, AuthenticationServices.ASAccountAuthenticationModificationRequest arg_request, Foundation.NSError arg_error) =>
             ((delegate* unmanaged<nint, nint, AuthenticationServices.ASAccountAuthenticationModificationController, AuthenticationServices.ASAccountAuthenticationModificationRequest, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccountAuthenticationModificationControllerDidFailRequestWithError.Value, Native.Library, "accountAuthenticationModificationController:didFailRequest:withError:"u8), arg_controller, arg_request, arg_error);
     }
@@ -2169,12 +2003,6 @@ public static unsafe partial class AuthenticationServices
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "ASAuthorizationPlatformPublicKeyCredentialAssertion"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public AuthenticationServices.ASAuthorizationPublicKeyCredentialAssertionProtocol AsASAuthorizationPublicKeyCredentialAssertionProtocol => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static ASAuthorizationPlatformPublicKeyCredentialAssertion New() =>
-            ((delegate* unmanaged<nint, nint, ASAuthorizationPlatformPublicKeyCredentialAssertion>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public ASAuthorizationPlatformPublicKeyCredentialAssertion Init() =>
-            ((delegate* unmanaged<nint, nint, ASAuthorizationPlatformPublicKeyCredentialAssertion>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_Attachment { internal static nint Value; }
         public AuthenticationServices.ASAuthorizationPublicKeyCredentialAttachment Attachment() =>
             ((delegate* unmanaged<nint, nint, AuthenticationServices.ASAuthorizationPublicKeyCredentialAttachment>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Attachment.Value, Native.Library, "attachment"u8));
@@ -2267,12 +2095,6 @@ public static unsafe partial class AuthenticationServices
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "ASPublicKeyCredentialClientData"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static ASPublicKeyCredentialClientData New() =>
-            ((delegate* unmanaged<nint, nint, ASPublicKeyCredentialClientData>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public ASPublicKeyCredentialClientData Init() =>
-            ((delegate* unmanaged<nint, nint, ASPublicKeyCredentialClientData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithChallengeOrigin { internal static nint Value; }
         public ASPublicKeyCredentialClientData InitWithChallengeOrigin(Foundation.NSData arg_challenge, Foundation.NSString arg_origin) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSData, Foundation.NSString, ASPublicKeyCredentialClientData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithChallengeOrigin.Value, Native.Library, "initWithChallenge:origin:"u8), arg_challenge, arg_origin);
@@ -2311,12 +2133,6 @@ public static unsafe partial class AuthenticationServices
         public AuthenticationServices.ASAuthorizationPublicKeyCredentialAssertionRequestProtocol AsASAuthorizationPublicKeyCredentialAssertionRequestProtocol => new(Handle);
         public AuthenticationServices.ASAuthorizationWebBrowserExternallyAuthenticatableRequestProtocol AsASAuthorizationWebBrowserExternallyAuthenticatableRequestProtocol => new(Handle);
         public AuthenticationServices.ASAuthorizationWebBrowserPlatformPublicKeyCredentialAssertionRequestProtocol AsASAuthorizationWebBrowserPlatformPublicKeyCredentialAssertionRequestProtocol => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static ASAuthorizationPlatformPublicKeyCredentialAssertionRequest New() =>
-            ((delegate* unmanaged<nint, nint, ASAuthorizationPlatformPublicKeyCredentialAssertionRequest>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public ASAuthorizationPlatformPublicKeyCredentialAssertionRequest Init() =>
-            ((delegate* unmanaged<nint, nint, ASAuthorizationPlatformPublicKeyCredentialAssertionRequest>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_AllowedCredentials { internal static nint Value; }
         public Foundation.NSArray AllowedCredentials() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AllowedCredentials.Value, Native.Library, "allowedCredentials"u8));
@@ -2400,12 +2216,6 @@ public static unsafe partial class AuthenticationServices
         public AuthenticationServices.ASAuthorizationRequest AsASAuthorizationRequest => new(Handle);
         public AuthenticationServices.ASAuthorizationPublicKeyCredentialRegistrationRequestProtocol AsASAuthorizationPublicKeyCredentialRegistrationRequestProtocol => new(Handle);
         public AuthenticationServices.ASAuthorizationWebBrowserPlatformPublicKeyCredentialRegistrationRequestProtocol AsASAuthorizationWebBrowserPlatformPublicKeyCredentialRegistrationRequestProtocol => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static ASAuthorizationPlatformPublicKeyCredentialRegistrationRequest New() =>
-            ((delegate* unmanaged<nint, nint, ASAuthorizationPlatformPublicKeyCredentialRegistrationRequest>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public ASAuthorizationPlatformPublicKeyCredentialRegistrationRequest Init() =>
-            ((delegate* unmanaged<nint, nint, ASAuthorizationPlatformPublicKeyCredentialRegistrationRequest>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_LargeBlob { internal static nint Value; }
         public AuthenticationServices.ASAuthorizationPublicKeyCredentialLargeBlobRegistrationInput LargeBlob() =>
             ((delegate* unmanaged<nint, nint, AuthenticationServices.ASAuthorizationPublicKeyCredentialLargeBlobRegistrationInput>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LargeBlob.Value, Native.Library, "largeBlob"u8));
@@ -2481,12 +2291,6 @@ public static unsafe partial class AuthenticationServices
         private static class Cache_CreateCredentialAssertionRequestWithChallenge { internal static nint Value; }
         public AuthenticationServices.ASAuthorizationPlatformPublicKeyCredentialAssertionRequest CreateCredentialAssertionRequestWithChallenge(Foundation.NSData arg_challenge) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSData, AuthenticationServices.ASAuthorizationPlatformPublicKeyCredentialAssertionRequest>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CreateCredentialAssertionRequestWithChallenge.Value, Native.Library, "createCredentialAssertionRequestWithChallenge:"u8), arg_challenge);
-        private static class Cache_New { internal static nint Value; }
-        public static ASAuthorizationPlatformPublicKeyCredentialProvider New() =>
-            ((delegate* unmanaged<nint, nint, ASAuthorizationPlatformPublicKeyCredentialProvider>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public ASAuthorizationPlatformPublicKeyCredentialProvider Init() =>
-            ((delegate* unmanaged<nint, nint, ASAuthorizationPlatformPublicKeyCredentialProvider>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_RelyingPartyIdentifier { internal static nint Value; }
         public Foundation.NSString RelyingPartyIdentifier() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RelyingPartyIdentifier.Value, Native.Library, "relyingPartyIdentifier"u8));
@@ -2509,12 +2313,6 @@ public static unsafe partial class AuthenticationServices
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "ASAuthorizationPlatformPublicKeyCredentialRegistration"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public AuthenticationServices.ASAuthorizationPublicKeyCredentialRegistrationProtocol AsASAuthorizationPublicKeyCredentialRegistrationProtocol => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static ASAuthorizationPlatformPublicKeyCredentialRegistration New() =>
-            ((delegate* unmanaged<nint, nint, ASAuthorizationPlatformPublicKeyCredentialRegistration>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public ASAuthorizationPlatformPublicKeyCredentialRegistration Init() =>
-            ((delegate* unmanaged<nint, nint, ASAuthorizationPlatformPublicKeyCredentialRegistration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_Attachment { internal static nint Value; }
         public AuthenticationServices.ASAuthorizationPublicKeyCredentialAttachment Attachment() =>
             ((delegate* unmanaged<nint, nint, AuthenticationServices.ASAuthorizationPublicKeyCredentialAttachment>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Attachment.Value, Native.Library, "attachment"u8));
@@ -2554,12 +2352,6 @@ public static unsafe partial class AuthenticationServices
         private static class Cache_InitWithAlgorithm { internal static nint Value; }
         public ASAuthorizationPublicKeyCredentialParameters InitWithAlgorithm(nint arg_algorithm) =>
             ((delegate* unmanaged<nint, nint, nint, ASAuthorizationPublicKeyCredentialParameters>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithAlgorithm.Value, Native.Library, "initWithAlgorithm:"u8), arg_algorithm);
-        private static class Cache_New { internal static nint Value; }
-        public static ASAuthorizationPublicKeyCredentialParameters New() =>
-            ((delegate* unmanaged<nint, nint, ASAuthorizationPublicKeyCredentialParameters>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public ASAuthorizationPublicKeyCredentialParameters Init() =>
-            ((delegate* unmanaged<nint, nint, ASAuthorizationPublicKeyCredentialParameters>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_Algorithm { internal static nint Value; }
         public nint Algorithm() =>
             ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Algorithm.Value, Native.Library, "algorithm"u8));
@@ -2572,12 +2364,6 @@ public static unsafe partial class AuthenticationServices
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "ASAuthorizationSecurityKeyPublicKeyCredentialAssertion"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public AuthenticationServices.ASAuthorizationPublicKeyCredentialAssertionProtocol AsASAuthorizationPublicKeyCredentialAssertionProtocol => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static ASAuthorizationSecurityKeyPublicKeyCredentialAssertion New() =>
-            ((delegate* unmanaged<nint, nint, ASAuthorizationSecurityKeyPublicKeyCredentialAssertion>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public ASAuthorizationSecurityKeyPublicKeyCredentialAssertion Init() =>
-            ((delegate* unmanaged<nint, nint, ASAuthorizationSecurityKeyPublicKeyCredentialAssertion>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_AppID { internal static nint Value; }
         public bool AppID() =>
             ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AppID.Value, Native.Library, "appID"u8));
@@ -2596,12 +2382,6 @@ public static unsafe partial class AuthenticationServices
         private static class Cache_InitWithCredentialIDTransports { internal static nint Value; }
         public ASAuthorizationSecurityKeyPublicKeyCredentialDescriptor InitWithCredentialIDTransports(Foundation.NSData arg_credentialID, Foundation.NSArray arg_allowedTransports) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSData, Foundation.NSArray, ASAuthorizationSecurityKeyPublicKeyCredentialDescriptor>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCredentialIDTransports.Value, Native.Library, "initWithCredentialID:transports:"u8), arg_credentialID, arg_allowedTransports);
-        private static class Cache_New { internal static nint Value; }
-        public static ASAuthorizationSecurityKeyPublicKeyCredentialDescriptor New() =>
-            ((delegate* unmanaged<nint, nint, ASAuthorizationSecurityKeyPublicKeyCredentialDescriptor>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public ASAuthorizationSecurityKeyPublicKeyCredentialDescriptor Init() =>
-            ((delegate* unmanaged<nint, nint, ASAuthorizationSecurityKeyPublicKeyCredentialDescriptor>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_Transports { internal static nint Value; }
         public Foundation.NSArray Transports() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Transports.Value, Native.Library, "transports"u8));
@@ -2667,12 +2447,6 @@ public static unsafe partial class AuthenticationServices
         public AuthenticationServices.ASAuthorizationRequest AsASAuthorizationRequest => new(Handle);
         public AuthenticationServices.ASAuthorizationPublicKeyCredentialRegistrationRequestProtocol AsASAuthorizationPublicKeyCredentialRegistrationRequestProtocol => new(Handle);
         public AuthenticationServices.ASAuthorizationWebBrowserSecurityKeyPublicKeyCredentialRegistrationRequestProtocol AsASAuthorizationWebBrowserSecurityKeyPublicKeyCredentialRegistrationRequestProtocol => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static ASAuthorizationSecurityKeyPublicKeyCredentialRegistrationRequest New() =>
-            ((delegate* unmanaged<nint, nint, ASAuthorizationSecurityKeyPublicKeyCredentialRegistrationRequest>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public ASAuthorizationSecurityKeyPublicKeyCredentialRegistrationRequest Init() =>
-            ((delegate* unmanaged<nint, nint, ASAuthorizationSecurityKeyPublicKeyCredentialRegistrationRequest>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_CredentialParameters { internal static nint Value; }
         public Foundation.NSArray CredentialParameters() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CredentialParameters.Value, Native.Library, "credentialParameters"u8));
@@ -2716,12 +2490,6 @@ public static unsafe partial class AuthenticationServices
         private static class Cache_CreateCredentialAssertionRequestWithChallenge { internal static nint Value; }
         public AuthenticationServices.ASAuthorizationSecurityKeyPublicKeyCredentialAssertionRequest CreateCredentialAssertionRequestWithChallenge(Foundation.NSData arg_challenge) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSData, AuthenticationServices.ASAuthorizationSecurityKeyPublicKeyCredentialAssertionRequest>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CreateCredentialAssertionRequestWithChallenge.Value, Native.Library, "createCredentialAssertionRequestWithChallenge:"u8), arg_challenge);
-        private static class Cache_Init { internal static nint Value; }
-        public ASAuthorizationSecurityKeyPublicKeyCredentialProvider Init() =>
-            ((delegate* unmanaged<nint, nint, ASAuthorizationSecurityKeyPublicKeyCredentialProvider>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static ASAuthorizationSecurityKeyPublicKeyCredentialProvider New() =>
-            ((delegate* unmanaged<nint, nint, ASAuthorizationSecurityKeyPublicKeyCredentialProvider>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_RelyingPartyIdentifier { internal static nint Value; }
         public Foundation.NSString RelyingPartyIdentifier() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RelyingPartyIdentifier.Value, Native.Library, "relyingPartyIdentifier"u8));
@@ -2757,12 +2525,6 @@ public static unsafe partial class AuthenticationServices
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "ASAuthorizationWebBrowserPlatformPublicKeyCredential"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static ASAuthorizationWebBrowserPlatformPublicKeyCredential New() =>
-            ((delegate* unmanaged<nint, nint, ASAuthorizationWebBrowserPlatformPublicKeyCredential>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public ASAuthorizationWebBrowserPlatformPublicKeyCredential Init() =>
-            ((delegate* unmanaged<nint, nint, ASAuthorizationWebBrowserPlatformPublicKeyCredential>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_Name { internal static nint Value; }
         public Foundation.NSString Name() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Name.Value, Native.Library, "name"u8));
@@ -2813,9 +2575,6 @@ public static unsafe partial class AuthenticationServices
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "ASOneTimeCodeCredentialRequest"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public AuthenticationServices.ASCredentialRequestProtocol AsASCredentialRequestProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public ASOneTimeCodeCredentialRequest Init() =>
-            ((delegate* unmanaged<nint, nint, ASOneTimeCodeCredentialRequest>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithCredentialIdentity { internal static nint Value; }
         public ASOneTimeCodeCredentialRequest InitWithCredentialIdentity(AuthenticationServices.ASOneTimeCodeCredentialIdentity arg_credentialIdentity) =>
             ((delegate* unmanaged<nint, nint, AuthenticationServices.ASOneTimeCodeCredentialIdentity, ASOneTimeCodeCredentialRequest>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCredentialIdentity.Value, Native.Library, "initWithCredentialIdentity:"u8), arg_credentialIdentity);
@@ -2833,33 +2592,53 @@ public static unsafe partial class AuthenticationServices
         public void BeginUserRegistrationUsingLoginManagerUserNameAuthenticationMethodOptionsCompletion(AuthenticationServices.ASAuthorizationProviderExtensionLoginManager arg_loginManager, Foundation.NSString arg_userName, AuthenticationServices.ASAuthorizationProviderExtensionAuthenticationMethod arg_authenticationMethod, AuthenticationServices.ASAuthorizationProviderExtensionRequestOptions arg_options, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, AuthenticationServices.ASAuthorizationProviderExtensionLoginManager, Foundation.NSString, AuthenticationServices.ASAuthorizationProviderExtensionAuthenticationMethod, AuthenticationServices.ASAuthorizationProviderExtensionRequestOptions, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BeginUserRegistrationUsingLoginManagerUserNameAuthenticationMethodOptionsCompletion.Value, Native.Library, "beginUserRegistrationUsingLoginManager:userName:authenticationMethod:options:completion:"u8), arg_loginManager, arg_userName, arg_authenticationMethod, arg_options, arg_completion);
         private static class Cache_RegistrationDidComplete { internal static nint Value; }
+        public bool CanInvoke_RegistrationDidComplete() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_RegistrationDidComplete.Value, Native.Library, "registrationDidComplete"u8)));
         public void RegistrationDidComplete() =>
             ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RegistrationDidComplete.Value, Native.Library, "registrationDidComplete"u8));
         private static class Cache_RegistrationDidCancel { internal static nint Value; }
+        public bool CanInvoke_RegistrationDidCancel() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_RegistrationDidCancel.Value, Native.Library, "registrationDidCancel"u8)));
         public void RegistrationDidCancel() =>
             ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RegistrationDidCancel.Value, Native.Library, "registrationDidCancel"u8));
         private static class Cache_SupportedGrantTypes { internal static nint Value; }
+        public bool CanInvoke_SupportedGrantTypes() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SupportedGrantTypes.Value, Native.Library, "supportedGrantTypes"u8)));
         public AuthenticationServices.ASAuthorizationProviderExtensionSupportedGrantTypes SupportedGrantTypes() =>
             ((delegate* unmanaged<nint, nint, AuthenticationServices.ASAuthorizationProviderExtensionSupportedGrantTypes>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SupportedGrantTypes.Value, Native.Library, "supportedGrantTypes"u8));
         private static class Cache_ProtocolVersion { internal static nint Value; }
+        public bool CanInvoke_ProtocolVersion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ProtocolVersion.Value, Native.Library, "protocolVersion"u8)));
         public AuthenticationServices.ASAuthorizationProviderExtensionPlatformSSOProtocolVersion ProtocolVersion() =>
             ((delegate* unmanaged<nint, nint, AuthenticationServices.ASAuthorizationProviderExtensionPlatformSSOProtocolVersion>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ProtocolVersion.Value, Native.Library, "protocolVersion"u8));
         private static class Cache_KeyWillRotateForKeyTypeNewKeyLoginManagerCompletion { internal static nint Value; }
+        public bool CanInvoke_KeyWillRotateForKeyTypeNewKeyLoginManagerCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_KeyWillRotateForKeyTypeNewKeyLoginManagerCompletion.Value, Native.Library, "keyWillRotateForKeyType:newKey:loginManager:completion:"u8)));
         public void KeyWillRotateForKeyTypeNewKeyLoginManagerCompletion(AuthenticationServices.ASAuthorizationProviderExtensionKeyType arg_keyType, void* arg_newKey, AuthenticationServices.ASAuthorizationProviderExtensionLoginManager arg_loginManager, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, AuthenticationServices.ASAuthorizationProviderExtensionKeyType, void*, AuthenticationServices.ASAuthorizationProviderExtensionLoginManager, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_KeyWillRotateForKeyTypeNewKeyLoginManagerCompletion.Value, Native.Library, "keyWillRotateForKeyType:newKey:loginManager:completion:"u8), arg_keyType, arg_newKey, arg_loginManager, arg_completion);
         private static class Cache_DisplayNamesForGroupsLoginManagerCompletion { internal static nint Value; }
+        public bool CanInvoke_DisplayNamesForGroupsLoginManagerCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_DisplayNamesForGroupsLoginManagerCompletion.Value, Native.Library, "displayNamesForGroups:loginManager:completion:"u8)));
         public void DisplayNamesForGroupsLoginManagerCompletion(Foundation.NSArray arg_groups, AuthenticationServices.ASAuthorizationProviderExtensionLoginManager arg_loginManager, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray, AuthenticationServices.ASAuthorizationProviderExtensionLoginManager, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DisplayNamesForGroupsLoginManagerCompletion.Value, Native.Library, "displayNamesForGroups:loginManager:completion:"u8), arg_groups, arg_loginManager, arg_completion);
         private static class Cache_ProfilePictureForUserUsingLoginManagerCompletion { internal static nint Value; }
+        public bool CanInvoke_ProfilePictureForUserUsingLoginManagerCompletion() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ProfilePictureForUserUsingLoginManagerCompletion.Value, Native.Library, "profilePictureForUserUsingLoginManager:completion:"u8)));
         public void ProfilePictureForUserUsingLoginManagerCompletion(AuthenticationServices.ASAuthorizationProviderExtensionLoginManager arg_loginManager, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, AuthenticationServices.ASAuthorizationProviderExtensionLoginManager, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ProfilePictureForUserUsingLoginManagerCompletion.Value, Native.Library, "profilePictureForUserUsingLoginManager:completion:"u8), arg_loginManager, arg_completion);
         private static class Cache_SupportedDeviceSigningAlgorithms { internal static nint Value; }
+        public bool CanInvoke_SupportedDeviceSigningAlgorithms() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SupportedDeviceSigningAlgorithms.Value, Native.Library, "supportedDeviceSigningAlgorithms"u8)));
         public Foundation.NSArray SupportedDeviceSigningAlgorithms() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SupportedDeviceSigningAlgorithms.Value, Native.Library, "supportedDeviceSigningAlgorithms"u8));
         private static class Cache_SupportedDeviceEncryptionAlgorithms { internal static nint Value; }
+        public bool CanInvoke_SupportedDeviceEncryptionAlgorithms() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SupportedDeviceEncryptionAlgorithms.Value, Native.Library, "supportedDeviceEncryptionAlgorithms"u8)));
         public Foundation.NSArray SupportedDeviceEncryptionAlgorithms() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SupportedDeviceEncryptionAlgorithms.Value, Native.Library, "supportedDeviceEncryptionAlgorithms"u8));
         private static class Cache_SupportedUserSecureEnclaveKeySigningAlgorithms { internal static nint Value; }
+        public bool CanInvoke_SupportedUserSecureEnclaveKeySigningAlgorithms() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SupportedUserSecureEnclaveKeySigningAlgorithms.Value, Native.Library, "supportedUserSecureEnclaveKeySigningAlgorithms"u8)));
         public Foundation.NSArray SupportedUserSecureEnclaveKeySigningAlgorithms() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SupportedUserSecureEnclaveKeySigningAlgorithms.Value, Native.Library, "supportedUserSecureEnclaveKeySigningAlgorithms"u8));
     }
@@ -2871,9 +2650,6 @@ public static unsafe partial class AuthenticationServices
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "ASPasswordCredentialRequest"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public AuthenticationServices.ASCredentialRequestProtocol AsASCredentialRequestProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public ASPasswordCredentialRequest Init() =>
-            ((delegate* unmanaged<nint, nint, ASPasswordCredentialRequest>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithCredentialIdentity { internal static nint Value; }
         public ASPasswordCredentialRequest InitWithCredentialIdentity(AuthenticationServices.ASPasswordCredentialIdentity arg_credentialIdentity) =>
             ((delegate* unmanaged<nint, nint, AuthenticationServices.ASPasswordCredentialIdentity, ASPasswordCredentialRequest>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCredentialIdentity.Value, Native.Library, "initWithCredentialIdentity:"u8), arg_credentialIdentity);
@@ -2897,12 +2673,6 @@ public static unsafe partial class AuthenticationServices
         private static class Cache_RequestToTurnOnCredentialProviderExtensionWithCompletionHandler { internal static nint Value; }
         public static void RequestToTurnOnCredentialProviderExtensionWithCompletionHandler(nint arg_completionHandler) =>
             ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_RequestToTurnOnCredentialProviderExtensionWithCompletionHandler.Value, Native.Library, "requestToTurnOnCredentialProviderExtensionWithCompletionHandler:"u8), arg_completionHandler);
-        private static class Cache_Init { internal static nint Value; }
-        public ASSettingsHelper Init() =>
-            ((delegate* unmanaged<nint, nint, ASSettingsHelper>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static ASSettingsHelper New() =>
-            ((delegate* unmanaged<nint, nint, ASSettingsHelper>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
     }
     public enum ASWebAuthenticationSessionErrorCode : long
     {
@@ -3103,8 +2873,6 @@ public static unsafe partial class AuthenticationServices
     public static Foundation.NSString ASCredentialIdentityStoreErrorDomain => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_ASCredentialIdentityStoreErrorDomain.Value, Native.Library, "ASCredentialIdentityStoreErrorDomain");
     private static class Cache_ASExtensionErrorDomain { internal static nint Value; }
     public static Foundation.NSString ASExtensionErrorDomain => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_ASExtensionErrorDomain.Value, Native.Library, "ASExtensionErrorDomain");
-    private static class Cache_ASExtensionLocalizedFailureReasonErrorKey { internal static nint Value; }
-    public static Foundation.NSString ASExtensionLocalizedFailureReasonErrorKey => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_ASExtensionLocalizedFailureReasonErrorKey.Value, Native.Library, "ASExtensionLocalizedFailureReasonErrorKey");
     private static class Cache_ASAuthorizationScopeFullName { internal static nint Value; }
     public static Foundation.NSString ASAuthorizationScopeFullName => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_ASAuthorizationScopeFullName.Value, Native.Library, "ASAuthorizationScopeFullName");
     private static class Cache_ASAuthorizationScopeEmail { internal static nint Value; }
@@ -3119,12 +2887,6 @@ public static unsafe partial class AuthenticationServices
     public static Foundation.NSString ASAuthorizationOperationLogout => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_ASAuthorizationOperationLogout.Value, Native.Library, "ASAuthorizationOperationLogout");
     private static class Cache_ASAuthorizationAppleIDProviderCredentialRevokedNotification { internal static nint Value; }
     public static Foundation.NSString ASAuthorizationAppleIDProviderCredentialRevokedNotification => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_ASAuthorizationAppleIDProviderCredentialRevokedNotification.Value, Native.Library, "ASAuthorizationAppleIDProviderCredentialRevokedNotification");
-    private static class Cache_ASAuthorizationCustomMethodVideoSubscriberAccount { internal static nint Value; }
-    public static Foundation.NSString ASAuthorizationCustomMethodVideoSubscriberAccount => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_ASAuthorizationCustomMethodVideoSubscriberAccount.Value, Native.Library, "ASAuthorizationCustomMethodVideoSubscriberAccount");
-    private static class Cache_ASAuthorizationCustomMethodRestorePurchase { internal static nint Value; }
-    public static Foundation.NSString ASAuthorizationCustomMethodRestorePurchase => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_ASAuthorizationCustomMethodRestorePurchase.Value, Native.Library, "ASAuthorizationCustomMethodRestorePurchase");
-    private static class Cache_ASAuthorizationCustomMethodOther { internal static nint Value; }
-    public static Foundation.NSString ASAuthorizationCustomMethodOther => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_ASAuthorizationCustomMethodOther.Value, Native.Library, "ASAuthorizationCustomMethodOther");
     private static class Cache_ASAuthorizationErrorDomain { internal static nint Value; }
     public static Foundation.NSString ASAuthorizationErrorDomain => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_ASAuthorizationErrorDomain.Value, Native.Library, "ASAuthorizationErrorDomain");
     private static class Cache_ASAuthorizationProviderAuthorizationOperationConfigurationRemoved { internal static nint Value; }
@@ -3151,12 +2913,6 @@ public static unsafe partial class AuthenticationServices
     public static Foundation.NSString ASAuthorizationPublicKeyCredentialResidentKeyPreferencePreferred => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_ASAuthorizationPublicKeyCredentialResidentKeyPreferencePreferred.Value, Native.Library, "ASAuthorizationPublicKeyCredentialResidentKeyPreferencePreferred");
     private static class Cache_ASAuthorizationPublicKeyCredentialResidentKeyPreferenceRequired { internal static nint Value; }
     public static Foundation.NSString ASAuthorizationPublicKeyCredentialResidentKeyPreferenceRequired => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_ASAuthorizationPublicKeyCredentialResidentKeyPreferenceRequired.Value, Native.Library, "ASAuthorizationPublicKeyCredentialResidentKeyPreferenceRequired");
-    private static class Cache_ASGeneratedPasswordKindStrong { internal static nint Value; }
-    public static Foundation.NSString ASGeneratedPasswordKindStrong => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_ASGeneratedPasswordKindStrong.Value, Native.Library, "ASGeneratedPasswordKindStrong");
-    private static class Cache_ASGeneratedPasswordKindAlphanumeric { internal static nint Value; }
-    public static Foundation.NSString ASGeneratedPasswordKindAlphanumeric => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_ASGeneratedPasswordKindAlphanumeric.Value, Native.Library, "ASGeneratedPasswordKindAlphanumeric");
-    private static class Cache_ASGeneratedPasswordKindPassphrase { internal static nint Value; }
-    public static Foundation.NSString ASGeneratedPasswordKindPassphrase => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_ASGeneratedPasswordKindPassphrase.Value, Native.Library, "ASGeneratedPasswordKindPassphrase");
     private static class Cache_ASAuthorizationSecurityKeyPublicKeyCredentialDescriptorTransportUSB { internal static nint Value; }
     public static Foundation.NSString ASAuthorizationSecurityKeyPublicKeyCredentialDescriptorTransportUSB => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_ASAuthorizationSecurityKeyPublicKeyCredentialDescriptorTransportUSB.Value, Native.Library, "ASAuthorizationSecurityKeyPublicKeyCredentialDescriptorTransportUSB");
     private static class Cache_ASAuthorizationSecurityKeyPublicKeyCredentialDescriptorTransportNFC { internal static nint Value; }

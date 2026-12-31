@@ -51,6 +51,8 @@ public static unsafe partial class SystemExtensions
         public void RequestDidFailWithError(SystemExtensions.OSSystemExtensionRequest arg_request, Foundation.NSError arg_error) =>
             ((delegate* unmanaged<nint, nint, SystemExtensions.OSSystemExtensionRequest, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RequestDidFailWithError.Value, Native.Library, "request:didFailWithError:"u8), arg_request, arg_error);
         private static class Cache_RequestFoundProperties { internal static nint Value; }
+        public bool CanInvoke_RequestFoundProperties() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_RequestFoundProperties.Value, Native.Library, "request:foundProperties:"u8)));
         public void RequestFoundProperties(SystemExtensions.OSSystemExtensionRequest arg_request, Foundation.NSArray arg_properties) =>
             ((delegate* unmanaged<nint, nint, SystemExtensions.OSSystemExtensionRequest, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RequestFoundProperties.Value, Native.Library, "request:foundProperties:"u8), arg_request, arg_properties);
     }
@@ -90,12 +92,6 @@ public static unsafe partial class SystemExtensions
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "OSSystemExtensionManager"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public OSSystemExtensionManager Init() =>
-            ((delegate* unmanaged<nint, nint, OSSystemExtensionManager>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public OSSystemExtensionManager New() =>
-            ((delegate* unmanaged<nint, nint, OSSystemExtensionManager>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_SubmitRequest { internal static nint Value; }
         public void SubmitRequest(SystemExtensions.OSSystemExtensionRequest arg_request) =>
             ((delegate* unmanaged<nint, nint, SystemExtensions.OSSystemExtensionRequest, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SubmitRequest.Value, Native.Library, "submitRequest:"u8), arg_request);
@@ -127,12 +123,18 @@ public static unsafe partial class SystemExtensions
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "OSSystemExtensionsWorkspaceObserver"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_SystemExtensionWillBecomeEnabled { internal static nint Value; }
+        public bool CanInvoke_SystemExtensionWillBecomeEnabled() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SystemExtensionWillBecomeEnabled.Value, Native.Library, "systemExtensionWillBecomeEnabled:"u8)));
         public void SystemExtensionWillBecomeEnabled(SystemExtensions.OSSystemExtensionInfo arg_systemExtensionInfo) =>
             ((delegate* unmanaged<nint, nint, SystemExtensions.OSSystemExtensionInfo, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SystemExtensionWillBecomeEnabled.Value, Native.Library, "systemExtensionWillBecomeEnabled:"u8), arg_systemExtensionInfo);
         private static class Cache_SystemExtensionWillBecomeDisabled { internal static nint Value; }
+        public bool CanInvoke_SystemExtensionWillBecomeDisabled() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SystemExtensionWillBecomeDisabled.Value, Native.Library, "systemExtensionWillBecomeDisabled:"u8)));
         public void SystemExtensionWillBecomeDisabled(SystemExtensions.OSSystemExtensionInfo arg_systemExtensionInfo) =>
             ((delegate* unmanaged<nint, nint, SystemExtensions.OSSystemExtensionInfo, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SystemExtensionWillBecomeDisabled.Value, Native.Library, "systemExtensionWillBecomeDisabled:"u8), arg_systemExtensionInfo);
         private static class Cache_SystemExtensionWillBecomeInactive { internal static nint Value; }
+        public bool CanInvoke_SystemExtensionWillBecomeInactive() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SystemExtensionWillBecomeInactive.Value, Native.Library, "systemExtensionWillBecomeInactive:"u8)));
         public void SystemExtensionWillBecomeInactive(SystemExtensions.OSSystemExtensionInfo arg_systemExtensionInfo) =>
             ((delegate* unmanaged<nint, nint, SystemExtensions.OSSystemExtensionInfo, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SystemExtensionWillBecomeInactive.Value, Native.Library, "systemExtensionWillBecomeInactive:"u8), arg_systemExtensionInfo);
     }
@@ -149,9 +151,6 @@ public static unsafe partial class SystemExtensions
         private static class Cache_RemoveObserver { internal static nint Value; }
         public void RemoveObserver(SystemExtensions.OSSystemExtensionsWorkspaceObserverProtocol arg_observer) =>
             ((delegate* unmanaged<nint, nint, SystemExtensions.OSSystemExtensionsWorkspaceObserverProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RemoveObserver.Value, Native.Library, "removeObserver:"u8), arg_observer);
-        private static class Cache_SystemExtensionsForApplicationWithBundleIDError { internal static nint Value; }
-        public Foundation.NSSet SystemExtensionsForApplicationWithBundleIDError(Foundation.NSString arg_bundleID, Foundation.NSError* arg_out_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSError*, Foundation.NSSet>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SystemExtensionsForApplicationWithBundleIDError.Value, Native.Library, "systemExtensionsForApplicationWithBundleID:error:"u8), arg_bundleID, arg_out_error);
         private static class Cache_SharedWorkspace { internal static nint Value; }
         public static SystemExtensions.OSSystemExtensionsWorkspace SharedWorkspace() =>
             ((delegate* unmanaged<nint, nint, SystemExtensions.OSSystemExtensionsWorkspace>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SharedWorkspace.Value, Native.Library, "sharedWorkspace"u8));

@@ -417,6 +417,8 @@ public static unsafe partial class ApplicationServices
         public bool RestoreValuesAndReturnError(Foundation.NSError* arg_error) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RestoreValuesAndReturnError.Value, Native.Library, "restoreValuesAndReturnError:"u8), arg_error);
         private static class Cache_SupportedPPDOptionKeys { internal static nint Value; }
+        public bool CanInvoke_SupportedPPDOptionKeys() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SupportedPPDOptionKeys.Value, Native.Library, "supportedPPDOptionKeys"u8)));
         public Foundation.NSArray SupportedPPDOptionKeys() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SupportedPPDOptionKeys.Value, Native.Library, "supportedPPDOptionKeys"u8));
         private static class Cache_PPDOptionKeyValueDidChangePpdChoice { internal static nint Value; }
@@ -435,12 +437,18 @@ public static unsafe partial class ApplicationServices
         public Foundation.NSDictionary SummaryInfo() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SummaryInfo.Value, Native.Library, "summaryInfo"u8));
         private static class Cache_ShouldShowHelp { internal static nint Value; }
+        public bool CanInvoke_ShouldShowHelp() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ShouldShowHelp.Value, Native.Library, "shouldShowHelp"u8)));
         public bool ShouldShowHelp() =>
             ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ShouldShowHelp.Value, Native.Library, "shouldShowHelp"u8));
         private static class Cache_ShouldPrint { internal static nint Value; }
+        public bool CanInvoke_ShouldPrint() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ShouldPrint.Value, Native.Library, "shouldPrint"u8)));
         public bool ShouldPrint() =>
             ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ShouldPrint.Value, Native.Library, "shouldPrint"u8));
         private static class Cache_PrintWindowWillClose { internal static nint Value; }
+        public bool CanInvoke_PrintWindowWillClose() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PrintWindowWillClose.Value, Native.Library, "printWindowWillClose:"u8)));
         public void PrintWindowWillClose(bool arg_userCanceled) =>
             ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PrintWindowWillClose.Value, Native.Library, "printWindowWillClose:"u8), arg_userCanceled);
     }
@@ -763,126 +771,6 @@ public static unsafe partial class ApplicationServices
         kPMPageToPaperMappingNone = unchecked((uint)1),
         kPMPageToPaperMappingScaleToFit = unchecked((uint)2),
     }
-    private static class Cache_ATSGetGeneration { internal static nint Value; }
-    public static uint ATSGetGeneration() =>
-        ((delegate* unmanaged<uint>) ObjCRuntime.Export(ref Cache_ATSGetGeneration.Value, Native.Library, "ATSGetGeneration"))();
-    private static class Cache_ATSFontActivateFromMemory { internal static nint Value; }
-    public static int ATSFontActivateFromMemory(void* arg_iData, ulong arg_iLength, uint arg_iContext, uint arg_iFormat, void* arg_iReserved, uint arg_iOptions, uint* arg_oContainer) =>
-        ((delegate* unmanaged<void*, ulong, uint, uint, void*, uint, uint*, int>) ObjCRuntime.Export(ref Cache_ATSFontActivateFromMemory.Value, Native.Library, "ATSFontActivateFromMemory"))(arg_iData, arg_iLength, arg_iContext, arg_iFormat, arg_iReserved, arg_iOptions, arg_oContainer);
-    private static class Cache_ATSFontDeactivate { internal static nint Value; }
-    public static int ATSFontDeactivate(uint arg_iContainer, void* arg_iRefCon, uint arg_iOptions) =>
-        ((delegate* unmanaged<uint, void*, uint, int>) ObjCRuntime.Export(ref Cache_ATSFontDeactivate.Value, Native.Library, "ATSFontDeactivate"))(arg_iContainer, arg_iRefCon, arg_iOptions);
-    private static class Cache_ATSFontGetContainer { internal static nint Value; }
-    public static int ATSFontGetContainer(uint arg_iFont, uint arg_iOptions, uint* arg_oContainer) =>
-        ((delegate* unmanaged<uint, uint, uint*, int>) ObjCRuntime.Export(ref Cache_ATSFontGetContainer.Value, Native.Library, "ATSFontGetContainer"))(arg_iFont, arg_iOptions, arg_oContainer);
-    private static class Cache_ATSFontSetEnabled { internal static nint Value; }
-    public static int ATSFontSetEnabled(uint arg_iFont, uint arg_iOptions, byte arg_iEnabled) =>
-        ((delegate* unmanaged<uint, uint, byte, int>) ObjCRuntime.Export(ref Cache_ATSFontSetEnabled.Value, Native.Library, "ATSFontSetEnabled"))(arg_iFont, arg_iOptions, arg_iEnabled);
-    private static class Cache_ATSFontIsEnabled { internal static nint Value; }
-    public static byte ATSFontIsEnabled(uint arg_iFont) =>
-        ((delegate* unmanaged<uint, byte>) ObjCRuntime.Export(ref Cache_ATSFontIsEnabled.Value, Native.Library, "ATSFontIsEnabled"))(arg_iFont);
-    private static class Cache_ATSFontFamilyApplyFunction { internal static nint Value; }
-    public static int ATSFontFamilyApplyFunction(void* arg_iFunction, void* arg_iRefCon) =>
-        ((delegate* unmanaged<void*, void*, int>) ObjCRuntime.Export(ref Cache_ATSFontFamilyApplyFunction.Value, Native.Library, "ATSFontFamilyApplyFunction"))(arg_iFunction, arg_iRefCon);
-    private static class Cache_ATSFontFamilyIteratorCreate { internal static nint Value; }
-    public static int ATSFontFamilyIteratorCreate(uint arg_iContext, void* arg_iFilter, void* arg_iRefCon, uint arg_iOptions, void** arg_ioIterator) =>
-        ((delegate* unmanaged<uint, void*, void*, uint, void**, int>) ObjCRuntime.Export(ref Cache_ATSFontFamilyIteratorCreate.Value, Native.Library, "ATSFontFamilyIteratorCreate"))(arg_iContext, arg_iFilter, arg_iRefCon, arg_iOptions, arg_ioIterator);
-    private static class Cache_ATSFontFamilyIteratorRelease { internal static nint Value; }
-    public static int ATSFontFamilyIteratorRelease(void** arg_ioIterator) =>
-        ((delegate* unmanaged<void**, int>) ObjCRuntime.Export(ref Cache_ATSFontFamilyIteratorRelease.Value, Native.Library, "ATSFontFamilyIteratorRelease"))(arg_ioIterator);
-    private static class Cache_ATSFontFamilyIteratorReset { internal static nint Value; }
-    public static int ATSFontFamilyIteratorReset(uint arg_iContext, void* arg_iFilter, void* arg_iRefCon, uint arg_iOptions, void** arg_ioIterator) =>
-        ((delegate* unmanaged<uint, void*, void*, uint, void**, int>) ObjCRuntime.Export(ref Cache_ATSFontFamilyIteratorReset.Value, Native.Library, "ATSFontFamilyIteratorReset"))(arg_iContext, arg_iFilter, arg_iRefCon, arg_iOptions, arg_ioIterator);
-    private static class Cache_ATSFontFamilyIteratorNext { internal static nint Value; }
-    public static int ATSFontFamilyIteratorNext(void* arg_iIterator, uint* arg_oFamily) =>
-        ((delegate* unmanaged<void*, uint*, int>) ObjCRuntime.Export(ref Cache_ATSFontFamilyIteratorNext.Value, Native.Library, "ATSFontFamilyIteratorNext"))(arg_iIterator, arg_oFamily);
-    private static class Cache_ATSFontFamilyFindFromName { internal static nint Value; }
-    public static uint ATSFontFamilyFindFromName(void* arg_iName, uint arg_iOptions) =>
-        ((delegate* unmanaged<void*, uint, uint>) ObjCRuntime.Export(ref Cache_ATSFontFamilyFindFromName.Value, Native.Library, "ATSFontFamilyFindFromName"))(arg_iName, arg_iOptions);
-    private static class Cache_ATSFontFamilyGetGeneration { internal static nint Value; }
-    public static uint ATSFontFamilyGetGeneration(uint arg_iFamily) =>
-        ((delegate* unmanaged<uint, uint>) ObjCRuntime.Export(ref Cache_ATSFontFamilyGetGeneration.Value, Native.Library, "ATSFontFamilyGetGeneration"))(arg_iFamily);
-    private static class Cache_ATSFontFamilyGetName { internal static nint Value; }
-    public static int ATSFontFamilyGetName(uint arg_iFamily, uint arg_iOptions, void** arg_oName) =>
-        ((delegate* unmanaged<uint, uint, void**, int>) ObjCRuntime.Export(ref Cache_ATSFontFamilyGetName.Value, Native.Library, "ATSFontFamilyGetName"))(arg_iFamily, arg_iOptions, arg_oName);
-    private static class Cache_ATSFontApplyFunction { internal static nint Value; }
-    public static int ATSFontApplyFunction(void* arg_iFunction, void* arg_iRefCon) =>
-        ((delegate* unmanaged<void*, void*, int>) ObjCRuntime.Export(ref Cache_ATSFontApplyFunction.Value, Native.Library, "ATSFontApplyFunction"))(arg_iFunction, arg_iRefCon);
-    private static class Cache_ATSFontIteratorCreate { internal static nint Value; }
-    public static int ATSFontIteratorCreate(uint arg_iContext, void* arg_iFilter, void* arg_iRefCon, uint arg_iOptions, void** arg_ioIterator) =>
-        ((delegate* unmanaged<uint, void*, void*, uint, void**, int>) ObjCRuntime.Export(ref Cache_ATSFontIteratorCreate.Value, Native.Library, "ATSFontIteratorCreate"))(arg_iContext, arg_iFilter, arg_iRefCon, arg_iOptions, arg_ioIterator);
-    private static class Cache_ATSFontIteratorRelease { internal static nint Value; }
-    public static int ATSFontIteratorRelease(void** arg_ioIterator) =>
-        ((delegate* unmanaged<void**, int>) ObjCRuntime.Export(ref Cache_ATSFontIteratorRelease.Value, Native.Library, "ATSFontIteratorRelease"))(arg_ioIterator);
-    private static class Cache_ATSFontIteratorReset { internal static nint Value; }
-    public static int ATSFontIteratorReset(uint arg_iContext, void* arg_iFilter, void* arg_iRefCon, uint arg_iOptions, void** arg_ioIterator) =>
-        ((delegate* unmanaged<uint, void*, void*, uint, void**, int>) ObjCRuntime.Export(ref Cache_ATSFontIteratorReset.Value, Native.Library, "ATSFontIteratorReset"))(arg_iContext, arg_iFilter, arg_iRefCon, arg_iOptions, arg_ioIterator);
-    private static class Cache_ATSFontIteratorNext { internal static nint Value; }
-    public static int ATSFontIteratorNext(void* arg_iIterator, uint* arg_oFont) =>
-        ((delegate* unmanaged<void*, uint*, int>) ObjCRuntime.Export(ref Cache_ATSFontIteratorNext.Value, Native.Library, "ATSFontIteratorNext"))(arg_iIterator, arg_oFont);
-    private static class Cache_ATSFontFindFromName { internal static nint Value; }
-    public static uint ATSFontFindFromName(void* arg_iName, uint arg_iOptions) =>
-        ((delegate* unmanaged<void*, uint, uint>) ObjCRuntime.Export(ref Cache_ATSFontFindFromName.Value, Native.Library, "ATSFontFindFromName"))(arg_iName, arg_iOptions);
-    private static class Cache_ATSFontFindFromPostScriptName { internal static nint Value; }
-    public static uint ATSFontFindFromPostScriptName(void* arg_iName, uint arg_iOptions) =>
-        ((delegate* unmanaged<void*, uint, uint>) ObjCRuntime.Export(ref Cache_ATSFontFindFromPostScriptName.Value, Native.Library, "ATSFontFindFromPostScriptName"))(arg_iName, arg_iOptions);
-    private static class Cache_ATSFontFindFromContainer { internal static nint Value; }
-    public static int ATSFontFindFromContainer(uint arg_iContainer, uint arg_iOptions, ulong arg_iCount, uint* arg_ioArray, ulong* arg_oCount) =>
-        ((delegate* unmanaged<uint, uint, ulong, uint*, ulong*, int>) ObjCRuntime.Export(ref Cache_ATSFontFindFromContainer.Value, Native.Library, "ATSFontFindFromContainer"))(arg_iContainer, arg_iOptions, arg_iCount, arg_ioArray, arg_oCount);
-    private static class Cache_ATSFontGetGeneration { internal static nint Value; }
-    public static uint ATSFontGetGeneration(uint arg_iFont) =>
-        ((delegate* unmanaged<uint, uint>) ObjCRuntime.Export(ref Cache_ATSFontGetGeneration.Value, Native.Library, "ATSFontGetGeneration"))(arg_iFont);
-    private static class Cache_ATSFontGetName { internal static nint Value; }
-    public static int ATSFontGetName(uint arg_iFont, uint arg_iOptions, void** arg_oName) =>
-        ((delegate* unmanaged<uint, uint, void**, int>) ObjCRuntime.Export(ref Cache_ATSFontGetName.Value, Native.Library, "ATSFontGetName"))(arg_iFont, arg_iOptions, arg_oName);
-    private static class Cache_ATSFontGetPostScriptName { internal static nint Value; }
-    public static int ATSFontGetPostScriptName(uint arg_iFont, uint arg_iOptions, void** arg_oName) =>
-        ((delegate* unmanaged<uint, uint, void**, int>) ObjCRuntime.Export(ref Cache_ATSFontGetPostScriptName.Value, Native.Library, "ATSFontGetPostScriptName"))(arg_iFont, arg_iOptions, arg_oName);
-    private static class Cache_ATSFontGetTableDirectory { internal static nint Value; }
-    public static int ATSFontGetTableDirectory(uint arg_iFont, ulong arg_iBufferSize, void* arg_ioBuffer, ulong* arg_oSize) =>
-        ((delegate* unmanaged<uint, ulong, void*, ulong*, int>) ObjCRuntime.Export(ref Cache_ATSFontGetTableDirectory.Value, Native.Library, "ATSFontGetTableDirectory"))(arg_iFont, arg_iBufferSize, arg_ioBuffer, arg_oSize);
-    private static class Cache_ATSFontGetTable { internal static nint Value; }
-    public static int ATSFontGetTable(uint arg_iFont, uint arg_iTag, ulong arg_iOffset, ulong arg_iBufferSize, void* arg_ioBuffer, ulong* arg_oSize) =>
-        ((delegate* unmanaged<uint, uint, ulong, ulong, void*, ulong*, int>) ObjCRuntime.Export(ref Cache_ATSFontGetTable.Value, Native.Library, "ATSFontGetTable"))(arg_iFont, arg_iTag, arg_iOffset, arg_iBufferSize, arg_ioBuffer, arg_oSize);
-    private static class Cache_ATSFontGetHorizontalMetrics { internal static nint Value; }
-    public static int ATSFontGetHorizontalMetrics(uint arg_iFont, uint arg_iOptions, ApplicationServices.ATSFontMetrics* arg_oMetrics) =>
-        ((delegate* unmanaged<uint, uint, ApplicationServices.ATSFontMetrics*, int>) ObjCRuntime.Export(ref Cache_ATSFontGetHorizontalMetrics.Value, Native.Library, "ATSFontGetHorizontalMetrics"))(arg_iFont, arg_iOptions, arg_oMetrics);
-    private static class Cache_ATSFontGetVerticalMetrics { internal static nint Value; }
-    public static int ATSFontGetVerticalMetrics(uint arg_iFont, uint arg_iOptions, ApplicationServices.ATSFontMetrics* arg_oMetrics) =>
-        ((delegate* unmanaged<uint, uint, ApplicationServices.ATSFontMetrics*, int>) ObjCRuntime.Export(ref Cache_ATSFontGetVerticalMetrics.Value, Native.Library, "ATSFontGetVerticalMetrics"))(arg_iFont, arg_iOptions, arg_oMetrics);
-    private static class Cache_ATSFontFamilyFindFromQuickDrawName { internal static nint Value; }
-    public static uint ATSFontFamilyFindFromQuickDrawName(byte* arg_iName) =>
-        ((delegate* unmanaged<byte*, uint>) ObjCRuntime.Export(ref Cache_ATSFontFamilyFindFromQuickDrawName.Value, Native.Library, "ATSFontFamilyFindFromQuickDrawName"))(arg_iName);
-    private static class Cache_ATSFontFamilyGetQuickDrawName { internal static nint Value; }
-    public static int ATSFontFamilyGetQuickDrawName(uint arg_iFamily, byte* arg_oName) =>
-        ((delegate* unmanaged<uint, byte*, int>) ObjCRuntime.Export(ref Cache_ATSFontFamilyGetQuickDrawName.Value, Native.Library, "ATSFontFamilyGetQuickDrawName"))(arg_iFamily, arg_oName);
-    private static class Cache_ATSFontGetFontFamilyResource { internal static nint Value; }
-    public static int ATSFontGetFontFamilyResource(uint arg_iFont, ulong arg_iBufferSize, void* arg_ioBuffer, ulong* arg_oSize) =>
-        ((delegate* unmanaged<uint, ulong, void*, ulong*, int>) ObjCRuntime.Export(ref Cache_ATSFontGetFontFamilyResource.Value, Native.Library, "ATSFontGetFontFamilyResource"))(arg_iFont, arg_iBufferSize, arg_ioBuffer, arg_oSize);
-    private static class Cache_ATSFontNotify { internal static nint Value; }
-    public static int ATSFontNotify(ApplicationServices.ATSFontNotifyAction arg_action, void* arg_info) =>
-        ((delegate* unmanaged<ApplicationServices.ATSFontNotifyAction, void*, int>) ObjCRuntime.Export(ref Cache_ATSFontNotify.Value, Native.Library, "ATSFontNotify"))(arg_action, arg_info);
-    private static class Cache_ATSFontNotificationSubscribe { internal static nint Value; }
-    public static int ATSFontNotificationSubscribe(void* arg_callback, ApplicationServices.ATSFontNotifyOption arg_options, void* arg_iRefcon, void** arg_oNotificationRef) =>
-        ((delegate* unmanaged<void*, ApplicationServices.ATSFontNotifyOption, void*, void**, int>) ObjCRuntime.Export(ref Cache_ATSFontNotificationSubscribe.Value, Native.Library, "ATSFontNotificationSubscribe"))(arg_callback, arg_options, arg_iRefcon, arg_oNotificationRef);
-    private static class Cache_ATSFontNotificationUnsubscribe { internal static nint Value; }
-    public static int ATSFontNotificationUnsubscribe(void* arg_notificationRef) =>
-        ((delegate* unmanaged<void*, int>) ObjCRuntime.Export(ref Cache_ATSFontNotificationUnsubscribe.Value, Native.Library, "ATSFontNotificationUnsubscribe"))(arg_notificationRef);
-    private static class Cache_ATSCreateFontQueryRunLoopSource { internal static nint Value; }
-    public static void* ATSCreateFontQueryRunLoopSource(long arg_queryOrder, long arg_sourceOrder, void* arg_callout, ApplicationServices.ATSFontQuerySourceContext* arg_context) =>
-        ((delegate* unmanaged<long, long, void*, ApplicationServices.ATSFontQuerySourceContext*, void*>) ObjCRuntime.Export(ref Cache_ATSCreateFontQueryRunLoopSource.Value, Native.Library, "ATSCreateFontQueryRunLoopSource"))(arg_queryOrder, arg_sourceOrder, arg_callout, arg_context);
-    private static class Cache_ATSFontSetGlobalAutoActivationSetting { internal static nint Value; }
-    public static int ATSFontSetGlobalAutoActivationSetting(uint arg_iSetting) =>
-        ((delegate* unmanaged<uint, int>) ObjCRuntime.Export(ref Cache_ATSFontSetGlobalAutoActivationSetting.Value, Native.Library, "ATSFontSetGlobalAutoActivationSetting"))(arg_iSetting);
-    private static class Cache_ATSFontGetGlobalAutoActivationSetting { internal static nint Value; }
-    public static uint ATSFontGetGlobalAutoActivationSetting() =>
-        ((delegate* unmanaged<uint>) ObjCRuntime.Export(ref Cache_ATSFontGetGlobalAutoActivationSetting.Value, Native.Library, "ATSFontGetGlobalAutoActivationSetting"))();
-    private static class Cache_ATSFontSetAutoActivationSettingForApplication { internal static nint Value; }
-    public static int ATSFontSetAutoActivationSettingForApplication(uint arg_iSetting, void* arg_iApplicationFileURL) =>
-        ((delegate* unmanaged<uint, void*, int>) ObjCRuntime.Export(ref Cache_ATSFontSetAutoActivationSettingForApplication.Value, Native.Library, "ATSFontSetAutoActivationSettingForApplication"))(arg_iSetting, arg_iApplicationFileURL);
-    private static class Cache_ATSFontGetAutoActivationSettingForApplication { internal static nint Value; }
-    public static uint ATSFontGetAutoActivationSettingForApplication(void* arg_iApplicationFileURL) =>
-        ((delegate* unmanaged<void*, uint>) ObjCRuntime.Export(ref Cache_ATSFontGetAutoActivationSettingForApplication.Value, Native.Library, "ATSFontGetAutoActivationSettingForApplication"))(arg_iApplicationFileURL);
     private static class Cache_HIShapeGetTypeID { internal static nint Value; }
     public static ulong HIShapeGetTypeID() =>
         ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_HIShapeGetTypeID.Value, Native.Library, "HIShapeGetTypeID"))();

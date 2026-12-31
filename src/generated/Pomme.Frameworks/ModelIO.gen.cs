@@ -976,9 +976,13 @@ public static unsafe partial class ModelIO
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MDLLightProbeIrradianceDataSource"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_SphericalHarmonicsLevel { internal static nint Value; }
+        public bool CanInvoke_SphericalHarmonicsLevel() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SphericalHarmonicsLevel.Value, Native.Library, "sphericalHarmonicsLevel"u8)));
         public nuint SphericalHarmonicsLevel() =>
             ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SphericalHarmonicsLevel.Value, Native.Library, "sphericalHarmonicsLevel"u8));
         private static class Cache_SetSphericalHarmonicsLevel { internal static nint Value; }
+        public bool CanInvoke_SetSphericalHarmonicsLevel() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SetSphericalHarmonicsLevel.Value, Native.Library, "setSphericalHarmonicsLevel:"u8)));
         public void SetSphericalHarmonicsLevel(nuint arg_sphericalHarmonicsLevel) =>
             ((delegate* unmanaged<nint, nint, nuint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetSphericalHarmonicsLevel.Value, Native.Library, "setSphericalHarmonicsLevel:"u8), arg_sphericalHarmonicsLevel);
     }
@@ -1429,9 +1433,6 @@ public static unsafe partial class ModelIO
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public ModelIO.MDLNamedProtocol AsMDLNamedProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public MDLMaterialProperty Init() =>
-            ((delegate* unmanaged<nint, nint, MDLMaterialProperty>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithNameSemantic { internal static nint Value; }
         public MDLMaterialProperty InitWithNameSemantic(Foundation.NSString arg_name, ModelIO.MDLMaterialSemantic arg_semantic) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, ModelIO.MDLMaterialSemantic, MDLMaterialProperty>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithNameSemantic.Value, Native.Library, "initWithName:semantic:"u8), arg_name, arg_semantic);
@@ -1516,9 +1517,6 @@ public static unsafe partial class ModelIO
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MDLMaterialPropertyConnection"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public ModelIO.MDLNamedProtocol AsMDLNamedProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public MDLMaterialPropertyConnection Init() =>
-            ((delegate* unmanaged<nint, nint, MDLMaterialPropertyConnection>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithOutputInput { internal static nint Value; }
         public MDLMaterialPropertyConnection InitWithOutputInput(ModelIO.MDLMaterialProperty arg_output, ModelIO.MDLMaterialProperty arg_input) =>
             ((delegate* unmanaged<nint, nint, ModelIO.MDLMaterialProperty, ModelIO.MDLMaterialProperty, MDLMaterialPropertyConnection>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithOutputInput.Value, Native.Library, "initWithOutput:input:"u8), arg_output, arg_input);
@@ -1537,9 +1535,6 @@ public static unsafe partial class ModelIO
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MDLMaterialPropertyNode"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public ModelIO.MDLNamedProtocol AsMDLNamedProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public MDLMaterialPropertyNode Init() =>
-            ((delegate* unmanaged<nint, nint, MDLMaterialPropertyNode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithInputsOutputsEvaluationFunction { internal static nint Value; }
         public MDLMaterialPropertyNode InitWithInputsOutputsEvaluationFunction(Foundation.NSArray arg_inputs, Foundation.NSArray arg_outputs, nint arg_function) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray, Foundation.NSArray, nint, MDLMaterialPropertyNode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithInputsOutputsEvaluationFunction.Value, Native.Library, "initWithInputs:outputs:evaluationFunction:"u8), arg_inputs, arg_outputs, arg_function);
@@ -1563,9 +1558,6 @@ public static unsafe partial class ModelIO
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MDLMaterialPropertyGraph"u8);
         public ModelIO.MDLMaterialPropertyNode AsMDLMaterialPropertyNode => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public MDLMaterialPropertyGraph Init() =>
-            ((delegate* unmanaged<nint, nint, MDLMaterialPropertyGraph>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithNodesConnections { internal static nint Value; }
         public MDLMaterialPropertyGraph InitWithNodesConnections(Foundation.NSArray arg_nodes, Foundation.NSArray arg_connections) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray, Foundation.NSArray, MDLMaterialPropertyGraph>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithNodesConnections.Value, Native.Library, "initWithNodes:connections:"u8), arg_nodes, arg_connections);

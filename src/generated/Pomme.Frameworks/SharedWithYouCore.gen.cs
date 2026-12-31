@@ -70,12 +70,6 @@ public static unsafe partial class SharedWithYouCore
         private static class Cache_FulfillUsingURLCollaborationIdentifier { internal static nint Value; }
         public void FulfillUsingURLCollaborationIdentifier(Foundation.NSURL arg_url, Foundation.NSString arg_collaborationIdentifier) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSURL, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FulfillUsingURLCollaborationIdentifier.Value, Native.Library, "fulfillUsingURL:collaborationIdentifier:"u8), arg_url, arg_collaborationIdentifier);
-        private static class Cache_Init { internal static nint Value; }
-        public SWStartCollaborationAction Init() =>
-            ((delegate* unmanaged<nint, nint, SWStartCollaborationAction>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static SWStartCollaborationAction New() =>
-            ((delegate* unmanaged<nint, nint, SWStartCollaborationAction>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_CollaborationMetadata { internal static nint Value; }
         public SharedWithYouCore.SWCollaborationMetadata CollaborationMetadata() =>
             ((delegate* unmanaged<nint, nint, SharedWithYouCore.SWCollaborationMetadata>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CollaborationMetadata.Value, Native.Library, "collaborationMetadata"u8));
@@ -96,12 +90,6 @@ public static unsafe partial class SharedWithYouCore
         private static class Cache_InitWithCollaborationIdentifier { internal static nint Value; }
         public SWCollaborationMetadata InitWithCollaborationIdentifier(Foundation.NSString arg_collaborationIdentifier) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, SWCollaborationMetadata>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCollaborationIdentifier.Value, Native.Library, "initWithCollaborationIdentifier:"u8), arg_collaborationIdentifier);
-        private static class Cache_Init { internal static nint Value; }
-        public SWCollaborationMetadata Init() =>
-            ((delegate* unmanaged<nint, nint, SWCollaborationMetadata>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static SWCollaborationMetadata New() =>
-            ((delegate* unmanaged<nint, nint, SWCollaborationMetadata>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_CollaborationIdentifier { internal static nint Value; }
         public Foundation.NSString CollaborationIdentifier() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CollaborationIdentifier.Value, Native.Library, "collaborationIdentifier"u8));
@@ -160,9 +148,6 @@ public static unsafe partial class SharedWithYouCore
         private static class Cache_ShareOptionsWithOptionsGroups { internal static nint Value; }
         public static SharedWithYouCore.SWCollaborationShareOptions ShareOptionsWithOptionsGroups(Foundation.NSArray arg_optionsGroups) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray, SharedWithYouCore.SWCollaborationShareOptions>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ShareOptionsWithOptionsGroups.Value, Native.Library, "shareOptionsWithOptionsGroups:"u8), arg_optionsGroups);
-        private static class Cache_Init { internal static nint Value; }
-        public SWCollaborationShareOptions Init() =>
-            ((delegate* unmanaged<nint, nint, SWCollaborationShareOptions>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithCoder { internal static nint Value; }
         public SWCollaborationShareOptions InitWithCoder(Foundation.NSCoder arg_coder) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSCoder, SWCollaborationShareOptions>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCoder.Value, Native.Library, "initWithCoder:"u8), arg_coder);
@@ -194,12 +179,6 @@ public static unsafe partial class SharedWithYouCore
         private static class Cache_OptionsGroupWithIdentifierOptions { internal static nint Value; }
         public static SharedWithYouCore.SWCollaborationOptionsGroup OptionsGroupWithIdentifierOptions(Foundation.NSString arg_identifier, Foundation.NSArray arg_options) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSArray, SharedWithYouCore.SWCollaborationOptionsGroup>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_OptionsGroupWithIdentifierOptions.Value, Native.Library, "optionsGroupWithIdentifier:options:"u8), arg_identifier, arg_options);
-        private static class Cache_Init { internal static nint Value; }
-        public SWCollaborationOptionsGroup Init() =>
-            ((delegate* unmanaged<nint, nint, SWCollaborationOptionsGroup>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static SWCollaborationOptionsGroup New() =>
-            ((delegate* unmanaged<nint, nint, SWCollaborationOptionsGroup>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_Title { internal static nint Value; }
         public Foundation.NSString Title() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Title.Value, Native.Library, "title"u8));
@@ -234,12 +213,6 @@ public static unsafe partial class SharedWithYouCore
         private static class Cache_InitWithTitleIdentifier { internal static nint Value; }
         public SWCollaborationOption InitWithTitleIdentifier(Foundation.NSString arg_title, Foundation.NSString arg_identifier) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSString, SWCollaborationOption>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithTitleIdentifier.Value, Native.Library, "initWithTitle:identifier:"u8), arg_title, arg_identifier);
-        private static class Cache_Init { internal static nint Value; }
-        public SWCollaborationOption Init() =>
-            ((delegate* unmanaged<nint, nint, SWCollaborationOption>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static SWCollaborationOption New() =>
-            ((delegate* unmanaged<nint, nint, SWCollaborationOption>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_OptionWithTitleIdentifier { internal static nint Value; }
         public static SharedWithYouCore.SWCollaborationOption OptionWithTitleIdentifier(Foundation.NSString arg_title, Foundation.NSString arg_identifier) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSString, SharedWithYouCore.SWCollaborationOption>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_OptionWithTitleIdentifier.Value, Native.Library, "optionWithTitle:identifier:"u8), arg_title, arg_identifier);
@@ -280,12 +253,6 @@ public static unsafe partial class SharedWithYouCore
         public SharedWithYouCore.SWAction AsSWAction => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public SWUpdateCollaborationParticipantsAction Init() =>
-            ((delegate* unmanaged<nint, nint, SWUpdateCollaborationParticipantsAction>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static SWUpdateCollaborationParticipantsAction New() =>
-            ((delegate* unmanaged<nint, nint, SWUpdateCollaborationParticipantsAction>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_CollaborationMetadata { internal static nint Value; }
         public SharedWithYouCore.SWCollaborationMetadata CollaborationMetadata() =>
             ((delegate* unmanaged<nint, nint, SharedWithYouCore.SWCollaborationMetadata>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CollaborationMetadata.Value, Native.Library, "collaborationMetadata"u8));
@@ -305,12 +272,6 @@ public static unsafe partial class SharedWithYouCore
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public SWPersonIdentity Init() =>
-            ((delegate* unmanaged<nint, nint, SWPersonIdentity>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static SWPersonIdentity New() =>
-            ((delegate* unmanaged<nint, nint, SWPersonIdentity>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_InitWithRootHash { internal static nint Value; }
         public SWPersonIdentity InitWithRootHash(Foundation.NSData arg_rootHash) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSData, SWPersonIdentity>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithRootHash.Value, Native.Library, "initWithRootHash:"u8), arg_rootHash);
@@ -343,12 +304,6 @@ public static unsafe partial class SharedWithYouCore
         private static class Cache_InitWithHandleIdentityDisplayNameThumbnailImageData { internal static nint Value; }
         public SWPerson InitWithHandleIdentityDisplayNameThumbnailImageData(Foundation.NSString arg_handle, SharedWithYouCore.SWPersonIdentity arg_identity, Foundation.NSString arg_displayName, Foundation.NSData arg_thumbnailImageData) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, SharedWithYouCore.SWPersonIdentity, Foundation.NSString, Foundation.NSData, SWPerson>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithHandleIdentityDisplayNameThumbnailImageData.Value, Native.Library, "initWithHandle:identity:displayName:thumbnailImageData:"u8), arg_handle, arg_identity, arg_displayName, arg_thumbnailImageData);
-        private static class Cache_Init { internal static nint Value; }
-        public SWPerson Init() =>
-            ((delegate* unmanaged<nint, nint, SWPerson>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static SWPerson New() =>
-            ((delegate* unmanaged<nint, nint, SWPerson>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
     }
     public readonly partial struct SWPersonIdentityProof(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -359,12 +314,6 @@ public static unsafe partial class SharedWithYouCore
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public SWPersonIdentityProof Init() =>
-            ((delegate* unmanaged<nint, nint, SWPersonIdentityProof>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static SWPersonIdentityProof New() =>
-            ((delegate* unmanaged<nint, nint, SWPersonIdentityProof>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_InclusionHashes { internal static nint Value; }
         public Foundation.NSArray InclusionHashes() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InclusionHashes.Value, Native.Library, "inclusionHashes"u8));

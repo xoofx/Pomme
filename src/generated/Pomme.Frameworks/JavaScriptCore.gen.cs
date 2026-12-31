@@ -288,20 +288,20 @@ public static unsafe partial class JavaScriptCore
         public CoreFoundation.CGSize ToSize() =>
             ((delegate* unmanaged<nint, nint, CoreFoundation.CGSize>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ToSize.Value, Native.Library, "toSize"u8));
         private static class Cache_ValueForProperty { internal static nint Value; }
-        public JavaScriptCore.JSValue ValueForProperty(ObjCRuntime.ObjCObject* arg_property) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject*, JavaScriptCore.JSValue>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ValueForProperty.Value, Native.Library, "valueForProperty:"u8), arg_property);
+        public JavaScriptCore.JSValue ValueForProperty(ObjCRuntime.ObjCObject arg_property) =>
+            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, JavaScriptCore.JSValue>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ValueForProperty.Value, Native.Library, "valueForProperty:"u8), arg_property);
         private static class Cache_SetValueForProperty { internal static nint Value; }
-        public void SetValueForProperty(ObjCRuntime.ObjCObject arg_value, ObjCRuntime.ObjCObject* arg_property) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, ObjCRuntime.ObjCObject*, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetValueForProperty.Value, Native.Library, "setValue:forProperty:"u8), arg_value, arg_property);
+        public void SetValueForProperty(ObjCRuntime.ObjCObject arg_value, ObjCRuntime.ObjCObject arg_property) =>
+            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetValueForProperty.Value, Native.Library, "setValue:forProperty:"u8), arg_value, arg_property);
         private static class Cache_DeleteProperty { internal static nint Value; }
-        public bool DeleteProperty(ObjCRuntime.ObjCObject* arg_property) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DeleteProperty.Value, Native.Library, "deleteProperty:"u8), arg_property);
+        public bool DeleteProperty(ObjCRuntime.ObjCObject arg_property) =>
+            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DeleteProperty.Value, Native.Library, "deleteProperty:"u8), arg_property);
         private static class Cache_HasProperty { internal static nint Value; }
-        public bool HasProperty(ObjCRuntime.ObjCObject* arg_property) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HasProperty.Value, Native.Library, "hasProperty:"u8), arg_property);
+        public bool HasProperty(ObjCRuntime.ObjCObject arg_property) =>
+            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HasProperty.Value, Native.Library, "hasProperty:"u8), arg_property);
         private static class Cache_DefinePropertyDescriptor { internal static nint Value; }
-        public void DefinePropertyDescriptor(ObjCRuntime.ObjCObject* arg_property, ObjCRuntime.ObjCObject arg_descriptor) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject*, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DefinePropertyDescriptor.Value, Native.Library, "defineProperty:descriptor:"u8), arg_property, arg_descriptor);
+        public void DefinePropertyDescriptor(ObjCRuntime.ObjCObject arg_property, ObjCRuntime.ObjCObject arg_descriptor) =>
+            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DefinePropertyDescriptor.Value, Native.Library, "defineProperty:descriptor:"u8), arg_property, arg_descriptor);
         private static class Cache_ValueAtIndex { internal static nint Value; }
         public JavaScriptCore.JSValue ValueAtIndex(nuint arg_index) =>
             ((delegate* unmanaged<nint, nint, nuint, JavaScriptCore.JSValue>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ValueAtIndex.Value, Native.Library, "valueAtIndex:"u8), arg_index);

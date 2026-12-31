@@ -32,9 +32,6 @@ public static unsafe partial class IOUSBHost
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "IOUSBHostObject"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public IOUSBHostObject Init() =>
-            ((delegate* unmanaged<nint, nint, IOUSBHostObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithIOServiceOptionsQueueErrorInterestHandler { internal static nint Value; }
         public IOUSBHostObject InitWithIOServiceOptionsQueueErrorInterestHandler(uint arg_ioService, IOUSBHost.IOUSBHostObjectInitOptions arg_options, ObjCRuntime.NSObject arg_queue, Foundation.NSError* arg_error, nint arg_interestHandler) =>
             ((delegate* unmanaged<nint, nint, uint, IOUSBHost.IOUSBHostObjectInitOptions, ObjCRuntime.NSObject, Foundation.NSError*, nint, IOUSBHostObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithIOServiceOptionsQueueErrorInterestHandler.Value, Native.Library, "initWithIOService:options:queue:error:interestHandler:"u8), arg_ioService, arg_options, arg_queue, arg_error, arg_interestHandler);
@@ -259,9 +256,6 @@ public static unsafe partial class IOUSBHost
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "IOUSBHostIOSource"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public IOUSBHostIOSource Init() =>
-            ((delegate* unmanaged<nint, nint, IOUSBHostIOSource>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_HostInterface { internal static nint Value; }
         public IOUSBHost.IOUSBHostInterface HostInterface() =>
             ((delegate* unmanaged<nint, nint, IOUSBHost.IOUSBHostInterface>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HostInterface.Value, Native.Library, "hostInterface"u8));
@@ -320,9 +314,6 @@ public static unsafe partial class IOUSBHost
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "IOUSBHostCIControllerStateMachine"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public IOUSBHostCIControllerStateMachine Init() =>
-            ((delegate* unmanaged<nint, nint, IOUSBHostCIControllerStateMachine>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithInterfaceError { internal static nint Value; }
         public IOUSBHostCIControllerStateMachine InitWithInterfaceError(IOUSBHost.IOUSBHostControllerInterface arg_interface, Foundation.NSError* arg_error) =>
             ((delegate* unmanaged<nint, nint, IOUSBHost.IOUSBHostControllerInterface, Foundation.NSError*, IOUSBHostCIControllerStateMachine>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithInterfaceError.Value, Native.Library, "initWithInterface:error:"u8), arg_interface, arg_error);
@@ -352,9 +343,6 @@ public static unsafe partial class IOUSBHost
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "IOUSBHostControllerInterface"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public IOUSBHostControllerInterface Init() =>
-            ((delegate* unmanaged<nint, nint, IOUSBHostControllerInterface>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithCapabilitiesQueueInterruptRateHzErrorCommandHandlerDoorbellHandlerInterestHandler { internal static nint Value; }
         public IOUSBHostControllerInterface InitWithCapabilitiesQueueInterruptRateHzErrorCommandHandlerDoorbellHandlerInterestHandler(Foundation.NSData arg_capabilities, ObjCRuntime.NSObject arg_queue, nuint arg_interruptRateHz, Foundation.NSError* arg_error, nint arg_commandHandler, nint arg_doorbellHandler, void* arg_interestHandler) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSData, ObjCRuntime.NSObject, nuint, Foundation.NSError*, nint, nint, void*, IOUSBHostControllerInterface>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCapabilitiesQueueInterruptRateHzErrorCommandHandlerDoorbellHandlerInterestHandler.Value, Native.Library, "initWithCapabilities:queue:interruptRateHz:error:commandHandler:doorbellHandler:interestHandler:"u8), arg_capabilities, arg_queue, arg_interruptRateHz, arg_error, arg_commandHandler, arg_doorbellHandler, arg_interestHandler);
@@ -411,9 +399,6 @@ public static unsafe partial class IOUSBHost
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "IOUSBHostCIPortStateMachine"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public IOUSBHostCIPortStateMachine Init() =>
-            ((delegate* unmanaged<nint, nint, IOUSBHostCIPortStateMachine>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithInterfacePortNumberError { internal static nint Value; }
         public IOUSBHostCIPortStateMachine InitWithInterfacePortNumberError(IOUSBHost.IOUSBHostControllerInterface arg_interface, nuint arg_portNumber, Foundation.NSError* arg_error) =>
             ((delegate* unmanaged<nint, nint, IOUSBHost.IOUSBHostControllerInterface, nuint, Foundation.NSError*, IOUSBHostCIPortStateMachine>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithInterfacePortNumberError.Value, Native.Library, "initWithInterface:portNumber:error:"u8), arg_interface, arg_portNumber, arg_error);
@@ -470,9 +455,6 @@ public static unsafe partial class IOUSBHost
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "IOUSBHostCIDeviceStateMachine"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public IOUSBHostCIDeviceStateMachine Init() =>
-            ((delegate* unmanaged<nint, nint, IOUSBHostCIDeviceStateMachine>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithInterfaceCommandError { internal static nint Value; }
         public IOUSBHostCIDeviceStateMachine InitWithInterfaceCommandError(IOUSBHost.IOUSBHostControllerInterface arg_interface, IOUSBHost.IOUSBHostCIMessage* arg_command, Foundation.NSError* arg_error) =>
             ((delegate* unmanaged<nint, nint, IOUSBHost.IOUSBHostControllerInterface, IOUSBHost.IOUSBHostCIMessage*, Foundation.NSError*, IOUSBHostCIDeviceStateMachine>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithInterfaceCommandError.Value, Native.Library, "initWithInterface:command:error:"u8), arg_interface, arg_command, arg_error);
@@ -505,9 +487,6 @@ public static unsafe partial class IOUSBHost
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "IOUSBHostCIEndpointStateMachine"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public IOUSBHostCIEndpointStateMachine Init() =>
-            ((delegate* unmanaged<nint, nint, IOUSBHostCIEndpointStateMachine>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithInterfaceCommandError { internal static nint Value; }
         public IOUSBHostCIEndpointStateMachine InitWithInterfaceCommandError(IOUSBHost.IOUSBHostControllerInterface arg_interface, IOUSBHost.IOUSBHostCIMessage* arg_command, Foundation.NSError* arg_error) =>
             ((delegate* unmanaged<nint, nint, IOUSBHost.IOUSBHostControllerInterface, IOUSBHost.IOUSBHostCIMessage*, Foundation.NSError*, IOUSBHostCIEndpointStateMachine>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithInterfaceCommandError.Value, Native.Library, "initWithInterface:command:error:"u8), arg_interface, arg_command, arg_error);

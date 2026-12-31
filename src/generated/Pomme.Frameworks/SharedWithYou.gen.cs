@@ -15,12 +15,6 @@ public static unsafe partial class SharedWithYou
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public SWHighlight Init() =>
-            ((delegate* unmanaged<nint, nint, SWHighlight>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static SWHighlight New() =>
-            ((delegate* unmanaged<nint, nint, SWHighlight>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_Identifier { internal static nint Value; }
         public ObjCRuntime.ObjCObject Identifier() =>
             ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Identifier.Value, Native.Library, "identifier"u8));
@@ -124,12 +118,6 @@ public static unsafe partial class SharedWithYou
         private static class Cache_InitWithHighlightTrigger { internal static nint Value; }
         public SWHighlightChangeEvent InitWithHighlightTrigger(SharedWithYou.SWHighlight arg_highlight, SharedWithYou.SWHighlightChangeEventTrigger arg_trigger) =>
             ((delegate* unmanaged<nint, nint, SharedWithYou.SWHighlight, SharedWithYou.SWHighlightChangeEventTrigger, SWHighlightChangeEvent>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithHighlightTrigger.Value, Native.Library, "initWithHighlight:trigger:"u8), arg_highlight, arg_trigger);
-        private static class Cache_Init { internal static nint Value; }
-        public SWHighlightChangeEvent Init() =>
-            ((delegate* unmanaged<nint, nint, SWHighlightChangeEvent>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static SWHighlightChangeEvent New() =>
-            ((delegate* unmanaged<nint, nint, SWHighlightChangeEvent>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_ChangeEventTrigger { internal static nint Value; }
         public SharedWithYou.SWHighlightChangeEventTrigger ChangeEventTrigger() =>
             ((delegate* unmanaged<nint, nint, SharedWithYou.SWHighlightChangeEventTrigger>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ChangeEventTrigger.Value, Native.Library, "changeEventTrigger"u8));
@@ -148,12 +136,6 @@ public static unsafe partial class SharedWithYou
         private static class Cache_InitWithHighlightTrigger { internal static nint Value; }
         public SWHighlightMembershipEvent InitWithHighlightTrigger(SharedWithYou.SWHighlight arg_highlight, SharedWithYou.SWHighlightMembershipEventTrigger arg_trigger) =>
             ((delegate* unmanaged<nint, nint, SharedWithYou.SWHighlight, SharedWithYou.SWHighlightMembershipEventTrigger, SWHighlightMembershipEvent>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithHighlightTrigger.Value, Native.Library, "initWithHighlight:trigger:"u8), arg_highlight, arg_trigger);
-        private static class Cache_Init { internal static nint Value; }
-        public SWHighlightMembershipEvent Init() =>
-            ((delegate* unmanaged<nint, nint, SWHighlightMembershipEvent>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static SWHighlightMembershipEvent New() =>
-            ((delegate* unmanaged<nint, nint, SWHighlightMembershipEvent>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_MembershipEventTrigger { internal static nint Value; }
         public SharedWithYou.SWHighlightMembershipEventTrigger MembershipEventTrigger() =>
             ((delegate* unmanaged<nint, nint, SharedWithYou.SWHighlightMembershipEventTrigger>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MembershipEventTrigger.Value, Native.Library, "membershipEventTrigger"u8));
@@ -172,12 +154,6 @@ public static unsafe partial class SharedWithYou
         private static class Cache_InitWithHighlightMentionedPersonIdentity { internal static nint Value; }
         public SWHighlightMentionEvent InitWithHighlightMentionedPersonIdentity(SharedWithYou.SWHighlight arg_highlight, SharedWithYouCore.SWPersonIdentity arg_identity) =>
             ((delegate* unmanaged<nint, nint, SharedWithYou.SWHighlight, SharedWithYouCore.SWPersonIdentity, SWHighlightMentionEvent>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithHighlightMentionedPersonIdentity.Value, Native.Library, "initWithHighlight:mentionedPersonIdentity:"u8), arg_highlight, arg_identity);
-        private static class Cache_Init { internal static nint Value; }
-        public SWHighlightMentionEvent Init() =>
-            ((delegate* unmanaged<nint, nint, SWHighlightMentionEvent>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static SWHighlightMentionEvent New() =>
-            ((delegate* unmanaged<nint, nint, SWHighlightMentionEvent>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_MentionedPersonHandle { internal static nint Value; }
         public Foundation.NSString MentionedPersonHandle() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MentionedPersonHandle.Value, Native.Library, "mentionedPersonHandle"u8));
@@ -193,12 +169,6 @@ public static unsafe partial class SharedWithYou
         private static class Cache_InitWithHighlightTrigger { internal static nint Value; }
         public SWHighlightPersistenceEvent InitWithHighlightTrigger(SharedWithYou.SWHighlight arg_highlight, SharedWithYou.SWHighlightPersistenceEventTrigger arg_trigger) =>
             ((delegate* unmanaged<nint, nint, SharedWithYou.SWHighlight, SharedWithYou.SWHighlightPersistenceEventTrigger, SWHighlightPersistenceEvent>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithHighlightTrigger.Value, Native.Library, "initWithHighlight:trigger:"u8), arg_highlight, arg_trigger);
-        private static class Cache_Init { internal static nint Value; }
-        public SWHighlightPersistenceEvent Init() =>
-            ((delegate* unmanaged<nint, nint, SWHighlightPersistenceEvent>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static SWHighlightPersistenceEvent New() =>
-            ((delegate* unmanaged<nint, nint, SWHighlightPersistenceEvent>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_PersistenceEventTrigger { internal static nint Value; }
         public SharedWithYou.SWHighlightPersistenceEventTrigger PersistenceEventTrigger() =>
             ((delegate* unmanaged<nint, nint, SharedWithYou.SWHighlightPersistenceEventTrigger>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PersistenceEventTrigger.Value, Native.Library, "persistenceEventTrigger"u8));
@@ -255,12 +225,6 @@ public static unsafe partial class SharedWithYou
         private static class Cache_SetSupplementalMenu { internal static nint Value; }
         public void SetSupplementalMenu(AppKit.NSMenuItem arg_supplementalMenu) =>
             ((delegate* unmanaged<nint, nint, AppKit.NSMenuItem, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetSupplementalMenu.Value, Native.Library, "setSupplementalMenu:"u8), arg_supplementalMenu);
-        private static class Cache_EnablesMarquee { internal static nint Value; }
-        public bool EnablesMarquee() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EnablesMarquee.Value, Native.Library, "enablesMarquee"u8));
-        private static class Cache_SetEnablesMarquee { internal static nint Value; }
-        public void SetEnablesMarquee(bool arg_enablesMarquee) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetEnablesMarquee.Value, Native.Library, "setEnablesMarquee:"u8), arg_enablesMarquee);
     }
     public readonly partial struct SWCollaborationViewDelegateProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -269,12 +233,18 @@ public static unsafe partial class SharedWithYou
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "SWCollaborationViewDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_CollaborationViewShouldPresentPopover { internal static nint Value; }
+        public bool CanInvoke_CollaborationViewShouldPresentPopover() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_CollaborationViewShouldPresentPopover.Value, Native.Library, "collaborationViewShouldPresentPopover:"u8)));
         public bool CollaborationViewShouldPresentPopover(SharedWithYou.SWCollaborationView arg_collaborationView) =>
             ((delegate* unmanaged<nint, nint, SharedWithYou.SWCollaborationView, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CollaborationViewShouldPresentPopover.Value, Native.Library, "collaborationViewShouldPresentPopover:"u8), arg_collaborationView);
         private static class Cache_CollaborationViewWillPresentPopover { internal static nint Value; }
+        public bool CanInvoke_CollaborationViewWillPresentPopover() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_CollaborationViewWillPresentPopover.Value, Native.Library, "collaborationViewWillPresentPopover:"u8)));
         public void CollaborationViewWillPresentPopover(SharedWithYou.SWCollaborationView arg_collaborationView) =>
             ((delegate* unmanaged<nint, nint, SharedWithYou.SWCollaborationView, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CollaborationViewWillPresentPopover.Value, Native.Library, "collaborationViewWillPresentPopover:"u8), arg_collaborationView);
         private static class Cache_CollaborationViewDidDismissPopover { internal static nint Value; }
+        public bool CanInvoke_CollaborationViewDidDismissPopover() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_CollaborationViewDidDismissPopover.Value, Native.Library, "collaborationViewDidDismissPopover:"u8)));
         public void CollaborationViewDidDismissPopover(SharedWithYou.SWCollaborationView arg_collaborationView) =>
             ((delegate* unmanaged<nint, nint, SharedWithYou.SWCollaborationView, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CollaborationViewDidDismissPopover.Value, Native.Library, "collaborationViewDidDismissPopover:"u8), arg_collaborationView);
     }
@@ -359,12 +329,6 @@ public static unsafe partial class SharedWithYou
         private static class Cache_ShowAlertWithParticipantHighlightInWindow { internal static nint Value; }
         public static void ShowAlertWithParticipantHighlightInWindow(SharedWithYouCore.SWPerson arg_participant, SharedWithYou.SWCollaborationHighlight arg_highlight, AppKit.NSWindow arg_window) =>
             ((delegate* unmanaged<nint, nint, SharedWithYouCore.SWPerson, SharedWithYou.SWCollaborationHighlight, AppKit.NSWindow, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ShowAlertWithParticipantHighlightInWindow.Value, Native.Library, "showAlertWithParticipant:highlight:inWindow:"u8), arg_participant, arg_highlight, arg_window);
-        private static class Cache_Init { internal static nint Value; }
-        public SWRemoveParticipantAlert Init() =>
-            ((delegate* unmanaged<nint, nint, SWRemoveParticipantAlert>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static SWRemoveParticipantAlert New() =>
-            ((delegate* unmanaged<nint, nint, SWRemoveParticipantAlert>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
     }
     public enum SWHighlightCenterErrorCode : long
     {

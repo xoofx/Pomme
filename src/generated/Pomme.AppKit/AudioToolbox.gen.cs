@@ -20,9 +20,6 @@ public static unsafe partial class AudioToolbox
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AUAudioUnit"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AUAudioUnit Init() =>
-            ((delegate* unmanaged<nint, nint, AUAudioUnit>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithComponentDescriptionOptionsError { internal static nint Value; }
         public AUAudioUnit InitWithComponentDescriptionOptionsError(AudioToolbox.AudioComponentDescription arg_componentDescription, AudioToolbox.AudioComponentInstantiationOptions arg_options, Foundation.NSError* arg_outError) =>
             ((delegate* unmanaged<nint, nint, AudioToolbox.AudioComponentDescription, AudioToolbox.AudioComponentInstantiationOptions, Foundation.NSError*, AUAudioUnit>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithComponentDescriptionOptionsError.Value, Native.Library, "initWithComponentDescription:options:error:"u8), arg_componentDescription, arg_options, arg_outError);
@@ -356,9 +353,6 @@ public static unsafe partial class AudioToolbox
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AUAudioUnitBusArray"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSFastEnumerationProtocol AsNSFastEnumerationProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AUAudioUnitBusArray Init() =>
-            ((delegate* unmanaged<nint, nint, AUAudioUnitBusArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithAudioUnitBusTypeBusses { internal static nint Value; }
         public AUAudioUnitBusArray InitWithAudioUnitBusTypeBusses(AudioToolbox.AUAudioUnit arg_owner, AudioToolbox.AUAudioUnitBusType arg_busType, Foundation.NSArray arg_busArray) =>
             ((delegate* unmanaged<nint, nint, AudioToolbox.AUAudioUnit, AudioToolbox.AUAudioUnitBusType, Foundation.NSArray, AUAudioUnitBusArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithAudioUnitBusTypeBusses.Value, Native.Library, "initWithAudioUnit:busType:busses:"u8), arg_owner, arg_busType, arg_busArray);
@@ -565,6 +559,22 @@ public static unsafe partial class AudioToolbox
         public void SetImplementorDisplayNameWithLengthCallback(nint arg_implementorDisplayNameWithLengthCallback) =>
             ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetImplementorDisplayNameWithLengthCallback.Value, Native.Library, "setImplementorDisplayNameWithLengthCallback:"u8), arg_implementorDisplayNameWithLengthCallback);
     }
+    [StructLayout(LayoutKind.Explicit, Size = 24, Pack = 8)]
+    public partial struct AURecordedParameterEvent
+    {
+        [FieldOffset(0)] public ulong hostTime;
+        [FieldOffset(8)] public ulong address;
+        [FieldOffset(16)] public float value;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 32, Pack = 8)]
+    public partial struct AUParameterAutomationEvent
+    {
+        [FieldOffset(0)] public ulong hostTime;
+        [FieldOffset(8)] public ulong address;
+        [FieldOffset(16)] public float value;
+        [FieldOffset(20)] public AudioToolbox.AUParameterAutomationEventType eventType;
+        [FieldOffset(24)] public ulong reserved;
+    }
     public readonly partial struct AUParameter(nint handle) : ObjCRuntime.IObjCObject
     {
         public nint Handle { get; } = handle;
@@ -646,12 +656,18 @@ public static unsafe partial class AudioToolbox
         public static implicit operator ObjCRuntime.ObjCObject(AUMessageChannelProtocol value) => new(value.Handle);
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "AUMessageChannel"u8);
         private static class Cache_CallAudioUnit { internal static nint Value; }
+        public bool CanInvoke_CallAudioUnit() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_CallAudioUnit.Value, Native.Library, "callAudioUnit:"u8)));
         public Foundation.NSDictionary CallAudioUnit(Foundation.NSDictionary arg_message) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSDictionary, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CallAudioUnit.Value, Native.Library, "callAudioUnit:"u8), arg_message);
         private static class Cache_CallHostBlock { internal static nint Value; }
+        public bool CanInvoke_CallHostBlock() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_CallHostBlock.Value, Native.Library, "callHostBlock"u8)));
         public nint CallHostBlock() =>
             ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CallHostBlock.Value, Native.Library, "callHostBlock"u8));
         private static class Cache_SetCallHostBlock { internal static nint Value; }
+        public bool CanInvoke_SetCallHostBlock() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SetCallHostBlock.Value, Native.Library, "setCallHostBlock:"u8)));
         public void SetCallHostBlock(nint arg_callHostBlock) =>
             ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetCallHostBlock.Value, Native.Library, "setCallHostBlock:"u8), arg_callHostBlock);
     }
@@ -922,22 +938,6 @@ public static unsafe partial class AudioToolbox
     {
         [FieldOffset(0)] public uint mID;
         [FieldOffset(4)] public float mValue;
-    }
-    [StructLayout(LayoutKind.Explicit, Size = 24, Pack = 8)]
-    public partial struct AURecordedParameterEvent
-    {
-        [FieldOffset(0)] public ulong hostTime;
-        [FieldOffset(8)] public ulong address;
-        [FieldOffset(16)] public float value;
-    }
-    [StructLayout(LayoutKind.Explicit, Size = 32, Pack = 8)]
-    public partial struct AUParameterAutomationEvent
-    {
-        [FieldOffset(0)] public ulong hostTime;
-        [FieldOffset(8)] public ulong address;
-        [FieldOffset(16)] public float value;
-        [FieldOffset(20)] public AudioToolbox.AUParameterAutomationEventType eventType;
-        [FieldOffset(24)] public ulong reserved;
     }
     [StructLayout(LayoutKind.Explicit, Size = 20, Pack = 4)]
     public partial struct AURenderEventHeader
@@ -1328,6 +1328,23 @@ public static unsafe partial class AudioToolbox
         AUAudioUnitBusTypeInput = unchecked((long)1),
         AUAudioUnitBusTypeOutput = unchecked((long)2),
     }
+    public enum AudioUnitRenderActionFlags : uint
+    {
+        kAudioUnitRenderAction_PreRender = unchecked((uint)4),
+        kAudioUnitRenderAction_PostRender = unchecked((uint)8),
+        kAudioUnitRenderAction_OutputIsSilence = unchecked((uint)16),
+        kAudioOfflineUnitRenderAction_Preflight = unchecked((uint)32),
+        kAudioOfflineUnitRenderAction_Render = unchecked((uint)64),
+        kAudioOfflineUnitRenderAction_Complete = unchecked((uint)128),
+        kAudioUnitRenderAction_PostRenderError = unchecked((uint)256),
+        kAudioUnitRenderAction_DoNotCheckRenderArgs = unchecked((uint)512),
+    }
+    public enum AUParameterAutomationEventType : uint
+    {
+        AUParameterAutomationEventTypeValue = unchecked((uint)0),
+        AUParameterAutomationEventTypeTouch = unchecked((uint)1),
+        AUParameterAutomationEventTypeRelease = unchecked((uint)2),
+    }
     public enum AudioUnitParameterUnit : uint
     {
         kAudioUnitParameterUnit_Generic = unchecked((uint)0),
@@ -1384,11 +1401,12 @@ public static unsafe partial class AudioToolbox
         kAudioUnitParameterFlag_IsReadable = unchecked((uint)1073741824),
         kAudioUnitParameterFlag_IsWritable = unchecked((uint)-2147483648),
     }
-    public enum AUParameterAutomationEventType : uint
+    public enum AUHostTransportStateFlags : ulong
     {
-        AUParameterAutomationEventTypeValue = unchecked((uint)0),
-        AUParameterAutomationEventTypeTouch = unchecked((uint)1),
-        AUParameterAutomationEventTypeRelease = unchecked((uint)2),
+        AUHostTransportStateChanged = unchecked((ulong)1),
+        AUHostTransportStateMoving = unchecked((ulong)2),
+        AUHostTransportStateRecording = unchecked((ulong)4),
+        AUHostTransportStateCycling = unchecked((ulong)8),
     }
     public enum AudioComponentFlags : uint
     {
@@ -1406,17 +1424,6 @@ public static unsafe partial class AudioToolbox
         kAudioComponentValidationResult_TimedOut = unchecked((uint)3),
         kAudioComponentValidationResult_UnauthorizedError_Open = unchecked((uint)4),
         kAudioComponentValidationResult_UnauthorizedError_Init = unchecked((uint)5),
-    }
-    public enum AudioUnitRenderActionFlags : uint
-    {
-        kAudioUnitRenderAction_PreRender = unchecked((uint)4),
-        kAudioUnitRenderAction_PostRender = unchecked((uint)8),
-        kAudioUnitRenderAction_OutputIsSilence = unchecked((uint)16),
-        kAudioOfflineUnitRenderAction_Preflight = unchecked((uint)32),
-        kAudioOfflineUnitRenderAction_Render = unchecked((uint)64),
-        kAudioOfflineUnitRenderAction_Complete = unchecked((uint)128),
-        kAudioUnitRenderAction_PostRenderError = unchecked((uint)256),
-        kAudioUnitRenderAction_DoNotCheckRenderArgs = unchecked((uint)512),
     }
     public enum AUParameterEventType : uint
     {
@@ -1551,13 +1558,6 @@ public static unsafe partial class AudioToolbox
         kAudioMixRenderingStyle_Standard = unchecked((uint)7),
         kAudioMixRenderingStyle_StudioBackgroundStem = unchecked((uint)8),
         kAudioMixRenderingStyle_InFrameBackgroundStem = unchecked((uint)9),
-    }
-    public enum AUHostTransportStateFlags : ulong
-    {
-        AUHostTransportStateChanged = unchecked((ulong)1),
-        AUHostTransportStateMoving = unchecked((ulong)2),
-        AUHostTransportStateRecording = unchecked((ulong)4),
-        AUHostTransportStateCycling = unchecked((ulong)8),
     }
     public enum AURenderEventType : byte
     {
@@ -1811,12 +1811,6 @@ public static unsafe partial class AudioToolbox
     private static class Cache_AudioUnitReset { internal static nint Value; }
     public static int AudioUnitReset(void* arg_inUnit, uint arg_inScope, uint arg_inElement) =>
         ((delegate* unmanaged<void*, uint, uint, int>) ObjCRuntime.Export(ref Cache_AudioUnitReset.Value, Native.Library, "AudioUnitReset"))(arg_inUnit, arg_inScope, arg_inElement);
-    private static class Cache_AudioOutputUnitPublish { internal static nint Value; }
-    public static int AudioOutputUnitPublish(AudioToolbox.AudioComponentDescription* arg_inDesc, void* arg_inName, uint arg_inVersion, void* arg_inOutputUnit) =>
-        ((delegate* unmanaged<AudioToolbox.AudioComponentDescription*, void*, uint, void*, int>) ObjCRuntime.Export(ref Cache_AudioOutputUnitPublish.Value, Native.Library, "AudioOutputUnitPublish"))(arg_inDesc, arg_inName, arg_inVersion, arg_inOutputUnit);
-    private static class Cache_AudioComponentGetLastActiveTime { internal static nint Value; }
-    public static double AudioComponentGetLastActiveTime(void* arg_comp) =>
-        ((delegate* unmanaged<void*, double>) ObjCRuntime.Export(ref Cache_AudioComponentGetLastActiveTime.Value, Native.Library, "AudioComponentGetLastActiveTime"))(arg_comp);
     private static class Cache_AudioComponentCopyIcon { internal static nint Value; }
     public static AppKit.NSImage AudioComponentCopyIcon(void* arg_comp) =>
         ((delegate* unmanaged<void*, AppKit.NSImage>) ObjCRuntime.Export(ref Cache_AudioComponentCopyIcon.Value, Native.Library, "AudioComponentCopyIcon"))(arg_comp);
@@ -2540,12 +2534,6 @@ public static unsafe partial class AudioToolbox
     private static class Cache_AudioServicesRemoveSystemSoundCompletion { internal static nint Value; }
     public static void AudioServicesRemoveSystemSoundCompletion(uint arg_inSystemSoundID) =>
         ((delegate* unmanaged<uint, void>) ObjCRuntime.Export(ref Cache_AudioServicesRemoveSystemSoundCompletion.Value, Native.Library, "AudioServicesRemoveSystemSoundCompletion"))(arg_inSystemSoundID);
-    private static class Cache_AudioServicesPlaySystemSoundWithDetails { internal static nint Value; }
-    public static void AudioServicesPlaySystemSoundWithDetails(uint arg_inSystemSoundID, void* arg_inDetails, nint arg_inCompletionBlock) =>
-        ((delegate* unmanaged<uint, void*, nint, void>) ObjCRuntime.Export(ref Cache_AudioServicesPlaySystemSoundWithDetails.Value, Native.Library, "AudioServicesPlaySystemSoundWithDetails"))(arg_inSystemSoundID, arg_inDetails, arg_inCompletionBlock);
-    private static class Cache_AudioServicesPlayAlertSoundWithDetails { internal static nint Value; }
-    public static void AudioServicesPlayAlertSoundWithDetails(uint arg_inSystemSoundID, void* arg_inDetails, nint arg_inCompletionBlock) =>
-        ((delegate* unmanaged<uint, void*, nint, void>) ObjCRuntime.Export(ref Cache_AudioServicesPlayAlertSoundWithDetails.Value, Native.Library, "AudioServicesPlayAlertSoundWithDetails"))(arg_inSystemSoundID, arg_inDetails, arg_inCompletionBlock);
     private static class Cache_AUListenerCreateWithDispatchQueue { internal static nint Value; }
     public static int AUListenerCreateWithDispatchQueue(void** arg_outListener, float arg_inNotificationInterval, ObjCRuntime.NSObject arg_inDispatchQueue, nint arg_inBlock) =>
         ((delegate* unmanaged<void**, float, ObjCRuntime.NSObject, nint, int>) ObjCRuntime.Export(ref Cache_AUListenerCreateWithDispatchQueue.Value, Native.Library, "AUListenerCreateWithDispatchQueue"))(arg_outListener, arg_inNotificationInterval, arg_inDispatchQueue, arg_inBlock);
@@ -2801,33 +2789,6 @@ public static unsafe partial class AudioToolbox
     private static class Cache_CAClockParseMIDI { internal static nint Value; }
     public static int CAClockParseMIDI(void* arg_inCAClock, void* arg_inMIDIPacketList) =>
         ((delegate* unmanaged<void*, void*, int>) ObjCRuntime.Export(ref Cache_CAClockParseMIDI.Value, Native.Library, "CAClockParseMIDI"))(arg_inCAClock, arg_inMIDIPacketList);
-    private static class Cache_AudioSessionInitialize { internal static nint Value; }
-    public static int AudioSessionInitialize(void* arg_inRunLoop, void* arg_inRunLoopMode, void* arg_inInterruptionListener, void* arg_inClientData) =>
-        ((delegate* unmanaged<void*, void*, void*, void*, int>) ObjCRuntime.Export(ref Cache_AudioSessionInitialize.Value, Native.Library, "AudioSessionInitialize"))(arg_inRunLoop, arg_inRunLoopMode, arg_inInterruptionListener, arg_inClientData);
-    private static class Cache_AudioSessionSetActive { internal static nint Value; }
-    public static int AudioSessionSetActive(byte arg_active) =>
-        ((delegate* unmanaged<byte, int>) ObjCRuntime.Export(ref Cache_AudioSessionSetActive.Value, Native.Library, "AudioSessionSetActive"))(arg_active);
-    private static class Cache_AudioSessionSetActiveWithFlags { internal static nint Value; }
-    public static int AudioSessionSetActiveWithFlags(byte arg_active, uint arg_inFlags) =>
-        ((delegate* unmanaged<byte, uint, int>) ObjCRuntime.Export(ref Cache_AudioSessionSetActiveWithFlags.Value, Native.Library, "AudioSessionSetActiveWithFlags"))(arg_active, arg_inFlags);
-    private static class Cache_AudioSessionGetProperty { internal static nint Value; }
-    public static int AudioSessionGetProperty(uint arg_inID, uint* arg_ioDataSize, void* arg_outData) =>
-        ((delegate* unmanaged<uint, uint*, void*, int>) ObjCRuntime.Export(ref Cache_AudioSessionGetProperty.Value, Native.Library, "AudioSessionGetProperty"))(arg_inID, arg_ioDataSize, arg_outData);
-    private static class Cache_AudioSessionSetProperty { internal static nint Value; }
-    public static int AudioSessionSetProperty(uint arg_inID, uint arg_inDataSize, void* arg_inData) =>
-        ((delegate* unmanaged<uint, uint, void*, int>) ObjCRuntime.Export(ref Cache_AudioSessionSetProperty.Value, Native.Library, "AudioSessionSetProperty"))(arg_inID, arg_inDataSize, arg_inData);
-    private static class Cache_AudioSessionGetPropertySize { internal static nint Value; }
-    public static int AudioSessionGetPropertySize(uint arg_inID, uint* arg_outDataSize) =>
-        ((delegate* unmanaged<uint, uint*, int>) ObjCRuntime.Export(ref Cache_AudioSessionGetPropertySize.Value, Native.Library, "AudioSessionGetPropertySize"))(arg_inID, arg_outDataSize);
-    private static class Cache_AudioSessionAddPropertyListener { internal static nint Value; }
-    public static int AudioSessionAddPropertyListener(uint arg_inID, void* arg_inProc, void* arg_inClientData) =>
-        ((delegate* unmanaged<uint, void*, void*, int>) ObjCRuntime.Export(ref Cache_AudioSessionAddPropertyListener.Value, Native.Library, "AudioSessionAddPropertyListener"))(arg_inID, arg_inProc, arg_inClientData);
-    private static class Cache_AudioSessionRemovePropertyListener { internal static nint Value; }
-    public static int AudioSessionRemovePropertyListener(uint arg_inID) =>
-        ((delegate* unmanaged<uint, int>) ObjCRuntime.Export(ref Cache_AudioSessionRemovePropertyListener.Value, Native.Library, "AudioSessionRemovePropertyListener"))(arg_inID);
-    private static class Cache_AudioSessionRemovePropertyListenerWithUserData { internal static nint Value; }
-    public static int AudioSessionRemovePropertyListenerWithUserData(uint arg_inID, void* arg_inProc, void* arg_inClientData) =>
-        ((delegate* unmanaged<uint, void*, void*, int>) ObjCRuntime.Export(ref Cache_AudioSessionRemovePropertyListenerWithUserData.Value, Native.Library, "AudioSessionRemovePropertyListenerWithUserData"))(arg_inID, arg_inProc, arg_inClientData);
     private static class Cache_GetNameFromSoundBank { internal static nint Value; }
     public static int GetNameFromSoundBank(void* arg_inSoundBankRef, void** arg_outName) =>
         ((delegate* unmanaged<void*, void**, int>) ObjCRuntime.Export(ref Cache_GetNameFromSoundBank.Value, Native.Library, "GetNameFromSoundBank"))(arg_inSoundBankRef, arg_outName);
@@ -2841,54 +2802,4 @@ public static unsafe partial class AudioToolbox
     public static void* kAudioComponentRegistrationsChangedNotification => *(void**)ObjCRuntime.Export(ref Cache_kAudioComponentRegistrationsChangedNotification.Value, Native.Library, "kAudioComponentRegistrationsChangedNotification");
     private static class Cache_kAudioComponentInstanceInvalidationNotification { internal static nint Value; }
     public static void* kAudioComponentInstanceInvalidationNotification => *(void**)ObjCRuntime.Export(ref Cache_kAudioComponentInstanceInvalidationNotification.Value, Native.Library, "kAudioComponentInstanceInvalidationNotification");
-    private static class Cache_kAudioServicesDetailIntendedSpatialExperience { internal static nint Value; }
-    public static void* kAudioServicesDetailIntendedSpatialExperience => *(void**)ObjCRuntime.Export(ref Cache_kAudioServicesDetailIntendedSpatialExperience.Value, Native.Library, "kAudioServicesDetailIntendedSpatialExperience");
-    private static class Cache_kAudioSession_RouteChangeKey_Reason { internal static nint Value; }
-    public static void* kAudioSession_RouteChangeKey_Reason => *(void**)ObjCRuntime.Export(ref Cache_kAudioSession_RouteChangeKey_Reason.Value, Native.Library, "kAudioSession_RouteChangeKey_Reason");
-    private static class Cache_kAudioSession_AudioRouteChangeKey_PreviousRouteDescription { internal static nint Value; }
-    public static void* kAudioSession_AudioRouteChangeKey_PreviousRouteDescription => *(void**)ObjCRuntime.Export(ref Cache_kAudioSession_AudioRouteChangeKey_PreviousRouteDescription.Value, Native.Library, "kAudioSession_AudioRouteChangeKey_PreviousRouteDescription");
-    private static class Cache_kAudioSession_AudioRouteChangeKey_CurrentRouteDescription { internal static nint Value; }
-    public static void* kAudioSession_AudioRouteChangeKey_CurrentRouteDescription => *(void**)ObjCRuntime.Export(ref Cache_kAudioSession_AudioRouteChangeKey_CurrentRouteDescription.Value, Native.Library, "kAudioSession_AudioRouteChangeKey_CurrentRouteDescription");
-    private static class Cache_kAudioSession_AudioRouteKey_Inputs { internal static nint Value; }
-    public static void* kAudioSession_AudioRouteKey_Inputs => *(void**)ObjCRuntime.Export(ref Cache_kAudioSession_AudioRouteKey_Inputs.Value, Native.Library, "kAudioSession_AudioRouteKey_Inputs");
-    private static class Cache_kAudioSession_AudioRouteKey_Outputs { internal static nint Value; }
-    public static void* kAudioSession_AudioRouteKey_Outputs => *(void**)ObjCRuntime.Export(ref Cache_kAudioSession_AudioRouteKey_Outputs.Value, Native.Library, "kAudioSession_AudioRouteKey_Outputs");
-    private static class Cache_kAudioSession_AudioRouteKey_Type { internal static nint Value; }
-    public static void* kAudioSession_AudioRouteKey_Type => *(void**)ObjCRuntime.Export(ref Cache_kAudioSession_AudioRouteKey_Type.Value, Native.Library, "kAudioSession_AudioRouteKey_Type");
-    private static class Cache_kAudioSessionInputRoute_LineIn { internal static nint Value; }
-    public static void* kAudioSessionInputRoute_LineIn => *(void**)ObjCRuntime.Export(ref Cache_kAudioSessionInputRoute_LineIn.Value, Native.Library, "kAudioSessionInputRoute_LineIn");
-    private static class Cache_kAudioSessionInputRoute_BuiltInMic { internal static nint Value; }
-    public static void* kAudioSessionInputRoute_BuiltInMic => *(void**)ObjCRuntime.Export(ref Cache_kAudioSessionInputRoute_BuiltInMic.Value, Native.Library, "kAudioSessionInputRoute_BuiltInMic");
-    private static class Cache_kAudioSessionInputRoute_HeadsetMic { internal static nint Value; }
-    public static void* kAudioSessionInputRoute_HeadsetMic => *(void**)ObjCRuntime.Export(ref Cache_kAudioSessionInputRoute_HeadsetMic.Value, Native.Library, "kAudioSessionInputRoute_HeadsetMic");
-    private static class Cache_kAudioSessionInputRoute_BluetoothHFP { internal static nint Value; }
-    public static void* kAudioSessionInputRoute_BluetoothHFP => *(void**)ObjCRuntime.Export(ref Cache_kAudioSessionInputRoute_BluetoothHFP.Value, Native.Library, "kAudioSessionInputRoute_BluetoothHFP");
-    private static class Cache_kAudioSessionInputRoute_USBAudio { internal static nint Value; }
-    public static void* kAudioSessionInputRoute_USBAudio => *(void**)ObjCRuntime.Export(ref Cache_kAudioSessionInputRoute_USBAudio.Value, Native.Library, "kAudioSessionInputRoute_USBAudio");
-    private static class Cache_kAudioSessionOutputRoute_LineOut { internal static nint Value; }
-    public static void* kAudioSessionOutputRoute_LineOut => *(void**)ObjCRuntime.Export(ref Cache_kAudioSessionOutputRoute_LineOut.Value, Native.Library, "kAudioSessionOutputRoute_LineOut");
-    private static class Cache_kAudioSessionOutputRoute_Headphones { internal static nint Value; }
-    public static void* kAudioSessionOutputRoute_Headphones => *(void**)ObjCRuntime.Export(ref Cache_kAudioSessionOutputRoute_Headphones.Value, Native.Library, "kAudioSessionOutputRoute_Headphones");
-    private static class Cache_kAudioSessionOutputRoute_BluetoothHFP { internal static nint Value; }
-    public static void* kAudioSessionOutputRoute_BluetoothHFP => *(void**)ObjCRuntime.Export(ref Cache_kAudioSessionOutputRoute_BluetoothHFP.Value, Native.Library, "kAudioSessionOutputRoute_BluetoothHFP");
-    private static class Cache_kAudioSessionOutputRoute_BluetoothA2DP { internal static nint Value; }
-    public static void* kAudioSessionOutputRoute_BluetoothA2DP => *(void**)ObjCRuntime.Export(ref Cache_kAudioSessionOutputRoute_BluetoothA2DP.Value, Native.Library, "kAudioSessionOutputRoute_BluetoothA2DP");
-    private static class Cache_kAudioSessionOutputRoute_BuiltInReceiver { internal static nint Value; }
-    public static void* kAudioSessionOutputRoute_BuiltInReceiver => *(void**)ObjCRuntime.Export(ref Cache_kAudioSessionOutputRoute_BuiltInReceiver.Value, Native.Library, "kAudioSessionOutputRoute_BuiltInReceiver");
-    private static class Cache_kAudioSessionOutputRoute_BuiltInSpeaker { internal static nint Value; }
-    public static void* kAudioSessionOutputRoute_BuiltInSpeaker => *(void**)ObjCRuntime.Export(ref Cache_kAudioSessionOutputRoute_BuiltInSpeaker.Value, Native.Library, "kAudioSessionOutputRoute_BuiltInSpeaker");
-    private static class Cache_kAudioSessionOutputRoute_USBAudio { internal static nint Value; }
-    public static void* kAudioSessionOutputRoute_USBAudio => *(void**)ObjCRuntime.Export(ref Cache_kAudioSessionOutputRoute_USBAudio.Value, Native.Library, "kAudioSessionOutputRoute_USBAudio");
-    private static class Cache_kAudioSessionOutputRoute_HDMI { internal static nint Value; }
-    public static void* kAudioSessionOutputRoute_HDMI => *(void**)ObjCRuntime.Export(ref Cache_kAudioSessionOutputRoute_HDMI.Value, Native.Library, "kAudioSessionOutputRoute_HDMI");
-    private static class Cache_kAudioSessionOutputRoute_AirPlay { internal static nint Value; }
-    public static void* kAudioSessionOutputRoute_AirPlay => *(void**)ObjCRuntime.Export(ref Cache_kAudioSessionOutputRoute_AirPlay.Value, Native.Library, "kAudioSessionOutputRoute_AirPlay");
-    private static class Cache_kAudioSession_InputSourceKey_ID { internal static nint Value; }
-    public static void* kAudioSession_InputSourceKey_ID => *(void**)ObjCRuntime.Export(ref Cache_kAudioSession_InputSourceKey_ID.Value, Native.Library, "kAudioSession_InputSourceKey_ID");
-    private static class Cache_kAudioSession_InputSourceKey_Description { internal static nint Value; }
-    public static void* kAudioSession_InputSourceKey_Description => *(void**)ObjCRuntime.Export(ref Cache_kAudioSession_InputSourceKey_Description.Value, Native.Library, "kAudioSession_InputSourceKey_Description");
-    private static class Cache_kAudioSession_OutputDestinationKey_ID { internal static nint Value; }
-    public static void* kAudioSession_OutputDestinationKey_ID => *(void**)ObjCRuntime.Export(ref Cache_kAudioSession_OutputDestinationKey_ID.Value, Native.Library, "kAudioSession_OutputDestinationKey_ID");
-    private static class Cache_kAudioSession_OutputDestinationKey_Description { internal static nint Value; }
-    public static void* kAudioSession_OutputDestinationKey_Description => *(void**)ObjCRuntime.Export(ref Cache_kAudioSession_OutputDestinationKey_Description.Value, Native.Library, "kAudioSession_OutputDestinationKey_Description");
 }

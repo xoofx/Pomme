@@ -405,30 +405,48 @@ public static unsafe partial class SyncServices
         public bool DeleteAllRecordsForEntityNameError(Foundation.NSString arg_entityName, Foundation.NSError* arg_outError) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DeleteAllRecordsForEntityNameError.Value, Native.Library, "deleteAllRecordsForEntityName:error:"u8), arg_entityName, arg_outError);
         private static class Cache_EntityNamesToSync { internal static nint Value; }
+        public bool CanInvoke_EntityNamesToSync() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_EntityNamesToSync.Value, Native.Library, "entityNamesToSync"u8)));
         public Foundation.NSArray EntityNamesToSync() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EntityNamesToSync.Value, Native.Library, "entityNamesToSync"u8));
         private static class Cache_EntityNamesToPull { internal static nint Value; }
+        public bool CanInvoke_EntityNamesToPull() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_EntityNamesToPull.Value, Native.Library, "entityNamesToPull"u8)));
         public Foundation.NSArray EntityNamesToPull() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EntityNamesToPull.Value, Native.Library, "entityNamesToPull"u8));
         private static class Cache_SessionBeginTimeout { internal static nint Value; }
+        public bool CanInvoke_SessionBeginTimeout() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SessionBeginTimeout.Value, Native.Library, "sessionBeginTimeout"u8)));
         public double SessionBeginTimeout() =>
             ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SessionBeginTimeout.Value, Native.Library, "sessionBeginTimeout"u8));
         private static class Cache_SessionPullChangesTimeout { internal static nint Value; }
+        public bool CanInvoke_SessionPullChangesTimeout() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SessionPullChangesTimeout.Value, Native.Library, "sessionPullChangesTimeout"u8)));
         public double SessionPullChangesTimeout() =>
             ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SessionPullChangesTimeout.Value, Native.Library, "sessionPullChangesTimeout"u8));
         private static class Cache_LastAnchorForEntityName { internal static nint Value; }
+        public bool CanInvoke_LastAnchorForEntityName() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_LastAnchorForEntityName.Value, Native.Library, "lastAnchorForEntityName:"u8)));
         public Foundation.NSString LastAnchorForEntityName(Foundation.NSString arg_entityName) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LastAnchorForEntityName.Value, Native.Library, "lastAnchorForEntityName:"u8), arg_entityName);
         private static class Cache_NextAnchorForEntityName { internal static nint Value; }
+        public bool CanInvoke_NextAnchorForEntityName() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_NextAnchorForEntityName.Value, Native.Library, "nextAnchorForEntityName:"u8)));
         public Foundation.NSString NextAnchorForEntityName(Foundation.NSString arg_entityName) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NextAnchorForEntityName.Value, Native.Library, "nextAnchorForEntityName:"u8), arg_entityName);
         private static class Cache_ChangedRecordsForEntityNameMoreComingError { internal static nint Value; }
+        public bool CanInvoke_ChangedRecordsForEntityNameMoreComingError() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ChangedRecordsForEntityNameMoreComingError.Value, Native.Library, "changedRecordsForEntityName:moreComing:error:"u8)));
         public Foundation.NSDictionary ChangedRecordsForEntityNameMoreComingError(Foundation.NSString arg_entity, bool* arg_moreComing, Foundation.NSError* arg_outError) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, bool*, Foundation.NSError*, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ChangedRecordsForEntityNameMoreComingError.Value, Native.Library, "changedRecordsForEntityName:moreComing:error:"u8), arg_entity, arg_moreComing, arg_outError);
         private static class Cache_ChangesForEntityNameMoreComingError { internal static nint Value; }
+        public bool CanInvoke_ChangesForEntityNameMoreComingError() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ChangesForEntityNameMoreComingError.Value, Native.Library, "changesForEntityName:moreComing:error:"u8)));
         public Foundation.NSArray ChangesForEntityNameMoreComingError(Foundation.NSString arg_entity, bool* arg_moreComing, Foundation.NSError* arg_outError) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, bool*, Foundation.NSError*, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ChangesForEntityNameMoreComingError.Value, Native.Library, "changesForEntityName:moreComing:error:"u8), arg_entity, arg_moreComing, arg_outError);
         private static class Cache_IdentifiersForRecordsToDeleteForEntityNameMoreComingError { internal static nint Value; }
+        public bool CanInvoke_IdentifiersForRecordsToDeleteForEntityNameMoreComingError() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_IdentifiersForRecordsToDeleteForEntityNameMoreComingError.Value, Native.Library, "identifiersForRecordsToDeleteForEntityName:moreComing:error:"u8)));
         public Foundation.NSArray IdentifiersForRecordsToDeleteForEntityNameMoreComingError(Foundation.NSString arg_entityName, bool* arg_moreComing, Foundation.NSError* arg_outError) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, bool*, Foundation.NSError*, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IdentifiersForRecordsToDeleteForEntityNameMoreComingError.Value, Native.Library, "identifiersForRecordsToDeleteForEntityName:moreComing:error:"u8), arg_entityName, arg_moreComing, arg_outError);
     }
@@ -439,45 +457,73 @@ public static unsafe partial class SyncServices
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSPersistentStoreCoordinatorSyncing"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_ManagedObjectContextsToMonitorWhenSyncingPersistentStoreCoordinator { internal static nint Value; }
+        public bool CanInvoke_ManagedObjectContextsToMonitorWhenSyncingPersistentStoreCoordinator() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ManagedObjectContextsToMonitorWhenSyncingPersistentStoreCoordinator.Value, Native.Library, "managedObjectContextsToMonitorWhenSyncingPersistentStoreCoordinator:"u8)));
         public Foundation.NSArray ManagedObjectContextsToMonitorWhenSyncingPersistentStoreCoordinator(CoreData.NSPersistentStoreCoordinator arg_coordinator) =>
             ((delegate* unmanaged<nint, nint, CoreData.NSPersistentStoreCoordinator, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ManagedObjectContextsToMonitorWhenSyncingPersistentStoreCoordinator.Value, Native.Library, "managedObjectContextsToMonitorWhenSyncingPersistentStoreCoordinator:"u8), arg_coordinator);
         private static class Cache_ManagedObjectContextsToReloadAfterSyncingPersistentStoreCoordinator { internal static nint Value; }
+        public bool CanInvoke_ManagedObjectContextsToReloadAfterSyncingPersistentStoreCoordinator() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ManagedObjectContextsToReloadAfterSyncingPersistentStoreCoordinator.Value, Native.Library, "managedObjectContextsToReloadAfterSyncingPersistentStoreCoordinator:"u8)));
         public Foundation.NSArray ManagedObjectContextsToReloadAfterSyncingPersistentStoreCoordinator(CoreData.NSPersistentStoreCoordinator arg_coordinator) =>
             ((delegate* unmanaged<nint, nint, CoreData.NSPersistentStoreCoordinator, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ManagedObjectContextsToReloadAfterSyncingPersistentStoreCoordinator.Value, Native.Library, "managedObjectContextsToReloadAfterSyncingPersistentStoreCoordinator:"u8), arg_coordinator);
         private static class Cache_PersistentStoreCoordinatorShouldStartSyncing { internal static nint Value; }
+        public bool CanInvoke_PersistentStoreCoordinatorShouldStartSyncing() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PersistentStoreCoordinatorShouldStartSyncing.Value, Native.Library, "persistentStoreCoordinatorShouldStartSyncing:"u8)));
         public bool PersistentStoreCoordinatorShouldStartSyncing(CoreData.NSPersistentStoreCoordinator arg_coordinator) =>
             ((delegate* unmanaged<nint, nint, CoreData.NSPersistentStoreCoordinator, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PersistentStoreCoordinatorShouldStartSyncing.Value, Native.Library, "persistentStoreCoordinatorShouldStartSyncing:"u8), arg_coordinator);
         private static class Cache_PersistentStoreCoordinatorWillPushChangesInSyncSession { internal static nint Value; }
+        public bool CanInvoke_PersistentStoreCoordinatorWillPushChangesInSyncSession() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PersistentStoreCoordinatorWillPushChangesInSyncSession.Value, Native.Library, "persistentStoreCoordinator:willPushChangesInSyncSession:"u8)));
         public void PersistentStoreCoordinatorWillPushChangesInSyncSession(CoreData.NSPersistentStoreCoordinator arg_coordinator, SyncServices.ISyncSession arg_session) =>
             ((delegate* unmanaged<nint, nint, CoreData.NSPersistentStoreCoordinator, SyncServices.ISyncSession, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PersistentStoreCoordinatorWillPushChangesInSyncSession.Value, Native.Library, "persistentStoreCoordinator:willPushChangesInSyncSession:"u8), arg_coordinator, arg_session);
         private static class Cache_PersistentStoreCoordinatorDidPushChangesInSyncSession { internal static nint Value; }
+        public bool CanInvoke_PersistentStoreCoordinatorDidPushChangesInSyncSession() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PersistentStoreCoordinatorDidPushChangesInSyncSession.Value, Native.Library, "persistentStoreCoordinator:didPushChangesInSyncSession:"u8)));
         public void PersistentStoreCoordinatorDidPushChangesInSyncSession(CoreData.NSPersistentStoreCoordinator arg_coordinator, SyncServices.ISyncSession arg_session) =>
             ((delegate* unmanaged<nint, nint, CoreData.NSPersistentStoreCoordinator, SyncServices.ISyncSession, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PersistentStoreCoordinatorDidPushChangesInSyncSession.Value, Native.Library, "persistentStoreCoordinator:didPushChangesInSyncSession:"u8), arg_coordinator, arg_session);
         private static class Cache_PersistentStoreCoordinatorWillPullChangesInSyncSession { internal static nint Value; }
+        public bool CanInvoke_PersistentStoreCoordinatorWillPullChangesInSyncSession() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PersistentStoreCoordinatorWillPullChangesInSyncSession.Value, Native.Library, "persistentStoreCoordinator:willPullChangesInSyncSession:"u8)));
         public void PersistentStoreCoordinatorWillPullChangesInSyncSession(CoreData.NSPersistentStoreCoordinator arg_coordinator, SyncServices.ISyncSession arg_session) =>
             ((delegate* unmanaged<nint, nint, CoreData.NSPersistentStoreCoordinator, SyncServices.ISyncSession, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PersistentStoreCoordinatorWillPullChangesInSyncSession.Value, Native.Library, "persistentStoreCoordinator:willPullChangesInSyncSession:"u8), arg_coordinator, arg_session);
         private static class Cache_PersistentStoreCoordinatorDidPullChangesInSyncSession { internal static nint Value; }
+        public bool CanInvoke_PersistentStoreCoordinatorDidPullChangesInSyncSession() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PersistentStoreCoordinatorDidPullChangesInSyncSession.Value, Native.Library, "persistentStoreCoordinator:didPullChangesInSyncSession:"u8)));
         public void PersistentStoreCoordinatorDidPullChangesInSyncSession(CoreData.NSPersistentStoreCoordinator arg_coordinator, SyncServices.ISyncSession arg_session) =>
             ((delegate* unmanaged<nint, nint, CoreData.NSPersistentStoreCoordinator, SyncServices.ISyncSession, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PersistentStoreCoordinatorDidPullChangesInSyncSession.Value, Native.Library, "persistentStoreCoordinator:didPullChangesInSyncSession:"u8), arg_coordinator, arg_session);
         private static class Cache_PersistentStoreCoordinatorDidFinishSyncSession { internal static nint Value; }
+        public bool CanInvoke_PersistentStoreCoordinatorDidFinishSyncSession() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PersistentStoreCoordinatorDidFinishSyncSession.Value, Native.Library, "persistentStoreCoordinator:didFinishSyncSession:"u8)));
         public void PersistentStoreCoordinatorDidFinishSyncSession(CoreData.NSPersistentStoreCoordinator arg_coordinator, SyncServices.ISyncSession arg_session) =>
             ((delegate* unmanaged<nint, nint, CoreData.NSPersistentStoreCoordinator, SyncServices.ISyncSession, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PersistentStoreCoordinatorDidFinishSyncSession.Value, Native.Library, "persistentStoreCoordinator:didFinishSyncSession:"u8), arg_coordinator, arg_session);
         private static class Cache_PersistentStoreCoordinatorDidCancelSyncSessionError { internal static nint Value; }
+        public bool CanInvoke_PersistentStoreCoordinatorDidCancelSyncSessionError() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PersistentStoreCoordinatorDidCancelSyncSessionError.Value, Native.Library, "persistentStoreCoordinator:didCancelSyncSession:error:"u8)));
         public void PersistentStoreCoordinatorDidCancelSyncSessionError(CoreData.NSPersistentStoreCoordinator arg_coordinator, SyncServices.ISyncSession arg_session, Foundation.NSError arg_error) =>
             ((delegate* unmanaged<nint, nint, CoreData.NSPersistentStoreCoordinator, SyncServices.ISyncSession, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PersistentStoreCoordinatorDidCancelSyncSessionError.Value, Native.Library, "persistentStoreCoordinator:didCancelSyncSession:error:"u8), arg_coordinator, arg_session, arg_error);
         private static class Cache_PersistentStoreCoordinatorWillPushRecordForManagedObjectInSyncSession { internal static nint Value; }
+        public bool CanInvoke_PersistentStoreCoordinatorWillPushRecordForManagedObjectInSyncSession() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PersistentStoreCoordinatorWillPushRecordForManagedObjectInSyncSession.Value, Native.Library, "persistentStoreCoordinator:willPushRecord:forManagedObject:inSyncSession:"u8)));
         public Foundation.NSDictionary PersistentStoreCoordinatorWillPushRecordForManagedObjectInSyncSession(CoreData.NSPersistentStoreCoordinator arg_coordinator, Foundation.NSDictionary arg_record, CoreData.NSManagedObject arg_managedObject, SyncServices.ISyncSession arg_session) =>
             ((delegate* unmanaged<nint, nint, CoreData.NSPersistentStoreCoordinator, Foundation.NSDictionary, CoreData.NSManagedObject, SyncServices.ISyncSession, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PersistentStoreCoordinatorWillPushRecordForManagedObjectInSyncSession.Value, Native.Library, "persistentStoreCoordinator:willPushRecord:forManagedObject:inSyncSession:"u8), arg_coordinator, arg_record, arg_managedObject, arg_session);
         private static class Cache_PersistentStoreCoordinatorWillDeleteRecordWithIdentifierInSyncSession { internal static nint Value; }
+        public bool CanInvoke_PersistentStoreCoordinatorWillDeleteRecordWithIdentifierInSyncSession() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PersistentStoreCoordinatorWillDeleteRecordWithIdentifierInSyncSession.Value, Native.Library, "persistentStoreCoordinator:willDeleteRecordWithIdentifier:inSyncSession:"u8)));
         public bool PersistentStoreCoordinatorWillDeleteRecordWithIdentifierInSyncSession(CoreData.NSPersistentStoreCoordinator arg_coordinator, Foundation.NSString arg_identifier, SyncServices.ISyncSession arg_session) =>
             ((delegate* unmanaged<nint, nint, CoreData.NSPersistentStoreCoordinator, Foundation.NSString, SyncServices.ISyncSession, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PersistentStoreCoordinatorWillDeleteRecordWithIdentifierInSyncSession.Value, Native.Library, "persistentStoreCoordinator:willDeleteRecordWithIdentifier:inSyncSession:"u8), arg_coordinator, arg_identifier, arg_session);
         private static class Cache_PersistentStoreCoordinatorWillApplyChangeToManagedObjectInSyncSession { internal static nint Value; }
+        public bool CanInvoke_PersistentStoreCoordinatorWillApplyChangeToManagedObjectInSyncSession() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PersistentStoreCoordinatorWillApplyChangeToManagedObjectInSyncSession.Value, Native.Library, "persistentStoreCoordinator:willApplyChange:toManagedObject:inSyncSession:"u8)));
         public SyncServices.ISyncChange PersistentStoreCoordinatorWillApplyChangeToManagedObjectInSyncSession(CoreData.NSPersistentStoreCoordinator arg_coordinator, SyncServices.ISyncChange arg_change, CoreData.NSManagedObject arg_managedObject, SyncServices.ISyncSession arg_session) =>
             ((delegate* unmanaged<nint, nint, CoreData.NSPersistentStoreCoordinator, SyncServices.ISyncChange, CoreData.NSManagedObject, SyncServices.ISyncSession, SyncServices.ISyncChange>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PersistentStoreCoordinatorWillApplyChangeToManagedObjectInSyncSession.Value, Native.Library, "persistentStoreCoordinator:willApplyChange:toManagedObject:inSyncSession:"u8), arg_coordinator, arg_change, arg_managedObject, arg_session);
         private static class Cache_PersistentStoreCoordinatorDidApplyChangeToManagedObjectInSyncSession { internal static nint Value; }
+        public bool CanInvoke_PersistentStoreCoordinatorDidApplyChangeToManagedObjectInSyncSession() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PersistentStoreCoordinatorDidApplyChangeToManagedObjectInSyncSession.Value, Native.Library, "persistentStoreCoordinator:didApplyChange:toManagedObject:inSyncSession:"u8)));
         public void PersistentStoreCoordinatorDidApplyChangeToManagedObjectInSyncSession(CoreData.NSPersistentStoreCoordinator arg_coordinator, SyncServices.ISyncChange arg_change, CoreData.NSManagedObject arg_managedObject, SyncServices.ISyncSession arg_session) =>
             ((delegate* unmanaged<nint, nint, CoreData.NSPersistentStoreCoordinator, SyncServices.ISyncChange, CoreData.NSManagedObject, SyncServices.ISyncSession, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PersistentStoreCoordinatorDidApplyChangeToManagedObjectInSyncSession.Value, Native.Library, "persistentStoreCoordinator:didApplyChange:toManagedObject:inSyncSession:"u8), arg_coordinator, arg_change, arg_managedObject, arg_session);
         private static class Cache_PersistentStoreCoordinatorDidCommitChangesInSyncSession { internal static nint Value; }
+        public bool CanInvoke_PersistentStoreCoordinatorDidCommitChangesInSyncSession() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PersistentStoreCoordinatorDidCommitChangesInSyncSession.Value, Native.Library, "persistentStoreCoordinator:didCommitChanges:inSyncSession:"u8)));
         public void PersistentStoreCoordinatorDidCommitChangesInSyncSession(CoreData.NSPersistentStoreCoordinator arg_coordinator, Foundation.NSDictionary arg_changes, SyncServices.ISyncSession arg_session) =>
             ((delegate* unmanaged<nint, nint, CoreData.NSPersistentStoreCoordinator, Foundation.NSDictionary, SyncServices.ISyncSession, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PersistentStoreCoordinatorDidCommitChangesInSyncSession.Value, Native.Library, "persistentStoreCoordinator:didCommitChanges:inSyncSession:"u8), arg_coordinator, arg_changes, arg_session);
     }

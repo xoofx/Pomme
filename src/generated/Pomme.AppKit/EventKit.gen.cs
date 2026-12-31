@@ -186,9 +186,6 @@ public static unsafe partial class EventKit
         private static class Cache_BirthdayContactIdentifier { internal static nint Value; }
         public Foundation.NSString BirthdayContactIdentifier() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BirthdayContactIdentifier.Value, Native.Library, "birthdayContactIdentifier"u8));
-        private static class Cache_BirthdayPersonID { internal static nint Value; }
-        public nint BirthdayPersonID() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BirthdayPersonID.Value, Native.Library, "birthdayPersonID"u8));
         private static class Cache_BirthdayPersonUniqueID { internal static nint Value; }
         public Foundation.NSString BirthdayPersonUniqueID() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BirthdayPersonUniqueID.Value, Native.Library, "birthdayPersonUniqueID"u8));
@@ -212,9 +209,6 @@ public static unsafe partial class EventKit
         private static class Cache_RemoveRecurrenceRule { internal static nint Value; }
         public void RemoveRecurrenceRule(EventKit.EKRecurrenceRule arg_rule) =>
             ((delegate* unmanaged<nint, nint, EventKit.EKRecurrenceRule, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RemoveRecurrenceRule.Value, Native.Library, "removeRecurrenceRule:"u8), arg_rule);
-        private static class Cache_UUID { internal static nint Value; }
-        public Foundation.NSString UUID() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UUID.Value, Native.Library, "UUID"u8));
         private static class Cache_Calendar { internal static nint Value; }
         public EventKit.EKCalendar Calendar() =>
             ((delegate* unmanaged<nint, nint, EventKit.EKCalendar>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Calendar.Value, Native.Library, "calendar"u8));
@@ -298,9 +292,6 @@ public static unsafe partial class EventKit
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "EKCalendar"u8);
         public EventKit.EKObject AsEKObject => new(Handle);
-        private static class Cache_CalendarWithEventStore { internal static nint Value; }
-        public static EventKit.EKCalendar CalendarWithEventStore(EventKit.EKEventStore arg_eventStore) =>
-            ((delegate* unmanaged<nint, nint, EventKit.EKEventStore, EventKit.EKCalendar>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CalendarWithEventStore.Value, Native.Library, "calendarWithEventStore:"u8), arg_eventStore);
         private static class Cache_CalendarForEntityTypeEventStore { internal static nint Value; }
         public static EventKit.EKCalendar CalendarForEntityTypeEventStore(EventKit.EKEntityType arg_entityType, EventKit.EKEventStore arg_eventStore) =>
             ((delegate* unmanaged<nint, nint, EventKit.EKEntityType, EventKit.EKEventStore, EventKit.EKCalendar>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CalendarForEntityTypeEventStore.Value, Native.Library, "calendarForEntityType:eventStore:"u8), arg_entityType, arg_eventStore);
@@ -468,9 +459,6 @@ public static unsafe partial class EventKit
         private static class Cache_Sources { internal static nint Value; }
         public Foundation.NSArray Sources() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Sources.Value, Native.Library, "sources"u8));
-        private static class Cache_Calendars { internal static nint Value; }
-        public Foundation.NSArray Calendars() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Calendars.Value, Native.Library, "calendars"u8));
         private static class Cache_DefaultCalendarForNewEvents { internal static nint Value; }
         public EventKit.EKCalendar DefaultCalendarForNewEvents() =>
             ((delegate* unmanaged<nint, nint, EventKit.EKCalendar>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DefaultCalendarForNewEvents.Value, Native.Library, "defaultCalendarForNewEvents"u8));
@@ -494,9 +482,6 @@ public static unsafe partial class EventKit
         private static class Cache_Title { internal static nint Value; }
         public Foundation.NSString Title() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Title.Value, Native.Library, "title"u8));
-        private static class Cache_Calendars { internal static nint Value; }
-        public Foundation.NSSet Calendars() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSSet>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Calendars.Value, Native.Library, "calendars"u8));
         private static class Cache_IsDelegate { internal static nint Value; }
         public bool IsDelegate() =>
             ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsDelegate.Value, Native.Library, "isDelegate"u8));
@@ -683,12 +668,6 @@ public static unsafe partial class EventKit
         private static class Cache_InitWithTitleIdentifier { internal static nint Value; }
         public EKVirtualConferenceRoomTypeDescriptor InitWithTitleIdentifier(Foundation.NSString arg_title, Foundation.NSString arg_identifier) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSString, EKVirtualConferenceRoomTypeDescriptor>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithTitleIdentifier.Value, Native.Library, "initWithTitle:identifier:"u8), arg_title, arg_identifier);
-        private static class Cache_Init { internal static nint Value; }
-        public EKVirtualConferenceRoomTypeDescriptor Init() =>
-            ((delegate* unmanaged<nint, nint, EKVirtualConferenceRoomTypeDescriptor>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static EKVirtualConferenceRoomTypeDescriptor New() =>
-            ((delegate* unmanaged<nint, nint, EKVirtualConferenceRoomTypeDescriptor>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_Title { internal static nint Value; }
         public Foundation.NSString Title() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Title.Value, Native.Library, "title"u8));
@@ -706,12 +685,6 @@ public static unsafe partial class EventKit
         private static class Cache_InitWithTitleURL { internal static nint Value; }
         public EKVirtualConferenceURLDescriptor InitWithTitleURL(Foundation.NSString arg_title, Foundation.NSURL arg_URL) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSURL, EKVirtualConferenceURLDescriptor>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithTitleURL.Value, Native.Library, "initWithTitle:URL:"u8), arg_title, arg_URL);
-        private static class Cache_Init { internal static nint Value; }
-        public EKVirtualConferenceURLDescriptor Init() =>
-            ((delegate* unmanaged<nint, nint, EKVirtualConferenceURLDescriptor>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static EKVirtualConferenceURLDescriptor New() =>
-            ((delegate* unmanaged<nint, nint, EKVirtualConferenceURLDescriptor>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_Title { internal static nint Value; }
         public Foundation.NSString Title() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Title.Value, Native.Library, "title"u8));
@@ -729,12 +702,6 @@ public static unsafe partial class EventKit
         private static class Cache_InitWithTitleURLDescriptorsConferenceDetails { internal static nint Value; }
         public EKVirtualConferenceDescriptor InitWithTitleURLDescriptorsConferenceDetails(Foundation.NSString arg_title, Foundation.NSArray arg_URLDescriptors, Foundation.NSString arg_conferenceDetails) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSArray, Foundation.NSString, EKVirtualConferenceDescriptor>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithTitleURLDescriptorsConferenceDetails.Value, Native.Library, "initWithTitle:URLDescriptors:conferenceDetails:"u8), arg_title, arg_URLDescriptors, arg_conferenceDetails);
-        private static class Cache_Init { internal static nint Value; }
-        public EKVirtualConferenceDescriptor Init() =>
-            ((delegate* unmanaged<nint, nint, EKVirtualConferenceDescriptor>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static EKVirtualConferenceDescriptor New() =>
-            ((delegate* unmanaged<nint, nint, EKVirtualConferenceDescriptor>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_Title { internal static nint Value; }
         public Foundation.NSString Title() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Title.Value, Native.Library, "title"u8));

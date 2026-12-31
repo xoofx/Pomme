@@ -177,12 +177,6 @@ public static unsafe partial class SpriteKit
         private static class Cache_SetUserInteractionEnabled { internal static nint Value; }
         public void SetUserInteractionEnabled(bool arg_userInteractionEnabled) =>
             ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetUserInteractionEnabled.Value, Native.Library, "setUserInteractionEnabled:"u8), arg_userInteractionEnabled);
-        private static class Cache_FocusBehavior { internal static nint Value; }
-        public SpriteKit.SKNodeFocusBehavior FocusBehavior() =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKNodeFocusBehavior>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FocusBehavior.Value, Native.Library, "focusBehavior"u8));
-        private static class Cache_SetFocusBehavior { internal static nint Value; }
-        public void SetFocusBehavior(SpriteKit.SKNodeFocusBehavior arg_focusBehavior) =>
-            ((delegate* unmanaged<nint, nint, SpriteKit.SKNodeFocusBehavior, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetFocusBehavior.Value, Native.Library, "setFocusBehavior:"u8), arg_focusBehavior);
         private static class Cache_Parent { internal static nint Value; }
         public SpriteKit.SKNode Parent() =>
             ((delegate* unmanaged<nint, nint, SpriteKit.SKNode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Parent.Value, Native.Library, "parent"u8));
@@ -703,18 +697,28 @@ public static unsafe partial class SpriteKit
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "SKSceneDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_UpdateForScene { internal static nint Value; }
+        public bool CanInvoke_UpdateForScene() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_UpdateForScene.Value, Native.Library, "update:forScene:"u8)));
         public void UpdateForScene(double arg_currentTime, SpriteKit.SKScene arg_scene) =>
             ((delegate* unmanaged<nint, nint, double, SpriteKit.SKScene, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UpdateForScene.Value, Native.Library, "update:forScene:"u8), arg_currentTime, arg_scene);
         private static class Cache_DidEvaluateActionsForScene { internal static nint Value; }
+        public bool CanInvoke_DidEvaluateActionsForScene() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_DidEvaluateActionsForScene.Value, Native.Library, "didEvaluateActionsForScene:"u8)));
         public void DidEvaluateActionsForScene(SpriteKit.SKScene arg_scene) =>
             ((delegate* unmanaged<nint, nint, SpriteKit.SKScene, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DidEvaluateActionsForScene.Value, Native.Library, "didEvaluateActionsForScene:"u8), arg_scene);
         private static class Cache_DidSimulatePhysicsForScene { internal static nint Value; }
+        public bool CanInvoke_DidSimulatePhysicsForScene() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_DidSimulatePhysicsForScene.Value, Native.Library, "didSimulatePhysicsForScene:"u8)));
         public void DidSimulatePhysicsForScene(SpriteKit.SKScene arg_scene) =>
             ((delegate* unmanaged<nint, nint, SpriteKit.SKScene, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DidSimulatePhysicsForScene.Value, Native.Library, "didSimulatePhysicsForScene:"u8), arg_scene);
         private static class Cache_DidApplyConstraintsForScene { internal static nint Value; }
+        public bool CanInvoke_DidApplyConstraintsForScene() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_DidApplyConstraintsForScene.Value, Native.Library, "didApplyConstraintsForScene:"u8)));
         public void DidApplyConstraintsForScene(SpriteKit.SKScene arg_scene) =>
             ((delegate* unmanaged<nint, nint, SpriteKit.SKScene, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DidApplyConstraintsForScene.Value, Native.Library, "didApplyConstraintsForScene:"u8), arg_scene);
         private static class Cache_DidFinishUpdateForScene { internal static nint Value; }
+        public bool CanInvoke_DidFinishUpdateForScene() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_DidFinishUpdateForScene.Value, Native.Library, "didFinishUpdateForScene:"u8)));
         public void DidFinishUpdateForScene(SpriteKit.SKScene arg_scene) =>
             ((delegate* unmanaged<nint, nint, SpriteKit.SKScene, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DidFinishUpdateForScene.Value, Native.Library, "didFinishUpdateForScene:"u8), arg_scene);
     }
@@ -779,9 +783,13 @@ public static unsafe partial class SpriteKit
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "SKPhysicsContactDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_DidBeginContact { internal static nint Value; }
+        public bool CanInvoke_DidBeginContact() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_DidBeginContact.Value, Native.Library, "didBeginContact:"u8)));
         public void DidBeginContact(SpriteKit.SKPhysicsContact arg_contact) =>
             ((delegate* unmanaged<nint, nint, SpriteKit.SKPhysicsContact, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DidBeginContact.Value, Native.Library, "didBeginContact:"u8), arg_contact);
         private static class Cache_DidEndContact { internal static nint Value; }
+        public bool CanInvoke_DidEndContact() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_DidEndContact.Value, Native.Library, "didEndContact:"u8)));
         public void DidEndContact(SpriteKit.SKPhysicsContact arg_contact) =>
             ((delegate* unmanaged<nint, nint, SpriteKit.SKPhysicsContact, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DidEndContact.Value, Native.Library, "didEndContact:"u8), arg_contact);
     }
@@ -1158,6 +1166,8 @@ public static unsafe partial class SpriteKit
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "SKViewDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_ViewShouldRenderAtTime { internal static nint Value; }
+        public bool CanInvoke_ViewShouldRenderAtTime() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ViewShouldRenderAtTime.Value, Native.Library, "view:shouldRenderAtTime:"u8)));
         public bool ViewShouldRenderAtTime(SpriteKit.SKView arg_view, double arg_time) =>
             ((delegate* unmanaged<nint, nint, SpriteKit.SKView, double, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ViewShouldRenderAtTime.Value, Native.Library, "view:shouldRenderAtTime:"u8), arg_view, arg_time);
     }

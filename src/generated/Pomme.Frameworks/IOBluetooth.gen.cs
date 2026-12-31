@@ -1082,18 +1082,28 @@ public static unsafe partial class IOBluetooth
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "IOBluetoothDeviceInquiryDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_DeviceInquiryStarted { internal static nint Value; }
+        public bool CanInvoke_DeviceInquiryStarted() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_DeviceInquiryStarted.Value, Native.Library, "deviceInquiryStarted:"u8)));
         public void DeviceInquiryStarted(IOBluetooth.IOBluetoothDeviceInquiry arg_sender) =>
             ((delegate* unmanaged<nint, nint, IOBluetooth.IOBluetoothDeviceInquiry, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DeviceInquiryStarted.Value, Native.Library, "deviceInquiryStarted:"u8), arg_sender);
         private static class Cache_DeviceInquiryDeviceFoundDevice { internal static nint Value; }
+        public bool CanInvoke_DeviceInquiryDeviceFoundDevice() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_DeviceInquiryDeviceFoundDevice.Value, Native.Library, "deviceInquiryDeviceFound:device:"u8)));
         public void DeviceInquiryDeviceFoundDevice(IOBluetooth.IOBluetoothDeviceInquiry arg_sender, IOBluetooth.IOBluetoothDevice arg_device) =>
             ((delegate* unmanaged<nint, nint, IOBluetooth.IOBluetoothDeviceInquiry, IOBluetooth.IOBluetoothDevice, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DeviceInquiryDeviceFoundDevice.Value, Native.Library, "deviceInquiryDeviceFound:device:"u8), arg_sender, arg_device);
         private static class Cache_DeviceInquiryUpdatingDeviceNamesStartedDevicesRemaining { internal static nint Value; }
+        public bool CanInvoke_DeviceInquiryUpdatingDeviceNamesStartedDevicesRemaining() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_DeviceInquiryUpdatingDeviceNamesStartedDevicesRemaining.Value, Native.Library, "deviceInquiryUpdatingDeviceNamesStarted:devicesRemaining:"u8)));
         public void DeviceInquiryUpdatingDeviceNamesStartedDevicesRemaining(IOBluetooth.IOBluetoothDeviceInquiry arg_sender, uint arg_devicesRemaining) =>
             ((delegate* unmanaged<nint, nint, IOBluetooth.IOBluetoothDeviceInquiry, uint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DeviceInquiryUpdatingDeviceNamesStartedDevicesRemaining.Value, Native.Library, "deviceInquiryUpdatingDeviceNamesStarted:devicesRemaining:"u8), arg_sender, arg_devicesRemaining);
         private static class Cache_DeviceInquiryDeviceNameUpdatedDeviceDevicesRemaining { internal static nint Value; }
+        public bool CanInvoke_DeviceInquiryDeviceNameUpdatedDeviceDevicesRemaining() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_DeviceInquiryDeviceNameUpdatedDeviceDevicesRemaining.Value, Native.Library, "deviceInquiryDeviceNameUpdated:device:devicesRemaining:"u8)));
         public void DeviceInquiryDeviceNameUpdatedDeviceDevicesRemaining(IOBluetooth.IOBluetoothDeviceInquiry arg_sender, IOBluetooth.IOBluetoothDevice arg_device, uint arg_devicesRemaining) =>
             ((delegate* unmanaged<nint, nint, IOBluetooth.IOBluetoothDeviceInquiry, IOBluetooth.IOBluetoothDevice, uint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DeviceInquiryDeviceNameUpdatedDeviceDevicesRemaining.Value, Native.Library, "deviceInquiryDeviceNameUpdated:device:devicesRemaining:"u8), arg_sender, arg_device, arg_devicesRemaining);
         private static class Cache_DeviceInquiryCompleteErrorAborted { internal static nint Value; }
+        public bool CanInvoke_DeviceInquiryCompleteErrorAborted() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_DeviceInquiryCompleteErrorAborted.Value, Native.Library, "deviceInquiryComplete:error:aborted:"u8)));
         public void DeviceInquiryCompleteErrorAborted(IOBluetooth.IOBluetoothDeviceInquiry arg_sender, int arg_error, bool arg_aborted) =>
             ((delegate* unmanaged<nint, nint, IOBluetooth.IOBluetoothDeviceInquiry, int, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DeviceInquiryCompleteErrorAborted.Value, Native.Library, "deviceInquiryComplete:error:aborted:"u8), arg_sender, arg_error, arg_aborted);
     }
@@ -1104,27 +1114,43 @@ public static unsafe partial class IOBluetooth
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "IOBluetoothDevicePairDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_DevicePairingStarted { internal static nint Value; }
+        public bool CanInvoke_DevicePairingStarted() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_DevicePairingStarted.Value, Native.Library, "devicePairingStarted:"u8)));
         public void DevicePairingStarted(ObjCRuntime.ObjCObject arg_sender) =>
             ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DevicePairingStarted.Value, Native.Library, "devicePairingStarted:"u8), arg_sender);
         private static class Cache_DevicePairingConnecting { internal static nint Value; }
+        public bool CanInvoke_DevicePairingConnecting() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_DevicePairingConnecting.Value, Native.Library, "devicePairingConnecting:"u8)));
         public void DevicePairingConnecting(ObjCRuntime.ObjCObject arg_sender) =>
             ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DevicePairingConnecting.Value, Native.Library, "devicePairingConnecting:"u8), arg_sender);
         private static class Cache_DevicePairingConnected { internal static nint Value; }
+        public bool CanInvoke_DevicePairingConnected() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_DevicePairingConnected.Value, Native.Library, "devicePairingConnected:"u8)));
         public void DevicePairingConnected(ObjCRuntime.ObjCObject arg_sender) =>
             ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DevicePairingConnected.Value, Native.Library, "devicePairingConnected:"u8), arg_sender);
         private static class Cache_DevicePairingPINCodeRequest { internal static nint Value; }
+        public bool CanInvoke_DevicePairingPINCodeRequest() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_DevicePairingPINCodeRequest.Value, Native.Library, "devicePairingPINCodeRequest:"u8)));
         public void DevicePairingPINCodeRequest(ObjCRuntime.ObjCObject arg_sender) =>
             ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DevicePairingPINCodeRequest.Value, Native.Library, "devicePairingPINCodeRequest:"u8), arg_sender);
         private static class Cache_DevicePairingUserConfirmationRequestNumericValue { internal static nint Value; }
+        public bool CanInvoke_DevicePairingUserConfirmationRequestNumericValue() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_DevicePairingUserConfirmationRequestNumericValue.Value, Native.Library, "devicePairingUserConfirmationRequest:numericValue:"u8)));
         public void DevicePairingUserConfirmationRequestNumericValue(ObjCRuntime.ObjCObject arg_sender, uint arg_numericValue) =>
             ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, uint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DevicePairingUserConfirmationRequestNumericValue.Value, Native.Library, "devicePairingUserConfirmationRequest:numericValue:"u8), arg_sender, arg_numericValue);
         private static class Cache_DevicePairingUserPasskeyNotificationPasskey { internal static nint Value; }
+        public bool CanInvoke_DevicePairingUserPasskeyNotificationPasskey() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_DevicePairingUserPasskeyNotificationPasskey.Value, Native.Library, "devicePairingUserPasskeyNotification:passkey:"u8)));
         public void DevicePairingUserPasskeyNotificationPasskey(ObjCRuntime.ObjCObject arg_sender, uint arg_passkey) =>
             ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, uint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DevicePairingUserPasskeyNotificationPasskey.Value, Native.Library, "devicePairingUserPasskeyNotification:passkey:"u8), arg_sender, arg_passkey);
         private static class Cache_DevicePairingFinishedError { internal static nint Value; }
+        public bool CanInvoke_DevicePairingFinishedError() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_DevicePairingFinishedError.Value, Native.Library, "devicePairingFinished:error:"u8)));
         public void DevicePairingFinishedError(ObjCRuntime.ObjCObject arg_sender, int arg_error) =>
             ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, int, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DevicePairingFinishedError.Value, Native.Library, "devicePairingFinished:error:"u8), arg_sender, arg_error);
         private static class Cache_DeviceSimplePairingCompleteStatus { internal static nint Value; }
+        public bool CanInvoke_DeviceSimplePairingCompleteStatus() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_DeviceSimplePairingCompleteStatus.Value, Native.Library, "deviceSimplePairingComplete:status:"u8)));
         public void DeviceSimplePairingCompleteStatus(ObjCRuntime.ObjCObject arg_sender, byte arg_status) =>
             ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, byte, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DeviceSimplePairingCompleteStatus.Value, Native.Library, "deviceSimplePairingComplete:status:"u8), arg_sender, arg_status);
     }
@@ -1208,21 +1234,33 @@ public static unsafe partial class IOBluetooth
         public static implicit operator ObjCRuntime.ObjCObject(IOBluetoothL2CAPChannelDelegateProtocol value) => new(value.Handle);
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "IOBluetoothL2CAPChannelDelegate"u8);
         private static class Cache_L2capChannelDataDataLength { internal static nint Value; }
+        public bool CanInvoke_L2capChannelDataDataLength() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_L2capChannelDataDataLength.Value, Native.Library, "l2capChannelData:data:length:"u8)));
         public void L2capChannelDataDataLength(IOBluetooth.IOBluetoothL2CAPChannel arg_l2capChannel, void* arg_dataPointer, nuint arg_dataLength) =>
             ((delegate* unmanaged<nint, nint, IOBluetooth.IOBluetoothL2CAPChannel, void*, nuint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_L2capChannelDataDataLength.Value, Native.Library, "l2capChannelData:data:length:"u8), arg_l2capChannel, arg_dataPointer, arg_dataLength);
         private static class Cache_L2capChannelOpenCompleteStatus { internal static nint Value; }
+        public bool CanInvoke_L2capChannelOpenCompleteStatus() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_L2capChannelOpenCompleteStatus.Value, Native.Library, "l2capChannelOpenComplete:status:"u8)));
         public void L2capChannelOpenCompleteStatus(IOBluetooth.IOBluetoothL2CAPChannel arg_l2capChannel, int arg_error) =>
             ((delegate* unmanaged<nint, nint, IOBluetooth.IOBluetoothL2CAPChannel, int, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_L2capChannelOpenCompleteStatus.Value, Native.Library, "l2capChannelOpenComplete:status:"u8), arg_l2capChannel, arg_error);
         private static class Cache_L2capChannelClosed { internal static nint Value; }
+        public bool CanInvoke_L2capChannelClosed() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_L2capChannelClosed.Value, Native.Library, "l2capChannelClosed:"u8)));
         public void L2capChannelClosed(IOBluetooth.IOBluetoothL2CAPChannel arg_l2capChannel) =>
             ((delegate* unmanaged<nint, nint, IOBluetooth.IOBluetoothL2CAPChannel, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_L2capChannelClosed.Value, Native.Library, "l2capChannelClosed:"u8), arg_l2capChannel);
         private static class Cache_L2capChannelReconfigured { internal static nint Value; }
+        public bool CanInvoke_L2capChannelReconfigured() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_L2capChannelReconfigured.Value, Native.Library, "l2capChannelReconfigured:"u8)));
         public void L2capChannelReconfigured(IOBluetooth.IOBluetoothL2CAPChannel arg_l2capChannel) =>
             ((delegate* unmanaged<nint, nint, IOBluetooth.IOBluetoothL2CAPChannel, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_L2capChannelReconfigured.Value, Native.Library, "l2capChannelReconfigured:"u8), arg_l2capChannel);
         private static class Cache_L2capChannelWriteCompleteRefconStatus { internal static nint Value; }
+        public bool CanInvoke_L2capChannelWriteCompleteRefconStatus() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_L2capChannelWriteCompleteRefconStatus.Value, Native.Library, "l2capChannelWriteComplete:refcon:status:"u8)));
         public void L2capChannelWriteCompleteRefconStatus(IOBluetooth.IOBluetoothL2CAPChannel arg_l2capChannel, void* arg_refcon, int arg_error) =>
             ((delegate* unmanaged<nint, nint, IOBluetooth.IOBluetoothL2CAPChannel, void*, int, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_L2capChannelWriteCompleteRefconStatus.Value, Native.Library, "l2capChannelWriteComplete:refcon:status:"u8), arg_l2capChannel, arg_refcon, arg_error);
         private static class Cache_L2capChannelQueueSpaceAvailable { internal static nint Value; }
+        public bool CanInvoke_L2capChannelQueueSpaceAvailable() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_L2capChannelQueueSpaceAvailable.Value, Native.Library, "l2capChannelQueueSpaceAvailable:"u8)));
         public void L2capChannelQueueSpaceAvailable(IOBluetooth.IOBluetoothL2CAPChannel arg_l2capChannel) =>
             ((delegate* unmanaged<nint, nint, IOBluetooth.IOBluetoothL2CAPChannel, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_L2capChannelQueueSpaceAvailable.Value, Native.Library, "l2capChannelQueueSpaceAvailable:"u8), arg_l2capChannel);
     }
@@ -1232,27 +1270,43 @@ public static unsafe partial class IOBluetooth
         public static implicit operator ObjCRuntime.ObjCObject(IOBluetoothRFCOMMChannelDelegateProtocol value) => new(value.Handle);
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "IOBluetoothRFCOMMChannelDelegate"u8);
         private static class Cache_RfcommChannelDataDataLength { internal static nint Value; }
+        public bool CanInvoke_RfcommChannelDataDataLength() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_RfcommChannelDataDataLength.Value, Native.Library, "rfcommChannelData:data:length:"u8)));
         public void RfcommChannelDataDataLength(IOBluetooth.IOBluetoothRFCOMMChannel arg_rfcommChannel, void* arg_dataPointer, nuint arg_dataLength) =>
             ((delegate* unmanaged<nint, nint, IOBluetooth.IOBluetoothRFCOMMChannel, void*, nuint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RfcommChannelDataDataLength.Value, Native.Library, "rfcommChannelData:data:length:"u8), arg_rfcommChannel, arg_dataPointer, arg_dataLength);
         private static class Cache_RfcommChannelOpenCompleteStatus { internal static nint Value; }
+        public bool CanInvoke_RfcommChannelOpenCompleteStatus() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_RfcommChannelOpenCompleteStatus.Value, Native.Library, "rfcommChannelOpenComplete:status:"u8)));
         public void RfcommChannelOpenCompleteStatus(IOBluetooth.IOBluetoothRFCOMMChannel arg_rfcommChannel, int arg_error) =>
             ((delegate* unmanaged<nint, nint, IOBluetooth.IOBluetoothRFCOMMChannel, int, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RfcommChannelOpenCompleteStatus.Value, Native.Library, "rfcommChannelOpenComplete:status:"u8), arg_rfcommChannel, arg_error);
         private static class Cache_RfcommChannelClosed { internal static nint Value; }
+        public bool CanInvoke_RfcommChannelClosed() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_RfcommChannelClosed.Value, Native.Library, "rfcommChannelClosed:"u8)));
         public void RfcommChannelClosed(IOBluetooth.IOBluetoothRFCOMMChannel arg_rfcommChannel) =>
             ((delegate* unmanaged<nint, nint, IOBluetooth.IOBluetoothRFCOMMChannel, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RfcommChannelClosed.Value, Native.Library, "rfcommChannelClosed:"u8), arg_rfcommChannel);
         private static class Cache_RfcommChannelControlSignalsChanged { internal static nint Value; }
+        public bool CanInvoke_RfcommChannelControlSignalsChanged() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_RfcommChannelControlSignalsChanged.Value, Native.Library, "rfcommChannelControlSignalsChanged:"u8)));
         public void RfcommChannelControlSignalsChanged(IOBluetooth.IOBluetoothRFCOMMChannel arg_rfcommChannel) =>
             ((delegate* unmanaged<nint, nint, IOBluetooth.IOBluetoothRFCOMMChannel, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RfcommChannelControlSignalsChanged.Value, Native.Library, "rfcommChannelControlSignalsChanged:"u8), arg_rfcommChannel);
         private static class Cache_RfcommChannelFlowControlChanged { internal static nint Value; }
+        public bool CanInvoke_RfcommChannelFlowControlChanged() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_RfcommChannelFlowControlChanged.Value, Native.Library, "rfcommChannelFlowControlChanged:"u8)));
         public void RfcommChannelFlowControlChanged(IOBluetooth.IOBluetoothRFCOMMChannel arg_rfcommChannel) =>
             ((delegate* unmanaged<nint, nint, IOBluetooth.IOBluetoothRFCOMMChannel, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RfcommChannelFlowControlChanged.Value, Native.Library, "rfcommChannelFlowControlChanged:"u8), arg_rfcommChannel);
         private static class Cache_RfcommChannelWriteCompleteRefconStatus { internal static nint Value; }
+        public bool CanInvoke_RfcommChannelWriteCompleteRefconStatus() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_RfcommChannelWriteCompleteRefconStatus.Value, Native.Library, "rfcommChannelWriteComplete:refcon:status:"u8)));
         public void RfcommChannelWriteCompleteRefconStatus(IOBluetooth.IOBluetoothRFCOMMChannel arg_rfcommChannel, void* arg_refcon, int arg_error) =>
             ((delegate* unmanaged<nint, nint, IOBluetooth.IOBluetoothRFCOMMChannel, void*, int, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RfcommChannelWriteCompleteRefconStatus.Value, Native.Library, "rfcommChannelWriteComplete:refcon:status:"u8), arg_rfcommChannel, arg_refcon, arg_error);
         private static class Cache_RfcommChannelWriteCompleteRefconStatusBytesWritten { internal static nint Value; }
+        public bool CanInvoke_RfcommChannelWriteCompleteRefconStatusBytesWritten() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_RfcommChannelWriteCompleteRefconStatusBytesWritten.Value, Native.Library, "rfcommChannelWriteComplete:refcon:status:bytesWritten:"u8)));
         public void RfcommChannelWriteCompleteRefconStatusBytesWritten(IOBluetooth.IOBluetoothRFCOMMChannel arg_rfcommChannel, void* arg_refcon, int arg_error, nuint arg_length) =>
             ((delegate* unmanaged<nint, nint, IOBluetooth.IOBluetoothRFCOMMChannel, void*, int, nuint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RfcommChannelWriteCompleteRefconStatusBytesWritten.Value, Native.Library, "rfcommChannelWriteComplete:refcon:status:bytesWritten:"u8), arg_rfcommChannel, arg_refcon, arg_error, arg_length);
         private static class Cache_RfcommChannelQueueSpaceAvailable { internal static nint Value; }
+        public bool CanInvoke_RfcommChannelQueueSpaceAvailable() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_RfcommChannelQueueSpaceAvailable.Value, Native.Library, "rfcommChannelQueueSpaceAvailable:"u8)));
         public void RfcommChannelQueueSpaceAvailable(IOBluetooth.IOBluetoothRFCOMMChannel arg_rfcommChannel) =>
             ((delegate* unmanaged<nint, nint, IOBluetooth.IOBluetoothRFCOMMChannel, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RfcommChannelQueueSpaceAvailable.Value, Native.Library, "rfcommChannelQueueSpaceAvailable:"u8), arg_rfcommChannel);
     }
@@ -1701,15 +1755,23 @@ public static unsafe partial class IOBluetooth
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "IOBluetoothHandsFreeDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_HandsFreeConnected { internal static nint Value; }
+        public bool CanInvoke_HandsFreeConnected() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_HandsFreeConnected.Value, Native.Library, "handsFree:connected:"u8)));
         public void HandsFreeConnected(IOBluetooth.IOBluetoothHandsFree arg_device, Foundation.NSNumber arg_status) =>
             ((delegate* unmanaged<nint, nint, IOBluetooth.IOBluetoothHandsFree, Foundation.NSNumber, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HandsFreeConnected.Value, Native.Library, "handsFree:connected:"u8), arg_device, arg_status);
         private static class Cache_HandsFreeDisconnected { internal static nint Value; }
+        public bool CanInvoke_HandsFreeDisconnected() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_HandsFreeDisconnected.Value, Native.Library, "handsFree:disconnected:"u8)));
         public void HandsFreeDisconnected(IOBluetooth.IOBluetoothHandsFree arg_device, Foundation.NSNumber arg_status) =>
             ((delegate* unmanaged<nint, nint, IOBluetooth.IOBluetoothHandsFree, Foundation.NSNumber, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HandsFreeDisconnected.Value, Native.Library, "handsFree:disconnected:"u8), arg_device, arg_status);
         private static class Cache_HandsFreeScoConnectionOpened { internal static nint Value; }
+        public bool CanInvoke_HandsFreeScoConnectionOpened() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_HandsFreeScoConnectionOpened.Value, Native.Library, "handsFree:scoConnectionOpened:"u8)));
         public void HandsFreeScoConnectionOpened(IOBluetooth.IOBluetoothHandsFree arg_device, Foundation.NSNumber arg_status) =>
             ((delegate* unmanaged<nint, nint, IOBluetooth.IOBluetoothHandsFree, Foundation.NSNumber, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HandsFreeScoConnectionOpened.Value, Native.Library, "handsFree:scoConnectionOpened:"u8), arg_device, arg_status);
         private static class Cache_HandsFreeScoConnectionClosed { internal static nint Value; }
+        public bool CanInvoke_HandsFreeScoConnectionClosed() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_HandsFreeScoConnectionClosed.Value, Native.Library, "handsFree:scoConnectionClosed:"u8)));
         public void HandsFreeScoConnectionClosed(IOBluetooth.IOBluetoothHandsFree arg_device, Foundation.NSNumber arg_status) =>
             ((delegate* unmanaged<nint, nint, IOBluetooth.IOBluetoothHandsFree, Foundation.NSNumber, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HandsFreeScoConnectionClosed.Value, Native.Library, "handsFree:scoConnectionClosed:"u8), arg_device, arg_status);
     }
@@ -1745,9 +1807,13 @@ public static unsafe partial class IOBluetooth
         public static implicit operator ObjCRuntime.ObjCObject(IOBluetoothHandsFreeAudioGatewayDelegateProtocol value) => new(value.Handle);
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "IOBluetoothHandsFreeAudioGatewayDelegate"u8);
         private static class Cache_HandsFreeHangup { internal static nint Value; }
+        public bool CanInvoke_HandsFreeHangup() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_HandsFreeHangup.Value, Native.Library, "handsFree:hangup:"u8)));
         public void HandsFreeHangup(IOBluetooth.IOBluetoothHandsFreeAudioGateway arg_device, Foundation.NSNumber arg_hangup) =>
             ((delegate* unmanaged<nint, nint, IOBluetooth.IOBluetoothHandsFreeAudioGateway, Foundation.NSNumber, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HandsFreeHangup.Value, Native.Library, "handsFree:hangup:"u8), arg_device, arg_hangup);
         private static class Cache_HandsFreeRedial { internal static nint Value; }
+        public bool CanInvoke_HandsFreeRedial() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_HandsFreeRedial.Value, Native.Library, "handsFree:redial:"u8)));
         public void HandsFreeRedial(IOBluetooth.IOBluetoothHandsFreeAudioGateway arg_device, Foundation.NSNumber arg_redial) =>
             ((delegate* unmanaged<nint, nint, IOBluetooth.IOBluetoothHandsFreeAudioGateway, Foundation.NSNumber, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HandsFreeRedial.Value, Native.Library, "handsFree:redial:"u8), arg_device, arg_redial);
     }
@@ -1832,42 +1898,68 @@ public static unsafe partial class IOBluetooth
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "IOBluetoothHandsFreeDeviceDelegate"u8);
         public IOBluetooth.IOBluetoothHandsFreeDelegateProtocol AsIOBluetoothHandsFreeDelegateProtocol => new(Handle);
         private static class Cache_HandsFreeIsServiceAvailable { internal static nint Value; }
+        public bool CanInvoke_HandsFreeIsServiceAvailable() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_HandsFreeIsServiceAvailable.Value, Native.Library, "handsFree:isServiceAvailable:"u8)));
         public void HandsFreeIsServiceAvailable(IOBluetooth.IOBluetoothHandsFreeDevice arg_device, Foundation.NSNumber arg_isServiceAvailable) =>
             ((delegate* unmanaged<nint, nint, IOBluetooth.IOBluetoothHandsFreeDevice, Foundation.NSNumber, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HandsFreeIsServiceAvailable.Value, Native.Library, "handsFree:isServiceAvailable:"u8), arg_device, arg_isServiceAvailable);
         private static class Cache_HandsFreeIsCallActive { internal static nint Value; }
+        public bool CanInvoke_HandsFreeIsCallActive() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_HandsFreeIsCallActive.Value, Native.Library, "handsFree:isCallActive:"u8)));
         public void HandsFreeIsCallActive(IOBluetooth.IOBluetoothHandsFreeDevice arg_device, Foundation.NSNumber arg_isCallActive) =>
             ((delegate* unmanaged<nint, nint, IOBluetooth.IOBluetoothHandsFreeDevice, Foundation.NSNumber, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HandsFreeIsCallActive.Value, Native.Library, "handsFree:isCallActive:"u8), arg_device, arg_isCallActive);
         private static class Cache_HandsFreeCallSetupMode { internal static nint Value; }
+        public bool CanInvoke_HandsFreeCallSetupMode() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_HandsFreeCallSetupMode.Value, Native.Library, "handsFree:callSetupMode:"u8)));
         public void HandsFreeCallSetupMode(IOBluetooth.IOBluetoothHandsFreeDevice arg_device, Foundation.NSNumber arg_callSetupMode) =>
             ((delegate* unmanaged<nint, nint, IOBluetooth.IOBluetoothHandsFreeDevice, Foundation.NSNumber, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HandsFreeCallSetupMode.Value, Native.Library, "handsFree:callSetupMode:"u8), arg_device, arg_callSetupMode);
         private static class Cache_HandsFreeCallHoldState { internal static nint Value; }
+        public bool CanInvoke_HandsFreeCallHoldState() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_HandsFreeCallHoldState.Value, Native.Library, "handsFree:callHoldState:"u8)));
         public void HandsFreeCallHoldState(IOBluetooth.IOBluetoothHandsFreeDevice arg_device, Foundation.NSNumber arg_callHoldState) =>
             ((delegate* unmanaged<nint, nint, IOBluetooth.IOBluetoothHandsFreeDevice, Foundation.NSNumber, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HandsFreeCallHoldState.Value, Native.Library, "handsFree:callHoldState:"u8), arg_device, arg_callHoldState);
         private static class Cache_HandsFreeSignalStrength { internal static nint Value; }
+        public bool CanInvoke_HandsFreeSignalStrength() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_HandsFreeSignalStrength.Value, Native.Library, "handsFree:signalStrength:"u8)));
         public void HandsFreeSignalStrength(IOBluetooth.IOBluetoothHandsFreeDevice arg_device, Foundation.NSNumber arg_signalStrength) =>
             ((delegate* unmanaged<nint, nint, IOBluetooth.IOBluetoothHandsFreeDevice, Foundation.NSNumber, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HandsFreeSignalStrength.Value, Native.Library, "handsFree:signalStrength:"u8), arg_device, arg_signalStrength);
         private static class Cache_HandsFreeIsRoaming { internal static nint Value; }
+        public bool CanInvoke_HandsFreeIsRoaming() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_HandsFreeIsRoaming.Value, Native.Library, "handsFree:isRoaming:"u8)));
         public void HandsFreeIsRoaming(IOBluetooth.IOBluetoothHandsFreeDevice arg_device, Foundation.NSNumber arg_isRoaming) =>
             ((delegate* unmanaged<nint, nint, IOBluetooth.IOBluetoothHandsFreeDevice, Foundation.NSNumber, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HandsFreeIsRoaming.Value, Native.Library, "handsFree:isRoaming:"u8), arg_device, arg_isRoaming);
         private static class Cache_HandsFreeBatteryCharge { internal static nint Value; }
+        public bool CanInvoke_HandsFreeBatteryCharge() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_HandsFreeBatteryCharge.Value, Native.Library, "handsFree:batteryCharge:"u8)));
         public void HandsFreeBatteryCharge(IOBluetooth.IOBluetoothHandsFreeDevice arg_device, Foundation.NSNumber arg_batteryCharge) =>
             ((delegate* unmanaged<nint, nint, IOBluetooth.IOBluetoothHandsFreeDevice, Foundation.NSNumber, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HandsFreeBatteryCharge.Value, Native.Library, "handsFree:batteryCharge:"u8), arg_device, arg_batteryCharge);
         private static class Cache_HandsFreeIncomingCallFrom { internal static nint Value; }
+        public bool CanInvoke_HandsFreeIncomingCallFrom() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_HandsFreeIncomingCallFrom.Value, Native.Library, "handsFree:incomingCallFrom:"u8)));
         public void HandsFreeIncomingCallFrom(IOBluetooth.IOBluetoothHandsFreeDevice arg_device, Foundation.NSString arg_number) =>
             ((delegate* unmanaged<nint, nint, IOBluetooth.IOBluetoothHandsFreeDevice, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HandsFreeIncomingCallFrom.Value, Native.Library, "handsFree:incomingCallFrom:"u8), arg_device, arg_number);
         private static class Cache_HandsFreeRingAttempt { internal static nint Value; }
+        public bool CanInvoke_HandsFreeRingAttempt() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_HandsFreeRingAttempt.Value, Native.Library, "handsFree:ringAttempt:"u8)));
         public void HandsFreeRingAttempt(IOBluetooth.IOBluetoothHandsFreeDevice arg_device, Foundation.NSNumber arg_ringAttempt) =>
             ((delegate* unmanaged<nint, nint, IOBluetooth.IOBluetoothHandsFreeDevice, Foundation.NSNumber, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HandsFreeRingAttempt.Value, Native.Library, "handsFree:ringAttempt:"u8), arg_device, arg_ringAttempt);
         private static class Cache_HandsFreeCurrentCall { internal static nint Value; }
+        public bool CanInvoke_HandsFreeCurrentCall() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_HandsFreeCurrentCall.Value, Native.Library, "handsFree:currentCall:"u8)));
         public void HandsFreeCurrentCall(IOBluetooth.IOBluetoothHandsFreeDevice arg_device, Foundation.NSDictionary arg_currentCall) =>
             ((delegate* unmanaged<nint, nint, IOBluetooth.IOBluetoothHandsFreeDevice, Foundation.NSDictionary, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HandsFreeCurrentCall.Value, Native.Library, "handsFree:currentCall:"u8), arg_device, arg_currentCall);
         private static class Cache_HandsFreeSubscriberNumber { internal static nint Value; }
+        public bool CanInvoke_HandsFreeSubscriberNumber() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_HandsFreeSubscriberNumber.Value, Native.Library, "handsFree:subscriberNumber:"u8)));
         public void HandsFreeSubscriberNumber(IOBluetooth.IOBluetoothHandsFreeDevice arg_device, Foundation.NSString arg_subscriberNumber) =>
             ((delegate* unmanaged<nint, nint, IOBluetooth.IOBluetoothHandsFreeDevice, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HandsFreeSubscriberNumber.Value, Native.Library, "handsFree:subscriberNumber:"u8), arg_device, arg_subscriberNumber);
         private static class Cache_HandsFreeIncomingSMS { internal static nint Value; }
+        public bool CanInvoke_HandsFreeIncomingSMS() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_HandsFreeIncomingSMS.Value, Native.Library, "handsFree:incomingSMS:"u8)));
         public void HandsFreeIncomingSMS(IOBluetooth.IOBluetoothHandsFreeDevice arg_device, Foundation.NSDictionary arg_sms) =>
             ((delegate* unmanaged<nint, nint, IOBluetooth.IOBluetoothHandsFreeDevice, Foundation.NSDictionary, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HandsFreeIncomingSMS.Value, Native.Library, "handsFree:incomingSMS:"u8), arg_device, arg_sms);
         private static class Cache_HandsFreeUnhandledResultCode { internal static nint Value; }
+        public bool CanInvoke_HandsFreeUnhandledResultCode() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_HandsFreeUnhandledResultCode.Value, Native.Library, "handsFree:unhandledResultCode:"u8)));
         public void HandsFreeUnhandledResultCode(IOBluetooth.IOBluetoothHandsFreeDevice arg_device, Foundation.NSString arg_resultCode) =>
             ((delegate* unmanaged<nint, nint, IOBluetooth.IOBluetoothHandsFreeDevice, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HandsFreeUnhandledResultCode.Value, Native.Library, "handsFree:unhandledResultCode:"u8), arg_device, arg_resultCode);
     }

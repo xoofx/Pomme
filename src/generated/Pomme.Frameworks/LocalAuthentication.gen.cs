@@ -84,12 +84,6 @@ public static unsafe partial class LocalAuthentication
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "LADomainState"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static LADomainState New() =>
-            ((delegate* unmanaged<nint, nint, LADomainState>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public LADomainState Init() =>
-            ((delegate* unmanaged<nint, nint, LADomainState>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_Biometry { internal static nint Value; }
         public LocalAuthentication.LADomainStateBiometry Biometry() =>
             ((delegate* unmanaged<nint, nint, LocalAuthentication.LADomainStateBiometry>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Biometry.Value, Native.Library, "biometry"u8));
@@ -107,12 +101,6 @@ public static unsafe partial class LocalAuthentication
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "LADomainStateBiometry"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static LADomainStateBiometry New() =>
-            ((delegate* unmanaged<nint, nint, LADomainStateBiometry>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public LADomainStateBiometry Init() =>
-            ((delegate* unmanaged<nint, nint, LADomainStateBiometry>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_BiometryType { internal static nint Value; }
         public LocalAuthentication.LABiometryType BiometryType() =>
             ((delegate* unmanaged<nint, nint, LocalAuthentication.LABiometryType>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BiometryType.Value, Native.Library, "biometryType"u8));
@@ -130,12 +118,6 @@ public static unsafe partial class LocalAuthentication
         private static class Cache_StateHashForCompanionType { internal static nint Value; }
         public Foundation.NSData StateHashForCompanionType(LocalAuthentication.LACompanionType arg_companionType) =>
             ((delegate* unmanaged<nint, nint, LocalAuthentication.LACompanionType, Foundation.NSData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StateHashForCompanionType.Value, Native.Library, "stateHashForCompanionType:"u8), arg_companionType);
-        private static class Cache_New { internal static nint Value; }
-        public static LADomainStateCompanion New() =>
-            ((delegate* unmanaged<nint, nint, LADomainStateCompanion>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public LADomainStateCompanion Init() =>
-            ((delegate* unmanaged<nint, nint, LADomainStateCompanion>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_AvailableCompanionTypes { internal static nint Value; }
         public Foundation.NSSet AvailableCompanionTypes() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSSet>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AvailableCompanionTypes.Value, Native.Library, "availableCompanionTypes"u8));
@@ -150,12 +132,6 @@ public static unsafe partial class LocalAuthentication
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "LAEnvironmentMechanism"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static LAEnvironmentMechanism New() =>
-            ((delegate* unmanaged<nint, nint, LAEnvironmentMechanism>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public LAEnvironmentMechanism Init() =>
-            ((delegate* unmanaged<nint, nint, LAEnvironmentMechanism>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_IsUsable { internal static nint Value; }
         public bool IsUsable() =>
             ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsUsable.Value, Native.Library, "isUsable"u8));
@@ -222,12 +198,6 @@ public static unsafe partial class LocalAuthentication
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "LAEnvironmentState"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public LAEnvironmentState Init() =>
-            ((delegate* unmanaged<nint, nint, LAEnvironmentState>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static LAEnvironmentState New() =>
-            ((delegate* unmanaged<nint, nint, LAEnvironmentState>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_Biometry { internal static nint Value; }
         public LocalAuthentication.LAEnvironmentMechanismBiometry Biometry() =>
             ((delegate* unmanaged<nint, nint, LocalAuthentication.LAEnvironmentMechanismBiometry>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Biometry.Value, Native.Library, "biometry"u8));
@@ -248,12 +218,6 @@ public static unsafe partial class LocalAuthentication
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "LAEnvironment"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static LAEnvironment New() =>
-            ((delegate* unmanaged<nint, nint, LAEnvironment>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public LAEnvironment Init() =>
-            ((delegate* unmanaged<nint, nint, LAEnvironment>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_AddObserver { internal static nint Value; }
         public void AddObserver(LocalAuthentication.LAEnvironmentObserverProtocol arg_observer) =>
             ((delegate* unmanaged<nint, nint, LocalAuthentication.LAEnvironmentObserverProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AddObserver.Value, Native.Library, "addObserver:"u8), arg_observer);
@@ -274,6 +238,8 @@ public static unsafe partial class LocalAuthentication
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "LAEnvironmentObserver"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_EnvironmentStateDidChangeFromOldState { internal static nint Value; }
+        public bool CanInvoke_EnvironmentStateDidChangeFromOldState() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_EnvironmentStateDidChangeFromOldState.Value, Native.Library, "environment:stateDidChangeFromOldState:"u8)));
         public void EnvironmentStateDidChangeFromOldState(LocalAuthentication.LAEnvironment arg_environment, LocalAuthentication.LAEnvironmentState arg_oldState) =>
             ((delegate* unmanaged<nint, nint, LocalAuthentication.LAEnvironment, LocalAuthentication.LAEnvironmentState, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EnvironmentStateDidChangeFromOldState.Value, Native.Library, "environment:stateDidChangeFromOldState:"u8), arg_environment, arg_oldState);
     }
@@ -350,12 +316,6 @@ public static unsafe partial class LocalAuthentication
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "LAPersistedRight"u8);
         public LocalAuthentication.LARight AsLARight => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static LAPersistedRight New() =>
-            ((delegate* unmanaged<nint, nint, LAPersistedRight>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public LAPersistedRight Init() =>
-            ((delegate* unmanaged<nint, nint, LAPersistedRight>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_Key { internal static nint Value; }
         public LocalAuthentication.LAPrivateKey Key() =>
             ((delegate* unmanaged<nint, nint, LocalAuthentication.LAPrivateKey>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Key.Value, Native.Library, "key"u8));
@@ -388,12 +348,6 @@ public static unsafe partial class LocalAuthentication
         private static class Cache_CanExchangeKeysUsingSecKeyAlgorithm { internal static nint Value; }
         public bool CanExchangeKeysUsingSecKeyAlgorithm(void* arg_algorithm) =>
             ((delegate* unmanaged<nint, nint, void*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CanExchangeKeysUsingSecKeyAlgorithm.Value, Native.Library, "canExchangeKeysUsingSecKeyAlgorithm:"u8), arg_algorithm);
-        private static class Cache_New { internal static nint Value; }
-        public static LAPrivateKey New() =>
-            ((delegate* unmanaged<nint, nint, LAPrivateKey>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public LAPrivateKey Init() =>
-            ((delegate* unmanaged<nint, nint, LAPrivateKey>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_PublicKey { internal static nint Value; }
         public LocalAuthentication.LAPublicKey PublicKey() =>
             ((delegate* unmanaged<nint, nint, LocalAuthentication.LAPublicKey>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PublicKey.Value, Native.Library, "publicKey"u8));
@@ -420,12 +374,6 @@ public static unsafe partial class LocalAuthentication
         private static class Cache_CanVerifyUsingSecKeyAlgorithm { internal static nint Value; }
         public bool CanVerifyUsingSecKeyAlgorithm(void* arg_algorithm) =>
             ((delegate* unmanaged<nint, nint, void*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CanVerifyUsingSecKeyAlgorithm.Value, Native.Library, "canVerifyUsingSecKeyAlgorithm:"u8), arg_algorithm);
-        private static class Cache_New { internal static nint Value; }
-        public static LAPublicKey New() =>
-            ((delegate* unmanaged<nint, nint, LAPublicKey>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public LAPublicKey Init() =>
-            ((delegate* unmanaged<nint, nint, LAPublicKey>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
     }
     public readonly partial struct LASecret(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -437,12 +385,6 @@ public static unsafe partial class LocalAuthentication
         private static class Cache_LoadDataWithCompletion { internal static nint Value; }
         public void LoadDataWithCompletion(nint arg_handler) =>
             ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LoadDataWithCompletion.Value, Native.Library, "loadDataWithCompletion:"u8), arg_handler);
-        private static class Cache_New { internal static nint Value; }
-        public static LASecret New() =>
-            ((delegate* unmanaged<nint, nint, LASecret>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public LASecret Init() =>
-            ((delegate* unmanaged<nint, nint, LASecret>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
     }
     public readonly partial struct LARightStore(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -469,12 +411,6 @@ public static unsafe partial class LocalAuthentication
         private static class Cache_RemoveAllRightsWithCompletion { internal static nint Value; }
         public void RemoveAllRightsWithCompletion(nint arg_handler) =>
             ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RemoveAllRightsWithCompletion.Value, Native.Library, "removeAllRightsWithCompletion:"u8), arg_handler);
-        private static class Cache_New { internal static nint Value; }
-        public static LARightStore New() =>
-            ((delegate* unmanaged<nint, nint, LARightStore>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public LARightStore Init() =>
-            ((delegate* unmanaged<nint, nint, LARightStore>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_SharedStore { internal static nint Value; }
         public static LocalAuthentication.LARightStore SharedStore() =>
             ((delegate* unmanaged<nint, nint, LocalAuthentication.LARightStore>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SharedStore.Value, Native.Library, "sharedStore"u8));

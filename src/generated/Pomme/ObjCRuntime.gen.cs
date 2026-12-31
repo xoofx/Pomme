@@ -80,6 +80,8 @@ public static unsafe partial class ObjCRuntime
         public Foundation.NSString Description() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Description.Value, Native.Library, "description"u8));
         private static class Cache_DebugDescription { internal static nint Value; }
+        public bool CanInvoke_DebugDescription() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_DebugDescription.Value, Native.Library, "debugDescription"u8)));
         public Foundation.NSString DebugDescription() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DebugDescription.Value, Native.Library, "debugDescription"u8));
     }
@@ -153,12 +155,6 @@ public static unsafe partial class ObjCRuntime
         private static class Cache_InstanceMethodSignatureForSelector { internal static nint Value; }
         public static Foundation.NSMethodSignature InstanceMethodSignatureForSelector(ObjCRuntime.ObjCSelector arg_aSelector) =>
             ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCSelector, Foundation.NSMethodSignature>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_InstanceMethodSignatureForSelector.Value, Native.Library, "instanceMethodSignatureForSelector:"u8), arg_aSelector);
-        private static class Cache_AllowsWeakReference { internal static nint Value; }
-        public bool AllowsWeakReference() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AllowsWeakReference.Value, Native.Library, "allowsWeakReference"u8));
-        private static class Cache_RetainWeakReference { internal static nint Value; }
-        public bool RetainWeakReference() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RetainWeakReference.Value, Native.Library, "retainWeakReference"u8));
         private static class Cache_IsSubclassOfClass { internal static nint Value; }
         public static bool IsSubclassOfClass(ObjCRuntime.ObjCClass arg_aClass) =>
             ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCClass, bool>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_IsSubclassOfClass.Value, Native.Library, "isSubclassOfClass:"u8), arg_aClass);
@@ -210,15 +206,6 @@ public static unsafe partial class ObjCRuntime
     private static class Cache_sel_getUid { internal static nint Value; }
     public static ObjCRuntime.ObjCSelector sel_getUid(sbyte* arg_str) =>
         ((delegate* unmanaged<sbyte*, ObjCRuntime.ObjCSelector>) ObjCRuntime.Export(ref Cache_sel_getUid.Value, Native.Library, "sel_getUid"))(arg_str);
-    private static class Cache_objc_retainedObject { internal static nint Value; }
-    public static ObjCRuntime.ObjCObject objc_retainedObject(void* arg_obj) =>
-        ((delegate* unmanaged<void*, ObjCRuntime.ObjCObject>) ObjCRuntime.Export(ref Cache_objc_retainedObject.Value, Native.Library, "objc_retainedObject"))(arg_obj);
-    private static class Cache_objc_unretainedObject { internal static nint Value; }
-    public static ObjCRuntime.ObjCObject objc_unretainedObject(void* arg_obj) =>
-        ((delegate* unmanaged<void*, ObjCRuntime.ObjCObject>) ObjCRuntime.Export(ref Cache_objc_unretainedObject.Value, Native.Library, "objc_unretainedObject"))(arg_obj);
-    private static class Cache_objc_unretainedPointer { internal static nint Value; }
-    public static void* objc_unretainedPointer(ObjCRuntime.ObjCObject arg_obj) =>
-        ((delegate* unmanaged<ObjCRuntime.ObjCObject, void*>) ObjCRuntime.Export(ref Cache_objc_unretainedPointer.Value, Native.Library, "objc_unretainedPointer"))(arg_obj);
     private static class Cache_object_copy { internal static nint Value; }
     public static ObjCRuntime.ObjCObject object_copy(ObjCRuntime.ObjCObject arg_obj, nuint arg_size) =>
         ((delegate* unmanaged<ObjCRuntime.ObjCObject, nuint, ObjCRuntime.ObjCObject>) ObjCRuntime.Export(ref Cache_object_copy.Value, Native.Library, "object_copy"))(arg_obj, arg_size);
@@ -312,9 +299,6 @@ public static unsafe partial class ObjCRuntime
     private static class Cache_class_getMethodImplementation { internal static nint Value; }
     public static void* class_getMethodImplementation(ObjCRuntime.ObjCClass arg_cls, ObjCRuntime.ObjCSelector arg_name) =>
         ((delegate* unmanaged<ObjCRuntime.ObjCClass, ObjCRuntime.ObjCSelector, void*>) ObjCRuntime.Export(ref Cache_class_getMethodImplementation.Value, Native.Library, "class_getMethodImplementation"))(arg_cls, arg_name);
-    private static class Cache_class_getMethodImplementation_stret { internal static nint Value; }
-    public static void* class_getMethodImplementation_stret(ObjCRuntime.ObjCClass arg_cls, ObjCRuntime.ObjCSelector arg_name) =>
-        ((delegate* unmanaged<ObjCRuntime.ObjCClass, ObjCRuntime.ObjCSelector, void*>) ObjCRuntime.Export(ref Cache_class_getMethodImplementation_stret.Value, Native.Library, "class_getMethodImplementation_stret"))(arg_cls, arg_name);
     private static class Cache_class_respondsToSelector { internal static nint Value; }
     public static bool class_respondsToSelector(ObjCRuntime.ObjCClass arg_cls, ObjCRuntime.ObjCSelector arg_sel) =>
         ((delegate* unmanaged<ObjCRuntime.ObjCClass, ObjCRuntime.ObjCSelector, bool>) ObjCRuntime.Export(ref Cache_class_respondsToSelector.Value, Native.Library, "class_respondsToSelector"))(arg_cls, arg_sel);

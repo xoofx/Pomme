@@ -13,9 +13,6 @@ public static unsafe partial class DeviceDiscoveryExtension
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "DDDevice"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public DDDevice Init() =>
-            ((delegate* unmanaged<nint, nint, DDDevice>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithDisplayNameCategoryProtocolTypeIdentifier { internal static nint Value; }
         public DDDevice InitWithDisplayNameCategoryProtocolTypeIdentifier(Foundation.NSString arg_displayName, DeviceDiscoveryExtension.DDDeviceCategory arg_category, UniformTypeIdentifiers.UTType arg_protocolType, Foundation.NSString arg_identifier) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, DeviceDiscoveryExtension.DDDeviceCategory, UniformTypeIdentifiers.UTType, Foundation.NSString, DDDevice>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithDisplayNameCategoryProtocolTypeIdentifier.Value, Native.Library, "initWithDisplayName:category:protocolType:identifier:"u8), arg_displayName, arg_category, arg_protocolType, arg_identifier);

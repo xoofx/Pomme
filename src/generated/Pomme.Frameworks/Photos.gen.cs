@@ -234,12 +234,6 @@ public static unsafe partial class Photos
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PHPersistentChangeFetchResult"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static PHPersistentChangeFetchResult New() =>
-            ((delegate* unmanaged<nint, nint, PHPersistentChangeFetchResult>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public PHPersistentChangeFetchResult Init() =>
-            ((delegate* unmanaged<nint, nint, PHPersistentChangeFetchResult>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_EnumerateChangesWithBlock { internal static nint Value; }
         public void EnumerateChangesWithBlock(nint arg_block) =>
             ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EnumerateChangesWithBlock.Value, Native.Library, "enumerateChangesWithBlock:"u8), arg_block);
@@ -251,12 +245,6 @@ public static unsafe partial class Photos
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PHPersistentChange"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static PHPersistentChange New() =>
-            ((delegate* unmanaged<nint, nint, PHPersistentChange>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public PHPersistentChange Init() =>
-            ((delegate* unmanaged<nint, nint, PHPersistentChange>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_ChangeDetailsForObjectTypeError { internal static nint Value; }
         public Photos.PHPersistentObjectChangeDetails ChangeDetailsForObjectTypeError(Photos.PHObjectType arg_objectType, Foundation.NSError* arg_error) =>
             ((delegate* unmanaged<nint, nint, Photos.PHObjectType, Foundation.NSError*, Photos.PHPersistentObjectChangeDetails>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ChangeDetailsForObjectTypeError.Value, Native.Library, "changeDetailsForObjectType:error:"u8), arg_objectType, arg_error);
@@ -273,12 +261,6 @@ public static unsafe partial class Photos
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static PHPersistentChangeToken New() =>
-            ((delegate* unmanaged<nint, nint, PHPersistentChangeToken>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public PHPersistentChangeToken Init() =>
-            ((delegate* unmanaged<nint, nint, PHPersistentChangeToken>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
     }
     public readonly partial struct PHPersistentObjectChangeDetails(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -287,12 +269,6 @@ public static unsafe partial class Photos
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PHPersistentObjectChangeDetails"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static PHPersistentObjectChangeDetails New() =>
-            ((delegate* unmanaged<nint, nint, PHPersistentObjectChangeDetails>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public PHPersistentObjectChangeDetails Init() =>
-            ((delegate* unmanaged<nint, nint, PHPersistentObjectChangeDetails>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_ObjectType { internal static nint Value; }
         public Photos.PHObjectType ObjectType() =>
             ((delegate* unmanaged<nint, nint, Photos.PHObjectType>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ObjectType.Value, Native.Library, "objectType"u8));
@@ -342,9 +318,6 @@ public static unsafe partial class Photos
         private static class Cache_FetchAssetsWithMediaTypeOptions { internal static nint Value; }
         public static Photos.PHFetchResult FetchAssetsWithMediaTypeOptions(Photos.PHAssetMediaType arg_mediaType, Photos.PHFetchOptions arg_options) =>
             ((delegate* unmanaged<nint, nint, Photos.PHAssetMediaType, Photos.PHFetchOptions, Photos.PHFetchResult>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_FetchAssetsWithMediaTypeOptions.Value, Native.Library, "fetchAssetsWithMediaType:options:"u8), arg_mediaType, arg_options);
-        private static class Cache_FetchAssetsWithALAssetURLsOptions { internal static nint Value; }
-        public static Photos.PHFetchResult FetchAssetsWithALAssetURLsOptions(Foundation.NSArray arg_assetURLs, Photos.PHFetchOptions arg_options) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, Photos.PHFetchOptions, Photos.PHFetchResult>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_FetchAssetsWithALAssetURLsOptions.Value, Native.Library, "fetchAssetsWithALAssetURLs:options:"u8), arg_assetURLs, arg_options);
         private static class Cache_PlaybackStyle { internal static nint Value; }
         public Photos.PHAssetPlaybackStyle PlaybackStyle() =>
             ((delegate* unmanaged<nint, nint, Photos.PHAssetPlaybackStyle>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PlaybackStyle.Value, Native.Library, "playbackStyle"u8));
@@ -431,12 +404,6 @@ public static unsafe partial class Photos
         private static class Cache_FetchAssetCollectionsWithALAssetGroupURLsOptions { internal static nint Value; }
         public static Photos.PHFetchResult FetchAssetCollectionsWithALAssetGroupURLsOptions(Foundation.NSArray arg_assetGroupURLs, Photos.PHFetchOptions arg_options) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray, Photos.PHFetchOptions, Photos.PHFetchResult>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_FetchAssetCollectionsWithALAssetGroupURLsOptions.Value, Native.Library, "fetchAssetCollectionsWithALAssetGroupURLs:options:"u8), arg_assetGroupURLs, arg_options);
-        private static class Cache_FetchMomentsInMomentListOptions { internal static nint Value; }
-        public static Photos.PHFetchResult FetchMomentsInMomentListOptions(Photos.PHCollectionList arg_momentList, Photos.PHFetchOptions arg_options) =>
-            ((delegate* unmanaged<nint, nint, Photos.PHCollectionList, Photos.PHFetchOptions, Photos.PHFetchResult>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_FetchMomentsInMomentListOptions.Value, Native.Library, "fetchMomentsInMomentList:options:"u8), arg_momentList, arg_options);
-        private static class Cache_FetchMomentsWithOptions { internal static nint Value; }
-        public static Photos.PHFetchResult FetchMomentsWithOptions(Photos.PHFetchOptions arg_options) =>
-            ((delegate* unmanaged<nint, nint, Photos.PHFetchOptions, Photos.PHFetchResult>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_FetchMomentsWithOptions.Value, Native.Library, "fetchMomentsWithOptions:"u8), arg_options);
         private static class Cache_TransientAssetCollectionWithAssetsTitle { internal static nint Value; }
         public static Photos.PHAssetCollection TransientAssetCollectionWithAssetsTitle(Foundation.NSArray arg_assets, Foundation.NSString arg_title) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray, Foundation.NSString, Photos.PHAssetCollection>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TransientAssetCollectionWithAssetsTitle.Value, Native.Library, "transientAssetCollectionWithAssets:title:"u8), arg_assets, arg_title);
@@ -507,12 +474,6 @@ public static unsafe partial class Photos
         private static class Cache_FetchCollectionListsWithTypeSubtypeOptions { internal static nint Value; }
         public static Photos.PHFetchResult FetchCollectionListsWithTypeSubtypeOptions(Photos.PHCollectionListType arg_collectionListType, Photos.PHCollectionListSubtype arg_subtype, Photos.PHFetchOptions arg_options) =>
             ((delegate* unmanaged<nint, nint, Photos.PHCollectionListType, Photos.PHCollectionListSubtype, Photos.PHFetchOptions, Photos.PHFetchResult>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_FetchCollectionListsWithTypeSubtypeOptions.Value, Native.Library, "fetchCollectionListsWithType:subtype:options:"u8), arg_collectionListType, arg_subtype, arg_options);
-        private static class Cache_FetchMomentListsWithSubtypeContainingMomentOptions { internal static nint Value; }
-        public static Photos.PHFetchResult FetchMomentListsWithSubtypeContainingMomentOptions(Photos.PHCollectionListSubtype arg_momentListSubtype, Photos.PHAssetCollection arg_moment, Photos.PHFetchOptions arg_options) =>
-            ((delegate* unmanaged<nint, nint, Photos.PHCollectionListSubtype, Photos.PHAssetCollection, Photos.PHFetchOptions, Photos.PHFetchResult>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_FetchMomentListsWithSubtypeContainingMomentOptions.Value, Native.Library, "fetchMomentListsWithSubtype:containingMoment:options:"u8), arg_momentListSubtype, arg_moment, arg_options);
-        private static class Cache_FetchMomentListsWithSubtypeOptions { internal static nint Value; }
-        public static Photos.PHFetchResult FetchMomentListsWithSubtypeOptions(Photos.PHCollectionListSubtype arg_momentListSubtype, Photos.PHFetchOptions arg_options) =>
-            ((delegate* unmanaged<nint, nint, Photos.PHCollectionListSubtype, Photos.PHFetchOptions, Photos.PHFetchResult>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_FetchMomentListsWithSubtypeOptions.Value, Native.Library, "fetchMomentListsWithSubtype:options:"u8), arg_momentListSubtype, arg_options);
         private static class Cache_TransientCollectionListWithCollectionsTitle { internal static nint Value; }
         public static Photos.PHCollectionList TransientCollectionListWithCollectionsTitle(Foundation.NSArray arg_collections, Foundation.NSString arg_title) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray, Foundation.NSString, Photos.PHCollectionList>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TransientCollectionListWithCollectionsTitle.Value, Native.Library, "transientCollectionListWithCollections:title:"u8), arg_collections, arg_title);
@@ -596,9 +557,6 @@ public static unsafe partial class Photos
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public Foundation.NSItemProviderReadingProtocol AsNSItemProviderReadingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public PHLivePhoto Init() =>
-            ((delegate* unmanaged<nint, nint, PHLivePhoto>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_RequestLivePhotoWithResourceFileURLsPlaceholderImageTargetSizeContentModeResultHandler { internal static nint Value; }
         public static int RequestLivePhotoWithResourceFileURLsPlaceholderImageTargetSizeContentModeResultHandler(Foundation.NSArray arg_fileURLs, AppKit.NSImage arg_image, CoreFoundation.CGSize arg_targetSize, Photos.PHImageContentMode arg_contentMode, nint arg_resultHandler) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray, AppKit.NSImage, CoreFoundation.CGSize, Photos.PHImageContentMode, nint, int>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_RequestLivePhotoWithResourceFileURLsPlaceholderImageTargetSizeContentModeResultHandler.Value, Native.Library, "requestLivePhotoWithResourceFileURLs:placeholderImage:targetSize:contentMode:resultHandler:"u8), arg_fileURLs, arg_image, arg_targetSize, arg_contentMode, arg_resultHandler);
@@ -689,9 +647,6 @@ public static unsafe partial class Photos
         private static class Cache_FullSizeImageOrientation { internal static nint Value; }
         public int FullSizeImageOrientation() =>
             ((delegate* unmanaged<nint, nint, int>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FullSizeImageOrientation.Value, Native.Library, "fullSizeImageOrientation"u8));
-        private static class Cache_AvAsset { internal static nint Value; }
-        public AVFoundation.AVAsset AvAsset() =>
-            ((delegate* unmanaged<nint, nint, AVFoundation.AVAsset>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AvAsset.Value, Native.Library, "avAsset"u8));
         private static class Cache_AudiovisualAsset { internal static nint Value; }
         public AVFoundation.AVAsset AudiovisualAsset() =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVAsset>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AudiovisualAsset.Value, Native.Library, "audiovisualAsset"u8));
@@ -1081,9 +1036,6 @@ public static unsafe partial class Photos
         private static class Cache_InitWithLivePhotoEditingInput { internal static nint Value; }
         public PHLivePhotoEditingContext InitWithLivePhotoEditingInput(Photos.PHContentEditingInput arg_livePhotoInput) =>
             ((delegate* unmanaged<nint, nint, Photos.PHContentEditingInput, PHLivePhotoEditingContext>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithLivePhotoEditingInput.Value, Native.Library, "initWithLivePhotoEditingInput:"u8), arg_livePhotoInput);
-        private static class Cache_Init { internal static nint Value; }
-        public PHLivePhotoEditingContext Init() =>
-            ((delegate* unmanaged<nint, nint, PHLivePhotoEditingContext>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_PrepareLivePhotoForPlaybackWithTargetSizeOptionsCompletionHandler { internal static nint Value; }
         public void PrepareLivePhotoForPlaybackWithTargetSizeOptionsCompletionHandler(CoreFoundation.CGSize arg_targetSize, Foundation.NSDictionary arg_options, nint arg_handler) =>
             ((delegate* unmanaged<nint, nint, CoreFoundation.CGSize, Foundation.NSDictionary, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PrepareLivePhotoForPlaybackWithTargetSizeOptionsCompletionHandler.Value, Native.Library, "prepareLivePhotoForPlaybackWithTargetSize:options:completionHandler:"u8), arg_targetSize, arg_options, arg_handler);
@@ -1254,9 +1206,6 @@ public static unsafe partial class Photos
         private static class Cache_RequestImageForAssetTargetSizeContentModeOptionsResultHandler { internal static nint Value; }
         public int RequestImageForAssetTargetSizeContentModeOptionsResultHandler(Photos.PHAsset arg_asset, CoreFoundation.CGSize arg_targetSize, Photos.PHImageContentMode arg_contentMode, Photos.PHImageRequestOptions arg_options, nint arg_resultHandler) =>
             ((delegate* unmanaged<nint, nint, Photos.PHAsset, CoreFoundation.CGSize, Photos.PHImageContentMode, Photos.PHImageRequestOptions, nint, int>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RequestImageForAssetTargetSizeContentModeOptionsResultHandler.Value, Native.Library, "requestImageForAsset:targetSize:contentMode:options:resultHandler:"u8), arg_asset, arg_targetSize, arg_contentMode, arg_options, arg_resultHandler);
-        private static class Cache_RequestImageDataForAssetOptionsResultHandler { internal static nint Value; }
-        public int RequestImageDataForAssetOptionsResultHandler(Photos.PHAsset arg_asset, Photos.PHImageRequestOptions arg_options, nint arg_resultHandler) =>
-            ((delegate* unmanaged<nint, nint, Photos.PHAsset, Photos.PHImageRequestOptions, nint, int>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RequestImageDataForAssetOptionsResultHandler.Value, Native.Library, "requestImageDataForAsset:options:resultHandler:"u8), arg_asset, arg_options, arg_resultHandler);
         private static class Cache_RequestImageDataAndOrientationForAssetOptionsResultHandler { internal static nint Value; }
         public int RequestImageDataAndOrientationForAssetOptionsResultHandler(Photos.PHAsset arg_asset, Photos.PHImageRequestOptions arg_options, nint arg_resultHandler) =>
             ((delegate* unmanaged<nint, nint, Photos.PHAsset, Photos.PHImageRequestOptions, nint, int>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RequestImageDataAndOrientationForAssetOptionsResultHandler.Value, Native.Library, "requestImageDataAndOrientationForAsset:options:resultHandler:"u8), arg_asset, arg_options, arg_resultHandler);

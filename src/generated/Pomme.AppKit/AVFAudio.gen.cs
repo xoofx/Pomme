@@ -122,9 +122,6 @@ public static unsafe partial class AVFAudio
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAudioChannelLayout"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVAudioChannelLayout Init() =>
-            ((delegate* unmanaged<nint, nint, AVAudioChannelLayout>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithLayoutTag { internal static nint Value; }
         public AVAudioChannelLayout InitWithLayoutTag(uint arg_layoutTag) =>
             ((delegate* unmanaged<nint, nint, uint, AVAudioChannelLayout>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithLayoutTag.Value, Native.Library, "initWithLayoutTag:"u8), arg_layoutTag);
@@ -298,9 +295,6 @@ public static unsafe partial class AVFAudio
         private static class Cache_InitWithNodeBus { internal static nint Value; }
         public AVAudioConnectionPoint InitWithNodeBus(AVFAudio.AVAudioNode arg_node, nuint arg_bus) =>
             ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioNode, nuint, AVAudioConnectionPoint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithNodeBus.Value, Native.Library, "initWithNode:bus:"u8), arg_node, arg_bus);
-        private static class Cache_Init { internal static nint Value; }
-        public AVAudioConnectionPoint Init() =>
-            ((delegate* unmanaged<nint, nint, AVAudioConnectionPoint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_Node { internal static nint Value; }
         public AVFAudio.AVAudioNode Node() =>
             ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioNode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Node.Value, Native.Library, "node"u8));
@@ -502,15 +496,6 @@ public static unsafe partial class AVFAudio
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAudioOutputNode"u8);
         public AVFAudio.AVAudioIONode AsAVAudioIONode => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVAudioOutputNode Init() =>
-            ((delegate* unmanaged<nint, nint, AVAudioOutputNode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_IntendedSpatialExperience { internal static nint Value; }
-        public AudioToolbox.CASpatialAudioExperience IntendedSpatialExperience() =>
-            ((delegate* unmanaged<nint, nint, AudioToolbox.CASpatialAudioExperience>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IntendedSpatialExperience.Value, Native.Library, "intendedSpatialExperience"u8));
-        private static class Cache_SetIntendedSpatialExperience { internal static nint Value; }
-        public void SetIntendedSpatialExperience(AudioToolbox.CASpatialAudioExperience arg_intendedSpatialExperience) =>
-            ((delegate* unmanaged<nint, nint, AudioToolbox.CASpatialAudioExperience, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetIntendedSpatialExperience.Value, Native.Library, "setIntendedSpatialExperience:"u8), arg_intendedSpatialExperience);
     }
     public readonly partial struct AVAudioIONode(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -540,9 +525,6 @@ public static unsafe partial class AVFAudio
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAudioInputNode"u8);
         public AVFAudio.AVAudioIONode AsAVAudioIONode => new(Handle);
         public AVFAudio.AVAudioMixingProtocol AsAVAudioMixingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVAudioInputNode Init() =>
-            ((delegate* unmanaged<nint, nint, AVAudioInputNode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_SetManualRenderingInputPCMFormatInputBlock { internal static nint Value; }
         public bool SetManualRenderingInputPCMFormatInputBlock(AVFAudio.AVAudioFormat arg_format, nint arg_block) =>
             ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioFormat, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetManualRenderingInputPCMFormatInputBlock.Value, Native.Library, "setManualRenderingInputPCMFormat:inputBlock:"u8), arg_format, arg_block);
@@ -822,9 +804,6 @@ public static unsafe partial class AVFAudio
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAudioMixingDestination"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public AVFAudio.AVAudioMixingProtocol AsAVAudioMixingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVAudioMixingDestination Init() =>
-            ((delegate* unmanaged<nint, nint, AVAudioMixingDestination>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_ConnectionPoint { internal static nint Value; }
         public AVFAudio.AVAudioConnectionPoint ConnectionPoint() =>
             ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioConnectionPoint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConnectionPoint.Value, Native.Library, "connectionPoint"u8));
@@ -902,9 +881,6 @@ public static unsafe partial class AVFAudio
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAudioUnitEQFilterParameters"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVAudioUnitEQFilterParameters Init() =>
-            ((delegate* unmanaged<nint, nint, AVAudioUnitEQFilterParameters>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_FilterType { internal static nint Value; }
         public AVFAudio.AVAudioUnitEQFilterType FilterType() =>
             ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioUnitEQFilterType>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FilterType.Value, Native.Library, "filterType"u8));
@@ -963,9 +939,6 @@ public static unsafe partial class AVFAudio
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAudioEnvironmentDistanceAttenuationParameters"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVAudioEnvironmentDistanceAttenuationParameters Init() =>
-            ((delegate* unmanaged<nint, nint, AVAudioEnvironmentDistanceAttenuationParameters>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_DistanceAttenuationModel { internal static nint Value; }
         public AVFAudio.AVAudioEnvironmentDistanceAttenuationModel DistanceAttenuationModel() =>
             ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioEnvironmentDistanceAttenuationModel>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DistanceAttenuationModel.Value, Native.Library, "distanceAttenuationModel"u8));
@@ -998,9 +971,6 @@ public static unsafe partial class AVFAudio
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAudioEnvironmentReverbParameters"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVAudioEnvironmentReverbParameters Init() =>
-            ((delegate* unmanaged<nint, nint, AVAudioEnvironmentReverbParameters>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_LoadFactoryReverbPreset { internal static nint Value; }
         public void LoadFactoryReverbPreset(AVFAudio.AVAudioUnitReverbPreset arg_preset) =>
             ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioUnitReverbPreset, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LoadFactoryReverbPreset.Value, Native.Library, "loadFactoryReverbPreset:"u8), arg_preset);
@@ -1143,18 +1113,6 @@ public static unsafe partial class AVFAudio
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAudioSessionChannelDescription"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_ChannelName { internal static nint Value; }
-        public Foundation.NSString ChannelName() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ChannelName.Value, Native.Library, "channelName"u8));
-        private static class Cache_OwningPortUID { internal static nint Value; }
-        public Foundation.NSString OwningPortUID() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_OwningPortUID.Value, Native.Library, "owningPortUID"u8));
-        private static class Cache_ChannelNumber { internal static nint Value; }
-        public nuint ChannelNumber() =>
-            ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ChannelNumber.Value, Native.Library, "channelNumber"u8));
-        private static class Cache_ChannelLabel { internal static nint Value; }
-        public uint ChannelLabel() =>
-            ((delegate* unmanaged<nint, nint, uint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ChannelLabel.Value, Native.Library, "channelLabel"u8));
     }
     public readonly partial struct AVAudioSessionDataSourceDescription(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1163,30 +1121,6 @@ public static unsafe partial class AVFAudio
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAudioSessionDataSourceDescription"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_SetPreferredPolarPatternError { internal static nint Value; }
-        public bool SetPreferredPolarPatternError(Foundation.NSString arg_pattern, Foundation.NSError* arg_outError) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPreferredPolarPatternError.Value, Native.Library, "setPreferredPolarPattern:error:"u8), arg_pattern, arg_outError);
-        private static class Cache_DataSourceID { internal static nint Value; }
-        public Foundation.NSNumber DataSourceID() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSNumber>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DataSourceID.Value, Native.Library, "dataSourceID"u8));
-        private static class Cache_DataSourceName { internal static nint Value; }
-        public Foundation.NSString DataSourceName() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DataSourceName.Value, Native.Library, "dataSourceName"u8));
-        private static class Cache_Location { internal static nint Value; }
-        public Foundation.NSString Location() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Location.Value, Native.Library, "location"u8));
-        private static class Cache_Orientation { internal static nint Value; }
-        public Foundation.NSString Orientation() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Orientation.Value, Native.Library, "orientation"u8));
-        private static class Cache_SupportedPolarPatterns { internal static nint Value; }
-        public Foundation.NSArray SupportedPolarPatterns() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SupportedPolarPatterns.Value, Native.Library, "supportedPolarPatterns"u8));
-        private static class Cache_SelectedPolarPattern { internal static nint Value; }
-        public Foundation.NSString SelectedPolarPattern() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SelectedPolarPattern.Value, Native.Library, "selectedPolarPattern"u8));
-        private static class Cache_PreferredPolarPattern { internal static nint Value; }
-        public Foundation.NSString PreferredPolarPattern() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PreferredPolarPattern.Value, Native.Library, "preferredPolarPattern"u8));
     }
     public readonly partial struct AVAudioSessionCapability(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1223,39 +1157,6 @@ public static unsafe partial class AVFAudio
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAudioSessionPortDescription"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_SetPreferredDataSourceError { internal static nint Value; }
-        public bool SetPreferredDataSourceError(AVFAudio.AVAudioSessionDataSourceDescription arg_dataSource, Foundation.NSError* arg_outError) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioSessionDataSourceDescription, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPreferredDataSourceError.Value, Native.Library, "setPreferredDataSource:error:"u8), arg_dataSource, arg_outError);
-        private static class Cache_PortType { internal static nint Value; }
-        public Foundation.NSString PortType() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PortType.Value, Native.Library, "portType"u8));
-        private static class Cache_PortName { internal static nint Value; }
-        public Foundation.NSString PortName() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PortName.Value, Native.Library, "portName"u8));
-        private static class Cache_UID { internal static nint Value; }
-        public Foundation.NSString UID() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UID.Value, Native.Library, "UID"u8));
-        private static class Cache_HasHardwareVoiceCallProcessing { internal static nint Value; }
-        public bool HasHardwareVoiceCallProcessing() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HasHardwareVoiceCallProcessing.Value, Native.Library, "hasHardwareVoiceCallProcessing"u8));
-        private static class Cache_IsSpatialAudioEnabled { internal static nint Value; }
-        public bool IsSpatialAudioEnabled() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsSpatialAudioEnabled.Value, Native.Library, "isSpatialAudioEnabled"u8));
-        private static class Cache_Channels { internal static nint Value; }
-        public Foundation.NSArray Channels() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Channels.Value, Native.Library, "channels"u8));
-        private static class Cache_DataSources { internal static nint Value; }
-        public Foundation.NSArray DataSources() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DataSources.Value, Native.Library, "dataSources"u8));
-        private static class Cache_SelectedDataSource { internal static nint Value; }
-        public AVFAudio.AVAudioSessionDataSourceDescription SelectedDataSource() =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioSessionDataSourceDescription>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SelectedDataSource.Value, Native.Library, "selectedDataSource"u8));
-        private static class Cache_PreferredDataSource { internal static nint Value; }
-        public AVFAudio.AVAudioSessionDataSourceDescription PreferredDataSource() =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioSessionDataSourceDescription>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PreferredDataSource.Value, Native.Library, "preferredDataSource"u8));
-        private static class Cache_BluetoothMicrophoneExtension { internal static nint Value; }
-        public AVFAudio.AVAudioSessionPortExtensionBluetoothMicrophone BluetoothMicrophoneExtension() =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioSessionPortExtensionBluetoothMicrophone>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BluetoothMicrophoneExtension.Value, Native.Library, "bluetoothMicrophoneExtension"u8));
     }
     public readonly partial struct AVAudioSessionRouteDescription(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1264,12 +1165,6 @@ public static unsafe partial class AVFAudio
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAudioSessionRouteDescription"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Inputs { internal static nint Value; }
-        public Foundation.NSArray Inputs() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Inputs.Value, Native.Library, "inputs"u8));
-        private static class Cache_Outputs { internal static nint Value; }
-        public Foundation.NSArray Outputs() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Outputs.Value, Native.Library, "outputs"u8));
     }
     public readonly partial struct AVAudioSession(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1278,261 +1173,6 @@ public static unsafe partial class AVFAudio
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAudioSession"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_SharedInstance { internal static nint Value; }
-        public static AVFAudio.AVAudioSession SharedInstance() =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioSession>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SharedInstance.Value, Native.Library, "sharedInstance"u8));
-        private static class Cache_SetCategoryError { internal static nint Value; }
-        public bool SetCategoryError(Foundation.NSString arg_category, Foundation.NSError* arg_outError) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetCategoryError.Value, Native.Library, "setCategory:error:"u8), arg_category, arg_outError);
-        private static class Cache_SetCategoryWithOptionsError { internal static nint Value; }
-        public bool SetCategoryWithOptionsError(Foundation.NSString arg_category, AVFAudio.AVAudioSessionCategoryOptions arg_options, Foundation.NSError* arg_outError) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, AVFAudio.AVAudioSessionCategoryOptions, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetCategoryWithOptionsError.Value, Native.Library, "setCategory:withOptions:error:"u8), arg_category, arg_options, arg_outError);
-        private static class Cache_SetCategoryModeOptionsError { internal static nint Value; }
-        public bool SetCategoryModeOptionsError(Foundation.NSString arg_category, Foundation.NSString arg_mode, AVFAudio.AVAudioSessionCategoryOptions arg_options, Foundation.NSError* arg_outError) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSString, AVFAudio.AVAudioSessionCategoryOptions, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetCategoryModeOptionsError.Value, Native.Library, "setCategory:mode:options:error:"u8), arg_category, arg_mode, arg_options, arg_outError);
-        private static class Cache_SetCategoryModeRouteSharingPolicyOptionsError { internal static nint Value; }
-        public bool SetCategoryModeRouteSharingPolicyOptionsError(Foundation.NSString arg_category, Foundation.NSString arg_mode, AVFAudio.AVAudioSessionRouteSharingPolicy arg_policy, AVFAudio.AVAudioSessionCategoryOptions arg_options, Foundation.NSError* arg_outError) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSString, AVFAudio.AVAudioSessionRouteSharingPolicy, AVFAudio.AVAudioSessionCategoryOptions, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetCategoryModeRouteSharingPolicyOptionsError.Value, Native.Library, "setCategory:mode:routeSharingPolicy:options:error:"u8), arg_category, arg_mode, arg_policy, arg_options, arg_outError);
-        private static class Cache_SetModeError { internal static nint Value; }
-        public bool SetModeError(Foundation.NSString arg_mode, Foundation.NSError* arg_outError) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetModeError.Value, Native.Library, "setMode:error:"u8), arg_mode, arg_outError);
-        private static class Cache_SetAllowHapticsAndSystemSoundsDuringRecordingError { internal static nint Value; }
-        public bool SetAllowHapticsAndSystemSoundsDuringRecordingError(bool arg_inValue, Foundation.NSError* arg_outError) =>
-            ((delegate* unmanaged<nint, nint, bool, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAllowHapticsAndSystemSoundsDuringRecordingError.Value, Native.Library, "setAllowHapticsAndSystemSoundsDuringRecording:error:"u8), arg_inValue, arg_outError);
-        private static class Cache_RequestRecordPermission { internal static nint Value; }
-        public void RequestRecordPermission(nint arg_response) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RequestRecordPermission.Value, Native.Library, "requestRecordPermission:"u8), arg_response);
-        private static class Cache_OverrideOutputAudioPortError { internal static nint Value; }
-        public bool OverrideOutputAudioPortError(AVFAudio.AVAudioSessionPortOverride arg_portOverride, Foundation.NSError* arg_outError) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioSessionPortOverride, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_OverrideOutputAudioPortError.Value, Native.Library, "overrideOutputAudioPort:error:"u8), arg_portOverride, arg_outError);
-        private static class Cache_SetPreferredInputError { internal static nint Value; }
-        public bool SetPreferredInputError(AVFAudio.AVAudioSessionPortDescription arg_inPort, Foundation.NSError* arg_outError) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioSessionPortDescription, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPreferredInputError.Value, Native.Library, "setPreferredInput:error:"u8), arg_inPort, arg_outError);
-        private static class Cache_SetPrefersNoInterruptionsFromSystemAlertsError { internal static nint Value; }
-        public bool SetPrefersNoInterruptionsFromSystemAlertsError(bool arg_inValue, Foundation.NSError* arg_outError) =>
-            ((delegate* unmanaged<nint, nint, bool, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPrefersNoInterruptionsFromSystemAlertsError.Value, Native.Library, "setPrefersNoInterruptionsFromSystemAlerts:error:"u8), arg_inValue, arg_outError);
-        private static class Cache_SetPrefersEchoCancelledInputError { internal static nint Value; }
-        public bool SetPrefersEchoCancelledInputError(bool arg_value, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, bool, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPrefersEchoCancelledInputError.Value, Native.Library, "setPrefersEchoCancelledInput:error:"u8), arg_value, arg_error);
-        private static class Cache_SetOutputMutedError { internal static nint Value; }
-        public bool SetOutputMutedError(bool arg_muted, Foundation.NSError* arg_outError) =>
-            ((delegate* unmanaged<nint, nint, bool, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetOutputMutedError.Value, Native.Library, "setOutputMuted:error:"u8), arg_muted, arg_outError);
-        private static class Cache_AvailableCategories { internal static nint Value; }
-        public Foundation.NSArray AvailableCategories() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AvailableCategories.Value, Native.Library, "availableCategories"u8));
-        private static class Cache_Category { internal static nint Value; }
-        public Foundation.NSString Category() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Category.Value, Native.Library, "category"u8));
-        private static class Cache_CategoryOptions { internal static nint Value; }
-        public AVFAudio.AVAudioSessionCategoryOptions CategoryOptions() =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioSessionCategoryOptions>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CategoryOptions.Value, Native.Library, "categoryOptions"u8));
-        private static class Cache_RouteSharingPolicy { internal static nint Value; }
-        public AVFAudio.AVAudioSessionRouteSharingPolicy RouteSharingPolicy() =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioSessionRouteSharingPolicy>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RouteSharingPolicy.Value, Native.Library, "routeSharingPolicy"u8));
-        private static class Cache_AvailableModes { internal static nint Value; }
-        public Foundation.NSArray AvailableModes() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AvailableModes.Value, Native.Library, "availableModes"u8));
-        private static class Cache_Mode { internal static nint Value; }
-        public Foundation.NSString Mode() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Mode.Value, Native.Library, "mode"u8));
-        private static class Cache_AllowHapticsAndSystemSoundsDuringRecording { internal static nint Value; }
-        public bool AllowHapticsAndSystemSoundsDuringRecording() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AllowHapticsAndSystemSoundsDuringRecording.Value, Native.Library, "allowHapticsAndSystemSoundsDuringRecording"u8));
-        private static class Cache_RecordPermission { internal static nint Value; }
-        public AVFAudio.AVAudioSessionRecordPermission RecordPermission() =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioSessionRecordPermission>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RecordPermission.Value, Native.Library, "recordPermission"u8));
-        private static class Cache_PreferredInput { internal static nint Value; }
-        public AVFAudio.AVAudioSessionPortDescription PreferredInput() =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioSessionPortDescription>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PreferredInput.Value, Native.Library, "preferredInput"u8));
-        private static class Cache_PrefersNoInterruptionsFromSystemAlerts { internal static nint Value; }
-        public bool PrefersNoInterruptionsFromSystemAlerts() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PrefersNoInterruptionsFromSystemAlerts.Value, Native.Library, "prefersNoInterruptionsFromSystemAlerts"u8));
-        private static class Cache_RenderingMode { internal static nint Value; }
-        public AVFAudio.AVAudioSessionRenderingMode RenderingMode() =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioSessionRenderingMode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RenderingMode.Value, Native.Library, "renderingMode"u8));
-        private static class Cache_PrefersEchoCancelledInput { internal static nint Value; }
-        public bool PrefersEchoCancelledInput() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PrefersEchoCancelledInput.Value, Native.Library, "prefersEchoCancelledInput"u8));
-        private static class Cache_IsEchoCancelledInputEnabled { internal static nint Value; }
-        public bool IsEchoCancelledInputEnabled() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsEchoCancelledInputEnabled.Value, Native.Library, "isEchoCancelledInputEnabled"u8));
-        private static class Cache_IsEchoCancelledInputAvailable { internal static nint Value; }
-        public bool IsEchoCancelledInputAvailable() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsEchoCancelledInputAvailable.Value, Native.Library, "isEchoCancelledInputAvailable"u8));
-        private static class Cache_IsOutputMuted { internal static nint Value; }
-        public bool IsOutputMuted() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsOutputMuted.Value, Native.Library, "isOutputMuted"u8));
-        private static class Cache_SetActiveError { internal static nint Value; }
-        public bool SetActiveError(bool arg_active, Foundation.NSError* arg_outError) =>
-            ((delegate* unmanaged<nint, nint, bool, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetActiveError.Value, Native.Library, "setActive:error:"u8), arg_active, arg_outError);
-        private static class Cache_SetActiveWithOptionsError { internal static nint Value; }
-        public bool SetActiveWithOptionsError(bool arg_active, AVFAudio.AVAudioSessionSetActiveOptions arg_options, Foundation.NSError* arg_outError) =>
-            ((delegate* unmanaged<nint, nint, bool, AVFAudio.AVAudioSessionSetActiveOptions, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetActiveWithOptionsError.Value, Native.Library, "setActive:withOptions:error:"u8), arg_active, arg_options, arg_outError);
-        private static class Cache_ActivateWithOptionsCompletionHandler { internal static nint Value; }
-        public void ActivateWithOptionsCompletionHandler(AVFAudio.AVAudioSessionActivationOptions arg_options, nint arg_handler) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioSessionActivationOptions, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ActivateWithOptionsCompletionHandler.Value, Native.Library, "activateWithOptions:completionHandler:"u8), arg_options, arg_handler);
-        private static class Cache_SetPreferredSampleRateError { internal static nint Value; }
-        public bool SetPreferredSampleRateError(double arg_sampleRate, Foundation.NSError* arg_outError) =>
-            ((delegate* unmanaged<nint, nint, double, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPreferredSampleRateError.Value, Native.Library, "setPreferredSampleRate:error:"u8), arg_sampleRate, arg_outError);
-        private static class Cache_SetPreferredIOBufferDurationError { internal static nint Value; }
-        public bool SetPreferredIOBufferDurationError(double arg_duration, Foundation.NSError* arg_outError) =>
-            ((delegate* unmanaged<nint, nint, double, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPreferredIOBufferDurationError.Value, Native.Library, "setPreferredIOBufferDuration:error:"u8), arg_duration, arg_outError);
-        private static class Cache_SetPreferredInputNumberOfChannelsError { internal static nint Value; }
-        public bool SetPreferredInputNumberOfChannelsError(nint arg_count, Foundation.NSError* arg_outError) =>
-            ((delegate* unmanaged<nint, nint, nint, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPreferredInputNumberOfChannelsError.Value, Native.Library, "setPreferredInputNumberOfChannels:error:"u8), arg_count, arg_outError);
-        private static class Cache_SetPreferredOutputNumberOfChannelsError { internal static nint Value; }
-        public bool SetPreferredOutputNumberOfChannelsError(nint arg_count, Foundation.NSError* arg_outError) =>
-            ((delegate* unmanaged<nint, nint, nint, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPreferredOutputNumberOfChannelsError.Value, Native.Library, "setPreferredOutputNumberOfChannels:error:"u8), arg_count, arg_outError);
-        private static class Cache_SetPreferredInputOrientationError { internal static nint Value; }
-        public bool SetPreferredInputOrientationError(AVFAudio.AVAudioStereoOrientation arg_orientation, Foundation.NSError* arg_outError) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioStereoOrientation, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPreferredInputOrientationError.Value, Native.Library, "setPreferredInputOrientation:error:"u8), arg_orientation, arg_outError);
-        private static class Cache_SetInputGainError { internal static nint Value; }
-        public bool SetInputGainError(float arg_gain, Foundation.NSError* arg_outError) =>
-            ((delegate* unmanaged<nint, nint, float, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetInputGainError.Value, Native.Library, "setInputGain:error:"u8), arg_gain, arg_outError);
-        private static class Cache_SetInputDataSourceError { internal static nint Value; }
-        public bool SetInputDataSourceError(AVFAudio.AVAudioSessionDataSourceDescription arg_dataSource, Foundation.NSError* arg_outError) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioSessionDataSourceDescription, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetInputDataSourceError.Value, Native.Library, "setInputDataSource:error:"u8), arg_dataSource, arg_outError);
-        private static class Cache_SetOutputDataSourceError { internal static nint Value; }
-        public bool SetOutputDataSourceError(AVFAudio.AVAudioSessionDataSourceDescription arg_dataSource, Foundation.NSError* arg_outError) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioSessionDataSourceDescription, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetOutputDataSourceError.Value, Native.Library, "setOutputDataSource:error:"u8), arg_dataSource, arg_outError);
-        private static class Cache_PreferredSampleRate { internal static nint Value; }
-        public double PreferredSampleRate() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PreferredSampleRate.Value, Native.Library, "preferredSampleRate"u8));
-        private static class Cache_PreferredIOBufferDuration { internal static nint Value; }
-        public double PreferredIOBufferDuration() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PreferredIOBufferDuration.Value, Native.Library, "preferredIOBufferDuration"u8));
-        private static class Cache_PreferredInputNumberOfChannels { internal static nint Value; }
-        public nint PreferredInputNumberOfChannels() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PreferredInputNumberOfChannels.Value, Native.Library, "preferredInputNumberOfChannels"u8));
-        private static class Cache_PreferredOutputNumberOfChannels { internal static nint Value; }
-        public nint PreferredOutputNumberOfChannels() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PreferredOutputNumberOfChannels.Value, Native.Library, "preferredOutputNumberOfChannels"u8));
-        private static class Cache_PreferredInputOrientation { internal static nint Value; }
-        public AVFAudio.AVAudioStereoOrientation PreferredInputOrientation() =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioStereoOrientation>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PreferredInputOrientation.Value, Native.Library, "preferredInputOrientation"u8));
-        private static class Cache_InputOrientation { internal static nint Value; }
-        public AVFAudio.AVAudioStereoOrientation InputOrientation() =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioStereoOrientation>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InputOrientation.Value, Native.Library, "inputOrientation"u8));
-        private static class Cache_MaximumInputNumberOfChannels { internal static nint Value; }
-        public nint MaximumInputNumberOfChannels() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MaximumInputNumberOfChannels.Value, Native.Library, "maximumInputNumberOfChannels"u8));
-        private static class Cache_MaximumOutputNumberOfChannels { internal static nint Value; }
-        public nint MaximumOutputNumberOfChannels() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MaximumOutputNumberOfChannels.Value, Native.Library, "maximumOutputNumberOfChannels"u8));
-        private static class Cache_InputGain { internal static nint Value; }
-        public float InputGain() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InputGain.Value, Native.Library, "inputGain"u8));
-        private static class Cache_IsInputGainSettable { internal static nint Value; }
-        public bool IsInputGainSettable() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsInputGainSettable.Value, Native.Library, "isInputGainSettable"u8));
-        private static class Cache_IsInputAvailable { internal static nint Value; }
-        public bool IsInputAvailable() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsInputAvailable.Value, Native.Library, "isInputAvailable"u8));
-        private static class Cache_InputDataSources { internal static nint Value; }
-        public Foundation.NSArray InputDataSources() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InputDataSources.Value, Native.Library, "inputDataSources"u8));
-        private static class Cache_InputDataSource { internal static nint Value; }
-        public AVFAudio.AVAudioSessionDataSourceDescription InputDataSource() =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioSessionDataSourceDescription>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InputDataSource.Value, Native.Library, "inputDataSource"u8));
-        private static class Cache_OutputDataSources { internal static nint Value; }
-        public Foundation.NSArray OutputDataSources() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_OutputDataSources.Value, Native.Library, "outputDataSources"u8));
-        private static class Cache_OutputDataSource { internal static nint Value; }
-        public AVFAudio.AVAudioSessionDataSourceDescription OutputDataSource() =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioSessionDataSourceDescription>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_OutputDataSource.Value, Native.Library, "outputDataSource"u8));
-        private static class Cache_SampleRate { internal static nint Value; }
-        public double SampleRate() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SampleRate.Value, Native.Library, "sampleRate"u8));
-        private static class Cache_InputNumberOfChannels { internal static nint Value; }
-        public nint InputNumberOfChannels() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InputNumberOfChannels.Value, Native.Library, "inputNumberOfChannels"u8));
-        private static class Cache_OutputNumberOfChannels { internal static nint Value; }
-        public nint OutputNumberOfChannels() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_OutputNumberOfChannels.Value, Native.Library, "outputNumberOfChannels"u8));
-        private static class Cache_InputLatency { internal static nint Value; }
-        public double InputLatency() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InputLatency.Value, Native.Library, "inputLatency"u8));
-        private static class Cache_OutputLatency { internal static nint Value; }
-        public double OutputLatency() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_OutputLatency.Value, Native.Library, "outputLatency"u8));
-        private static class Cache_IOBufferDuration { internal static nint Value; }
-        public double IOBufferDuration() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IOBufferDuration.Value, Native.Library, "IOBufferDuration"u8));
-        private static class Cache_SupportedOutputChannelLayouts { internal static nint Value; }
-        public Foundation.NSArray SupportedOutputChannelLayouts() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SupportedOutputChannelLayouts.Value, Native.Library, "supportedOutputChannelLayouts"u8));
-        private static class Cache_IsOtherAudioPlaying { internal static nint Value; }
-        public bool IsOtherAudioPlaying() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsOtherAudioPlaying.Value, Native.Library, "isOtherAudioPlaying"u8));
-        private static class Cache_SecondaryAudioShouldBeSilencedHint { internal static nint Value; }
-        public bool SecondaryAudioShouldBeSilencedHint() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SecondaryAudioShouldBeSilencedHint.Value, Native.Library, "secondaryAudioShouldBeSilencedHint"u8));
-        private static class Cache_OutputVolume { internal static nint Value; }
-        public float OutputVolume() =>
-            ((delegate* unmanaged<nint, nint, float>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_OutputVolume.Value, Native.Library, "outputVolume"u8));
-        private static class Cache_PromptStyle { internal static nint Value; }
-        public AVFAudio.AVAudioSessionPromptStyle PromptStyle() =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioSessionPromptStyle>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PromptStyle.Value, Native.Library, "promptStyle"u8));
-        private static class Cache_SetAggregatedIOPreferenceError { internal static nint Value; }
-        public bool SetAggregatedIOPreferenceError(AVFAudio.AVAudioSessionIOType arg_inIOType, Foundation.NSError* arg_outError) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioSessionIOType, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAggregatedIOPreferenceError.Value, Native.Library, "setAggregatedIOPreference:error:"u8), arg_inIOType, arg_outError);
-        private static class Cache_SetSupportsMultichannelContentError { internal static nint Value; }
-        public bool SetSupportsMultichannelContentError(bool arg_inValue, Foundation.NSError* arg_outError) =>
-            ((delegate* unmanaged<nint, nint, bool, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetSupportsMultichannelContentError.Value, Native.Library, "setSupportsMultichannelContent:error:"u8), arg_inValue, arg_outError);
-        private static class Cache_SetPrefersInterruptionOnRouteDisconnectError { internal static nint Value; }
-        public bool SetPrefersInterruptionOnRouteDisconnectError(bool arg_inValue, Foundation.NSError* arg_outError) =>
-            ((delegate* unmanaged<nint, nint, bool, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPrefersInterruptionOnRouteDisconnectError.Value, Native.Library, "setPrefersInterruptionOnRouteDisconnect:error:"u8), arg_inValue, arg_outError);
-        private static class Cache_AvailableInputs { internal static nint Value; }
-        public Foundation.NSArray AvailableInputs() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AvailableInputs.Value, Native.Library, "availableInputs"u8));
-        private static class Cache_CurrentRoute { internal static nint Value; }
-        public AVFAudio.AVAudioSessionRouteDescription CurrentRoute() =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioSessionRouteDescription>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CurrentRoute.Value, Native.Library, "currentRoute"u8));
-        private static class Cache_SupportsMultichannelContent { internal static nint Value; }
-        public bool SupportsMultichannelContent() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SupportsMultichannelContent.Value, Native.Library, "supportsMultichannelContent"u8));
-        private static class Cache_PrefersInterruptionOnRouteDisconnect { internal static nint Value; }
-        public bool PrefersInterruptionOnRouteDisconnect() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PrefersInterruptionOnRouteDisconnect.Value, Native.Library, "prefersInterruptionOnRouteDisconnect"u8));
-        private static class Cache_SetPreferredMicrophoneInjectionModeError { internal static nint Value; }
-        public bool SetPreferredMicrophoneInjectionModeError(AVFAudio.AVAudioSessionMicrophoneInjectionMode arg_inValue, Foundation.NSError* arg_outError) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioSessionMicrophoneInjectionMode, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPreferredMicrophoneInjectionModeError.Value, Native.Library, "setPreferredMicrophoneInjectionMode:error:"u8), arg_inValue, arg_outError);
-        private static class Cache_PreferredMicrophoneInjectionMode { internal static nint Value; }
-        public AVFAudio.AVAudioSessionMicrophoneInjectionMode PreferredMicrophoneInjectionMode() =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioSessionMicrophoneInjectionMode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PreferredMicrophoneInjectionMode.Value, Native.Library, "preferredMicrophoneInjectionMode"u8));
-        private static class Cache_IsMicrophoneInjectionAvailable { internal static nint Value; }
-        public bool IsMicrophoneInjectionAvailable() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsMicrophoneInjectionAvailable.Value, Native.Library, "isMicrophoneInjectionAvailable"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public AVAudioSession Init() =>
-            ((delegate* unmanaged<nint, nint, AVAudioSession>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_SetActiveWithFlagsError { internal static nint Value; }
-        public bool SetActiveWithFlagsError(bool arg_active, nint arg_flags, Foundation.NSError* arg_outError) =>
-            ((delegate* unmanaged<nint, nint, bool, nint, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetActiveWithFlagsError.Value, Native.Library, "setActive:withFlags:error:"u8), arg_active, arg_flags, arg_outError);
-        private static class Cache_SetPreferredHardwareSampleRateError { internal static nint Value; }
-        public bool SetPreferredHardwareSampleRateError(double arg_sampleRate, Foundation.NSError* arg_outError) =>
-            ((delegate* unmanaged<nint, nint, double, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPreferredHardwareSampleRateError.Value, Native.Library, "setPreferredHardwareSampleRate:error:"u8), arg_sampleRate, arg_outError);
-        private static class Cache_Delegate { internal static nint Value; }
-        public AVFAudio.AVAudioSessionDelegateProtocol Delegate() =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioSessionDelegateProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8));
-        private static class Cache_SetDelegate { internal static nint Value; }
-        public void SetDelegate(AVFAudio.AVAudioSessionDelegateProtocol arg_delegate) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioSessionDelegateProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_delegate);
-        private static class Cache_InputIsAvailable { internal static nint Value; }
-        public bool InputIsAvailable() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InputIsAvailable.Value, Native.Library, "inputIsAvailable"u8));
-        private static class Cache_CurrentHardwareSampleRate { internal static nint Value; }
-        public double CurrentHardwareSampleRate() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CurrentHardwareSampleRate.Value, Native.Library, "currentHardwareSampleRate"u8));
-        private static class Cache_CurrentHardwareInputNumberOfChannels { internal static nint Value; }
-        public nint CurrentHardwareInputNumberOfChannels() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CurrentHardwareInputNumberOfChannels.Value, Native.Library, "currentHardwareInputNumberOfChannels"u8));
-        private static class Cache_CurrentHardwareOutputNumberOfChannels { internal static nint Value; }
-        public nint CurrentHardwareOutputNumberOfChannels() =>
-            ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CurrentHardwareOutputNumberOfChannels.Value, Native.Library, "currentHardwareOutputNumberOfChannels"u8));
-        private static class Cache_PreferredHardwareSampleRate { internal static nint Value; }
-        public double PreferredHardwareSampleRate() =>
-            ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PreferredHardwareSampleRate.Value, Native.Library, "preferredHardwareSampleRate"u8));
     }
     public readonly partial struct AVAudioSessionDelegateProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1541,15 +1181,23 @@ public static unsafe partial class AVFAudio
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "AVAudioSessionDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_BeginInterruption { internal static nint Value; }
+        public bool CanInvoke_BeginInterruption() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_BeginInterruption.Value, Native.Library, "beginInterruption"u8)));
         public void BeginInterruption() =>
             ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BeginInterruption.Value, Native.Library, "beginInterruption"u8));
         private static class Cache_EndInterruptionWithFlags { internal static nint Value; }
+        public bool CanInvoke_EndInterruptionWithFlags() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_EndInterruptionWithFlags.Value, Native.Library, "endInterruptionWithFlags:"u8)));
         public void EndInterruptionWithFlags(nuint arg_flags) =>
             ((delegate* unmanaged<nint, nint, nuint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EndInterruptionWithFlags.Value, Native.Library, "endInterruptionWithFlags:"u8), arg_flags);
         private static class Cache_EndInterruption { internal static nint Value; }
+        public bool CanInvoke_EndInterruption() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_EndInterruption.Value, Native.Library, "endInterruption"u8)));
         public void EndInterruption() =>
             ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EndInterruption.Value, Native.Library, "endInterruption"u8));
         private static class Cache_InputIsAvailableChanged { internal static nint Value; }
+        public bool CanInvoke_InputIsAvailableChanged() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_InputIsAvailableChanged.Value, Native.Library, "inputIsAvailableChanged:"u8)));
         public void InputIsAvailableChanged(bool arg_isInputAvailable) =>
             ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InputIsAvailableChanged.Value, Native.Library, "inputIsAvailableChanged:"u8), arg_isInputAvailable);
     }
@@ -1677,18 +1325,6 @@ public static unsafe partial class AVFAudio
         private static class Cache_SetMeteringEnabled { internal static nint Value; }
         public void SetMeteringEnabled(bool arg_meteringEnabled) =>
             ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetMeteringEnabled.Value, Native.Library, "setMeteringEnabled:"u8), arg_meteringEnabled);
-        private static class Cache_ChannelAssignments { internal static nint Value; }
-        public Foundation.NSArray ChannelAssignments() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ChannelAssignments.Value, Native.Library, "channelAssignments"u8));
-        private static class Cache_SetChannelAssignments { internal static nint Value; }
-        public void SetChannelAssignments(Foundation.NSArray arg_channelAssignments) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetChannelAssignments.Value, Native.Library, "setChannelAssignments:"u8), arg_channelAssignments);
-        private static class Cache_IntendedSpatialExperience { internal static nint Value; }
-        public AudioToolbox.CASpatialAudioExperience IntendedSpatialExperience() =>
-            ((delegate* unmanaged<nint, nint, AudioToolbox.CASpatialAudioExperience>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IntendedSpatialExperience.Value, Native.Library, "intendedSpatialExperience"u8));
-        private static class Cache_SetIntendedSpatialExperience { internal static nint Value; }
-        public void SetIntendedSpatialExperience(AudioToolbox.CASpatialAudioExperience arg_intendedSpatialExperience) =>
-            ((delegate* unmanaged<nint, nint, AudioToolbox.CASpatialAudioExperience, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetIntendedSpatialExperience.Value, Native.Library, "setIntendedSpatialExperience:"u8), arg_intendedSpatialExperience);
     }
     public readonly partial struct AVAudioPlayerDelegateProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1697,9 +1333,13 @@ public static unsafe partial class AVFAudio
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "AVAudioPlayerDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_AudioPlayerDidFinishPlayingSuccessfully { internal static nint Value; }
+        public bool CanInvoke_AudioPlayerDidFinishPlayingSuccessfully() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_AudioPlayerDidFinishPlayingSuccessfully.Value, Native.Library, "audioPlayerDidFinishPlaying:successfully:"u8)));
         public void AudioPlayerDidFinishPlayingSuccessfully(AVFAudio.AVAudioPlayer arg_player, bool arg_flag) =>
             ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioPlayer, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AudioPlayerDidFinishPlayingSuccessfully.Value, Native.Library, "audioPlayerDidFinishPlaying:successfully:"u8), arg_player, arg_flag);
         private static class Cache_AudioPlayerDecodeErrorDidOccurError { internal static nint Value; }
+        public bool CanInvoke_AudioPlayerDecodeErrorDidOccurError() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_AudioPlayerDecodeErrorDidOccurError.Value, Native.Library, "audioPlayerDecodeErrorDidOccur:error:"u8)));
         public void AudioPlayerDecodeErrorDidOccurError(AVFAudio.AVAudioPlayer arg_player, Foundation.NSError arg_error) =>
             ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioPlayer, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AudioPlayerDecodeErrorDidOccurError.Value, Native.Library, "audioPlayerDecodeErrorDidOccur:error:"u8), arg_player, arg_error);
     }
@@ -1839,12 +1479,6 @@ public static unsafe partial class AVFAudio
         private static class Cache_SetMeteringEnabled { internal static nint Value; }
         public void SetMeteringEnabled(bool arg_meteringEnabled) =>
             ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetMeteringEnabled.Value, Native.Library, "setMeteringEnabled:"u8), arg_meteringEnabled);
-        private static class Cache_ChannelAssignments { internal static nint Value; }
-        public Foundation.NSArray ChannelAssignments() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ChannelAssignments.Value, Native.Library, "channelAssignments"u8));
-        private static class Cache_SetChannelAssignments { internal static nint Value; }
-        public void SetChannelAssignments(Foundation.NSArray arg_channelAssignments) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetChannelAssignments.Value, Native.Library, "setChannelAssignments:"u8), arg_channelAssignments);
     }
     public readonly partial struct AVAudioRecorderDelegateProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1853,9 +1487,13 @@ public static unsafe partial class AVFAudio
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "AVAudioRecorderDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_AudioRecorderDidFinishRecordingSuccessfully { internal static nint Value; }
+        public bool CanInvoke_AudioRecorderDidFinishRecordingSuccessfully() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_AudioRecorderDidFinishRecordingSuccessfully.Value, Native.Library, "audioRecorderDidFinishRecording:successfully:"u8)));
         public void AudioRecorderDidFinishRecordingSuccessfully(AVFAudio.AVAudioRecorder arg_recorder, bool arg_flag) =>
             ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioRecorder, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AudioRecorderDidFinishRecordingSuccessfully.Value, Native.Library, "audioRecorderDidFinishRecording:successfully:"u8), arg_recorder, arg_flag);
         private static class Cache_AudioRecorderEncodeErrorDidOccurError { internal static nint Value; }
+        public bool CanInvoke_AudioRecorderEncodeErrorDidOccurError() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_AudioRecorderEncodeErrorDidOccurError.Value, Native.Library, "audioRecorderEncodeErrorDidOccur:error:"u8)));
         public void AudioRecorderEncodeErrorDidOccurError(AVFAudio.AVAudioRecorder arg_recorder, Foundation.NSError arg_error) =>
             ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioRecorder, Foundation.NSError, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AudioRecorderEncodeErrorDidOccurError.Value, Native.Library, "audioRecorderEncodeErrorDidOccur:error:"u8), arg_recorder, arg_error);
     }
@@ -1866,12 +1504,6 @@ public static unsafe partial class AVFAudio
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAudioRoutingArbiter"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVAudioRoutingArbiter Init() =>
-            ((delegate* unmanaged<nint, nint, AVAudioRoutingArbiter>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVAudioRoutingArbiter New() =>
-            ((delegate* unmanaged<nint, nint, AVAudioRoutingArbiter>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_BeginArbitrationWithCategoryCompletionHandler { internal static nint Value; }
         public void BeginArbitrationWithCategoryCompletionHandler(AVFAudio.AVAudioRoutingArbitrationCategory arg_category, nint arg_handler) =>
             ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioRoutingArbitrationCategory, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BeginArbitrationWithCategoryCompletionHandler.Value, Native.Library, "beginArbitrationWithCategory:completionHandler:"u8), arg_category, arg_handler);
@@ -2090,9 +1722,6 @@ public static unsafe partial class AVFAudio
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAudioSinkNode"u8);
         public AVFAudio.AVAudioNode AsAVAudioNode => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVAudioSinkNode Init() =>
-            ((delegate* unmanaged<nint, nint, AVAudioSinkNode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithReceiverBlock { internal static nint Value; }
         public AVAudioSinkNode InitWithReceiverBlock(nint arg_block) =>
             ((delegate* unmanaged<nint, nint, nint, AVAudioSinkNode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithReceiverBlock.Value, Native.Library, "initWithReceiverBlock:"u8), arg_block);
@@ -2105,9 +1734,6 @@ public static unsafe partial class AVFAudio
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAudioSourceNode"u8);
         public AVFAudio.AVAudioNode AsAVAudioNode => new(Handle);
         public AVFAudio.AVAudioMixingProtocol AsAVAudioMixingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVAudioSourceNode Init() =>
-            ((delegate* unmanaged<nint, nint, AVAudioSourceNode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithRenderBlock { internal static nint Value; }
         public AVAudioSourceNode InitWithRenderBlock(nint arg_block) =>
             ((delegate* unmanaged<nint, nint, nint, AVAudioSourceNode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithRenderBlock.Value, Native.Library, "initWithRenderBlock:"u8), arg_block);
@@ -2995,24 +2621,6 @@ public static unsafe partial class AVFAudio
         private static class Cache_IsPaused { internal static nint Value; }
         public bool IsPaused() =>
             ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsPaused.Value, Native.Library, "isPaused"u8));
-        private static class Cache_OutputChannels { internal static nint Value; }
-        public Foundation.NSArray OutputChannels() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_OutputChannels.Value, Native.Library, "outputChannels"u8));
-        private static class Cache_SetOutputChannels { internal static nint Value; }
-        public void SetOutputChannels(Foundation.NSArray arg_outputChannels) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetOutputChannels.Value, Native.Library, "setOutputChannels:"u8), arg_outputChannels);
-        private static class Cache_UsesApplicationAudioSession { internal static nint Value; }
-        public bool UsesApplicationAudioSession() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UsesApplicationAudioSession.Value, Native.Library, "usesApplicationAudioSession"u8));
-        private static class Cache_SetUsesApplicationAudioSession { internal static nint Value; }
-        public void SetUsesApplicationAudioSession(bool arg_usesApplicationAudioSession) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetUsesApplicationAudioSession.Value, Native.Library, "setUsesApplicationAudioSession:"u8), arg_usesApplicationAudioSession);
-        private static class Cache_MixToTelephonyUplink { internal static nint Value; }
-        public bool MixToTelephonyUplink() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MixToTelephonyUplink.Value, Native.Library, "mixToTelephonyUplink"u8));
-        private static class Cache_SetMixToTelephonyUplink { internal static nint Value; }
-        public void SetMixToTelephonyUplink(bool arg_mixToTelephonyUplink) =>
-            ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetMixToTelephonyUplink.Value, Native.Library, "setMixToTelephonyUplink:"u8), arg_mixToTelephonyUplink);
         private static class Cache_PersonalVoiceAuthorizationStatus { internal static nint Value; }
         public static AVFAudio.AVSpeechSynthesisPersonalVoiceAuthorizationStatus PersonalVoiceAuthorizationStatus() =>
             ((delegate* unmanaged<nint, nint, AVFAudio.AVSpeechSynthesisPersonalVoiceAuthorizationStatus>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PersonalVoiceAuthorizationStatus.Value, Native.Library, "personalVoiceAuthorizationStatus"u8));
@@ -3024,24 +2632,38 @@ public static unsafe partial class AVFAudio
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "AVSpeechSynthesizerDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_SpeechSynthesizerDidStartSpeechUtterance { internal static nint Value; }
+        public bool CanInvoke_SpeechSynthesizerDidStartSpeechUtterance() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SpeechSynthesizerDidStartSpeechUtterance.Value, Native.Library, "speechSynthesizer:didStartSpeechUtterance:"u8)));
         public void SpeechSynthesizerDidStartSpeechUtterance(AVFAudio.AVSpeechSynthesizer arg_synthesizer, AVFAudio.AVSpeechUtterance arg_utterance) =>
             ((delegate* unmanaged<nint, nint, AVFAudio.AVSpeechSynthesizer, AVFAudio.AVSpeechUtterance, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SpeechSynthesizerDidStartSpeechUtterance.Value, Native.Library, "speechSynthesizer:didStartSpeechUtterance:"u8), arg_synthesizer, arg_utterance);
         private static class Cache_SpeechSynthesizerDidFinishSpeechUtterance { internal static nint Value; }
+        public bool CanInvoke_SpeechSynthesizerDidFinishSpeechUtterance() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SpeechSynthesizerDidFinishSpeechUtterance.Value, Native.Library, "speechSynthesizer:didFinishSpeechUtterance:"u8)));
         public void SpeechSynthesizerDidFinishSpeechUtterance(AVFAudio.AVSpeechSynthesizer arg_synthesizer, AVFAudio.AVSpeechUtterance arg_utterance) =>
             ((delegate* unmanaged<nint, nint, AVFAudio.AVSpeechSynthesizer, AVFAudio.AVSpeechUtterance, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SpeechSynthesizerDidFinishSpeechUtterance.Value, Native.Library, "speechSynthesizer:didFinishSpeechUtterance:"u8), arg_synthesizer, arg_utterance);
         private static class Cache_SpeechSynthesizerDidPauseSpeechUtterance { internal static nint Value; }
+        public bool CanInvoke_SpeechSynthesizerDidPauseSpeechUtterance() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SpeechSynthesizerDidPauseSpeechUtterance.Value, Native.Library, "speechSynthesizer:didPauseSpeechUtterance:"u8)));
         public void SpeechSynthesizerDidPauseSpeechUtterance(AVFAudio.AVSpeechSynthesizer arg_synthesizer, AVFAudio.AVSpeechUtterance arg_utterance) =>
             ((delegate* unmanaged<nint, nint, AVFAudio.AVSpeechSynthesizer, AVFAudio.AVSpeechUtterance, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SpeechSynthesizerDidPauseSpeechUtterance.Value, Native.Library, "speechSynthesizer:didPauseSpeechUtterance:"u8), arg_synthesizer, arg_utterance);
         private static class Cache_SpeechSynthesizerDidContinueSpeechUtterance { internal static nint Value; }
+        public bool CanInvoke_SpeechSynthesizerDidContinueSpeechUtterance() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SpeechSynthesizerDidContinueSpeechUtterance.Value, Native.Library, "speechSynthesizer:didContinueSpeechUtterance:"u8)));
         public void SpeechSynthesizerDidContinueSpeechUtterance(AVFAudio.AVSpeechSynthesizer arg_synthesizer, AVFAudio.AVSpeechUtterance arg_utterance) =>
             ((delegate* unmanaged<nint, nint, AVFAudio.AVSpeechSynthesizer, AVFAudio.AVSpeechUtterance, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SpeechSynthesizerDidContinueSpeechUtterance.Value, Native.Library, "speechSynthesizer:didContinueSpeechUtterance:"u8), arg_synthesizer, arg_utterance);
         private static class Cache_SpeechSynthesizerDidCancelSpeechUtterance { internal static nint Value; }
+        public bool CanInvoke_SpeechSynthesizerDidCancelSpeechUtterance() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SpeechSynthesizerDidCancelSpeechUtterance.Value, Native.Library, "speechSynthesizer:didCancelSpeechUtterance:"u8)));
         public void SpeechSynthesizerDidCancelSpeechUtterance(AVFAudio.AVSpeechSynthesizer arg_synthesizer, AVFAudio.AVSpeechUtterance arg_utterance) =>
             ((delegate* unmanaged<nint, nint, AVFAudio.AVSpeechSynthesizer, AVFAudio.AVSpeechUtterance, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SpeechSynthesizerDidCancelSpeechUtterance.Value, Native.Library, "speechSynthesizer:didCancelSpeechUtterance:"u8), arg_synthesizer, arg_utterance);
         private static class Cache_SpeechSynthesizerWillSpeakRangeOfSpeechStringUtterance { internal static nint Value; }
+        public bool CanInvoke_SpeechSynthesizerWillSpeakRangeOfSpeechStringUtterance() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SpeechSynthesizerWillSpeakRangeOfSpeechStringUtterance.Value, Native.Library, "speechSynthesizer:willSpeakRangeOfSpeechString:utterance:"u8)));
         public void SpeechSynthesizerWillSpeakRangeOfSpeechStringUtterance(AVFAudio.AVSpeechSynthesizer arg_synthesizer, Foundation.NSRange arg_characterRange, AVFAudio.AVSpeechUtterance arg_utterance) =>
             ((delegate* unmanaged<nint, nint, AVFAudio.AVSpeechSynthesizer, Foundation.NSRange, AVFAudio.AVSpeechUtterance, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SpeechSynthesizerWillSpeakRangeOfSpeechStringUtterance.Value, Native.Library, "speechSynthesizer:willSpeakRangeOfSpeechString:utterance:"u8), arg_synthesizer, arg_characterRange, arg_utterance);
         private static class Cache_SpeechSynthesizerWillSpeakMarkerUtterance { internal static nint Value; }
+        public bool CanInvoke_SpeechSynthesizerWillSpeakMarkerUtterance() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SpeechSynthesizerWillSpeakMarkerUtterance.Value, Native.Library, "speechSynthesizer:willSpeakMarker:utterance:"u8)));
         public void SpeechSynthesizerWillSpeakMarkerUtterance(AVFAudio.AVSpeechSynthesizer arg_synthesizer, AVFAudio.AVSpeechSynthesisMarker arg_marker, AVFAudio.AVSpeechUtterance arg_utterance) =>
             ((delegate* unmanaged<nint, nint, AVFAudio.AVSpeechSynthesizer, AVFAudio.AVSpeechSynthesisMarker, AVFAudio.AVSpeechUtterance, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SpeechSynthesizerWillSpeakMarkerUtterance.Value, Native.Library, "speechSynthesizer:willSpeakMarker:utterance:"u8), arg_synthesizer, arg_marker, arg_utterance);
     }
@@ -3057,12 +2679,6 @@ public static unsafe partial class AVFAudio
         private static class Cache_InitWithNameIdentifierPrimaryLanguagesSupportedLanguages { internal static nint Value; }
         public AVSpeechSynthesisProviderVoice InitWithNameIdentifierPrimaryLanguagesSupportedLanguages(Foundation.NSString arg_name, Foundation.NSString arg_identifier, Foundation.NSArray arg_primaryLanguages, Foundation.NSArray arg_supportedLanguages) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSString, Foundation.NSArray, Foundation.NSArray, AVSpeechSynthesisProviderVoice>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithNameIdentifierPrimaryLanguagesSupportedLanguages.Value, Native.Library, "initWithName:identifier:primaryLanguages:supportedLanguages:"u8), arg_name, arg_identifier, arg_primaryLanguages, arg_supportedLanguages);
-        private static class Cache_Init { internal static nint Value; }
-        public AVSpeechSynthesisProviderVoice Init() =>
-            ((delegate* unmanaged<nint, nint, AVSpeechSynthesisProviderVoice>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVSpeechSynthesisProviderVoice New() =>
-            ((delegate* unmanaged<nint, nint, AVSpeechSynthesisProviderVoice>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_UpdateSpeechVoices { internal static nint Value; }
         public static void UpdateSpeechVoices() =>
             ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_UpdateSpeechVoices.Value, Native.Library, "updateSpeechVoices"u8));
@@ -3115,12 +2731,6 @@ public static unsafe partial class AVFAudio
         private static class Cache_InitWithSSMLRepresentationVoice { internal static nint Value; }
         public AVSpeechSynthesisProviderRequest InitWithSSMLRepresentationVoice(Foundation.NSString arg_text, AVFAudio.AVSpeechSynthesisProviderVoice arg_voice) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, AVFAudio.AVSpeechSynthesisProviderVoice, AVSpeechSynthesisProviderRequest>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithSSMLRepresentationVoice.Value, Native.Library, "initWithSSMLRepresentation:voice:"u8), arg_text, arg_voice);
-        private static class Cache_Init { internal static nint Value; }
-        public AVSpeechSynthesisProviderRequest Init() =>
-            ((delegate* unmanaged<nint, nint, AVSpeechSynthesisProviderRequest>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static AVSpeechSynthesisProviderRequest New() =>
-            ((delegate* unmanaged<nint, nint, AVSpeechSynthesisProviderRequest>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_SsmlRepresentation { internal static nint Value; }
         public Foundation.NSString SsmlRepresentation() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SsmlRepresentation.Value, Native.Library, "ssmlRepresentation"u8));
@@ -3161,9 +2771,6 @@ public static unsafe partial class AVFAudio
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AVAudioApplication"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public AVAudioApplication Init() =>
-            ((delegate* unmanaged<nint, nint, AVAudioApplication>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_SetInputMutedError { internal static nint Value; }
         public bool SetInputMutedError(bool arg_muted, Foundation.NSError* arg_outError) =>
             ((delegate* unmanaged<nint, nint, bool, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetInputMutedError.Value, Native.Library, "setInputMuted:error:"u8), arg_muted, arg_outError);
@@ -3173,9 +2780,6 @@ public static unsafe partial class AVFAudio
         private static class Cache_RequestRecordPermissionWithCompletionHandler { internal static nint Value; }
         public static void RequestRecordPermissionWithCompletionHandler(nint arg_response) =>
             ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_RequestRecordPermissionWithCompletionHandler.Value, Native.Library, "requestRecordPermissionWithCompletionHandler:"u8), arg_response);
-        private static class Cache_RequestMicrophoneInjectionPermissionWithCompletionHandler { internal static nint Value; }
-        public static void RequestMicrophoneInjectionPermissionWithCompletionHandler(nint arg_response) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_RequestMicrophoneInjectionPermissionWithCompletionHandler.Value, Native.Library, "requestMicrophoneInjectionPermissionWithCompletionHandler:"u8), arg_response);
         private static class Cache_SharedInstance { internal static nint Value; }
         public static AVFAudio.AVAudioApplication SharedInstance() =>
             ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioApplication>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SharedInstance.Value, Native.Library, "sharedInstance"u8));
@@ -3185,9 +2789,6 @@ public static unsafe partial class AVFAudio
         private static class Cache_RecordPermission { internal static nint Value; }
         public AVFAudio.AVAudioApplicationRecordPermission RecordPermission() =>
             ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioApplicationRecordPermission>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RecordPermission.Value, Native.Library, "recordPermission"u8));
-        private static class Cache_MicrophoneInjectionPermission { internal static nint Value; }
-        public AVFAudio.AVAudioApplicationMicrophoneInjectionPermission MicrophoneInjectionPermission() =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioApplicationMicrophoneInjectionPermission>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MicrophoneInjectionPermission.Value, Native.Library, "microphoneInjectionPermission"u8));
     }
     public enum AVAudioCommonFormat : ulong
     {
@@ -3674,130 +3275,8 @@ public static unsafe partial class AVFAudio
     public static Foundation.NSString AVSampleRateConverterAlgorithm_MinimumPhase => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVSampleRateConverterAlgorithm_MinimumPhase.Value, Native.Library, "AVSampleRateConverterAlgorithm_MinimumPhase");
     private static class Cache_AVAudioEngineConfigurationChangeNotification { internal static nint Value; }
     public static Foundation.NSString AVAudioEngineConfigurationChangeNotification => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVAudioEngineConfigurationChangeNotification.Value, Native.Library, "AVAudioEngineConfigurationChangeNotification");
-    private static class Cache_AVAudioSessionPortContinuityMicrophone { internal static nint Value; }
-    public static Foundation.NSString AVAudioSessionPortContinuityMicrophone => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVAudioSessionPortContinuityMicrophone.Value, Native.Library, "AVAudioSessionPortContinuityMicrophone");
-    private static class Cache_AVAudioSessionPortLineIn { internal static nint Value; }
-    public static Foundation.NSString AVAudioSessionPortLineIn => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVAudioSessionPortLineIn.Value, Native.Library, "AVAudioSessionPortLineIn");
-    private static class Cache_AVAudioSessionPortBuiltInMic { internal static nint Value; }
-    public static Foundation.NSString AVAudioSessionPortBuiltInMic => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVAudioSessionPortBuiltInMic.Value, Native.Library, "AVAudioSessionPortBuiltInMic");
-    private static class Cache_AVAudioSessionPortHeadsetMic { internal static nint Value; }
-    public static Foundation.NSString AVAudioSessionPortHeadsetMic => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVAudioSessionPortHeadsetMic.Value, Native.Library, "AVAudioSessionPortHeadsetMic");
-    private static class Cache_AVAudioSessionPortLineOut { internal static nint Value; }
-    public static Foundation.NSString AVAudioSessionPortLineOut => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVAudioSessionPortLineOut.Value, Native.Library, "AVAudioSessionPortLineOut");
-    private static class Cache_AVAudioSessionPortHeadphones { internal static nint Value; }
-    public static Foundation.NSString AVAudioSessionPortHeadphones => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVAudioSessionPortHeadphones.Value, Native.Library, "AVAudioSessionPortHeadphones");
-    private static class Cache_AVAudioSessionPortBluetoothA2DP { internal static nint Value; }
-    public static Foundation.NSString AVAudioSessionPortBluetoothA2DP => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVAudioSessionPortBluetoothA2DP.Value, Native.Library, "AVAudioSessionPortBluetoothA2DP");
-    private static class Cache_AVAudioSessionPortBuiltInReceiver { internal static nint Value; }
-    public static Foundation.NSString AVAudioSessionPortBuiltInReceiver => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVAudioSessionPortBuiltInReceiver.Value, Native.Library, "AVAudioSessionPortBuiltInReceiver");
-    private static class Cache_AVAudioSessionPortBuiltInSpeaker { internal static nint Value; }
-    public static Foundation.NSString AVAudioSessionPortBuiltInSpeaker => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVAudioSessionPortBuiltInSpeaker.Value, Native.Library, "AVAudioSessionPortBuiltInSpeaker");
-    private static class Cache_AVAudioSessionPortHDMI { internal static nint Value; }
-    public static Foundation.NSString AVAudioSessionPortHDMI => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVAudioSessionPortHDMI.Value, Native.Library, "AVAudioSessionPortHDMI");
-    private static class Cache_AVAudioSessionPortAirPlay { internal static nint Value; }
-    public static Foundation.NSString AVAudioSessionPortAirPlay => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVAudioSessionPortAirPlay.Value, Native.Library, "AVAudioSessionPortAirPlay");
-    private static class Cache_AVAudioSessionPortBluetoothLE { internal static nint Value; }
-    public static Foundation.NSString AVAudioSessionPortBluetoothLE => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVAudioSessionPortBluetoothLE.Value, Native.Library, "AVAudioSessionPortBluetoothLE");
-    private static class Cache_AVAudioSessionPortBluetoothHFP { internal static nint Value; }
-    public static Foundation.NSString AVAudioSessionPortBluetoothHFP => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVAudioSessionPortBluetoothHFP.Value, Native.Library, "AVAudioSessionPortBluetoothHFP");
-    private static class Cache_AVAudioSessionPortUSBAudio { internal static nint Value; }
-    public static Foundation.NSString AVAudioSessionPortUSBAudio => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVAudioSessionPortUSBAudio.Value, Native.Library, "AVAudioSessionPortUSBAudio");
-    private static class Cache_AVAudioSessionPortCarAudio { internal static nint Value; }
-    public static Foundation.NSString AVAudioSessionPortCarAudio => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVAudioSessionPortCarAudio.Value, Native.Library, "AVAudioSessionPortCarAudio");
-    private static class Cache_AVAudioSessionPortVirtual { internal static nint Value; }
-    public static Foundation.NSString AVAudioSessionPortVirtual => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVAudioSessionPortVirtual.Value, Native.Library, "AVAudioSessionPortVirtual");
-    private static class Cache_AVAudioSessionPortPCI { internal static nint Value; }
-    public static Foundation.NSString AVAudioSessionPortPCI => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVAudioSessionPortPCI.Value, Native.Library, "AVAudioSessionPortPCI");
-    private static class Cache_AVAudioSessionPortFireWire { internal static nint Value; }
-    public static Foundation.NSString AVAudioSessionPortFireWire => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVAudioSessionPortFireWire.Value, Native.Library, "AVAudioSessionPortFireWire");
-    private static class Cache_AVAudioSessionPortDisplayPort { internal static nint Value; }
-    public static Foundation.NSString AVAudioSessionPortDisplayPort => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVAudioSessionPortDisplayPort.Value, Native.Library, "AVAudioSessionPortDisplayPort");
-    private static class Cache_AVAudioSessionPortAVB { internal static nint Value; }
-    public static Foundation.NSString AVAudioSessionPortAVB => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVAudioSessionPortAVB.Value, Native.Library, "AVAudioSessionPortAVB");
-    private static class Cache_AVAudioSessionPortThunderbolt { internal static nint Value; }
-    public static Foundation.NSString AVAudioSessionPortThunderbolt => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVAudioSessionPortThunderbolt.Value, Native.Library, "AVAudioSessionPortThunderbolt");
-    private static class Cache_AVAudioSessionCategoryAmbient { internal static nint Value; }
-    public static Foundation.NSString AVAudioSessionCategoryAmbient => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVAudioSessionCategoryAmbient.Value, Native.Library, "AVAudioSessionCategoryAmbient");
-    private static class Cache_AVAudioSessionCategorySoloAmbient { internal static nint Value; }
-    public static Foundation.NSString AVAudioSessionCategorySoloAmbient => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVAudioSessionCategorySoloAmbient.Value, Native.Library, "AVAudioSessionCategorySoloAmbient");
-    private static class Cache_AVAudioSessionCategoryPlayback { internal static nint Value; }
-    public static Foundation.NSString AVAudioSessionCategoryPlayback => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVAudioSessionCategoryPlayback.Value, Native.Library, "AVAudioSessionCategoryPlayback");
-    private static class Cache_AVAudioSessionCategoryRecord { internal static nint Value; }
-    public static Foundation.NSString AVAudioSessionCategoryRecord => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVAudioSessionCategoryRecord.Value, Native.Library, "AVAudioSessionCategoryRecord");
-    private static class Cache_AVAudioSessionCategoryPlayAndRecord { internal static nint Value; }
-    public static Foundation.NSString AVAudioSessionCategoryPlayAndRecord => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVAudioSessionCategoryPlayAndRecord.Value, Native.Library, "AVAudioSessionCategoryPlayAndRecord");
-    private static class Cache_AVAudioSessionCategoryAudioProcessing { internal static nint Value; }
-    public static Foundation.NSString AVAudioSessionCategoryAudioProcessing => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVAudioSessionCategoryAudioProcessing.Value, Native.Library, "AVAudioSessionCategoryAudioProcessing");
-    private static class Cache_AVAudioSessionCategoryMultiRoute { internal static nint Value; }
-    public static Foundation.NSString AVAudioSessionCategoryMultiRoute => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVAudioSessionCategoryMultiRoute.Value, Native.Library, "AVAudioSessionCategoryMultiRoute");
-    private static class Cache_AVAudioSessionModeDefault { internal static nint Value; }
-    public static Foundation.NSString AVAudioSessionModeDefault => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVAudioSessionModeDefault.Value, Native.Library, "AVAudioSessionModeDefault");
-    private static class Cache_AVAudioSessionModeVoiceChat { internal static nint Value; }
-    public static Foundation.NSString AVAudioSessionModeVoiceChat => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVAudioSessionModeVoiceChat.Value, Native.Library, "AVAudioSessionModeVoiceChat");
-    private static class Cache_AVAudioSessionModeGameChat { internal static nint Value; }
-    public static Foundation.NSString AVAudioSessionModeGameChat => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVAudioSessionModeGameChat.Value, Native.Library, "AVAudioSessionModeGameChat");
-    private static class Cache_AVAudioSessionModeVideoRecording { internal static nint Value; }
-    public static Foundation.NSString AVAudioSessionModeVideoRecording => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVAudioSessionModeVideoRecording.Value, Native.Library, "AVAudioSessionModeVideoRecording");
-    private static class Cache_AVAudioSessionModeMeasurement { internal static nint Value; }
-    public static Foundation.NSString AVAudioSessionModeMeasurement => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVAudioSessionModeMeasurement.Value, Native.Library, "AVAudioSessionModeMeasurement");
-    private static class Cache_AVAudioSessionModeMoviePlayback { internal static nint Value; }
-    public static Foundation.NSString AVAudioSessionModeMoviePlayback => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVAudioSessionModeMoviePlayback.Value, Native.Library, "AVAudioSessionModeMoviePlayback");
-    private static class Cache_AVAudioSessionModeVideoChat { internal static nint Value; }
-    public static Foundation.NSString AVAudioSessionModeVideoChat => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVAudioSessionModeVideoChat.Value, Native.Library, "AVAudioSessionModeVideoChat");
-    private static class Cache_AVAudioSessionModeSpokenAudio { internal static nint Value; }
-    public static Foundation.NSString AVAudioSessionModeSpokenAudio => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVAudioSessionModeSpokenAudio.Value, Native.Library, "AVAudioSessionModeSpokenAudio");
-    private static class Cache_AVAudioSessionModeVoicePrompt { internal static nint Value; }
-    public static Foundation.NSString AVAudioSessionModeVoicePrompt => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVAudioSessionModeVoicePrompt.Value, Native.Library, "AVAudioSessionModeVoicePrompt");
-    private static class Cache_AVAudioSessionModeShortFormVideo { internal static nint Value; }
-    public static Foundation.NSString AVAudioSessionModeShortFormVideo => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVAudioSessionModeShortFormVideo.Value, Native.Library, "AVAudioSessionModeShortFormVideo");
-    private static class Cache_AVAudioSessionModeDualRoute { internal static nint Value; }
-    public static Foundation.NSString AVAudioSessionModeDualRoute => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVAudioSessionModeDualRoute.Value, Native.Library, "AVAudioSessionModeDualRoute");
-    private static class Cache_AVAudioSessionInterruptionNotification { internal static nint Value; }
-    public static Foundation.NSString AVAudioSessionInterruptionNotification => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVAudioSessionInterruptionNotification.Value, Native.Library, "AVAudioSessionInterruptionNotification");
-    private static class Cache_AVAudioSessionRouteChangeNotification { internal static nint Value; }
-    public static Foundation.NSString AVAudioSessionRouteChangeNotification => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVAudioSessionRouteChangeNotification.Value, Native.Library, "AVAudioSessionRouteChangeNotification");
-    private static class Cache_AVAudioSessionMediaServicesWereLostNotification { internal static nint Value; }
-    public static Foundation.NSString AVAudioSessionMediaServicesWereLostNotification => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVAudioSessionMediaServicesWereLostNotification.Value, Native.Library, "AVAudioSessionMediaServicesWereLostNotification");
-    private static class Cache_AVAudioSessionMediaServicesWereResetNotification { internal static nint Value; }
-    public static Foundation.NSString AVAudioSessionMediaServicesWereResetNotification => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVAudioSessionMediaServicesWereResetNotification.Value, Native.Library, "AVAudioSessionMediaServicesWereResetNotification");
-    private static class Cache_AVAudioSessionSilenceSecondaryAudioHintNotification { internal static nint Value; }
-    public static Foundation.NSString AVAudioSessionSilenceSecondaryAudioHintNotification => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVAudioSessionSilenceSecondaryAudioHintNotification.Value, Native.Library, "AVAudioSessionSilenceSecondaryAudioHintNotification");
-    private static class Cache_AVAudioSessionSpatialPlaybackCapabilitiesChangedNotification { internal static nint Value; }
-    public static Foundation.NSString AVAudioSessionSpatialPlaybackCapabilitiesChangedNotification => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVAudioSessionSpatialPlaybackCapabilitiesChangedNotification.Value, Native.Library, "AVAudioSessionSpatialPlaybackCapabilitiesChangedNotification");
-    private static class Cache_AVAudioSessionRenderingModeChangeNotification { internal static nint Value; }
-    public static Foundation.NSString AVAudioSessionRenderingModeChangeNotification => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVAudioSessionRenderingModeChangeNotification.Value, Native.Library, "AVAudioSessionRenderingModeChangeNotification");
-    private static class Cache_AVAudioSessionRenderingCapabilitiesChangeNotification { internal static nint Value; }
-    public static Foundation.NSString AVAudioSessionRenderingCapabilitiesChangeNotification => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVAudioSessionRenderingCapabilitiesChangeNotification.Value, Native.Library, "AVAudioSessionRenderingCapabilitiesChangeNotification");
-    private static class Cache_AVAudioSessionMicrophoneInjectionCapabilitiesChangeNotification { internal static nint Value; }
-    public static Foundation.NSString AVAudioSessionMicrophoneInjectionCapabilitiesChangeNotification => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVAudioSessionMicrophoneInjectionCapabilitiesChangeNotification.Value, Native.Library, "AVAudioSessionMicrophoneInjectionCapabilitiesChangeNotification");
-    private static class Cache_AVAudioSessionOutputMuteStateChangeNotification { internal static nint Value; }
-    public static Foundation.NSString AVAudioSessionOutputMuteStateChangeNotification => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVAudioSessionOutputMuteStateChangeNotification.Value, Native.Library, "AVAudioSessionOutputMuteStateChangeNotification");
-    private static class Cache_AVAudioSessionMuteStateKey { internal static nint Value; }
-    public static Foundation.NSString AVAudioSessionMuteStateKey => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVAudioSessionMuteStateKey.Value, Native.Library, "AVAudioSessionMuteStateKey");
-    private static class Cache_AVAudioSessionUserIntentToUnmuteOutputNotification { internal static nint Value; }
-    public static Foundation.NSString AVAudioSessionUserIntentToUnmuteOutputNotification => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVAudioSessionUserIntentToUnmuteOutputNotification.Value, Native.Library, "AVAudioSessionUserIntentToUnmuteOutputNotification");
-    private static class Cache_AVAudioSessionSpatialAudioEnabledKey { internal static nint Value; }
-    public static Foundation.NSString AVAudioSessionSpatialAudioEnabledKey => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVAudioSessionSpatialAudioEnabledKey.Value, Native.Library, "AVAudioSessionSpatialAudioEnabledKey");
-    private static class Cache_AVAudioSessionInterruptionTypeKey { internal static nint Value; }
-    public static Foundation.NSString AVAudioSessionInterruptionTypeKey => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVAudioSessionInterruptionTypeKey.Value, Native.Library, "AVAudioSessionInterruptionTypeKey");
-    private static class Cache_AVAudioSessionInterruptionOptionKey { internal static nint Value; }
-    public static Foundation.NSString AVAudioSessionInterruptionOptionKey => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVAudioSessionInterruptionOptionKey.Value, Native.Library, "AVAudioSessionInterruptionOptionKey");
-    private static class Cache_AVAudioSessionInterruptionReasonKey { internal static nint Value; }
-    public static Foundation.NSString AVAudioSessionInterruptionReasonKey => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVAudioSessionInterruptionReasonKey.Value, Native.Library, "AVAudioSessionInterruptionReasonKey");
     private static class Cache_AVAudioSessionInterruptionWasSuspendedKey { internal static nint Value; }
     public static Foundation.NSString AVAudioSessionInterruptionWasSuspendedKey => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVAudioSessionInterruptionWasSuspendedKey.Value, Native.Library, "AVAudioSessionInterruptionWasSuspendedKey");
-    private static class Cache_AVAudioSessionRouteChangeReasonKey { internal static nint Value; }
-    public static Foundation.NSString AVAudioSessionRouteChangeReasonKey => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVAudioSessionRouteChangeReasonKey.Value, Native.Library, "AVAudioSessionRouteChangeReasonKey");
-    private static class Cache_AVAudioSessionRouteChangePreviousRouteKey { internal static nint Value; }
-    public static Foundation.NSString AVAudioSessionRouteChangePreviousRouteKey => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVAudioSessionRouteChangePreviousRouteKey.Value, Native.Library, "AVAudioSessionRouteChangePreviousRouteKey");
-    private static class Cache_AVAudioSessionSilenceSecondaryAudioHintTypeKey { internal static nint Value; }
-    public static Foundation.NSString AVAudioSessionSilenceSecondaryAudioHintTypeKey => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVAudioSessionSilenceSecondaryAudioHintTypeKey.Value, Native.Library, "AVAudioSessionSilenceSecondaryAudioHintTypeKey");
-    private static class Cache_AVAudioSessionRenderingModeNewRenderingModeKey { internal static nint Value; }
-    public static Foundation.NSString AVAudioSessionRenderingModeNewRenderingModeKey => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVAudioSessionRenderingModeNewRenderingModeKey.Value, Native.Library, "AVAudioSessionRenderingModeNewRenderingModeKey");
-    private static class Cache_AVAudioSessionMicrophoneInjectionIsAvailableKey { internal static nint Value; }
-    public static Foundation.NSString AVAudioSessionMicrophoneInjectionIsAvailableKey => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVAudioSessionMicrophoneInjectionIsAvailableKey.Value, Native.Library, "AVAudioSessionMicrophoneInjectionIsAvailableKey");
-    private static class Cache_AVAudioSessionAvailableInputsChangeNotification { internal static nint Value; }
-    public static Foundation.NSString AVAudioSessionAvailableInputsChangeNotification => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVAudioSessionAvailableInputsChangeNotification.Value, Native.Library, "AVAudioSessionAvailableInputsChangeNotification");
     private static class Cache_AVAudioSessionLocationUpper { internal static nint Value; }
     public static Foundation.NSString AVAudioSessionLocationUpper => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVAudioSessionLocationUpper.Value, Native.Library, "AVAudioSessionLocationUpper");
     private static class Cache_AVAudioSessionLocationLower { internal static nint Value; }
@@ -3820,8 +3299,6 @@ public static unsafe partial class AVFAudio
     public static Foundation.NSString AVAudioSessionPolarPatternCardioid => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVAudioSessionPolarPatternCardioid.Value, Native.Library, "AVAudioSessionPolarPatternCardioid");
     private static class Cache_AVAudioSessionPolarPatternSubcardioid { internal static nint Value; }
     public static Foundation.NSString AVAudioSessionPolarPatternSubcardioid => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVAudioSessionPolarPatternSubcardioid.Value, Native.Library, "AVAudioSessionPolarPatternSubcardioid");
-    private static class Cache_AVAudioSessionPolarPatternStereo { internal static nint Value; }
-    public static Foundation.NSString AVAudioSessionPolarPatternStereo => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVAudioSessionPolarPatternStereo.Value, Native.Library, "AVAudioSessionPolarPatternStereo");
     private static class Cache_AVAudioSequencerInfoDictionaryKeyAlbum { internal static nint Value; }
     public static Foundation.NSString AVAudioSequencerInfoDictionaryKeyAlbum => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_AVAudioSequencerInfoDictionaryKeyAlbum.Value, Native.Library, "AVAudioSequencerInfoDictionaryKeyAlbum");
     private static class Cache_AVAudioSequencerInfoDictionaryKeyApproximateDurationInSeconds { internal static nint Value; }

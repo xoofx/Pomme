@@ -29,12 +29,6 @@ public static unsafe partial class IntentsUI
         private static class Cache_InitWithShortcut { internal static nint Value; }
         public INUIAddVoiceShortcutViewController InitWithShortcut(Intents.INShortcut arg_shortcut) =>
             ((delegate* unmanaged<nint, nint, Intents.INShortcut, INUIAddVoiceShortcutViewController>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithShortcut.Value, Native.Library, "initWithShortcut:"u8), arg_shortcut);
-        private static class Cache_Init { internal static nint Value; }
-        public INUIAddVoiceShortcutViewController Init() =>
-            ((delegate* unmanaged<nint, nint, INUIAddVoiceShortcutViewController>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_InitWithNibNameBundle { internal static nint Value; }
-        public INUIAddVoiceShortcutViewController InitWithNibNameBundle(Foundation.NSString arg_nibNameOrNil, Foundation.NSBundle arg_nibBundleOrNil) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSBundle, INUIAddVoiceShortcutViewController>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithNibNameBundle.Value, Native.Library, "initWithNibName:bundle:"u8), arg_nibNameOrNil, arg_nibBundleOrNil);
         private static class Cache_Delegate { internal static nint Value; }
         public IntentsUI.INUIAddVoiceShortcutViewControllerDelegateProtocol Delegate() =>
             ((delegate* unmanaged<nint, nint, IntentsUI.INUIAddVoiceShortcutViewControllerDelegateProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8));
@@ -65,12 +59,6 @@ public static unsafe partial class IntentsUI
         private static class Cache_InitWithStyle { internal static nint Value; }
         public INUIAddVoiceShortcutButton InitWithStyle(IntentsUI.INUIAddVoiceShortcutButtonStyle arg_style) =>
             ((delegate* unmanaged<nint, nint, IntentsUI.INUIAddVoiceShortcutButtonStyle, INUIAddVoiceShortcutButton>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithStyle.Value, Native.Library, "initWithStyle:"u8), arg_style);
-        private static class Cache_Init { internal static nint Value; }
-        public INUIAddVoiceShortcutButton Init() =>
-            ((delegate* unmanaged<nint, nint, INUIAddVoiceShortcutButton>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_InitWithFrame { internal static nint Value; }
-        public INUIAddVoiceShortcutButton InitWithFrame(CoreFoundation.CGRect arg_frame) =>
-            ((delegate* unmanaged<nint, nint, CoreFoundation.CGRect, INUIAddVoiceShortcutButton>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithFrame.Value, Native.Library, "initWithFrame:"u8), arg_frame);
         private static class Cache_Style { internal static nint Value; }
         public IntentsUI.INUIAddVoiceShortcutButtonStyle Style() =>
             ((delegate* unmanaged<nint, nint, IntentsUI.INUIAddVoiceShortcutButtonStyle>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Style.Value, Native.Library, "style"u8));
@@ -106,12 +94,6 @@ public static unsafe partial class IntentsUI
         private static class Cache_InitWithVoiceShortcut { internal static nint Value; }
         public INUIEditVoiceShortcutViewController InitWithVoiceShortcut(Intents.INVoiceShortcut arg_voiceShortcut) =>
             ((delegate* unmanaged<nint, nint, Intents.INVoiceShortcut, INUIEditVoiceShortcutViewController>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithVoiceShortcut.Value, Native.Library, "initWithVoiceShortcut:"u8), arg_voiceShortcut);
-        private static class Cache_Init { internal static nint Value; }
-        public INUIEditVoiceShortcutViewController Init() =>
-            ((delegate* unmanaged<nint, nint, INUIEditVoiceShortcutViewController>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_InitWithNibNameBundle { internal static nint Value; }
-        public INUIEditVoiceShortcutViewController InitWithNibNameBundle(Foundation.NSString arg_nibNameOrNil, Foundation.NSBundle arg_nibBundleOrNil) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSBundle, INUIEditVoiceShortcutViewController>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithNibNameBundle.Value, Native.Library, "initWithNibName:bundle:"u8), arg_nibNameOrNil, arg_nibBundleOrNil);
         private static class Cache_Delegate { internal static nint Value; }
         public IntentsUI.INUIEditVoiceShortcutViewControllerDelegateProtocol Delegate() =>
             ((delegate* unmanaged<nint, nint, IntentsUI.INUIEditVoiceShortcutViewControllerDelegateProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8));

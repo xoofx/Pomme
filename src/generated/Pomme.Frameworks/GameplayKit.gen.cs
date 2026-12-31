@@ -313,9 +313,13 @@ public static unsafe partial class GameplayKit
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "GKAgentDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_AgentWillUpdate { internal static nint Value; }
+        public bool CanInvoke_AgentWillUpdate() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_AgentWillUpdate.Value, Native.Library, "agentWillUpdate:"u8)));
         public void AgentWillUpdate(GameplayKit.GKAgent arg_agent) =>
             ((delegate* unmanaged<nint, nint, GameplayKit.GKAgent, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AgentWillUpdate.Value, Native.Library, "agentWillUpdate:"u8), arg_agent);
         private static class Cache_AgentDidUpdate { internal static nint Value; }
+        public bool CanInvoke_AgentDidUpdate() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_AgentDidUpdate.Value, Native.Library, "agentDidUpdate:"u8)));
         public void AgentDidUpdate(GameplayKit.GKAgent arg_agent) =>
             ((delegate* unmanaged<nint, nint, GameplayKit.GKAgent, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AgentDidUpdate.Value, Native.Library, "agentDidUpdate:"u8), arg_agent);
     }
@@ -503,15 +507,23 @@ public static unsafe partial class GameplayKit
         public void ApplyGameModelUpdate(GameplayKit.GKGameModelUpdateProtocol arg_gameModelUpdate) =>
             ((delegate* unmanaged<nint, nint, GameplayKit.GKGameModelUpdateProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ApplyGameModelUpdate.Value, Native.Library, "applyGameModelUpdate:"u8), arg_gameModelUpdate);
         private static class Cache_ScoreForPlayer { internal static nint Value; }
+        public bool CanInvoke_ScoreForPlayer() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ScoreForPlayer.Value, Native.Library, "scoreForPlayer:"u8)));
         public nint ScoreForPlayer(GameplayKit.GKGameModelPlayerProtocol arg_player) =>
             ((delegate* unmanaged<nint, nint, GameplayKit.GKGameModelPlayerProtocol, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ScoreForPlayer.Value, Native.Library, "scoreForPlayer:"u8), arg_player);
         private static class Cache_IsWinForPlayer { internal static nint Value; }
+        public bool CanInvoke_IsWinForPlayer() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_IsWinForPlayer.Value, Native.Library, "isWinForPlayer:"u8)));
         public bool IsWinForPlayer(GameplayKit.GKGameModelPlayerProtocol arg_player) =>
             ((delegate* unmanaged<nint, nint, GameplayKit.GKGameModelPlayerProtocol, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsWinForPlayer.Value, Native.Library, "isWinForPlayer:"u8), arg_player);
         private static class Cache_IsLossForPlayer { internal static nint Value; }
+        public bool CanInvoke_IsLossForPlayer() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_IsLossForPlayer.Value, Native.Library, "isLossForPlayer:"u8)));
         public bool IsLossForPlayer(GameplayKit.GKGameModelPlayerProtocol arg_player) =>
             ((delegate* unmanaged<nint, nint, GameplayKit.GKGameModelPlayerProtocol, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsLossForPlayer.Value, Native.Library, "isLossForPlayer:"u8), arg_player);
         private static class Cache_UnapplyGameModelUpdate { internal static nint Value; }
+        public bool CanInvoke_UnapplyGameModelUpdate() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_UnapplyGameModelUpdate.Value, Native.Library, "unapplyGameModelUpdate:"u8)));
         public void UnapplyGameModelUpdate(GameplayKit.GKGameModelUpdateProtocol arg_gameModelUpdate) =>
             ((delegate* unmanaged<nint, nint, GameplayKit.GKGameModelUpdateProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UnapplyGameModelUpdate.Value, Native.Library, "unapplyGameModelUpdate:"u8), arg_gameModelUpdate);
         private static class Cache_Players { internal static nint Value; }

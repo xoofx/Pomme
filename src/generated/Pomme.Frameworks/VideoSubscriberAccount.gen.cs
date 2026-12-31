@@ -13,12 +13,6 @@ public static unsafe partial class VideoSubscriberAccount
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VSAccountApplicationProvider"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public VSAccountApplicationProvider Init() =>
-            ((delegate* unmanaged<nint, nint, VSAccountApplicationProvider>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static VSAccountApplicationProvider New() =>
-            ((delegate* unmanaged<nint, nint, VSAccountApplicationProvider>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_InitWithLocalizedDisplayNameIdentifier { internal static nint Value; }
         public VSAccountApplicationProvider InitWithLocalizedDisplayNameIdentifier(Foundation.NSString arg_localizedDisplayName, Foundation.NSString arg_identifier) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSString, VSAccountApplicationProvider>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithLocalizedDisplayNameIdentifier.Value, Native.Library, "initWithLocalizedDisplayName:identifier:"u8), arg_localizedDisplayName, arg_identifier);
@@ -36,12 +30,6 @@ public static unsafe partial class VideoSubscriberAccount
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VSAccountManager"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_CheckAccessStatusWithOptionsCompletionHandler { internal static nint Value; }
-        public void CheckAccessStatusWithOptionsCompletionHandler(Foundation.NSDictionary arg_options, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CheckAccessStatusWithOptionsCompletionHandler.Value, Native.Library, "checkAccessStatusWithOptions:completionHandler:"u8), arg_options, arg_completionHandler);
-        private static class Cache_EnqueueAccountMetadataRequestCompletionHandler { internal static nint Value; }
-        public VideoSubscriberAccount.VSAccountManagerResult EnqueueAccountMetadataRequestCompletionHandler(VideoSubscriberAccount.VSAccountMetadataRequest arg_request, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, VideoSubscriberAccount.VSAccountMetadataRequest, nint, VideoSubscriberAccount.VSAccountManagerResult>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EnqueueAccountMetadataRequestCompletionHandler.Value, Native.Library, "enqueueAccountMetadataRequest:completionHandler:"u8), arg_request, arg_completionHandler);
         private static class Cache_Delegate { internal static nint Value; }
         public VideoSubscriberAccount.VSAccountManagerDelegateProtocol Delegate() =>
             ((delegate* unmanaged<nint, nint, VideoSubscriberAccount.VSAccountManagerDelegateProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8));
@@ -55,13 +43,9 @@ public static unsafe partial class VideoSubscriberAccount
         public static implicit operator ObjCRuntime.ObjCObject(VSAccountManagerDelegateProtocol value) => new(value.Handle);
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "VSAccountManagerDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
-        private static class Cache_AccountManagerPresentViewController { internal static nint Value; }
-        public void AccountManagerPresentViewController(VideoSubscriberAccount.VSAccountManager arg_accountManager, ExternalAccessory.UIViewController arg_viewController) =>
-            ((delegate* unmanaged<nint, nint, VideoSubscriberAccount.VSAccountManager, ExternalAccessory.UIViewController, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccountManagerPresentViewController.Value, Native.Library, "accountManager:presentViewController:"u8), arg_accountManager, arg_viewController);
-        private static class Cache_AccountManagerDismissViewController { internal static nint Value; }
-        public void AccountManagerDismissViewController(VideoSubscriberAccount.VSAccountManager arg_accountManager, ExternalAccessory.UIViewController arg_viewController) =>
-            ((delegate* unmanaged<nint, nint, VideoSubscriberAccount.VSAccountManager, ExternalAccessory.UIViewController, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccountManagerDismissViewController.Value, Native.Library, "accountManager:dismissViewController:"u8), arg_accountManager, arg_viewController);
         private static class Cache_AccountManagerShouldAuthenticateAccountProviderWithIdentifier { internal static nint Value; }
+        public bool CanInvoke_AccountManagerShouldAuthenticateAccountProviderWithIdentifier() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_AccountManagerShouldAuthenticateAccountProviderWithIdentifier.Value, Native.Library, "accountManager:shouldAuthenticateAccountProviderWithIdentifier:"u8)));
         public bool AccountManagerShouldAuthenticateAccountProviderWithIdentifier(VideoSubscriberAccount.VSAccountManager arg_accountManager, Foundation.NSString arg_accountProviderIdentifier) =>
             ((delegate* unmanaged<nint, nint, VideoSubscriberAccount.VSAccountManager, Foundation.NSString, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccountManagerShouldAuthenticateAccountProviderWithIdentifier.Value, Native.Library, "accountManager:shouldAuthenticateAccountProviderWithIdentifier:"u8), arg_accountManager, arg_accountProviderIdentifier);
     }
@@ -72,12 +56,6 @@ public static unsafe partial class VideoSubscriberAccount
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VSAccountManagerResult"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public VSAccountManagerResult Init() =>
-            ((delegate* unmanaged<nint, nint, VSAccountManagerResult>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static VSAccountManagerResult New() =>
-            ((delegate* unmanaged<nint, nint, VSAccountManagerResult>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_Cancel { internal static nint Value; }
         public void Cancel() =>
             ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Cancel.Value, Native.Library, "cancel"u8));
@@ -218,12 +196,6 @@ public static unsafe partial class VideoSubscriberAccount
         private static class Cache_InitWithCustomerIDProductCodes { internal static nint Value; }
         public VSAppleSubscription InitWithCustomerIDProductCodes(Foundation.NSString arg_customerID, Foundation.NSArray arg_productCodes) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSArray, VSAppleSubscription>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCustomerIDProductCodes.Value, Native.Library, "initWithCustomerID:productCodes:"u8), arg_customerID, arg_productCodes);
-        private static class Cache_Init { internal static nint Value; }
-        public VSAppleSubscription Init() =>
-            ((delegate* unmanaged<nint, nint, VSAppleSubscription>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static VSAppleSubscription New() =>
-            ((delegate* unmanaged<nint, nint, VSAppleSubscription>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_CustomerID { internal static nint Value; }
         public Foundation.NSString CustomerID() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CustomerID.Value, Native.Library, "customerID"u8));
@@ -245,12 +217,6 @@ public static unsafe partial class VideoSubscriberAccount
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VSAutoSignInToken"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public VSAutoSignInToken Init() =>
-            ((delegate* unmanaged<nint, nint, VSAutoSignInToken>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static VSAutoSignInToken New() =>
-            ((delegate* unmanaged<nint, nint, VSAutoSignInToken>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_Authorization { internal static nint Value; }
         public VideoSubscriberAccount.VSAutoSignInAuthorization Authorization() =>
             ((delegate* unmanaged<nint, nint, VideoSubscriberAccount.VSAutoSignInAuthorization>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Authorization.Value, Native.Library, "authorization"u8));
@@ -265,12 +231,6 @@ public static unsafe partial class VideoSubscriberAccount
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VSAutoSignInTokenUpdateContext"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public VSAutoSignInTokenUpdateContext Init() =>
-            ((delegate* unmanaged<nint, nint, VSAutoSignInTokenUpdateContext>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static VSAutoSignInTokenUpdateContext New() =>
-            ((delegate* unmanaged<nint, nint, VSAutoSignInTokenUpdateContext>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_Authorization { internal static nint Value; }
         public VideoSubscriberAccount.VSAutoSignInAuthorization Authorization() =>
             ((delegate* unmanaged<nint, nint, VideoSubscriberAccount.VSAutoSignInAuthorization>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Authorization.Value, Native.Library, "authorization"u8));
@@ -328,12 +288,6 @@ public static unsafe partial class VideoSubscriberAccount
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "VSUserAccount"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public VSUserAccount Init() =>
-            ((delegate* unmanaged<nint, nint, VSUserAccount>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static VSUserAccount New() =>
-            ((delegate* unmanaged<nint, nint, VSUserAccount>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_InitWithAccountTypeUpdateURL { internal static nint Value; }
         public VSUserAccount InitWithAccountTypeUpdateURL(VideoSubscriberAccount.VSUserAccountType arg_accountType, Foundation.NSURL arg_url) =>
             ((delegate* unmanaged<nint, nint, VideoSubscriberAccount.VSUserAccountType, Foundation.NSURL, VSUserAccount>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithAccountTypeUpdateURL.Value, Native.Library, "initWithAccountType:updateURL:"u8), arg_accountType, arg_url);
@@ -478,8 +432,6 @@ public static unsafe partial class VideoSubscriberAccount
         VSErrorCodeRejected = unchecked((long)6),
         VSErrorCodeUnsupported = unchecked((long)7),
     }
-    private static class Cache_VSOpenTVProviderSettingsURLString { internal static nint Value; }
-    public static Foundation.NSString VSOpenTVProviderSettingsURLString => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_VSOpenTVProviderSettingsURLString.Value, Native.Library, "VSOpenTVProviderSettingsURLString");
     private static class Cache_VSCheckAccessOptionPrompt { internal static nint Value; }
     public static Foundation.NSString VSCheckAccessOptionPrompt => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_VSCheckAccessOptionPrompt.Value, Native.Library, "VSCheckAccessOptionPrompt");
     private static class Cache_VSAccountProviderAuthenticationSchemeSAML { internal static nint Value; }

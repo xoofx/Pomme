@@ -13,12 +13,6 @@ public static unsafe partial class ScreenTime
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "STScreenTimeConfiguration"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public STScreenTimeConfiguration Init() =>
-            ((delegate* unmanaged<nint, nint, STScreenTimeConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static STScreenTimeConfiguration New() =>
-            ((delegate* unmanaged<nint, nint, STScreenTimeConfiguration>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_EnforcesChildRestrictions { internal static nint Value; }
         public bool EnforcesChildRestrictions() =>
             ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EnforcesChildRestrictions.Value, Native.Library, "enforcesChildRestrictions"u8));
@@ -39,12 +33,6 @@ public static unsafe partial class ScreenTime
         private static class Cache_StopObserving { internal static nint Value; }
         public void StopObserving() =>
             ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StopObserving.Value, Native.Library, "stopObserving"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public STScreenTimeConfigurationObserver Init() =>
-            ((delegate* unmanaged<nint, nint, STScreenTimeConfigurationObserver>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static STScreenTimeConfigurationObserver New() =>
-            ((delegate* unmanaged<nint, nint, STScreenTimeConfigurationObserver>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_Configuration { internal static nint Value; }
         public ScreenTime.STScreenTimeConfiguration Configuration() =>
             ((delegate* unmanaged<nint, nint, ScreenTime.STScreenTimeConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Configuration.Value, Native.Library, "configuration"u8));
@@ -91,12 +79,6 @@ public static unsafe partial class ScreenTime
         private static class Cache_SetBundleIdentifierError { internal static nint Value; }
         public bool SetBundleIdentifierError(Foundation.NSString arg_bundleIdentifier, Foundation.NSError* arg_error) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetBundleIdentifierError.Value, Native.Library, "setBundleIdentifier:error:"u8), arg_bundleIdentifier, arg_error);
-        private static class Cache_InitWithNibNameBundle { internal static nint Value; }
-        public STWebpageController InitWithNibNameBundle(Foundation.NSString arg_nibNameOrNil, Foundation.NSBundle arg_nibBundleOrNil) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSBundle, STWebpageController>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithNibNameBundle.Value, Native.Library, "initWithNibName:bundle:"u8), arg_nibNameOrNil, arg_nibBundleOrNil);
-        private static class Cache_InitWithCoder { internal static nint Value; }
-        public STWebpageController InitWithCoder(Foundation.NSCoder arg_aDecoder) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSCoder, STWebpageController>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCoder.Value, Native.Library, "initWithCoder:"u8), arg_aDecoder);
         private static class Cache_SuppressUsageRecording { internal static nint Value; }
         public bool SuppressUsageRecording() =>
             ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SuppressUsageRecording.Value, Native.Library, "suppressUsageRecording"u8));

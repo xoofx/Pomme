@@ -16,9 +16,13 @@ public static unsafe partial class QuickLookUI
         public Foundation.NSURL PreviewItemURL() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSURL>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PreviewItemURL.Value, Native.Library, "previewItemURL"u8));
         private static class Cache_PreviewItemTitle { internal static nint Value; }
+        public bool CanInvoke_PreviewItemTitle() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PreviewItemTitle.Value, Native.Library, "previewItemTitle"u8)));
         public Foundation.NSString PreviewItemTitle() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PreviewItemTitle.Value, Native.Library, "previewItemTitle"u8));
         private static class Cache_PreviewItemDisplayState { internal static nint Value; }
+        public bool CanInvoke_PreviewItemDisplayState() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PreviewItemDisplayState.Value, Native.Library, "previewItemDisplayState"u8)));
         public ObjCRuntime.ObjCObject PreviewItemDisplayState() =>
             ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PreviewItemDisplayState.Value, Native.Library, "previewItemDisplayState"u8));
     }
@@ -103,12 +107,18 @@ public static unsafe partial class QuickLookUI
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "QLPreviewPanelDelegate"u8);
         public AppKit.NSWindowDelegateProtocol AsNSWindowDelegateProtocol => new(Handle);
         private static class Cache_PreviewPanelHandleEvent { internal static nint Value; }
+        public bool CanInvoke_PreviewPanelHandleEvent() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PreviewPanelHandleEvent.Value, Native.Library, "previewPanel:handleEvent:"u8)));
         public bool PreviewPanelHandleEvent(QuickLookUI.QLPreviewPanel arg_panel, AppKit.NSEvent arg_event) =>
             ((delegate* unmanaged<nint, nint, QuickLookUI.QLPreviewPanel, AppKit.NSEvent, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PreviewPanelHandleEvent.Value, Native.Library, "previewPanel:handleEvent:"u8), arg_panel, arg_event);
         private static class Cache_PreviewPanelSourceFrameOnScreenForPreviewItem { internal static nint Value; }
+        public bool CanInvoke_PreviewPanelSourceFrameOnScreenForPreviewItem() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PreviewPanelSourceFrameOnScreenForPreviewItem.Value, Native.Library, "previewPanel:sourceFrameOnScreenForPreviewItem:"u8)));
         public CoreFoundation.CGRect PreviewPanelSourceFrameOnScreenForPreviewItem(QuickLookUI.QLPreviewPanel arg_panel, QuickLookUI.QLPreviewItemProtocol arg_item) =>
             ((delegate* unmanaged<nint, nint, QuickLookUI.QLPreviewPanel, QuickLookUI.QLPreviewItemProtocol, CoreFoundation.CGRect>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PreviewPanelSourceFrameOnScreenForPreviewItem.Value, Native.Library, "previewPanel:sourceFrameOnScreenForPreviewItem:"u8), arg_panel, arg_item);
         private static class Cache_PreviewPanelTransitionImageForPreviewItemContentRect { internal static nint Value; }
+        public bool CanInvoke_PreviewPanelTransitionImageForPreviewItemContentRect() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PreviewPanelTransitionImageForPreviewItemContentRect.Value, Native.Library, "previewPanel:transitionImageForPreviewItem:contentRect:"u8)));
         public ObjCRuntime.ObjCObject PreviewPanelTransitionImageForPreviewItemContentRect(QuickLookUI.QLPreviewPanel arg_panel, QuickLookUI.QLPreviewItemProtocol arg_item, CoreFoundation.CGRect* arg_contentRect) =>
             ((delegate* unmanaged<nint, nint, QuickLookUI.QLPreviewPanel, QuickLookUI.QLPreviewItemProtocol, CoreFoundation.CGRect*, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PreviewPanelTransitionImageForPreviewItemContentRect.Value, Native.Library, "previewPanel:transitionImageForPreviewItem:contentRect:"u8), arg_panel, arg_item, arg_contentRect);
     }
@@ -163,12 +173,18 @@ public static unsafe partial class QuickLookUI
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "QLPreviewingController"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_PreparePreviewOfSearchableItemWithIdentifierQueryStringCompletionHandler { internal static nint Value; }
+        public bool CanInvoke_PreparePreviewOfSearchableItemWithIdentifierQueryStringCompletionHandler() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PreparePreviewOfSearchableItemWithIdentifierQueryStringCompletionHandler.Value, Native.Library, "preparePreviewOfSearchableItemWithIdentifier:queryString:completionHandler:"u8)));
         public void PreparePreviewOfSearchableItemWithIdentifierQueryStringCompletionHandler(Foundation.NSString arg_identifier, Foundation.NSString arg_queryString, nint arg_handler) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSString, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PreparePreviewOfSearchableItemWithIdentifierQueryStringCompletionHandler.Value, Native.Library, "preparePreviewOfSearchableItemWithIdentifier:queryString:completionHandler:"u8), arg_identifier, arg_queryString, arg_handler);
         private static class Cache_PreparePreviewOfFileAtURLCompletionHandler { internal static nint Value; }
+        public bool CanInvoke_PreparePreviewOfFileAtURLCompletionHandler() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PreparePreviewOfFileAtURLCompletionHandler.Value, Native.Library, "preparePreviewOfFileAtURL:completionHandler:"u8)));
         public void PreparePreviewOfFileAtURLCompletionHandler(Foundation.NSURL arg_url, nint arg_handler) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSURL, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PreparePreviewOfFileAtURLCompletionHandler.Value, Native.Library, "preparePreviewOfFileAtURL:completionHandler:"u8), arg_url, arg_handler);
         private static class Cache_ProvidePreviewForFileRequestCompletionHandler { internal static nint Value; }
+        public bool CanInvoke_ProvidePreviewForFileRequestCompletionHandler() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ProvidePreviewForFileRequestCompletionHandler.Value, Native.Library, "providePreviewForFileRequest:completionHandler:"u8)));
         public void ProvidePreviewForFileRequestCompletionHandler(QuickLookUI.QLFilePreviewRequest arg_request, nint arg_handler) =>
             ((delegate* unmanaged<nint, nint, QuickLookUI.QLFilePreviewRequest, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ProvidePreviewForFileRequestCompletionHandler.Value, Native.Library, "providePreviewForFileRequest:completionHandler:"u8), arg_request, arg_handler);
     }

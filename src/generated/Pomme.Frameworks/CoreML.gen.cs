@@ -106,12 +106,6 @@ public static unsafe partial class CoreML
         private static class Cache_GetMultiArrayForStateNamedHandler { internal static nint Value; }
         public void GetMultiArrayForStateNamedHandler(Foundation.NSString arg_stateName, nint arg_handler) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GetMultiArrayForStateNamedHandler.Value, Native.Library, "getMultiArrayForStateNamed:handler:"u8), arg_stateName, arg_handler);
-        private static class Cache_Init { internal static nint Value; }
-        public MLState Init() =>
-            ((delegate* unmanaged<nint, nint, MLState>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static MLState New() =>
-            ((delegate* unmanaged<nint, nint, MLState>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
     }
     public readonly partial struct MLFeatureValue(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -245,9 +239,6 @@ public static unsafe partial class CoreML
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MLImageConstraint"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public MLImageConstraint Init() =>
-            ((delegate* unmanaged<nint, nint, MLImageConstraint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_PixelsHigh { internal static nint Value; }
         public nint PixelsHigh() =>
             ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PixelsHigh.Value, Native.Library, "pixelsHigh"u8));
@@ -484,12 +475,6 @@ public static unsafe partial class CoreML
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MLParameterKey"u8);
         public CoreML.MLKey AsMLKey => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public MLParameterKey Init() =>
-            ((delegate* unmanaged<nint, nint, MLParameterKey>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static ObjCRuntime.ObjCObject New() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_LearningRate { internal static nint Value; }
         public static CoreML.MLParameterKey LearningRate() =>
             ((delegate* unmanaged<nint, nint, CoreML.MLParameterKey>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LearningRate.Value, Native.Library, "learningRate"u8));
@@ -545,12 +530,6 @@ public static unsafe partial class CoreML
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public MLKey Init() =>
-            ((delegate* unmanaged<nint, nint, MLKey>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static ObjCRuntime.ObjCObject New() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_Name { internal static nint Value; }
         public Foundation.NSString Name() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Name.Value, Native.Library, "name"u8));
@@ -713,12 +692,6 @@ public static unsafe partial class CoreML
         private static class Cache_FunctionNamesWithCompletionHandler { internal static nint Value; }
         public void FunctionNamesWithCompletionHandler(nint arg_handler) =>
             ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FunctionNamesWithCompletionHandler.Value, Native.Library, "functionNamesWithCompletionHandler:"u8), arg_handler);
-        private static class Cache_Init { internal static nint Value; }
-        public MLModelAsset Init() =>
-            ((delegate* unmanaged<nint, nint, MLModelAsset>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static MLModelAsset New() =>
-            ((delegate* unmanaged<nint, nint, MLModelAsset>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
     }
     public readonly partial struct MLModel(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -813,6 +786,8 @@ public static unsafe partial class CoreML
         public bool EvaluateOnCPUWithInputsOutputsError(Foundation.NSArray arg_inputs, Foundation.NSArray arg_outputs, Foundation.NSError* arg_error) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray, Foundation.NSArray, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EvaluateOnCPUWithInputsOutputsError.Value, Native.Library, "evaluateOnCPUWithInputs:outputs:error:"u8), arg_inputs, arg_outputs, arg_error);
         private static class Cache_EncodeToCommandBufferInputsOutputsError { internal static nint Value; }
+        public bool CanInvoke_EncodeToCommandBufferInputsOutputsError() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_EncodeToCommandBufferInputsOutputsError.Value, Native.Library, "encodeToCommandBuffer:inputs:outputs:error:"u8)));
         public bool EncodeToCommandBufferInputsOutputsError(Metal.MTLCommandBufferProtocol arg_commandBuffer, Foundation.NSArray arg_inputs, Foundation.NSArray arg_outputs, Foundation.NSError* arg_error) =>
             ((delegate* unmanaged<nint, nint, Metal.MTLCommandBufferProtocol, Foundation.NSArray, Foundation.NSArray, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EncodeToCommandBufferInputsOutputsError.Value, Native.Library, "encodeToCommandBuffer:inputs:outputs:error:"u8), arg_commandBuffer, arg_inputs, arg_outputs, arg_error);
     }
@@ -828,6 +803,8 @@ public static unsafe partial class CoreML
         public CoreML.MLFeatureProviderProtocol PredictionFromFeaturesOptionsError(CoreML.MLFeatureProviderProtocol arg_input, CoreML.MLPredictionOptions arg_options, Foundation.NSError* arg_error) =>
             ((delegate* unmanaged<nint, nint, CoreML.MLFeatureProviderProtocol, CoreML.MLPredictionOptions, Foundation.NSError*, CoreML.MLFeatureProviderProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PredictionFromFeaturesOptionsError.Value, Native.Library, "predictionFromFeatures:options:error:"u8), arg_input, arg_options, arg_error);
         private static class Cache_PredictionsFromBatchOptionsError { internal static nint Value; }
+        public bool CanInvoke_PredictionsFromBatchOptionsError() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PredictionsFromBatchOptionsError.Value, Native.Library, "predictionsFromBatch:options:error:"u8)));
         public CoreML.MLBatchProviderProtocol PredictionsFromBatchOptionsError(CoreML.MLBatchProviderProtocol arg_inputBatch, CoreML.MLPredictionOptions arg_options, Foundation.NSError* arg_error) =>
             ((delegate* unmanaged<nint, nint, CoreML.MLBatchProviderProtocol, CoreML.MLPredictionOptions, Foundation.NSError*, CoreML.MLBatchProviderProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PredictionsFromBatchOptionsError.Value, Native.Library, "predictionsFromBatch:options:error:"u8), arg_inputBatch, arg_options, arg_error);
     }
@@ -844,12 +821,6 @@ public static unsafe partial class CoreML
         private static class Cache_Cancel { internal static nint Value; }
         public void Cancel() =>
             ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Cancel.Value, Native.Library, "cancel"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public MLTask Init() =>
-            ((delegate* unmanaged<nint, nint, MLTask>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static ObjCRuntime.ObjCObject New() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_TaskIdentifier { internal static nint Value; }
         public Foundation.NSString TaskIdentifier() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TaskIdentifier.Value, Native.Library, "taskIdentifier"u8));
@@ -882,12 +853,6 @@ public static unsafe partial class CoreML
         private static class Cache_ResumeWithParameters { internal static nint Value; }
         public void ResumeWithParameters(Foundation.NSDictionary arg_updateParameters) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSDictionary, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResumeWithParameters.Value, Native.Library, "resumeWithParameters:"u8), arg_updateParameters);
-        private static class Cache_Init { internal static nint Value; }
-        public MLUpdateTask Init() =>
-            ((delegate* unmanaged<nint, nint, MLUpdateTask>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static ObjCRuntime.ObjCObject New() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
     }
     public readonly partial struct MLUpdateContext(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -929,12 +894,6 @@ public static unsafe partial class CoreML
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MLMetricKey"u8);
         public CoreML.MLKey AsMLKey => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public MLMetricKey Init() =>
-            ((delegate* unmanaged<nint, nint, MLMetricKey>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static ObjCRuntime.ObjCObject New() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_LossValue { internal static nint Value; }
         public static CoreML.MLMetricKey LossValue() =>
             ((delegate* unmanaged<nint, nint, CoreML.MLMetricKey>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LossValue.Value, Native.Library, "lossValue"u8));
@@ -955,12 +914,6 @@ public static unsafe partial class CoreML
         private static class Cache_InitForEventsProgressHandlerCompletionHandler { internal static nint Value; }
         public MLUpdateProgressHandlers InitForEventsProgressHandlerCompletionHandler(CoreML.MLUpdateProgressEvent arg_interestedEvents, nint arg_progressHandler, nint arg_completionHandler) =>
             ((delegate* unmanaged<nint, nint, CoreML.MLUpdateProgressEvent, nint, nint, MLUpdateProgressHandlers>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitForEventsProgressHandlerCompletionHandler.Value, Native.Library, "initForEvents:progressHandler:completionHandler:"u8), arg_interestedEvents, arg_progressHandler, arg_completionHandler);
-        private static class Cache_Init { internal static nint Value; }
-        public MLUpdateProgressHandlers Init() =>
-            ((delegate* unmanaged<nint, nint, MLUpdateProgressHandlers>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static ObjCRuntime.ObjCObject New() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
     }
     public readonly partial struct MLModelCollectionEntry(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -969,21 +922,6 @@ public static unsafe partial class CoreML
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MLModelCollectionEntry"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_IsEqualToModelCollectionEntry { internal static nint Value; }
-        public bool IsEqualToModelCollectionEntry(CoreML.MLModelCollectionEntry arg_entry) =>
-            ((delegate* unmanaged<nint, nint, CoreML.MLModelCollectionEntry, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsEqualToModelCollectionEntry.Value, Native.Library, "isEqualToModelCollectionEntry:"u8), arg_entry);
-        private static class Cache_Init { internal static nint Value; }
-        public MLModelCollectionEntry Init() =>
-            ((delegate* unmanaged<nint, nint, MLModelCollectionEntry>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static ObjCRuntime.ObjCObject New() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_ModelIdentifier { internal static nint Value; }
-        public Foundation.NSString ModelIdentifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ModelIdentifier.Value, Native.Library, "modelIdentifier"u8));
-        private static class Cache_ModelURL { internal static nint Value; }
-        public Foundation.NSURL ModelURL() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSURL>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ModelURL.Value, Native.Library, "modelURL"u8));
     }
     public readonly partial struct MLModelCollection(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -992,27 +930,6 @@ public static unsafe partial class CoreML
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MLModelCollection"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_BeginAccessingModelCollectionWithIdentifierCompletionHandler { internal static nint Value; }
-        public static Foundation.NSProgress BeginAccessingModelCollectionWithIdentifierCompletionHandler(Foundation.NSString arg_identifier, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, nint, Foundation.NSProgress>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_BeginAccessingModelCollectionWithIdentifierCompletionHandler.Value, Native.Library, "beginAccessingModelCollectionWithIdentifier:completionHandler:"u8), arg_identifier, arg_completionHandler);
-        private static class Cache_EndAccessingModelCollectionWithIdentifierCompletionHandler { internal static nint Value; }
-        public static void EndAccessingModelCollectionWithIdentifierCompletionHandler(Foundation.NSString arg_identifier, nint arg_completionHandler) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, nint, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_EndAccessingModelCollectionWithIdentifierCompletionHandler.Value, Native.Library, "endAccessingModelCollectionWithIdentifier:completionHandler:"u8), arg_identifier, arg_completionHandler);
-        private static class Cache_Init { internal static nint Value; }
-        public MLModelCollection Init() =>
-            ((delegate* unmanaged<nint, nint, MLModelCollection>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static ObjCRuntime.ObjCObject New() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Identifier { internal static nint Value; }
-        public Foundation.NSString Identifier() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Identifier.Value, Native.Library, "identifier"u8));
-        private static class Cache_Entries { internal static nint Value; }
-        public Foundation.NSDictionary Entries() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Entries.Value, Native.Library, "entries"u8));
-        private static class Cache_DeploymentID { internal static nint Value; }
-        public Foundation.NSString DeploymentID() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DeploymentID.Value, Native.Library, "deploymentID"u8));
     }
     public readonly partial struct MLCPUComputeDevice(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1022,12 +939,6 @@ public static unsafe partial class CoreML
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MLCPUComputeDevice"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public CoreML.MLComputeDeviceProtocolProtocol AsMLComputeDeviceProtocolProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public MLCPUComputeDevice Init() =>
-            ((delegate* unmanaged<nint, nint, MLCPUComputeDevice>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static MLCPUComputeDevice New() =>
-            ((delegate* unmanaged<nint, nint, MLCPUComputeDevice>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
     }
     public readonly partial struct MLGPUComputeDevice(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1037,12 +948,6 @@ public static unsafe partial class CoreML
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MLGPUComputeDevice"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public CoreML.MLComputeDeviceProtocolProtocol AsMLComputeDeviceProtocolProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public MLGPUComputeDevice Init() =>
-            ((delegate* unmanaged<nint, nint, MLGPUComputeDevice>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static MLGPUComputeDevice New() =>
-            ((delegate* unmanaged<nint, nint, MLGPUComputeDevice>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_MetalDevice { internal static nint Value; }
         public Metal.MTLDeviceProtocol MetalDevice() =>
             ((delegate* unmanaged<nint, nint, Metal.MTLDeviceProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MetalDevice.Value, Native.Library, "metalDevice"u8));
@@ -1055,12 +960,6 @@ public static unsafe partial class CoreML
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MLNeuralEngineComputeDevice"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public CoreML.MLComputeDeviceProtocolProtocol AsMLComputeDeviceProtocolProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public MLNeuralEngineComputeDevice Init() =>
-            ((delegate* unmanaged<nint, nint, MLNeuralEngineComputeDevice>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static MLNeuralEngineComputeDevice New() =>
-            ((delegate* unmanaged<nint, nint, MLNeuralEngineComputeDevice>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_TotalCoreCount { internal static nint Value; }
         public nint TotalCoreCount() =>
             ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TotalCoreCount.Value, Native.Library, "totalCoreCount"u8));
@@ -1072,12 +971,6 @@ public static unsafe partial class CoreML
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MLModelStructure"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public MLModelStructure Init() =>
-            ((delegate* unmanaged<nint, nint, MLModelStructure>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static MLModelStructure New() =>
-            ((delegate* unmanaged<nint, nint, MLModelStructure>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_LoadContentsOfURLCompletionHandler { internal static nint Value; }
         public static void LoadContentsOfURLCompletionHandler(Foundation.NSURL arg_url, nint arg_handler) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSURL, nint, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LoadContentsOfURLCompletionHandler.Value, Native.Library, "loadContentsOfURL:completionHandler:"u8), arg_url, arg_handler);
@@ -1101,12 +994,6 @@ public static unsafe partial class CoreML
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MLModelStructureNeuralNetwork"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public MLModelStructureNeuralNetwork Init() =>
-            ((delegate* unmanaged<nint, nint, MLModelStructureNeuralNetwork>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static MLModelStructureNeuralNetwork New() =>
-            ((delegate* unmanaged<nint, nint, MLModelStructureNeuralNetwork>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_Layers { internal static nint Value; }
         public Foundation.NSArray Layers() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Layers.Value, Native.Library, "layers"u8));
@@ -1118,12 +1005,6 @@ public static unsafe partial class CoreML
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MLModelStructureNeuralNetworkLayer"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public MLModelStructureNeuralNetworkLayer Init() =>
-            ((delegate* unmanaged<nint, nint, MLModelStructureNeuralNetworkLayer>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static MLModelStructureNeuralNetworkLayer New() =>
-            ((delegate* unmanaged<nint, nint, MLModelStructureNeuralNetworkLayer>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_Name { internal static nint Value; }
         public Foundation.NSString Name() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Name.Value, Native.Library, "name"u8));
@@ -1144,12 +1025,6 @@ public static unsafe partial class CoreML
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MLModelStructureProgram"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public MLModelStructureProgram Init() =>
-            ((delegate* unmanaged<nint, nint, MLModelStructureProgram>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static MLModelStructureProgram New() =>
-            ((delegate* unmanaged<nint, nint, MLModelStructureProgram>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_Functions { internal static nint Value; }
         public Foundation.NSDictionary Functions() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Functions.Value, Native.Library, "functions"u8));
@@ -1161,12 +1036,6 @@ public static unsafe partial class CoreML
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MLModelStructureProgramFunction"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public MLModelStructureProgramFunction Init() =>
-            ((delegate* unmanaged<nint, nint, MLModelStructureProgramFunction>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static MLModelStructureProgramFunction New() =>
-            ((delegate* unmanaged<nint, nint, MLModelStructureProgramFunction>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_Inputs { internal static nint Value; }
         public Foundation.NSArray Inputs() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Inputs.Value, Native.Library, "inputs"u8));
@@ -1181,12 +1050,6 @@ public static unsafe partial class CoreML
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MLModelStructureProgramNamedValueType"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public MLModelStructureProgramNamedValueType Init() =>
-            ((delegate* unmanaged<nint, nint, MLModelStructureProgramNamedValueType>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static MLModelStructureProgramNamedValueType New() =>
-            ((delegate* unmanaged<nint, nint, MLModelStructureProgramNamedValueType>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_Name { internal static nint Value; }
         public Foundation.NSString Name() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Name.Value, Native.Library, "name"u8));
@@ -1201,12 +1064,6 @@ public static unsafe partial class CoreML
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MLModelStructureProgramValueType"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public MLModelStructureProgramValueType Init() =>
-            ((delegate* unmanaged<nint, nint, MLModelStructureProgramValueType>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static MLModelStructureProgramValueType New() =>
-            ((delegate* unmanaged<nint, nint, MLModelStructureProgramValueType>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
     }
     public readonly partial struct MLModelStructureProgramBlock(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1215,12 +1072,6 @@ public static unsafe partial class CoreML
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MLModelStructureProgramBlock"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public MLModelStructureProgramBlock Init() =>
-            ((delegate* unmanaged<nint, nint, MLModelStructureProgramBlock>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static MLModelStructureProgramBlock New() =>
-            ((delegate* unmanaged<nint, nint, MLModelStructureProgramBlock>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_Inputs { internal static nint Value; }
         public Foundation.NSArray Inputs() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Inputs.Value, Native.Library, "inputs"u8));
@@ -1238,12 +1089,6 @@ public static unsafe partial class CoreML
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MLModelStructureProgramOperation"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public MLModelStructureProgramOperation Init() =>
-            ((delegate* unmanaged<nint, nint, MLModelStructureProgramOperation>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static MLModelStructureProgramOperation New() =>
-            ((delegate* unmanaged<nint, nint, MLModelStructureProgramOperation>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_OperatorName { internal static nint Value; }
         public Foundation.NSString OperatorName() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_OperatorName.Value, Native.Library, "operatorName"u8));
@@ -1264,12 +1109,6 @@ public static unsafe partial class CoreML
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MLModelStructureProgramArgument"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public MLModelStructureProgramArgument Init() =>
-            ((delegate* unmanaged<nint, nint, MLModelStructureProgramArgument>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static MLModelStructureProgramArgument New() =>
-            ((delegate* unmanaged<nint, nint, MLModelStructureProgramArgument>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_Bindings { internal static nint Value; }
         public Foundation.NSArray Bindings() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Bindings.Value, Native.Library, "bindings"u8));
@@ -1281,12 +1120,6 @@ public static unsafe partial class CoreML
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MLModelStructureProgramBinding"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public MLModelStructureProgramBinding Init() =>
-            ((delegate* unmanaged<nint, nint, MLModelStructureProgramBinding>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static MLModelStructureProgramBinding New() =>
-            ((delegate* unmanaged<nint, nint, MLModelStructureProgramBinding>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_Name { internal static nint Value; }
         public Foundation.NSString Name() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Name.Value, Native.Library, "name"u8));
@@ -1301,12 +1134,6 @@ public static unsafe partial class CoreML
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MLModelStructureProgramValue"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public MLModelStructureProgramValue Init() =>
-            ((delegate* unmanaged<nint, nint, MLModelStructureProgramValue>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static MLModelStructureProgramValue New() =>
-            ((delegate* unmanaged<nint, nint, MLModelStructureProgramValue>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
     }
     public readonly partial struct MLModelStructurePipeline(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1315,12 +1142,6 @@ public static unsafe partial class CoreML
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MLModelStructurePipeline"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public MLModelStructurePipeline Init() =>
-            ((delegate* unmanaged<nint, nint, MLModelStructurePipeline>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static MLModelStructurePipeline New() =>
-            ((delegate* unmanaged<nint, nint, MLModelStructurePipeline>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_SubModelNames { internal static nint Value; }
         public Foundation.NSArray SubModelNames() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SubModelNames.Value, Native.Library, "subModelNames"u8));
@@ -1335,12 +1156,6 @@ public static unsafe partial class CoreML
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MLComputePlan"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public MLComputePlan Init() =>
-            ((delegate* unmanaged<nint, nint, MLComputePlan>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static MLComputePlan New() =>
-            ((delegate* unmanaged<nint, nint, MLComputePlan>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_LoadContentsOfURLConfigurationCompletionHandler { internal static nint Value; }
         public static void LoadContentsOfURLConfigurationCompletionHandler(Foundation.NSURL arg_url, CoreML.MLModelConfiguration arg_configuration, nint arg_handler) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSURL, CoreML.MLModelConfiguration, nint, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LoadContentsOfURLConfigurationCompletionHandler.Value, Native.Library, "loadContentsOfURL:configuration:completionHandler:"u8), arg_url, arg_configuration, arg_handler);
@@ -1367,12 +1182,6 @@ public static unsafe partial class CoreML
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MLComputePlanCost"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public MLComputePlanCost Init() =>
-            ((delegate* unmanaged<nint, nint, MLComputePlanCost>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static MLComputePlanCost New() =>
-            ((delegate* unmanaged<nint, nint, MLComputePlanCost>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_Weight { internal static nint Value; }
         public double Weight() =>
             ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Weight.Value, Native.Library, "weight"u8));
@@ -1384,12 +1193,6 @@ public static unsafe partial class CoreML
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MLComputePlanDeviceUsage"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public MLComputePlanDeviceUsage Init() =>
-            ((delegate* unmanaged<nint, nint, MLComputePlanDeviceUsage>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static MLComputePlanDeviceUsage New() =>
-            ((delegate* unmanaged<nint, nint, MLComputePlanDeviceUsage>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_SupportedComputeDevices { internal static nint Value; }
         public Foundation.NSArray SupportedComputeDevices() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SupportedComputeDevices.Value, Native.Library, "supportedComputeDevices"u8));
@@ -1495,6 +1298,4 @@ public static unsafe partial class CoreML
     public static Foundation.NSString MLModelCreatorDefinedKey => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_MLModelCreatorDefinedKey.Value, Native.Library, "MLModelCreatorDefinedKey");
     private static class Cache_MLModelErrorDomain { internal static nint Value; }
     public static Foundation.NSString MLModelErrorDomain => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_MLModelErrorDomain.Value, Native.Library, "MLModelErrorDomain");
-    private static class Cache_MLModelCollectionDidChangeNotification { internal static nint Value; }
-    public static Foundation.NSString MLModelCollectionDidChangeNotification => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_MLModelCollectionDidChangeNotification.Value, Native.Library, "MLModelCollectionDidChangeNotification");
 }

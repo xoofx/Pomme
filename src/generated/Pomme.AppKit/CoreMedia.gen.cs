@@ -1241,9 +1241,6 @@ public static unsafe partial class CoreMedia
     private static class Cache_CMMetadataDataTypeRegistryGetBaseDataTypeForConformingDataType { internal static nint Value; }
     public static void* CMMetadataDataTypeRegistryGetBaseDataTypeForConformingDataType(void* arg_dataType) =>
         ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CMMetadataDataTypeRegistryGetBaseDataTypeForConformingDataType.Value, Native.Library, "CMMetadataDataTypeRegistryGetBaseDataTypeForConformingDataType"))(arg_dataType);
-    private static class Cache_CMAudioClockCreate { internal static nint Value; }
-    public static int CMAudioClockCreate(void* arg_allocator, void** arg_clockOut) =>
-        ((delegate* unmanaged<void*, void**, int>) ObjCRuntime.Export(ref Cache_CMAudioClockCreate.Value, Native.Library, "CMAudioClockCreate"))(arg_allocator, arg_clockOut);
     private static class Cache_CMAudioDeviceClockCreate { internal static nint Value; }
     public static int CMAudioDeviceClockCreate(void* arg_allocator, void* arg_deviceUID, void** arg_clockOut) =>
         ((delegate* unmanaged<void*, void*, void**, int>) ObjCRuntime.Export(ref Cache_CMAudioDeviceClockCreate.Value, Native.Library, "CMAudioDeviceClockCreate"))(arg_allocator, arg_deviceUID, arg_clockOut);

@@ -168,18 +168,6 @@ public static unsafe partial class CoreSpotlight
         private static class Cache_SetSupportsNavigation { internal static nint Value; }
         public void SetSupportsNavigation(Foundation.NSNumber arg_supportsNavigation) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSNumber, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetSupportsNavigation.Value, Native.Library, "setSupportsNavigation:"u8), arg_supportsNavigation);
-        private static class Cache_ActionIdentifiers { internal static nint Value; }
-        public Foundation.NSArray ActionIdentifiers() =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ActionIdentifiers.Value, Native.Library, "actionIdentifiers"u8));
-        private static class Cache_SetActionIdentifiers { internal static nint Value; }
-        public void SetActionIdentifiers(Foundation.NSArray arg_actionIdentifiers) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetActionIdentifiers.Value, Native.Library, "setActionIdentifiers:"u8), arg_actionIdentifiers);
-        private static class Cache_SharedItemContentType { internal static nint Value; }
-        public UniformTypeIdentifiers.UTType SharedItemContentType() =>
-            ((delegate* unmanaged<nint, nint, UniformTypeIdentifiers.UTType>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SharedItemContentType.Value, Native.Library, "sharedItemContentType"u8));
-        private static class Cache_SetSharedItemContentType { internal static nint Value; }
-        public void SetSharedItemContentType(UniformTypeIdentifiers.UTType arg_sharedItemContentType) =>
-            ((delegate* unmanaged<nint, nint, UniformTypeIdentifiers.UTType, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetSharedItemContentType.Value, Native.Library, "setSharedItemContentType:"u8), arg_sharedItemContentType);
         private static class Cache_ContainerTitle { internal static nint Value; }
         public Foundation.NSString ContainerTitle() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ContainerTitle.Value, Native.Library, "containerTitle"u8));
@@ -1228,21 +1216,33 @@ public static unsafe partial class CoreSpotlight
         public void SearchableIndexReindexSearchableItemsWithIdentifiersAcknowledgementHandler(CoreSpotlight.CSSearchableIndex arg_searchableIndex, Foundation.NSArray arg_identifiers, nint arg_acknowledgementHandler) =>
             ((delegate* unmanaged<nint, nint, CoreSpotlight.CSSearchableIndex, Foundation.NSArray, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SearchableIndexReindexSearchableItemsWithIdentifiersAcknowledgementHandler.Value, Native.Library, "searchableIndex:reindexSearchableItemsWithIdentifiers:acknowledgementHandler:"u8), arg_searchableIndex, arg_identifiers, arg_acknowledgementHandler);
         private static class Cache_SearchableIndexDidThrottle { internal static nint Value; }
+        public bool CanInvoke_SearchableIndexDidThrottle() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SearchableIndexDidThrottle.Value, Native.Library, "searchableIndexDidThrottle:"u8)));
         public void SearchableIndexDidThrottle(CoreSpotlight.CSSearchableIndex arg_searchableIndex) =>
             ((delegate* unmanaged<nint, nint, CoreSpotlight.CSSearchableIndex, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SearchableIndexDidThrottle.Value, Native.Library, "searchableIndexDidThrottle:"u8), arg_searchableIndex);
         private static class Cache_SearchableIndexDidFinishThrottle { internal static nint Value; }
+        public bool CanInvoke_SearchableIndexDidFinishThrottle() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SearchableIndexDidFinishThrottle.Value, Native.Library, "searchableIndexDidFinishThrottle:"u8)));
         public void SearchableIndexDidFinishThrottle(CoreSpotlight.CSSearchableIndex arg_searchableIndex) =>
             ((delegate* unmanaged<nint, nint, CoreSpotlight.CSSearchableIndex, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SearchableIndexDidFinishThrottle.Value, Native.Library, "searchableIndexDidFinishThrottle:"u8), arg_searchableIndex);
         private static class Cache_DataForSearchableIndexItemIdentifierTypeIdentifierError { internal static nint Value; }
+        public bool CanInvoke_DataForSearchableIndexItemIdentifierTypeIdentifierError() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_DataForSearchableIndexItemIdentifierTypeIdentifierError.Value, Native.Library, "dataForSearchableIndex:itemIdentifier:typeIdentifier:error:"u8)));
         public Foundation.NSData DataForSearchableIndexItemIdentifierTypeIdentifierError(CoreSpotlight.CSSearchableIndex arg_searchableIndex, Foundation.NSString arg_itemIdentifier, Foundation.NSString arg_typeIdentifier, Foundation.NSError* arg_outError) =>
             ((delegate* unmanaged<nint, nint, CoreSpotlight.CSSearchableIndex, Foundation.NSString, Foundation.NSString, Foundation.NSError*, Foundation.NSData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DataForSearchableIndexItemIdentifierTypeIdentifierError.Value, Native.Library, "dataForSearchableIndex:itemIdentifier:typeIdentifier:error:"u8), arg_searchableIndex, arg_itemIdentifier, arg_typeIdentifier, arg_outError);
         private static class Cache_FileURLForSearchableIndexItemIdentifierTypeIdentifierInPlaceError { internal static nint Value; }
+        public bool CanInvoke_FileURLForSearchableIndexItemIdentifierTypeIdentifierInPlaceError() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_FileURLForSearchableIndexItemIdentifierTypeIdentifierInPlaceError.Value, Native.Library, "fileURLForSearchableIndex:itemIdentifier:typeIdentifier:inPlace:error:"u8)));
         public Foundation.NSURL FileURLForSearchableIndexItemIdentifierTypeIdentifierInPlaceError(CoreSpotlight.CSSearchableIndex arg_searchableIndex, Foundation.NSString arg_itemIdentifier, Foundation.NSString arg_typeIdentifier, bool arg_inPlace, Foundation.NSError* arg_outError) =>
             ((delegate* unmanaged<nint, nint, CoreSpotlight.CSSearchableIndex, Foundation.NSString, Foundation.NSString, bool, Foundation.NSError*, Foundation.NSURL>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FileURLForSearchableIndexItemIdentifierTypeIdentifierInPlaceError.Value, Native.Library, "fileURLForSearchableIndex:itemIdentifier:typeIdentifier:inPlace:error:"u8), arg_searchableIndex, arg_itemIdentifier, arg_typeIdentifier, arg_inPlace, arg_outError);
         private static class Cache_SearchableItemsForIdentifiersSearchableItemsHandler { internal static nint Value; }
+        public bool CanInvoke_SearchableItemsForIdentifiersSearchableItemsHandler() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SearchableItemsForIdentifiersSearchableItemsHandler.Value, Native.Library, "searchableItemsForIdentifiers:searchableItemsHandler:"u8)));
         public void SearchableItemsForIdentifiersSearchableItemsHandler(Foundation.NSArray arg_identifiers, nint arg_searchableItemsHandler) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SearchableItemsForIdentifiersSearchableItemsHandler.Value, Native.Library, "searchableItemsForIdentifiers:searchableItemsHandler:"u8), arg_identifiers, arg_searchableItemsHandler);
         private static class Cache_SearchableItemsDidUpdate { internal static nint Value; }
+        public bool CanInvoke_SearchableItemsDidUpdate() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SearchableItemsDidUpdate.Value, Native.Library, "searchableItemsDidUpdate:"u8)));
         public void SearchableItemsDidUpdate(Foundation.NSArray arg_items) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SearchableItemsDidUpdate.Value, Native.Library, "searchableItemsDidUpdate:"u8), arg_items);
     }
@@ -1349,9 +1349,6 @@ public static unsafe partial class CoreSpotlight
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public CSCustomAttributeKey Init() =>
-            ((delegate* unmanaged<nint, nint, CSCustomAttributeKey>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithKeyName { internal static nint Value; }
         public CSCustomAttributeKey InitWithKeyName(Foundation.NSString arg_keyName) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, CSCustomAttributeKey>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithKeyName.Value, Native.Library, "initWithKeyName:"u8), arg_keyName);
@@ -1437,9 +1434,6 @@ public static unsafe partial class CoreSpotlight
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CSSearchQuery"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public CSSearchQuery Init() =>
-            ((delegate* unmanaged<nint, nint, CSSearchQuery>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithQueryStringQueryContext { internal static nint Value; }
         public CSSearchQuery InitWithQueryStringQueryContext(Foundation.NSString arg_queryString, CoreSpotlight.CSSearchQueryContext arg_queryContext) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, CoreSpotlight.CSSearchQueryContext, CSSearchQuery>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithQueryStringQueryContext.Value, Native.Library, "initWithQueryString:queryContext:"u8), arg_queryString, arg_queryContext);
@@ -1654,8 +1648,6 @@ public static unsafe partial class CoreSpotlight
     public static Foundation.NSString CSSearchableItemActionType => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_CSSearchableItemActionType.Value, Native.Library, "CSSearchableItemActionType");
     private static class Cache_CSSearchableItemActivityIdentifier { internal static nint Value; }
     public static Foundation.NSString CSSearchableItemActivityIdentifier => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_CSSearchableItemActivityIdentifier.Value, Native.Library, "CSSearchableItemActivityIdentifier");
-    private static class Cache_CSActionIdentifier { internal static nint Value; }
-    public static Foundation.NSString CSActionIdentifier => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_CSActionIdentifier.Value, Native.Library, "CSActionIdentifier");
     private static class Cache_CSQueryContinuationActionType { internal static nint Value; }
     public static Foundation.NSString CSQueryContinuationActionType => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_CSQueryContinuationActionType.Value, Native.Library, "CSQueryContinuationActionType");
     private static class Cache_CSSearchQueryString { internal static nint Value; }

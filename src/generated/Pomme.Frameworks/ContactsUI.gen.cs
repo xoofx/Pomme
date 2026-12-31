@@ -39,15 +39,23 @@ public static unsafe partial class ContactsUI
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "CNContactPickerDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_ContactPickerDidSelectContact { internal static nint Value; }
+        public bool CanInvoke_ContactPickerDidSelectContact() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ContactPickerDidSelectContact.Value, Native.Library, "contactPicker:didSelectContact:"u8)));
         public void ContactPickerDidSelectContact(ContactsUI.CNContactPicker arg_picker, Contacts.CNContact arg_contact) =>
             ((delegate* unmanaged<nint, nint, ContactsUI.CNContactPicker, Contacts.CNContact, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ContactPickerDidSelectContact.Value, Native.Library, "contactPicker:didSelectContact:"u8), arg_picker, arg_contact);
         private static class Cache_ContactPickerDidSelectContactProperty { internal static nint Value; }
+        public bool CanInvoke_ContactPickerDidSelectContactProperty() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ContactPickerDidSelectContactProperty.Value, Native.Library, "contactPicker:didSelectContactProperty:"u8)));
         public void ContactPickerDidSelectContactProperty(ContactsUI.CNContactPicker arg_picker, Contacts.CNContactProperty arg_contactProperty) =>
             ((delegate* unmanaged<nint, nint, ContactsUI.CNContactPicker, Contacts.CNContactProperty, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ContactPickerDidSelectContactProperty.Value, Native.Library, "contactPicker:didSelectContactProperty:"u8), arg_picker, arg_contactProperty);
         private static class Cache_ContactPickerWillClose { internal static nint Value; }
+        public bool CanInvoke_ContactPickerWillClose() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ContactPickerWillClose.Value, Native.Library, "contactPickerWillClose:"u8)));
         public void ContactPickerWillClose(ContactsUI.CNContactPicker arg_picker) =>
             ((delegate* unmanaged<nint, nint, ContactsUI.CNContactPicker, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ContactPickerWillClose.Value, Native.Library, "contactPickerWillClose:"u8), arg_picker);
         private static class Cache_ContactPickerDidClose { internal static nint Value; }
+        public bool CanInvoke_ContactPickerDidClose() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ContactPickerDidClose.Value, Native.Library, "contactPickerDidClose:"u8)));
         public void ContactPickerDidClose(ContactsUI.CNContactPicker arg_picker) =>
             ((delegate* unmanaged<nint, nint, ContactsUI.CNContactPicker, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ContactPickerDidClose.Value, Native.Library, "contactPickerDidClose:"u8), arg_picker);
     }

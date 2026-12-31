@@ -59,12 +59,6 @@ public static unsafe partial class SensitiveContentAnalysis
         private static class Cache_InitWithParticipantUUIDStreamDirectionError { internal static nint Value; }
         public SCVideoStreamAnalyzer InitWithParticipantUUIDStreamDirectionError(Foundation.NSString arg_participantUUID, SensitiveContentAnalysis.SCVideoStreamAnalyzerStreamDirection arg_streamDirection, Foundation.NSError* arg_error) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, SensitiveContentAnalysis.SCVideoStreamAnalyzerStreamDirection, Foundation.NSError*, SCVideoStreamAnalyzer>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithParticipantUUIDStreamDirectionError.Value, Native.Library, "initWithParticipantUUID:streamDirection:error:"u8), arg_participantUUID, arg_streamDirection, arg_error);
-        private static class Cache_Init { internal static nint Value; }
-        public SCVideoStreamAnalyzer Init() =>
-            ((delegate* unmanaged<nint, nint, SCVideoStreamAnalyzer>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public SCVideoStreamAnalyzer New() =>
-            ((delegate* unmanaged<nint, nint, SCVideoStreamAnalyzer>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_AnalyzePixelBuffer { internal static nint Value; }
         public void AnalyzePixelBuffer(void* arg_pixelBuffer) =>
             ((delegate* unmanaged<nint, nint, void*, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AnalyzePixelBuffer.Value, Native.Library, "analyzePixelBuffer:"u8), arg_pixelBuffer);

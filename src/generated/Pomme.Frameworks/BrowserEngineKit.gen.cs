@@ -14,18 +14,6 @@ public static unsafe partial class BrowserEngineKit
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "BELayerHierarchyHandle"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public BELayerHierarchyHandle Init() =>
-            ((delegate* unmanaged<nint, nint, BELayerHierarchyHandle>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static BELayerHierarchyHandle New() =>
-            ((delegate* unmanaged<nint, nint, BELayerHierarchyHandle>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_HandleWithPortDataError { internal static nint Value; }
-        public static BrowserEngineKit.BELayerHierarchyHandle HandleWithPortDataError(uint arg_port, Foundation.NSData arg_data, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, uint, Foundation.NSData, Foundation.NSError*, BrowserEngineKit.BELayerHierarchyHandle>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_HandleWithPortDataError.Value, Native.Library, "handleWithPort:data:error:"u8), arg_port, arg_data, arg_error);
-        private static class Cache_EncodeWithBlock { internal static nint Value; }
-        public void EncodeWithBlock(nint arg_block) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EncodeWithBlock.Value, Native.Library, "encodeWithBlock:"u8), arg_block);
     }
     public readonly partial struct BELayerHierarchy(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -34,12 +22,6 @@ public static unsafe partial class BrowserEngineKit
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "BELayerHierarchy"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public BELayerHierarchy Init() =>
-            ((delegate* unmanaged<nint, nint, BELayerHierarchy>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static BELayerHierarchy New() =>
-            ((delegate* unmanaged<nint, nint, BELayerHierarchy>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_LayerHierarchyWithError { internal static nint Value; }
         public static BrowserEngineKit.BELayerHierarchy LayerHierarchyWithError(Foundation.NSError* arg_error) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSError*, BrowserEngineKit.BELayerHierarchy>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LayerHierarchyWithError.Value, Native.Library, "layerHierarchyWithError:"u8), arg_error);
@@ -64,12 +46,6 @@ public static unsafe partial class BrowserEngineKit
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "BELayerHierarchyHostingTransactionCoordinator"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public BELayerHierarchyHostingTransactionCoordinator Init() =>
-            ((delegate* unmanaged<nint, nint, BELayerHierarchyHostingTransactionCoordinator>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static BELayerHierarchyHostingTransactionCoordinator New() =>
-            ((delegate* unmanaged<nint, nint, BELayerHierarchyHostingTransactionCoordinator>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_CoordinatorWithError { internal static nint Value; }
         public static BrowserEngineKit.BELayerHierarchyHostingTransactionCoordinator CoordinatorWithError(Foundation.NSError* arg_error) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSError*, BrowserEngineKit.BELayerHierarchyHostingTransactionCoordinator>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CoordinatorWithError.Value, Native.Library, "coordinatorWithError:"u8), arg_error);
@@ -79,12 +55,6 @@ public static unsafe partial class BrowserEngineKit
         private static class Cache_Commit { internal static nint Value; }
         public void Commit() =>
             ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Commit.Value, Native.Library, "commit"u8));
-        private static class Cache_CoordinatorWithPortDataError { internal static nint Value; }
-        public static BrowserEngineKit.BELayerHierarchyHostingTransactionCoordinator CoordinatorWithPortDataError(uint arg_port, Foundation.NSData arg_data, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, uint, Foundation.NSData, Foundation.NSError*, BrowserEngineKit.BELayerHierarchyHostingTransactionCoordinator>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CoordinatorWithPortDataError.Value, Native.Library, "coordinatorWithPort:data:error:"u8), arg_port, arg_data, arg_error);
-        private static class Cache_EncodeWithBlock { internal static nint Value; }
-        public void EncodeWithBlock(nint arg_block) =>
-            ((delegate* unmanaged<nint, nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EncodeWithBlock.Value, Native.Library, "encodeWithBlock:"u8), arg_block);
     }
     public readonly partial struct BEExtensionProcessProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -107,12 +77,6 @@ public static unsafe partial class BrowserEngineKit
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "BEWebContentProcess"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public BrowserEngineKit.BEExtensionProcessProtocol AsBEExtensionProcessProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public BEWebContentProcess Init() =>
-            ((delegate* unmanaged<nint, nint, BEWebContentProcess>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static BEWebContentProcess New() =>
-            ((delegate* unmanaged<nint, nint, BEWebContentProcess>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_WebContentProcessWithInterruptionHandlerCompletion { internal static nint Value; }
         public static void WebContentProcessWithInterruptionHandlerCompletion(nint arg_interruptionHandler, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, nint, nint, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_WebContentProcessWithInterruptionHandlerCompletion.Value, Native.Library, "webContentProcessWithInterruptionHandler:completion:"u8), arg_interruptionHandler, arg_completion);
@@ -140,12 +104,6 @@ public static unsafe partial class BrowserEngineKit
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "BENetworkingProcess"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public BrowserEngineKit.BEExtensionProcessProtocol AsBEExtensionProcessProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public BENetworkingProcess Init() =>
-            ((delegate* unmanaged<nint, nint, BENetworkingProcess>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static BENetworkingProcess New() =>
-            ((delegate* unmanaged<nint, nint, BENetworkingProcess>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_NetworkProcessWithInterruptionHandlerCompletion { internal static nint Value; }
         public static void NetworkProcessWithInterruptionHandlerCompletion(nint arg_interruptionHandler, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, nint, nint, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_NetworkProcessWithInterruptionHandlerCompletion.Value, Native.Library, "networkProcessWithInterruptionHandler:completion:"u8), arg_interruptionHandler, arg_completion);
@@ -173,12 +131,6 @@ public static unsafe partial class BrowserEngineKit
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "BERenderingProcess"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public BrowserEngineKit.BEExtensionProcessProtocol AsBEExtensionProcessProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public BERenderingProcess Init() =>
-            ((delegate* unmanaged<nint, nint, BERenderingProcess>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static BERenderingProcess New() =>
-            ((delegate* unmanaged<nint, nint, BERenderingProcess>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_RenderingProcessWithInterruptionHandlerCompletion { internal static nint Value; }
         public static void RenderingProcessWithInterruptionHandlerCompletion(nint arg_interruptionHandler, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, nint, nint, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_RenderingProcessWithInterruptionHandlerCompletion.Value, Native.Library, "renderingProcessWithInterruptionHandler:completion:"u8), arg_interruptionHandler, arg_completion);
@@ -245,12 +197,6 @@ public static unsafe partial class BrowserEngineKit
         private static class Cache_InitWithInputText { internal static nint Value; }
         public BETextSuggestion InitWithInputText(Foundation.NSString arg_inputText) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, BETextSuggestion>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithInputText.Value, Native.Library, "initWithInputText:"u8), arg_inputText);
-        private static class Cache_New { internal static nint Value; }
-        public BETextSuggestion New() =>
-            ((delegate* unmanaged<nint, nint, BETextSuggestion>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public BETextSuggestion Init() =>
-            ((delegate* unmanaged<nint, nint, BETextSuggestion>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InputText { internal static nint Value; }
         public Foundation.NSString InputText() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InputText.Value, Native.Library, "inputText"u8));
@@ -262,12 +208,6 @@ public static unsafe partial class BrowserEngineKit
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "BETextAlternatives"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public BETextAlternatives New() =>
-            ((delegate* unmanaged<nint, nint, BETextAlternatives>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public BETextAlternatives Init() =>
-            ((delegate* unmanaged<nint, nint, BETextAlternatives>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_PrimaryString { internal static nint Value; }
         public Foundation.NSString PrimaryString() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PrimaryString.Value, Native.Library, "primaryString"u8));
@@ -314,12 +254,6 @@ public static unsafe partial class BrowserEngineKit
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "BEMediaEnvironment"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public BEMediaEnvironment Init() =>
-            ((delegate* unmanaged<nint, nint, BEMediaEnvironment>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static BEMediaEnvironment New() =>
-            ((delegate* unmanaged<nint, nint, BEMediaEnvironment>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_InitWithWebPageURL { internal static nint Value; }
         public BEMediaEnvironment InitWithWebPageURL(Foundation.NSURL arg_url) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSURL, BEMediaEnvironment>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithWebPageURL.Value, Native.Library, "initWithWebPageURL:"u8), arg_url);
@@ -340,9 +274,6 @@ public static unsafe partial class BrowserEngineKit
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "BEProcessCapability"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_MediaPlaybackAndCaptureWithEnvironment { internal static nint Value; }
-        public static BEProcessCapability MediaPlaybackAndCaptureWithEnvironment(BrowserEngineKit.BEMediaEnvironment arg_environment) =>
-            ((delegate* unmanaged<nint, nint, BrowserEngineKit.BEMediaEnvironment, BEProcessCapability>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_MediaPlaybackAndCaptureWithEnvironment.Value, Native.Library, "mediaPlaybackAndCaptureWithEnvironment:"u8), arg_environment);
         private static class Cache_Background { internal static nint Value; }
         public static BEProcessCapability Background() =>
             ((delegate* unmanaged<nint, nint, BEProcessCapability>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Background.Value, Native.Library, "background"u8));
@@ -363,9 +294,6 @@ public static unsafe partial class BrowserEngineKit
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "BEWebAppManifest"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public BEWebAppManifest Init() =>
-            ((delegate* unmanaged<nint, nint, BEWebAppManifest>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithJSONDataManifestURL { internal static nint Value; }
         public BrowserEngineKit.BEWebAppManifest InitWithJSONDataManifestURL(Foundation.NSData arg_jsonData, Foundation.NSURL arg_manifestURL) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSData, Foundation.NSURL, BrowserEngineKit.BEWebAppManifest>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithJSONDataManifestURL.Value, Native.Library, "initWithJSONData:manifestURL:"u8), arg_jsonData, arg_manifestURL);
@@ -475,12 +403,6 @@ public static unsafe partial class BrowserEngineKit
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "BEDownloadMonitorLocation"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public BEDownloadMonitorLocation Init() =>
-            ((delegate* unmanaged<nint, nint, BEDownloadMonitorLocation>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static BEDownloadMonitorLocation New() =>
-            ((delegate* unmanaged<nint, nint, BEDownloadMonitorLocation>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_Url { internal static nint Value; }
         public Foundation.NSURL Url() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSURL>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Url.Value, Native.Library, "url"u8));
@@ -495,12 +417,6 @@ public static unsafe partial class BrowserEngineKit
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "BEDownloadMonitor"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public BEDownloadMonitor Init() =>
-            ((delegate* unmanaged<nint, nint, BEDownloadMonitor>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static BEDownloadMonitor New() =>
-            ((delegate* unmanaged<nint, nint, BEDownloadMonitor>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_InitWithSourceURLDestinationURLObservedProgressLiveActivityAccessToken { internal static nint Value; }
         public BEDownloadMonitor InitWithSourceURLDestinationURLObservedProgressLiveActivityAccessToken(Foundation.NSURL arg_sourceURL, Foundation.NSURL arg_destinationURL, Foundation.NSProgress arg_observedProgress, Foundation.NSData arg_liveActivityAccessToken) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSURL, Foundation.NSURL, Foundation.NSProgress, Foundation.NSData, BEDownloadMonitor>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithSourceURLDestinationURLObservedProgressLiveActivityAccessToken.Value, Native.Library, "initWithSourceURL:destinationURL:observedProgress:liveActivityAccessToken:"u8), arg_sourceURL, arg_destinationURL, arg_observedProgress, arg_liveActivityAccessToken);

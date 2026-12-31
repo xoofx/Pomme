@@ -19,9 +19,6 @@ public static unsafe partial class QuickLookThumbnailing
         private static class Cache_CGImage { internal static nint Value; }
         public void* CGImage() =>
             ((delegate* unmanaged<nint, nint, void*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CGImage.Value, Native.Library, "CGImage"u8));
-        private static class Cache_UIImage { internal static nint Value; }
-        public GameKit.UIImage UIImage() =>
-            ((delegate* unmanaged<nint, nint, GameKit.UIImage>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UIImage.Value, Native.Library, "UIImage"u8));
         private static class Cache_NSImage { internal static nint Value; }
         public AppKit.NSImage NSImage() =>
             ((delegate* unmanaged<nint, nint, AppKit.NSImage>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NSImage.Value, Native.Library, "NSImage"u8));
@@ -67,9 +64,6 @@ public static unsafe partial class QuickLookThumbnailing
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "QLThumbnailReply"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public QLThumbnailReply Init() =>
-            ((delegate* unmanaged<nint, nint, QLThumbnailReply>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_ReplyWithContextSizeDrawingBlock { internal static nint Value; }
         public static QLThumbnailReply ReplyWithContextSizeDrawingBlock(CoreFoundation.CGSize arg_contextSize, nint arg_drawingBlock) =>
             ((delegate* unmanaged<nint, nint, CoreFoundation.CGSize, nint, QLThumbnailReply>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ReplyWithContextSizeDrawingBlock.Value, Native.Library, "replyWithContextSize:drawingBlock:"u8), arg_contextSize, arg_drawingBlock);
@@ -95,12 +89,6 @@ public static unsafe partial class QuickLookThumbnailing
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public QLThumbnailGenerationRequest Init() =>
-            ((delegate* unmanaged<nint, nint, QLThumbnailGenerationRequest>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static QLThumbnailGenerationRequest New() =>
-            ((delegate* unmanaged<nint, nint, QLThumbnailGenerationRequest>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_InitWithFileAtURLSizeScaleRepresentationTypes { internal static nint Value; }
         public QLThumbnailGenerationRequest InitWithFileAtURLSizeScaleRepresentationTypes(Foundation.NSURL arg_url, CoreFoundation.CGSize arg_size, double arg_scale, QuickLookThumbnailing.QLThumbnailGenerationRequestRepresentationTypes arg_representationTypes) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSURL, CoreFoundation.CGSize, double, QuickLookThumbnailing.QLThumbnailGenerationRequestRepresentationTypes, QLThumbnailGenerationRequest>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithFileAtURLSizeScaleRepresentationTypes.Value, Native.Library, "initWithFileAtURL:size:scale:representationTypes:"u8), arg_url, arg_size, arg_scale, arg_representationTypes);

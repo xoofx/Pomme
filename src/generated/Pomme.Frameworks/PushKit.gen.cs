@@ -47,9 +47,6 @@ public static unsafe partial class PushKit
         private static class Cache_InitWithQueue { internal static nint Value; }
         public PKPushRegistry InitWithQueue(ObjCRuntime.NSObject arg_queue) =>
             ((delegate* unmanaged<nint, nint, ObjCRuntime.NSObject, PKPushRegistry>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithQueue.Value, Native.Library, "initWithQueue:"u8), arg_queue);
-        private static class Cache_Init { internal static nint Value; }
-        public PKPushRegistry Init() =>
-            ((delegate* unmanaged<nint, nint, PKPushRegistry>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_Delegate { internal static nint Value; }
         public PushKit.PKPushRegistryDelegateProtocol Delegate() =>
             ((delegate* unmanaged<nint, nint, PushKit.PKPushRegistryDelegateProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8));
@@ -72,16 +69,19 @@ public static unsafe partial class PushKit
         private static class Cache_PushRegistryDidUpdatePushCredentialsForType { internal static nint Value; }
         public void PushRegistryDidUpdatePushCredentialsForType(PushKit.PKPushRegistry arg_registry, PushKit.PKPushCredentials arg_pushCredentials, Foundation.NSString arg_type) =>
             ((delegate* unmanaged<nint, nint, PushKit.PKPushRegistry, PushKit.PKPushCredentials, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PushRegistryDidUpdatePushCredentialsForType.Value, Native.Library, "pushRegistry:didUpdatePushCredentials:forType:"u8), arg_registry, arg_pushCredentials, arg_type);
-        private static class Cache_PushRegistryDidReceiveIncomingPushWithPayloadForType { internal static nint Value; }
-        public void PushRegistryDidReceiveIncomingPushWithPayloadForType(PushKit.PKPushRegistry arg_registry, PushKit.PKPushPayload arg_payload, Foundation.NSString arg_type) =>
-            ((delegate* unmanaged<nint, nint, PushKit.PKPushRegistry, PushKit.PKPushPayload, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PushRegistryDidReceiveIncomingPushWithPayloadForType.Value, Native.Library, "pushRegistry:didReceiveIncomingPushWithPayload:forType:"u8), arg_registry, arg_payload, arg_type);
         private static class Cache_PushRegistryDidReceiveIncomingPushWithPayloadForTypeWithCompletionHandler { internal static nint Value; }
+        public bool CanInvoke_PushRegistryDidReceiveIncomingPushWithPayloadForTypeWithCompletionHandler() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PushRegistryDidReceiveIncomingPushWithPayloadForTypeWithCompletionHandler.Value, Native.Library, "pushRegistry:didReceiveIncomingPushWithPayload:forType:withCompletionHandler:"u8)));
         public void PushRegistryDidReceiveIncomingPushWithPayloadForTypeWithCompletionHandler(PushKit.PKPushRegistry arg_registry, PushKit.PKPushPayload arg_payload, Foundation.NSString arg_type, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, PushKit.PKPushRegistry, PushKit.PKPushPayload, Foundation.NSString, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PushRegistryDidReceiveIncomingPushWithPayloadForTypeWithCompletionHandler.Value, Native.Library, "pushRegistry:didReceiveIncomingPushWithPayload:forType:withCompletionHandler:"u8), arg_registry, arg_payload, arg_type, arg_completion);
         private static class Cache_PushRegistryDidReceiveIncomingVoIPPushWithPayloadMetadataWithCompletionHandler { internal static nint Value; }
+        public bool CanInvoke_PushRegistryDidReceiveIncomingVoIPPushWithPayloadMetadataWithCompletionHandler() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PushRegistryDidReceiveIncomingVoIPPushWithPayloadMetadataWithCompletionHandler.Value, Native.Library, "pushRegistry:didReceiveIncomingVoIPPushWithPayload:metadata:withCompletionHandler:"u8)));
         public void PushRegistryDidReceiveIncomingVoIPPushWithPayloadMetadataWithCompletionHandler(PushKit.PKPushRegistry arg_registry, PushKit.PKPushPayload arg_payload, PushKit.PKVoIPPushMetadata arg_metadata, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, PushKit.PKPushRegistry, PushKit.PKPushPayload, PushKit.PKVoIPPushMetadata, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PushRegistryDidReceiveIncomingVoIPPushWithPayloadMetadataWithCompletionHandler.Value, Native.Library, "pushRegistry:didReceiveIncomingVoIPPushWithPayload:metadata:withCompletionHandler:"u8), arg_registry, arg_payload, arg_metadata, arg_completion);
         private static class Cache_PushRegistryDidInvalidatePushTokenForType { internal static nint Value; }
+        public bool CanInvoke_PushRegistryDidInvalidatePushTokenForType() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PushRegistryDidInvalidatePushTokenForType.Value, Native.Library, "pushRegistry:didInvalidatePushTokenForType:"u8)));
         public void PushRegistryDidInvalidatePushTokenForType(PushKit.PKPushRegistry arg_registry, Foundation.NSString arg_type) =>
             ((delegate* unmanaged<nint, nint, PushKit.PKPushRegistry, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PushRegistryDidInvalidatePushTokenForType.Value, Native.Library, "pushRegistry:didInvalidatePushTokenForType:"u8), arg_registry, arg_type);
     }
@@ -96,10 +96,6 @@ public static unsafe partial class PushKit
         public bool MustReport() =>
             ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MustReport.Value, Native.Library, "mustReport"u8));
     }
-    private static class Cache_PKPushTypeVoIP { internal static nint Value; }
-    public static Foundation.NSString PKPushTypeVoIP => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_PKPushTypeVoIP.Value, Native.Library, "PKPushTypeVoIP");
-    private static class Cache_PKPushTypeComplication { internal static nint Value; }
-    public static Foundation.NSString PKPushTypeComplication => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_PKPushTypeComplication.Value, Native.Library, "PKPushTypeComplication");
     private static class Cache_PKPushTypeFileProvider { internal static nint Value; }
     public static Foundation.NSString PKPushTypeFileProvider => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_PKPushTypeFileProvider.Value, Native.Library, "PKPushTypeFileProvider");
 }

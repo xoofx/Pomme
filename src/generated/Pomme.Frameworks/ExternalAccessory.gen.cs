@@ -16,9 +16,6 @@ public static unsafe partial class ExternalAccessory
         private static class Cache_SharedAccessoryManager { internal static nint Value; }
         public static ExternalAccessory.EAAccessoryManager SharedAccessoryManager() =>
             ((delegate* unmanaged<nint, nint, ExternalAccessory.EAAccessoryManager>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SharedAccessoryManager.Value, Native.Library, "sharedAccessoryManager"u8));
-        private static class Cache_ShowBluetoothAccessoryPickerWithNameFilterCompletion { internal static nint Value; }
-        public void ShowBluetoothAccessoryPickerWithNameFilterCompletion(Foundation.NSPredicate arg_predicate, nint arg_completion) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSPredicate, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ShowBluetoothAccessoryPickerWithNameFilterCompletion.Value, Native.Library, "showBluetoothAccessoryPickerWithNameFilter:completion:"u8), arg_predicate, arg_completion);
         private static class Cache_RegisterForLocalNotifications { internal static nint Value; }
         public void RegisterForLocalNotifications() =>
             ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RegisterForLocalNotifications.Value, Native.Library, "registerForLocalNotifications"u8));
@@ -80,6 +77,8 @@ public static unsafe partial class ExternalAccessory
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "EAAccessoryDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_AccessoryDidDisconnect { internal static nint Value; }
+        public bool CanInvoke_AccessoryDidDisconnect() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_AccessoryDidDisconnect.Value, Native.Library, "accessoryDidDisconnect:"u8)));
         public void AccessoryDidDisconnect(ExternalAccessory.EAAccessory arg_accessory) =>
             ((delegate* unmanaged<nint, nint, ExternalAccessory.EAAccessory, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessoryDidDisconnect.Value, Native.Library, "accessoryDidDisconnect:"u8), arg_accessory);
     }
@@ -113,18 +112,6 @@ public static unsafe partial class ExternalAccessory
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "EAWiFiUnconfiguredAccessoryBrowser"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_InitWithDelegateQueue { internal static nint Value; }
-        public EAWiFiUnconfiguredAccessoryBrowser InitWithDelegateQueue(ExternalAccessory.EAWiFiUnconfiguredAccessoryBrowserDelegateProtocol arg_delegate, ObjCRuntime.NSObject arg_queue) =>
-            ((delegate* unmanaged<nint, nint, ExternalAccessory.EAWiFiUnconfiguredAccessoryBrowserDelegateProtocol, ObjCRuntime.NSObject, EAWiFiUnconfiguredAccessoryBrowser>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithDelegateQueue.Value, Native.Library, "initWithDelegate:queue:"u8), arg_delegate, arg_queue);
-        private static class Cache_StartSearchingForUnconfiguredAccessoriesMatchingPredicate { internal static nint Value; }
-        public void StartSearchingForUnconfiguredAccessoriesMatchingPredicate(Foundation.NSPredicate arg_predicate) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSPredicate, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StartSearchingForUnconfiguredAccessoriesMatchingPredicate.Value, Native.Library, "startSearchingForUnconfiguredAccessoriesMatchingPredicate:"u8), arg_predicate);
-        private static class Cache_StopSearchingForUnconfiguredAccessories { internal static nint Value; }
-        public void StopSearchingForUnconfiguredAccessories() =>
-            ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StopSearchingForUnconfiguredAccessories.Value, Native.Library, "stopSearchingForUnconfiguredAccessories"u8));
-        private static class Cache_ConfigureAccessoryWithConfigurationUIOnViewController { internal static nint Value; }
-        public void ConfigureAccessoryWithConfigurationUIOnViewController(ExternalAccessory.EAWiFiUnconfiguredAccessory arg_accessory, ExternalAccessory.UIViewController arg_viewController) =>
-            ((delegate* unmanaged<nint, nint, ExternalAccessory.EAWiFiUnconfiguredAccessory, ExternalAccessory.UIViewController, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConfigureAccessoryWithConfigurationUIOnViewController.Value, Native.Library, "configureAccessory:withConfigurationUIOnViewController:"u8), arg_accessory, arg_viewController);
         private static class Cache_Delegate { internal static nint Value; }
         public ExternalAccessory.EAWiFiUnconfiguredAccessoryBrowserDelegateProtocol Delegate() =>
             ((delegate* unmanaged<nint, nint, ExternalAccessory.EAWiFiUnconfiguredAccessoryBrowserDelegateProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8));
@@ -141,18 +128,6 @@ public static unsafe partial class ExternalAccessory
         public static implicit operator ObjCRuntime.ObjCObject(EAWiFiUnconfiguredAccessoryBrowserDelegateProtocol value) => new(value.Handle);
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "EAWiFiUnconfiguredAccessoryBrowserDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
-        private static class Cache_AccessoryBrowserDidUpdateState { internal static nint Value; }
-        public void AccessoryBrowserDidUpdateState(ExternalAccessory.EAWiFiUnconfiguredAccessoryBrowser arg_browser, ExternalAccessory.EAWiFiUnconfiguredAccessoryBrowserState arg_state) =>
-            ((delegate* unmanaged<nint, nint, ExternalAccessory.EAWiFiUnconfiguredAccessoryBrowser, ExternalAccessory.EAWiFiUnconfiguredAccessoryBrowserState, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessoryBrowserDidUpdateState.Value, Native.Library, "accessoryBrowser:didUpdateState:"u8), arg_browser, arg_state);
-        private static class Cache_AccessoryBrowserDidFindUnconfiguredAccessories { internal static nint Value; }
-        public void AccessoryBrowserDidFindUnconfiguredAccessories(ExternalAccessory.EAWiFiUnconfiguredAccessoryBrowser arg_browser, Foundation.NSSet arg_accessories) =>
-            ((delegate* unmanaged<nint, nint, ExternalAccessory.EAWiFiUnconfiguredAccessoryBrowser, Foundation.NSSet, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessoryBrowserDidFindUnconfiguredAccessories.Value, Native.Library, "accessoryBrowser:didFindUnconfiguredAccessories:"u8), arg_browser, arg_accessories);
-        private static class Cache_AccessoryBrowserDidRemoveUnconfiguredAccessories { internal static nint Value; }
-        public void AccessoryBrowserDidRemoveUnconfiguredAccessories(ExternalAccessory.EAWiFiUnconfiguredAccessoryBrowser arg_browser, Foundation.NSSet arg_accessories) =>
-            ((delegate* unmanaged<nint, nint, ExternalAccessory.EAWiFiUnconfiguredAccessoryBrowser, Foundation.NSSet, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessoryBrowserDidRemoveUnconfiguredAccessories.Value, Native.Library, "accessoryBrowser:didRemoveUnconfiguredAccessories:"u8), arg_browser, arg_accessories);
-        private static class Cache_AccessoryBrowserDidFinishConfiguringAccessoryWithStatus { internal static nint Value; }
-        public void AccessoryBrowserDidFinishConfiguringAccessoryWithStatus(ExternalAccessory.EAWiFiUnconfiguredAccessoryBrowser arg_browser, ExternalAccessory.EAWiFiUnconfiguredAccessory arg_accessory, ExternalAccessory.EAWiFiUnconfiguredAccessoryConfigurationStatus arg_status) =>
-            ((delegate* unmanaged<nint, nint, ExternalAccessory.EAWiFiUnconfiguredAccessoryBrowser, ExternalAccessory.EAWiFiUnconfiguredAccessory, ExternalAccessory.EAWiFiUnconfiguredAccessoryConfigurationStatus, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessoryBrowserDidFinishConfiguringAccessoryWithStatus.Value, Native.Library, "accessoryBrowser:didFinishConfiguringAccessory:withStatus:"u8), arg_browser, arg_accessory, arg_status);
     }
     public readonly partial struct EAWiFiUnconfiguredAccessory(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -221,6 +196,4 @@ public static unsafe partial class ExternalAccessory
     public static Foundation.NSString EAAccessoryDidDisconnectNotification => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_EAAccessoryDidDisconnectNotification.Value, Native.Library, "EAAccessoryDidDisconnectNotification");
     private static class Cache_EAAccessoryKey { internal static nint Value; }
     public static Foundation.NSString EAAccessoryKey => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_EAAccessoryKey.Value, Native.Library, "EAAccessoryKey");
-    private static class Cache_EAAccessorySelectedKey { internal static nint Value; }
-    public static Foundation.NSString EAAccessorySelectedKey => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_EAAccessorySelectedKey.Value, Native.Library, "EAAccessorySelectedKey");
 }

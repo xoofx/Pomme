@@ -28,7 +28,9 @@ internal sealed partial class GeneratorApp
             Map(g.ObjCProtocolRefs[0]) ?? "ObjCRuntime.ObjCObject",
         CppObjCGenericType g => Map(g.BaseType),
         CppPointerType { ElementType: CppClass { Name: "Protocol" } } => "ObjCRuntime.ObjCProtocol",
-        CppPointerType { ElementType: CppClass { IsObjCType: true } or CppObjCGenericType } p =>
+        // Clang 23 keeps aliases such as MPSImageBatch between '*' and NSArray<T>.
+        // Collapse exactly the object indirection, never a second pointer (e.g. NSError **).
+        CppPointerType p when p.ElementType.GetCanonicalType() is CppClass { IsObjCType: true } or CppObjCGenericType =>
             Map(p.ElementType) ?? "ObjCRuntime.ObjCObject",
         CppPointerType p => Pointer(p.ElementType),
         CppArrayType a => Pointer(a.ElementType),
@@ -84,7 +86,10 @@ internal sealed partial class GeneratorApp
         _writer.WriteLine($"public enum {name} : {type}");
         _writer.OpenBraceBlock();
         foreach (var item in e.Items)
+        {
+            Record(item, $"{_types[e]}.{item.Name}");
             _writer.WriteLine($"{CSharpHelper.EscapeName(item.Name)} = unchecked(({type}){item.Value}),");
+        }
         _writer.CloseBraceBlock();
     }
 }

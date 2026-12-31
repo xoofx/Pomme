@@ -19,9 +19,6 @@ public static unsafe partial class CryptoTokenKit
         private static class Cache_SequenceOfRecordsFromData { internal static nint Value; }
         public static Foundation.NSArray SequenceOfRecordsFromData(Foundation.NSData arg_data) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSData, Foundation.NSArray>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SequenceOfRecordsFromData.Value, Native.Library, "sequenceOfRecordsFromData:"u8), arg_data);
-        private static class Cache_Init { internal static nint Value; }
-        public TKTLVRecord Init() =>
-            ((delegate* unmanaged<nint, nint, TKTLVRecord>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_Tag { internal static nint Value; }
         public ulong Tag() =>
             ((delegate* unmanaged<nint, nint, ulong>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Tag.Value, Native.Library, "tag"u8));
@@ -130,9 +127,6 @@ public static unsafe partial class CryptoTokenKit
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "TKSmartCardSlotNFCSession"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public TKSmartCardSlotNFCSession Init() =>
-            ((delegate* unmanaged<nint, nint, TKSmartCardSlotNFCSession>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_UpdateWithMessageError { internal static nint Value; }
         public bool UpdateWithMessageError(Foundation.NSString arg_message, Foundation.NSError* arg_error) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UpdateWithMessageError.Value, Native.Library, "updateWithMessage:error:"u8), arg_message, arg_error);
@@ -156,12 +150,6 @@ public static unsafe partial class CryptoTokenKit
         private static class Cache_SlotNamed { internal static nint Value; }
         public CryptoTokenKit.TKSmartCardSlot SlotNamed(Foundation.NSString arg_name) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, CryptoTokenKit.TKSmartCardSlot>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SlotNamed.Value, Native.Library, "slotNamed:"u8), arg_name);
-        private static class Cache_CreateNFCSlotWithMessageCompletion { internal static nint Value; }
-        public void CreateNFCSlotWithMessageCompletion(Foundation.NSString arg_message, nint arg_completion) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CreateNFCSlotWithMessageCompletion.Value, Native.Library, "createNFCSlotWithMessage:completion:"u8), arg_message, arg_completion);
-        private static class Cache_IsNFCSupported { internal static nint Value; }
-        public bool IsNFCSupported() =>
-            ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsNFCSupported.Value, Native.Library, "isNFCSupported"u8));
         private static class Cache_DefaultManager { internal static nint Value; }
         public static CryptoTokenKit.TKSmartCardSlotManager DefaultManager() =>
             ((delegate* unmanaged<nint, nint, CryptoTokenKit.TKSmartCardSlotManager>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DefaultManager.Value, Native.Library, "defaultManager"u8));
@@ -356,24 +344,38 @@ public static unsafe partial class CryptoTokenKit
         public static implicit operator ObjCRuntime.ObjCObject(TKSmartCardUserInteractionDelegateProtocol value) => new(value.Handle);
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "TKSmartCardUserInteractionDelegate"u8);
         private static class Cache_CharacterEnteredInUserInteraction { internal static nint Value; }
+        public bool CanInvoke_CharacterEnteredInUserInteraction() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_CharacterEnteredInUserInteraction.Value, Native.Library, "characterEnteredInUserInteraction:"u8)));
         public void CharacterEnteredInUserInteraction(CryptoTokenKit.TKSmartCardUserInteraction arg_interaction) =>
             ((delegate* unmanaged<nint, nint, CryptoTokenKit.TKSmartCardUserInteraction, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CharacterEnteredInUserInteraction.Value, Native.Library, "characterEnteredInUserInteraction:"u8), arg_interaction);
         private static class Cache_CorrectionKeyPressedInUserInteraction { internal static nint Value; }
+        public bool CanInvoke_CorrectionKeyPressedInUserInteraction() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_CorrectionKeyPressedInUserInteraction.Value, Native.Library, "correctionKeyPressedInUserInteraction:"u8)));
         public void CorrectionKeyPressedInUserInteraction(CryptoTokenKit.TKSmartCardUserInteraction arg_interaction) =>
             ((delegate* unmanaged<nint, nint, CryptoTokenKit.TKSmartCardUserInteraction, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CorrectionKeyPressedInUserInteraction.Value, Native.Library, "correctionKeyPressedInUserInteraction:"u8), arg_interaction);
         private static class Cache_ValidationKeyPressedInUserInteraction { internal static nint Value; }
+        public bool CanInvoke_ValidationKeyPressedInUserInteraction() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ValidationKeyPressedInUserInteraction.Value, Native.Library, "validationKeyPressedInUserInteraction:"u8)));
         public void ValidationKeyPressedInUserInteraction(CryptoTokenKit.TKSmartCardUserInteraction arg_interaction) =>
             ((delegate* unmanaged<nint, nint, CryptoTokenKit.TKSmartCardUserInteraction, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ValidationKeyPressedInUserInteraction.Value, Native.Library, "validationKeyPressedInUserInteraction:"u8), arg_interaction);
         private static class Cache_InvalidCharacterEnteredInUserInteraction { internal static nint Value; }
+        public bool CanInvoke_InvalidCharacterEnteredInUserInteraction() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_InvalidCharacterEnteredInUserInteraction.Value, Native.Library, "invalidCharacterEnteredInUserInteraction:"u8)));
         public void InvalidCharacterEnteredInUserInteraction(CryptoTokenKit.TKSmartCardUserInteraction arg_interaction) =>
             ((delegate* unmanaged<nint, nint, CryptoTokenKit.TKSmartCardUserInteraction, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InvalidCharacterEnteredInUserInteraction.Value, Native.Library, "invalidCharacterEnteredInUserInteraction:"u8), arg_interaction);
         private static class Cache_OldPINRequestedInUserInteraction { internal static nint Value; }
+        public bool CanInvoke_OldPINRequestedInUserInteraction() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_OldPINRequestedInUserInteraction.Value, Native.Library, "oldPINRequestedInUserInteraction:"u8)));
         public void OldPINRequestedInUserInteraction(CryptoTokenKit.TKSmartCardUserInteraction arg_interaction) =>
             ((delegate* unmanaged<nint, nint, CryptoTokenKit.TKSmartCardUserInteraction, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_OldPINRequestedInUserInteraction.Value, Native.Library, "oldPINRequestedInUserInteraction:"u8), arg_interaction);
         private static class Cache_NewPINRequestedInUserInteraction { internal static nint Value; }
+        public bool CanInvoke_NewPINRequestedInUserInteraction() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_NewPINRequestedInUserInteraction.Value, Native.Library, "newPINRequestedInUserInteraction:"u8)));
         public void NewPINRequestedInUserInteraction(CryptoTokenKit.TKSmartCardUserInteraction arg_interaction) =>
             ((delegate* unmanaged<nint, nint, CryptoTokenKit.TKSmartCardUserInteraction, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NewPINRequestedInUserInteraction.Value, Native.Library, "newPINRequestedInUserInteraction:"u8), arg_interaction);
         private static class Cache_NewPINConfirmationRequestedInUserInteraction { internal static nint Value; }
+        public bool CanInvoke_NewPINConfirmationRequestedInUserInteraction() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_NewPINConfirmationRequestedInUserInteraction.Value, Native.Library, "newPINConfirmationRequestedInUserInteraction:"u8)));
         public void NewPINConfirmationRequestedInUserInteraction(CryptoTokenKit.TKSmartCardUserInteraction arg_interaction) =>
             ((delegate* unmanaged<nint, nint, CryptoTokenKit.TKSmartCardUserInteraction, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NewPINConfirmationRequestedInUserInteraction.Value, Native.Library, "newPINConfirmationRequestedInUserInteraction:"u8), arg_interaction);
     }
@@ -460,9 +462,6 @@ public static unsafe partial class CryptoTokenKit
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "TKTokenKeyAlgorithm"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public TKTokenKeyAlgorithm Init() =>
-            ((delegate* unmanaged<nint, nint, TKTokenKeyAlgorithm>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_IsAlgorithm { internal static nint Value; }
         public bool IsAlgorithm(void* arg_algorithm) =>
             ((delegate* unmanaged<nint, nint, void*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsAlgorithm.Value, Native.Library, "isAlgorithm:"u8), arg_algorithm);
@@ -494,9 +493,6 @@ public static unsafe partial class CryptoTokenKit
         private static class Cache_InitWithToken { internal static nint Value; }
         public TKTokenSession InitWithToken(CryptoTokenKit.TKToken arg_token) =>
             ((delegate* unmanaged<nint, nint, CryptoTokenKit.TKToken, TKTokenSession>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithToken.Value, Native.Library, "initWithToken:"u8), arg_token);
-        private static class Cache_Init { internal static nint Value; }
-        public TKTokenSession Init() =>
-            ((delegate* unmanaged<nint, nint, TKTokenSession>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_Token { internal static nint Value; }
         public CryptoTokenKit.TKToken Token() =>
             ((delegate* unmanaged<nint, nint, CryptoTokenKit.TKToken>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Token.Value, Native.Library, "token"u8));
@@ -517,9 +513,6 @@ public static unsafe partial class CryptoTokenKit
         private static class Cache_InitWithTokenDriverInstanceID { internal static nint Value; }
         public TKToken InitWithTokenDriverInstanceID(CryptoTokenKit.TKTokenDriver arg_tokenDriver, Foundation.NSString arg_instanceID) =>
             ((delegate* unmanaged<nint, nint, CryptoTokenKit.TKTokenDriver, Foundation.NSString, TKToken>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithTokenDriverInstanceID.Value, Native.Library, "initWithTokenDriver:instanceID:"u8), arg_tokenDriver, arg_instanceID);
-        private static class Cache_Init { internal static nint Value; }
-        public TKToken Init() =>
-            ((delegate* unmanaged<nint, nint, TKToken>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_TokenDriver { internal static nint Value; }
         public CryptoTokenKit.TKTokenDriver TokenDriver() =>
             ((delegate* unmanaged<nint, nint, CryptoTokenKit.TKTokenDriver>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TokenDriver.Value, Native.Library, "tokenDriver"u8));
@@ -557,9 +550,13 @@ public static unsafe partial class CryptoTokenKit
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "TKTokenDriverDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_TokenDriverTokenForConfigurationError { internal static nint Value; }
+        public bool CanInvoke_TokenDriverTokenForConfigurationError() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_TokenDriverTokenForConfigurationError.Value, Native.Library, "tokenDriver:tokenForConfiguration:error:"u8)));
         public CryptoTokenKit.TKToken TokenDriverTokenForConfigurationError(CryptoTokenKit.TKTokenDriver arg_driver, CryptoTokenKit.TKTokenConfiguration arg_configuration, Foundation.NSError* arg_error) =>
             ((delegate* unmanaged<nint, nint, CryptoTokenKit.TKTokenDriver, CryptoTokenKit.TKTokenConfiguration, Foundation.NSError*, CryptoTokenKit.TKToken>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TokenDriverTokenForConfigurationError.Value, Native.Library, "tokenDriver:tokenForConfiguration:error:"u8), arg_driver, arg_configuration, arg_error);
         private static class Cache_TokenDriverTerminateToken { internal static nint Value; }
+        public bool CanInvoke_TokenDriverTerminateToken() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_TokenDriverTerminateToken.Value, Native.Library, "tokenDriver:terminateToken:"u8)));
         public void TokenDriverTerminateToken(CryptoTokenKit.TKTokenDriver arg_driver, CryptoTokenKit.TKToken arg_token) =>
             ((delegate* unmanaged<nint, nint, CryptoTokenKit.TKTokenDriver, CryptoTokenKit.TKToken, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TokenDriverTerminateToken.Value, Native.Library, "tokenDriver:terminateToken:"u8), arg_driver, arg_token);
     }
@@ -573,6 +570,8 @@ public static unsafe partial class CryptoTokenKit
         public CryptoTokenKit.TKTokenSession TokenCreateSessionWithError(CryptoTokenKit.TKToken arg_token, Foundation.NSError* arg_error) =>
             ((delegate* unmanaged<nint, nint, CryptoTokenKit.TKToken, Foundation.NSError*, CryptoTokenKit.TKTokenSession>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TokenCreateSessionWithError.Value, Native.Library, "token:createSessionWithError:"u8), arg_token, arg_error);
         private static class Cache_TokenTerminateSession { internal static nint Value; }
+        public bool CanInvoke_TokenTerminateSession() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_TokenTerminateSession.Value, Native.Library, "token:terminateSession:"u8)));
         public void TokenTerminateSession(CryptoTokenKit.TKToken arg_token, CryptoTokenKit.TKTokenSession arg_session) =>
             ((delegate* unmanaged<nint, nint, CryptoTokenKit.TKToken, CryptoTokenKit.TKTokenSession, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TokenTerminateSession.Value, Native.Library, "token:terminateSession:"u8), arg_token, arg_session);
     }
@@ -589,12 +588,6 @@ public static unsafe partial class CryptoTokenKit
         private static class Cache_CertificateForObjectIDError { internal static nint Value; }
         public CryptoTokenKit.TKTokenKeychainCertificate CertificateForObjectIDError(ObjCRuntime.ObjCObject arg_objectID, Foundation.NSError* arg_error) =>
             ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, Foundation.NSError*, CryptoTokenKit.TKTokenKeychainCertificate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CertificateForObjectIDError.Value, Native.Library, "certificateForObjectID:error:"u8), arg_objectID, arg_error);
-        private static class Cache_Init { internal static nint Value; }
-        public TKTokenConfiguration Init() =>
-            ((delegate* unmanaged<nint, nint, TKTokenConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static TKTokenConfiguration New() =>
-            ((delegate* unmanaged<nint, nint, TKTokenConfiguration>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_InstanceID { internal static nint Value; }
         public Foundation.NSString InstanceID() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InstanceID.Value, Native.Library, "instanceID"u8));
@@ -621,9 +614,6 @@ public static unsafe partial class CryptoTokenKit
         private static class Cache_InitWithObjectID { internal static nint Value; }
         public TKTokenKeychainItem InitWithObjectID(ObjCRuntime.ObjCObject arg_objectID) =>
             ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, TKTokenKeychainItem>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithObjectID.Value, Native.Library, "initWithObjectID:"u8), arg_objectID);
-        private static class Cache_Init { internal static nint Value; }
-        public TKTokenKeychainItem Init() =>
-            ((delegate* unmanaged<nint, nint, TKTokenKeychainItem>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_ObjectID { internal static nint Value; }
         public ObjCRuntime.ObjCObject ObjectID() =>
             ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ObjectID.Value, Native.Library, "objectID"u8));
@@ -650,9 +640,6 @@ public static unsafe partial class CryptoTokenKit
         private static class Cache_InitWithCertificateObjectID { internal static nint Value; }
         public TKTokenKeychainKey InitWithCertificateObjectID(void* arg_certificateRef, ObjCRuntime.ObjCObject arg_objectID) =>
             ((delegate* unmanaged<nint, nint, void*, ObjCRuntime.ObjCObject, TKTokenKeychainKey>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCertificateObjectID.Value, Native.Library, "initWithCertificate:objectID:"u8), arg_certificateRef, arg_objectID);
-        private static class Cache_InitWithObjectID { internal static nint Value; }
-        public TKTokenKeychainKey InitWithObjectID(ObjCRuntime.ObjCObject arg_objectID) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, TKTokenKeychainKey>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithObjectID.Value, Native.Library, "initWithObjectID:"u8), arg_objectID);
         private static class Cache_KeyType { internal static nint Value; }
         public Foundation.NSString KeyType() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_KeyType.Value, Native.Library, "keyType"u8));
@@ -718,9 +705,6 @@ public static unsafe partial class CryptoTokenKit
         private static class Cache_InitWithCertificateObjectID { internal static nint Value; }
         public TKTokenKeychainCertificate InitWithCertificateObjectID(void* arg_certificateRef, ObjCRuntime.ObjCObject arg_objectID) =>
             ((delegate* unmanaged<nint, nint, void*, ObjCRuntime.ObjCObject, TKTokenKeychainCertificate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCertificateObjectID.Value, Native.Library, "initWithCertificate:objectID:"u8), arg_certificateRef, arg_objectID);
-        private static class Cache_InitWithObjectID { internal static nint Value; }
-        public TKTokenKeychainCertificate InitWithObjectID(ObjCRuntime.ObjCObject arg_objectID) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, TKTokenKeychainCertificate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithObjectID.Value, Native.Library, "initWithObjectID:"u8), arg_objectID);
         private static class Cache_Data { internal static nint Value; }
         public Foundation.NSData Data() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Data.Value, Native.Library, "data"u8));
@@ -741,9 +725,6 @@ public static unsafe partial class CryptoTokenKit
         private static class Cache_CertificateForObjectIDError { internal static nint Value; }
         public CryptoTokenKit.TKTokenKeychainCertificate CertificateForObjectIDError(ObjCRuntime.ObjCObject arg_objectID, Foundation.NSError* arg_error) =>
             ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, Foundation.NSError*, CryptoTokenKit.TKTokenKeychainCertificate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CertificateForObjectIDError.Value, Native.Library, "certificateForObjectID:error:"u8), arg_objectID, arg_error);
-        private static class Cache_Init { internal static nint Value; }
-        public TKTokenKeychainContents Init() =>
-            ((delegate* unmanaged<nint, nint, TKTokenKeychainContents>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_Items { internal static nint Value; }
         public Foundation.NSArray Items() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Items.Value, Native.Library, "items"u8));
@@ -755,18 +736,28 @@ public static unsafe partial class CryptoTokenKit
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "TKTokenSessionDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_TokenSessionBeginAuthForOperationConstraintError { internal static nint Value; }
+        public bool CanInvoke_TokenSessionBeginAuthForOperationConstraintError() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_TokenSessionBeginAuthForOperationConstraintError.Value, Native.Library, "tokenSession:beginAuthForOperation:constraint:error:"u8)));
         public CryptoTokenKit.TKTokenAuthOperation TokenSessionBeginAuthForOperationConstraintError(CryptoTokenKit.TKTokenSession arg_session, CryptoTokenKit.TKTokenOperation arg_operation, ObjCRuntime.ObjCObject arg_constraint, Foundation.NSError* arg_error) =>
             ((delegate* unmanaged<nint, nint, CryptoTokenKit.TKTokenSession, CryptoTokenKit.TKTokenOperation, ObjCRuntime.ObjCObject, Foundation.NSError*, CryptoTokenKit.TKTokenAuthOperation>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TokenSessionBeginAuthForOperationConstraintError.Value, Native.Library, "tokenSession:beginAuthForOperation:constraint:error:"u8), arg_session, arg_operation, arg_constraint, arg_error);
         private static class Cache_TokenSessionSupportsOperationUsingKeyAlgorithm { internal static nint Value; }
+        public bool CanInvoke_TokenSessionSupportsOperationUsingKeyAlgorithm() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_TokenSessionSupportsOperationUsingKeyAlgorithm.Value, Native.Library, "tokenSession:supportsOperation:usingKey:algorithm:"u8)));
         public bool TokenSessionSupportsOperationUsingKeyAlgorithm(CryptoTokenKit.TKTokenSession arg_session, CryptoTokenKit.TKTokenOperation arg_operation, ObjCRuntime.ObjCObject arg_keyObjectID, CryptoTokenKit.TKTokenKeyAlgorithm arg_algorithm) =>
             ((delegate* unmanaged<nint, nint, CryptoTokenKit.TKTokenSession, CryptoTokenKit.TKTokenOperation, ObjCRuntime.ObjCObject, CryptoTokenKit.TKTokenKeyAlgorithm, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TokenSessionSupportsOperationUsingKeyAlgorithm.Value, Native.Library, "tokenSession:supportsOperation:usingKey:algorithm:"u8), arg_session, arg_operation, arg_keyObjectID, arg_algorithm);
         private static class Cache_TokenSessionSignDataUsingKeyAlgorithmError { internal static nint Value; }
+        public bool CanInvoke_TokenSessionSignDataUsingKeyAlgorithmError() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_TokenSessionSignDataUsingKeyAlgorithmError.Value, Native.Library, "tokenSession:signData:usingKey:algorithm:error:"u8)));
         public Foundation.NSData TokenSessionSignDataUsingKeyAlgorithmError(CryptoTokenKit.TKTokenSession arg_session, Foundation.NSData arg_dataToSign, ObjCRuntime.ObjCObject arg_keyObjectID, CryptoTokenKit.TKTokenKeyAlgorithm arg_algorithm, Foundation.NSError* arg_error) =>
             ((delegate* unmanaged<nint, nint, CryptoTokenKit.TKTokenSession, Foundation.NSData, ObjCRuntime.ObjCObject, CryptoTokenKit.TKTokenKeyAlgorithm, Foundation.NSError*, Foundation.NSData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TokenSessionSignDataUsingKeyAlgorithmError.Value, Native.Library, "tokenSession:signData:usingKey:algorithm:error:"u8), arg_session, arg_dataToSign, arg_keyObjectID, arg_algorithm, arg_error);
         private static class Cache_TokenSessionDecryptDataUsingKeyAlgorithmError { internal static nint Value; }
+        public bool CanInvoke_TokenSessionDecryptDataUsingKeyAlgorithmError() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_TokenSessionDecryptDataUsingKeyAlgorithmError.Value, Native.Library, "tokenSession:decryptData:usingKey:algorithm:error:"u8)));
         public Foundation.NSData TokenSessionDecryptDataUsingKeyAlgorithmError(CryptoTokenKit.TKTokenSession arg_session, Foundation.NSData arg_ciphertext, ObjCRuntime.ObjCObject arg_keyObjectID, CryptoTokenKit.TKTokenKeyAlgorithm arg_algorithm, Foundation.NSError* arg_error) =>
             ((delegate* unmanaged<nint, nint, CryptoTokenKit.TKTokenSession, Foundation.NSData, ObjCRuntime.ObjCObject, CryptoTokenKit.TKTokenKeyAlgorithm, Foundation.NSError*, Foundation.NSData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TokenSessionDecryptDataUsingKeyAlgorithmError.Value, Native.Library, "tokenSession:decryptData:usingKey:algorithm:error:"u8), arg_session, arg_ciphertext, arg_keyObjectID, arg_algorithm, arg_error);
         private static class Cache_TokenSessionPerformKeyExchangeWithPublicKeyUsingKeyAlgorithmParametersError { internal static nint Value; }
+        public bool CanInvoke_TokenSessionPerformKeyExchangeWithPublicKeyUsingKeyAlgorithmParametersError() =>
+            new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_TokenSessionPerformKeyExchangeWithPublicKeyUsingKeyAlgorithmParametersError.Value, Native.Library, "tokenSession:performKeyExchangeWithPublicKey:usingKey:algorithm:parameters:error:"u8)));
         public Foundation.NSData TokenSessionPerformKeyExchangeWithPublicKeyUsingKeyAlgorithmParametersError(CryptoTokenKit.TKTokenSession arg_session, Foundation.NSData arg_otherPartyPublicKeyData, ObjCRuntime.ObjCObject arg_objectID, CryptoTokenKit.TKTokenKeyAlgorithm arg_algorithm, CryptoTokenKit.TKTokenKeyExchangeParameters arg_parameters, Foundation.NSError* arg_error) =>
             ((delegate* unmanaged<nint, nint, CryptoTokenKit.TKTokenSession, Foundation.NSData, ObjCRuntime.ObjCObject, CryptoTokenKit.TKTokenKeyAlgorithm, CryptoTokenKit.TKTokenKeyExchangeParameters, Foundation.NSError*, Foundation.NSData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TokenSessionPerformKeyExchangeWithPublicKeyUsingKeyAlgorithmParametersError.Value, Native.Library, "tokenSession:performKeyExchangeWithPublicKey:usingKey:algorithm:parameters:error:"u8), arg_session, arg_otherPartyPublicKeyData, arg_objectID, arg_algorithm, arg_parameters, arg_error);
     }
@@ -809,12 +800,6 @@ public static unsafe partial class CryptoTokenKit
         private static class Cache_RemoveTokenConfigurationForTokenInstanceID { internal static nint Value; }
         public void RemoveTokenConfigurationForTokenInstanceID(Foundation.NSString arg_instanceID) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RemoveTokenConfigurationForTokenInstanceID.Value, Native.Library, "removeTokenConfigurationForTokenInstanceID:"u8), arg_instanceID);
-        private static class Cache_Init { internal static nint Value; }
-        public TKTokenDriverConfiguration Init() =>
-            ((delegate* unmanaged<nint, nint, TKTokenDriverConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static TKTokenDriverConfiguration New() =>
-            ((delegate* unmanaged<nint, nint, TKTokenDriverConfiguration>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_DriverConfigurations { internal static nint Value; }
         public static Foundation.NSDictionary DriverConfigurations() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DriverConfigurations.Value, Native.Library, "driverConfigurations"u8));
@@ -887,9 +872,6 @@ public static unsafe partial class CryptoTokenKit
         private static class Cache_InitWithSmartCardAIDInstanceIDTokenDriver { internal static nint Value; }
         public TKSmartCardToken InitWithSmartCardAIDInstanceIDTokenDriver(CryptoTokenKit.TKSmartCard arg_smartCard, Foundation.NSData arg_AID, Foundation.NSString arg_instanceID, CryptoTokenKit.TKSmartCardTokenDriver arg_tokenDriver) =>
             ((delegate* unmanaged<nint, nint, CryptoTokenKit.TKSmartCard, Foundation.NSData, Foundation.NSString, CryptoTokenKit.TKSmartCardTokenDriver, TKSmartCardToken>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithSmartCardAIDInstanceIDTokenDriver.Value, Native.Library, "initWithSmartCard:AID:instanceID:tokenDriver:"u8), arg_smartCard, arg_AID, arg_instanceID, arg_tokenDriver);
-        private static class Cache_InitWithTokenDriverInstanceID { internal static nint Value; }
-        public TKSmartCardToken InitWithTokenDriverInstanceID(CryptoTokenKit.TKTokenDriver arg_tokenDriver, Foundation.NSString arg_instanceID) =>
-            ((delegate* unmanaged<nint, nint, CryptoTokenKit.TKTokenDriver, Foundation.NSString, TKSmartCardToken>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithTokenDriverInstanceID.Value, Native.Library, "initWithTokenDriver:instanceID:"u8), arg_tokenDriver, arg_instanceID);
         private static class Cache_AID { internal static nint Value; }
         public Foundation.NSData AID() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AID.Value, Native.Library, "AID"u8));
@@ -919,12 +901,6 @@ public static unsafe partial class CryptoTokenKit
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "TKTokenWatcherTokenInfo"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public TKTokenWatcherTokenInfo Init() =>
-            ((delegate* unmanaged<nint, nint, TKTokenWatcherTokenInfo>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static TKTokenWatcherTokenInfo New() =>
-            ((delegate* unmanaged<nint, nint, TKTokenWatcherTokenInfo>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_TokenID { internal static nint Value; }
         public Foundation.NSString TokenID() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TokenID.Value, Native.Library, "tokenID"u8));
@@ -968,9 +944,6 @@ public static unsafe partial class CryptoTokenKit
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "TKSmartCardTokenRegistrationManager"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public TKSmartCardTokenRegistrationManager Init() =>
-            ((delegate* unmanaged<nint, nint, TKSmartCardTokenRegistrationManager>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_RegisterSmartCardWithTokenIDPromptMessageError { internal static nint Value; }
         public bool RegisterSmartCardWithTokenIDPromptMessageError(Foundation.NSString arg_tokenID, Foundation.NSString arg_promptMessage, Foundation.NSError* arg_error) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSString, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RegisterSmartCardWithTokenIDPromptMessageError.Value, Native.Library, "registerSmartCardWithTokenID:promptMessage:error:"u8), arg_tokenID, arg_promptMessage, arg_error);

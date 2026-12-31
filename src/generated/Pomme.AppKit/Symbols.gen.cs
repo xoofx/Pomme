@@ -15,12 +15,6 @@ public static unsafe partial class Symbols
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static NSSymbolEffectOptionsRepeatBehavior New() =>
-            ((delegate* unmanaged<nint, nint, NSSymbolEffectOptionsRepeatBehavior>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public NSSymbolEffectOptionsRepeatBehavior Init() =>
-            ((delegate* unmanaged<nint, nint, NSSymbolEffectOptionsRepeatBehavior>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_BehaviorPeriodic { internal static nint Value; }
         public static NSSymbolEffectOptionsRepeatBehavior BehaviorPeriodic() =>
             ((delegate* unmanaged<nint, nint, NSSymbolEffectOptionsRepeatBehavior>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_BehaviorPeriodic.Value, Native.Library, "behaviorPeriodic"u8));
@@ -46,12 +40,6 @@ public static unsafe partial class Symbols
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static NSSymbolEffectOptions New() =>
-            ((delegate* unmanaged<nint, nint, NSSymbolEffectOptions>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public NSSymbolEffectOptions Init() =>
-            ((delegate* unmanaged<nint, nint, NSSymbolEffectOptions>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_Options { internal static nint Value; }
         public static NSSymbolEffectOptions Options() =>
             ((delegate* unmanaged<nint, nint, NSSymbolEffectOptions>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Options.Value, Native.Library, "options"u8));
@@ -95,12 +83,6 @@ public static unsafe partial class Symbols
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static NSSymbolEffect New() =>
-            ((delegate* unmanaged<nint, nint, NSSymbolEffect>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public NSSymbolEffect Init() =>
-            ((delegate* unmanaged<nint, nint, NSSymbolEffect>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
     }
     public readonly partial struct NSSymbolPulseEffect(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -385,12 +367,6 @@ public static unsafe partial class Symbols
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_New { internal static nint Value; }
-        public static NSSymbolContentTransition New() =>
-            ((delegate* unmanaged<nint, nint, NSSymbolContentTransition>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
-        private static class Cache_Init { internal static nint Value; }
-        public NSSymbolContentTransition Init() =>
-            ((delegate* unmanaged<nint, nint, NSSymbolContentTransition>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
     }
     public readonly partial struct NSSymbolMagicReplaceContentTransition(nint handle) : ObjCRuntime.IObjCObject
     {

@@ -15,12 +15,6 @@ public static unsafe partial class CoreMediaIO
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public CMIOExtensionPropertyAttributes Init() =>
-            ((delegate* unmanaged<nint, nint, CMIOExtensionPropertyAttributes>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static CMIOExtensionPropertyAttributes New() =>
-            ((delegate* unmanaged<nint, nint, CMIOExtensionPropertyAttributes>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_PropertyAttributesWithMinValueMaxValueValidValuesReadOnly { internal static nint Value; }
         public static CMIOExtensionPropertyAttributes PropertyAttributesWithMinValueMaxValueValidValuesReadOnly(ObjCRuntime.ObjCObject arg_minValue, ObjCRuntime.ObjCObject arg_maxValue, Foundation.NSArray arg_validValues, bool arg_readOnly) =>
             ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, ObjCRuntime.ObjCObject, Foundation.NSArray, bool, CMIOExtensionPropertyAttributes>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PropertyAttributesWithMinValueMaxValueValidValuesReadOnly.Value, Native.Library, "propertyAttributesWithMinValue:maxValue:validValues:readOnly:"u8), arg_minValue, arg_maxValue, arg_validValues, arg_readOnly);
@@ -52,12 +46,6 @@ public static unsafe partial class CoreMediaIO
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public CMIOExtensionPropertyState Init() =>
-            ((delegate* unmanaged<nint, nint, CMIOExtensionPropertyState>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static CMIOExtensionPropertyState New() =>
-            ((delegate* unmanaged<nint, nint, CMIOExtensionPropertyState>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_PropertyStateWithValue { internal static nint Value; }
         public static CMIOExtensionPropertyState PropertyStateWithValue(ObjCRuntime.ObjCObject arg_value) =>
             ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, CMIOExtensionPropertyState>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PropertyStateWithValue.Value, Native.Library, "propertyStateWithValue:"u8), arg_value);
@@ -86,12 +74,6 @@ public static unsafe partial class CoreMediaIO
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public CMIOExtensionStreamCustomClockConfiguration Init() =>
-            ((delegate* unmanaged<nint, nint, CMIOExtensionStreamCustomClockConfiguration>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static CMIOExtensionStreamCustomClockConfiguration New() =>
-            ((delegate* unmanaged<nint, nint, CMIOExtensionStreamCustomClockConfiguration>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_CustomClockConfigurationWithClockNameSourceIdentifierGetTimeCallMinimumIntervalNumberOfEventsForRateSmoothingNumberOfAveragesForRateSmoothing { internal static nint Value; }
         public static CMIOExtensionStreamCustomClockConfiguration CustomClockConfigurationWithClockNameSourceIdentifierGetTimeCallMinimumIntervalNumberOfEventsForRateSmoothingNumberOfAveragesForRateSmoothing(Foundation.NSString arg_clockName, Foundation.NSUUID arg_sourceIdentifier, CoreMedia.CMTime arg_getTimeCallMinimumInterval, uint arg_numberOfEventsForRateSmoothing, uint arg_numberOfAveragesForRateSmoothing) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSUUID, CoreMedia.CMTime, uint, uint, CMIOExtensionStreamCustomClockConfiguration>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CustomClockConfigurationWithClockNameSourceIdentifierGetTimeCallMinimumIntervalNumberOfEventsForRateSmoothingNumberOfAveragesForRateSmoothing.Value, Native.Library, "customClockConfigurationWithClockName:sourceIdentifier:getTimeCallMinimumInterval:numberOfEventsForRateSmoothing:numberOfAveragesForRateSmoothing:"u8), arg_clockName, arg_sourceIdentifier, arg_getTimeCallMinimumInterval, arg_numberOfEventsForRateSmoothing, arg_numberOfAveragesForRateSmoothing);
@@ -123,12 +105,6 @@ public static unsafe partial class CoreMediaIO
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public CMIOExtensionStreamFormat Init() =>
-            ((delegate* unmanaged<nint, nint, CMIOExtensionStreamFormat>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static CMIOExtensionStreamFormat New() =>
-            ((delegate* unmanaged<nint, nint, CMIOExtensionStreamFormat>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_StreamFormatWithFormatDescriptionMaxFrameDurationMinFrameDurationValidFrameDurations { internal static nint Value; }
         public static CMIOExtensionStreamFormat StreamFormatWithFormatDescriptionMaxFrameDurationMinFrameDurationValidFrameDurations(void* arg_formatDescription, CoreMedia.CMTime arg_maxFrameDuration, CoreMedia.CMTime arg_minFrameDuration, Foundation.NSArray arg_validFrameDurations) =>
             ((delegate* unmanaged<nint, nint, void*, CoreMedia.CMTime, CoreMedia.CMTime, Foundation.NSArray, CMIOExtensionStreamFormat>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_StreamFormatWithFormatDescriptionMaxFrameDurationMinFrameDurationValidFrameDurations.Value, Native.Library, "streamFormatWithFormatDescription:maxFrameDuration:minFrameDuration:validFrameDurations:"u8), arg_formatDescription, arg_maxFrameDuration, arg_minFrameDuration, arg_validFrameDurations);
@@ -157,12 +133,6 @@ public static unsafe partial class CoreMediaIO
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public CMIOExtensionScheduledOutput Init() =>
-            ((delegate* unmanaged<nint, nint, CMIOExtensionScheduledOutput>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static CMIOExtensionScheduledOutput New() =>
-            ((delegate* unmanaged<nint, nint, CMIOExtensionScheduledOutput>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_ScheduledOutputWithSequenceNumberHostTimeInNanoseconds { internal static nint Value; }
         public static CMIOExtensionScheduledOutput ScheduledOutputWithSequenceNumberHostTimeInNanoseconds(ulong arg_sequenceNumber, ulong arg_hostTimeInNanoseconds) =>
             ((delegate* unmanaged<nint, nint, ulong, ulong, CMIOExtensionScheduledOutput>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ScheduledOutputWithSequenceNumberHostTimeInNanoseconds.Value, Native.Library, "scheduledOutputWithSequenceNumber:hostTimeInNanoseconds:"u8), arg_sequenceNumber, arg_hostTimeInNanoseconds);
@@ -184,12 +154,6 @@ public static unsafe partial class CoreMediaIO
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CMIOExtensionClient"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public CMIOExtensionClient Init() =>
-            ((delegate* unmanaged<nint, nint, CMIOExtensionClient>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static CMIOExtensionClient New() =>
-            ((delegate* unmanaged<nint, nint, CMIOExtensionClient>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_ClientID { internal static nint Value; }
         public Foundation.NSUUID ClientID() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSUUID>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ClientID.Value, Native.Library, "clientID"u8));
@@ -207,12 +171,6 @@ public static unsafe partial class CoreMediaIO
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CMIOExtensionProviderProperties"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public CMIOExtensionProviderProperties Init() =>
-            ((delegate* unmanaged<nint, nint, CMIOExtensionProviderProperties>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static CMIOExtensionProviderProperties New() =>
-            ((delegate* unmanaged<nint, nint, CMIOExtensionProviderProperties>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_ProviderPropertiesWithDictionary { internal static nint Value; }
         public static CMIOExtensionProviderProperties ProviderPropertiesWithDictionary(Foundation.NSDictionary arg_propertiesDictionary) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSDictionary, CMIOExtensionProviderProperties>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ProviderPropertiesWithDictionary.Value, Native.Library, "providerPropertiesWithDictionary:"u8), arg_propertiesDictionary);
@@ -276,12 +234,6 @@ public static unsafe partial class CoreMediaIO
         private static class Cache_StopServiceWithProvider { internal static nint Value; }
         public static void StopServiceWithProvider(CoreMediaIO.CMIOExtensionProvider arg_provider) =>
             ((delegate* unmanaged<nint, nint, CoreMediaIO.CMIOExtensionProvider, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_StopServiceWithProvider.Value, Native.Library, "stopServiceWithProvider:"u8), arg_provider);
-        private static class Cache_Init { internal static nint Value; }
-        public CMIOExtensionProvider Init() =>
-            ((delegate* unmanaged<nint, nint, CMIOExtensionProvider>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static CMIOExtensionProvider New() =>
-            ((delegate* unmanaged<nint, nint, CMIOExtensionProvider>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_ProviderWithSourceClientQueue { internal static nint Value; }
         public static CMIOExtensionProvider ProviderWithSourceClientQueue(CoreMediaIO.CMIOExtensionProviderSourceProtocol arg_source, ObjCRuntime.NSObject arg_clientQueue) =>
             ((delegate* unmanaged<nint, nint, CoreMediaIO.CMIOExtensionProviderSourceProtocol, ObjCRuntime.NSObject, CMIOExtensionProvider>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ProviderWithSourceClientQueue.Value, Native.Library, "providerWithSource:clientQueue:"u8), arg_source, arg_clientQueue);
@@ -320,24 +272,12 @@ public static unsafe partial class CoreMediaIO
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CMIOExtensionDevice"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public CMIOExtensionDevice Init() =>
-            ((delegate* unmanaged<nint, nint, CMIOExtensionDevice>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static CMIOExtensionDevice New() =>
-            ((delegate* unmanaged<nint, nint, CMIOExtensionDevice>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_DeviceWithLocalizedNameDeviceIDLegacyDeviceIDSource { internal static nint Value; }
         public static CMIOExtensionDevice DeviceWithLocalizedNameDeviceIDLegacyDeviceIDSource(Foundation.NSString arg_localizedName, Foundation.NSUUID arg_deviceID, Foundation.NSString arg_legacyDeviceID, CoreMediaIO.CMIOExtensionDeviceSourceProtocol arg_source) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSUUID, Foundation.NSString, CoreMediaIO.CMIOExtensionDeviceSourceProtocol, CMIOExtensionDevice>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DeviceWithLocalizedNameDeviceIDLegacyDeviceIDSource.Value, Native.Library, "deviceWithLocalizedName:deviceID:legacyDeviceID:source:"u8), arg_localizedName, arg_deviceID, arg_legacyDeviceID, arg_source);
         private static class Cache_InitWithLocalizedNameDeviceIDLegacyDeviceIDSource { internal static nint Value; }
         public CMIOExtensionDevice InitWithLocalizedNameDeviceIDLegacyDeviceIDSource(Foundation.NSString arg_localizedName, Foundation.NSUUID arg_deviceID, Foundation.NSString arg_legacyDeviceID, CoreMediaIO.CMIOExtensionDeviceSourceProtocol arg_source) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSUUID, Foundation.NSString, CoreMediaIO.CMIOExtensionDeviceSourceProtocol, CMIOExtensionDevice>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithLocalizedNameDeviceIDLegacyDeviceIDSource.Value, Native.Library, "initWithLocalizedName:deviceID:legacyDeviceID:source:"u8), arg_localizedName, arg_deviceID, arg_legacyDeviceID, arg_source);
-        private static class Cache_DeviceWithLocalizedNameDeviceIDSource { internal static nint Value; }
-        public static CMIOExtensionDevice DeviceWithLocalizedNameDeviceIDSource(Foundation.NSString arg_localizedName, Foundation.NSUUID arg_deviceID, CoreMediaIO.CMIOExtensionDeviceSourceProtocol arg_source) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSUUID, CoreMediaIO.CMIOExtensionDeviceSourceProtocol, CMIOExtensionDevice>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DeviceWithLocalizedNameDeviceIDSource.Value, Native.Library, "deviceWithLocalizedName:deviceID:source:"u8), arg_localizedName, arg_deviceID, arg_source);
-        private static class Cache_InitWithLocalizedNameDeviceIDSource { internal static nint Value; }
-        public CMIOExtensionDevice InitWithLocalizedNameDeviceIDSource(Foundation.NSString arg_localizedName, Foundation.NSUUID arg_deviceID, CoreMediaIO.CMIOExtensionDeviceSourceProtocol arg_source) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSUUID, CoreMediaIO.CMIOExtensionDeviceSourceProtocol, CMIOExtensionDevice>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithLocalizedNameDeviceIDSource.Value, Native.Library, "initWithLocalizedName:deviceID:source:"u8), arg_localizedName, arg_deviceID, arg_source);
         private static class Cache_AddStreamError { internal static nint Value; }
         public bool AddStreamError(CoreMediaIO.CMIOExtensionStream arg_stream, Foundation.NSError* arg_outError) =>
             ((delegate* unmanaged<nint, nint, CoreMediaIO.CMIOExtensionStream, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AddStreamError.Value, Native.Library, "addStream:error:"u8), arg_stream, arg_outError);
@@ -386,12 +326,6 @@ public static unsafe partial class CoreMediaIO
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CMIOExtensionDeviceProperties"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public CMIOExtensionDeviceProperties Init() =>
-            ((delegate* unmanaged<nint, nint, CMIOExtensionDeviceProperties>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static CMIOExtensionDeviceProperties New() =>
-            ((delegate* unmanaged<nint, nint, CMIOExtensionDeviceProperties>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_DevicePropertiesWithDictionary { internal static nint Value; }
         public static CMIOExtensionDeviceProperties DevicePropertiesWithDictionary(Foundation.NSDictionary arg_propertiesDictionary) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSDictionary, CMIOExtensionDeviceProperties>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DevicePropertiesWithDictionary.Value, Native.Library, "devicePropertiesWithDictionary:"u8), arg_propertiesDictionary);
@@ -439,12 +373,6 @@ public static unsafe partial class CoreMediaIO
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CMIOExtensionStream"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public CMIOExtensionStream Init() =>
-            ((delegate* unmanaged<nint, nint, CMIOExtensionStream>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static CMIOExtensionStream New() =>
-            ((delegate* unmanaged<nint, nint, CMIOExtensionStream>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_StreamWithLocalizedNameStreamIDDirectionClockTypeSource { internal static nint Value; }
         public static CMIOExtensionStream StreamWithLocalizedNameStreamIDDirectionClockTypeSource(Foundation.NSString arg_localizedName, Foundation.NSUUID arg_streamID, CoreMediaIO.CMIOExtensionStreamDirection arg_direction, CoreMediaIO.CMIOExtensionStreamClockType arg_clockType, CoreMediaIO.CMIOExtensionStreamSourceProtocol arg_source) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSUUID, CoreMediaIO.CMIOExtensionStreamDirection, CoreMediaIO.CMIOExtensionStreamClockType, CoreMediaIO.CMIOExtensionStreamSourceProtocol, CMIOExtensionStream>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_StreamWithLocalizedNameStreamIDDirectionClockTypeSource.Value, Native.Library, "streamWithLocalizedName:streamID:direction:clockType:source:"u8), arg_localizedName, arg_streamID, arg_direction, arg_clockType, arg_source);
@@ -526,12 +454,6 @@ public static unsafe partial class CoreMediaIO
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "CMIOExtensionStreamProperties"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public CMIOExtensionStreamProperties Init() =>
-            ((delegate* unmanaged<nint, nint, CMIOExtensionStreamProperties>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
-        private static class Cache_New { internal static nint Value; }
-        public static CMIOExtensionStreamProperties New() =>
-            ((delegate* unmanaged<nint, nint, CMIOExtensionStreamProperties>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8));
         private static class Cache_StreamPropertiesWithDictionary { internal static nint Value; }
         public static CMIOExtensionStreamProperties StreamPropertiesWithDictionary(Foundation.NSDictionary arg_propertiesDictionary) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSDictionary, CMIOExtensionStreamProperties>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_StreamPropertiesWithDictionary.Value, Native.Library, "streamPropertiesWithDictionary:"u8), arg_propertiesDictionary);

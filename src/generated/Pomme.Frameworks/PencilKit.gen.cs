@@ -14,9 +14,6 @@ public static unsafe partial class PencilKit
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PKTool"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public PKTool Init() =>
-            ((delegate* unmanaged<nint, nint, PKTool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
     }
     public readonly partial struct PKLassoTool(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -137,9 +134,6 @@ public static unsafe partial class PencilKit
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PKToolPickerItem"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public PKToolPickerItem Init() =>
-            ((delegate* unmanaged<nint, nint, PKToolPickerItem>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_Identifier { internal static nint Value; }
         public Foundation.NSString Identifier() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Identifier.Value, Native.Library, "identifier"u8));
@@ -334,9 +328,6 @@ public static unsafe partial class PencilKit
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "PKStrokePoint"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
-        private static class Cache_Init { internal static nint Value; }
-        public PKStrokePoint Init() =>
-            ((delegate* unmanaged<nint, nint, PKStrokePoint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8));
         private static class Cache_InitWithLocationTimeOffsetSizeOpacityForceAzimuthAltitude { internal static nint Value; }
         public PKStrokePoint InitWithLocationTimeOffsetSizeOpacityForceAzimuthAltitude(CoreFoundation.CGPoint arg_location, double arg_timeOffset, CoreFoundation.CGSize arg_size, double arg_opacity, double arg_force, double arg_azimuth, double arg_altitude) =>
             ((delegate* unmanaged<nint, nint, CoreFoundation.CGPoint, double, CoreFoundation.CGSize, double, double, double, double, PKStrokePoint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithLocationTimeOffsetSizeOpacityForceAzimuthAltitude.Value, Native.Library, "initWithLocation:timeOffset:size:opacity:force:azimuth:altitude:"u8), arg_location, arg_timeOffset, arg_size, arg_opacity, arg_force, arg_azimuth, arg_altitude);
