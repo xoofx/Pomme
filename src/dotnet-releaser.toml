@@ -5,3 +5,7 @@ project = "Pomme.slnx"
 [github]
 user = "xoofx"
 repo = "Pomme"
+
+[nuget]
+user = "xoofx"
+trusted_publishing = true

@@ -3,16 +3,43 @@ name: ci
 on:
   push:
     paths-ignore:
-    - 'doc/**'
-    - 'img/**'
-    - 'readme.md'
+      - '.alta/**'
+      - 'doc/**'
+      - 'img/**'
+      - 'readme.md'
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
-  build:
-    runs-on: 'ubuntu-latest'
+  test:
+    runs-on: macos-26
+    defaults:
+      run:
+        working-directory: src
     steps:
-      - name: "Build, Test, Pack and Publish"
-        uses: xoofx/.github/.github/actions/dotnet-releaser-action@main
+      - uses: actions/checkout@v7
         with:
-          NUGET_TOKEN: ${{ secrets.NUGET_TOKEN }}
+          fetch-depth: 0
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: src/global.json
+      - run: dotnet build -c Release
+      - run: dotnet test -c Release --no-build
+      - run: dotnet pack Pomme -c Release --no-build
+      - run: sh ../eng/check-aot.sh
+      - run: dotnet run --project ../eng/SdkInventory -c Release -- --self-test
+
+  release:
+    needs: test
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/')
+    permissions:
+      id-token: write
+      actions: write
+      contents: write
+    runs-on: macos-26
+    steps:
+      - uses: xoofx/.github/.github/actions/dotnet-releaser-action@main
+        with:
+          dotnet-version: '11.0.x'
