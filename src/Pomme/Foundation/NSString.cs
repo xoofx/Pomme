@@ -4,8 +4,10 @@
 
 namespace Pomme;
 
+/// <summary>Foundation objects, protocols, functions and constants.</summary>
 public static unsafe partial class Foundation
 {
+    /// <summary>A borrowed native string. Copying the handle does not extend its lifetime.</summary>
     public readonly partial struct NSString
     {
         /// <summary>

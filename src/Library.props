@@ -2,6 +2,7 @@
   <PropertyGroup>
     <OutputType>Library</OutputType>
     <IsPackable>true</IsPackable>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
 
     <!-- Enable AOT analyzers -->
     <IsAotCompatible>true</IsAotCompatible>
@@ -40,4 +41,15 @@
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
   </ItemGroup>
+  <!-- These packages share internal calls and a generated native bridge. NuGet's
+       pack target would otherwise allow a newer, incompatible implementation. -->
+  <Target Name="PinPommeReferences" AfterTargets="_GetProjectReferenceVersions">
+    <ItemGroup>
+      <_ProjectReferencesWithVersions Update="@(_ProjectReferencesWithVersions)" ProjectVersion="[%(ProjectVersion)]" />
+      <_PinnedPommeReference Include="@(_ProjectReferencesWithVersions)" />
+    </ItemGroup>
+  </Target>
+  <Target Name="CheckPommeReferences" AfterTargets="GenerateNuspec" Condition="'@(ProjectReference)' != ''">
+    <Error Condition="'@(_PinnedPommeReference)' == ''" Text="Cannot pin Pomme dependency versions. Check the SDK pack target." />
+  </Target>
 </Project>

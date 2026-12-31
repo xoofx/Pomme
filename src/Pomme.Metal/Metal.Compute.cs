@@ -25,6 +25,7 @@ public static unsafe partial class Metal
     /// <summary>An owned Metal device. Copies alias the same ownership; dispose only once.</summary>
     public readonly record struct MTLDevice(nint Handle) : IDisposable
     {
+        /// <summary>Whether this handle is nil.</summary>
         public bool IsNull => Handle == 0;
 
         /// <summary>
@@ -85,12 +86,14 @@ public static unsafe partial class Metal
             return new(RequireCreated(new MTLDeviceProtocol(Handle).NewCommandQueue().Handle, "command queue"));
         }
 
+        /// <summary>Release this ownership reference exactly once, including across copies.</summary>
         public void Dispose() => Release(Handle);
     }
 
     /// <summary>An owned compiled library. Copies alias the same ownership; dispose only once.</summary>
     public readonly record struct MTLLibrary(nint Handle) : IDisposable
     {
+        /// <summary>Whether this handle is nil.</summary>
         public bool IsNull => Handle == 0;
 
         /// <summary>Returns an owned function with the given UTF-8 name; throws if it is absent.</summary>
@@ -104,20 +107,25 @@ public static unsafe partial class Metal
             return new MTLFunction(RequireCreated(function.Handle, "function (check the entry-point name)"));
         }
 
+        /// <summary>Release this ownership reference exactly once, including across copies.</summary>
         public void Dispose() => Release(Handle);
     }
 
     /// <summary>An owned shader function. Copies alias the same ownership; dispose only once.</summary>
     public readonly record struct MTLFunction(nint Handle) : IDisposable
     {
+        /// <summary>Whether this handle is nil.</summary>
         public bool IsNull => Handle == 0;
+        /// <summary>Release this ownership reference exactly once, including across copies.</summary>
         public void Dispose() => Release(Handle);
     }
 
     /// <summary>An owned compute pipeline. Copies alias the same ownership; dispose only once.</summary>
     public readonly record struct MTLComputePipelineState(nint Handle) : IDisposable
     {
+        /// <summary>Whether this handle is nil.</summary>
         public bool IsNull => Handle == 0;
+        /// <summary>The largest threadgroup supported by this pipeline.</summary>
         public nuint MaxTotalThreadsPerThreadgroup
         {
             get
@@ -127,6 +135,7 @@ public static unsafe partial class Metal
             }
         }
 
+        /// <summary>Number of threads executed together by the GPU.</summary>
         public nuint ThreadExecutionWidth
         {
             get
@@ -136,13 +145,16 @@ public static unsafe partial class Metal
             }
         }
 
+        /// <summary>Release this ownership reference exactly once, including across copies.</summary>
         public void Dispose() => Release(Handle);
     }
 
     /// <summary>An owned buffer. Copies alias the same ownership; dispose only once.</summary>
     public readonly record struct MTLBuffer(nint Handle) : IDisposable
     {
+        /// <summary>Whether this handle is nil.</summary>
         public bool IsNull => Handle == 0;
+        /// <summary>The byte length of this buffer.</summary>
         public nuint Length
         {
             get
@@ -170,12 +182,14 @@ public static unsafe partial class Metal
             return new Span<T>(contents, count);
         }
 
+        /// <summary>Release this ownership reference exactly once, including across copies.</summary>
         public void Dispose() => Release(Handle);
     }
 
     /// <summary>An owned command queue. Copies alias the same ownership; dispose only once.</summary>
     public readonly record struct MTLCommandQueue(nint Handle) : IDisposable
     {
+        /// <summary>Whether this handle is nil.</summary>
         public bool IsNull => Handle == 0;
 
         /// <summary>Creates an owned command buffer, retaining the native autoreleased result.</summary>
@@ -187,6 +201,7 @@ public static unsafe partial class Metal
             return new(objc_retain(new ObjCObject(RequireCreated(value.Handle, "command buffer"))).Handle);
         }
 
+        /// <summary>Release this ownership reference exactly once, including across copies.</summary>
         public void Dispose() => Release(Handle);
     }
 
@@ -217,7 +232,9 @@ public static unsafe partial class Metal
     /// <remarks>End all encoders before committing, commit once, and wait before reading shared output.</remarks>
     public readonly record struct MTLCommandBuffer(nint Handle) : IDisposable
     {
+        /// <summary>Whether this handle is nil.</summary>
         public bool IsNull => Handle == 0;
+        /// <summary>The native submission and completion state of this command buffer.</summary>
         public MTLCommandBufferStatus Status
         {
             get
@@ -286,6 +303,7 @@ public static unsafe partial class Metal
                 throw new InvalidOperationException(Error ?? "Metal command execution failed.");
         }
 
+        /// <summary>Release this ownership reference exactly once, including across copies.</summary>
         public void Dispose() => Release(Handle);
     }
 
@@ -293,8 +311,10 @@ public static unsafe partial class Metal
     /// <remarks>Call EndEncoding exactly once before committing. Dispose releases ownership; it does not end encoding.</remarks>
     public readonly record struct MTLComputeCommandEncoder(nint Handle) : IDisposable
     {
+        /// <summary>Whether this handle is nil.</summary>
         public bool IsNull => Handle == 0;
 
+        /// <summary>Select the pipeline for subsequent dispatches. Use a pipeline from the same device.</summary>
         public void SetComputePipelineState(MTLComputePipelineState pipeline)
         {
             RequireHandle(Handle);
@@ -324,12 +344,14 @@ public static unsafe partial class Metal
             new MTLComputeCommandEncoderProtocol(Handle).DispatchThreadgroupsThreadsPerThreadgroup(threadgroupsPerGrid, threadsPerThreadgroup);
         }
 
+        /// <summary>Finish encoding once, before committing the command buffer.</summary>
         public void EndEncoding()
         {
             RequireHandle(Handle);
             new MTLComputeCommandEncoderProtocol(Handle).AsMTLCommandEncoderProtocol.EndEncoding();
         }
 
+        /// <summary>Release this ownership reference exactly once, including across copies.</summary>
         public void Dispose() => Release(Handle);
     }
 

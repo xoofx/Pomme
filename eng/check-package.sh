@@ -6,6 +6,34 @@ work=$(mktemp -d "${TMPDIR:-/tmp}/pomme-pack.XXXXXXXX")
 trap 'rm -rf "$work"' EXIT
 version="0.0.1-test.$(basename "$work" | cut -d. -f2)"
 (cd src && dotnet pack -c Release --no-build -p:MinVerVersionOverride="$version" -p:PackageOutputPath="$work/feed")
+# Check what consumers actually receive, not just MSBuild properties.
+python3 - "$work/feed" "$version" <<'PY'
+import pathlib, re, sys, zipfile
+import xml.etree.ElementTree as xml
+feed, version = pathlib.Path(sys.argv[1]), sys.argv[2]
+dependencies = {"Pomme": None, "Pomme.Metal": "Pomme", "Pomme.AppKit": "Pomme.Metal",
+                "Pomme.Frameworks": "Pomme.AppKit", "Pomme.Matter": "Pomme"}
+for name, dependency in dependencies.items():
+    with zipfile.ZipFile(feed / f"{name}.{version}.nupkg") as package:
+        if name == "Pomme":
+            for asset in ("buildTransitive/Pomme.targets", "buildTransitive/osx-arm64/libPommeNative.a",
+                          "runtimes/osx-arm64/native/libPommeNative.dylib"):
+                assert package.getinfo(asset).file_size > 0, asset
+        docs = xml.fromstring(package.read(f"lib/net11.0/{name}.xml"))
+        assert docs.findtext("assembly/name") == name, name
+        if name in ("Pomme", "Pomme.Metal"):
+            member = "ObjCBlock.WithHandle" if name == "Pomme" else "MTLBuffer.AsSpan"
+            assert any(member in node.get("name") and node.find("remarks") is not None
+                       for node in docs.iter("member")), f"Missing {member} lifetime documentation"
+        spec = xml.fromstring(package.read(f"{name}.nuspec"))
+        refs = {item.get("id"): item.get("version") for item in spec.findall(".//{*}dependency")}
+        expected = {dependency: f"[{version}]"} if dependency else {}
+        assert refs == expected, (name, refs, expected)
+        readme = package.read("readme.md").decode()
+        assert "https://www.nuget.org/packages/Pomme/" in readme
+        assert all(link.startswith("https://") for link in re.findall(r"\]\(([^)]+)\)", readme)), name
+print("Verified XML documentation, README links and package version constraints.")
+PY
 mkdir "$work/app"
 cp eng/PackageProbe/Program.cs "$work/app/"
 cat > "$work/app/Consumer.csproj" <<EOF
@@ -33,4 +61,12 @@ mv "$work/jit/libPommeNative.dylib" "$work/"
 "$work/jit/Consumer" missing
 dotnet publish -c Release -r osx-arm64 -p:PublishAot=true -o "$work/aot"
 test ! -f "$work/aot/libPommeNative.dylib"
-"$work/aot/Consumer"
+# Deploy the executable alone. Reject references to files outside the system.
+mkdir "$work/standalone"
+cp "$work/aot/Consumer" "$work/standalone/"
+cd "$work/standalone"
+otool -L ./Consumer > "$work/linked.txt"
+awk 'NR > 1 && $1 !~ /^\/(System\/Library|usr\/lib)\// { print "Unexpected dependency:", $1; bad=1 }
+     END { exit bad || NR < 2 }' "$work/linked.txt"
+./Consumer
+echo "Standalone NativeAOT consumer passed with macOS system libraries only."

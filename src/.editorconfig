@@ -1,0 +1,3 @@
+# Native declarations have SDK documentation rather than hand-written summaries.
+[generated/**/*.gen.cs]
+dotnet_diagnostic.CS1591.severity = none

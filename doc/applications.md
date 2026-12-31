@@ -1,6 +1,6 @@
 # Application readiness and iOS scope
 
-## macOS: experimental, not yet a general application SDK
+## macOS: what the applications verify
 
 [Solstice](../samples/Solstice) shows that the bindings compose into a working native application: AppKit handles a real window and controls, a managed action receives user input, Metal generates the image, Quartz Core clips the preview, and Core Graphics and ImageIO export it. The [smaller samples](../samples/readme.md) exercise other parts independently. These are native calls, not proof that all declarations work.
 

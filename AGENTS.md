@@ -54,7 +54,7 @@ Run native tests on a Mac. Report the architecture, SDK version, skipped tests a
 
 ## API Design / Objective-C ABI
 
-- Prefer small, unmanaged, pointer-sized handles and explicit views for protocol and class conversions. Copying a handle does not retain it. Document who balances every retain, copy and allocation.
+- Keep Pomme a low-level binding for high-performance native macOS applications, not a managed UI framework. Prefer small, unmanaged, pointer-sized handles and explicit views for protocol and class conversions. Copying a handle does not retain it. Document who balances every retain, copy and allocation.
 - Never fall back to unprotected dispatch. Test intentional native failures in isolated processes, not the shared test host. Keep managed and native ABI changes in sync; version incompatible bridge exports.
 - Use the exact native prototype for each message and reverse call. Verify widths, alignment, offsets, aggregate returns and calling conventions on each supported architecture. Never guess a by-value type, vector or variadic signature.
 - Check nil behavior, optional selectors, errors and callback lifetimes (synchronous, copied, disposed and invoked from native threads). Never unwind managed exceptions through native frames. Isolate native exceptions before crossing into managed code.

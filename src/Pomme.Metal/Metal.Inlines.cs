@@ -19,22 +19,37 @@ public static unsafe partial class Metal
         [InlineArray(3)]
         public struct Elements { private float _element0; }
 
+        /// <summary>The x coordinate.</summary>
         [FieldOffset(0)] public float x;
+        /// <summary>The y coordinate.</summary>
         [FieldOffset(4)] public float y;
+        /// <summary>The z coordinate.</summary>
         [FieldOffset(8)] public float z;
+        /// <summary>Indexed view of the three overlapping coordinates.</summary>
         [FieldOffset(0)] public Elements elements;
     }
 
+    /// <summary>Use the declared attribute stride.</summary>
     public static nuint MTLAttributeStrideStatic => nuint.MaxValue;
+    /// <summary>Supply the stride dynamically when encoding.</summary>
     public static nuint MTLBufferLayoutStrideDynamic => nuint.MaxValue;
+    /// <summary>Skip a counter sample at this point.</summary>
     public static nuint MTLCounterDontSample => nuint.MaxValue;
+    /// <summary>Sentinel for a failed counter sample.</summary>
     public const ulong MTLCounterErrorValue = ulong.MaxValue;
+    /// <summary>Maximum number of tensor dimensions.</summary>
     public const int MTL_TENSOR_MAX_RANK = 16;
+    /// <summary>Bit offset of the CPUCache mode in resource options.</summary>
     public const int MTLResourceCPUCacheModeShift = 0;
+    /// <summary>Bit offset of the Storage mode in resource options.</summary>
     public const int MTLResourceStorageModeShift = 4;
+    /// <summary>Bit offset of the HazardTracking mode in resource options.</summary>
     public const int MTLResourceHazardTrackingModeShift = 8;
+    /// <summary>Mask for the CPUCache mode in resource options.</summary>
     public const ulong MTLResourceCPUCacheModeMask = 15UL << MTLResourceCPUCacheModeShift;
+    /// <summary>Mask for the Storage mode in resource options.</summary>
     public const ulong MTLResourceStorageModeMask = 15UL << MTLResourceStorageModeShift;
+    /// <summary>Mask for the HazardTracking mode in resource options.</summary>
     public const ulong MTLResourceHazardTrackingModeMask = 3UL << MTLResourceHazardTrackingModeShift;
 
     /// <summary>Construct a pixel or texel origin.</summary>

@@ -1,8 +1,44 @@
-# Pomme [![ci](https://github.com/xoofx/Pomme/actions/workflows/ci.yml/badge.svg)](https://github.com/xoofx/Pomme/actions/workflows/ci.yml)
+# Pomme [![ci](https://github.com/xoofx/Pomme/actions/workflows/ci.yml/badge.svg)](https://github.com/xoofx/Pomme/actions/workflows/ci.yml) [![NuGet](https://img.shields.io/nuget/v/Pomme.svg)](https://www.nuget.org/packages/Pomme/)
 
-<img align="right" width="144" height="144" alt="Pomme" src="https://raw.githubusercontent.com/xoofx/Pomme/main/img/Pomme.png">
+<img align="right" width="160" height="160" alt="Pomme" src="https://raw.githubusercontent.com/xoofx/Pomme/main/img/Pomme.png">
 
-Pomme is an **experimental .NET 11 binding for macOS 26+ on Apple silicon**. It generates C# bindings from the macOS 26.5 SDK. A small Objective-C bridge catches native exceptions before they can unwind through .NET. The package supplies the bridge for both CoreCLR and NativeAOT. Using the compiled libraries does not require the Apple .NET workload or Xcode.
+Pomme provides **low-level bindings for high-performance native macOS applications in C#**. Open an AppKit window, run a Metal shader or call Foundation from a plain .NET 11 project.
+
+Work directly with native value types, pointers and Objective-C handles. You decide when to retain, release and copy. Pomme does not mirror the Cocoa class hierarchy with managed objects.
+
+**[User guide](https://github.com/xoofx/Pomme/blob/main/doc/readme.md)** · [Samples](https://github.com/xoofx/Pomme/blob/main/samples/readme.md) · [SDK coverage](https://github.com/xoofx/Pomme/blob/main/doc/coverage.md)
+
+## ✨ Features
+
+- **[AppKit](https://github.com/xoofx/Pomme/blob/main/samples/Solstice/Studio.cs)** — windows, menus, sliders and buttons with native actions that call back into C#.
+- **[Metal](https://github.com/xoofx/Pomme/blob/main/samples/MetalCompute/Program.cs)** — compile Metal Shading Language source, build compute pipelines, share buffers through `Span<T>` and receive completion notifications.
+- **[Core Graphics and ImageIO](https://github.com/xoofx/Pomme/blob/main/samples/Solstice/Landscape.cs)** — turn GPU output into an AppKit image or encode it as a PNG.
+- **[Foundation](https://github.com/xoofx/Pomme/blob/main/samples/FoundationJson/Program.cs)** — work with Unicode strings, native collections, JSON and `NSError` results.
+- **[JavaScriptCore](https://github.com/xoofx/Pomme/blob/main/samples/ScriptHost/Program.cs)** — pass Foundation objects to a script and read its results in C#.
+- **[Objective-C interop](https://github.com/xoofx/Pomme/blob/main/doc/readme.md#protocols-categories-and-callbacks)** — pointer-sized handles, explicit class and protocol views, category methods, optional selector checks and copied blocks.
+- **[Exception containment](https://github.com/xoofx/Pomme/blob/main/doc/readme.md#native-exceptions)** — a native bridge translates synchronous Objective-C exceptions to `ObjCException` before they reach managed frames.
+- **[CoreCLR and NativeAOT](https://github.com/xoofx/Pomme/blob/main/doc/runtime.md)** — the measured dispatch paths allocate no managed memory after warm-up. NativeAOT links the bridge statically and removes unused calls. Ship just the executable, without a Pomme dylib.
+
+## 🖼️ Solstice
+
+[![Solstice, an AppKit landscape editor with a sun-position slider and palette controls](https://raw.githubusercontent.com/xoofx/Pomme/main/img/Solstice.jpg)](https://github.com/xoofx/Pomme/tree/main/samples/Solstice)
+
+Drag the slider to move the sun. Press Return to switch between dawn and dusk. The same shader can render an image without opening a window:
+
+```sh
+dotnet run -c Release --project samples/Solstice
+dotnet run -c Release --project samples/Solstice -- --render landscape.png
+```
+
+## 📐 Requirements
+
+- Apple silicon, macOS 26 or later and .NET 11. The bindings are generated from the macOS 26.5 SDK.
+- Apple Command Line Tools to build from source or publish with NativeAOT. No Apple .NET workload is required.
+- A Metal device for GPU samples and a logged-in desktop for windows.
+
+## 🚀 Quick start
+
+From the repository root, run `dotnet run -c Release --project samples/HelloPomme`. To use Foundation in your own console application, add a project reference to `src/Pomme/Pomme.csproj` and try this:
 
 ```csharp
 using Pomme;
@@ -10,32 +46,34 @@ using Pomme;
 if (!OperatingSystem.IsMacOSVersionAtLeast(26)) return;
 using var pool = new AutoreleasePool();
 var fruit = Foundation.NSString.FromUtf8("Pomme 🍏"u8);
-Console.WriteLine(fruit.Length()); // 8 UTF-16 code units
-Console.WriteLine(fruit.ToString());
+Console.WriteLine(fruit.Length());   // 8 UTF-16 code units
+Console.WriteLine(fruit.ToString()); // Pomme 🍏
 ```
 
-## Choose a library
+`FromUtf8` copies the input and returns an autoreleased string. Use it before the pool drains. **Copying a handle does not retain the object.** See [ownership and lifetimes](https://github.com/xoofx/Pomme/blob/main/doc/readme.md#calling-conventions-and-ownership) before storing a handle or passing it to another thread.
 
-| Project | Contains |
-| --- | --- |
+## 📦 Packages
+
+Use project references while the first release is being validated. After publication, add the package you need with, for example, `dotnet add package Pomme.Metal`. The matching dependencies come with it.
+
+| Package | What it provides |
+| :--- | :--- |
 | `Pomme` | Objective-C runtime, Foundation, Core Foundation, Core Services and Security |
-| `Pomme.Metal` | Metal, Core Graphics, shader compilation and compute helpers |
-| `Pomme.AppKit` | AppKit, Quartz Core and related media frameworks |
+| `Pomme.Metal` | Metal, Core Graphics and compute helpers |
+| `Pomme.AppKit` | AppKit, Quartz Core, ImageIO and related media frameworks |
 | `Pomme.Frameworks` | Additional frameworks including WebKit and JavaScriptCore |
-| `Pomme.Matter` | Matter, independently of the UI and graphics packages |
+| `Pomme.Matter` | Matter without the UI and graphics dependencies |
 
-Reference the project you need from `src/`. The [samples](https://github.com/xoofx/Pomme/blob/main/samples/readme.md) range from a minimal NSString consumer to **Solstice**, an interactive AppKit window with a Metal-generated landscape and PNG export.
+## 📖 Documentation
 
-```sh
-dotnet run -c Release --project samples/Solstice
-```
+- [User guide](https://github.com/xoofx/Pomme/blob/main/doc/readme.md) — object ownership, callbacks, native errors and Metal compute.
+- [Runnable examples](https://github.com/xoofx/Pomme/blob/main/samples/readme.md) — each sample checks its results against real macOS APIs.
+- [SDK audit](https://github.com/xoofx/Pomme/blob/main/doc/coverage.md) — coverage and known limits. Check OS availability before using a selector. A native exception boundary cannot recover from memory faults or an explicit abort.
 
-![Solstice, rendered with Pomme](https://raw.githubusercontent.com/xoofx/Pomme/main/img/Solstice.jpg)
+## 🪪 License
 
-**These are low-level bindings, not a complete or memory-safe wrapper.** Value handles do not retain on copy. Generated messages and C calls translate synchronous Objective-C exceptions to `Pomme.ObjCException`. Containment does not make a failed native operation safe to retry. Memory faults, native assertions and aborts can still terminate your process. A generated declaration is not proof of runtime availability or ABI correctness. Intel and Swift-only APIs are not supported.
+[BSD-2-Clause](https://github.com/xoofx/Pomme/blob/main/license.txt)
 
-See the [user guide](https://github.com/xoofx/Pomme/blob/main/doc/readme.md) for ownership, optional protocols, blocks, NativeAOT checks, SDK coverage and regeneration.
+## 🤗 Author
 
-## License
-
-[BSD-2-Clause](https://github.com/xoofx/Pomme/blob/main/license.txt) · Alexandre Mutel (xoofx)
+Alexandre Mutel ([@xoofx](https://github.com/xoofx))
