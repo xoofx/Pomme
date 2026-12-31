@@ -324,7 +324,8 @@ public static unsafe partial class Contacts
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(CNKeyDescriptorProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "CNKeyDescriptor"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "CNKeyDescriptor"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
@@ -457,7 +458,8 @@ public static unsafe partial class Contacts
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(CNChangeHistoryEventVisitorProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "CNChangeHistoryEventVisitor"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "CNChangeHistoryEventVisitor"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_VisitDropEverythingEvent { internal static nint Value; }
         public void VisitDropEverythingEvent(Contacts.CNChangeHistoryDropEverythingEvent arg_event) =>

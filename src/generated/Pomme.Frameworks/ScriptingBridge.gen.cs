@@ -135,7 +135,8 @@ public static unsafe partial class ScriptingBridge
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(SBApplicationDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "SBApplicationDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "SBApplicationDelegate"u8);
         private static class Cache_EventDidFailWithError { internal static nint Value; }
         public ObjCRuntime.ObjCObject EventDidFailWithError(CoreServices.AEDesc* arg_event, Foundation.NSError arg_error) =>
             ((delegate* unmanaged<nint, nint, CoreServices.AEDesc*, Foundation.NSError, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EventDidFailWithError.Value, Native.Library, "eventDidFail:withError:"u8), arg_event, arg_error);

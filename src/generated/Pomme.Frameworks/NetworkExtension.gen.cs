@@ -2419,7 +2419,8 @@ public static unsafe partial class NetworkExtension
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NEAppPushDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NEAppPushDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NEAppPushDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
     }
     public readonly partial struct NEAppPushProvider(nint handle) : ObjCRuntime.IObjCObject
@@ -2454,7 +2455,8 @@ public static unsafe partial class NetworkExtension
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NWTCPConnectionAuthenticationDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NWTCPConnectionAuthenticationDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NWTCPConnectionAuthenticationDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_ShouldProvideIdentityForConnection { internal static nint Value; }
         public bool CanInvoke_ShouldProvideIdentityForConnection() =>

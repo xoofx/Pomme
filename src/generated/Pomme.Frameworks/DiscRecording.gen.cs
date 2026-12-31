@@ -242,7 +242,8 @@ public static unsafe partial class DiscRecording
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(DRTrackDataProductionProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "DRTrackDataProduction"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "DRTrackDataProduction"u8);
         private static class Cache_EstimateLengthOfTrack { internal static nint Value; }
         public ulong EstimateLengthOfTrack(DiscRecording.DRTrack arg_track) =>
             ((delegate* unmanaged<nint, nint, DiscRecording.DRTrack, ulong>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EstimateLengthOfTrack.Value, Native.Library, "estimateLengthOfTrack:"u8), arg_track);
@@ -548,7 +549,8 @@ public static unsafe partial class DiscRecording
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(DRFileDataProductionProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "DRFileDataProduction"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "DRFileDataProduction"u8);
         private static class Cache_CalculateSizeOfFileForkEstimating { internal static nint Value; }
         public ulong CalculateSizeOfFileForkEstimating(DiscRecording.DRFile arg_file, uint arg_fork, bool arg_estimate) =>
             ((delegate* unmanaged<nint, nint, DiscRecording.DRFile, uint, bool, ulong>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CalculateSizeOfFileForkEstimating.Value, Native.Library, "calculateSizeOfFile:fork:estimating:"u8), arg_file, arg_fork, arg_estimate);

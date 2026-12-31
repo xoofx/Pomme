@@ -10,224 +10,256 @@ public static unsafe partial class Network
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(OS_nw_endpointProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "OS_nw_endpoint"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "OS_nw_endpoint"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
     }
     public readonly partial struct OS_nw_objectProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(OS_nw_objectProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "OS_nw_object"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "OS_nw_object"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
     }
     public readonly partial struct OS_nw_txt_recordProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(OS_nw_txt_recordProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "OS_nw_txt_record"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "OS_nw_txt_record"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
     }
     public readonly partial struct OS_nw_advertise_descriptorProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(OS_nw_advertise_descriptorProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "OS_nw_advertise_descriptor"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "OS_nw_advertise_descriptor"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
     }
     public readonly partial struct OS_nw_protocol_definitionProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(OS_nw_protocol_definitionProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "OS_nw_protocol_definition"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "OS_nw_protocol_definition"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
     }
     public readonly partial struct OS_nw_protocol_optionsProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(OS_nw_protocol_optionsProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "OS_nw_protocol_options"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "OS_nw_protocol_options"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
     }
     public readonly partial struct OS_nw_protocol_metadataProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(OS_nw_protocol_metadataProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "OS_nw_protocol_metadata"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "OS_nw_protocol_metadata"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
     }
     public readonly partial struct OS_nw_interfaceProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(OS_nw_interfaceProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "OS_nw_interface"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "OS_nw_interface"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
     }
     public readonly partial struct OS_nw_resolver_configProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(OS_nw_resolver_configProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "OS_nw_resolver_config"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "OS_nw_resolver_config"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
     }
     public readonly partial struct OS_nw_proxy_configProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(OS_nw_proxy_configProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "OS_nw_proxy_config"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "OS_nw_proxy_config"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
     }
     public readonly partial struct OS_nw_relay_hopProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(OS_nw_relay_hopProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "OS_nw_relay_hop"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "OS_nw_relay_hop"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
     }
     public readonly partial struct OS_nw_privacy_contextProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(OS_nw_privacy_contextProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "OS_nw_privacy_context"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "OS_nw_privacy_context"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
     }
     public readonly partial struct OS_nw_parametersProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(OS_nw_parametersProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "OS_nw_parameters"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "OS_nw_parameters"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
     }
     public readonly partial struct OS_nw_protocol_stackProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(OS_nw_protocol_stackProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "OS_nw_protocol_stack"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "OS_nw_protocol_stack"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
     }
     public readonly partial struct OS_nw_browse_descriptorProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(OS_nw_browse_descriptorProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "OS_nw_browse_descriptor"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "OS_nw_browse_descriptor"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
     }
     public readonly partial struct OS_nw_browse_resultProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(OS_nw_browse_resultProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "OS_nw_browse_result"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "OS_nw_browse_result"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
     }
     public readonly partial struct OS_nw_errorProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(OS_nw_errorProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "OS_nw_error"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "OS_nw_error"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
     }
     public readonly partial struct OS_nw_browserProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(OS_nw_browserProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "OS_nw_browser"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "OS_nw_browser"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
     }
     public readonly partial struct OS_nw_pathProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(OS_nw_pathProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "OS_nw_path"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "OS_nw_path"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
     }
     public readonly partial struct OS_nw_content_contextProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(OS_nw_content_contextProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "OS_nw_content_context"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "OS_nw_content_context"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
     }
     public readonly partial struct OS_nw_connectionProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(OS_nw_connectionProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "OS_nw_connection"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "OS_nw_connection"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
     }
     public readonly partial struct OS_nw_group_descriptorProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(OS_nw_group_descriptorProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "OS_nw_group_descriptor"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "OS_nw_group_descriptor"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
     }
     public readonly partial struct OS_nw_connection_groupProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(OS_nw_connection_groupProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "OS_nw_connection_group"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "OS_nw_connection_group"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
     }
     public readonly partial struct OS_nw_establishment_reportProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(OS_nw_establishment_reportProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "OS_nw_establishment_report"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "OS_nw_establishment_report"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
     }
     public readonly partial struct OS_nw_resolution_reportProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(OS_nw_resolution_reportProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "OS_nw_resolution_report"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "OS_nw_resolution_report"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
     }
     public readonly partial struct OS_nw_data_transfer_reportProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(OS_nw_data_transfer_reportProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "OS_nw_data_transfer_report"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "OS_nw_data_transfer_report"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
     }
     public readonly partial struct OS_nw_ethernet_channelProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(OS_nw_ethernet_channelProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "OS_nw_ethernet_channel"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "OS_nw_ethernet_channel"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
     }
     public readonly partial struct OS_nw_framerProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(OS_nw_framerProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "OS_nw_framer"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "OS_nw_framer"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
     }
     public readonly partial struct OS_nw_listenerProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(OS_nw_listenerProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "OS_nw_listener"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "OS_nw_listener"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
     }
     public readonly partial struct OS_nw_path_monitorProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(OS_nw_path_monitorProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "OS_nw_path_monitor"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "OS_nw_path_monitor"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
     }
     public readonly partial struct OS_nw_ws_requestProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(OS_nw_ws_requestProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "OS_nw_ws_request"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "OS_nw_ws_request"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
     }
     public readonly partial struct OS_nw_ws_responseProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(OS_nw_ws_responseProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "OS_nw_ws_response"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "OS_nw_ws_response"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
     }
     public enum nw_txt_record_find_key_t : uint

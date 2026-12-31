@@ -399,7 +399,8 @@ public static unsafe partial class GameKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(GKViewControllerProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "GKViewController"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "GKViewController"u8);
     }
     public readonly partial struct GKDialogController(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -485,7 +486,8 @@ public static unsafe partial class GameKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(GKGameCenterControllerDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "GKGameCenterControllerDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "GKGameCenterControllerDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_GameCenterViewControllerDidFinish { internal static nint Value; }
         public void GameCenterViewControllerDidFinish(GameKit.GKGameCenterViewController arg_gameCenterViewController) =>
@@ -857,7 +859,8 @@ public static unsafe partial class GameKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(GKAchievementViewControllerDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "GKAchievementViewControllerDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "GKAchievementViewControllerDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_AchievementViewControllerDidFinish { internal static nint Value; }
         public void AchievementViewControllerDidFinish(GameKit.GKAchievementViewController arg_viewController) =>
@@ -973,7 +976,8 @@ public static unsafe partial class GameKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(GKChallengeEventHandlerDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "GKChallengeEventHandlerDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "GKChallengeEventHandlerDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_LocalPlayerDidSelectChallenge { internal static nint Value; }
         public bool CanInvoke_LocalPlayerDidSelectChallenge() =>
@@ -1047,7 +1051,8 @@ public static unsafe partial class GameKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(GKChallengesViewControllerDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "GKChallengesViewControllerDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "GKChallengesViewControllerDelegate"u8);
         private static class Cache_ChallengesViewControllerDidFinish { internal static nint Value; }
         public void ChallengesViewControllerDidFinish(GameKit.GKChallengesViewController arg_viewController) =>
             ((delegate* unmanaged<nint, nint, GameKit.GKChallengesViewController, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ChallengesViewControllerDidFinish.Value, Native.Library, "challengesViewControllerDidFinish:"u8), arg_viewController);
@@ -1067,7 +1072,8 @@ public static unsafe partial class GameKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(GKChallengeListenerProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "GKChallengeListener"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "GKChallengeListener"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_PlayerWantsToPlayChallenge { internal static nint Value; }
         public bool CanInvoke_PlayerWantsToPlayChallenge() =>
@@ -1124,7 +1130,8 @@ public static unsafe partial class GameKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(GKFriendRequestComposeViewControllerDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "GKFriendRequestComposeViewControllerDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "GKFriendRequestComposeViewControllerDelegate"u8);
         private static class Cache_FriendRequestComposeViewControllerDidFinish { internal static nint Value; }
         public void FriendRequestComposeViewControllerDidFinish(GameKit.GKFriendRequestComposeViewController arg_viewController) =>
             ((delegate* unmanaged<nint, nint, GameKit.GKFriendRequestComposeViewController, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FriendRequestComposeViewControllerDidFinish.Value, Native.Library, "friendRequestComposeViewControllerDidFinish:"u8), arg_viewController);
@@ -1281,7 +1288,8 @@ public static unsafe partial class GameKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(GKMatchDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "GKMatchDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "GKMatchDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_MatchDidReceiveDataFromRemotePlayer { internal static nint Value; }
         public bool CanInvoke_MatchDidReceiveDataFromRemotePlayer() =>
@@ -1384,7 +1392,8 @@ public static unsafe partial class GameKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(GKGameActivityListenerProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "GKGameActivityListener"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "GKGameActivityListener"u8);
         private static class Cache_PlayerWantsToPlayGameActivityCompletionHandler { internal static nint Value; }
         public bool CanInvoke_PlayerWantsToPlayGameActivityCompletionHandler() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PlayerWantsToPlayGameActivityCompletionHandler.Value, Native.Library, "player:wantsToPlayGameActivity:completionHandler:"u8)));
@@ -1469,7 +1478,8 @@ public static unsafe partial class GameKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(GKGameSessionEventListenerProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "GKGameSessionEventListener"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "GKGameSessionEventListener"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_SessionDidAddPlayer { internal static nint Value; }
         public bool CanInvoke_SessionDidAddPlayer() =>
@@ -1566,7 +1576,8 @@ public static unsafe partial class GameKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(GKLeaderboardViewControllerDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "GKLeaderboardViewControllerDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "GKLeaderboardViewControllerDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_LeaderboardViewControllerDidFinish { internal static nint Value; }
         public void LeaderboardViewControllerDidFinish(GameKit.GKLeaderboardViewController arg_viewController) =>
@@ -1605,7 +1616,8 @@ public static unsafe partial class GameKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(GKTurnBasedEventListenerProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "GKTurnBasedEventListener"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "GKTurnBasedEventListener"u8);
         private static class Cache_PlayerDidRequestMatchWithOtherPlayers { internal static nint Value; }
         public bool CanInvoke_PlayerDidRequestMatchWithOtherPlayers() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PlayerDidRequestMatchWithOtherPlayers.Value, Native.Library, "player:didRequestMatchWithOtherPlayers:"u8)));
@@ -1828,7 +1840,8 @@ public static unsafe partial class GameKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(GKTurnBasedEventHandlerDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "GKTurnBasedEventHandlerDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "GKTurnBasedEventHandlerDelegate"u8);
         private static class Cache_HandleInviteFromGameCenter { internal static nint Value; }
         public void HandleInviteFromGameCenter(Foundation.NSArray arg_playersToInvite) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HandleInviteFromGameCenter.Value, Native.Library, "handleInviteFromGameCenter:"u8), arg_playersToInvite);
@@ -1890,7 +1903,8 @@ public static unsafe partial class GameKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(GKInviteEventListenerProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "GKInviteEventListener"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "GKInviteEventListener"u8);
         private static class Cache_PlayerDidAcceptInvite { internal static nint Value; }
         public bool CanInvoke_PlayerDidAcceptInvite() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_PlayerDidAcceptInvite.Value, Native.Library, "player:didAcceptInvite:"u8)));
@@ -1999,7 +2013,8 @@ public static unsafe partial class GameKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(GKSavedGameListenerProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "GKSavedGameListener"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "GKSavedGameListener"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_PlayerDidModifySavedGame { internal static nint Value; }
         public bool CanInvoke_PlayerDidModifySavedGame() =>
@@ -2142,7 +2157,8 @@ public static unsafe partial class GameKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(GKLocalPlayerListenerProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "GKLocalPlayerListener"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "GKLocalPlayerListener"u8);
         public GameKit.GKChallengeListenerProtocol AsGKChallengeListenerProtocol => new(Handle);
         public GameKit.GKGameActivityListenerProtocol AsGKGameActivityListenerProtocol => new(Handle);
         public GameKit.GKInviteEventListenerProtocol AsGKInviteEventListenerProtocol => new(Handle);
@@ -2210,7 +2226,8 @@ public static unsafe partial class GameKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(GKMatchmakerViewControllerDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "GKMatchmakerViewControllerDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "GKMatchmakerViewControllerDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_MatchmakerViewControllerWasCancelled { internal static nint Value; }
         public void MatchmakerViewControllerWasCancelled(GameKit.GKMatchmakerViewController arg_viewController) =>
@@ -2267,7 +2284,8 @@ public static unsafe partial class GameKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(GKSessionDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "GKSessionDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "GKSessionDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_SessionPeerDidChangeState { internal static nint Value; }
         public bool CanInvoke_SessionPeerDidChangeState() =>
@@ -2368,7 +2386,8 @@ public static unsafe partial class GameKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(GKVoiceChatClientProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "GKVoiceChatClient"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "GKVoiceChatClient"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_VoiceChatServiceSendDataToParticipantID { internal static nint Value; }
         public void VoiceChatServiceSendDataToParticipantID(GameKit.GKVoiceChatService arg_voiceChatService, Foundation.NSData arg_data, Foundation.NSString arg_participantID) =>
@@ -2498,7 +2517,8 @@ public static unsafe partial class GameKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(GKTurnBasedMatchmakerViewControllerDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "GKTurnBasedMatchmakerViewControllerDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "GKTurnBasedMatchmakerViewControllerDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_TurnBasedMatchmakerViewControllerWasCancelled { internal static nint Value; }
         public void TurnBasedMatchmakerViewControllerWasCancelled(GameKit.GKTurnBasedMatchmakerViewController arg_viewController) =>

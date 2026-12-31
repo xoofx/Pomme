@@ -30,7 +30,7 @@ internal sealed partial class GeneratorApp
         CppPointerType { ElementType: CppClass { Name: "Protocol" } } => "ObjCRuntime.ObjCProtocol",
         // Clang 23 keeps aliases such as MPSImageBatch between '*' and NSArray<T>.
         // Collapse exactly the object indirection, never a second pointer (e.g. NSError **).
-        CppPointerType p when p.ElementType.GetCanonicalType() is CppClass { IsObjCType: true } or CppObjCGenericType =>
+        CppPointerType p when Unwrap(p.ElementType) is CppClass { IsObjCType: true } or CppObjCGenericType =>
             Map(p.ElementType) ?? "ObjCRuntime.ObjCObject",
         CppPointerType p => Pointer(p.ElementType),
         CppArrayType a => Pointer(a.ElementType),
@@ -77,7 +77,8 @@ internal sealed partial class GeneratorApp
         CppPointerType or CppEnum => true,
         CppArrayType { Size: > 0 } a => ArrayElement(a.ElementType) && SupportedField(a.ElementType),
         CppClass { ClassKind: CppClassKind.Struct } c => Framework(c) != null && Identifier(c.Name) && SupportedStruct(c),
-        CppPrimitiveType { Kind: CppPrimitiveKind.Bool or CppPrimitiveKind.Float or CppPrimitiveKind.Double } => true,
+        CppPrimitiveType { Kind: CppPrimitiveKind.Bool or CppPrimitiveKind.Float or CppPrimitiveKind.Double
+            or CppPrimitiveKind.ObjCClass or CppPrimitiveKind.ObjCObject or CppPrimitiveKind.ObjCSel } => true,
         _ => Integer(t) != null
     };
 

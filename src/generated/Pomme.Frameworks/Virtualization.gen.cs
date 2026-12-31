@@ -395,7 +395,8 @@ public static unsafe partial class Virtualization
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(VZGraphicsDisplayObserverProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "VZGraphicsDisplayObserver"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "VZGraphicsDisplayObserver"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_DisplayDidBeginReconfiguration { internal static nint Value; }
         public bool CanInvoke_DisplayDidBeginReconfiguration() =>
@@ -1076,7 +1077,8 @@ public static unsafe partial class Virtualization
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(VZUSBDeviceConfigurationProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "VZUSBDeviceConfiguration"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "VZUSBDeviceConfiguration"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_Uuid { internal static nint Value; }
         public Foundation.NSUUID Uuid() =>
@@ -1089,7 +1091,8 @@ public static unsafe partial class Virtualization
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(VZVirtualMachineDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "VZVirtualMachineDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "VZVirtualMachineDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_GuestDidStopVirtualMachine { internal static nint Value; }
         public bool CanInvoke_GuestDidStopVirtualMachine() =>
@@ -1158,7 +1161,8 @@ public static unsafe partial class Virtualization
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(VZUSBDeviceProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "VZUSBDevice"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "VZUSBDevice"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_UsbController { internal static nint Value; }
         public Virtualization.VZUSBController UsbController() =>
@@ -1359,7 +1363,8 @@ public static unsafe partial class Virtualization
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(VZNetworkBlockDeviceStorageDeviceAttachmentDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "VZNetworkBlockDeviceStorageDeviceAttachmentDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "VZNetworkBlockDeviceStorageDeviceAttachmentDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_AttachmentWasConnected { internal static nint Value; }
         public bool CanInvoke_AttachmentWasConnected() =>
@@ -1515,7 +1520,8 @@ public static unsafe partial class Virtualization
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(VZVirtioConsoleDeviceDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "VZVirtioConsoleDeviceDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "VZVirtioConsoleDeviceDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_ConsoleDeviceDidOpenPort { internal static nint Value; }
         public bool CanInvoke_ConsoleDeviceDidOpenPort() =>
@@ -1793,7 +1799,8 @@ public static unsafe partial class Virtualization
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(VZVirtioSocketListenerDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "VZVirtioSocketListenerDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "VZVirtioSocketListenerDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_ListenerShouldAcceptNewConnectionFromSocketDevice { internal static nint Value; }
         public bool CanInvoke_ListenerShouldAcceptNewConnectionFromSocketDevice() =>

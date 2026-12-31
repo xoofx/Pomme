@@ -68,7 +68,8 @@ public static unsafe partial class AVKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(AVCaptureViewDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "AVCaptureViewDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "AVCaptureViewDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_CaptureViewStartRecordingToFileOutput { internal static nint Value; }
         public void CaptureViewStartRecordingToFileOutput(AVKit.AVCaptureView arg_captureView, AVFoundation.AVCaptureFileOutput arg_fileOutput) =>
@@ -163,7 +164,8 @@ public static unsafe partial class AVKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(AVPictureInPictureControllerDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "AVPictureInPictureControllerDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "AVPictureInPictureControllerDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_PictureInPictureControllerWillStartPictureInPicture { internal static nint Value; }
         public bool CanInvoke_PictureInPictureControllerWillStartPictureInPicture() =>
@@ -200,7 +202,8 @@ public static unsafe partial class AVKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(AVPictureInPictureSampleBufferPlaybackDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "AVPictureInPictureSampleBufferPlaybackDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "AVPictureInPictureSampleBufferPlaybackDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_PictureInPictureControllerSetPlaying { internal static nint Value; }
         public void PictureInPictureControllerSetPlaying(AVKit.AVPictureInPictureController arg_pictureInPictureController, bool arg_playing) =>
@@ -370,7 +373,8 @@ public static unsafe partial class AVKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(AVPlayerViewDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "AVPlayerViewDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "AVPlayerViewDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_PlayerViewWillEnterFullScreen { internal static nint Value; }
         public bool CanInvoke_PlayerViewWillEnterFullScreen() =>
@@ -402,7 +406,8 @@ public static unsafe partial class AVKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(AVPlayerViewPictureInPictureDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "AVPlayerViewPictureInPictureDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "AVPlayerViewPictureInPictureDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_PlayerViewWillStartPictureInPicture { internal static nint Value; }
         public bool CanInvoke_PlayerViewWillStartPictureInPicture() =>
@@ -476,7 +481,8 @@ public static unsafe partial class AVKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(AVRoutePickerViewDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "AVRoutePickerViewDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "AVRoutePickerViewDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_RoutePickerViewWillBeginPresentingRoutes { internal static nint Value; }
         public bool CanInvoke_RoutePickerViewWillBeginPresentingRoutes() =>
@@ -528,7 +534,8 @@ public static unsafe partial class AVKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(AVLegibleMediaOptionsMenuControllerDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "AVLegibleMediaOptionsMenuControllerDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "AVLegibleMediaOptionsMenuControllerDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_LegibleMenuControllerDidChangeMenuState { internal static nint Value; }
         public bool CanInvoke_LegibleMenuControllerDidChangeMenuState() =>

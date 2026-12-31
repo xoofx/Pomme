@@ -709,7 +709,8 @@ public static unsafe partial class WebKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(WKScriptMessageHandlerProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "WKScriptMessageHandler"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "WKScriptMessageHandler"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_UserContentControllerDidReceiveScriptMessage { internal static nint Value; }
         public void UserContentControllerDidReceiveScriptMessage(WebKit.WKUserContentController arg_userContentController, WebKit.WKScriptMessage arg_message) =>
@@ -780,7 +781,8 @@ public static unsafe partial class WebKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(WKScriptMessageHandlerWithReplyProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "WKScriptMessageHandlerWithReply"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "WKScriptMessageHandlerWithReply"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_UserContentControllerDidReceiveScriptMessageReplyHandler { internal static nint Value; }
         public void UserContentControllerDidReceiveScriptMessageReplyHandler(WebKit.WKUserContentController arg_userContentController, WebKit.WKScriptMessage arg_message, nint arg_replyHandler) =>
@@ -1016,7 +1018,8 @@ public static unsafe partial class WebKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(WKHTTPCookieStoreObserverProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "WKHTTPCookieStoreObserver"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "WKHTTPCookieStoreObserver"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_CookiesDidChangeInCookieStore { internal static nint Value; }
         public bool CanInvoke_CookiesDidChangeInCookieStore() =>
@@ -1028,7 +1031,8 @@ public static unsafe partial class WebKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(WKWebExtensionControllerDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "WKWebExtensionControllerDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "WKWebExtensionControllerDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_WebExtensionControllerOpenWindowsForExtensionContext { internal static nint Value; }
         public bool CanInvoke_WebExtensionControllerOpenWindowsForExtensionContext() =>
@@ -1095,7 +1099,8 @@ public static unsafe partial class WebKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(WKWebExtensionWindowProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "WKWebExtensionWindow"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "WKWebExtensionWindow"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_TabsForWebExtensionContext { internal static nint Value; }
         public bool CanInvoke_TabsForWebExtensionContext() =>
@@ -1552,7 +1557,8 @@ public static unsafe partial class WebKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(WKWebExtensionTabProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "WKWebExtensionTab"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "WKWebExtensionTab"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_WindowForWebExtensionContext { internal static nint Value; }
         public bool CanInvoke_WindowForWebExtensionContext() =>
@@ -1999,7 +2005,8 @@ public static unsafe partial class WebKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(WKURLSchemeHandlerProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "WKURLSchemeHandler"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "WKURLSchemeHandler"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_WebViewStartURLSchemeTask { internal static nint Value; }
         public void WebViewStartURLSchemeTask(WebKit.WKWebView arg_webView, WebKit.WKURLSchemeTaskProtocol arg_urlSchemeTask) =>
@@ -2012,7 +2019,8 @@ public static unsafe partial class WebKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(WKURLSchemeTaskProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "WKURLSchemeTask"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "WKURLSchemeTask"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_DidReceiveResponse { internal static nint Value; }
         public void DidReceiveResponse(Foundation.NSURLResponse arg_response) =>
@@ -2034,7 +2042,8 @@ public static unsafe partial class WebKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(WKNavigationDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "WKNavigationDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "WKNavigationDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_WebViewDecidePolicyForNavigationActionDecisionHandler { internal static nint Value; }
         public bool CanInvoke_WebViewDecidePolicyForNavigationActionDecisionHandler() =>
@@ -2116,7 +2125,8 @@ public static unsafe partial class WebKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(WKUIDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "WKUIDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "WKUIDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_WebViewCreateWebViewWithConfigurationForNavigationActionWindowFeatures { internal static nint Value; }
         public bool CanInvoke_WebViewCreateWebViewWithConfigurationForNavigationActionWindowFeatures() =>
@@ -2229,7 +2239,8 @@ public static unsafe partial class WebKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(WKDownloadDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "WKDownloadDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "WKDownloadDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_DownloadDecideDestinationUsingResponseSuggestedFilenameCompletionHandler { internal static nint Value; }
         public void DownloadDecideDestinationUsingResponseSuggestedFilenameCompletionHandler(WebKit.WKDownload arg_download, Foundation.NSURLResponse arg_response, Foundation.NSString arg_suggestedFilename, nint arg_completionHandler) =>
@@ -2602,7 +2613,8 @@ public static unsafe partial class WebKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(DOMEventTargetProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "DOMEventTarget"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "DOMEventTarget"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_AddEventListenerListenerUseCapture { internal static nint Value; }
@@ -4484,7 +4496,8 @@ public static unsafe partial class WebKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(DOMEventListenerProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "DOMEventListener"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "DOMEventListener"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_HandleEvent { internal static nint Value; }
         public void HandleEvent(WebKit.DOMEvent arg_event) =>
@@ -4642,7 +4655,8 @@ public static unsafe partial class WebKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(DOMNodeFilterProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "DOMNodeFilter"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "DOMNodeFilter"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_AcceptNode { internal static nint Value; }
         public short AcceptNode(WebKit.DOMNode arg_n) =>
@@ -4748,7 +4762,8 @@ public static unsafe partial class WebKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(DOMXPathNSResolverProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "DOMXPathNSResolver"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "DOMXPathNSResolver"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_LookupNamespaceURI { internal static nint Value; }
         public Foundation.NSString LookupNamespaceURI(Foundation.NSString arg_prefix) =>
@@ -7850,7 +7865,8 @@ public static unsafe partial class WebKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(WebDocumentViewProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "WebDocumentView"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "WebDocumentView"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_SetDataSource { internal static nint Value; }
         public void SetDataSource(WebKit.WebDataSource arg_dataSource) =>
@@ -7931,7 +7947,8 @@ public static unsafe partial class WebKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(WebDocumentRepresentationProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "WebDocumentRepresentation"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "WebDocumentRepresentation"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_SetDataSource { internal static nint Value; }
         public void SetDataSource(WebKit.WebDataSource arg_dataSource) =>
@@ -8382,7 +8399,8 @@ public static unsafe partial class WebKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(WebUIDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "WebUIDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "WebUIDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_WebViewCreateWebViewWithRequest { internal static nint Value; }
         public bool CanInvoke_WebViewCreateWebViewWithRequest() =>
@@ -8604,7 +8622,8 @@ public static unsafe partial class WebKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(WebOpenPanelResultListenerProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "WebOpenPanelResultListener"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "WebOpenPanelResultListener"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_ChooseFilename { internal static nint Value; }
         public void ChooseFilename(Foundation.NSString arg_fileName) =>
@@ -8620,7 +8639,8 @@ public static unsafe partial class WebKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(WebResourceLoadDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "WebResourceLoadDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "WebResourceLoadDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_WebViewIdentifierForInitialRequestFromDataSource { internal static nint Value; }
         public bool CanInvoke_WebViewIdentifierForInitialRequestFromDataSource() =>
@@ -8672,7 +8692,8 @@ public static unsafe partial class WebKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(WebDownloadDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "WebDownloadDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "WebDownloadDelegate"u8);
         public Foundation.NSURLDownloadDelegateProtocol AsNSURLDownloadDelegateProtocol => new(Handle);
         private static class Cache_DownloadWindowForAuthenticationSheet { internal static nint Value; }
         public bool CanInvoke_DownloadWindowForAuthenticationSheet() =>
@@ -8692,7 +8713,8 @@ public static unsafe partial class WebKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(WebFrameLoadDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "WebFrameLoadDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "WebFrameLoadDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_WebViewDidStartProvisionalLoadForFrame { internal static nint Value; }
         public bool CanInvoke_WebViewDidStartProvisionalLoadForFrame() =>
@@ -8774,7 +8796,8 @@ public static unsafe partial class WebKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(WebPolicyDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "WebPolicyDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "WebPolicyDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_WebViewDecidePolicyForNavigationActionRequestFrameDecisionListener { internal static nint Value; }
         public bool CanInvoke_WebViewDecidePolicyForNavigationActionRequestFrameDecisionListener() =>
@@ -8801,7 +8824,8 @@ public static unsafe partial class WebKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(WebPolicyDecisionListenerProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "WebPolicyDecisionListener"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "WebPolicyDecisionListener"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_Use { internal static nint Value; }
         public void Use() =>
@@ -9003,7 +9027,8 @@ public static unsafe partial class WebKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(WebDocumentSearchingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "WebDocumentSearching"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "WebDocumentSearching"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_SearchForDirectionCaseSensitiveWrap { internal static nint Value; }
         public bool SearchForDirectionCaseSensitiveWrap(Foundation.NSString arg_string, bool arg_forward, bool arg_caseFlag, bool arg_wrapFlag) =>
@@ -9013,7 +9038,8 @@ public static unsafe partial class WebKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(WebDocumentTextProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "WebDocumentText"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "WebDocumentText"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_SupportsTextEncoding { internal static nint Value; }
         public bool SupportsTextEncoding() =>
@@ -9041,7 +9067,8 @@ public static unsafe partial class WebKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(WebEditingDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "WebEditingDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "WebEditingDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_WebViewShouldBeginEditingInDOMRange { internal static nint Value; }
         public bool CanInvoke_WebViewShouldBeginEditingInDOMRange() =>
@@ -9173,7 +9200,8 @@ public static unsafe partial class WebKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(WebPlugInViewFactoryProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "WebPlugInViewFactory"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "WebPlugInViewFactory"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_PlugInViewWithArguments { internal static nint Value; }
         public static AppKit.NSView PlugInViewWithArguments(ObjCRuntime.ObjCClass receiver, Foundation.NSDictionary arg_arguments) =>

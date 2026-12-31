@@ -609,7 +609,8 @@ public static unsafe partial class Matter
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MTRDeviceAttestationDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MTRDeviceAttestationDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MTRDeviceAttestationDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_DeviceAttestationCompletedForControllerOpaqueDeviceHandleAttestationDeviceInfoError { internal static nint Value; }
         public bool CanInvoke_DeviceAttestationCompletedForControllerOpaqueDeviceHandleAttestationDeviceInfoError() =>
@@ -901,7 +902,8 @@ public static unsafe partial class Matter
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MTRDeviceControllerDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MTRDeviceControllerDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MTRDeviceControllerDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_ControllerStatusUpdate { internal static nint Value; }
         public bool CanInvoke_ControllerStatusUpdate() =>
@@ -958,7 +960,8 @@ public static unsafe partial class Matter
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MTRCommissionableBrowserDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MTRCommissionableBrowserDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MTRCommissionableBrowserDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_ControllerDidFindCommissionableDevice { internal static nint Value; }
         public void ControllerDidFindCommissionableDevice(Matter.MTRDeviceController arg_controller, Matter.MTRCommissionableBrowserResult arg_device) =>
@@ -1170,7 +1173,8 @@ public static unsafe partial class Matter
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MTRDeviceDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MTRDeviceDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MTRDeviceDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_DeviceStateChanged { internal static nint Value; }
         public void DeviceStateChanged(Matter.MTRDevice arg_device, Matter.MTRDeviceState arg_state) =>
@@ -26064,7 +26068,8 @@ public static unsafe partial class Matter
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MTRKeypairProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MTRKeypair"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MTRKeypair"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_CopyPublicKey { internal static nint Value; }
         public bool CanInvoke_CopyPublicKey() =>
@@ -26220,7 +26225,8 @@ public static unsafe partial class Matter
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MTROperationalCertificateIssuerProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MTROperationalCertificateIssuer"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MTROperationalCertificateIssuer"u8);
         private static class Cache_IssueOperationalCertificateForRequestAttestationInfoControllerCompletion { internal static nint Value; }
         public void IssueOperationalCertificateForRequestAttestationInfoControllerCompletion(Matter.MTROperationalCSRInfo arg_csrInfo, Matter.MTRDeviceAttestationInfo arg_attestationInfo, Matter.MTRDeviceController arg_controller, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, Matter.MTROperationalCSRInfo, Matter.MTRDeviceAttestationInfo, Matter.MTRDeviceController, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IssueOperationalCertificateForRequestAttestationInfoControllerCompletion.Value, Native.Library, "issueOperationalCertificateForRequest:attestationInfo:controller:completion:"u8), arg_csrInfo, arg_attestationInfo, arg_controller, arg_completion);
@@ -26232,7 +26238,8 @@ public static unsafe partial class Matter
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MTRNOCChainIssuerProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MTRNOCChainIssuer"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MTRNOCChainIssuer"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_OnNOCChainGenerationNeededAttestationInfoOnNOCChainGenerationComplete { internal static nint Value; }
         public void OnNOCChainGenerationNeededAttestationInfoOnNOCChainGenerationComplete(Matter.CSRInfo arg_csrInfo, Matter.AttestationInfo arg_attestationInfo, nint arg_onNOCChainGenerationComplete) =>
@@ -26242,7 +26249,8 @@ public static unsafe partial class Matter
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MTRDevicePairingDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MTRDevicePairingDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MTRDevicePairingDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_OnStatusUpdate { internal static nint Value; }
         public bool CanInvoke_OnStatusUpdate() =>
@@ -67630,7 +67638,8 @@ public static unsafe partial class Matter
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MTRCommissioningDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MTRCommissioningDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MTRCommissioningDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_CommissioningReadCommissioneeInfo { internal static nint Value; }
         public bool CanInvoke_CommissioningReadCommissioneeInfo() =>
@@ -67695,7 +67704,8 @@ public static unsafe partial class Matter
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MTRDeviceControllerServerProtocolProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MTRDeviceControllerServerProtocol"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MTRDeviceControllerServerProtocol"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_GetAnyDeviceControllerWithCompletion { internal static nint Value; }
         public void GetAnyDeviceControllerWithCompletion(nint arg_completion) =>
@@ -67736,7 +67746,8 @@ public static unsafe partial class Matter
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MTRDeviceControllerClientProtocolProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MTRDeviceControllerClientProtocol"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MTRDeviceControllerClientProtocol"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_HandleReportWithControllerNodeIdValuesError { internal static nint Value; }
         public void HandleReportWithControllerNodeIdValuesError(ObjCRuntime.ObjCObject arg_controller, ulong arg_nodeId, ObjCRuntime.ObjCObject arg_values, Foundation.NSError arg_error) =>
@@ -67790,7 +67801,8 @@ public static unsafe partial class Matter
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MTRStorageProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MTRStorage"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MTRStorage"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_StorageDataForKey { internal static nint Value; }
         public Foundation.NSData StorageDataForKey(Foundation.NSString arg_key) =>
@@ -67806,7 +67818,8 @@ public static unsafe partial class Matter
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MTROTAProviderDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MTROTAProviderDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MTROTAProviderDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_HandleQueryImageForNodeIDControllerParamsCompletion { internal static nint Value; }
         public bool CanInvoke_HandleQueryImageForNodeIDControllerParamsCompletion() =>
@@ -68073,7 +68086,8 @@ public static unsafe partial class Matter
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MTRPersistentStorageDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MTRPersistentStorageDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MTRPersistentStorageDelegate"u8);
         public Matter.MTRStorageProtocol AsMTRStorageProtocol => new(Handle);
     }
     public readonly partial struct MTRControllerFactory(nint handle) : ObjCRuntime.IObjCObject
@@ -68106,7 +68120,8 @@ public static unsafe partial class Matter
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MTRDeviceControllerStorageDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MTRDeviceControllerStorageDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MTRDeviceControllerStorageDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_ControllerValueForKeySecurityLevelSharingType { internal static nint Value; }
         public Foundation.NSSecureCodingProtocol ControllerValueForKeySecurityLevelSharingType(Matter.MTRDeviceController arg_controller, Foundation.NSString arg_key, Matter.MTRStorageSecurityLevel arg_securityLevel, Matter.MTRStorageSharingType arg_sharingType) =>
@@ -68441,7 +68456,8 @@ public static unsafe partial class Matter
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MTRXPCClientProtocol_MTRDeviceProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MTRXPCClientProtocol_MTRDevice"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MTRXPCClientProtocol_MTRDevice"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_DeviceStateChanged { internal static nint Value; }
         public void DeviceStateChanged(Foundation.NSNumber arg_nodeID, Matter.MTRDeviceState arg_state) =>
@@ -68469,7 +68485,8 @@ public static unsafe partial class Matter
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MTRXPCClientProtocol_MTRDeviceControllerProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MTRXPCClientProtocol_MTRDeviceController"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MTRXPCClientProtocol_MTRDeviceController"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_ControllerControllerConfigurationUpdated { internal static nint Value; }
         public bool CanInvoke_ControllerControllerConfigurationUpdated() =>
@@ -68481,7 +68498,8 @@ public static unsafe partial class Matter
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MTRXPCClientProtocolProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MTRXPCClientProtocol"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MTRXPCClientProtocol"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         public Matter.MTRXPCClientProtocol_MTRDeviceProtocol AsMTRXPCClientProtocol_MTRDeviceProtocol => new(Handle);
         public Matter.MTRXPCClientProtocol_MTRDeviceControllerProtocol AsMTRXPCClientProtocol_MTRDeviceControllerProtocol => new(Handle);
@@ -68490,7 +68508,8 @@ public static unsafe partial class Matter
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MTRXPCServerProtocol_MTRDeviceProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MTRXPCServerProtocol_MTRDevice"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MTRXPCServerProtocol_MTRDevice"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_DeviceControllerNodeIDGetStateWithReply { internal static nint Value; }
         public void DeviceControllerNodeIDGetStateWithReply(Foundation.NSUUID arg_controller, Foundation.NSNumber arg_nodeID, nint arg_reply) =>
@@ -68537,7 +68556,8 @@ public static unsafe partial class Matter
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MTRXPCServerProtocol_MTRDeviceControllerProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MTRXPCServerProtocol_MTRDeviceController"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MTRXPCServerProtocol_MTRDeviceController"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_DeviceControllerDeleteNodeID { internal static nint Value; }
         public bool CanInvoke_DeviceControllerDeleteNodeID() =>
@@ -68569,7 +68589,8 @@ public static unsafe partial class Matter
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MTRXPCServerProtocolProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MTRXPCServerProtocol"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MTRXPCServerProtocol"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         public Matter.MTRXPCServerProtocol_MTRDeviceProtocol AsMTRXPCServerProtocol_MTRDeviceProtocol => new(Handle);
         public Matter.MTRXPCServerProtocol_MTRDeviceControllerProtocol AsMTRXPCServerProtocol_MTRDeviceControllerProtocol => new(Handle);

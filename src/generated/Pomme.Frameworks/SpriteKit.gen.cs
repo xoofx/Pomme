@@ -445,7 +445,8 @@ public static unsafe partial class SpriteKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(SKWarpableProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "SKWarpable"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "SKWarpable"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_WarpGeometry { internal static nint Value; }
         public SpriteKit.SKWarpGeometry WarpGeometry() =>
@@ -694,7 +695,8 @@ public static unsafe partial class SpriteKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(SKSceneDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "SKSceneDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "SKSceneDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_UpdateForScene { internal static nint Value; }
         public bool CanInvoke_UpdateForScene() =>
@@ -780,7 +782,8 @@ public static unsafe partial class SpriteKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(SKPhysicsContactDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "SKPhysicsContactDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "SKPhysicsContactDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_DidBeginContact { internal static nint Value; }
         public bool CanInvoke_DidBeginContact() =>
@@ -1163,7 +1166,8 @@ public static unsafe partial class SpriteKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(SKViewDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "SKViewDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "SKViewDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_ViewShouldRenderAtTime { internal static nint Value; }
         public bool CanInvoke_ViewShouldRenderAtTime() =>

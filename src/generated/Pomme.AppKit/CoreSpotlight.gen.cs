@@ -1207,7 +1207,8 @@ public static unsafe partial class CoreSpotlight
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(CSSearchableIndexDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "CSSearchableIndexDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "CSSearchableIndexDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_SearchableIndexReindexAllSearchableItemsWithAcknowledgementHandler { internal static nint Value; }
         public void SearchableIndexReindexAllSearchableItemsWithAcknowledgementHandler(CoreSpotlight.CSSearchableIndex arg_searchableIndex, nint arg_acknowledgementHandler) =>

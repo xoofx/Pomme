@@ -10,21 +10,24 @@ public static unsafe partial class SoundAnalysis
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(SNRequestProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "SNRequest"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "SNRequest"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
     }
     public readonly partial struct SNResultProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(SNResultProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "SNResult"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "SNResult"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
     }
     public readonly partial struct SNResultsObservingProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(SNResultsObservingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "SNResultsObserving"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "SNResultsObserving"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_RequestDidProduceResult { internal static nint Value; }
         public void RequestDidProduceResult(SoundAnalysis.SNRequestProtocol arg_request, SoundAnalysis.SNResultProtocol arg_result) =>

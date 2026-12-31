@@ -654,7 +654,8 @@ public static unsafe partial class AudioToolbox
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(AUMessageChannelProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "AUMessageChannel"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "AUMessageChannel"u8);
         private static class Cache_CallAudioUnit { internal static nint Value; }
         public bool CanInvoke_CallAudioUnit() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_CallAudioUnit.Value, Native.Library, "callAudioUnit:"u8)));
@@ -1053,7 +1054,8 @@ public static unsafe partial class AudioToolbox
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(AUAudioUnitFactoryProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "AUAudioUnitFactory"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "AUAudioUnitFactory"u8);
         public Foundation.NSExtensionRequestHandlingProtocol AsNSExtensionRequestHandlingProtocol => new(Handle);
         private static class Cache_CreateAudioUnitWithComponentDescriptionError { internal static nint Value; }
         public AudioToolbox.AUAudioUnit CreateAudioUnitWithComponentDescriptionError(AudioToolbox.AudioComponentDescription arg_desc, Foundation.NSError* arg_error) =>

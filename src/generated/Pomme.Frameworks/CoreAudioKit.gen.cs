@@ -10,7 +10,8 @@ public static unsafe partial class CoreAudioKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(AUCustomViewPersistentDataProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "AUCustomViewPersistentData"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "AUCustomViewPersistentData"u8);
         private static class Cache_CustomViewPersistentData { internal static nint Value; }
         public Foundation.NSDictionary CustomViewPersistentData() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CustomViewPersistentData.Value, Native.Library, "customViewPersistentData"u8));

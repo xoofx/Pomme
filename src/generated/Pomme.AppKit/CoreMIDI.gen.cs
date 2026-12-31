@@ -787,7 +787,8 @@ public static unsafe partial class CoreMIDI
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MIDICIProfileResponderDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MIDICIProfileResponderDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MIDICIProfileResponderDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_ConnectInitiatorWithDeviceInfo { internal static nint Value; }
         public bool ConnectInitiatorWithDeviceInfo(Foundation.NSNumber arg_initiatorMUID, CoreMIDI.MIDICIDeviceInfo arg_deviceInfo) =>

@@ -1195,7 +1195,8 @@ public static unsafe partial class PassKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(PKPaymentAuthorizationViewControllerDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "PKPaymentAuthorizationViewControllerDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "PKPaymentAuthorizationViewControllerDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_PaymentAuthorizationViewControllerDidFinish { internal static nint Value; }
         public void PaymentAuthorizationViewControllerDidFinish(PassKit.PKPaymentAuthorizationViewController arg_controller) =>
@@ -1381,7 +1382,8 @@ public static unsafe partial class PassKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(PKPaymentAuthorizationControllerDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "PKPaymentAuthorizationControllerDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "PKPaymentAuthorizationControllerDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_PaymentAuthorizationControllerDidFinish { internal static nint Value; }
         public void PaymentAuthorizationControllerDidFinish(PassKit.PKPaymentAuthorizationController arg_controller) =>
@@ -1743,7 +1745,8 @@ public static unsafe partial class PassKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(PKPaymentInformationRequestHandlingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "PKPaymentInformationRequestHandling"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "PKPaymentInformationRequestHandling"u8);
         private static class Cache_HandleInformationRequestCompletion { internal static nint Value; }
         public void HandleInformationRequestCompletion(PassKit.PKBarcodeEventMetadataRequest arg_infoRequest, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, PassKit.PKBarcodeEventMetadataRequest, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HandleInformationRequestCompletion.Value, Native.Library, "handleInformationRequest:completion:"u8), arg_infoRequest, arg_completion);
@@ -2048,7 +2051,8 @@ public static unsafe partial class PassKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(PKIssuerProvisioningExtensionAuthorizationProvidingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "PKIssuerProvisioningExtensionAuthorizationProviding"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "PKIssuerProvisioningExtensionAuthorizationProviding"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_CompletionHandler { internal static nint Value; }
         public nint CompletionHandler() =>
@@ -2141,7 +2145,8 @@ public static unsafe partial class PassKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(PKVehicleConnectionDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "PKVehicleConnectionDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "PKVehicleConnectionDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_SessionDidChangeConnectionState { internal static nint Value; }
         public void SessionDidChangeConnectionState(PassKit.PKVehicleConnectionSessionConnectionState arg_newState) =>
@@ -2194,7 +2199,8 @@ public static unsafe partial class PassKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(PKIdentityDocumentDescriptorProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "PKIdentityDocumentDescriptor"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "PKIdentityDocumentDescriptor"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_IntentToStoreForElement { internal static nint Value; }
         public PassKit.PKIdentityIntentToStore IntentToStoreForElement(PassKit.PKIdentityElement arg_element) =>

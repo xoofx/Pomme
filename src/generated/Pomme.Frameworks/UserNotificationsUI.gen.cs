@@ -10,7 +10,8 @@ public static unsafe partial class UserNotificationsUI
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(UNNotificationContentExtensionProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "UNNotificationContentExtension"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "UNNotificationContentExtension"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_DidReceiveNotification { internal static nint Value; }
         public void DidReceiveNotification(UserNotifications.UNNotification arg_notification) =>

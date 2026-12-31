@@ -28,7 +28,8 @@ public static unsafe partial class OSLog
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(OSLogEntryFromProcessProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "OSLogEntryFromProcess"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "OSLogEntryFromProcess"u8);
         private static class Cache_ActivityIdentifier { internal static nint Value; }
         public ulong ActivityIdentifier() =>
             ((delegate* unmanaged<nint, nint, ulong>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ActivityIdentifier.Value, Native.Library, "activityIdentifier"u8));
@@ -49,7 +50,8 @@ public static unsafe partial class OSLog
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(OSLogEntryWithPayloadProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "OSLogEntryWithPayload"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "OSLogEntryWithPayload"u8);
         private static class Cache_Category { internal static nint Value; }
         public Foundation.NSString Category() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Category.Value, Native.Library, "category"u8));

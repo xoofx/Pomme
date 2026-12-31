@@ -12,6 +12,20 @@ namespace Pomme.Tests;
 public sealed unsafe class FrameworkTests
 {
     [TestMethod]
+    public void QualifiedObjectTypesPreserveNativePointerDepth()
+    {
+        // MXLaunchTaskID is a const NSString *const, whereas the error is NSError **.
+        delegate* managed<NSString, NSError*, bool> extend = &MetricKit.MXMetricManager.ExtendLaunchMeasurementForTaskIDError;
+        Assert.IsTrue(extend != null);
+        var type = NSObject.ClassStatic;
+        var header = new objc_object { isa = type };
+        Assert.AreEqual(type, header.isa);
+        Assert.IsGreaterThan(0, objc_getClassList(null, 0));
+        using var pool = new AutoreleasePool();
+        Assert.AreEqual(NSProtocolFromString(NSString.FromUtf8("NSCopying"u8)), NSCopyingProtocol.Protocol);
+    }
+
+    [TestMethod]
     public void AppKitCategoryKeepsFoundationReceiver()
     {
         using var pool = new AutoreleasePool();

@@ -1375,7 +1375,8 @@ public static unsafe partial class CoreData
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSFetchRequestResultProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSFetchRequestResult"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSFetchRequestResult"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
     }
     public readonly partial struct NSAsynchronousFetchResult(nint handle) : ObjCRuntime.IObjCObject
@@ -2196,7 +2197,8 @@ public static unsafe partial class CoreData
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSFetchedResultsControllerDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSFetchedResultsControllerDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSFetchedResultsControllerDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_ControllerDidChangeContentWithSnapshot { internal static nint Value; }
         public bool CanInvoke_ControllerDidChangeContentWithSnapshot() =>
@@ -2238,7 +2240,8 @@ public static unsafe partial class CoreData
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSFetchedResultsSectionInfoProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSFetchedResultsSectionInfo"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSFetchedResultsSectionInfo"u8);
         private static class Cache_Name { internal static nint Value; }
         public Foundation.NSString Name() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Name.Value, Native.Library, "name"u8));

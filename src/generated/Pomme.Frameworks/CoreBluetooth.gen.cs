@@ -71,7 +71,8 @@ public static unsafe partial class CoreBluetooth
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(CBCentralManagerDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "CBCentralManagerDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "CBCentralManagerDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_CentralManagerDidUpdateState { internal static nint Value; }
         public void CentralManagerDidUpdateState(CoreBluetooth.CBCentralManager arg_central) =>
@@ -188,7 +189,8 @@ public static unsafe partial class CoreBluetooth
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(CBPeripheralDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "CBPeripheralDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "CBPeripheralDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_PeripheralDidUpdateName { internal static nint Value; }
         public bool CanInvoke_PeripheralDidUpdateName() =>
@@ -447,7 +449,8 @@ public static unsafe partial class CoreBluetooth
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(CBPeripheralManagerDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "CBPeripheralManagerDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "CBPeripheralManagerDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_PeripheralManagerDidUpdateState { internal static nint Value; }
         public void PeripheralManagerDidUpdateState(CoreBluetooth.CBPeripheralManager arg_peripheral) =>

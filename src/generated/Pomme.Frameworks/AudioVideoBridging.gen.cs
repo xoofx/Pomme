@@ -124,7 +124,8 @@ public static unsafe partial class AudioVideoBridging
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(AVB17221EntityDiscoveryDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "AVB17221EntityDiscoveryDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "AVB17221EntityDiscoveryDelegate"u8);
         private static class Cache_DidAddRemoteEntityOn17221EntityDiscovery { internal static nint Value; }
         public void DidAddRemoteEntityOn17221EntityDiscovery(AudioVideoBridging.AVB17221Entity arg_newEntity, AudioVideoBridging.AVB17221EntityDiscovery arg_entityDiscovery) =>
             ((delegate* unmanaged<nint, nint, AudioVideoBridging.AVB17221Entity, AudioVideoBridging.AVB17221EntityDiscovery, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DidAddRemoteEntityOn17221EntityDiscovery.Value, Native.Library, "didAddRemoteEntity:on17221EntityDiscovery:"u8), arg_newEntity, arg_entityDiscovery);
@@ -364,7 +365,8 @@ public static unsafe partial class AudioVideoBridging
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(AVB17221AECPClientProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "AVB17221AECPClient"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "AVB17221AECPClient"u8);
         private static class Cache_AECPDidReceiveCommandOnInterface { internal static nint Value; }
         public bool AECPDidReceiveCommandOnInterface(AudioVideoBridging.AVB17221AECPMessage arg_message, AudioVideoBridging.AVB17221AECPInterface arg_anInterface) =>
             ((delegate* unmanaged<nint, nint, AudioVideoBridging.AVB17221AECPMessage, AudioVideoBridging.AVB17221AECPInterface, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AECPDidReceiveCommandOnInterface.Value, Native.Library, "AECPDidReceiveCommand:onInterface:"u8), arg_message, arg_anInterface);
@@ -476,7 +478,8 @@ public static unsafe partial class AudioVideoBridging
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(AVB17221ACMPClientProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "AVB17221ACMPClient"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "AVB17221ACMPClient"u8);
         private static class Cache_ACMPDidReceiveCommandOnInterface { internal static nint Value; }
         public bool ACMPDidReceiveCommandOnInterface(AudioVideoBridging.AVB17221ACMPMessage arg_message, AudioVideoBridging.AVB17221ACMPInterface arg_anInterface) =>
             ((delegate* unmanaged<nint, nint, AudioVideoBridging.AVB17221ACMPMessage, AudioVideoBridging.AVB17221ACMPInterface, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ACMPDidReceiveCommandOnInterface.Value, Native.Library, "ACMPDidReceiveCommand:onInterface:"u8), arg_message, arg_anInterface);

@@ -1089,42 +1089,48 @@ public static unsafe partial class Security
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(OS_sec_objectProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "OS_sec_object"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "OS_sec_object"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
     }
     public readonly partial struct OS_sec_trustProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(OS_sec_trustProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "OS_sec_trust"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "OS_sec_trust"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
     }
     public readonly partial struct OS_sec_identityProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(OS_sec_identityProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "OS_sec_identity"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "OS_sec_identity"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
     }
     public readonly partial struct OS_sec_certificateProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(OS_sec_certificateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "OS_sec_certificate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "OS_sec_certificate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
     }
     public readonly partial struct OS_sec_protocol_metadataProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(OS_sec_protocol_metadataProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "OS_sec_protocol_metadata"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "OS_sec_protocol_metadata"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
     }
     public readonly partial struct OS_sec_protocol_optionsProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(OS_sec_protocol_optionsProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "OS_sec_protocol_options"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "OS_sec_protocol_options"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
     }
     [StructLayout(LayoutKind.Explicit, Size = 32, Pack = 8)]

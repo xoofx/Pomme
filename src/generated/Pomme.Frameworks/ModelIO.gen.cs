@@ -10,7 +10,8 @@ public static unsafe partial class ModelIO
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MDLAssetResolverProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MDLAssetResolver"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MDLAssetResolver"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_CanResolveAssetNamed { internal static nint Value; }
         public bool CanResolveAssetNamed(Foundation.NSString arg_name) =>
@@ -255,7 +256,8 @@ public static unsafe partial class ModelIO
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MDLMeshBufferAllocatorProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MDLMeshBufferAllocator"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MDLMeshBufferAllocator"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_NewZone { internal static nint Value; }
         public ModelIO.MDLMeshBufferZoneProtocol NewZone(nuint arg_capacity) =>
@@ -280,7 +282,8 @@ public static unsafe partial class ModelIO
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MDLMeshBufferZoneProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MDLMeshBufferZone"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MDLMeshBufferZone"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_Capacity { internal static nint Value; }
         public nuint Capacity() =>
@@ -293,7 +296,8 @@ public static unsafe partial class ModelIO
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MDLMeshBufferProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MDLMeshBuffer"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MDLMeshBuffer"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_FillDataOffset { internal static nint Value; }
@@ -399,7 +403,8 @@ public static unsafe partial class ModelIO
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MDLNamedProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MDLNamed"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MDLNamed"u8);
         private static class Cache_Name { internal static nint Value; }
         public Foundation.NSString Name() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Name.Value, Native.Library, "name"u8));
@@ -411,14 +416,16 @@ public static unsafe partial class ModelIO
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MDLComponentProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MDLComponent"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MDLComponent"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
     }
     public readonly partial struct MDLTransformComponentProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MDLTransformComponentProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MDLTransformComponent"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MDLTransformComponent"u8);
         public ModelIO.MDLComponentProtocol AsMDLComponentProtocol => new(Handle);
         private static class Cache_ResetsTransform { internal static nint Value; }
         public bool ResetsTransform() =>
@@ -440,7 +447,8 @@ public static unsafe partial class ModelIO
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MDLObjectContainerComponentProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MDLObjectContainerComponent"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MDLObjectContainerComponent"u8);
         public ModelIO.MDLComponentProtocol AsMDLComponentProtocol => new(Handle);
         public Foundation.NSFastEnumerationProtocol AsNSFastEnumerationProtocol => new(Handle);
         private static class Cache_AddObject { internal static nint Value; }
@@ -914,7 +922,8 @@ public static unsafe partial class ModelIO
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MDLJointAnimationProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MDLJointAnimation"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MDLJointAnimation"u8);
     }
     public readonly partial struct MDLPackedJointAnimation(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -973,7 +982,8 @@ public static unsafe partial class ModelIO
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MDLLightProbeIrradianceDataSourceProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MDLLightProbeIrradianceDataSource"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MDLLightProbeIrradianceDataSource"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_SphericalHarmonicsLevel { internal static nint Value; }
         public bool CanInvoke_SphericalHarmonicsLevel() =>
@@ -2160,7 +2170,8 @@ public static unsafe partial class ModelIO
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MDLTransformOpProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MDLTransformOp"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MDLTransformOp"u8);
         private static class Cache_IsInverseOp { internal static nint Value; }
         public bool IsInverseOp() =>
             ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsInverseOp.Value, Native.Library, "IsInverseOp"u8));

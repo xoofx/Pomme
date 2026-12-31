@@ -57,7 +57,8 @@ public static unsafe partial class FinderSync
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(FIFinderSyncProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "FIFinderSync"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "FIFinderSync"u8);
         private static class Cache_MenuForMenuKind { internal static nint Value; }
         public bool CanInvoke_MenuForMenuKind() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_MenuForMenuKind.Value, Native.Library, "menuForMenuKind:"u8)));

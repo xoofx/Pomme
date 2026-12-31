@@ -152,7 +152,8 @@ public static unsafe partial class StoreKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(SKCloudServiceSetupViewControllerDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "SKCloudServiceSetupViewControllerDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "SKCloudServiceSetupViewControllerDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_CloudServiceSetupViewControllerDidDismiss { internal static nint Value; }
         public bool CanInvoke_CloudServiceSetupViewControllerDidDismiss() =>
@@ -393,14 +394,16 @@ public static unsafe partial class StoreKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(SKDownloaderExtensionProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "SKDownloaderExtension"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "SKDownloaderExtension"u8);
         public BackgroundAssets.BAManagedDownloaderExtensionProtocol AsBAManagedDownloaderExtensionProtocol => new(Handle);
     }
     public readonly partial struct SKOverlayDelegateProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(SKOverlayDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "SKOverlayDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "SKOverlayDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_StoreOverlayDidFailToLoadWithError { internal static nint Value; }
         public bool CanInvoke_StoreOverlayDidFailToLoadWithError() =>
@@ -653,7 +656,8 @@ public static unsafe partial class StoreKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(SKPaymentQueueDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "SKPaymentQueueDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "SKPaymentQueueDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_PaymentQueueShouldContinueTransactionInStorefront { internal static nint Value; }
         public bool CanInvoke_PaymentQueueShouldContinueTransactionInStorefront() =>
@@ -679,7 +683,8 @@ public static unsafe partial class StoreKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(SKPaymentTransactionObserverProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "SKPaymentTransactionObserver"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "SKPaymentTransactionObserver"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_PaymentQueueUpdatedTransactions { internal static nint Value; }
         public void PaymentQueueUpdatedTransactions(StoreKit.SKPaymentQueue arg_queue, Foundation.NSArray arg_transactions) =>
@@ -744,7 +749,8 @@ public static unsafe partial class StoreKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(SKRequestDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "SKRequestDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "SKRequestDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_RequestDidFinish { internal static nint Value; }
         public bool CanInvoke_RequestDidFinish() =>
@@ -761,7 +767,8 @@ public static unsafe partial class StoreKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(SKProductsRequestDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "SKProductsRequestDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "SKProductsRequestDelegate"u8);
         public StoreKit.SKRequestDelegateProtocol AsSKRequestDelegateProtocol => new(Handle);
         private static class Cache_ProductsRequestDidReceiveResponse { internal static nint Value; }
         public void ProductsRequestDidReceiveResponse(StoreKit.SKProductsRequest arg_request, StoreKit.SKProductsResponse arg_response) =>
@@ -856,7 +863,8 @@ public static unsafe partial class StoreKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(SKStoreProductViewControllerDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "SKStoreProductViewControllerDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "SKStoreProductViewControllerDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_ProductViewControllerDidFinish { internal static nint Value; }
         public bool CanInvoke_ProductViewControllerDidFinish() =>

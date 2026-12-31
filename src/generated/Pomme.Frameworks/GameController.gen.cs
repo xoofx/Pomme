@@ -38,7 +38,8 @@ public static unsafe partial class GameController
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(GCDeviceProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "GCDevice"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "GCDevice"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_HandlerQueue { internal static nint Value; }
         public ObjCRuntime.NSObject HandlerQueue() =>
@@ -315,41 +316,47 @@ public static unsafe partial class GameController
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(GCPhysicalInputElementNameProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "GCPhysicalInputElementName"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "GCPhysicalInputElementName"u8);
     }
     public readonly partial struct GCButtonElementNameProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(GCButtonElementNameProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "GCButtonElementName"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "GCButtonElementName"u8);
         public GameController.GCPhysicalInputElementNameProtocol AsGCPhysicalInputElementNameProtocol => new(Handle);
     }
     public readonly partial struct GCAxisElementNameProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(GCAxisElementNameProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "GCAxisElementName"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "GCAxisElementName"u8);
         public GameController.GCPhysicalInputElementNameProtocol AsGCPhysicalInputElementNameProtocol => new(Handle);
     }
     public readonly partial struct GCSwitchElementNameProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(GCSwitchElementNameProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "GCSwitchElementName"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "GCSwitchElementName"u8);
         public GameController.GCPhysicalInputElementNameProtocol AsGCPhysicalInputElementNameProtocol => new(Handle);
     }
     public readonly partial struct GCDirectionPadElementNameProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(GCDirectionPadElementNameProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "GCDirectionPadElementName"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "GCDirectionPadElementName"u8);
         public GameController.GCPhysicalInputElementNameProtocol AsGCPhysicalInputElementNameProtocol => new(Handle);
     }
     public readonly partial struct GCPhysicalInputElementProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(GCPhysicalInputElementProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "GCPhysicalInputElement"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "GCPhysicalInputElement"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_Aliases { internal static nint Value; }
         public Foundation.NSSet Aliases() =>
@@ -386,7 +393,8 @@ public static unsafe partial class GameController
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(GCLinearInputProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "GCLinearInput"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "GCLinearInput"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_ValueDidChangeHandler { internal static nint Value; }
         public nint ValueDidChangeHandler() =>
@@ -420,7 +428,8 @@ public static unsafe partial class GameController
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(GCPhysicalInputExtentsProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "GCPhysicalInputExtents"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "GCPhysicalInputExtents"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_ScaledValue { internal static nint Value; }
         public double ScaledValue() =>
@@ -436,7 +445,8 @@ public static unsafe partial class GameController
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(GCPhysicalInputSourceProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "GCPhysicalInputSource"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "GCPhysicalInputSource"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_ElementAliases { internal static nint Value; }
         public Foundation.NSSet ElementAliases() =>
@@ -455,7 +465,8 @@ public static unsafe partial class GameController
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(GCPressedStateInputProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "GCPressedStateInput"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "GCPressedStateInput"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_PressedDidChangeHandler { internal static nint Value; }
         public nint PressedDidChangeHandler() =>
@@ -480,7 +491,8 @@ public static unsafe partial class GameController
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(GCTouchedStateInputProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "GCTouchedStateInput"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "GCTouchedStateInput"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_TouchedDidChangeHandler { internal static nint Value; }
         public nint TouchedDidChangeHandler() =>
@@ -505,7 +517,8 @@ public static unsafe partial class GameController
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(GCButtonElementProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "GCButtonElement"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "GCButtonElement"u8);
         public GameController.GCPhysicalInputElementProtocol AsGCPhysicalInputElementProtocol => new(Handle);
         private static class Cache_PressedInput { internal static nint Value; }
         public ObjCRuntime.ObjCObject PressedInput() =>
@@ -521,7 +534,8 @@ public static unsafe partial class GameController
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(GCAxisInputProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "GCAxisInput"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "GCAxisInput"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_ValueDidChangeHandler { internal static nint Value; }
         public nint ValueDidChangeHandler() =>
@@ -552,7 +566,8 @@ public static unsafe partial class GameController
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(GCRelativeInputProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "GCRelativeInput"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "GCRelativeInput"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_DeltaDidChangeHandler { internal static nint Value; }
         public nint DeltaDidChangeHandler() =>
@@ -580,7 +595,8 @@ public static unsafe partial class GameController
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(GCAxisElementProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "GCAxisElement"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "GCAxisElement"u8);
         public GameController.GCPhysicalInputElementProtocol AsGCPhysicalInputElementProtocol => new(Handle);
         private static class Cache_AbsoluteInput { internal static nint Value; }
         public GameController.GCAxisInputProtocol AbsoluteInput() =>
@@ -593,7 +609,8 @@ public static unsafe partial class GameController
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(GCSwitchPositionInputProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "GCSwitchPositionInput"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "GCSwitchPositionInput"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_PositionDidChangeHandler { internal static nint Value; }
         public nint PositionDidChangeHandler() =>
@@ -627,7 +644,8 @@ public static unsafe partial class GameController
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(GCSwitchElementProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "GCSwitchElement"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "GCSwitchElement"u8);
         public GameController.GCPhysicalInputElementProtocol AsGCPhysicalInputElementProtocol => new(Handle);
         private static class Cache_PositionInput { internal static nint Value; }
         public GameController.GCSwitchPositionInputProtocol PositionInput() =>
@@ -637,7 +655,8 @@ public static unsafe partial class GameController
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(GCAxis2DInputProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "GCAxis2DInput"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "GCAxis2DInput"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_ValueDidChangeHandler { internal static nint Value; }
         public nint ValueDidChangeHandler() =>
@@ -668,7 +687,8 @@ public static unsafe partial class GameController
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(GCDirectionPadElementProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "GCDirectionPadElement"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "GCDirectionPadElement"u8);
         public GameController.GCPhysicalInputElementProtocol AsGCPhysicalInputElementProtocol => new(Handle);
         private static class Cache_XyAxes { internal static nint Value; }
         public GameController.GCAxis2DInputProtocol XyAxes() =>
@@ -696,7 +716,8 @@ public static unsafe partial class GameController
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(GCDevicePhysicalInputStateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "GCDevicePhysicalInputState"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "GCDevicePhysicalInputState"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_ObjectForKeyedSubscript { internal static nint Value; }
         public GameController.GCPhysicalInputElementProtocol ObjectForKeyedSubscript(Foundation.NSString arg_key) =>
@@ -730,7 +751,8 @@ public static unsafe partial class GameController
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(GCDevicePhysicalInputStateDiffProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "GCDevicePhysicalInputStateDiff"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "GCDevicePhysicalInputStateDiff"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_ChangeForElement { internal static nint Value; }
         public GameController.GCDevicePhysicalInputElementChange ChangeForElement(GameController.GCPhysicalInputElementProtocol arg_element) =>
@@ -743,7 +765,8 @@ public static unsafe partial class GameController
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(GCDevicePhysicalInputProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "GCDevicePhysicalInput"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "GCDevicePhysicalInput"u8);
         public GameController.GCDevicePhysicalInputStateProtocol AsGCDevicePhysicalInputStateProtocol => new(Handle);
         private static class Cache_Capture { internal static nint Value; }
         public GameController.GCDevicePhysicalInputStateProtocol Capture() =>

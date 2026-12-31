@@ -337,7 +337,8 @@ public static unsafe partial class PDFKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(PDFDocumentDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "PDFDocumentDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "PDFDocumentDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_DocumentDidUnlock { internal static nint Value; }
         public bool CanInvoke_DocumentDidUnlock() =>
@@ -1407,7 +1408,8 @@ public static unsafe partial class PDFKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(PDFViewDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "PDFViewDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "PDFViewDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_PDFViewWillClickOnLinkWithURL { internal static nint Value; }
         public bool CanInvoke_PDFViewWillClickOnLinkWithURL() =>
@@ -1449,7 +1451,8 @@ public static unsafe partial class PDFKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(PDFPageOverlayViewProviderProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "PDFPageOverlayViewProvider"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "PDFPageOverlayViewProvider"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_PdfViewOverlayViewForPage { internal static nint Value; }
         public AppKit.NSView PdfViewOverlayViewForPage(PDFKit.PDFView arg_view, PDFKit.PDFPage arg_page) =>

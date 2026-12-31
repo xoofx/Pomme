@@ -342,7 +342,8 @@ public static unsafe partial class CryptoTokenKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(TKSmartCardUserInteractionDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "TKSmartCardUserInteractionDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "TKSmartCardUserInteractionDelegate"u8);
         private static class Cache_CharacterEnteredInUserInteraction { internal static nint Value; }
         public bool CanInvoke_CharacterEnteredInUserInteraction() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_CharacterEnteredInUserInteraction.Value, Native.Library, "characterEnteredInUserInteraction:"u8)));
@@ -547,7 +548,8 @@ public static unsafe partial class CryptoTokenKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(TKTokenDriverDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "TKTokenDriverDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "TKTokenDriverDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_TokenDriverTokenForConfigurationError { internal static nint Value; }
         public bool CanInvoke_TokenDriverTokenForConfigurationError() =>
@@ -564,7 +566,8 @@ public static unsafe partial class CryptoTokenKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(TKTokenDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "TKTokenDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "TKTokenDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_TokenCreateSessionWithError { internal static nint Value; }
         public CryptoTokenKit.TKTokenSession TokenCreateSessionWithError(CryptoTokenKit.TKToken arg_token, Foundation.NSError* arg_error) =>
@@ -733,7 +736,8 @@ public static unsafe partial class CryptoTokenKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(TKTokenSessionDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "TKTokenSessionDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "TKTokenSessionDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_TokenSessionBeginAuthForOperationConstraintError { internal static nint Value; }
         public bool CanInvoke_TokenSessionBeginAuthForOperationConstraintError() =>
@@ -888,7 +892,8 @@ public static unsafe partial class CryptoTokenKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(TKSmartCardTokenDriverDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "TKSmartCardTokenDriverDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "TKSmartCardTokenDriverDelegate"u8);
         public CryptoTokenKit.TKTokenDriverDelegateProtocol AsTKTokenDriverDelegateProtocol => new(Handle);
         private static class Cache_TokenDriverCreateTokenForSmartCardAIDError { internal static nint Value; }
         public CryptoTokenKit.TKSmartCardToken TokenDriverCreateTokenForSmartCardAIDError(CryptoTokenKit.TKSmartCardTokenDriver arg_driver, CryptoTokenKit.TKSmartCard arg_smartCard, Foundation.NSData arg_AID, Foundation.NSError* arg_error) =>

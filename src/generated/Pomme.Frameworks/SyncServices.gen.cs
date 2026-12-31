@@ -125,7 +125,8 @@ public static unsafe partial class SyncServices
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(ISyncFilteringProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "ISyncFiltering"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "ISyncFiltering"u8);
         public Foundation.NSCodingProtocol AsNSCodingProtocol => new(Handle);
         private static class Cache_IsEqual { internal static nint Value; }
         public bool IsEqual(ObjCRuntime.ObjCObject arg_anotherFilter) =>
@@ -382,7 +383,8 @@ public static unsafe partial class SyncServices
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(ISyncSessionDriverDataSourceProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "ISyncSessionDriverDataSource"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "ISyncSessionDriverDataSource"u8);
         private static class Cache_ClientIdentifier { internal static nint Value; }
         public Foundation.NSString ClientIdentifier() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ClientIdentifier.Value, Native.Library, "clientIdentifier"u8));
@@ -454,7 +456,8 @@ public static unsafe partial class SyncServices
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSPersistentStoreCoordinatorSyncingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSPersistentStoreCoordinatorSyncing"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSPersistentStoreCoordinatorSyncing"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_ManagedObjectContextsToMonitorWhenSyncingPersistentStoreCoordinator { internal static nint Value; }
         public bool CanInvoke_ManagedObjectContextsToMonitorWhenSyncingPersistentStoreCoordinator() =>

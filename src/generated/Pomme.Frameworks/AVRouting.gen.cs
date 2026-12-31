@@ -27,7 +27,8 @@ public static unsafe partial class AVRouting
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(AVCustomRoutingControllerDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "AVCustomRoutingControllerDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "AVCustomRoutingControllerDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_CustomRoutingControllerHandleEventCompletionHandler { internal static nint Value; }
         public void CustomRoutingControllerHandleEventCompletionHandler(AVRouting.AVCustomRoutingController arg_controller, AVRouting.AVCustomRoutingEvent arg_event, nint arg_completionHandler) =>
@@ -87,7 +88,8 @@ public static unsafe partial class AVRouting
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(AVRoutingPlaybackParticipantProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "AVRoutingPlaybackParticipant"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "AVRoutingPlaybackParticipant"u8);
     }
     public enum AVCustomRoutingEventReason : long
     {

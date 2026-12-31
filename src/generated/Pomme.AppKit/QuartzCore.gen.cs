@@ -521,7 +521,8 @@ public static unsafe partial class QuartzCore
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(CAMediaTimingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "CAMediaTiming"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "CAMediaTiming"u8);
         private static class Cache_BeginTime { internal static nint Value; }
         public double BeginTime() =>
             ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BeginTime.Value, Native.Library, "beginTime"u8));
@@ -595,7 +596,8 @@ public static unsafe partial class QuartzCore
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(CALayoutManagerProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "CALayoutManager"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "CALayoutManager"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_PreferredSizeOfLayer { internal static nint Value; }
         public bool CanInvoke_PreferredSizeOfLayer() =>
@@ -617,7 +619,8 @@ public static unsafe partial class QuartzCore
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(CAActionProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "CAAction"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "CAAction"u8);
         private static class Cache_RunActionForKeyObjectArguments { internal static nint Value; }
         public void RunActionForKeyObjectArguments(Foundation.NSString arg_event, ObjCRuntime.ObjCObject arg_anObject, Foundation.NSDictionary arg_dict) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, ObjCRuntime.ObjCObject, Foundation.NSDictionary, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RunActionForKeyObjectArguments.Value, Native.Library, "runActionForKey:object:arguments:"u8), arg_event, arg_anObject, arg_dict);
@@ -692,7 +695,8 @@ public static unsafe partial class QuartzCore
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(CAAnimationDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "CAAnimationDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "CAAnimationDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_AnimationDidStart { internal static nint Value; }
         public bool CanInvoke_AnimationDidStart() =>
@@ -716,7 +720,8 @@ public static unsafe partial class QuartzCore
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(CALayerDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "CALayerDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "CALayerDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_DisplayLayer { internal static nint Value; }
         public bool CanInvoke_DisplayLayer() =>
@@ -964,11 +969,11 @@ public static unsafe partial class QuartzCore
         public void SetEndProgress(float arg_endProgress) =>
             ((delegate* unmanaged<nint, nint, float, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetEndProgress.Value, Native.Library, "setEndProgress:"u8), arg_endProgress);
         private static class Cache_Filter { internal static nint Value; }
-        public ObjCRuntime.ObjCObject* Filter() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Filter.Value, Native.Library, "filter"u8));
+        public ObjCRuntime.ObjCObject Filter() =>
+            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Filter.Value, Native.Library, "filter"u8));
         private static class Cache_SetFilter { internal static nint Value; }
-        public void SetFilter(ObjCRuntime.ObjCObject* arg_filter) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject*, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetFilter.Value, Native.Library, "setFilter:"u8), arg_filter);
+        public void SetFilter(ObjCRuntime.ObjCObject arg_filter) =>
+            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetFilter.Value, Native.Library, "setFilter:"u8), arg_filter);
     }
     public readonly partial struct CAAnimationGroup(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1099,7 +1104,8 @@ public static unsafe partial class QuartzCore
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(CAMetalDrawableProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "CAMetalDrawable"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "CAMetalDrawable"u8);
         public Metal.MTLDrawableProtocol AsMTLDrawableProtocol => new(Handle);
         private static class Cache_Texture { internal static nint Value; }
         public Metal.MTLTextureProtocol Texture() =>
@@ -1218,7 +1224,8 @@ public static unsafe partial class QuartzCore
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(CAMetalDisplayLinkDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "CAMetalDisplayLinkDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "CAMetalDisplayLinkDelegate"u8);
         private static class Cache_MetalDisplayLinkNeedsUpdate { internal static nint Value; }
         public void MetalDisplayLinkNeedsUpdate(QuartzCore.CAMetalDisplayLink arg_link, QuartzCore.CAMetalDisplayLinkUpdate arg_update) =>
             ((delegate* unmanaged<nint, nint, QuartzCore.CAMetalDisplayLink, QuartzCore.CAMetalDisplayLinkUpdate, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MetalDisplayLinkNeedsUpdate.Value, Native.Library, "metalDisplayLink:needsUpdate:"u8), arg_link, arg_update);

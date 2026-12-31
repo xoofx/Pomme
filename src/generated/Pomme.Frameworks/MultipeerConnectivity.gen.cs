@@ -79,7 +79,8 @@ public static unsafe partial class MultipeerConnectivity
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MCSessionDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MCSessionDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MCSessionDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_SessionPeerDidChangeState { internal static nint Value; }
         public void SessionPeerDidChangeState(MultipeerConnectivity.MCSession arg_session, MultipeerConnectivity.MCPeerID arg_peerID, MultipeerConnectivity.MCSessionState arg_state) =>
@@ -138,7 +139,8 @@ public static unsafe partial class MultipeerConnectivity
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MCNearbyServiceAdvertiserDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MCNearbyServiceAdvertiserDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MCNearbyServiceAdvertiserDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_AdvertiserDidReceiveInvitationFromPeerWithContextInvitationHandler { internal static nint Value; }
         public void AdvertiserDidReceiveInvitationFromPeerWithContextInvitationHandler(MultipeerConnectivity.MCNearbyServiceAdvertiser arg_advertiser, MultipeerConnectivity.MCPeerID arg_peerID, Foundation.NSData arg_context, nint arg_invitationHandler) =>
@@ -185,7 +187,8 @@ public static unsafe partial class MultipeerConnectivity
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MCNearbyServiceBrowserDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MCNearbyServiceBrowserDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MCNearbyServiceBrowserDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_BrowserFoundPeerWithDiscoveryInfo { internal static nint Value; }
         public void BrowserFoundPeerWithDiscoveryInfo(MultipeerConnectivity.MCNearbyServiceBrowser arg_browser, MultipeerConnectivity.MCPeerID arg_peerID, Foundation.NSDictionary arg_info) =>
@@ -235,7 +238,8 @@ public static unsafe partial class MultipeerConnectivity
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MCAdvertiserAssistantDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MCAdvertiserAssistantDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MCAdvertiserAssistantDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_AdvertiserAssistantWillPresentInvitation { internal static nint Value; }
         public bool CanInvoke_AdvertiserAssistantWillPresentInvitation() =>
@@ -291,7 +295,8 @@ public static unsafe partial class MultipeerConnectivity
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MCBrowserViewControllerDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MCBrowserViewControllerDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MCBrowserViewControllerDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_BrowserViewControllerDidFinish { internal static nint Value; }
         public void BrowserViewControllerDidFinish(MultipeerConnectivity.MCBrowserViewController arg_browserViewController) =>

@@ -10,7 +10,8 @@ public static unsafe partial class QuickLookUI
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(QLPreviewItemProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "QLPreviewItem"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "QLPreviewItem"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_PreviewItemURL { internal static nint Value; }
         public Foundation.NSURL PreviewItemURL() =>
@@ -92,7 +93,8 @@ public static unsafe partial class QuickLookUI
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(QLPreviewPanelDataSourceProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "QLPreviewPanelDataSource"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "QLPreviewPanelDataSource"u8);
         private static class Cache_NumberOfPreviewItemsInPreviewPanel { internal static nint Value; }
         public nint NumberOfPreviewItemsInPreviewPanel(QuickLookUI.QLPreviewPanel arg_panel) =>
             ((delegate* unmanaged<nint, nint, QuickLookUI.QLPreviewPanel, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NumberOfPreviewItemsInPreviewPanel.Value, Native.Library, "numberOfPreviewItemsInPreviewPanel:"u8), arg_panel);
@@ -104,7 +106,8 @@ public static unsafe partial class QuickLookUI
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(QLPreviewPanelDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "QLPreviewPanelDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "QLPreviewPanelDelegate"u8);
         public AppKit.NSWindowDelegateProtocol AsNSWindowDelegateProtocol => new(Handle);
         private static class Cache_PreviewPanelHandleEvent { internal static nint Value; }
         public bool CanInvoke_PreviewPanelHandleEvent() =>
@@ -170,7 +173,8 @@ public static unsafe partial class QuickLookUI
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(QLPreviewingControllerProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "QLPreviewingController"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "QLPreviewingController"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_PreparePreviewOfSearchableItemWithIdentifierQueryStringCompletionHandler { internal static nint Value; }
         public bool CanInvoke_PreparePreviewOfSearchableItemWithIdentifierQueryStringCompletionHandler() =>

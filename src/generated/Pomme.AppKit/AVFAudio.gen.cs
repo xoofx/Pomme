@@ -560,7 +560,8 @@ public static unsafe partial class AVFAudio
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(AVAudioMixingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "AVAudioMixing"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "AVAudioMixing"u8);
         public AVFAudio.AVAudioStereoMixingProtocol AsAVAudioStereoMixingProtocol => new(Handle);
         public AVFAudio.AVAudio3DMixingProtocol AsAVAudio3DMixingProtocol => new(Handle);
         private static class Cache_DestinationForMixerBus { internal static nint Value; }
@@ -620,8 +621,8 @@ public static unsafe partial class AVFAudio
         public void Reset() =>
             ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Reset.Value, Native.Library, "reset"u8));
         private static class Cache_ConvertToBufferFromBufferError { internal static nint Value; }
-        public bool ConvertToBufferFromBufferError(AVFAudio.AVAudioPCMBuffer arg_outputBuffer, AVFAudio.AVAudioPCMBuffer* arg_inputBuffer, Foundation.NSError* arg_outError) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioPCMBuffer, AVFAudio.AVAudioPCMBuffer*, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConvertToBufferFromBufferError.Value, Native.Library, "convertToBuffer:fromBuffer:error:"u8), arg_outputBuffer, arg_inputBuffer, arg_outError);
+        public bool ConvertToBufferFromBufferError(AVFAudio.AVAudioPCMBuffer arg_outputBuffer, AVFAudio.AVAudioPCMBuffer arg_inputBuffer, Foundation.NSError* arg_outError) =>
+            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioPCMBuffer, AVFAudio.AVAudioPCMBuffer, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConvertToBufferFromBufferError.Value, Native.Library, "convertToBuffer:fromBuffer:error:"u8), arg_outputBuffer, arg_inputBuffer, arg_outError);
         private static class Cache_ConvertToBufferErrorWithInputFromBlock { internal static nint Value; }
         public AVFAudio.AVAudioConverterOutputStatus ConvertToBufferErrorWithInputFromBlock(AVFAudio.AVAudioBuffer arg_outputBuffer, Foundation.NSError* arg_outError, nint arg_inputBlock) =>
             ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioBuffer, Foundation.NSError*, nint, AVFAudio.AVAudioConverterOutputStatus>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConvertToBufferErrorWithInputFromBlock.Value, Native.Library, "convertToBuffer:error:withInputFromBlock:"u8), arg_outputBuffer, arg_outError, arg_inputBlock);
@@ -732,7 +733,8 @@ public static unsafe partial class AVFAudio
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(AVAudioStereoMixingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "AVAudioStereoMixing"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "AVAudioStereoMixing"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_Pan { internal static nint Value; }
         public float Pan() =>
@@ -745,7 +747,8 @@ public static unsafe partial class AVFAudio
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(AVAudio3DMixingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "AVAudio3DMixing"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "AVAudio3DMixing"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_RenderingAlgorithm { internal static nint Value; }
         public AVFAudio.AVAudio3DMixingRenderingAlgorithm RenderingAlgorithm() =>
@@ -1082,8 +1085,8 @@ public static unsafe partial class AVFAudio
         public bool ReadIntoBufferFrameCountError(AVFAudio.AVAudioPCMBuffer arg_buffer, uint arg_frames, Foundation.NSError* arg_outError) =>
             ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioPCMBuffer, uint, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ReadIntoBufferFrameCountError.Value, Native.Library, "readIntoBuffer:frameCount:error:"u8), arg_buffer, arg_frames, arg_outError);
         private static class Cache_WriteFromBufferError { internal static nint Value; }
-        public bool WriteFromBufferError(AVFAudio.AVAudioPCMBuffer* arg_buffer, Foundation.NSError* arg_outError) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioPCMBuffer*, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WriteFromBufferError.Value, Native.Library, "writeFromBuffer:error:"u8), arg_buffer, arg_outError);
+        public bool WriteFromBufferError(AVFAudio.AVAudioPCMBuffer arg_buffer, Foundation.NSError* arg_outError) =>
+            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioPCMBuffer, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WriteFromBufferError.Value, Native.Library, "writeFromBuffer:error:"u8), arg_buffer, arg_outError);
         private static class Cache_IsOpen { internal static nint Value; }
         public bool IsOpen() =>
             ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsOpen.Value, Native.Library, "isOpen"u8));
@@ -1178,7 +1181,8 @@ public static unsafe partial class AVFAudio
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(AVAudioSessionDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "AVAudioSessionDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "AVAudioSessionDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_BeginInterruption { internal static nint Value; }
         public bool CanInvoke_BeginInterruption() =>
@@ -1330,7 +1334,8 @@ public static unsafe partial class AVFAudio
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(AVAudioPlayerDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "AVAudioPlayerDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "AVAudioPlayerDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_AudioPlayerDidFinishPlayingSuccessfully { internal static nint Value; }
         public bool CanInvoke_AudioPlayerDidFinishPlayingSuccessfully() =>
@@ -1484,7 +1489,8 @@ public static unsafe partial class AVFAudio
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(AVAudioRecorderDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "AVAudioRecorderDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "AVAudioRecorderDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_AudioRecorderDidFinishRecordingSuccessfully { internal static nint Value; }
         public bool CanInvoke_AudioRecorderDidFinishRecordingSuccessfully() =>
@@ -2629,7 +2635,8 @@ public static unsafe partial class AVFAudio
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(AVSpeechSynthesizerDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "AVSpeechSynthesizerDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "AVSpeechSynthesizerDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_SpeechSynthesizerDidStartSpeechUtterance { internal static nint Value; }
         public bool CanInvoke_SpeechSynthesizerDidStartSpeechUtterance() =>

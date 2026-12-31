@@ -10,7 +10,8 @@ public static unsafe partial class IntentsUI
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(INUIAddVoiceShortcutButtonDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "INUIAddVoiceShortcutButtonDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "INUIAddVoiceShortcutButtonDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_PresentAddVoiceShortcutViewControllerForAddVoiceShortcutButton { internal static nint Value; }
         public void PresentAddVoiceShortcutViewControllerForAddVoiceShortcutButton(IntentsUI.INUIAddVoiceShortcutViewController arg_addVoiceShortcutViewController, IntentsUI.INUIAddVoiceShortcutButton arg_addVoiceShortcutButton) =>
@@ -40,7 +41,8 @@ public static unsafe partial class IntentsUI
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(INUIAddVoiceShortcutViewControllerDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "INUIAddVoiceShortcutViewControllerDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "INUIAddVoiceShortcutViewControllerDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_AddVoiceShortcutViewControllerDidFinishWithVoiceShortcutError { internal static nint Value; }
         public void AddVoiceShortcutViewControllerDidFinishWithVoiceShortcutError(IntentsUI.INUIAddVoiceShortcutViewController arg_controller, Intents.INVoiceShortcut arg_voiceShortcut, Foundation.NSError arg_error) =>
@@ -105,7 +107,8 @@ public static unsafe partial class IntentsUI
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(INUIEditVoiceShortcutViewControllerDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "INUIEditVoiceShortcutViewControllerDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "INUIEditVoiceShortcutViewControllerDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_EditVoiceShortcutViewControllerDidUpdateVoiceShortcutError { internal static nint Value; }
         public void EditVoiceShortcutViewControllerDidUpdateVoiceShortcutError(IntentsUI.INUIEditVoiceShortcutViewController arg_controller, Intents.INVoiceShortcut arg_voiceShortcut, Foundation.NSError arg_error) =>

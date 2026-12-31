@@ -47,7 +47,8 @@ public static unsafe partial class JavaRuntimeSupport
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(JRSMenuDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "JRSMenuDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "JRSMenuDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_HandleJavaMouseEvent { internal static nint Value; }
         public bool CanInvoke_HandleJavaMouseEvent() =>
@@ -95,7 +96,8 @@ public static unsafe partial class JavaRuntimeSupport
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(JRSRemoteLayerProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "JRSRemoteLayer"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "JRSRemoteLayer"u8);
         private static class Cache_LayerID { internal static nint Value; }
         public uint LayerID() =>
             ((delegate* unmanaged<nint, nint, uint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LayerID.Value, Native.Library, "layerID"u8));

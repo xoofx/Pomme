@@ -84,11 +84,11 @@ public static unsafe partial class IOUSBHost
         public IOKit.IOUSBConfigurationDescriptor* ConfigurationDescriptorWithConfigurationValueError(nuint arg_configurationValue, Foundation.NSError* arg_error) =>
             ((delegate* unmanaged<nint, nint, nuint, Foundation.NSError*, IOKit.IOUSBConfigurationDescriptor*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ConfigurationDescriptorWithConfigurationValueError.Value, Native.Library, "configurationDescriptorWithConfigurationValue:error:"u8), arg_configurationValue, arg_error);
         private static class Cache_StringWithIndexLanguageIDError { internal static nint Value; }
-        public Foundation.NSString* StringWithIndexLanguageIDError(nuint arg_index, nuint arg_languageID, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, nuint, nuint, Foundation.NSError*, Foundation.NSString*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StringWithIndexLanguageIDError.Value, Native.Library, "stringWithIndex:languageID:error:"u8), arg_index, arg_languageID, arg_error);
+        public Foundation.NSString StringWithIndexLanguageIDError(nuint arg_index, nuint arg_languageID, Foundation.NSError* arg_error) =>
+            ((delegate* unmanaged<nint, nint, nuint, nuint, Foundation.NSError*, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StringWithIndexLanguageIDError.Value, Native.Library, "stringWithIndex:languageID:error:"u8), arg_index, arg_languageID, arg_error);
         private static class Cache_StringWithIndexError { internal static nint Value; }
-        public Foundation.NSString* StringWithIndexError(nuint arg_index, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, nuint, Foundation.NSError*, Foundation.NSString*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StringWithIndexError.Value, Native.Library, "stringWithIndex:error:"u8), arg_index, arg_error);
+        public Foundation.NSString StringWithIndexError(nuint arg_index, Foundation.NSError* arg_error) =>
+            ((delegate* unmanaged<nint, nint, nuint, Foundation.NSError*, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StringWithIndexError.Value, Native.Library, "stringWithIndex:error:"u8), arg_index, arg_error);
         private static class Cache_FrameNumberWithTime { internal static nint Value; }
         public ulong FrameNumberWithTime(ulong* arg_time) =>
             ((delegate* unmanaged<nint, nint, ulong*, ulong>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FrameNumberWithTime.Value, Native.Library, "frameNumberWithTime:"u8), arg_time);

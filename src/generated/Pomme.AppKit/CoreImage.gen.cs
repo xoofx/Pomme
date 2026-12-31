@@ -879,7 +879,8 @@ public static unsafe partial class CoreImage
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(CIFilterConstructorProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "CIFilterConstructor"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "CIFilterConstructor"u8);
         private static class Cache_FilterWithName { internal static nint Value; }
         public CoreImage.CIFilter FilterWithName(Foundation.NSString arg_name) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, CoreImage.CIFilter>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FilterWithName.Value, Native.Library, "filterWithName:"u8), arg_name);
@@ -888,7 +889,8 @@ public static unsafe partial class CoreImage
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(CIFilterProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "CIFilter"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "CIFilter"u8);
         private static class Cache_CustomAttributes { internal static nint Value; }
         public static bool CanInvoke_CustomAttributes(ObjCRuntime.ObjCClass receiver) =>
             new ObjCRuntime.NSObjectProtocol(receiver.Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_CustomAttributes.Value, Native.Library, "customAttributes"u8)));
@@ -1314,7 +1316,8 @@ public static unsafe partial class CoreImage
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(CIImageProcessorInputProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "CIImageProcessorInput"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "CIImageProcessorInput"u8);
         private static class Cache_Region { internal static nint Value; }
         public CoreFoundation.CGRect Region() =>
             ((delegate* unmanaged<nint, nint, CoreFoundation.CGRect>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Region.Value, Native.Library, "region"u8));
@@ -1350,7 +1353,8 @@ public static unsafe partial class CoreImage
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(CIImageProcessorOutputProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "CIImageProcessorOutput"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "CIImageProcessorOutput"u8);
         private static class Cache_Region { internal static nint Value; }
         public CoreFoundation.CGRect Region() =>
             ((delegate* unmanaged<nint, nint, CoreFoundation.CGRect>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Region.Value, Native.Library, "region"u8));
@@ -1917,7 +1921,8 @@ public static unsafe partial class CoreImage
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(CIPlugInRegistrationProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "CIPlugInRegistration"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "CIPlugInRegistration"u8);
         private static class Cache_Load { internal static nint Value; }
         public bool Load(void* arg_host) =>
             ((delegate* unmanaged<nint, nint, void*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Load.Value, Native.Library, "load:"u8), arg_host);

@@ -793,11 +793,11 @@ public static unsafe partial class MetricKit
         public void RemoveSubscriber(MetricKit.MXMetricManagerSubscriberProtocol arg_subscriber) =>
             ((delegate* unmanaged<nint, nint, MetricKit.MXMetricManagerSubscriberProtocol, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RemoveSubscriber.Value, Native.Library, "removeSubscriber:"u8), arg_subscriber);
         private static class Cache_ExtendLaunchMeasurementForTaskIDError { internal static nint Value; }
-        public static bool ExtendLaunchMeasurementForTaskIDError(Foundation.NSString* arg_taskID, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString*, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ExtendLaunchMeasurementForTaskIDError.Value, Native.Library, "extendLaunchMeasurementForTaskID:error:"u8), arg_taskID, arg_error);
+        public static bool ExtendLaunchMeasurementForTaskIDError(Foundation.NSString arg_taskID, Foundation.NSError* arg_error) =>
+            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ExtendLaunchMeasurementForTaskIDError.Value, Native.Library, "extendLaunchMeasurementForTaskID:error:"u8), arg_taskID, arg_error);
         private static class Cache_FinishExtendedLaunchMeasurementForTaskIDError { internal static nint Value; }
-        public static bool FinishExtendedLaunchMeasurementForTaskIDError(Foundation.NSString* arg_taskID, Foundation.NSError* arg_error) =>
-            ((delegate* unmanaged<nint, nint, Foundation.NSString*, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_FinishExtendedLaunchMeasurementForTaskIDError.Value, Native.Library, "finishExtendedLaunchMeasurementForTaskID:error:"u8), arg_taskID, arg_error);
+        public static bool FinishExtendedLaunchMeasurementForTaskIDError(Foundation.NSString arg_taskID, Foundation.NSError* arg_error) =>
+            ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_FinishExtendedLaunchMeasurementForTaskIDError.Value, Native.Library, "finishExtendedLaunchMeasurementForTaskID:error:"u8), arg_taskID, arg_error);
         private static class Cache_PastPayloads { internal static nint Value; }
         public Foundation.NSArray PastPayloads() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PastPayloads.Value, Native.Library, "pastPayloads"u8));
@@ -812,7 +812,8 @@ public static unsafe partial class MetricKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MXMetricManagerSubscriberProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MXMetricManagerSubscriber"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MXMetricManagerSubscriber"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_DidReceiveMetricPayloads { internal static nint Value; }
         public bool CanInvoke_DidReceiveMetricPayloads() =>

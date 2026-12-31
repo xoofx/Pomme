@@ -621,7 +621,8 @@ public static unsafe partial class CoreLocation
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(CLLocationManagerDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "CLLocationManagerDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "CLLocationManagerDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_LocationManagerDidUpdateToLocationFromLocation { internal static nint Value; }
         public bool CanInvoke_LocationManagerDidUpdateToLocationFromLocation() =>
@@ -855,7 +856,8 @@ public static unsafe partial class CoreLocation
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(CLLocationPushServiceExtensionProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "CLLocationPushServiceExtension"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "CLLocationPushServiceExtension"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_DidReceiveLocationPushPayloadCompletion { internal static nint Value; }
         public void DidReceiveLocationPushPayloadCompletion(Foundation.NSDictionary arg_payload, nint arg_completion) =>

@@ -428,7 +428,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSPasteboardWritingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSPasteboardWriting"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSPasteboardWriting"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_WritableTypesForPasteboard { internal static nint Value; }
         public Foundation.NSArray WritableTypesForPasteboard(AppKit.NSPasteboard arg_pasteboard) =>
@@ -492,7 +493,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSPasteboardReadingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSPasteboardReading"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSPasteboardReading"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_ReadableTypesForPasteboard { internal static nint Value; }
         public static Foundation.NSArray ReadableTypesForPasteboard(ObjCRuntime.ObjCClass receiver, AppKit.NSPasteboard arg_pasteboard) =>
@@ -512,7 +514,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSPasteboardItemDataProviderProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSPasteboardItemDataProvider"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSPasteboardItemDataProvider"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_PasteboardItemProvideDataForType { internal static nint Value; }
         public void PasteboardItemProvideDataForType(AppKit.NSPasteboard arg_pasteboard, AppKit.NSPasteboardItem arg_item, Foundation.NSString arg_type) =>
@@ -1506,7 +1509,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSImageDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSImageDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSImageDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_ImageDidNotDrawInRect { internal static nint Value; }
         public bool CanInvoke_ImageDidNotDrawInRect() =>
@@ -2624,7 +2628,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSAnimatablePropertyContainerProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSAnimatablePropertyContainer"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSAnimatablePropertyContainer"u8);
         private static class Cache_Animator { internal static nint Value; }
         public NSAnimatablePropertyContainerProtocol Animator() =>
             ((delegate* unmanaged<nint, nint, NSAnimatablePropertyContainerProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Animator.Value, Native.Library, "animator"u8));
@@ -2645,7 +2650,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSUserInterfaceItemIdentificationProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSUserInterfaceItemIdentification"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSUserInterfaceItemIdentification"u8);
         private static class Cache_Identifier { internal static nint Value; }
         public Foundation.NSString Identifier() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Identifier.Value, Native.Library, "identifier"u8));
@@ -2657,7 +2663,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSDraggingDestinationProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSDraggingDestination"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSDraggingDestination"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_DraggingEntered { internal static nint Value; }
         public bool CanInvoke_DraggingEntered() =>
@@ -2709,7 +2716,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSAppearanceCustomizationProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSAppearanceCustomization"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSAppearanceCustomization"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_Appearance { internal static nint Value; }
         public AppKit.NSAppearance Appearance() =>
@@ -2725,7 +2733,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSAccessibilityElementProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSAccessibilityElement"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSAccessibilityElement"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_AccessibilityFrame { internal static nint Value; }
         public CoreFoundation.CGRect AccessibilityFrame() =>
@@ -2748,7 +2757,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSAccessibilityProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSAccessibility"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSAccessibility"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_AccessibilityLayoutPointForScreenPoint { internal static nint Value; }
         public CoreFoundation.CGPoint AccessibilityLayoutPointForScreenPoint(CoreFoundation.CGPoint arg_point) =>
@@ -2853,11 +2863,11 @@ public static unsafe partial class AppKit
         public void SetAccessibilityActivationPoint(CoreFoundation.CGPoint arg_accessibilityActivationPoint) =>
             ((delegate* unmanaged<nint, nint, CoreFoundation.CGPoint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilityActivationPoint.Value, Native.Library, "setAccessibilityActivationPoint:"u8), arg_accessibilityActivationPoint);
         private static class Cache_AccessibilityTopLevelUIElement { internal static nint Value; }
-        public ObjCRuntime.ObjCObject* AccessibilityTopLevelUIElement() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityTopLevelUIElement.Value, Native.Library, "accessibilityTopLevelUIElement"u8));
+        public ObjCRuntime.ObjCObject AccessibilityTopLevelUIElement() =>
+            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityTopLevelUIElement.Value, Native.Library, "accessibilityTopLevelUIElement"u8));
         private static class Cache_SetAccessibilityTopLevelUIElement { internal static nint Value; }
-        public void SetAccessibilityTopLevelUIElement(ObjCRuntime.ObjCObject* arg_accessibilityTopLevelUIElement) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject*, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilityTopLevelUIElement.Value, Native.Library, "setAccessibilityTopLevelUIElement:"u8), arg_accessibilityTopLevelUIElement);
+        public void SetAccessibilityTopLevelUIElement(ObjCRuntime.ObjCObject arg_accessibilityTopLevelUIElement) =>
+            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilityTopLevelUIElement.Value, Native.Library, "setAccessibilityTopLevelUIElement:"u8), arg_accessibilityTopLevelUIElement);
         private static class Cache_AccessibilityURL { internal static nint Value; }
         public Foundation.NSURL AccessibilityURL() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSURL>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityURL.Value, Native.Library, "accessibilityURL"u8));
@@ -2865,11 +2875,11 @@ public static unsafe partial class AppKit
         public void SetAccessibilityURL(Foundation.NSURL arg_accessibilityURL) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSURL, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilityURL.Value, Native.Library, "setAccessibilityURL:"u8), arg_accessibilityURL);
         private static class Cache_AccessibilityValue { internal static nint Value; }
-        public ObjCRuntime.ObjCObject* AccessibilityValue() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityValue.Value, Native.Library, "accessibilityValue"u8));
+        public ObjCRuntime.ObjCObject AccessibilityValue() =>
+            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityValue.Value, Native.Library, "accessibilityValue"u8));
         private static class Cache_SetAccessibilityValue { internal static nint Value; }
-        public void SetAccessibilityValue(ObjCRuntime.ObjCObject* arg_accessibilityValue) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject*, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilityValue.Value, Native.Library, "setAccessibilityValue:"u8), arg_accessibilityValue);
+        public void SetAccessibilityValue(ObjCRuntime.ObjCObject arg_accessibilityValue) =>
+            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilityValue.Value, Native.Library, "setAccessibilityValue:"u8), arg_accessibilityValue);
         private static class Cache_AccessibilityValueDescription { internal static nint Value; }
         public Foundation.NSString AccessibilityValueDescription() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityValueDescription.Value, Native.Library, "accessibilityValueDescription"u8));
@@ -2895,11 +2905,11 @@ public static unsafe partial class AppKit
         public void SetAccessibilityTitle(Foundation.NSString arg_accessibilityTitle) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilityTitle.Value, Native.Library, "setAccessibilityTitle:"u8), arg_accessibilityTitle);
         private static class Cache_AccessibilityTitleUIElement { internal static nint Value; }
-        public ObjCRuntime.ObjCObject* AccessibilityTitleUIElement() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityTitleUIElement.Value, Native.Library, "accessibilityTitleUIElement"u8));
+        public ObjCRuntime.ObjCObject AccessibilityTitleUIElement() =>
+            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityTitleUIElement.Value, Native.Library, "accessibilityTitleUIElement"u8));
         private static class Cache_SetAccessibilityTitleUIElement { internal static nint Value; }
-        public void SetAccessibilityTitleUIElement(ObjCRuntime.ObjCObject* arg_accessibilityTitleUIElement) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject*, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilityTitleUIElement.Value, Native.Library, "setAccessibilityTitleUIElement:"u8), arg_accessibilityTitleUIElement);
+        public void SetAccessibilityTitleUIElement(ObjCRuntime.ObjCObject arg_accessibilityTitleUIElement) =>
+            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilityTitleUIElement.Value, Native.Library, "setAccessibilityTitleUIElement:"u8), arg_accessibilityTitleUIElement);
         private static class Cache_AccessibilityNextContents { internal static nint Value; }
         public Foundation.NSArray AccessibilityNextContents() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityNextContents.Value, Native.Library, "accessibilityNextContents"u8));
@@ -2913,17 +2923,17 @@ public static unsafe partial class AppKit
         public void SetAccessibilityOrientation(AppKit.NSAccessibilityOrientation arg_accessibilityOrientation) =>
             ((delegate* unmanaged<nint, nint, AppKit.NSAccessibilityOrientation, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilityOrientation.Value, Native.Library, "setAccessibilityOrientation:"u8), arg_accessibilityOrientation);
         private static class Cache_AccessibilityOverflowButton { internal static nint Value; }
-        public ObjCRuntime.ObjCObject* AccessibilityOverflowButton() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityOverflowButton.Value, Native.Library, "accessibilityOverflowButton"u8));
+        public ObjCRuntime.ObjCObject AccessibilityOverflowButton() =>
+            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityOverflowButton.Value, Native.Library, "accessibilityOverflowButton"u8));
         private static class Cache_SetAccessibilityOverflowButton { internal static nint Value; }
-        public void SetAccessibilityOverflowButton(ObjCRuntime.ObjCObject* arg_accessibilityOverflowButton) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject*, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilityOverflowButton.Value, Native.Library, "setAccessibilityOverflowButton:"u8), arg_accessibilityOverflowButton);
+        public void SetAccessibilityOverflowButton(ObjCRuntime.ObjCObject arg_accessibilityOverflowButton) =>
+            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilityOverflowButton.Value, Native.Library, "setAccessibilityOverflowButton:"u8), arg_accessibilityOverflowButton);
         private static class Cache_AccessibilityParent { internal static nint Value; }
-        public ObjCRuntime.ObjCObject* AccessibilityParent() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityParent.Value, Native.Library, "accessibilityParent"u8));
+        public ObjCRuntime.ObjCObject AccessibilityParent() =>
+            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityParent.Value, Native.Library, "accessibilityParent"u8));
         private static class Cache_SetAccessibilityParent { internal static nint Value; }
-        public void SetAccessibilityParent(ObjCRuntime.ObjCObject* arg_accessibilityParent) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject*, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilityParent.Value, Native.Library, "setAccessibilityParent:"u8), arg_accessibilityParent);
+        public void SetAccessibilityParent(ObjCRuntime.ObjCObject arg_accessibilityParent) =>
+            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilityParent.Value, Native.Library, "setAccessibilityParent:"u8), arg_accessibilityParent);
         private static class Cache_AccessibilityPlaceholderValue { internal static nint Value; }
         public Foundation.NSString AccessibilityPlaceholderValue() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityPlaceholderValue.Value, Native.Library, "accessibilityPlaceholderValue"u8));
@@ -2949,17 +2959,17 @@ public static unsafe partial class AppKit
         public void SetAccessibilityRoleDescription(Foundation.NSString arg_accessibilityRoleDescription) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilityRoleDescription.Value, Native.Library, "setAccessibilityRoleDescription:"u8), arg_accessibilityRoleDescription);
         private static class Cache_AccessibilitySearchButton { internal static nint Value; }
-        public ObjCRuntime.ObjCObject* AccessibilitySearchButton() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessibilitySearchButton.Value, Native.Library, "accessibilitySearchButton"u8));
+        public ObjCRuntime.ObjCObject AccessibilitySearchButton() =>
+            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessibilitySearchButton.Value, Native.Library, "accessibilitySearchButton"u8));
         private static class Cache_SetAccessibilitySearchButton { internal static nint Value; }
-        public void SetAccessibilitySearchButton(ObjCRuntime.ObjCObject* arg_accessibilitySearchButton) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject*, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilitySearchButton.Value, Native.Library, "setAccessibilitySearchButton:"u8), arg_accessibilitySearchButton);
+        public void SetAccessibilitySearchButton(ObjCRuntime.ObjCObject arg_accessibilitySearchButton) =>
+            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilitySearchButton.Value, Native.Library, "setAccessibilitySearchButton:"u8), arg_accessibilitySearchButton);
         private static class Cache_AccessibilitySearchMenu { internal static nint Value; }
-        public ObjCRuntime.ObjCObject* AccessibilitySearchMenu() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessibilitySearchMenu.Value, Native.Library, "accessibilitySearchMenu"u8));
+        public ObjCRuntime.ObjCObject AccessibilitySearchMenu() =>
+            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessibilitySearchMenu.Value, Native.Library, "accessibilitySearchMenu"u8));
         private static class Cache_SetAccessibilitySearchMenu { internal static nint Value; }
-        public void SetAccessibilitySearchMenu(ObjCRuntime.ObjCObject* arg_accessibilitySearchMenu) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject*, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilitySearchMenu.Value, Native.Library, "setAccessibilitySearchMenu:"u8), arg_accessibilitySearchMenu);
+        public void SetAccessibilitySearchMenu(ObjCRuntime.ObjCObject arg_accessibilitySearchMenu) =>
+            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilitySearchMenu.Value, Native.Library, "setAccessibilitySearchMenu:"u8), arg_accessibilitySearchMenu);
         private static class Cache_IsAccessibilitySelected { internal static nint Value; }
         public bool IsAccessibilitySelected() =>
             ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsAccessibilitySelected.Value, Native.Library, "isAccessibilitySelected"u8));
@@ -2979,23 +2989,23 @@ public static unsafe partial class AppKit
         public void SetAccessibilityServesAsTitleForUIElements(Foundation.NSArray arg_accessibilityServesAsTitleForUIElements) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilityServesAsTitleForUIElements.Value, Native.Library, "setAccessibilityServesAsTitleForUIElements:"u8), arg_accessibilityServesAsTitleForUIElements);
         private static class Cache_AccessibilityShownMenu { internal static nint Value; }
-        public ObjCRuntime.ObjCObject* AccessibilityShownMenu() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityShownMenu.Value, Native.Library, "accessibilityShownMenu"u8));
+        public ObjCRuntime.ObjCObject AccessibilityShownMenu() =>
+            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityShownMenu.Value, Native.Library, "accessibilityShownMenu"u8));
         private static class Cache_SetAccessibilityShownMenu { internal static nint Value; }
-        public void SetAccessibilityShownMenu(ObjCRuntime.ObjCObject* arg_accessibilityShownMenu) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject*, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilityShownMenu.Value, Native.Library, "setAccessibilityShownMenu:"u8), arg_accessibilityShownMenu);
+        public void SetAccessibilityShownMenu(ObjCRuntime.ObjCObject arg_accessibilityShownMenu) =>
+            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilityShownMenu.Value, Native.Library, "setAccessibilityShownMenu:"u8), arg_accessibilityShownMenu);
         private static class Cache_AccessibilityMinValue { internal static nint Value; }
-        public ObjCRuntime.ObjCObject* AccessibilityMinValue() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityMinValue.Value, Native.Library, "accessibilityMinValue"u8));
+        public ObjCRuntime.ObjCObject AccessibilityMinValue() =>
+            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityMinValue.Value, Native.Library, "accessibilityMinValue"u8));
         private static class Cache_SetAccessibilityMinValue { internal static nint Value; }
-        public void SetAccessibilityMinValue(ObjCRuntime.ObjCObject* arg_accessibilityMinValue) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject*, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilityMinValue.Value, Native.Library, "setAccessibilityMinValue:"u8), arg_accessibilityMinValue);
+        public void SetAccessibilityMinValue(ObjCRuntime.ObjCObject arg_accessibilityMinValue) =>
+            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilityMinValue.Value, Native.Library, "setAccessibilityMinValue:"u8), arg_accessibilityMinValue);
         private static class Cache_AccessibilityMaxValue { internal static nint Value; }
-        public ObjCRuntime.ObjCObject* AccessibilityMaxValue() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityMaxValue.Value, Native.Library, "accessibilityMaxValue"u8));
+        public ObjCRuntime.ObjCObject AccessibilityMaxValue() =>
+            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityMaxValue.Value, Native.Library, "accessibilityMaxValue"u8));
         private static class Cache_SetAccessibilityMaxValue { internal static nint Value; }
-        public void SetAccessibilityMaxValue(ObjCRuntime.ObjCObject* arg_accessibilityMaxValue) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject*, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilityMaxValue.Value, Native.Library, "setAccessibilityMaxValue:"u8), arg_accessibilityMaxValue);
+        public void SetAccessibilityMaxValue(ObjCRuntime.ObjCObject arg_accessibilityMaxValue) =>
+            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilityMaxValue.Value, Native.Library, "setAccessibilityMaxValue:"u8), arg_accessibilityMaxValue);
         private static class Cache_AccessibilityLinkedUIElements { internal static nint Value; }
         public Foundation.NSArray AccessibilityLinkedUIElements() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityLinkedUIElements.Value, Native.Library, "accessibilityLinkedUIElements"u8));
@@ -3003,11 +3013,11 @@ public static unsafe partial class AppKit
         public void SetAccessibilityLinkedUIElements(Foundation.NSArray arg_accessibilityLinkedUIElements) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilityLinkedUIElements.Value, Native.Library, "setAccessibilityLinkedUIElements:"u8), arg_accessibilityLinkedUIElements);
         private static class Cache_AccessibilityWindow { internal static nint Value; }
-        public ObjCRuntime.ObjCObject* AccessibilityWindow() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityWindow.Value, Native.Library, "accessibilityWindow"u8));
+        public ObjCRuntime.ObjCObject AccessibilityWindow() =>
+            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityWindow.Value, Native.Library, "accessibilityWindow"u8));
         private static class Cache_SetAccessibilityWindow { internal static nint Value; }
-        public void SetAccessibilityWindow(ObjCRuntime.ObjCObject* arg_accessibilityWindow) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject*, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilityWindow.Value, Native.Library, "setAccessibilityWindow:"u8), arg_accessibilityWindow);
+        public void SetAccessibilityWindow(ObjCRuntime.ObjCObject arg_accessibilityWindow) =>
+            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilityWindow.Value, Native.Library, "setAccessibilityWindow:"u8), arg_accessibilityWindow);
         private static class Cache_AccessibilityIdentifier { internal static nint Value; }
         public Foundation.NSString AccessibilityIdentifier() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityIdentifier.Value, Native.Library, "accessibilityIdentifier"u8));
@@ -3057,17 +3067,17 @@ public static unsafe partial class AppKit
         public void SetAccessibilityChildrenInNavigationOrder(Foundation.NSArray arg_accessibilityChildrenInNavigationOrder) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilityChildrenInNavigationOrder.Value, Native.Library, "setAccessibilityChildrenInNavigationOrder:"u8), arg_accessibilityChildrenInNavigationOrder);
         private static class Cache_AccessibilityClearButton { internal static nint Value; }
-        public ObjCRuntime.ObjCObject* AccessibilityClearButton() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityClearButton.Value, Native.Library, "accessibilityClearButton"u8));
+        public ObjCRuntime.ObjCObject AccessibilityClearButton() =>
+            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityClearButton.Value, Native.Library, "accessibilityClearButton"u8));
         private static class Cache_SetAccessibilityClearButton { internal static nint Value; }
-        public void SetAccessibilityClearButton(ObjCRuntime.ObjCObject* arg_accessibilityClearButton) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject*, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilityClearButton.Value, Native.Library, "setAccessibilityClearButton:"u8), arg_accessibilityClearButton);
+        public void SetAccessibilityClearButton(ObjCRuntime.ObjCObject arg_accessibilityClearButton) =>
+            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilityClearButton.Value, Native.Library, "setAccessibilityClearButton:"u8), arg_accessibilityClearButton);
         private static class Cache_AccessibilityCancelButton { internal static nint Value; }
-        public ObjCRuntime.ObjCObject* AccessibilityCancelButton() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityCancelButton.Value, Native.Library, "accessibilityCancelButton"u8));
+        public ObjCRuntime.ObjCObject AccessibilityCancelButton() =>
+            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityCancelButton.Value, Native.Library, "accessibilityCancelButton"u8));
         private static class Cache_SetAccessibilityCancelButton { internal static nint Value; }
-        public void SetAccessibilityCancelButton(ObjCRuntime.ObjCObject* arg_accessibilityCancelButton) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject*, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilityCancelButton.Value, Native.Library, "setAccessibilityCancelButton:"u8), arg_accessibilityCancelButton);
+        public void SetAccessibilityCancelButton(ObjCRuntime.ObjCObject arg_accessibilityCancelButton) =>
+            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilityCancelButton.Value, Native.Library, "setAccessibilityCancelButton:"u8), arg_accessibilityCancelButton);
         private static class Cache_IsAccessibilityProtectedContent { internal static nint Value; }
         public bool IsAccessibilityProtectedContent() =>
             ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsAccessibilityProtectedContent.Value, Native.Library, "isAccessibilityProtectedContent"u8));
@@ -3123,17 +3133,17 @@ public static unsafe partial class AppKit
         public void SetAccessibilityAttributedUserInputLabels(Foundation.NSArray arg_accessibilityAttributedUserInputLabels) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilityAttributedUserInputLabels.Value, Native.Library, "setAccessibilityAttributedUserInputLabels:"u8), arg_accessibilityAttributedUserInputLabels);
         private static class Cache_AccessibilityApplicationFocusedUIElement { internal static nint Value; }
-        public ObjCRuntime.ObjCObject* AccessibilityApplicationFocusedUIElement() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityApplicationFocusedUIElement.Value, Native.Library, "accessibilityApplicationFocusedUIElement"u8));
+        public ObjCRuntime.ObjCObject AccessibilityApplicationFocusedUIElement() =>
+            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityApplicationFocusedUIElement.Value, Native.Library, "accessibilityApplicationFocusedUIElement"u8));
         private static class Cache_SetAccessibilityApplicationFocusedUIElement { internal static nint Value; }
-        public void SetAccessibilityApplicationFocusedUIElement(ObjCRuntime.ObjCObject* arg_accessibilityApplicationFocusedUIElement) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject*, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilityApplicationFocusedUIElement.Value, Native.Library, "setAccessibilityApplicationFocusedUIElement:"u8), arg_accessibilityApplicationFocusedUIElement);
+        public void SetAccessibilityApplicationFocusedUIElement(ObjCRuntime.ObjCObject arg_accessibilityApplicationFocusedUIElement) =>
+            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilityApplicationFocusedUIElement.Value, Native.Library, "setAccessibilityApplicationFocusedUIElement:"u8), arg_accessibilityApplicationFocusedUIElement);
         private static class Cache_AccessibilityMainWindow { internal static nint Value; }
-        public ObjCRuntime.ObjCObject* AccessibilityMainWindow() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityMainWindow.Value, Native.Library, "accessibilityMainWindow"u8));
+        public ObjCRuntime.ObjCObject AccessibilityMainWindow() =>
+            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityMainWindow.Value, Native.Library, "accessibilityMainWindow"u8));
         private static class Cache_SetAccessibilityMainWindow { internal static nint Value; }
-        public void SetAccessibilityMainWindow(ObjCRuntime.ObjCObject* arg_accessibilityMainWindow) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject*, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilityMainWindow.Value, Native.Library, "setAccessibilityMainWindow:"u8), arg_accessibilityMainWindow);
+        public void SetAccessibilityMainWindow(ObjCRuntime.ObjCObject arg_accessibilityMainWindow) =>
+            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilityMainWindow.Value, Native.Library, "setAccessibilityMainWindow:"u8), arg_accessibilityMainWindow);
         private static class Cache_IsAccessibilityHidden { internal static nint Value; }
         public bool IsAccessibilityHidden() =>
             ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsAccessibilityHidden.Value, Native.Library, "isAccessibilityHidden"u8));
@@ -3147,11 +3157,11 @@ public static unsafe partial class AppKit
         public void SetAccessibilityFrontmost(bool arg_accessibilityFrontmost) =>
             ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilityFrontmost.Value, Native.Library, "setAccessibilityFrontmost:"u8), arg_accessibilityFrontmost);
         private static class Cache_AccessibilityFocusedWindow { internal static nint Value; }
-        public ObjCRuntime.ObjCObject* AccessibilityFocusedWindow() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityFocusedWindow.Value, Native.Library, "accessibilityFocusedWindow"u8));
+        public ObjCRuntime.ObjCObject AccessibilityFocusedWindow() =>
+            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityFocusedWindow.Value, Native.Library, "accessibilityFocusedWindow"u8));
         private static class Cache_SetAccessibilityFocusedWindow { internal static nint Value; }
-        public void SetAccessibilityFocusedWindow(ObjCRuntime.ObjCObject* arg_accessibilityFocusedWindow) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject*, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilityFocusedWindow.Value, Native.Library, "setAccessibilityFocusedWindow:"u8), arg_accessibilityFocusedWindow);
+        public void SetAccessibilityFocusedWindow(ObjCRuntime.ObjCObject arg_accessibilityFocusedWindow) =>
+            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilityFocusedWindow.Value, Native.Library, "setAccessibilityFocusedWindow:"u8), arg_accessibilityFocusedWindow);
         private static class Cache_AccessibilityWindows { internal static nint Value; }
         public Foundation.NSArray AccessibilityWindows() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityWindows.Value, Native.Library, "accessibilityWindows"u8));
@@ -3159,17 +3169,17 @@ public static unsafe partial class AppKit
         public void SetAccessibilityWindows(Foundation.NSArray arg_accessibilityWindows) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilityWindows.Value, Native.Library, "setAccessibilityWindows:"u8), arg_accessibilityWindows);
         private static class Cache_AccessibilityExtrasMenuBar { internal static nint Value; }
-        public ObjCRuntime.ObjCObject* AccessibilityExtrasMenuBar() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityExtrasMenuBar.Value, Native.Library, "accessibilityExtrasMenuBar"u8));
+        public ObjCRuntime.ObjCObject AccessibilityExtrasMenuBar() =>
+            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityExtrasMenuBar.Value, Native.Library, "accessibilityExtrasMenuBar"u8));
         private static class Cache_SetAccessibilityExtrasMenuBar { internal static nint Value; }
-        public void SetAccessibilityExtrasMenuBar(ObjCRuntime.ObjCObject* arg_accessibilityExtrasMenuBar) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject*, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilityExtrasMenuBar.Value, Native.Library, "setAccessibilityExtrasMenuBar:"u8), arg_accessibilityExtrasMenuBar);
+        public void SetAccessibilityExtrasMenuBar(ObjCRuntime.ObjCObject arg_accessibilityExtrasMenuBar) =>
+            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilityExtrasMenuBar.Value, Native.Library, "setAccessibilityExtrasMenuBar:"u8), arg_accessibilityExtrasMenuBar);
         private static class Cache_AccessibilityMenuBar { internal static nint Value; }
-        public ObjCRuntime.ObjCObject* AccessibilityMenuBar() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityMenuBar.Value, Native.Library, "accessibilityMenuBar"u8));
+        public ObjCRuntime.ObjCObject AccessibilityMenuBar() =>
+            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityMenuBar.Value, Native.Library, "accessibilityMenuBar"u8));
         private static class Cache_SetAccessibilityMenuBar { internal static nint Value; }
-        public void SetAccessibilityMenuBar(ObjCRuntime.ObjCObject* arg_accessibilityMenuBar) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject*, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilityMenuBar.Value, Native.Library, "setAccessibilityMenuBar:"u8), arg_accessibilityMenuBar);
+        public void SetAccessibilityMenuBar(ObjCRuntime.ObjCObject arg_accessibilityMenuBar) =>
+            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilityMenuBar.Value, Native.Library, "setAccessibilityMenuBar:"u8), arg_accessibilityMenuBar);
         private static class Cache_AccessibilityColumnTitles { internal static nint Value; }
         public Foundation.NSArray AccessibilityColumnTitles() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityColumnTitles.Value, Native.Library, "accessibilityColumnTitles"u8));
@@ -3213,17 +3223,17 @@ public static unsafe partial class AppKit
         public void SetAccessibilityHandles(Foundation.NSArray arg_accessibilityHandles) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilityHandles.Value, Native.Library, "setAccessibilityHandles:"u8), arg_accessibilityHandles);
         private static class Cache_AccessibilityWarningValue { internal static nint Value; }
-        public ObjCRuntime.ObjCObject* AccessibilityWarningValue() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityWarningValue.Value, Native.Library, "accessibilityWarningValue"u8));
+        public ObjCRuntime.ObjCObject AccessibilityWarningValue() =>
+            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityWarningValue.Value, Native.Library, "accessibilityWarningValue"u8));
         private static class Cache_SetAccessibilityWarningValue { internal static nint Value; }
-        public void SetAccessibilityWarningValue(ObjCRuntime.ObjCObject* arg_accessibilityWarningValue) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject*, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilityWarningValue.Value, Native.Library, "setAccessibilityWarningValue:"u8), arg_accessibilityWarningValue);
+        public void SetAccessibilityWarningValue(ObjCRuntime.ObjCObject arg_accessibilityWarningValue) =>
+            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilityWarningValue.Value, Native.Library, "setAccessibilityWarningValue:"u8), arg_accessibilityWarningValue);
         private static class Cache_AccessibilityCriticalValue { internal static nint Value; }
-        public ObjCRuntime.ObjCObject* AccessibilityCriticalValue() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityCriticalValue.Value, Native.Library, "accessibilityCriticalValue"u8));
+        public ObjCRuntime.ObjCObject AccessibilityCriticalValue() =>
+            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityCriticalValue.Value, Native.Library, "accessibilityCriticalValue"u8));
         private static class Cache_SetAccessibilityCriticalValue { internal static nint Value; }
-        public void SetAccessibilityCriticalValue(ObjCRuntime.ObjCObject* arg_accessibilityCriticalValue) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject*, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilityCriticalValue.Value, Native.Library, "setAccessibilityCriticalValue:"u8), arg_accessibilityCriticalValue);
+        public void SetAccessibilityCriticalValue(ObjCRuntime.ObjCObject arg_accessibilityCriticalValue) =>
+            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilityCriticalValue.Value, Native.Library, "setAccessibilityCriticalValue:"u8), arg_accessibilityCriticalValue);
         private static class Cache_IsAccessibilityDisclosed { internal static nint Value; }
         public bool IsAccessibilityDisclosed() =>
             ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsAccessibilityDisclosed.Value, Native.Library, "isAccessibilityDisclosed"u8));
@@ -3231,17 +3241,17 @@ public static unsafe partial class AppKit
         public void SetAccessibilityDisclosed(bool arg_accessibilityDisclosed) =>
             ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilityDisclosed.Value, Native.Library, "setAccessibilityDisclosed:"u8), arg_accessibilityDisclosed);
         private static class Cache_AccessibilityDisclosedByRow { internal static nint Value; }
-        public ObjCRuntime.ObjCObject* AccessibilityDisclosedByRow() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityDisclosedByRow.Value, Native.Library, "accessibilityDisclosedByRow"u8));
+        public ObjCRuntime.ObjCObject AccessibilityDisclosedByRow() =>
+            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityDisclosedByRow.Value, Native.Library, "accessibilityDisclosedByRow"u8));
         private static class Cache_SetAccessibilityDisclosedByRow { internal static nint Value; }
-        public void SetAccessibilityDisclosedByRow(ObjCRuntime.ObjCObject* arg_accessibilityDisclosedByRow) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject*, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilityDisclosedByRow.Value, Native.Library, "setAccessibilityDisclosedByRow:"u8), arg_accessibilityDisclosedByRow);
+        public void SetAccessibilityDisclosedByRow(ObjCRuntime.ObjCObject arg_accessibilityDisclosedByRow) =>
+            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilityDisclosedByRow.Value, Native.Library, "setAccessibilityDisclosedByRow:"u8), arg_accessibilityDisclosedByRow);
         private static class Cache_AccessibilityDisclosedRows { internal static nint Value; }
-        public ObjCRuntime.ObjCObject* AccessibilityDisclosedRows() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityDisclosedRows.Value, Native.Library, "accessibilityDisclosedRows"u8));
+        public ObjCRuntime.ObjCObject AccessibilityDisclosedRows() =>
+            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityDisclosedRows.Value, Native.Library, "accessibilityDisclosedRows"u8));
         private static class Cache_SetAccessibilityDisclosedRows { internal static nint Value; }
-        public void SetAccessibilityDisclosedRows(ObjCRuntime.ObjCObject* arg_accessibilityDisclosedRows) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject*, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilityDisclosedRows.Value, Native.Library, "setAccessibilityDisclosedRows:"u8), arg_accessibilityDisclosedRows);
+        public void SetAccessibilityDisclosedRows(ObjCRuntime.ObjCObject arg_accessibilityDisclosedRows) =>
+            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilityDisclosedRows.Value, Native.Library, "setAccessibilityDisclosedRows:"u8), arg_accessibilityDisclosedRows);
         private static class Cache_AccessibilityDisclosureLevel { internal static nint Value; }
         public nint AccessibilityDisclosureLevel() =>
             ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityDisclosureLevel.Value, Native.Library, "accessibilityDisclosureLevel"u8));
@@ -3255,17 +3265,17 @@ public static unsafe partial class AppKit
         public void SetAccessibilityMarkerUIElements(Foundation.NSArray arg_accessibilityMarkerUIElements) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilityMarkerUIElements.Value, Native.Library, "setAccessibilityMarkerUIElements:"u8), arg_accessibilityMarkerUIElements);
         private static class Cache_AccessibilityMarkerValues { internal static nint Value; }
-        public ObjCRuntime.ObjCObject* AccessibilityMarkerValues() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityMarkerValues.Value, Native.Library, "accessibilityMarkerValues"u8));
+        public ObjCRuntime.ObjCObject AccessibilityMarkerValues() =>
+            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityMarkerValues.Value, Native.Library, "accessibilityMarkerValues"u8));
         private static class Cache_SetAccessibilityMarkerValues { internal static nint Value; }
-        public void SetAccessibilityMarkerValues(ObjCRuntime.ObjCObject* arg_accessibilityMarkerValues) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject*, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilityMarkerValues.Value, Native.Library, "setAccessibilityMarkerValues:"u8), arg_accessibilityMarkerValues);
+        public void SetAccessibilityMarkerValues(ObjCRuntime.ObjCObject arg_accessibilityMarkerValues) =>
+            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilityMarkerValues.Value, Native.Library, "setAccessibilityMarkerValues:"u8), arg_accessibilityMarkerValues);
         private static class Cache_AccessibilityMarkerGroupUIElement { internal static nint Value; }
-        public ObjCRuntime.ObjCObject* AccessibilityMarkerGroupUIElement() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityMarkerGroupUIElement.Value, Native.Library, "accessibilityMarkerGroupUIElement"u8));
+        public ObjCRuntime.ObjCObject AccessibilityMarkerGroupUIElement() =>
+            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityMarkerGroupUIElement.Value, Native.Library, "accessibilityMarkerGroupUIElement"u8));
         private static class Cache_SetAccessibilityMarkerGroupUIElement { internal static nint Value; }
-        public void SetAccessibilityMarkerGroupUIElement(ObjCRuntime.ObjCObject* arg_accessibilityMarkerGroupUIElement) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject*, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilityMarkerGroupUIElement.Value, Native.Library, "setAccessibilityMarkerGroupUIElement:"u8), arg_accessibilityMarkerGroupUIElement);
+        public void SetAccessibilityMarkerGroupUIElement(ObjCRuntime.ObjCObject arg_accessibilityMarkerGroupUIElement) =>
+            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilityMarkerGroupUIElement.Value, Native.Library, "setAccessibilityMarkerGroupUIElement:"u8), arg_accessibilityMarkerGroupUIElement);
         private static class Cache_AccessibilityUnits { internal static nint Value; }
         public AppKit.NSAccessibilityUnits AccessibilityUnits() =>
             ((delegate* unmanaged<nint, nint, AppKit.NSAccessibilityUnits>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityUnits.Value, Native.Library, "accessibilityUnits"u8));
@@ -3291,17 +3301,17 @@ public static unsafe partial class AppKit
         public void SetAccessibilityMarkerTypeDescription(Foundation.NSString arg_accessibilityMarkerTypeDescription) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilityMarkerTypeDescription.Value, Native.Library, "setAccessibilityMarkerTypeDescription:"u8), arg_accessibilityMarkerTypeDescription);
         private static class Cache_AccessibilityHorizontalScrollBar { internal static nint Value; }
-        public ObjCRuntime.ObjCObject* AccessibilityHorizontalScrollBar() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityHorizontalScrollBar.Value, Native.Library, "accessibilityHorizontalScrollBar"u8));
+        public ObjCRuntime.ObjCObject AccessibilityHorizontalScrollBar() =>
+            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityHorizontalScrollBar.Value, Native.Library, "accessibilityHorizontalScrollBar"u8));
         private static class Cache_SetAccessibilityHorizontalScrollBar { internal static nint Value; }
-        public void SetAccessibilityHorizontalScrollBar(ObjCRuntime.ObjCObject* arg_accessibilityHorizontalScrollBar) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject*, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilityHorizontalScrollBar.Value, Native.Library, "setAccessibilityHorizontalScrollBar:"u8), arg_accessibilityHorizontalScrollBar);
+        public void SetAccessibilityHorizontalScrollBar(ObjCRuntime.ObjCObject arg_accessibilityHorizontalScrollBar) =>
+            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilityHorizontalScrollBar.Value, Native.Library, "setAccessibilityHorizontalScrollBar:"u8), arg_accessibilityHorizontalScrollBar);
         private static class Cache_AccessibilityVerticalScrollBar { internal static nint Value; }
-        public ObjCRuntime.ObjCObject* AccessibilityVerticalScrollBar() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityVerticalScrollBar.Value, Native.Library, "accessibilityVerticalScrollBar"u8));
+        public ObjCRuntime.ObjCObject AccessibilityVerticalScrollBar() =>
+            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityVerticalScrollBar.Value, Native.Library, "accessibilityVerticalScrollBar"u8));
         private static class Cache_SetAccessibilityVerticalScrollBar { internal static nint Value; }
-        public void SetAccessibilityVerticalScrollBar(ObjCRuntime.ObjCObject* arg_accessibilityVerticalScrollBar) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject*, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilityVerticalScrollBar.Value, Native.Library, "setAccessibilityVerticalScrollBar:"u8), arg_accessibilityVerticalScrollBar);
+        public void SetAccessibilityVerticalScrollBar(ObjCRuntime.ObjCObject arg_accessibilityVerticalScrollBar) =>
+            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilityVerticalScrollBar.Value, Native.Library, "setAccessibilityVerticalScrollBar:"u8), arg_accessibilityVerticalScrollBar);
         private static class Cache_AccessibilityAllowedValues { internal static nint Value; }
         public Foundation.NSArray AccessibilityAllowedValues() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityAllowedValues.Value, Native.Library, "accessibilityAllowedValues"u8));
@@ -3327,17 +3337,17 @@ public static unsafe partial class AppKit
         public void SetAccessibilitySplitters(Foundation.NSArray arg_accessibilitySplitters) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilitySplitters.Value, Native.Library, "setAccessibilitySplitters:"u8), arg_accessibilitySplitters);
         private static class Cache_AccessibilityDecrementButton { internal static nint Value; }
-        public ObjCRuntime.ObjCObject* AccessibilityDecrementButton() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityDecrementButton.Value, Native.Library, "accessibilityDecrementButton"u8));
+        public ObjCRuntime.ObjCObject AccessibilityDecrementButton() =>
+            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityDecrementButton.Value, Native.Library, "accessibilityDecrementButton"u8));
         private static class Cache_SetAccessibilityDecrementButton { internal static nint Value; }
-        public void SetAccessibilityDecrementButton(ObjCRuntime.ObjCObject* arg_accessibilityDecrementButton) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject*, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilityDecrementButton.Value, Native.Library, "setAccessibilityDecrementButton:"u8), arg_accessibilityDecrementButton);
+        public void SetAccessibilityDecrementButton(ObjCRuntime.ObjCObject arg_accessibilityDecrementButton) =>
+            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilityDecrementButton.Value, Native.Library, "setAccessibilityDecrementButton:"u8), arg_accessibilityDecrementButton);
         private static class Cache_AccessibilityIncrementButton { internal static nint Value; }
-        public ObjCRuntime.ObjCObject* AccessibilityIncrementButton() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityIncrementButton.Value, Native.Library, "accessibilityIncrementButton"u8));
+        public ObjCRuntime.ObjCObject AccessibilityIncrementButton() =>
+            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityIncrementButton.Value, Native.Library, "accessibilityIncrementButton"u8));
         private static class Cache_SetAccessibilityIncrementButton { internal static nint Value; }
-        public void SetAccessibilityIncrementButton(ObjCRuntime.ObjCObject* arg_accessibilityIncrementButton) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject*, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilityIncrementButton.Value, Native.Library, "setAccessibilityIncrementButton:"u8), arg_accessibilityIncrementButton);
+        public void SetAccessibilityIncrementButton(ObjCRuntime.ObjCObject arg_accessibilityIncrementButton) =>
+            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilityIncrementButton.Value, Native.Library, "setAccessibilityIncrementButton:"u8), arg_accessibilityIncrementButton);
         private static class Cache_AccessibilityTabs { internal static nint Value; }
         public Foundation.NSArray AccessibilityTabs() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityTabs.Value, Native.Library, "accessibilityTabs"u8));
@@ -3345,11 +3355,11 @@ public static unsafe partial class AppKit
         public void SetAccessibilityTabs(Foundation.NSArray arg_accessibilityTabs) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilityTabs.Value, Native.Library, "setAccessibilityTabs:"u8), arg_accessibilityTabs);
         private static class Cache_AccessibilityHeader { internal static nint Value; }
-        public ObjCRuntime.ObjCObject* AccessibilityHeader() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityHeader.Value, Native.Library, "accessibilityHeader"u8));
+        public ObjCRuntime.ObjCObject AccessibilityHeader() =>
+            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityHeader.Value, Native.Library, "accessibilityHeader"u8));
         private static class Cache_SetAccessibilityHeader { internal static nint Value; }
-        public void SetAccessibilityHeader(ObjCRuntime.ObjCObject* arg_accessibilityHeader) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject*, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilityHeader.Value, Native.Library, "setAccessibilityHeader:"u8), arg_accessibilityHeader);
+        public void SetAccessibilityHeader(ObjCRuntime.ObjCObject arg_accessibilityHeader) =>
+            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilityHeader.Value, Native.Library, "setAccessibilityHeader:"u8), arg_accessibilityHeader);
         private static class Cache_AccessibilityColumnCount { internal static nint Value; }
         public nint AccessibilityColumnCount() =>
             ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityColumnCount.Value, Native.Library, "accessibilityColumnCount"u8));
@@ -3495,11 +3505,11 @@ public static unsafe partial class AppKit
         public void SetAccessibilitySelectedTextRanges(Foundation.NSArray arg_accessibilitySelectedTextRanges) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilitySelectedTextRanges.Value, Native.Library, "setAccessibilitySelectedTextRanges:"u8), arg_accessibilitySelectedTextRanges);
         private static class Cache_AccessibilityToolbarButton { internal static nint Value; }
-        public ObjCRuntime.ObjCObject* AccessibilityToolbarButton() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityToolbarButton.Value, Native.Library, "accessibilityToolbarButton"u8));
+        public ObjCRuntime.ObjCObject AccessibilityToolbarButton() =>
+            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityToolbarButton.Value, Native.Library, "accessibilityToolbarButton"u8));
         private static class Cache_SetAccessibilityToolbarButton { internal static nint Value; }
-        public void SetAccessibilityToolbarButton(ObjCRuntime.ObjCObject* arg_accessibilityToolbarButton) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject*, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilityToolbarButton.Value, Native.Library, "setAccessibilityToolbarButton:"u8), arg_accessibilityToolbarButton);
+        public void SetAccessibilityToolbarButton(ObjCRuntime.ObjCObject arg_accessibilityToolbarButton) =>
+            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilityToolbarButton.Value, Native.Library, "setAccessibilityToolbarButton:"u8), arg_accessibilityToolbarButton);
         private static class Cache_IsAccessibilityModal { internal static nint Value; }
         public bool IsAccessibilityModal() =>
             ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsAccessibilityModal.Value, Native.Library, "isAccessibilityModal"u8));
@@ -3507,11 +3517,11 @@ public static unsafe partial class AppKit
         public void SetAccessibilityModal(bool arg_accessibilityModal) =>
             ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilityModal.Value, Native.Library, "setAccessibilityModal:"u8), arg_accessibilityModal);
         private static class Cache_AccessibilityProxy { internal static nint Value; }
-        public ObjCRuntime.ObjCObject* AccessibilityProxy() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityProxy.Value, Native.Library, "accessibilityProxy"u8));
+        public ObjCRuntime.ObjCObject AccessibilityProxy() =>
+            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityProxy.Value, Native.Library, "accessibilityProxy"u8));
         private static class Cache_SetAccessibilityProxy { internal static nint Value; }
-        public void SetAccessibilityProxy(ObjCRuntime.ObjCObject* arg_accessibilityProxy) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject*, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilityProxy.Value, Native.Library, "setAccessibilityProxy:"u8), arg_accessibilityProxy);
+        public void SetAccessibilityProxy(ObjCRuntime.ObjCObject arg_accessibilityProxy) =>
+            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilityProxy.Value, Native.Library, "setAccessibilityProxy:"u8), arg_accessibilityProxy);
         private static class Cache_IsAccessibilityMain { internal static nint Value; }
         public bool IsAccessibilityMain() =>
             ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsAccessibilityMain.Value, Native.Library, "isAccessibilityMain"u8));
@@ -3519,17 +3529,17 @@ public static unsafe partial class AppKit
         public void SetAccessibilityMain(bool arg_accessibilityMain) =>
             ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilityMain.Value, Native.Library, "setAccessibilityMain:"u8), arg_accessibilityMain);
         private static class Cache_AccessibilityFullScreenButton { internal static nint Value; }
-        public ObjCRuntime.ObjCObject* AccessibilityFullScreenButton() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityFullScreenButton.Value, Native.Library, "accessibilityFullScreenButton"u8));
+        public ObjCRuntime.ObjCObject AccessibilityFullScreenButton() =>
+            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityFullScreenButton.Value, Native.Library, "accessibilityFullScreenButton"u8));
         private static class Cache_SetAccessibilityFullScreenButton { internal static nint Value; }
-        public void SetAccessibilityFullScreenButton(ObjCRuntime.ObjCObject* arg_accessibilityFullScreenButton) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject*, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilityFullScreenButton.Value, Native.Library, "setAccessibilityFullScreenButton:"u8), arg_accessibilityFullScreenButton);
+        public void SetAccessibilityFullScreenButton(ObjCRuntime.ObjCObject arg_accessibilityFullScreenButton) =>
+            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilityFullScreenButton.Value, Native.Library, "setAccessibilityFullScreenButton:"u8), arg_accessibilityFullScreenButton);
         private static class Cache_AccessibilityGrowArea { internal static nint Value; }
-        public ObjCRuntime.ObjCObject* AccessibilityGrowArea() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityGrowArea.Value, Native.Library, "accessibilityGrowArea"u8));
+        public ObjCRuntime.ObjCObject AccessibilityGrowArea() =>
+            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityGrowArea.Value, Native.Library, "accessibilityGrowArea"u8));
         private static class Cache_SetAccessibilityGrowArea { internal static nint Value; }
-        public void SetAccessibilityGrowArea(ObjCRuntime.ObjCObject* arg_accessibilityGrowArea) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject*, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilityGrowArea.Value, Native.Library, "setAccessibilityGrowArea:"u8), arg_accessibilityGrowArea);
+        public void SetAccessibilityGrowArea(ObjCRuntime.ObjCObject arg_accessibilityGrowArea) =>
+            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilityGrowArea.Value, Native.Library, "setAccessibilityGrowArea:"u8), arg_accessibilityGrowArea);
         private static class Cache_AccessibilityDocument { internal static nint Value; }
         public Foundation.NSString AccessibilityDocument() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityDocument.Value, Native.Library, "accessibilityDocument"u8));
@@ -3537,29 +3547,29 @@ public static unsafe partial class AppKit
         public void SetAccessibilityDocument(Foundation.NSString arg_accessibilityDocument) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilityDocument.Value, Native.Library, "setAccessibilityDocument:"u8), arg_accessibilityDocument);
         private static class Cache_AccessibilityDefaultButton { internal static nint Value; }
-        public ObjCRuntime.ObjCObject* AccessibilityDefaultButton() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityDefaultButton.Value, Native.Library, "accessibilityDefaultButton"u8));
+        public ObjCRuntime.ObjCObject AccessibilityDefaultButton() =>
+            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityDefaultButton.Value, Native.Library, "accessibilityDefaultButton"u8));
         private static class Cache_SetAccessibilityDefaultButton { internal static nint Value; }
-        public void SetAccessibilityDefaultButton(ObjCRuntime.ObjCObject* arg_accessibilityDefaultButton) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject*, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilityDefaultButton.Value, Native.Library, "setAccessibilityDefaultButton:"u8), arg_accessibilityDefaultButton);
+        public void SetAccessibilityDefaultButton(ObjCRuntime.ObjCObject arg_accessibilityDefaultButton) =>
+            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilityDefaultButton.Value, Native.Library, "setAccessibilityDefaultButton:"u8), arg_accessibilityDefaultButton);
         private static class Cache_AccessibilityCloseButton { internal static nint Value; }
-        public ObjCRuntime.ObjCObject* AccessibilityCloseButton() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityCloseButton.Value, Native.Library, "accessibilityCloseButton"u8));
+        public ObjCRuntime.ObjCObject AccessibilityCloseButton() =>
+            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityCloseButton.Value, Native.Library, "accessibilityCloseButton"u8));
         private static class Cache_SetAccessibilityCloseButton { internal static nint Value; }
-        public void SetAccessibilityCloseButton(ObjCRuntime.ObjCObject* arg_accessibilityCloseButton) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject*, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilityCloseButton.Value, Native.Library, "setAccessibilityCloseButton:"u8), arg_accessibilityCloseButton);
+        public void SetAccessibilityCloseButton(ObjCRuntime.ObjCObject arg_accessibilityCloseButton) =>
+            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilityCloseButton.Value, Native.Library, "setAccessibilityCloseButton:"u8), arg_accessibilityCloseButton);
         private static class Cache_AccessibilityZoomButton { internal static nint Value; }
-        public ObjCRuntime.ObjCObject* AccessibilityZoomButton() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityZoomButton.Value, Native.Library, "accessibilityZoomButton"u8));
+        public ObjCRuntime.ObjCObject AccessibilityZoomButton() =>
+            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityZoomButton.Value, Native.Library, "accessibilityZoomButton"u8));
         private static class Cache_SetAccessibilityZoomButton { internal static nint Value; }
-        public void SetAccessibilityZoomButton(ObjCRuntime.ObjCObject* arg_accessibilityZoomButton) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject*, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilityZoomButton.Value, Native.Library, "setAccessibilityZoomButton:"u8), arg_accessibilityZoomButton);
+        public void SetAccessibilityZoomButton(ObjCRuntime.ObjCObject arg_accessibilityZoomButton) =>
+            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilityZoomButton.Value, Native.Library, "setAccessibilityZoomButton:"u8), arg_accessibilityZoomButton);
         private static class Cache_AccessibilityMinimizeButton { internal static nint Value; }
-        public ObjCRuntime.ObjCObject* AccessibilityMinimizeButton() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityMinimizeButton.Value, Native.Library, "accessibilityMinimizeButton"u8));
+        public ObjCRuntime.ObjCObject AccessibilityMinimizeButton() =>
+            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityMinimizeButton.Value, Native.Library, "accessibilityMinimizeButton"u8));
         private static class Cache_SetAccessibilityMinimizeButton { internal static nint Value; }
-        public void SetAccessibilityMinimizeButton(ObjCRuntime.ObjCObject* arg_accessibilityMinimizeButton) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject*, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilityMinimizeButton.Value, Native.Library, "setAccessibilityMinimizeButton:"u8), arg_accessibilityMinimizeButton);
+        public void SetAccessibilityMinimizeButton(ObjCRuntime.ObjCObject arg_accessibilityMinimizeButton) =>
+            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAccessibilityMinimizeButton.Value, Native.Library, "setAccessibilityMinimizeButton:"u8), arg_accessibilityMinimizeButton);
         private static class Cache_IsAccessibilityMinimized { internal static nint Value; }
         public bool IsAccessibilityMinimized() =>
             ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsAccessibilityMinimized.Value, Native.Library, "isAccessibilityMinimized"u8));
@@ -4438,8 +4448,8 @@ public static unsafe partial class AppKit
         public CoreFoundation.CGRect ContentLayoutRect() =>
             ((delegate* unmanaged<nint, nint, CoreFoundation.CGRect>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ContentLayoutRect.Value, Native.Library, "contentLayoutRect"u8));
         private static class Cache_ContentLayoutGuide { internal static nint Value; }
-        public ObjCRuntime.ObjCObject* ContentLayoutGuide() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ContentLayoutGuide.Value, Native.Library, "contentLayoutGuide"u8));
+        public ObjCRuntime.ObjCObject ContentLayoutGuide() =>
+            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ContentLayoutGuide.Value, Native.Library, "contentLayoutGuide"u8));
         private static class Cache_TitlebarAccessoryViewControllers { internal static nint Value; }
         public Foundation.NSArray TitlebarAccessoryViewControllers() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TitlebarAccessoryViewControllers.Value, Native.Library, "titlebarAccessoryViewControllers"u8));
@@ -5123,7 +5133,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSMenuItemValidationProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSMenuItemValidation"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSMenuItemValidation"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_ValidateMenuItem { internal static nint Value; }
         public bool ValidateMenuItem(AppKit.NSMenuItem arg_menuItem) =>
@@ -5133,7 +5144,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSUserInterfaceValidationsProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSUserInterfaceValidations"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSUserInterfaceValidations"u8);
         private static class Cache_ValidateUserInterfaceItem { internal static nint Value; }
         public bool ValidateUserInterfaceItem(AppKit.NSValidatedUserInterfaceItemProtocol arg_item) =>
             ((delegate* unmanaged<nint, nint, AppKit.NSValidatedUserInterfaceItemProtocol, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ValidateUserInterfaceItem.Value, Native.Library, "validateUserInterfaceItem:"u8), arg_item);
@@ -5289,7 +5301,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSAnimationDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSAnimationDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSAnimationDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_AnimationShouldStart { internal static nint Value; }
         public bool CanInvoke_AnimationShouldStart() =>
@@ -5495,7 +5508,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSEditorProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSEditor"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSEditor"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_DiscardEditing { internal static nint Value; }
         public void DiscardEditing() =>
@@ -5514,7 +5528,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSSeguePerformingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSSeguePerforming"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSSeguePerforming"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_PrepareForSegueSender { internal static nint Value; }
         public bool CanInvoke_PrepareForSegueSender() =>
@@ -5553,7 +5568,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSWindowDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSWindowDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSWindowDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_WindowShouldClose { internal static nint Value; }
         public bool CanInvoke_WindowShouldClose() =>
@@ -6051,7 +6067,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSChangeSpellingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSChangeSpelling"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSChangeSpelling"u8);
         private static class Cache_ChangeSpelling { internal static nint Value; }
         public void ChangeSpelling(ObjCRuntime.ObjCObject arg_sender) =>
             ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ChangeSpelling.Value, Native.Library, "changeSpelling:"u8), arg_sender);
@@ -6060,7 +6077,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSIgnoreMisspelledWordsProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSIgnoreMisspelledWords"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSIgnoreMisspelledWords"u8);
         private static class Cache_IgnoreSpelling { internal static nint Value; }
         public void IgnoreSpelling(ObjCRuntime.ObjCObject arg_sender) =>
             ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IgnoreSpelling.Value, Native.Library, "ignoreSpelling:"u8), arg_sender);
@@ -6069,7 +6087,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSTextDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSTextDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSTextDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_TextShouldBeginEditing { internal static nint Value; }
         public bool CanInvoke_TextShouldBeginEditing() =>
@@ -6528,7 +6547,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSPreviewRepresentableActivityItemProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSPreviewRepresentableActivityItem"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSPreviewRepresentableActivityItem"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_Item { internal static nint Value; }
         public ObjCRuntime.ObjCObject Item() =>
@@ -6765,7 +6785,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSAccessibilityButtonProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSAccessibilityButton"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSAccessibilityButton"u8);
         public AppKit.NSAccessibilityElementProtocol AsNSAccessibilityElementProtocol => new(Handle);
         private static class Cache_AccessibilityLabel { internal static nint Value; }
         public Foundation.NSString AccessibilityLabel() =>
@@ -6778,7 +6799,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSUserInterfaceCompressionProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSUserInterfaceCompression"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSUserInterfaceCompression"u8);
         private static class Cache_CompressWithPrioritizedCompressionOptions { internal static nint Value; }
         public void CompressWithPrioritizedCompressionOptions(Foundation.NSArray arg_prioritizedOptions) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CompressWithPrioritizedCompressionOptions.Value, Native.Library, "compressWithPrioritizedCompressionOptions:"u8), arg_prioritizedOptions);
@@ -7149,7 +7171,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSSoundDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSSoundDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSSoundDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_SoundDidFinishPlaying { internal static nint Value; }
         public bool CanInvoke_SoundDidFinishPlaying() =>
@@ -8377,7 +8400,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSValidatedUserInterfaceItemProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSValidatedUserInterfaceItem"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSValidatedUserInterfaceItem"u8);
         private static class Cache_Action { internal static nint Value; }
         public ObjCRuntime.ObjCSelector* Action() =>
             ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCSelector*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Action.Value, Native.Library, "action"u8));
@@ -8425,7 +8449,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSMenuDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSMenuDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSMenuDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_MenuNeedsUpdate { internal static nint Value; }
         public bool CanInvoke_MenuNeedsUpdate() =>
@@ -9197,7 +9222,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSColorChangingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSColorChanging"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSColorChanging"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_ChangeColor { internal static nint Value; }
         public void ChangeColor(AppKit.NSColorPanel arg_sender) =>
@@ -9207,7 +9233,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSTextInputClientProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSTextInputClient"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSTextInputClient"u8);
         private static class Cache_InsertTextReplacementRange { internal static nint Value; }
         public void InsertTextReplacementRange(ObjCRuntime.ObjCObject arg_string, Foundation.NSRange arg_replacementRange) =>
             ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, Foundation.NSRange, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InsertTextReplacementRange.Value, Native.Library, "insertText:replacementRange:"u8), arg_string, arg_replacementRange);
@@ -9296,7 +9323,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSTextLayoutOrientationProviderProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSTextLayoutOrientationProvider"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSTextLayoutOrientationProvider"u8);
         private static class Cache_LayoutOrientation { internal static nint Value; }
         public AppKit.NSTextLayoutOrientation LayoutOrientation() =>
             ((delegate* unmanaged<nint, nint, AppKit.NSTextLayoutOrientation>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LayoutOrientation.Value, Native.Library, "layoutOrientation"u8));
@@ -9305,7 +9333,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSDraggingSourceProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSDraggingSource"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSDraggingSource"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_DraggingSessionSourceOperationMaskForDraggingContext { internal static nint Value; }
         public AppKit.NSDragOperation DraggingSessionSourceOperationMaskForDraggingContext(AppKit.NSDraggingSession arg_session, AppKit.NSDraggingContext arg_context) =>
@@ -9335,7 +9364,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSStandardKeyBindingRespondingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSStandardKeyBindingResponding"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSStandardKeyBindingResponding"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_InsertText { internal static nint Value; }
         public bool CanInvoke_InsertText() =>
@@ -9822,7 +9852,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSTextInputProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSTextInput"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSTextInput"u8);
         private static class Cache_InsertText { internal static nint Value; }
         public void InsertText(ObjCRuntime.ObjCObject arg_string) =>
             ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InsertText.Value, Native.Library, "insertText:"u8), arg_string);
@@ -9864,7 +9895,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSAccessibilityNavigableStaticTextProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSAccessibilityNavigableStaticText"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSAccessibilityNavigableStaticText"u8);
         public AppKit.NSAccessibilityStaticTextProtocol AsNSAccessibilityStaticTextProtocol => new(Handle);
         private static class Cache_AccessibilityStringForRange { internal static nint Value; }
         public Foundation.NSString AccessibilityStringForRange(Foundation.NSRange arg_range) =>
@@ -9883,7 +9915,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSTextContentProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSTextContent"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSTextContent"u8);
         private static class Cache_ContentType { internal static nint Value; }
         public Foundation.NSString ContentType() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ContentType.Value, Native.Library, "contentType"u8));
@@ -10128,7 +10161,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSTextSelectionDataSourceProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSTextSelectionDataSource"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSTextSelectionDataSource"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_EnumerateSubstringsFromLocationOptionsUsingBlock { internal static nint Value; }
         public void EnumerateSubstringsFromLocationOptionsUsingBlock(AppKit.NSTextLocationProtocol arg_location, Foundation.NSStringEnumerationOptions arg_options, nint arg_block) =>
@@ -10169,7 +10203,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSTextLayoutManagerDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSTextLayoutManagerDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSTextLayoutManagerDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_TextLayoutManagerTextLayoutFragmentForLocationInTextElement { internal static nint Value; }
         public bool CanInvoke_TextLayoutManagerTextLayoutFragmentForLocationInTextElement() =>
@@ -10255,7 +10290,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSTextElementProviderProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSTextElementProvider"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSTextElementProvider"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_EnumerateTextElementsFromLocationOptionsUsingBlock { internal static nint Value; }
         public AppKit.NSTextLocationProtocol EnumerateTextElementsFromLocationOptionsUsingBlock(AppKit.NSTextLocationProtocol arg_textLocation, AppKit.NSTextContentManagerEnumerationOptions arg_options, nint arg_block) =>
@@ -10289,7 +10325,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSTextContentManagerDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSTextContentManagerDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSTextContentManagerDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_TextContentManagerTextElementAtLocation { internal static nint Value; }
         public bool CanInvoke_TextContentManagerTextElementAtLocation() =>
@@ -10379,7 +10416,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSTextLocationProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSTextLocation"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSTextLocation"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_Compare { internal static nint Value; }
         public Foundation.NSComparisonResult Compare(AppKit.NSTextLocationProtocol arg_location) =>
@@ -10424,7 +10462,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSTextViewportLayoutControllerDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSTextViewportLayoutControllerDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSTextViewportLayoutControllerDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_ViewportBoundsForTextViewportLayoutController { internal static nint Value; }
         public CoreFoundation.CGRect ViewportBoundsForTextViewportLayoutController(AppKit.NSTextViewportLayoutController arg_textViewportLayoutController) =>
@@ -10673,7 +10712,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSTextAttachmentLayoutProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSTextAttachmentLayout"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSTextAttachmentLayout"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_ImageForBoundsAttributesLocationTextContainer { internal static nint Value; }
         public AppKit.NSImage ImageForBoundsAttributesLocationTextContainer(CoreFoundation.CGRect arg_bounds, Foundation.NSDictionary arg_attributes, AppKit.NSTextLocationProtocol arg_location, AppKit.NSTextContainer arg_textContainer) =>
@@ -10689,7 +10729,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSTextAttachmentCellProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSTextAttachmentCell"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSTextAttachmentCell"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_DrawWithFrameInView { internal static nint Value; }
         public void DrawWithFrameInView(CoreFoundation.CGRect arg_cellFrame, AppKit.NSView arg_controlView) =>
@@ -11392,7 +11433,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSTextStorageDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSTextStorageDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSTextStorageDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_TextStorageWillProcessEditingRangeChangeInLength { internal static nint Value; }
         public bool CanInvoke_TextStorageWillProcessEditingRangeChangeInLength() =>
@@ -11409,7 +11451,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSTextStorageObservingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSTextStorageObserving"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSTextStorageObserving"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_ProcessEditingForTextStorageEditedRangeChangeInLengthInvalidatedRange { internal static nint Value; }
         public void ProcessEditingForTextStorageEditedRangeChangeInLengthInvalidatedRange(AppKit.NSTextStorage arg_textStorage, AppKit.NSTextStorageEditActions arg_editMask, Foundation.NSRange arg_newCharRange, nint arg_delta, Foundation.NSRange arg_invalidatedCharRange) =>
@@ -11428,7 +11471,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSLayoutManagerDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSLayoutManagerDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSLayoutManagerDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_LayoutManagerShouldGenerateGlyphsPropertiesCharacterIndexesFontForGlyphRange { internal static nint Value; }
         public bool CanInvoke_LayoutManagerShouldGenerateGlyphsPropertiesCharacterIndexesFontForGlyphRange() =>
@@ -11961,7 +12005,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSTextContentStorageDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSTextContentStorageDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSTextContentStorageDelegate"u8);
         public AppKit.NSTextContentManagerDelegateProtocol AsNSTextContentManagerDelegateProtocol => new(Handle);
         private static class Cache_TextContentStorageTextParagraphWithRange { internal static nint Value; }
         public bool CanInvoke_TextContentStorageTextParagraphWithRange() =>
@@ -12376,7 +12421,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSTextFinderBarContainerProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSTextFinderBarContainer"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSTextFinderBarContainer"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_FindBarViewDidChangeHeight { internal static nint Value; }
         public void FindBarViewDidChangeHeight() =>
@@ -12964,7 +13010,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSToolbarDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSToolbarDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSToolbarDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_ToolbarItemForItemIdentifierWillBeInsertedIntoToolbar { internal static nint Value; }
         public bool CanInvoke_ToolbarItemForItemIdentifierWillBeInsertedIntoToolbar() =>
@@ -13492,14 +13539,16 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSAccessibilityGroupProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSAccessibilityGroup"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSAccessibilityGroup"u8);
         public AppKit.NSAccessibilityElementProtocol AsNSAccessibilityElementProtocol => new(Handle);
     }
     public readonly partial struct NSAccessibilitySwitchProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSAccessibilitySwitchProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSAccessibilitySwitch"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSAccessibilitySwitch"u8);
         public AppKit.NSAccessibilityButtonProtocol AsNSAccessibilityButtonProtocol => new(Handle);
         private static class Cache_AccessibilityValue { internal static nint Value; }
         public Foundation.NSString AccessibilityValue() =>
@@ -13519,7 +13568,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSAccessibilityRadioButtonProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSAccessibilityRadioButton"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSAccessibilityRadioButton"u8);
         public AppKit.NSAccessibilityButtonProtocol AsNSAccessibilityButtonProtocol => new(Handle);
         private static class Cache_AccessibilityValue { internal static nint Value; }
         public Foundation.NSNumber AccessibilityValue() =>
@@ -13529,7 +13579,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSAccessibilityCheckBoxProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSAccessibilityCheckBox"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSAccessibilityCheckBox"u8);
         public AppKit.NSAccessibilityButtonProtocol AsNSAccessibilityButtonProtocol => new(Handle);
         private static class Cache_AccessibilityValue { internal static nint Value; }
         public Foundation.NSNumber AccessibilityValue() =>
@@ -13539,7 +13590,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSAccessibilityStaticTextProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSAccessibilityStaticText"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSAccessibilityStaticText"u8);
         public AppKit.NSAccessibilityElementProtocol AsNSAccessibilityElementProtocol => new(Handle);
         private static class Cache_AccessibilityValue { internal static nint Value; }
         public Foundation.NSString AccessibilityValue() =>
@@ -13559,7 +13611,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSAccessibilityProgressIndicatorProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSAccessibilityProgressIndicator"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSAccessibilityProgressIndicator"u8);
         public AppKit.NSAccessibilityGroupProtocol AsNSAccessibilityGroupProtocol => new(Handle);
         private static class Cache_AccessibilityValue { internal static nint Value; }
         public Foundation.NSNumber AccessibilityValue() =>
@@ -13569,7 +13622,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSAccessibilityStepperProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSAccessibilityStepper"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSAccessibilityStepper"u8);
         public AppKit.NSAccessibilityElementProtocol AsNSAccessibilityElementProtocol => new(Handle);
         private static class Cache_AccessibilityLabel { internal static nint Value; }
         public Foundation.NSString AccessibilityLabel() =>
@@ -13590,7 +13644,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSAccessibilitySliderProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSAccessibilitySlider"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSAccessibilitySlider"u8);
         public AppKit.NSAccessibilityElementProtocol AsNSAccessibilityElementProtocol => new(Handle);
         private static class Cache_AccessibilityLabel { internal static nint Value; }
         public Foundation.NSString AccessibilityLabel() =>
@@ -13609,7 +13664,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSAccessibilityImageProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSAccessibilityImage"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSAccessibilityImage"u8);
         public AppKit.NSAccessibilityElementProtocol AsNSAccessibilityElementProtocol => new(Handle);
         private static class Cache_AccessibilityLabel { internal static nint Value; }
         public Foundation.NSString AccessibilityLabel() =>
@@ -13619,7 +13675,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSAccessibilityContainsTransientUIProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSAccessibilityContainsTransientUI"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSAccessibilityContainsTransientUI"u8);
         public AppKit.NSAccessibilityElementProtocol AsNSAccessibilityElementProtocol => new(Handle);
         private static class Cache_AccessibilityPerformShowAlternateUI { internal static nint Value; }
         public bool AccessibilityPerformShowAlternateUI() =>
@@ -13635,7 +13692,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSAccessibilityTableProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSAccessibilityTable"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSAccessibilityTable"u8);
         public AppKit.NSAccessibilityGroupProtocol AsNSAccessibilityGroupProtocol => new(Handle);
         private static class Cache_AccessibilityLabel { internal static nint Value; }
         public Foundation.NSString AccessibilityLabel() =>
@@ -13703,7 +13761,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSAccessibilityRowProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSAccessibilityRow"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSAccessibilityRow"u8);
         public AppKit.NSAccessibilityGroupProtocol AsNSAccessibilityGroupProtocol => new(Handle);
         private static class Cache_AccessibilityIndex { internal static nint Value; }
         public nint AccessibilityIndex() =>
@@ -13718,21 +13777,24 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSAccessibilityOutlineProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSAccessibilityOutline"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSAccessibilityOutline"u8);
         public AppKit.NSAccessibilityTableProtocol AsNSAccessibilityTableProtocol => new(Handle);
     }
     public readonly partial struct NSAccessibilityListProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSAccessibilityListProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSAccessibilityList"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSAccessibilityList"u8);
         public AppKit.NSAccessibilityTableProtocol AsNSAccessibilityTableProtocol => new(Handle);
     }
     public readonly partial struct NSAccessibilityLayoutAreaProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSAccessibilityLayoutAreaProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSAccessibilityLayoutArea"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSAccessibilityLayoutArea"u8);
         public AppKit.NSAccessibilityGroupProtocol AsNSAccessibilityGroupProtocol => new(Handle);
         private static class Cache_AccessibilityLabel { internal static nint Value; }
         public Foundation.NSString AccessibilityLabel() =>
@@ -13751,7 +13813,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSAccessibilityLayoutItemProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSAccessibilityLayoutItem"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSAccessibilityLayoutItem"u8);
         public AppKit.NSAccessibilityGroupProtocol AsNSAccessibilityGroupProtocol => new(Handle);
         private static class Cache_SetAccessibilityFrame { internal static nint Value; }
         public bool CanInvoke_SetAccessibilityFrame() =>
@@ -13763,7 +13826,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSAccessibilityElementLoadingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSAccessibilityElementLoading"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSAccessibilityElementLoading"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_AccessibilityElementWithToken { internal static nint Value; }
         public AppKit.NSAccessibilityElementProtocol AccessibilityElementWithToken(ObjCRuntime.ObjCObject arg_token) =>
@@ -13816,7 +13880,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSAccessibilityCustomRotorItemSearchDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSAccessibilityCustomRotorItemSearchDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSAccessibilityCustomRotorItemSearchDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_RotorResultForSearchParameters { internal static nint Value; }
         public AppKit.NSAccessibilityCustomRotorItemResult RotorResultForSearchParameters(AppKit.NSAccessibilityCustomRotor arg_rotor, AppKit.NSAccessibilityCustomRotorSearchParameters arg_searchParameters) =>
@@ -14337,7 +14402,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSPasteboardTypeOwnerProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSPasteboardTypeOwner"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSPasteboardTypeOwner"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_PasteboardProvideDataForType { internal static nint Value; }
         public void PasteboardProvideDataForType(AppKit.NSPasteboard arg_sender, Foundation.NSString arg_type) =>
@@ -14487,7 +14553,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSDraggingInfoProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSDraggingInfo"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSDraggingInfo"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_SlideDraggedImageTo { internal static nint Value; }
         public void SlideDraggedImageTo(CoreFoundation.CGPoint arg_screenPoint) =>
@@ -14520,8 +14587,8 @@ public static unsafe partial class AppKit
         public AppKit.NSPasteboard DraggingPasteboard() =>
             ((delegate* unmanaged<nint, nint, AppKit.NSPasteboard>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DraggingPasteboard.Value, Native.Library, "draggingPasteboard"u8));
         private static class Cache_DraggingSource { internal static nint Value; }
-        public ObjCRuntime.ObjCObject* DraggingSource() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DraggingSource.Value, Native.Library, "draggingSource"u8));
+        public ObjCRuntime.ObjCObject DraggingSource() =>
+            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DraggingSource.Value, Native.Library, "draggingSource"u8));
         private static class Cache_DraggingSequenceNumber { internal static nint Value; }
         public nint DraggingSequenceNumber() =>
             ((delegate* unmanaged<nint, nint, nint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DraggingSequenceNumber.Value, Native.Library, "draggingSequenceNumber"u8));
@@ -14621,7 +14688,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSSpringLoadingDestinationProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSSpringLoadingDestination"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSSpringLoadingDestination"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_SpringLoadingActivatedDraggingInfo { internal static nint Value; }
         public void SpringLoadingActivatedDraggingInfo(bool arg_activated, AppKit.NSDraggingInfoProtocol arg_draggingInfo) =>
@@ -14654,7 +14722,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSViewLayerContentScaleDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSViewLayerContentScaleDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSViewLayerContentScaleDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_LayerShouldInheritContentsScaleFromWindow { internal static nint Value; }
         public bool CanInvoke_LayerShouldInheritContentsScaleFromWindow() =>
@@ -14666,7 +14735,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSViewToolTipOwnerProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSViewToolTipOwner"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSViewToolTipOwner"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_ViewStringForToolTipPointUserData { internal static nint Value; }
         public Foundation.NSString ViewStringForToolTipPointUserData(AppKit.NSView arg_view, nint arg_tag, CoreFoundation.CGPoint arg_point, void* arg_data) =>
@@ -14676,7 +14746,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSViewContentSelectionInfoProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSViewContentSelectionInfo"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSViewContentSelectionInfo"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_SelectionAnchorRect { internal static nint Value; }
         public bool CanInvoke_SelectionAnchorRect() =>
@@ -14874,7 +14945,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSGestureRecognizerDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSGestureRecognizerDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSGestureRecognizerDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_GestureRecognizerShouldAttemptToRecognizeWithEvent { internal static nint Value; }
         public bool CanInvoke_GestureRecognizerShouldAttemptToRecognizeWithEvent() =>
@@ -15036,8 +15108,8 @@ public static unsafe partial class AppKit
         public Foundation.NSString Name() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Name.Value, Native.Library, "name"u8));
         private static class Cache_Item { internal static nint Value; }
-        public ObjCRuntime.ObjCObject* Item() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Item.Value, Native.Library, "item"u8));
+        public ObjCRuntime.ObjCObject Item() =>
+            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Item.Value, Native.Library, "item"u8));
         private static class Cache_HasAmbiguousLayout { internal static nint Value; }
         public bool HasAmbiguousLayout() =>
             ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_HasAmbiguousLayout.Value, Native.Library, "hasAmbiguousLayout"u8));
@@ -15247,7 +15319,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSWritingToolsCoordinatorDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSWritingToolsCoordinatorDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSWritingToolsCoordinatorDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_WritingToolsCoordinatorRequestsContextsForScopeCompletion { internal static nint Value; }
         public void WritingToolsCoordinatorRequestsContextsForScopeCompletion(AppKit.NSWritingToolsCoordinator arg_writingToolsCoordinator, AppKit.NSWritingToolsCoordinatorContextScope arg_scope, nint arg_completion) =>
@@ -15765,7 +15838,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSEditorRegistrationProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSEditorRegistration"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSEditorRegistration"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_ObjectDidBeginEditing { internal static nint Value; }
         public bool CanInvoke_ObjectDidBeginEditing() =>
@@ -16555,7 +16629,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSOpenSavePanelDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSOpenSavePanelDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSOpenSavePanelDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_PanelShouldEnableURL { internal static nint Value; }
         public bool CanInvoke_PanelShouldEnableURL() =>
@@ -16860,7 +16935,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSPrintPanelAccessorizingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSPrintPanelAccessorizing"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSPrintPanelAccessorizing"u8);
         private static class Cache_LocalizedSummaryItems { internal static nint Value; }
         public Foundation.NSArray LocalizedSummaryItems() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LocalizedSummaryItems.Value, Native.Library, "localizedSummaryItems"u8));
@@ -16974,7 +17050,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSSharingServiceDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSSharingServiceDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSSharingServiceDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_SharingServiceWillShareItems { internal static nint Value; }
         public bool CanInvoke_SharingServiceWillShareItems() =>
@@ -17042,7 +17119,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSSharingServicePickerDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSSharingServicePickerDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSSharingServicePickerDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_SharingServicePickerSharingServicesForItemsProposedSharingServices { internal static nint Value; }
         public bool CanInvoke_SharingServicePickerSharingServicesForItemsProposedSharingServices() =>
@@ -17069,7 +17147,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSUserActivityRestoringProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSUserActivityRestoring"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSUserActivityRestoring"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_RestoreUserActivityState { internal static nint Value; }
         public void RestoreUserActivityState(Foundation.NSUserActivity arg_userActivity) =>
@@ -17446,7 +17525,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSApplicationDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSApplicationDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSApplicationDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_ApplicationShouldTerminate { internal static nint Value; }
         public bool CanInvoke_ApplicationShouldTerminate() =>
@@ -17678,7 +17758,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSServicesMenuRequestorProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSServicesMenuRequestor"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSServicesMenuRequestor"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_WriteSelectionToPasteboardTypes { internal static nint Value; }
         public bool CanInvoke_WriteSelectionToPasteboardTypes() =>
@@ -17746,7 +17827,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSAccessibilityColorProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSAccessibilityColor"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSAccessibilityColor"u8);
         private static class Cache_AccessibilityName { internal static nint Value; }
         public Foundation.NSString AccessibilityName() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AccessibilityName.Value, Native.Library, "accessibilityName"u8));
@@ -17882,7 +17964,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSAlertDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSAlertDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSAlertDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_AlertShowHelp { internal static nint Value; }
         public bool CanInvoke_AlertShowHelp() =>
@@ -18059,7 +18142,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSControlTextEditingDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSControlTextEditingDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSControlTextEditingDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_ControlTextDidBeginEditing { internal static nint Value; }
         public bool CanInvoke_ControlTextDidBeginEditing() =>
@@ -18230,7 +18314,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSTouchBarDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSTouchBarDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSTouchBarDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_TouchBarMakeItemForIdentifier { internal static nint Value; }
         public bool CanInvoke_TouchBarMakeItemForIdentifier() =>
@@ -18242,7 +18327,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSTouchBarProviderProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSTouchBarProvider"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSTouchBarProvider"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_TouchBar { internal static nint Value; }
         public AppKit.NSTouchBar TouchBar() =>
@@ -18314,7 +18400,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSCandidateListTouchBarItemDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSCandidateListTouchBarItemDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSCandidateListTouchBarItemDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_CandidateListTouchBarItemBeginSelectingCandidateAtIndex { internal static nint Value; }
         public bool CanInvoke_CandidateListTouchBarItemBeginSelectingCandidateAtIndex() =>
@@ -18427,7 +18514,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSPopoverDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSPopoverDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSPopoverDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_PopoverShouldClose { internal static nint Value; }
         public bool CanInvoke_PopoverShouldClose() =>
@@ -18526,7 +18614,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSViewControllerPresentationAnimatorProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSViewControllerPresentationAnimator"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSViewControllerPresentationAnimator"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_AnimatePresentationOfViewControllerFromViewController { internal static nint Value; }
         public void AnimatePresentationOfViewControllerFromViewController(AppKit.NSViewController arg_viewController, AppKit.NSViewController arg_fromViewController) =>
@@ -18539,7 +18628,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSCollectionViewElementProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSCollectionViewElement"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSCollectionViewElement"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         public AppKit.NSUserInterfaceItemIdentificationProtocol AsNSUserInterfaceItemIdentificationProtocol => new(Handle);
         private static class Cache_PrepareForReuse { internal static nint Value; }
@@ -19002,7 +19092,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSCollectionViewDataSourceProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSCollectionViewDataSource"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSCollectionViewDataSource"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_CollectionViewNumberOfItemsInSection { internal static nint Value; }
         public nint CollectionViewNumberOfItemsInSection(AppKit.NSCollectionView arg_collectionView, nint arg_section) =>
@@ -19025,7 +19116,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSCollectionViewPrefetchingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSCollectionViewPrefetching"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSCollectionViewPrefetching"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_CollectionViewPrefetchItemsAtIndexPaths { internal static nint Value; }
         public void CollectionViewPrefetchItemsAtIndexPaths(AppKit.NSCollectionView arg_collectionView, Foundation.NSArray arg_indexPaths) =>
@@ -19040,7 +19132,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSCollectionViewDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSCollectionViewDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSCollectionViewDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_CollectionViewCanDragItemsAtIndexPathsWithEvent { internal static nint Value; }
         public bool CanInvoke_CollectionViewCanDragItemsAtIndexPathsWithEvent() =>
@@ -19538,7 +19631,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSTextFieldDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSTextFieldDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSTextFieldDelegate"u8);
         public AppKit.NSControlTextEditingDelegateProtocol AsNSControlTextEditingDelegateProtocol => new(Handle);
         private static class Cache_TextFieldTextViewCandidatesForSelectedRange { internal static nint Value; }
         public bool CanInvoke_TextFieldTextViewCandidatesForSelectedRange() =>
@@ -19604,7 +19698,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSCollectionViewSectionHeaderViewProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSCollectionViewSectionHeaderView"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSCollectionViewSectionHeaderView"u8);
         public AppKit.NSCollectionViewElementProtocol AsNSCollectionViewElementProtocol => new(Handle);
         private static class Cache_SectionCollapseButton { internal static nint Value; }
         public bool CanInvoke_SectionCollapseButton() =>
@@ -19687,7 +19782,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSCollectionViewDelegateFlowLayoutProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSCollectionViewDelegateFlowLayout"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSCollectionViewDelegateFlowLayout"u8);
         public AppKit.NSCollectionViewDelegateProtocol AsNSCollectionViewDelegateProtocol => new(Handle);
         private static class Cache_CollectionViewLayoutSizeForItemAtIndexPath { internal static nint Value; }
         public bool CanInvoke_CollectionViewLayoutSizeForItemAtIndexPath() =>
@@ -20181,7 +20277,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSCollectionLayoutEnvironmentProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSCollectionLayoutEnvironment"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSCollectionLayoutEnvironment"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_Container { internal static nint Value; }
         public AppKit.NSCollectionLayoutContainerProtocol Container() =>
@@ -20191,7 +20288,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSCollectionLayoutVisibleItemProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSCollectionLayoutVisibleItem"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSCollectionLayoutVisibleItem"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_Alpha { internal static nint Value; }
         public double Alpha() =>
@@ -20287,7 +20385,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSCollectionLayoutContainerProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSCollectionLayoutContainer"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSCollectionLayoutContainer"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_ContentSize { internal static nint Value; }
         public CoreFoundation.CGSize ContentSize() =>
@@ -20487,7 +20586,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSDockTilePlugInProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSDockTilePlugIn"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSDockTilePlugIn"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_SetDockTile { internal static nint Value; }
         public void SetDockTile(AppKit.NSDockTile arg_dockTile) =>
@@ -20736,11 +20836,11 @@ public static unsafe partial class AppKit
         public void SetAction(ObjCRuntime.ObjCSelector arg_action) =>
             ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCSelector, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAction.Value, Native.Library, "setAction:"u8), arg_action);
         private static class Cache_Delegate { internal static nint Value; }
-        public ObjCRuntime.ObjCObject* Delegate() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8));
+        public ObjCRuntime.ObjCObject Delegate() =>
+            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8));
         private static class Cache_SetDelegate { internal static nint Value; }
-        public void SetDelegate(ObjCRuntime.ObjCObject* arg_delegate) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject*, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_delegate);
+        public void SetDelegate(ObjCRuntime.ObjCObject arg_delegate) =>
+            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_delegate);
         private static class Cache_CollectionNames { internal static nint Value; }
         public Foundation.NSArray CollectionNames() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CollectionNames.Value, Native.Library, "collectionNames"u8));
@@ -20748,11 +20848,11 @@ public static unsafe partial class AppKit
         public AppKit.NSFontAction CurrentFontAction() =>
             ((delegate* unmanaged<nint, nint, AppKit.NSFontAction>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CurrentFontAction.Value, Native.Library, "currentFontAction"u8));
         private static class Cache_Target { internal static nint Value; }
-        public ObjCRuntime.ObjCObject* Target() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Target.Value, Native.Library, "target"u8));
+        public ObjCRuntime.ObjCObject Target() =>
+            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Target.Value, Native.Library, "target"u8));
         private static class Cache_SetTarget { internal static nint Value; }
-        public void SetTarget(ObjCRuntime.ObjCObject* arg_target) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject*, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetTarget.Value, Native.Library, "setTarget:"u8), arg_target);
+        public void SetTarget(ObjCRuntime.ObjCObject arg_target) =>
+            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetTarget.Value, Native.Library, "setTarget:"u8), arg_target);
         private static class Cache_FontNamedHasTraits { internal static nint Value; }
         public bool FontNamedHasTraits(Foundation.NSString arg_fName, AppKit.NSFontTraitMask arg_someTraits) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, AppKit.NSFontTraitMask, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FontNamedHasTraits.Value, Native.Library, "fontNamed:hasTraits:"u8), arg_fName, arg_someTraits);
@@ -20823,7 +20923,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSFontChangingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSFontChanging"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSFontChanging"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_ChangeFont { internal static nint Value; }
         public bool CanInvoke_ChangeFont() =>
@@ -21141,7 +21242,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSMatrixDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSMatrixDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSMatrixDelegate"u8);
         public AppKit.NSControlTextEditingDelegateProtocol AsNSControlTextEditingDelegateProtocol => new(Handle);
     }
     public readonly partial struct NSForm(nint handle) : ObjCRuntime.IObjCObject
@@ -21716,7 +21818,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSBrowserDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSBrowserDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSBrowserDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_BrowserNumberOfRowsInColumn { internal static nint Value; }
         public bool CanInvoke_BrowserNumberOfRowsInColumn() =>
@@ -22060,7 +22163,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSColorPickingDefaultProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSColorPickingDefault"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSColorPickingDefault"u8);
         private static class Cache_InitWithPickerMaskColorPanel { internal static nint Value; }
         public NSColorPickingDefaultProtocol InitWithPickerMaskColorPanel(nuint arg_mask, AppKit.NSColorPanel arg_owningColorPanel) =>
             ((delegate* unmanaged<nint, nint, nuint, AppKit.NSColorPanel, NSColorPickingDefaultProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithPickerMaskColorPanel.Value, Native.Library, "initWithPickerMask:colorPanel:"u8), arg_mask, arg_owningColorPanel);
@@ -22096,7 +22200,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSColorPickingCustomProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSColorPickingCustom"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSColorPickingCustom"u8);
         public AppKit.NSColorPickingDefaultProtocol AsNSColorPickingDefaultProtocol => new(Handle);
         private static class Cache_SupportsMode { internal static nint Value; }
         public bool SupportsMode(AppKit.NSColorPanelMode arg_mode) =>
@@ -22268,11 +22373,11 @@ public static unsafe partial class AppKit
         public void SetImage(AppKit.NSImage arg_image) =>
             ((delegate* unmanaged<nint, nint, AppKit.NSImage, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetImage.Value, Native.Library, "setImage:"u8), arg_image);
         private static class Cache_PulldownTarget { internal static nint Value; }
-        public ObjCRuntime.ObjCObject* PulldownTarget() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PulldownTarget.Value, Native.Library, "pulldownTarget"u8));
+        public ObjCRuntime.ObjCObject PulldownTarget() =>
+            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PulldownTarget.Value, Native.Library, "pulldownTarget"u8));
         private static class Cache_SetPulldownTarget { internal static nint Value; }
-        public void SetPulldownTarget(ObjCRuntime.ObjCObject* arg_pulldownTarget) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject*, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPulldownTarget.Value, Native.Library, "setPulldownTarget:"u8), arg_pulldownTarget);
+        public void SetPulldownTarget(ObjCRuntime.ObjCObject arg_pulldownTarget) =>
+            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetPulldownTarget.Value, Native.Library, "setPulldownTarget:"u8), arg_pulldownTarget);
         private static class Cache_PulldownAction { internal static nint Value; }
         public ObjCRuntime.ObjCSelector* PulldownAction() =>
             ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCSelector*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PulldownAction.Value, Native.Library, "pulldownAction"u8));
@@ -22638,7 +22743,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSFilePromiseProviderDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSFilePromiseProviderDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSFilePromiseProviderDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_FilePromiseProviderFileNameForType { internal static nint Value; }
         public Foundation.NSString FilePromiseProviderFileNameForType(AppKit.NSFilePromiseProvider arg_filePromiseProvider, Foundation.NSString arg_fileType) =>
@@ -23207,7 +23313,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSScrubberDataSourceProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSScrubberDataSource"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSScrubberDataSource"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_NumberOfItemsForScrubber { internal static nint Value; }
         public nint NumberOfItemsForScrubber(AppKit.NSScrubber arg_scrubber) =>
@@ -23357,7 +23464,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSScrubberDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSScrubberDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSScrubberDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_ScrubberDidSelectItemAtIndex { internal static nint Value; }
         public bool CanInvoke_ScrubberDidSelectItemAtIndex() =>
@@ -23578,7 +23686,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSScrubberFlowLayoutDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSScrubberFlowLayoutDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSScrubberFlowLayoutDelegate"u8);
         public AppKit.NSScrubberDelegateProtocol AsNSScrubberDelegateProtocol => new(Handle);
         private static class Cache_ScrubberLayoutSizeForItemAtIndex { internal static nint Value; }
         public bool CanInvoke_ScrubberLayoutSizeForItemAtIndex() =>
@@ -23633,7 +23742,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSCloudSharingServiceDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSCloudSharingServiceDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSCloudSharingServiceDelegate"u8);
         public AppKit.NSSharingServiceDelegateProtocol AsNSSharingServiceDelegateProtocol => new(Handle);
         private static class Cache_SharingServiceDidCompleteForItemsError { internal static nint Value; }
         public bool CanInvoke_SharingServiceDidCompleteForItemsError() =>
@@ -23732,7 +23842,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSSharingServicePickerTouchBarItemDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSSharingServicePickerTouchBarItemDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSSharingServicePickerTouchBarItemDelegate"u8);
         public AppKit.NSSharingServicePickerDelegateProtocol AsNSSharingServicePickerDelegateProtocol => new(Handle);
         private static class Cache_ItemsForSharingServicePickerTouchBarItem { internal static nint Value; }
         public Foundation.NSArray ItemsForSharingServicePickerTouchBarItem(AppKit.NSSharingServicePickerTouchBarItem arg_pickerTouchBarItem) =>
@@ -24052,7 +24163,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSSpeechRecognizerDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSSpeechRecognizerDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSSpeechRecognizerDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_SpeechRecognizerDidRecognizeCommand { internal static nint Value; }
         public bool CanInvoke_SpeechRecognizerDidRecognizeCommand() =>
@@ -24150,7 +24262,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSSpeechSynthesizerDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSSpeechSynthesizerDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSSpeechSynthesizerDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_SpeechSynthesizerDidFinishSpeaking { internal static nint Value; }
         public bool CanInvoke_SpeechSynthesizerDidFinishSpeaking() =>
@@ -24444,7 +24557,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSSplitViewDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSSplitViewDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSSplitViewDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_SplitViewCanCollapseSubview { internal static nint Value; }
         public bool CanInvoke_SplitViewCanCollapseSubview() =>
@@ -25280,7 +25394,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSTextFinderClientProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSTextFinderClient"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSTextFinderClient"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_StringAtIndexEffectiveRangeEndsWithSearchBoundary { internal static nint Value; }
         public bool CanInvoke_StringAtIndexEffectiveRangeEndsWithSearchBoundary() =>
@@ -25864,7 +25979,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSStackViewDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSStackViewDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSStackViewDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_StackViewWillDetachViews { internal static nint Value; }
         public bool CanInvoke_StackViewWillDetachViews() =>
@@ -26153,7 +26269,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSTextInputTraitsProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSTextInputTraits"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSTextInputTraits"u8);
         private static class Cache_AutocorrectionType { internal static nint Value; }
         public bool CanInvoke_AutocorrectionType() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_AutocorrectionType.Value, Native.Library, "autocorrectionType"u8)));
@@ -26299,7 +26416,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSTextCheckingClientProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSTextCheckingClient"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSTextCheckingClient"u8);
         public AppKit.NSTextInputClientProtocol AsNSTextInputClientProtocol => new(Handle);
         public AppKit.NSTextInputTraitsProtocol AsNSTextInputTraitsProtocol => new(Handle);
         private static class Cache_AnnotatedSubstringForProposedRangeActualRange { internal static nint Value; }
@@ -26560,7 +26678,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSGlyphStorageProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSGlyphStorage"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSGlyphStorage"u8);
         private static class Cache_InsertGlyphsLengthForStartingGlyphAtIndexCharacterIndex { internal static nint Value; }
         public void InsertGlyphsLengthForStartingGlyphAtIndexCharacterIndex(uint* arg_glyphs, nuint arg_length, nuint arg_glyphIndex, nuint arg_charIndex) =>
             ((delegate* unmanaged<nint, nint, uint*, nuint, nuint, nuint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InsertGlyphsLengthForStartingGlyphAtIndexCharacterIndex.Value, Native.Library, "insertGlyphs:length:forStartingGlyphAtIndex:characterIndex:"u8), arg_glyphs, arg_length, arg_glyphIndex, arg_charIndex);
@@ -26630,7 +26749,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSTokenFieldCellDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSTokenFieldCellDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSTokenFieldCellDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_TokenFieldCellCompletionsForSubstringIndexOfTokenIndexOfSelectedItem { internal static nint Value; }
         public bool CanInvoke_TokenFieldCellCompletionsForSubstringIndexOfTokenIndexOfSelectedItem() =>
@@ -26687,7 +26807,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSTokenFieldDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSTokenFieldDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSTokenFieldDelegate"u8);
         public AppKit.NSTextFieldDelegateProtocol AsNSTextFieldDelegateProtocol => new(Handle);
         private static class Cache_TokenFieldCompletionsForSubstringIndexOfTokenIndexOfSelectedItem { internal static nint Value; }
         public bool CanInvoke_TokenFieldCompletionsForSubstringIndexOfTokenIndexOfSelectedItem() =>
@@ -26782,7 +26903,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSToolbarItemValidationProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSToolbarItemValidation"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSToolbarItemValidation"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_ValidateToolbarItem { internal static nint Value; }
         public bool ValidateToolbarItem(AppKit.NSToolbarItem arg_item) =>
@@ -26792,7 +26914,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSCloudSharingValidationProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSCloudSharingValidation"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSCloudSharingValidation"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_CloudShareForUserInterfaceItem { internal static nint Value; }
         public CloudKit.CKShare CloudShareForUserInterfaceItem(AppKit.NSValidatedUserInterfaceItemProtocol arg_item) =>
@@ -26839,7 +26962,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSComboBoxDataSourceProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSComboBoxDataSource"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSComboBoxDataSource"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_NumberOfItemsInComboBox { internal static nint Value; }
         public bool CanInvoke_NumberOfItemsInComboBox() =>
@@ -26985,7 +27109,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSComboBoxDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSComboBoxDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSComboBoxDelegate"u8);
         public AppKit.NSTextFieldDelegateProtocol AsNSTextFieldDelegateProtocol => new(Handle);
         private static class Cache_ComboBoxWillPopUp { internal static nint Value; }
         public bool CanInvoke_ComboBoxWillPopUp() =>
@@ -27128,7 +27253,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSComboBoxCellDataSourceProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSComboBoxCellDataSource"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSComboBoxCellDataSource"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_NumberOfItemsInComboBoxCell { internal static nint Value; }
         public bool CanInvoke_NumberOfItemsInComboBoxCell() =>
@@ -27266,7 +27392,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSInputServiceProviderProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSInputServiceProvider"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSInputServiceProvider"u8);
         private static class Cache_InsertTextClient { internal static nint Value; }
         public void InsertTextClient(ObjCRuntime.ObjCObject arg_string, ObjCRuntime.ObjCObject arg_sender) =>
             ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InsertTextClient.Value, Native.Library, "insertText:client:"u8), arg_string, arg_sender);
@@ -27317,7 +27444,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSInputServerMouseTrackerProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSInputServerMouseTracker"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSInputServerMouseTracker"u8);
         private static class Cache_MouseDownOnCharacterIndexAtCoordinateWithModifierClient { internal static nint Value; }
         public bool MouseDownOnCharacterIndexAtCoordinateWithModifierClient(nuint arg_index, CoreFoundation.CGPoint arg_point, nuint arg_flags, ObjCRuntime.ObjCObject arg_sender) =>
             ((delegate* unmanaged<nint, nint, nuint, CoreFoundation.CGPoint, nuint, ObjCRuntime.ObjCObject, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MouseDownOnCharacterIndexAtCoordinateWithModifierClient.Value, Native.Library, "mouseDownOnCharacterIndex:atCoordinate:withModifier:client:"u8), arg_index, arg_point, arg_flags, arg_sender);
@@ -27332,7 +27460,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSTextAttachmentContainerProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSTextAttachmentContainer"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSTextAttachmentContainer"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_ImageForBoundsTextContainerCharacterIndex { internal static nint Value; }
         public AppKit.NSImage ImageForBoundsTextContainerCharacterIndex(CoreFoundation.CGRect arg_imageBounds, AppKit.NSTextContainer arg_textContainer, nuint arg_charIndex) =>
@@ -27354,7 +27483,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSTextViewDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSTextViewDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSTextViewDelegate"u8);
         public AppKit.NSTextDelegateProtocol AsNSTextDelegateProtocol => new(Handle);
         private static class Cache_TextViewClickedOnLinkAtIndex { internal static nint Value; }
         public bool CanInvoke_TextViewClickedOnLinkAtIndex() =>
@@ -28020,7 +28150,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSTableViewDataSourceProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSTableViewDataSource"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSTableViewDataSource"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_NumberOfRowsInTableView { internal static nint Value; }
         public bool CanInvoke_NumberOfRowsInTableView() =>
@@ -28087,7 +28218,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSTableViewDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSTableViewDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSTableViewDelegate"u8);
         public AppKit.NSControlTextEditingDelegateProtocol AsNSControlTextEditingDelegateProtocol => new(Handle);
         private static class Cache_TableViewViewForTableColumnRow { internal static nint Value; }
         public bool CanInvoke_TableViewViewForTableColumnRow() =>
@@ -28749,7 +28881,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSOutlineViewDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSOutlineViewDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSOutlineViewDelegate"u8);
         public AppKit.NSControlTextEditingDelegateProtocol AsNSControlTextEditingDelegateProtocol => new(Handle);
         private static class Cache_OutlineViewViewForTableColumnItem { internal static nint Value; }
         public bool CanInvoke_OutlineViewViewForTableColumnItem() =>
@@ -28951,7 +29084,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSOutlineViewDataSourceProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSOutlineViewDataSource"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSOutlineViewDataSource"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_OutlineViewNumberOfChildrenOfItem { internal static nint Value; }
         public bool CanInvoke_OutlineViewNumberOfChildrenOfItem() =>
@@ -29407,7 +29541,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSTabViewDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSTabViewDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSTabViewDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_TabViewShouldSelectTabViewItem { internal static nint Value; }
         public bool CanInvoke_TabViewShouldSelectTabViewItem() =>
@@ -29620,11 +29755,11 @@ public static unsafe partial class AppKit
         public void SetDoubleAction(ObjCRuntime.ObjCSelector* arg_doubleAction) =>
             ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCSelector*, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDoubleAction.Value, Native.Library, "setDoubleAction:"u8), arg_doubleAction);
         private static class Cache_Target { internal static nint Value; }
-        public ObjCRuntime.ObjCObject* Target() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Target.Value, Native.Library, "target"u8));
+        public ObjCRuntime.ObjCObject Target() =>
+            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Target.Value, Native.Library, "target"u8));
         private static class Cache_SetTarget { internal static nint Value; }
-        public void SetTarget(ObjCRuntime.ObjCObject* arg_target) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject*, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetTarget.Value, Native.Library, "setTarget:"u8), arg_target);
+        public void SetTarget(ObjCRuntime.ObjCObject arg_target) =>
+            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetTarget.Value, Native.Library, "setTarget:"u8), arg_target);
         private static class Cache_Title { internal static nint Value; }
         public Foundation.NSString Title() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Title.Value, Native.Library, "title"u8));
@@ -29840,7 +29975,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSDrawerDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSDrawerDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSDrawerDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_DrawerShouldOpen { internal static nint Value; }
         public bool CanInvoke_DrawerShouldOpen() =>
@@ -30197,7 +30333,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSSharingServicePickerToolbarItemDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSSharingServicePickerToolbarItemDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSSharingServicePickerToolbarItemDelegate"u8);
         public AppKit.NSSharingServicePickerDelegateProtocol AsNSSharingServicePickerDelegateProtocol => new(Handle);
         private static class Cache_ItemsForSharingServicePickerToolbarItem { internal static nint Value; }
         public Foundation.NSArray ItemsForSharingServicePickerToolbarItem(AppKit.NSSharingServicePickerToolbarItem arg_pickerToolbarItem) =>
@@ -30431,7 +30568,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSSearchFieldDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSSearchFieldDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSSearchFieldDelegate"u8);
         public AppKit.NSTextFieldDelegateProtocol AsNSTextFieldDelegateProtocol => new(Handle);
         private static class Cache_SearchFieldDidStartSearching { internal static nint Value; }
         public bool CanInvoke_SearchFieldDidStartSearching() =>
@@ -31289,7 +31427,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSDatePickerCellDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSDatePickerCellDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSDatePickerCellDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_DatePickerCellValidateProposedDateValueTimeInterval { internal static nint Value; }
         public bool CanInvoke_DatePickerCellValidateProposedDateValueTimeInterval() =>
@@ -31755,7 +31894,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSRuleEditorDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSRuleEditorDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSRuleEditorDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_RuleEditorNumberOfChildrenForCriterionWithRowType { internal static nint Value; }
         public nint RuleEditorNumberOfChildrenForCriterionWithRowType(AppKit.NSRuleEditor arg_editor, ObjCRuntime.ObjCObject arg_criterion, AppKit.NSRuleEditorRowType arg_rowType) =>
@@ -31938,7 +32078,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSPathCellDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSPathCellDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSPathCellDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_PathCellWillDisplayOpenPanel { internal static nint Value; }
         public bool CanInvoke_PathCellWillDisplayOpenPanel() =>
@@ -32093,7 +32234,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSPathControlDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSPathControlDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSPathControlDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_PathControlShouldDragItemWithPasteboard { internal static nint Value; }
         public bool CanInvoke_PathControlShouldDragItemWithPasteboard() =>
@@ -32182,7 +32324,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSPageControllerDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSPageControllerDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSPageControllerDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_PageControllerIdentifierForObject { internal static nint Value; }
         public bool CanInvoke_PageControllerIdentifierForObject() =>
@@ -32224,7 +32367,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSUserInterfaceItemSearchingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSUserInterfaceItemSearching"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSUserInterfaceItemSearching"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_SearchForItemsWithSearchStringResultLimitMatchedItemHandler { internal static nint Value; }
         public void SearchForItemsWithSearchStringResultLimitMatchedItemHandler(Foundation.NSString arg_searchString, nint arg_resultLimit, nint arg_handleMatchedItems) =>
@@ -32247,7 +32391,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSWindowRestorationProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSWindowRestoration"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSWindowRestoration"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_RestoreWindowWithIdentifierStateCompletionHandler { internal static nint Value; }
         public static void RestoreWindowWithIdentifierStateCompletionHandler(ObjCRuntime.ObjCClass receiver, Foundation.NSString arg_identifier, Foundation.NSCoder arg_state, nint arg_completionHandler) =>
@@ -32349,7 +32494,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSHapticFeedbackPerformerProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSHapticFeedbackPerformer"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSHapticFeedbackPerformer"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_PerformFeedbackPatternPerformanceTime { internal static nint Value; }
         public void PerformFeedbackPatternPerformanceTime(AppKit.NSHapticFeedbackPattern arg_pattern, AppKit.NSHapticFeedbackPerformanceTime arg_performanceTime) =>
@@ -32370,7 +32516,8 @@ public static unsafe partial class AppKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSAlignmentFeedbackTokenProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSAlignmentFeedbackToken"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSAlignmentFeedbackToken"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
     }
     public readonly partial struct NSAlignmentFeedbackFilter(nint handle) : ObjCRuntime.IObjCObject
@@ -37593,11 +37740,11 @@ public static unsafe partial class AppKit
     private static class Cache_NSPrintSavePath { internal static nint Value; }
     public static Foundation.NSString NSPrintSavePath => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_NSPrintSavePath.Value, Native.Library, "NSPrintSavePath");
     private static class Cache_NSMultipleValuesMarker { internal static nint Value; }
-    public static ObjCRuntime.ObjCObject* NSMultipleValuesMarker => *(ObjCRuntime.ObjCObject**)ObjCRuntime.Export(ref Cache_NSMultipleValuesMarker.Value, Native.Library, "NSMultipleValuesMarker");
+    public static ObjCRuntime.ObjCObject NSMultipleValuesMarker => *(ObjCRuntime.ObjCObject*)ObjCRuntime.Export(ref Cache_NSMultipleValuesMarker.Value, Native.Library, "NSMultipleValuesMarker");
     private static class Cache_NSNoSelectionMarker { internal static nint Value; }
-    public static ObjCRuntime.ObjCObject* NSNoSelectionMarker => *(ObjCRuntime.ObjCObject**)ObjCRuntime.Export(ref Cache_NSNoSelectionMarker.Value, Native.Library, "NSNoSelectionMarker");
+    public static ObjCRuntime.ObjCObject NSNoSelectionMarker => *(ObjCRuntime.ObjCObject*)ObjCRuntime.Export(ref Cache_NSNoSelectionMarker.Value, Native.Library, "NSNoSelectionMarker");
     private static class Cache_NSNotApplicableMarker { internal static nint Value; }
-    public static ObjCRuntime.ObjCObject* NSNotApplicableMarker => *(ObjCRuntime.ObjCObject**)ObjCRuntime.Export(ref Cache_NSNotApplicableMarker.Value, Native.Library, "NSNotApplicableMarker");
+    public static ObjCRuntime.ObjCObject NSNotApplicableMarker => *(ObjCRuntime.ObjCObject*)ObjCRuntime.Export(ref Cache_NSNotApplicableMarker.Value, Native.Library, "NSNotApplicableMarker");
     private static class Cache_NSObservedObjectKey { internal static nint Value; }
     public static Foundation.NSString NSObservedObjectKey => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_NSObservedObjectKey.Value, Native.Library, "NSObservedObjectKey");
     private static class Cache_NSObservedKeyPathKey { internal static nint Value; }

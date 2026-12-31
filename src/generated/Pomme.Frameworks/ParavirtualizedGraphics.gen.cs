@@ -90,7 +90,8 @@ public static unsafe partial class ParavirtualizedGraphics
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(PGDeviceProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "PGDevice"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "PGDevice"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_MmioReadAtOffset { internal static nint Value; }
         public uint MmioReadAtOffset(nuint arg_offset) =>
@@ -130,7 +131,8 @@ public static unsafe partial class ParavirtualizedGraphics
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(PGDisplayProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "PGDisplay"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "PGDisplay"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_EncodeCurrentFrameToCommandBufferTextureRegion { internal static nint Value; }
         public bool EncodeCurrentFrameToCommandBufferTextureRegion(Metal.MTLCommandBufferProtocol arg_commandBuffer, Metal.MTLTextureProtocol arg_texture, Metal.MTLRegion arg_region) =>

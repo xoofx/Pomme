@@ -387,7 +387,8 @@ public static unsafe partial class JavaScriptCore
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(JSExportProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "JSExport"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "JSExport"u8);
     }
     public enum JSRelationCondition : uint
     {

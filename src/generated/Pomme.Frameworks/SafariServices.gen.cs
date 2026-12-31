@@ -201,7 +201,8 @@ public static unsafe partial class SafariServices
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(SFSafariExtensionHandlingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "SFSafariExtensionHandling"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "SFSafariExtensionHandling"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_MessageReceivedWithNameFromPageUserInfo { internal static nint Value; }
         public bool CanInvoke_MessageReceivedWithNameFromPageUserInfo() =>

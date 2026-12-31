@@ -9026,10 +9026,8 @@ ObjCRuntime	runtime.h	class_getMethodImplementation_stret	unavailable on target
 ObjCRuntime	runtime.h	objc_category	unsupported record layout
 ObjCRuntime	runtime.h	objc_ivar	unsupported record layout
 ObjCRuntime	runtime.h	objc_method	unsupported record layout
-ObjCRuntime	runtime.h	objc_method_description	unsupported record layout
 ObjCRuntime	runtime.h	objc_method_list	unsupported record layout
 ObjCRuntime	runtime.h	objc_property	unsupported record layout
-ObjCRuntime	runtime.h	protocol_getMethodDescription	unsupported signature
 OpenAL	alc.h	ALCcontext_struct	unsupported record layout
 OpenAL	alc.h	ALCdevice_struct	unsupported record layout
 OpenCL	cl.h	_cl_command_queue	unsupported record layout

@@ -291,7 +291,8 @@ public static unsafe partial class ClassKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(CLSDataStoreDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "CLSDataStoreDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "CLSDataStoreDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_CreateContextForIdentifierParentContextParentIdentifierPath { internal static nint Value; }
         public ClassKit.CLSContext CreateContextForIdentifierParentContextParentIdentifierPath(Foundation.NSString arg_identifier, ClassKit.CLSContext arg_parentContext, Foundation.NSArray arg_parentIdentifierPath) =>
@@ -348,7 +349,8 @@ public static unsafe partial class ClassKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(CLSContextProviderProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "CLSContextProvider"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "CLSContextProvider"u8);
         private static class Cache_UpdateDescendantsOfContextCompletion { internal static nint Value; }
         public void UpdateDescendantsOfContextCompletion(ClassKit.CLSContext arg_context, nint arg_completion) =>
             ((delegate* unmanaged<nint, nint, ClassKit.CLSContext, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_UpdateDescendantsOfContextCompletion.Value, Native.Library, "updateDescendantsOfContext:completion:"u8), arg_context, arg_completion);

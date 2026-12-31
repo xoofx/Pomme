@@ -10,7 +10,8 @@ public static unsafe partial class NearbyInteraction
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NIDeviceCapabilityProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NIDeviceCapability"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NIDeviceCapability"u8);
         private static class Cache_SupportsPreciseDistanceMeasurement { internal static nint Value; }
         public bool SupportsPreciseDistanceMeasurement() =>
             ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SupportsPreciseDistanceMeasurement.Value, Native.Library, "supportsPreciseDistanceMeasurement"u8));
@@ -199,7 +200,8 @@ public static unsafe partial class NearbyInteraction
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NISessionDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NISessionDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NISessionDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_SessionDidUpdateNearbyObjects { internal static nint Value; }
         public bool CanInvoke_SessionDidUpdateNearbyObjects() =>

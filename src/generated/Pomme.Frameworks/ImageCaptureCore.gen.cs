@@ -117,7 +117,8 @@ public static unsafe partial class ImageCaptureCore
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(ICDeviceDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "ICDeviceDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "ICDeviceDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_DeviceDidCloseSessionWithError { internal static nint Value; }
         public void DeviceDidCloseSessionWithError(ImageCaptureCore.ICDevice arg_device, Foundation.NSError arg_error) =>
@@ -439,7 +440,8 @@ public static unsafe partial class ImageCaptureCore
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(ICCameraDeviceDownloadDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "ICCameraDeviceDownloadDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "ICCameraDeviceDownloadDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_DidDownloadFileErrorOptionsContextInfo { internal static nint Value; }
         public bool CanInvoke_DidDownloadFileErrorOptionsContextInfo() =>
@@ -467,7 +469,8 @@ public static unsafe partial class ImageCaptureCore
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(ICCameraDeviceDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "ICCameraDeviceDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "ICCameraDeviceDelegate"u8);
         public ImageCaptureCore.ICDeviceDelegateProtocol AsICDeviceDelegateProtocol => new(Handle);
         private static class Cache_CameraDeviceDidAddItems { internal static nint Value; }
         public void CameraDeviceDidAddItems(ImageCaptureCore.ICCameraDevice arg_camera, Foundation.NSArray arg_items) =>
@@ -539,7 +542,8 @@ public static unsafe partial class ImageCaptureCore
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(ICDeviceBrowserDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "ICDeviceBrowserDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "ICDeviceBrowserDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_DeviceBrowserDidAddDeviceMoreComing { internal static nint Value; }
         public void DeviceBrowserDidAddDeviceMoreComing(ImageCaptureCore.ICDeviceBrowser arg_browser, ImageCaptureCore.ICDevice arg_device, bool arg_moreComing) =>
@@ -989,7 +993,8 @@ public static unsafe partial class ImageCaptureCore
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(ICScannerDeviceDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "ICScannerDeviceDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "ICScannerDeviceDelegate"u8);
         public ImageCaptureCore.ICDeviceDelegateProtocol AsICDeviceDelegateProtocol => new(Handle);
         private static class Cache_ScannerDeviceDidBecomeAvailable { internal static nint Value; }
         public bool CanInvoke_ScannerDeviceDidBecomeAvailable() =>

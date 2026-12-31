@@ -33,7 +33,8 @@ public static unsafe partial class InputMethodKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(IMKStateSettingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "IMKStateSetting"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "IMKStateSetting"u8);
         private static class Cache_ActivateServer { internal static nint Value; }
         public void ActivateServer(ObjCRuntime.ObjCObject arg_sender) =>
             ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ActivateServer.Value, Native.Library, "activateServer:"u8), arg_sender);
@@ -60,7 +61,8 @@ public static unsafe partial class InputMethodKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(IMKMouseHandlingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "IMKMouseHandling"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "IMKMouseHandling"u8);
         private static class Cache_MouseDownOnCharacterIndexCoordinateWithModifierContinueTrackingClient { internal static nint Value; }
         public bool MouseDownOnCharacterIndexCoordinateWithModifierContinueTrackingClient(nuint arg_index, CoreFoundation.CGPoint arg_point, nuint arg_flags, bool* arg_keepTracking, ObjCRuntime.ObjCObject arg_sender) =>
             ((delegate* unmanaged<nint, nint, nuint, CoreFoundation.CGPoint, nuint, bool*, ObjCRuntime.ObjCObject, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MouseDownOnCharacterIndexCoordinateWithModifierContinueTrackingClient.Value, Native.Library, "mouseDownOnCharacterIndex:coordinate:withModifier:continueTracking:client:"u8), arg_index, arg_point, arg_flags, arg_keepTracking, arg_sender);
@@ -288,17 +290,17 @@ public static unsafe partial class InputMethodKit
     public const uint kIMKLocateCandidatesLeftHint = unchecked((uint)3);
     public const uint kIMKLocateCandidatesRightHint = unchecked((uint)4);
     private static class Cache_IMKModeDictionary { internal static nint Value; }
-    public static Foundation.NSString* IMKModeDictionary => *(Foundation.NSString**)ObjCRuntime.Export(ref Cache_IMKModeDictionary.Value, Native.Library, "IMKModeDictionary");
+    public static Foundation.NSString IMKModeDictionary => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_IMKModeDictionary.Value, Native.Library, "IMKModeDictionary");
     private static class Cache_IMKControllerClass { internal static nint Value; }
-    public static Foundation.NSString* IMKControllerClass => *(Foundation.NSString**)ObjCRuntime.Export(ref Cache_IMKControllerClass.Value, Native.Library, "IMKControllerClass");
+    public static Foundation.NSString IMKControllerClass => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_IMKControllerClass.Value, Native.Library, "IMKControllerClass");
     private static class Cache_IMKDelegateClass { internal static nint Value; }
-    public static Foundation.NSString* IMKDelegateClass => *(Foundation.NSString**)ObjCRuntime.Export(ref Cache_IMKDelegateClass.Value, Native.Library, "IMKDelegateClass");
+    public static Foundation.NSString IMKDelegateClass => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_IMKDelegateClass.Value, Native.Library, "IMKDelegateClass");
     private static class Cache_kIMKCommandMenuItemName { internal static nint Value; }
-    public static Foundation.NSString* kIMKCommandMenuItemName => *(Foundation.NSString**)ObjCRuntime.Export(ref Cache_kIMKCommandMenuItemName.Value, Native.Library, "kIMKCommandMenuItemName");
+    public static Foundation.NSString kIMKCommandMenuItemName => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_kIMKCommandMenuItemName.Value, Native.Library, "kIMKCommandMenuItemName");
     private static class Cache_kIMKCommandClientName { internal static nint Value; }
-    public static Foundation.NSString* kIMKCommandClientName => *(Foundation.NSString**)ObjCRuntime.Export(ref Cache_kIMKCommandClientName.Value, Native.Library, "kIMKCommandClientName");
+    public static Foundation.NSString kIMKCommandClientName => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_kIMKCommandClientName.Value, Native.Library, "kIMKCommandClientName");
     private static class Cache_IMKCandidatesOpacityAttributeName { internal static nint Value; }
-    public static Foundation.NSString* IMKCandidatesOpacityAttributeName => *(Foundation.NSString**)ObjCRuntime.Export(ref Cache_IMKCandidatesOpacityAttributeName.Value, Native.Library, "IMKCandidatesOpacityAttributeName");
+    public static Foundation.NSString IMKCandidatesOpacityAttributeName => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_IMKCandidatesOpacityAttributeName.Value, Native.Library, "IMKCandidatesOpacityAttributeName");
     private static class Cache_IMKCandidatesSendServerKeyEventFirst { internal static nint Value; }
-    public static Foundation.NSString* IMKCandidatesSendServerKeyEventFirst => *(Foundation.NSString**)ObjCRuntime.Export(ref Cache_IMKCandidatesSendServerKeyEventFirst.Value, Native.Library, "IMKCandidatesSendServerKeyEventFirst");
+    public static Foundation.NSString IMKCandidatesSendServerKeyEventFirst => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_IMKCandidatesSendServerKeyEventFirst.Value, Native.Library, "IMKCandidatesSendServerKeyEventFirst");
 }

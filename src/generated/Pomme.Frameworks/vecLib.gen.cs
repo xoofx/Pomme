@@ -60,7 +60,8 @@ public static unsafe partial class vecLib
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(OS_la_objectProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "OS_la_object"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "OS_la_object"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
     }
     [StructLayout(LayoutKind.Explicit, Size = 16, Pack = 8)]

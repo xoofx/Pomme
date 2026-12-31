@@ -60,7 +60,8 @@ public static unsafe partial class BrowserEngineKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(BEExtensionProcessProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "BEExtensionProcess"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "BEExtensionProcess"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_Invalidate { internal static nint Value; }
         public void Invalidate() =>
@@ -154,7 +155,8 @@ public static unsafe partial class BrowserEngineKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(BETextInputDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "BETextInputDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "BETextInputDelegate"u8);
         private static class Cache_ShouldDeferEventHandlingToSystemForTextInputContext { internal static nint Value; }
         public bool ShouldDeferEventHandlingToSystemForTextInputContext(BrowserEngineKit.BETextInputProtocol arg_textInput, BrowserEngineKit.BEKeyEntryContext arg_keyEventContext) =>
             ((delegate* unmanaged<nint, nint, BrowserEngineKit.BETextInputProtocol, BrowserEngineKit.BEKeyEntryContext, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ShouldDeferEventHandlingToSystemForTextInputContext.Value, Native.Library, "shouldDeferEventHandlingToSystemForTextInput:context:"u8), arg_textInput, arg_keyEventContext);
@@ -178,7 +180,8 @@ public static unsafe partial class BrowserEngineKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(BETextInputProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "BETextInput"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "BETextInput"u8);
     }
     public readonly partial struct BEKeyEntryContext(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -219,7 +222,8 @@ public static unsafe partial class BrowserEngineKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(BETextInteractionDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "BETextInteractionDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "BETextInteractionDelegate"u8);
         private static class Cache_SystemWillChangeSelectionForInteraction { internal static nint Value; }
         public void SystemWillChangeSelectionForInteraction(BrowserEngineKit.BETextInteraction arg_textInteraction) =>
             ((delegate* unmanaged<nint, nint, BrowserEngineKit.BETextInteraction, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SystemWillChangeSelectionForInteraction.Value, Native.Library, "systemWillChangeSelectionForInteraction:"u8), arg_textInteraction);
@@ -238,7 +242,8 @@ public static unsafe partial class BrowserEngineKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(BEProcessCapabilityGrantProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "BEProcessCapabilityGrant"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "BEProcessCapabilityGrant"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_Invalidate { internal static nint Value; }
         public bool Invalidate() =>
@@ -357,7 +362,8 @@ public static unsafe partial class BrowserEngineKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(BEAccessibilityTextMarkerSupportProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "BEAccessibilityTextMarkerSupport"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "BEAccessibilityTextMarkerSupport"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_AccessibilityBoundsForTextMarkerRange { internal static nint Value; }
         public CoreFoundation.CGRect AccessibilityBoundsForTextMarkerRange(BrowserEngineKit.BEAccessibilityTextMarkerRange arg_range) =>

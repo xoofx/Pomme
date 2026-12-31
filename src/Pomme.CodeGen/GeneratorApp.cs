@@ -220,7 +220,10 @@ internal sealed partial class GeneratorApp(CppCompilation compilation)
             _writer.WriteLine($"public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, \"{c.Name}\"u8);");
         }
         else
-            _writer.WriteLine($"public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, \"{c.Name}\"u8);");
+        {
+            WriteCache("Protocol");
+            _writer.WriteLine($"public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, \"{c.Name}\"u8);");
+        }
 
         var views = c.BaseTypes.Where(_ => !category).Select(b => b.Type is CppObjCGenericType g ? g.BaseType : b.Type)
             .Concat(sources.SelectMany(s => s.ObjCImplementedProtocols));

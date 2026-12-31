@@ -64,7 +64,8 @@ public static unsafe partial class MetalPerformanceShaders
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MPSDeviceProviderProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MPSDeviceProvider"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MPSDeviceProvider"u8);
         private static class Cache_MpsMTLDevice { internal static nint Value; }
         public Metal.MTLDeviceProtocol MpsMTLDevice() =>
             ((delegate* unmanaged<nint, nint, Metal.MTLDeviceProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MpsMTLDevice.Value, Native.Library, "mpsMTLDevice"u8));
@@ -149,8 +150,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static MetalPerformanceShaders.MPSImageAllocatorProtocol DefaultAllocator() =>
             ((delegate* unmanaged<nint, nint, MetalPerformanceShaders.MPSImageAllocatorProtocol>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DefaultAllocator.Value, Native.Library, "defaultAllocator"u8));
         private static class Cache_InitWithDeviceImageDescriptor { internal static nint Value; }
-        public MPSImage InitWithDeviceImageDescriptor(Metal.MTLDeviceProtocol arg_device, MetalPerformanceShaders.MPSImageDescriptor* arg_imageDescriptor) =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLDeviceProtocol, MetalPerformanceShaders.MPSImageDescriptor*, MPSImage>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithDeviceImageDescriptor.Value, Native.Library, "initWithDevice:imageDescriptor:"u8), arg_device, arg_imageDescriptor);
+        public MPSImage InitWithDeviceImageDescriptor(Metal.MTLDeviceProtocol arg_device, MetalPerformanceShaders.MPSImageDescriptor arg_imageDescriptor) =>
+            ((delegate* unmanaged<nint, nint, Metal.MTLDeviceProtocol, MetalPerformanceShaders.MPSImageDescriptor, MPSImage>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithDeviceImageDescriptor.Value, Native.Library, "initWithDevice:imageDescriptor:"u8), arg_device, arg_imageDescriptor);
         private static class Cache_InitWithParentImageSliceRangeFeatureChannels { internal static nint Value; }
         public MPSImage InitWithParentImageSliceRangeFeatureChannels(MetalPerformanceShaders.MPSImage arg_parent, Foundation.NSRange arg_sliceRange, nuint arg_featureChannels) =>
             ((delegate* unmanaged<nint, nint, MetalPerformanceShaders.MPSImage, Foundation.NSRange, nuint, MPSImage>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithParentImageSliceRangeFeatureChannels.Value, Native.Library, "initWithParentImage:sliceRange:featureChannels:"u8), arg_parent, arg_sliceRange, arg_featureChannels);
@@ -246,7 +247,8 @@ public static unsafe partial class MetalPerformanceShaders
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MPSImageAllocatorProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MPSImageAllocator"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MPSImageAllocator"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_ImageForCommandBufferImageDescriptorKernel { internal static nint Value; }
@@ -312,14 +314,14 @@ public static unsafe partial class MetalPerformanceShaders
         public static MetalPerformanceShaders.MPSImageAllocatorProtocol DefaultAllocator() =>
             ((delegate* unmanaged<nint, nint, MetalPerformanceShaders.MPSImageAllocatorProtocol>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DefaultAllocator.Value, Native.Library, "defaultAllocator"u8));
         private static class Cache_TemporaryImageWithCommandBufferImageDescriptor { internal static nint Value; }
-        public static MPSTemporaryImage TemporaryImageWithCommandBufferImageDescriptor(Metal.MTLCommandBufferProtocol arg_commandBuffer, MetalPerformanceShaders.MPSImageDescriptor* arg_imageDescriptor) =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLCommandBufferProtocol, MetalPerformanceShaders.MPSImageDescriptor*, MPSTemporaryImage>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TemporaryImageWithCommandBufferImageDescriptor.Value, Native.Library, "temporaryImageWithCommandBuffer:imageDescriptor:"u8), arg_commandBuffer, arg_imageDescriptor);
+        public static MPSTemporaryImage TemporaryImageWithCommandBufferImageDescriptor(Metal.MTLCommandBufferProtocol arg_commandBuffer, MetalPerformanceShaders.MPSImageDescriptor arg_imageDescriptor) =>
+            ((delegate* unmanaged<nint, nint, Metal.MTLCommandBufferProtocol, MetalPerformanceShaders.MPSImageDescriptor, MPSTemporaryImage>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TemporaryImageWithCommandBufferImageDescriptor.Value, Native.Library, "temporaryImageWithCommandBuffer:imageDescriptor:"u8), arg_commandBuffer, arg_imageDescriptor);
         private static class Cache_TemporaryImageWithCommandBufferTextureDescriptor { internal static nint Value; }
-        public static MPSTemporaryImage TemporaryImageWithCommandBufferTextureDescriptor(Metal.MTLCommandBufferProtocol arg_commandBuffer, Metal.MTLTextureDescriptor* arg_textureDescriptor) =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLCommandBufferProtocol, Metal.MTLTextureDescriptor*, MPSTemporaryImage>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TemporaryImageWithCommandBufferTextureDescriptor.Value, Native.Library, "temporaryImageWithCommandBuffer:textureDescriptor:"u8), arg_commandBuffer, arg_textureDescriptor);
+        public static MPSTemporaryImage TemporaryImageWithCommandBufferTextureDescriptor(Metal.MTLCommandBufferProtocol arg_commandBuffer, Metal.MTLTextureDescriptor arg_textureDescriptor) =>
+            ((delegate* unmanaged<nint, nint, Metal.MTLCommandBufferProtocol, Metal.MTLTextureDescriptor, MPSTemporaryImage>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TemporaryImageWithCommandBufferTextureDescriptor.Value, Native.Library, "temporaryImageWithCommandBuffer:textureDescriptor:"u8), arg_commandBuffer, arg_textureDescriptor);
         private static class Cache_TemporaryImageWithCommandBufferTextureDescriptorFeatureChannels { internal static nint Value; }
-        public static MPSTemporaryImage TemporaryImageWithCommandBufferTextureDescriptorFeatureChannels(Metal.MTLCommandBufferProtocol arg_commandBuffer, Metal.MTLTextureDescriptor* arg_textureDescriptor, nuint arg_featureChannels) =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLCommandBufferProtocol, Metal.MTLTextureDescriptor*, nuint, MPSTemporaryImage>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TemporaryImageWithCommandBufferTextureDescriptorFeatureChannels.Value, Native.Library, "temporaryImageWithCommandBuffer:textureDescriptor:featureChannels:"u8), arg_commandBuffer, arg_textureDescriptor, arg_featureChannels);
+        public static MPSTemporaryImage TemporaryImageWithCommandBufferTextureDescriptorFeatureChannels(Metal.MTLCommandBufferProtocol arg_commandBuffer, Metal.MTLTextureDescriptor arg_textureDescriptor, nuint arg_featureChannels) =>
+            ((delegate* unmanaged<nint, nint, Metal.MTLCommandBufferProtocol, Metal.MTLTextureDescriptor, nuint, MPSTemporaryImage>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TemporaryImageWithCommandBufferTextureDescriptorFeatureChannels.Value, Native.Library, "temporaryImageWithCommandBuffer:textureDescriptor:featureChannels:"u8), arg_commandBuffer, arg_textureDescriptor, arg_featureChannels);
         private static class Cache_PrefetchStorageWithCommandBufferImageDescriptorList { internal static nint Value; }
         public static void PrefetchStorageWithCommandBufferImageDescriptorList(Metal.MTLCommandBufferProtocol arg_commandBuffer, Foundation.NSArray arg_descriptorList) =>
             ((delegate* unmanaged<nint, nint, Metal.MTLCommandBufferProtocol, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PrefetchStorageWithCommandBufferImageDescriptorList.Value, Native.Library, "prefetchStorageWithCommandBuffer:imageDescriptorList:"u8), arg_commandBuffer, arg_descriptorList);
@@ -357,7 +359,8 @@ public static unsafe partial class MetalPerformanceShaders
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MPSHeapProviderProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MPSHeapProvider"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MPSHeapProvider"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_NewHeapWithDescriptor { internal static nint Value; }
         public Metal.MTLHeapProtocol NewHeapWithDescriptor(Metal.MTLHeapDescriptor arg_descriptor) =>
@@ -860,7 +863,8 @@ public static unsafe partial class MetalPerformanceShaders
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MPSNDArrayAllocatorProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MPSNDArrayAllocator"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MPSNDArrayAllocator"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
@@ -2667,7 +2671,8 @@ public static unsafe partial class MetalPerformanceShaders
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MPSNNPaddingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MPSNNPadding"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MPSNNPadding"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_PaddingMethod { internal static nint Value; }
@@ -2714,7 +2719,8 @@ public static unsafe partial class MetalPerformanceShaders
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MPSImageSizeEncodingStateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MPSImageSizeEncodingState"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MPSImageSizeEncodingState"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_SourceWidth { internal static nint Value; }
         public nuint SourceWidth() =>
@@ -3770,8 +3776,8 @@ public static unsafe partial class MetalPerformanceShaders
         public MPSCNNConvolutionDescriptor InitWithCoder(Foundation.NSCoder arg_aDecoder) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSCoder, MPSCNNConvolutionDescriptor>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCoder.Value, Native.Library, "initWithCoder:"u8), arg_aDecoder);
         private static class Cache_CnnConvolutionDescriptorWithKernelWidthKernelHeightInputFeatureChannelsOutputFeatureChannelsNeuronFilter { internal static nint Value; }
-        public static MPSCNNConvolutionDescriptor CnnConvolutionDescriptorWithKernelWidthKernelHeightInputFeatureChannelsOutputFeatureChannelsNeuronFilter(nuint arg_kernelWidth, nuint arg_kernelHeight, nuint arg_inputFeatureChannels, nuint arg_outputFeatureChannels, MetalPerformanceShaders.MPSCNNNeuron* arg_neuronFilter) =>
-            ((delegate* unmanaged<nint, nint, nuint, nuint, nuint, nuint, MetalPerformanceShaders.MPSCNNNeuron*, MPSCNNConvolutionDescriptor>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CnnConvolutionDescriptorWithKernelWidthKernelHeightInputFeatureChannelsOutputFeatureChannelsNeuronFilter.Value, Native.Library, "cnnConvolutionDescriptorWithKernelWidth:kernelHeight:inputFeatureChannels:outputFeatureChannels:neuronFilter:"u8), arg_kernelWidth, arg_kernelHeight, arg_inputFeatureChannels, arg_outputFeatureChannels, arg_neuronFilter);
+        public static MPSCNNConvolutionDescriptor CnnConvolutionDescriptorWithKernelWidthKernelHeightInputFeatureChannelsOutputFeatureChannelsNeuronFilter(nuint arg_kernelWidth, nuint arg_kernelHeight, nuint arg_inputFeatureChannels, nuint arg_outputFeatureChannels, MetalPerformanceShaders.MPSCNNNeuron arg_neuronFilter) =>
+            ((delegate* unmanaged<nint, nint, nuint, nuint, nuint, nuint, MetalPerformanceShaders.MPSCNNNeuron, MPSCNNConvolutionDescriptor>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CnnConvolutionDescriptorWithKernelWidthKernelHeightInputFeatureChannelsOutputFeatureChannelsNeuronFilter.Value, Native.Library, "cnnConvolutionDescriptorWithKernelWidth:kernelHeight:inputFeatureChannels:outputFeatureChannels:neuronFilter:"u8), arg_kernelWidth, arg_kernelHeight, arg_inputFeatureChannels, arg_outputFeatureChannels, arg_neuronFilter);
         private static class Cache_CnnConvolutionDescriptorWithKernelWidthKernelHeightInputFeatureChannelsOutputFeatureChannels { internal static nint Value; }
         public static MPSCNNConvolutionDescriptor CnnConvolutionDescriptorWithKernelWidthKernelHeightInputFeatureChannelsOutputFeatureChannels(nuint arg_kernelWidth, nuint arg_kernelHeight, nuint arg_inputFeatureChannels, nuint arg_outputFeatureChannels) =>
             ((delegate* unmanaged<nint, nint, nuint, nuint, nuint, nuint, MPSCNNConvolutionDescriptor>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CnnConvolutionDescriptorWithKernelWidthKernelHeightInputFeatureChannelsOutputFeatureChannels.Value, Native.Library, "cnnConvolutionDescriptorWithKernelWidth:kernelHeight:inputFeatureChannels:outputFeatureChannels:"u8), arg_kernelWidth, arg_kernelHeight, arg_inputFeatureChannels, arg_outputFeatureChannels);
@@ -3854,11 +3860,11 @@ public static unsafe partial class MetalPerformanceShaders
         public void SetFusedNeuronDescriptor(MetalPerformanceShaders.MPSNNNeuronDescriptor arg_fusedNeuronDescriptor) =>
             ((delegate* unmanaged<nint, nint, MetalPerformanceShaders.MPSNNNeuronDescriptor, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetFusedNeuronDescriptor.Value, Native.Library, "setFusedNeuronDescriptor:"u8), arg_fusedNeuronDescriptor);
         private static class Cache_Neuron { internal static nint Value; }
-        public MetalPerformanceShaders.MPSCNNNeuron* Neuron() =>
-            ((delegate* unmanaged<nint, nint, MetalPerformanceShaders.MPSCNNNeuron*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Neuron.Value, Native.Library, "neuron"u8));
+        public MetalPerformanceShaders.MPSCNNNeuron Neuron() =>
+            ((delegate* unmanaged<nint, nint, MetalPerformanceShaders.MPSCNNNeuron>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Neuron.Value, Native.Library, "neuron"u8));
         private static class Cache_SetNeuron { internal static nint Value; }
-        public void SetNeuron(MetalPerformanceShaders.MPSCNNNeuron* arg_neuron) =>
-            ((delegate* unmanaged<nint, nint, MetalPerformanceShaders.MPSCNNNeuron*, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetNeuron.Value, Native.Library, "setNeuron:"u8), arg_neuron);
+        public void SetNeuron(MetalPerformanceShaders.MPSCNNNeuron arg_neuron) =>
+            ((delegate* unmanaged<nint, nint, MetalPerformanceShaders.MPSCNNNeuron, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetNeuron.Value, Native.Library, "setNeuron:"u8), arg_neuron);
         private static class Cache_SupportsSecureCoding { internal static nint Value; }
         public static bool SupportsSecureCoding() =>
             ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SupportsSecureCoding.Value, Native.Library, "supportsSecureCoding"u8));
@@ -3920,8 +3926,8 @@ public static unsafe partial class MetalPerformanceShaders
         public MPSCNNConvolution InitWithDeviceWeights(Metal.MTLDeviceProtocol arg_device, MetalPerformanceShaders.MPSCNNConvolutionDataSourceProtocol arg_weights) =>
             ((delegate* unmanaged<nint, nint, Metal.MTLDeviceProtocol, MetalPerformanceShaders.MPSCNNConvolutionDataSourceProtocol, MPSCNNConvolution>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithDeviceWeights.Value, Native.Library, "initWithDevice:weights:"u8), arg_device, arg_weights);
         private static class Cache_InitWithDeviceConvolutionDescriptorKernelWeightsBiasTermsFlags { internal static nint Value; }
-        public MPSCNNConvolution InitWithDeviceConvolutionDescriptorKernelWeightsBiasTermsFlags(Metal.MTLDeviceProtocol arg_device, MetalPerformanceShaders.MPSCNNConvolutionDescriptor* arg_convolutionDescriptor, float* arg_kernelWeights, float* arg_biasTerms, MetalPerformanceShaders.MPSCNNConvolutionFlags arg_flags) =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLDeviceProtocol, MetalPerformanceShaders.MPSCNNConvolutionDescriptor*, float*, float*, MetalPerformanceShaders.MPSCNNConvolutionFlags, MPSCNNConvolution>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithDeviceConvolutionDescriptorKernelWeightsBiasTermsFlags.Value, Native.Library, "initWithDevice:convolutionDescriptor:kernelWeights:biasTerms:flags:"u8), arg_device, arg_convolutionDescriptor, arg_kernelWeights, arg_biasTerms, arg_flags);
+        public MPSCNNConvolution InitWithDeviceConvolutionDescriptorKernelWeightsBiasTermsFlags(Metal.MTLDeviceProtocol arg_device, MetalPerformanceShaders.MPSCNNConvolutionDescriptor arg_convolutionDescriptor, float* arg_kernelWeights, float* arg_biasTerms, MetalPerformanceShaders.MPSCNNConvolutionFlags arg_flags) =>
+            ((delegate* unmanaged<nint, nint, Metal.MTLDeviceProtocol, MetalPerformanceShaders.MPSCNNConvolutionDescriptor, float*, float*, MetalPerformanceShaders.MPSCNNConvolutionFlags, MPSCNNConvolution>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithDeviceConvolutionDescriptorKernelWeightsBiasTermsFlags.Value, Native.Library, "initWithDevice:convolutionDescriptor:kernelWeights:biasTerms:flags:"u8), arg_device, arg_convolutionDescriptor, arg_kernelWeights, arg_biasTerms, arg_flags);
         private static class Cache_InitWithCoderDevice { internal static nint Value; }
         public MPSCNNConvolution InitWithCoderDevice(Foundation.NSCoder arg_aDecoder, Metal.MTLDeviceProtocol arg_device) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSCoder, Metal.MTLDeviceProtocol, MPSCNNConvolution>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCoderDevice.Value, Native.Library, "initWithCoder:device:"u8), arg_aDecoder, arg_device);
@@ -3965,8 +3971,8 @@ public static unsafe partial class MetalPerformanceShaders
         public nuint SubPixelScaleFactor() =>
             ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SubPixelScaleFactor.Value, Native.Library, "subPixelScaleFactor"u8));
         private static class Cache_Neuron { internal static nint Value; }
-        public MetalPerformanceShaders.MPSCNNNeuron* Neuron() =>
-            ((delegate* unmanaged<nint, nint, MetalPerformanceShaders.MPSCNNNeuron*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Neuron.Value, Native.Library, "neuron"u8));
+        public MetalPerformanceShaders.MPSCNNNeuron Neuron() =>
+            ((delegate* unmanaged<nint, nint, MetalPerformanceShaders.MPSCNNNeuron>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Neuron.Value, Native.Library, "neuron"u8));
         private static class Cache_NeuronType { internal static nint Value; }
         public MetalPerformanceShaders.MPSCNNNeuronType NeuronType() =>
             ((delegate* unmanaged<nint, nint, MetalPerformanceShaders.MPSCNNNeuronType>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NeuronType.Value, Native.Library, "neuronType"u8));
@@ -3996,7 +4002,8 @@ public static unsafe partial class MetalPerformanceShaders
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNConvolutionDataSourceProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MPSCNNConvolutionDataSource"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MPSCNNConvolutionDataSource"u8);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_DataType { internal static nint Value; }
@@ -5487,7 +5494,8 @@ public static unsafe partial class MetalPerformanceShaders
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNBatchNormalizationDataSourceProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MPSCNNBatchNormalizationDataSource"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MPSCNNBatchNormalizationDataSource"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_NumberOfFeatureChannels { internal static nint Value; }
@@ -5705,7 +5713,8 @@ public static unsafe partial class MetalPerformanceShaders
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNInstanceNormalizationDataSourceProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MPSCNNInstanceNormalizationDataSource"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MPSCNNInstanceNormalizationDataSource"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_Gamma { internal static nint Value; }
@@ -5836,7 +5845,8 @@ public static unsafe partial class MetalPerformanceShaders
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MPSCNNGroupNormalizationDataSourceProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MPSCNNGroupNormalizationDataSource"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MPSCNNGroupNormalizationDataSource"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_Gamma { internal static nint Value; }
@@ -6231,8 +6241,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSRNNImageInferenceLayer"u8);
         public MetalPerformanceShaders.MPSCNNKernel AsMPSCNNKernel => new(Handle);
         private static class Cache_InitWithDeviceRnnDescriptor { internal static nint Value; }
-        public MPSRNNImageInferenceLayer InitWithDeviceRnnDescriptor(Metal.MTLDeviceProtocol arg_device, MetalPerformanceShaders.MPSRNNDescriptor* arg_rnnDescriptor) =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLDeviceProtocol, MetalPerformanceShaders.MPSRNNDescriptor*, MPSRNNImageInferenceLayer>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithDeviceRnnDescriptor.Value, Native.Library, "initWithDevice:rnnDescriptor:"u8), arg_device, arg_rnnDescriptor);
+        public MPSRNNImageInferenceLayer InitWithDeviceRnnDescriptor(Metal.MTLDeviceProtocol arg_device, MetalPerformanceShaders.MPSRNNDescriptor arg_rnnDescriptor) =>
+            ((delegate* unmanaged<nint, nint, Metal.MTLDeviceProtocol, MetalPerformanceShaders.MPSRNNDescriptor, MPSRNNImageInferenceLayer>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithDeviceRnnDescriptor.Value, Native.Library, "initWithDevice:rnnDescriptor:"u8), arg_device, arg_rnnDescriptor);
         private static class Cache_InitWithDeviceRnnDescriptors { internal static nint Value; }
         public MPSRNNImageInferenceLayer InitWithDeviceRnnDescriptors(Metal.MTLDeviceProtocol arg_device, Foundation.NSArray arg_rnnDescriptors) =>
             ((delegate* unmanaged<nint, nint, Metal.MTLDeviceProtocol, Foundation.NSArray, MPSRNNImageInferenceLayer>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithDeviceRnnDescriptors.Value, Native.Library, "initWithDevice:rnnDescriptors:"u8), arg_device, arg_rnnDescriptors);
@@ -6298,8 +6308,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSRNNMatrixInferenceLayer"u8);
         public MetalPerformanceShaders.MPSKernel AsMPSKernel => new(Handle);
         private static class Cache_InitWithDeviceRnnDescriptor { internal static nint Value; }
-        public MPSRNNMatrixInferenceLayer InitWithDeviceRnnDescriptor(Metal.MTLDeviceProtocol arg_device, MetalPerformanceShaders.MPSRNNDescriptor* arg_rnnDescriptor) =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLDeviceProtocol, MetalPerformanceShaders.MPSRNNDescriptor*, MPSRNNMatrixInferenceLayer>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithDeviceRnnDescriptor.Value, Native.Library, "initWithDevice:rnnDescriptor:"u8), arg_device, arg_rnnDescriptor);
+        public MPSRNNMatrixInferenceLayer InitWithDeviceRnnDescriptor(Metal.MTLDeviceProtocol arg_device, MetalPerformanceShaders.MPSRNNDescriptor arg_rnnDescriptor) =>
+            ((delegate* unmanaged<nint, nint, Metal.MTLDeviceProtocol, MetalPerformanceShaders.MPSRNNDescriptor, MPSRNNMatrixInferenceLayer>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithDeviceRnnDescriptor.Value, Native.Library, "initWithDevice:rnnDescriptor:"u8), arg_device, arg_rnnDescriptor);
         private static class Cache_InitWithDeviceRnnDescriptors { internal static nint Value; }
         public MPSRNNMatrixInferenceLayer InitWithDeviceRnnDescriptors(Metal.MTLDeviceProtocol arg_device, Foundation.NSArray arg_rnnDescriptors) =>
             ((delegate* unmanaged<nint, nint, Metal.MTLDeviceProtocol, Foundation.NSArray, MPSRNNMatrixInferenceLayer>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithDeviceRnnDescriptors.Value, Native.Library, "initWithDevice:rnnDescriptors:"u8), arg_device, arg_rnnDescriptors);
@@ -6362,8 +6372,8 @@ public static unsafe partial class MetalPerformanceShaders
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSRNNMatrixTrainingLayer"u8);
         public MetalPerformanceShaders.MPSKernel AsMPSKernel => new(Handle);
         private static class Cache_InitWithDeviceRnnDescriptorTrainableWeights { internal static nint Value; }
-        public MPSRNNMatrixTrainingLayer InitWithDeviceRnnDescriptorTrainableWeights(Metal.MTLDeviceProtocol arg_device, MetalPerformanceShaders.MPSRNNDescriptor* arg_rnnDescriptor, Foundation.NSMutableArray arg_trainableWeights) =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLDeviceProtocol, MetalPerformanceShaders.MPSRNNDescriptor*, Foundation.NSMutableArray, MPSRNNMatrixTrainingLayer>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithDeviceRnnDescriptorTrainableWeights.Value, Native.Library, "initWithDevice:rnnDescriptor:trainableWeights:"u8), arg_device, arg_rnnDescriptor, arg_trainableWeights);
+        public MPSRNNMatrixTrainingLayer InitWithDeviceRnnDescriptorTrainableWeights(Metal.MTLDeviceProtocol arg_device, MetalPerformanceShaders.MPSRNNDescriptor arg_rnnDescriptor, Foundation.NSMutableArray arg_trainableWeights) =>
+            ((delegate* unmanaged<nint, nint, Metal.MTLDeviceProtocol, MetalPerformanceShaders.MPSRNNDescriptor, Foundation.NSMutableArray, MPSRNNMatrixTrainingLayer>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithDeviceRnnDescriptorTrainableWeights.Value, Native.Library, "initWithDevice:rnnDescriptor:trainableWeights:"u8), arg_device, arg_rnnDescriptor, arg_trainableWeights);
         private static class Cache_CreateWeightGradientMatricesDataType { internal static nint Value; }
         public void CreateWeightGradientMatricesDataType(Foundation.NSMutableArray arg_matricesOut, MetalPerformanceShaders.MPSDataType arg_dataType) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSMutableArray, MetalPerformanceShaders.MPSDataType, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CreateWeightGradientMatricesDataType.Value, Native.Library, "createWeightGradientMatrices:dataType:"u8), arg_matricesOut, arg_dataType);
@@ -6607,11 +6617,11 @@ public static unsafe partial class MetalPerformanceShaders
         public MPSMatrixFullyConnectedGradient InitWithDevice(Metal.MTLDeviceProtocol arg_device) =>
             ((delegate* unmanaged<nint, nint, Metal.MTLDeviceProtocol, MPSMatrixFullyConnectedGradient>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithDevice.Value, Native.Library, "initWithDevice:"u8), arg_device);
         private static class Cache_EncodeGradientForDataToCommandBufferGradientMatrixWeightMatrixResultGradientForDataMatrix { internal static nint Value; }
-        public void EncodeGradientForDataToCommandBufferGradientMatrixWeightMatrixResultGradientForDataMatrix(Metal.MTLCommandBufferProtocol arg_commandBuffer, MetalPerformanceShaders.MPSMatrix* arg_gradientMatrix, MetalPerformanceShaders.MPSMatrix* arg_weightMatrix, MetalPerformanceShaders.MPSMatrix arg_resultGradientForDataMatrix) =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLCommandBufferProtocol, MetalPerformanceShaders.MPSMatrix*, MetalPerformanceShaders.MPSMatrix*, MetalPerformanceShaders.MPSMatrix, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EncodeGradientForDataToCommandBufferGradientMatrixWeightMatrixResultGradientForDataMatrix.Value, Native.Library, "encodeGradientForDataToCommandBuffer:gradientMatrix:weightMatrix:resultGradientForDataMatrix:"u8), arg_commandBuffer, arg_gradientMatrix, arg_weightMatrix, arg_resultGradientForDataMatrix);
+        public void EncodeGradientForDataToCommandBufferGradientMatrixWeightMatrixResultGradientForDataMatrix(Metal.MTLCommandBufferProtocol arg_commandBuffer, MetalPerformanceShaders.MPSMatrix arg_gradientMatrix, MetalPerformanceShaders.MPSMatrix arg_weightMatrix, MetalPerformanceShaders.MPSMatrix arg_resultGradientForDataMatrix) =>
+            ((delegate* unmanaged<nint, nint, Metal.MTLCommandBufferProtocol, MetalPerformanceShaders.MPSMatrix, MetalPerformanceShaders.MPSMatrix, MetalPerformanceShaders.MPSMatrix, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EncodeGradientForDataToCommandBufferGradientMatrixWeightMatrixResultGradientForDataMatrix.Value, Native.Library, "encodeGradientForDataToCommandBuffer:gradientMatrix:weightMatrix:resultGradientForDataMatrix:"u8), arg_commandBuffer, arg_gradientMatrix, arg_weightMatrix, arg_resultGradientForDataMatrix);
         private static class Cache_EncodeGradientForWeightsAndBiasToCommandBufferGradientMatrixInputMatrixResultGradientForWeightMatrixResultGradientForBiasVector { internal static nint Value; }
-        public void EncodeGradientForWeightsAndBiasToCommandBufferGradientMatrixInputMatrixResultGradientForWeightMatrixResultGradientForBiasVector(Metal.MTLCommandBufferProtocol arg_commandBuffer, MetalPerformanceShaders.MPSMatrix* arg_gradientMatrix, MetalPerformanceShaders.MPSMatrix* arg_inputMatrix, MetalPerformanceShaders.MPSMatrix arg_resultGradientForWeightMatrix, MetalPerformanceShaders.MPSVector arg_resultGradientForBiasVector) =>
-            ((delegate* unmanaged<nint, nint, Metal.MTLCommandBufferProtocol, MetalPerformanceShaders.MPSMatrix*, MetalPerformanceShaders.MPSMatrix*, MetalPerformanceShaders.MPSMatrix, MetalPerformanceShaders.MPSVector, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EncodeGradientForWeightsAndBiasToCommandBufferGradientMatrixInputMatrixResultGradientForWeightMatrixResultGradientForBiasVector.Value, Native.Library, "encodeGradientForWeightsAndBiasToCommandBuffer:gradientMatrix:inputMatrix:resultGradientForWeightMatrix:resultGradientForBiasVector:"u8), arg_commandBuffer, arg_gradientMatrix, arg_inputMatrix, arg_resultGradientForWeightMatrix, arg_resultGradientForBiasVector);
+        public void EncodeGradientForWeightsAndBiasToCommandBufferGradientMatrixInputMatrixResultGradientForWeightMatrixResultGradientForBiasVector(Metal.MTLCommandBufferProtocol arg_commandBuffer, MetalPerformanceShaders.MPSMatrix arg_gradientMatrix, MetalPerformanceShaders.MPSMatrix arg_inputMatrix, MetalPerformanceShaders.MPSMatrix arg_resultGradientForWeightMatrix, MetalPerformanceShaders.MPSVector arg_resultGradientForBiasVector) =>
+            ((delegate* unmanaged<nint, nint, Metal.MTLCommandBufferProtocol, MetalPerformanceShaders.MPSMatrix, MetalPerformanceShaders.MPSMatrix, MetalPerformanceShaders.MPSMatrix, MetalPerformanceShaders.MPSVector, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EncodeGradientForWeightsAndBiasToCommandBufferGradientMatrixInputMatrixResultGradientForWeightMatrixResultGradientForBiasVector.Value, Native.Library, "encodeGradientForWeightsAndBiasToCommandBuffer:gradientMatrix:inputMatrix:resultGradientForWeightMatrix:resultGradientForBiasVector:"u8), arg_commandBuffer, arg_gradientMatrix, arg_inputMatrix, arg_resultGradientForWeightMatrix, arg_resultGradientForBiasVector);
         private static class Cache_InitWithCoderDevice { internal static nint Value; }
         public MPSMatrixFullyConnectedGradient InitWithCoderDevice(Foundation.NSCoder arg_aDecoder, Metal.MTLDeviceProtocol arg_device) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSCoder, Metal.MTLDeviceProtocol, MPSMatrixFullyConnectedGradient>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCoderDevice.Value, Native.Library, "initWithCoder:device:"u8), arg_aDecoder, arg_device);
@@ -7545,7 +7555,8 @@ public static unsafe partial class MetalPerformanceShaders
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MPSHandleProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MPSHandle"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MPSHandle"u8);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_Label { internal static nint Value; }
@@ -7556,7 +7567,8 @@ public static unsafe partial class MetalPerformanceShaders
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MPSNNTrainableNodeProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MPSNNTrainableNode"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MPSNNTrainableNode"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_TrainingStyle { internal static nint Value; }
         public MetalPerformanceShaders.MPSNNTrainingStyle TrainingStyle() =>
@@ -8862,7 +8874,8 @@ public static unsafe partial class MetalPerformanceShaders
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MPSImageTransformProviderProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MPSImageTransformProvider"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MPSImageTransformProvider"u8);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_TransformForSourceImageHandle { internal static nint Value; }
@@ -9488,7 +9501,8 @@ public static unsafe partial class MetalPerformanceShaders
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MPSNNGramMatrixCallbackProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MPSNNGramMatrixCallback"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MPSNNGramMatrixCallback"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
@@ -9552,7 +9566,8 @@ public static unsafe partial class MetalPerformanceShaders
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MPSNNLossCallbackProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MPSNNLossCallback"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MPSNNLossCallback"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
@@ -10734,7 +10749,8 @@ public static unsafe partial class MetalPerformanceShaders
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MPSSVGFTextureAllocatorProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MPSSVGFTextureAllocator"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MPSSVGFTextureAllocator"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_TextureWithPixelFormatWidthHeight { internal static nint Value; }
         public Metal.MTLTextureProtocol TextureWithPixelFormatWidthHeight(Metal.MTLPixelFormat arg_pixelFormat, nuint arg_width, nuint arg_height) =>

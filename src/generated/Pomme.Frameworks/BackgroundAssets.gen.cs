@@ -54,7 +54,8 @@ public static unsafe partial class BackgroundAssets
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(BADownloaderExtensionProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "BADownloaderExtension"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "BADownloaderExtension"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_DownloadsForRequestManifestURLExtensionInfo { internal static nint Value; }
         public bool CanInvoke_DownloadsForRequestManifestURLExtensionInfo() =>
@@ -86,7 +87,8 @@ public static unsafe partial class BackgroundAssets
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(BADownloadManagerDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "BADownloadManagerDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "BADownloadManagerDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_DownloadDidBegin { internal static nint Value; }
         public bool CanInvoke_DownloadDidBegin() =>
@@ -208,7 +210,8 @@ public static unsafe partial class BackgroundAssets
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(BAManagedAssetPackDownloadDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "BAManagedAssetPackDownloadDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "BAManagedAssetPackDownloadDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_DownloadOfAssetPackBegan { internal static nint Value; }
         public bool CanInvoke_DownloadOfAssetPackBegan() =>
@@ -319,7 +322,8 @@ public static unsafe partial class BackgroundAssets
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(BAManagedDownloaderExtensionProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "BAManagedDownloaderExtension"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "BAManagedDownloaderExtension"u8);
         public BackgroundAssets.BADownloaderExtensionProtocol AsBADownloaderExtensionProtocol => new(Handle);
         private static class Cache_ShouldDownloadAssetPack { internal static nint Value; }
         public bool CanInvoke_ShouldDownloadAssetPack() =>

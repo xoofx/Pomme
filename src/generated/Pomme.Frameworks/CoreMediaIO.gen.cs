@@ -203,7 +203,8 @@ public static unsafe partial class CoreMediaIO
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(CMIOExtensionProviderSourceProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "CMIOExtensionProviderSource"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "CMIOExtensionProviderSource"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_ConnectClientError { internal static nint Value; }
         public bool ConnectClientError(CoreMediaIO.CMIOExtensionClient arg_client, Foundation.NSError* arg_outError) =>
@@ -307,7 +308,8 @@ public static unsafe partial class CoreMediaIO
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(CMIOExtensionDeviceSourceProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "CMIOExtensionDeviceSource"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "CMIOExtensionDeviceSource"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_DevicePropertiesForPropertiesError { internal static nint Value; }
         public CoreMediaIO.CMIOExtensionDeviceProperties DevicePropertiesForPropertiesError(Foundation.NSSet arg_properties, Foundation.NSError* arg_outError) =>
@@ -423,7 +425,8 @@ public static unsafe partial class CoreMediaIO
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(CMIOExtensionStreamSourceProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "CMIOExtensionStreamSource"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "CMIOExtensionStreamSource"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_StreamPropertiesForPropertiesError { internal static nint Value; }
         public CoreMediaIO.CMIOExtensionStreamProperties StreamPropertiesForPropertiesError(Foundation.NSSet arg_properties, Foundation.NSError* arg_outError) =>

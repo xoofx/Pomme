@@ -221,7 +221,8 @@ public static unsafe partial class AddressBook
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(ABImageClientProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "ABImageClient"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "ABImageClient"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_ConsumeImageDataForTag { internal static nint Value; }
         public void ConsumeImageDataForTag(Foundation.NSData arg_data, nint arg_tag) =>

@@ -10,7 +10,8 @@ public static unsafe partial class Photos
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(PHPhotoLibraryChangeObserverProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "PHPhotoLibraryChangeObserver"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "PHPhotoLibraryChangeObserver"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_PhotoLibraryDidChange { internal static nint Value; }
         public void PhotoLibraryDidChange(Photos.PHChange arg_changeInstance) =>
@@ -159,7 +160,8 @@ public static unsafe partial class Photos
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(PHPhotoLibraryAvailabilityObserverProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "PHPhotoLibraryAvailabilityObserver"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "PHPhotoLibraryAvailabilityObserver"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_PhotoLibraryDidBecomeUnavailable { internal static nint Value; }
         public void PhotoLibraryDidBecomeUnavailable(Photos.PHPhotoLibrary arg_photoLibrary) =>
@@ -1012,7 +1014,8 @@ public static unsafe partial class Photos
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(PHLivePhotoFrameProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "PHLivePhotoFrame"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "PHLivePhotoFrame"u8);
         private static class Cache_Image { internal static nint Value; }
         public CoreImage.CIImage Image() =>
             ((delegate* unmanaged<nint, nint, CoreImage.CIImage>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Image.Value, Native.Library, "image"u8));

@@ -4,7 +4,7 @@ This is a development snapshot, **not a release certification**. The target is `
 
 ## What was measured
 
-The generator imported 214 framework umbrella headers and the Objective-C runtime. It emitted 69,739 message methods, 14,981 C function bindings and 13,383 data symbol accessors into five assemblies. That is a count of **code emitted**, not methods tested. The [skip log](../src/generated/unsupported.tsv) records 8,184 target-unavailable entries and 2,900 other skips. Those include 1,318 declarations without an external entry point, 729 record layouts, 637 signatures, 120 variadic or invalid names and 96 globals. Rows may repeat for redeclarations.
+The generator imported 214 framework umbrella headers and the Objective-C runtime. It emitted 69,739 message methods, 14,982 C function bindings and 13,383 data symbol accessors into five assemblies. That is a count of **code emitted**, not methods tested. The [skip log](../src/generated/unsupported.tsv) records 8,184 target-unavailable entries and 2,898 other skips. Those include 1,318 declarations without an external entry point, 728 record layouts, 636 signatures, 120 variadic or invalid names and 96 globals. Rows may repeat for redeclarations.
 
 The independent scan found 340 public framework bundles (including nested bundles) and 9,865 header candidates. Of those files, 3,335 under `usr/include` were counted but not symbol-extracted.
 

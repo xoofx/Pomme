@@ -36,7 +36,8 @@ public static unsafe partial class FileProvider
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSFileProviderItemProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSFileProviderItem"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSFileProviderItem"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_ItemIdentifier { internal static nint Value; }
         public Foundation.NSString ItemIdentifier() =>
@@ -333,7 +334,8 @@ public static unsafe partial class FileProvider
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSFileProviderEnumerationObserverProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSFileProviderEnumerationObserver"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSFileProviderEnumerationObserver"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_DidEnumerateItems { internal static nint Value; }
         public void DidEnumerateItems(Foundation.NSArray arg_updatedItems) =>
@@ -354,7 +356,8 @@ public static unsafe partial class FileProvider
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSFileProviderChangeObserverProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSFileProviderChangeObserver"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSFileProviderChangeObserver"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_DidUpdateItems { internal static nint Value; }
         public void DidUpdateItems(Foundation.NSArray arg_updatedItems) =>
@@ -378,7 +381,8 @@ public static unsafe partial class FileProvider
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSFileProviderEnumeratorProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSFileProviderEnumerator"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSFileProviderEnumerator"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_Invalidate { internal static nint Value; }
         public void Invalidate() =>
@@ -505,7 +509,8 @@ public static unsafe partial class FileProvider
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSFileProviderPendingSetEnumeratorProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSFileProviderPendingSetEnumerator"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSFileProviderPendingSetEnumerator"u8);
         public FileProvider.NSFileProviderEnumeratorProtocol AsNSFileProviderEnumeratorProtocol => new(Handle);
         private static class Cache_DomainVersion { internal static nint Value; }
         public FileProvider.NSFileProviderDomainVersion DomainVersion() =>
@@ -521,7 +526,8 @@ public static unsafe partial class FileProvider
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSFileProviderServiceSourceProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSFileProviderServiceSource"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSFileProviderServiceSource"u8);
         private static class Cache_MakeListenerEndpointAndReturnError { internal static nint Value; }
         public Foundation.NSXPCListenerEndpoint MakeListenerEndpointAndReturnError(Foundation.NSError* arg_error) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSError*, Foundation.NSXPCListenerEndpoint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MakeListenerEndpointAndReturnError.Value, Native.Library, "makeListenerEndpointAndReturnError:"u8), arg_error);
@@ -538,7 +544,8 @@ public static unsafe partial class FileProvider
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSFileProviderItemDecoratingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSFileProviderItemDecorating"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSFileProviderItemDecorating"u8);
         public FileProvider.NSFileProviderItemProtocol AsNSFileProviderItemProtocol => new(Handle);
         private static class Cache_Decorations { internal static nint Value; }
         public Foundation.NSArray Decorations() =>
@@ -568,7 +575,8 @@ public static unsafe partial class FileProvider
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSFileProviderEnumeratingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSFileProviderEnumerating"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSFileProviderEnumerating"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_EnumeratorForContainerItemIdentifierRequestError { internal static nint Value; }
         public FileProvider.NSFileProviderEnumeratorProtocol EnumeratorForContainerItemIdentifierRequestError(Foundation.NSString arg_containerItemIdentifier, FileProvider.NSFileProviderRequest arg_request, Foundation.NSError* arg_error) =>
@@ -578,7 +586,8 @@ public static unsafe partial class FileProvider
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSFileProviderReplicatedExtensionProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSFileProviderReplicatedExtension"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSFileProviderReplicatedExtension"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         public FileProvider.NSFileProviderEnumeratingProtocol AsNSFileProviderEnumeratingProtocol => new(Handle);
         private static class Cache_InitWithDomain { internal static nint Value; }
@@ -622,7 +631,8 @@ public static unsafe partial class FileProvider
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSFileProviderIncrementalContentFetchingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSFileProviderIncrementalContentFetching"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSFileProviderIncrementalContentFetching"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_FetchContentsForItemWithIdentifierVersionUsingExistingContentsAtURLExistingVersionRequestCompletionHandler { internal static nint Value; }
         public Foundation.NSProgress FetchContentsForItemWithIdentifierVersionUsingExistingContentsAtURLExistingVersionRequestCompletionHandler(Foundation.NSString arg_itemIdentifier, FileProvider.NSFileProviderItemVersion arg_requestedVersion, Foundation.NSURL arg_existingContents, FileProvider.NSFileProviderItemVersion arg_existingVersion, FileProvider.NSFileProviderRequest arg_request, nint arg_completionHandler) =>
@@ -632,7 +642,8 @@ public static unsafe partial class FileProvider
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSFileProviderServicingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSFileProviderServicing"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSFileProviderServicing"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_SupportedServiceSourcesForItemIdentifierCompletionHandler { internal static nint Value; }
         public Foundation.NSProgress SupportedServiceSourcesForItemIdentifierCompletionHandler(Foundation.NSString arg_itemIdentifier, nint arg_completionHandler) =>
@@ -642,7 +653,8 @@ public static unsafe partial class FileProvider
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSFileProviderThumbnailingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSFileProviderThumbnailing"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSFileProviderThumbnailing"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_FetchThumbnailsForItemIdentifiersRequestedSizePerThumbnailCompletionHandlerCompletionHandler { internal static nint Value; }
         public Foundation.NSProgress FetchThumbnailsForItemIdentifiersRequestedSizePerThumbnailCompletionHandlerCompletionHandler(Foundation.NSArray arg_itemIdentifiers, CoreFoundation.CGSize arg_size, nint arg_perThumbnailCompletionHandler, nint arg_completionHandler) =>
@@ -652,7 +664,8 @@ public static unsafe partial class FileProvider
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSFileProviderCustomActionProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSFileProviderCustomAction"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSFileProviderCustomAction"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_PerformActionWithIdentifierOnItemsWithIdentifiersCompletionHandler { internal static nint Value; }
         public Foundation.NSProgress PerformActionWithIdentifierOnItemsWithIdentifiersCompletionHandler(Foundation.NSString arg_actionIdentifier, Foundation.NSArray arg_itemIdentifiers, nint arg_completionHandler) =>
@@ -662,7 +675,8 @@ public static unsafe partial class FileProvider
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSFileProviderUserInteractionSuppressingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSFileProviderUserInteractionSuppressing"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSFileProviderUserInteractionSuppressing"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_SetInteractionSuppressedForIdentifier { internal static nint Value; }
         public void SetInteractionSuppressedForIdentifier(bool arg_suppression, Foundation.NSString arg_suppressionIdentifier) =>
@@ -675,7 +689,8 @@ public static unsafe partial class FileProvider
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSFileProviderDomainStateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSFileProviderDomainState"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSFileProviderDomainState"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_DomainVersion { internal static nint Value; }
         public FileProvider.NSFileProviderDomainVersion DomainVersion() =>
@@ -688,7 +703,8 @@ public static unsafe partial class FileProvider
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSFileProviderPartialContentFetchingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSFileProviderPartialContentFetching"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSFileProviderPartialContentFetching"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_FetchPartialContentsForItemWithIdentifierVersionRequestMinimalRangeAligningToOptionsCompletionHandler { internal static nint Value; }
         public Foundation.NSProgress FetchPartialContentsForItemWithIdentifierVersionRequestMinimalRangeAligningToOptionsCompletionHandler(Foundation.NSString arg_itemIdentifier, FileProvider.NSFileProviderItemVersion arg_requestedVersion, FileProvider.NSFileProviderRequest arg_request, Foundation.NSRange arg_requestedRange, nuint arg_alignment, FileProvider.NSFileProviderFetchContentsOptions arg_options, nint arg_completionHandler) =>
@@ -698,7 +714,8 @@ public static unsafe partial class FileProvider
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSFileProviderExternalVolumeHandlingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSFileProviderExternalVolumeHandling"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSFileProviderExternalVolumeHandling"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_ShouldConnectExternalDomainWithCompletionHandler { internal static nint Value; }
         public void ShouldConnectExternalDomainWithCompletionHandler(nint arg_completionHandler) =>
@@ -708,7 +725,8 @@ public static unsafe partial class FileProvider
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSFileProviderSearchResultProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSFileProviderSearchResult"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSFileProviderSearchResult"u8);
         private static class Cache_ItemIdentifier { internal static nint Value; }
         public Foundation.NSString ItemIdentifier() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ItemIdentifier.Value, Native.Library, "itemIdentifier"u8));
@@ -735,7 +753,8 @@ public static unsafe partial class FileProvider
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSFileProviderSearchEnumerationObserverProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSFileProviderSearchEnumerationObserver"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSFileProviderSearchEnumerationObserver"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_DidEnumerateSearchResults { internal static nint Value; }
         public void DidEnumerateSearchResults(Foundation.NSArray arg_searchResults) =>
@@ -754,7 +773,8 @@ public static unsafe partial class FileProvider
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSFileProviderSearchEnumeratorProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSFileProviderSearchEnumerator"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSFileProviderSearchEnumerator"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_Invalidate { internal static nint Value; }
         public void Invalidate() =>
@@ -781,7 +801,8 @@ public static unsafe partial class FileProvider
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSFileProviderSearchingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSFileProviderSearching"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSFileProviderSearching"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_SearchEnumeratorForStringSearchRequest { internal static nint Value; }
         public FileProvider.NSFileProviderSearchEnumeratorProtocol SearchEnumeratorForStringSearchRequest(FileProvider.NSFileProviderStringSearchRequest arg_request) =>
@@ -791,7 +812,8 @@ public static unsafe partial class FileProvider
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSFileProviderTestingOperationProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSFileProviderTestingOperation"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSFileProviderTestingOperation"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_AsIngestion { internal static nint Value; }
         public FileProvider.NSFileProviderTestingIngestionProtocol AsIngestion() =>
@@ -825,7 +847,8 @@ public static unsafe partial class FileProvider
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSFileProviderTestingIngestionProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSFileProviderTestingIngestion"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSFileProviderTestingIngestion"u8);
         public FileProvider.NSFileProviderTestingOperationProtocol AsNSFileProviderTestingOperationProtocol => new(Handle);
         private static class Cache_Side { internal static nint Value; }
         public FileProvider.NSFileProviderTestingOperationSide Side() =>
@@ -841,7 +864,8 @@ public static unsafe partial class FileProvider
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSFileProviderTestingLookupProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSFileProviderTestingLookup"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSFileProviderTestingLookup"u8);
         public FileProvider.NSFileProviderTestingOperationProtocol AsNSFileProviderTestingOperationProtocol => new(Handle);
         private static class Cache_Side { internal static nint Value; }
         public FileProvider.NSFileProviderTestingOperationSide Side() =>
@@ -854,7 +878,8 @@ public static unsafe partial class FileProvider
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSFileProviderTestingCreationProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSFileProviderTestingCreation"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSFileProviderTestingCreation"u8);
         public FileProvider.NSFileProviderTestingOperationProtocol AsNSFileProviderTestingOperationProtocol => new(Handle);
         private static class Cache_TargetSide { internal static nint Value; }
         public FileProvider.NSFileProviderTestingOperationSide TargetSide() =>
@@ -870,7 +895,8 @@ public static unsafe partial class FileProvider
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSFileProviderTestingModificationProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSFileProviderTestingModification"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSFileProviderTestingModification"u8);
         public FileProvider.NSFileProviderTestingOperationProtocol AsNSFileProviderTestingOperationProtocol => new(Handle);
         private static class Cache_TargetSide { internal static nint Value; }
         public FileProvider.NSFileProviderTestingOperationSide TargetSide() =>
@@ -895,7 +921,8 @@ public static unsafe partial class FileProvider
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSFileProviderTestingDeletionProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSFileProviderTestingDeletion"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSFileProviderTestingDeletion"u8);
         public FileProvider.NSFileProviderTestingOperationProtocol AsNSFileProviderTestingOperationProtocol => new(Handle);
         private static class Cache_TargetSide { internal static nint Value; }
         public FileProvider.NSFileProviderTestingOperationSide TargetSide() =>
@@ -917,7 +944,8 @@ public static unsafe partial class FileProvider
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSFileProviderTestingContentFetchProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSFileProviderTestingContentFetch"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSFileProviderTestingContentFetch"u8);
         public FileProvider.NSFileProviderTestingOperationProtocol AsNSFileProviderTestingOperationProtocol => new(Handle);
         private static class Cache_Side { internal static nint Value; }
         public FileProvider.NSFileProviderTestingOperationSide Side() =>
@@ -930,7 +958,8 @@ public static unsafe partial class FileProvider
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSFileProviderTestingChildrenEnumerationProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSFileProviderTestingChildrenEnumeration"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSFileProviderTestingChildrenEnumeration"u8);
         public FileProvider.NSFileProviderTestingOperationProtocol AsNSFileProviderTestingOperationProtocol => new(Handle);
         private static class Cache_Side { internal static nint Value; }
         public FileProvider.NSFileProviderTestingOperationSide Side() =>
@@ -943,7 +972,8 @@ public static unsafe partial class FileProvider
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSFileProviderTestingCollisionResolutionProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSFileProviderTestingCollisionResolution"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSFileProviderTestingCollisionResolution"u8);
         public FileProvider.NSFileProviderTestingOperationProtocol AsNSFileProviderTestingOperationProtocol => new(Handle);
         private static class Cache_Side { internal static nint Value; }
         public FileProvider.NSFileProviderTestingOperationSide Side() =>
@@ -999,7 +1029,8 @@ public static unsafe partial class FileProvider
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSFileProviderKnownFolderSupportingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSFileProviderKnownFolderSupporting"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSFileProviderKnownFolderSupporting"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_GetKnownFolderLocationsCompletionHandler { internal static nint Value; }
         public void GetKnownFolderLocationsCompletionHandler(FileProvider.NSFileProviderKnownFolders arg_knownFolders, nint arg_completionHandler) =>

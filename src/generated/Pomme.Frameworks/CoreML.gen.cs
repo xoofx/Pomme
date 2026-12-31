@@ -371,7 +371,8 @@ public static unsafe partial class CoreML
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MLFeatureProviderProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MLFeatureProvider"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MLFeatureProvider"u8);
         private static class Cache_FeatureValueForName { internal static nint Value; }
         public CoreML.MLFeatureValue FeatureValueForName(Foundation.NSString arg_featureName) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, CoreML.MLFeatureValue>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FeatureValueForName.Value, Native.Library, "featureValueForName:"u8), arg_featureName);
@@ -403,7 +404,8 @@ public static unsafe partial class CoreML
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MLBatchProviderProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MLBatchProvider"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MLBatchProvider"u8);
         private static class Cache_FeaturesAtIndex { internal static nint Value; }
         public CoreML.MLFeatureProviderProtocol FeaturesAtIndex(nint arg_index) =>
             ((delegate* unmanaged<nint, nint, nint, CoreML.MLFeatureProviderProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FeaturesAtIndex.Value, Native.Library, "featuresAtIndex:"u8), arg_index);
@@ -765,14 +767,16 @@ public static unsafe partial class CoreML
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MLComputeDeviceProtocolProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MLComputeDeviceProtocol"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MLComputeDeviceProtocol"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
     }
     public readonly partial struct MLCustomLayerProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MLCustomLayerProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MLCustomLayer"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MLCustomLayer"u8);
         private static class Cache_InitWithParameterDictionaryError { internal static nint Value; }
         public MLCustomLayerProtocol InitWithParameterDictionaryError(Foundation.NSDictionary arg_parameters, Foundation.NSError* arg_error) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSDictionary, Foundation.NSError*, MLCustomLayerProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithParameterDictionaryError.Value, Native.Library, "initWithParameterDictionary:error:"u8), arg_parameters, arg_error);
@@ -795,7 +799,8 @@ public static unsafe partial class CoreML
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MLCustomModelProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MLCustomModel"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MLCustomModel"u8);
         private static class Cache_InitWithModelDescriptionParameterDictionaryError { internal static nint Value; }
         public MLCustomModelProtocol InitWithModelDescriptionParameterDictionaryError(CoreML.MLModelDescription arg_modelDescription, Foundation.NSDictionary arg_parameters, Foundation.NSError* arg_error) =>
             ((delegate* unmanaged<nint, nint, CoreML.MLModelDescription, Foundation.NSDictionary, Foundation.NSError*, MLCustomModelProtocol>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithModelDescriptionParameterDictionaryError.Value, Native.Library, "initWithModelDescription:parameterDictionary:error:"u8), arg_modelDescription, arg_parameters, arg_error);
@@ -881,7 +886,8 @@ public static unsafe partial class CoreML
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MLWritableProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MLWritable"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MLWritable"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_WriteToURLError { internal static nint Value; }
         public bool WriteToURLError(Foundation.NSURL arg_url, Foundation.NSError* arg_error) =>

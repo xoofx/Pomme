@@ -32,7 +32,8 @@ public static unsafe partial class SharedWithYouCore
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(SWCollaborationActionHandlerProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "SWCollaborationActionHandler"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "SWCollaborationActionHandler"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_CollaborationCoordinatorHandleStartCollaborationAction { internal static nint Value; }
         public void CollaborationCoordinatorHandleStartCollaborationAction(SharedWithYouCore.SWCollaborationCoordinator arg_coordinator, SharedWithYouCore.SWStartCollaborationAction arg_action) =>

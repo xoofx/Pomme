@@ -210,7 +210,8 @@ public static unsafe partial class ScreenCaptureKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(SCRecordingOutputDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "SCRecordingOutputDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "SCRecordingOutputDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_RecordingOutputDidStartRecording { internal static nint Value; }
         public bool CanInvoke_RecordingOutputDidStartRecording() =>
@@ -484,7 +485,8 @@ public static unsafe partial class ScreenCaptureKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(SCStreamDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "SCStreamDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "SCStreamDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_StreamDidStopWithError { internal static nint Value; }
         public bool CanInvoke_StreamDidStopWithError() =>
@@ -516,7 +518,8 @@ public static unsafe partial class ScreenCaptureKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(SCStreamOutputProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "SCStreamOutput"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "SCStreamOutput"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_StreamDidOutputSampleBufferOfType { internal static nint Value; }
         public bool CanInvoke_StreamDidOutputSampleBufferOfType() =>
@@ -610,7 +613,8 @@ public static unsafe partial class ScreenCaptureKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(SCContentSharingPickerObserverProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "SCContentSharingPickerObserver"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "SCContentSharingPickerObserver"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_ContentSharingPickerDidCancelForStream { internal static nint Value; }
         public void ContentSharingPickerDidCancelForStream(ScreenCaptureKit.SCContentSharingPicker arg_picker, ScreenCaptureKit.SCStream arg_stream) =>

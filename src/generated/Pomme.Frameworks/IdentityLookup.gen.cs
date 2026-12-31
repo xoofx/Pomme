@@ -44,7 +44,8 @@ public static unsafe partial class IdentityLookup
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(ILMessageFilterQueryHandlingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "ILMessageFilterQueryHandling"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "ILMessageFilterQueryHandling"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_HandleQueryRequestContextCompletion { internal static nint Value; }
         public void HandleQueryRequestContextCompletion(IdentityLookup.ILMessageFilterQueryRequest arg_queryRequest, IdentityLookup.ILMessageFilterExtensionContext arg_context, nint arg_completion) =>
@@ -84,7 +85,8 @@ public static unsafe partial class IdentityLookup
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(ILMessageFilterCapabilitiesQueryHandlingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "ILMessageFilterCapabilitiesQueryHandling"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "ILMessageFilterCapabilitiesQueryHandling"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_HandleCapabilitiesQueryRequestContextCompletion { internal static nint Value; }
         public void HandleCapabilitiesQueryRequestContextCompletion(IdentityLookup.ILMessageFilterCapabilitiesQueryRequest arg_capabilitiesQueryRequest, IdentityLookup.ILMessageFilterExtensionContext arg_context, nint arg_completion) =>

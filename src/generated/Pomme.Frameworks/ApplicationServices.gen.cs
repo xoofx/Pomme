@@ -996,7 +996,8 @@ public static unsafe partial class ApplicationServices
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(PDEPlugInProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "PDEPlugIn"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "PDEPlugIn"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_InitWithBundle { internal static nint Value; }
         public PDEPlugInProtocol InitWithBundle(Foundation.NSBundle arg_theBundle) =>
@@ -1009,7 +1010,8 @@ public static unsafe partial class ApplicationServices
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(PDEPanelProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "PDEPanel"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "PDEPanel"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_WillShow { internal static nint Value; }
         public void WillShow() =>
@@ -1063,7 +1065,8 @@ public static unsafe partial class ApplicationServices
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(PDEPlugInCallbackProtocolProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "PDEPlugInCallbackProtocol"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "PDEPlugInCallbackProtocol"u8);
         private static class Cache_PrintSession { internal static nint Value; }
         public void* PrintSession() =>
             ((delegate* unmanaged<nint, nint, void*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PrintSession.Value, Native.Library, "printSession"u8));

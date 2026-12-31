@@ -127,7 +127,8 @@ public static unsafe partial class MetalFX
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MTLFXTemporalScalerProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MTLFXTemporalScaler"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MTLFXTemporalScaler"u8);
         public MetalFX.MTLFXTemporalScalerBaseProtocol AsMTLFXTemporalScalerBaseProtocol => new(Handle);
         private static class Cache_EncodeToCommandBuffer { internal static nint Value; }
         public void EncodeToCommandBuffer(Metal.MTLCommandBufferProtocol arg_commandBuffer) =>
@@ -137,7 +138,8 @@ public static unsafe partial class MetalFX
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MTL4FXTemporalScalerProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MTL4FXTemporalScaler"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MTL4FXTemporalScaler"u8);
         public MetalFX.MTLFXTemporalScalerBaseProtocol AsMTLFXTemporalScalerBaseProtocol => new(Handle);
         private static class Cache_EncodeToCommandBuffer { internal static nint Value; }
         public void EncodeToCommandBuffer(Metal.MTL4CommandBufferProtocol arg_commandBuffer) =>
@@ -147,14 +149,16 @@ public static unsafe partial class MetalFX
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MTLFXFrameInterpolatableScalerProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MTLFXFrameInterpolatableScaler"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MTLFXFrameInterpolatableScaler"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
     }
     public readonly partial struct MTLFXTemporalScalerBaseProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MTLFXTemporalScalerBaseProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MTLFXTemporalScalerBase"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MTLFXTemporalScalerBase"u8);
         public MetalFX.MTLFXFrameInterpolatableScalerProtocol AsMTLFXFrameInterpolatableScalerProtocol => new(Handle);
         private static class Cache_ColorTextureUsage { internal static nint Value; }
         public Metal.MTLTextureUsage ColorTextureUsage() =>
@@ -464,7 +468,8 @@ public static unsafe partial class MetalFX
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MTLFXTemporalDenoisedScalerProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MTLFXTemporalDenoisedScaler"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MTLFXTemporalDenoisedScaler"u8);
         public MetalFX.MTLFXTemporalDenoisedScalerBaseProtocol AsMTLFXTemporalDenoisedScalerBaseProtocol => new(Handle);
         private static class Cache_EncodeToCommandBuffer { internal static nint Value; }
         public void EncodeToCommandBuffer(Metal.MTLCommandBufferProtocol arg_commandBuffer) =>
@@ -474,7 +479,8 @@ public static unsafe partial class MetalFX
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MTL4FXTemporalDenoisedScalerProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MTL4FXTemporalDenoisedScaler"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MTL4FXTemporalDenoisedScaler"u8);
         public MetalFX.MTLFXTemporalDenoisedScalerBaseProtocol AsMTLFXTemporalDenoisedScalerBaseProtocol => new(Handle);
         private static class Cache_EncodeToCommandBuffer { internal static nint Value; }
         public void EncodeToCommandBuffer(Metal.MTL4CommandBufferProtocol arg_commandBuffer) =>
@@ -484,7 +490,8 @@ public static unsafe partial class MetalFX
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MTLFXTemporalDenoisedScalerBaseProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MTLFXTemporalDenoisedScalerBase"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MTLFXTemporalDenoisedScalerBase"u8);
         public MetalFX.MTLFXFrameInterpolatableScalerProtocol AsMTLFXFrameInterpolatableScalerProtocol => new(Handle);
         private static class Cache_ColorTextureUsage { internal static nint Value; }
         public Metal.MTLTextureUsage ColorTextureUsage() =>
@@ -770,7 +777,8 @@ public static unsafe partial class MetalFX
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MTLFXSpatialScalerProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MTLFXSpatialScaler"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MTLFXSpatialScaler"u8);
         public MetalFX.MTLFXSpatialScalerBaseProtocol AsMTLFXSpatialScalerBaseProtocol => new(Handle);
         private static class Cache_EncodeToCommandBuffer { internal static nint Value; }
         public void EncodeToCommandBuffer(Metal.MTLCommandBufferProtocol arg_commandBuffer) =>
@@ -780,7 +788,8 @@ public static unsafe partial class MetalFX
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MTL4FXSpatialScalerProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MTL4FXSpatialScaler"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MTL4FXSpatialScaler"u8);
         public MetalFX.MTLFXSpatialScalerBaseProtocol AsMTLFXSpatialScalerBaseProtocol => new(Handle);
         private static class Cache_EncodeToCommandBuffer { internal static nint Value; }
         public void EncodeToCommandBuffer(Metal.MTL4CommandBufferProtocol arg_commandBuffer) =>
@@ -790,7 +799,8 @@ public static unsafe partial class MetalFX
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MTLFXSpatialScalerBaseProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MTLFXSpatialScalerBase"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MTLFXSpatialScalerBase"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_ColorTextureUsage { internal static nint Value; }
         public Metal.MTLTextureUsage ColorTextureUsage() =>
@@ -935,7 +945,8 @@ public static unsafe partial class MetalFX
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MTLFXFrameInterpolatorProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MTLFXFrameInterpolator"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MTLFXFrameInterpolator"u8);
         public MetalFX.MTLFXFrameInterpolatorBaseProtocol AsMTLFXFrameInterpolatorBaseProtocol => new(Handle);
         private static class Cache_EncodeToCommandBuffer { internal static nint Value; }
         public void EncodeToCommandBuffer(Metal.MTLCommandBufferProtocol arg_commandBuffer) =>
@@ -945,7 +956,8 @@ public static unsafe partial class MetalFX
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MTL4FXFrameInterpolatorProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MTL4FXFrameInterpolator"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MTL4FXFrameInterpolator"u8);
         public MetalFX.MTLFXFrameInterpolatorBaseProtocol AsMTLFXFrameInterpolatorBaseProtocol => new(Handle);
         private static class Cache_EncodeToCommandBuffer { internal static nint Value; }
         public void EncodeToCommandBuffer(Metal.MTL4CommandBufferProtocol arg_commandBuffer) =>
@@ -955,7 +967,8 @@ public static unsafe partial class MetalFX
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MTLFXFrameInterpolatorBaseProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MTLFXFrameInterpolatorBase"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MTLFXFrameInterpolatorBase"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_ColorTextureUsage { internal static nint Value; }
         public Metal.MTLTextureUsage ColorTextureUsage() =>

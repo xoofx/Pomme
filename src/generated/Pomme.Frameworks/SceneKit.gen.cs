@@ -66,11 +66,11 @@ public static unsafe partial class SceneKit
         public void SetFogDensityExponent(double arg_fogDensityExponent) =>
             ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetFogDensityExponent.Value, Native.Library, "setFogDensityExponent:"u8), arg_fogDensityExponent);
         private static class Cache_FogColor { internal static nint Value; }
-        public ObjCRuntime.ObjCObject* FogColor() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FogColor.Value, Native.Library, "fogColor"u8));
+        public ObjCRuntime.ObjCObject FogColor() =>
+            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FogColor.Value, Native.Library, "fogColor"u8));
         private static class Cache_SetFogColor { internal static nint Value; }
-        public void SetFogColor(ObjCRuntime.ObjCObject* arg_fogColor) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject*, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetFogColor.Value, Native.Library, "setFogColor:"u8), arg_fogColor);
+        public void SetFogColor(ObjCRuntime.ObjCObject arg_fogColor) =>
+            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetFogColor.Value, Native.Library, "setFogColor:"u8), arg_fogColor);
         private static class Cache_WantsScreenSpaceReflection { internal static nint Value; }
         public bool WantsScreenSpaceReflection() =>
             ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_WantsScreenSpaceReflection.Value, Native.Library, "wantsScreenSpaceReflection"u8));
@@ -428,7 +428,8 @@ public static unsafe partial class SceneKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(SCNAnimatableProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "SCNAnimatable"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "SCNAnimatable"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_AddAnimationForKey { internal static nint Value; }
         public void AddAnimationForKey(SceneKit.SCNAnimationProtocol arg_animation, Foundation.NSString arg_key) =>
@@ -477,7 +478,8 @@ public static unsafe partial class SceneKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(SCNActionableProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "SCNActionable"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "SCNActionable"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_RunAction { internal static nint Value; }
         public void RunAction(SceneKit.SCNAction arg_action) =>
@@ -511,7 +513,8 @@ public static unsafe partial class SceneKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(SCNBoundingVolumeProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "SCNBoundingVolume"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "SCNBoundingVolume"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_GetBoundingBoxMinMax { internal static nint Value; }
         public bool GetBoundingBoxMinMax(SceneKit.SCNVector3* arg_min, SceneKit.SCNVector3* arg_max) =>
@@ -633,7 +636,8 @@ public static unsafe partial class SceneKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(SCNShadableProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "SCNShadable"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "SCNShadable"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_HandleBindingOfSymbolUsingBlock { internal static nint Value; }
         public bool CanInvoke_HandleBindingOfSymbolUsingBlock() =>
@@ -1713,7 +1717,8 @@ public static unsafe partial class SceneKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(SCNTechniqueSupportProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "SCNTechniqueSupport"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "SCNTechniqueSupport"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_Technique { internal static nint Value; }
         public SceneKit.SCNTechnique Technique() =>
@@ -2172,7 +2177,8 @@ public static unsafe partial class SceneKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(SCNNodeRendererDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "SCNNodeRendererDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "SCNNodeRendererDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_RenderNodeRendererArguments { internal static nint Value; }
         public bool CanInvoke_RenderNodeRendererArguments() =>
@@ -2282,7 +2288,8 @@ public static unsafe partial class SceneKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(SCNPhysicsContactDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "SCNPhysicsContactDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "SCNPhysicsContactDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_PhysicsWorldDidBeginContact { internal static nint Value; }
         public bool CanInvoke_PhysicsWorldDidBeginContact() =>
@@ -2342,7 +2349,8 @@ public static unsafe partial class SceneKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(SCNSceneExportDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "SCNSceneExportDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "SCNSceneExportDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_WriteImageWithSceneDocumentURLOriginalImageURL { internal static nint Value; }
         public bool CanInvoke_WriteImageWithSceneDocumentURLOriginalImageURL() =>
@@ -2354,7 +2362,8 @@ public static unsafe partial class SceneKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(SCNAnimationProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "SCNAnimation"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "SCNAnimation"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
     }
     public readonly partial struct SCNAnimation(nint handle) : ObjCRuntime.IObjCObject
@@ -2565,7 +2574,8 @@ public static unsafe partial class SceneKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(SCNSceneRendererProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "SCNSceneRenderer"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "SCNSceneRenderer"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_PresentSceneWithTransitionIncomingPointOfViewCompletionHandler { internal static nint Value; }
         public void PresentSceneWithTransitionIncomingPointOfViewCompletionHandler(SceneKit.SCNScene arg_scene, SpriteKit.SKTransition arg_transition, SceneKit.SCNNode arg_pointOfView, nint arg_completionHandler) =>
@@ -2725,7 +2735,8 @@ public static unsafe partial class SceneKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(SCNSceneRendererDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "SCNSceneRendererDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "SCNSceneRendererDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_RendererUpdateAtTime { internal static nint Value; }
         public bool CanInvoke_RendererUpdateAtTime() =>
@@ -2762,7 +2773,8 @@ public static unsafe partial class SceneKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(SCNBufferStreamProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "SCNBufferStream"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "SCNBufferStream"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_WriteBytesLength { internal static nint Value; }
         public void WriteBytesLength(void* arg_bytes, nuint arg_length) =>
@@ -2900,7 +2912,8 @@ public static unsafe partial class SceneKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(SCNProgramDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "SCNProgramDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "SCNProgramDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_ProgramBindValueForSymbolAtLocationProgramIDRenderer { internal static nint Value; }
         public bool CanInvoke_ProgramBindValueForSymbolAtLocationProgramIDRenderer() =>
@@ -2962,7 +2975,8 @@ public static unsafe partial class SceneKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(SCNCameraControlConfigurationProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "SCNCameraControlConfiguration"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "SCNCameraControlConfiguration"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_AutoSwitchToFreeCamera { internal static nint Value; }
         public bool AutoSwitchToFreeCamera() =>
@@ -3209,7 +3223,8 @@ public static unsafe partial class SceneKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(SCNCameraControllerDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "SCNCameraControllerDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "SCNCameraControllerDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_CameraInertiaWillStartForController { internal static nint Value; }
         public bool CanInvoke_CameraInertiaWillStartForController() =>
@@ -4317,7 +4332,8 @@ public static unsafe partial class SceneKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(SCNAvoidOccluderConstraintDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "SCNAvoidOccluderConstraintDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "SCNAvoidOccluderConstraintDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_AvoidOccluderConstraintShouldAvoidOccluderForNode { internal static nint Value; }
         public bool CanInvoke_AvoidOccluderConstraintShouldAvoidOccluderForNode() =>

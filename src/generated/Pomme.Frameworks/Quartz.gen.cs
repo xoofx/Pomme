@@ -10,7 +10,8 @@ public static unsafe partial class Quartz
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(QCPlugInContextProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "QCPlugInContext"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "QCPlugInContext"u8);
         private static class Cache_CompositionURL { internal static nint Value; }
         public Foundation.NSURL CompositionURL() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSURL>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CompositionURL.Value, Native.Library, "compositionURL"u8));
@@ -37,7 +38,8 @@ public static unsafe partial class Quartz
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(QCPlugInInputImageSourceProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "QCPlugInInputImageSource"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "QCPlugInInputImageSource"u8);
         private static class Cache_ImageBounds { internal static nint Value; }
         public CoreFoundation.CGRect ImageBounds() =>
             ((delegate* unmanaged<nint, nint, CoreFoundation.CGRect>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ImageBounds.Value, Native.Library, "imageBounds"u8));
@@ -109,7 +111,8 @@ public static unsafe partial class Quartz
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(QCPlugInOutputImageProviderProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "QCPlugInOutputImageProvider"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "QCPlugInOutputImageProvider"u8);
         private static class Cache_ImageBounds { internal static nint Value; }
         public CoreFoundation.CGRect ImageBounds() =>
             ((delegate* unmanaged<nint, nint, CoreFoundation.CGRect>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ImageBounds.Value, Native.Library, "imageBounds"u8));
@@ -291,7 +294,8 @@ public static unsafe partial class Quartz
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(QCCompositionRendererProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "QCCompositionRenderer"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "QCCompositionRenderer"u8);
         private static class Cache_Attributes { internal static nint Value; }
         public Foundation.NSDictionary Attributes() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSDictionary>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Attributes.Value, Native.Library, "attributes"u8));
@@ -1000,7 +1004,8 @@ public static unsafe partial class Quartz
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(IKFilterCustomUIProviderProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "IKFilterCustomUIProvider"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "IKFilterCustomUIProvider"u8);
         private static class Cache_ProvideViewForUIConfigurationExcludedKeys { internal static nint Value; }
         public Quartz.IKFilterUIView ProvideViewForUIConfigurationExcludedKeys(Foundation.NSDictionary arg_inUIConfiguration, Foundation.NSArray arg_inKeys) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSDictionary, Foundation.NSArray, Quartz.IKFilterUIView>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ProvideViewForUIConfigurationExcludedKeys.Value, Native.Library, "provideViewForUIConfiguration:excludedKeys:"u8), arg_inUIConfiguration, arg_inKeys);
@@ -1052,7 +1057,8 @@ public static unsafe partial class Quartz
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(IKSlideshowDataSourceProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "IKSlideshowDataSource"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "IKSlideshowDataSource"u8);
         private static class Cache_NumberOfSlideshowItems { internal static nint Value; }
         public nuint NumberOfSlideshowItems() =>
             ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_NumberOfSlideshowItems.Value, Native.Library, "numberOfSlideshowItems"u8));
@@ -1326,7 +1332,8 @@ public static unsafe partial class Quartz
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(IKImageEditPanelDataSourceProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "IKImageEditPanelDataSource"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "IKImageEditPanelDataSource"u8);
         private static class Cache_SetImageImageProperties { internal static nint Value; }
         public void SetImageImageProperties(void* arg_image, Foundation.NSDictionary arg_metaData) =>
             ((delegate* unmanaged<nint, nint, void*, Foundation.NSDictionary, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetImageImageProperties.Value, Native.Library, "setImage:imageProperties:"u8), arg_image, arg_metaData);
@@ -1386,7 +1393,8 @@ public static unsafe partial class Quartz
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(IKDeviceBrowserViewDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "IKDeviceBrowserViewDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "IKDeviceBrowserViewDelegate"u8);
         private static class Cache_DeviceBrowserViewSelectionDidChange { internal static nint Value; }
         public void DeviceBrowserViewSelectionDidChange(Quartz.IKDeviceBrowserView arg_deviceBrowserView, ImageCaptureCore.ICDevice arg_device) =>
             ((delegate* unmanaged<nint, nint, Quartz.IKDeviceBrowserView, ImageCaptureCore.ICDevice, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DeviceBrowserViewSelectionDidChange.Value, Native.Library, "deviceBrowserView:selectionDidChange:"u8), arg_deviceBrowserView, arg_device);
@@ -1447,7 +1455,8 @@ public static unsafe partial class Quartz
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(IKCameraDeviceViewDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "IKCameraDeviceViewDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "IKCameraDeviceViewDelegate"u8);
         private static class Cache_CameraDeviceViewSelectionDidChange { internal static nint Value; }
         public bool CanInvoke_CameraDeviceViewSelectionDidChange() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_CameraDeviceViewSelectionDidChange.Value, Native.Library, "cameraDeviceViewSelectionDidChange:"u8)));
@@ -1605,7 +1614,8 @@ public static unsafe partial class Quartz
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(IKScannerDeviceViewDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "IKScannerDeviceViewDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "IKScannerDeviceViewDelegate"u8);
         private static class Cache_ScannerDeviceViewDidScanToURLFileDataError { internal static nint Value; }
         public bool CanInvoke_ScannerDeviceViewDidScanToURLFileDataError() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ScannerDeviceViewDidScanToURLFileDataError.Value, Native.Library, "scannerDeviceView:didScanToURL:fileData:error:"u8)));

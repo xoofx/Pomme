@@ -10,7 +10,8 @@ public static unsafe partial class UserNotifications
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(UNNotificationContentProvidingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "UNNotificationContentProviding"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "UNNotificationContentProviding"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
     }
     public readonly partial struct UNNotificationContent(nint handle) : ObjCRuntime.IObjCObject
@@ -590,7 +591,8 @@ public static unsafe partial class UserNotifications
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(UNUserNotificationCenterDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "UNUserNotificationCenterDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "UNUserNotificationCenterDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_UserNotificationCenterWillPresentNotificationWithCompletionHandler { internal static nint Value; }
         public bool CanInvoke_UserNotificationCenterWillPresentNotificationWithCompletionHandler() =>

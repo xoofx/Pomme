@@ -36,7 +36,8 @@ public static unsafe partial class SystemExtensions
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(OSSystemExtensionRequestDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "OSSystemExtensionRequestDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "OSSystemExtensionRequestDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_RequestActionForReplacingExtensionWithExtension { internal static nint Value; }
         public SystemExtensions.OSSystemExtensionReplacementAction RequestActionForReplacingExtensionWithExtension(SystemExtensions.OSSystemExtensionRequest arg_request, SystemExtensions.OSSystemExtensionProperties arg_existing, SystemExtensions.OSSystemExtensionProperties arg_ext) =>
@@ -120,7 +121,8 @@ public static unsafe partial class SystemExtensions
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(OSSystemExtensionsWorkspaceObserverProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "OSSystemExtensionsWorkspaceObserver"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "OSSystemExtensionsWorkspaceObserver"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_SystemExtensionWillBecomeEnabled { internal static nint Value; }
         public bool CanInvoke_SystemExtensionWillBecomeEnabled() =>

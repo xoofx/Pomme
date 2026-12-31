@@ -66,7 +66,8 @@ public static unsafe partial class PhotosUI
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(PHLivePhotoViewDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "PHLivePhotoViewDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "PHLivePhotoViewDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_LivePhotoViewCanBeginPlaybackWithStyle { internal static nint Value; }
         public bool CanInvoke_LivePhotoViewCanBeginPlaybackWithStyle() =>
@@ -243,7 +244,8 @@ public static unsafe partial class PhotosUI
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(PHPickerViewControllerDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "PHPickerViewControllerDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "PHPickerViewControllerDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_PickerDidFinishPicking { internal static nint Value; }
         public void PickerDidFinishPicking(PhotosUI.PHPickerViewController arg_picker, Foundation.NSArray arg_results) =>
@@ -291,7 +293,8 @@ public static unsafe partial class PhotosUI
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(PHContentEditingControllerProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "PHContentEditingController"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "PHContentEditingController"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_CanHandleAdjustmentData { internal static nint Value; }
         public bool CanHandleAdjustmentData(Photos.PHAdjustmentData arg_adjustmentData) =>
@@ -465,7 +468,8 @@ public static unsafe partial class PhotosUI
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(PHProjectTypeDescriptionDataSourceProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "PHProjectTypeDescriptionDataSource"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "PHProjectTypeDescriptionDataSource"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_SubtypesForProjectType { internal static nint Value; }
         public Foundation.NSArray SubtypesForProjectType(Foundation.NSString arg_projectType) =>
@@ -486,7 +490,8 @@ public static unsafe partial class PhotosUI
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(PHProjectTypeDescriptionInvalidatorProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "PHProjectTypeDescriptionInvalidator"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "PHProjectTypeDescriptionInvalidator"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_InvalidateTypeDescriptionForProjectType { internal static nint Value; }
         public void InvalidateTypeDescriptionForProjectType(Foundation.NSString arg_projectType) =>
@@ -499,7 +504,8 @@ public static unsafe partial class PhotosUI
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(PHProjectExtensionControllerProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "PHProjectExtensionController"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "PHProjectExtensionController"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_TypeDescriptionDataSourceForCategoryInvalidator { internal static nint Value; }
         public bool CanInvoke_TypeDescriptionDataSourceForCategoryInvalidator() =>

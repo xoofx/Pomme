@@ -108,7 +108,8 @@ public static unsafe partial class GLKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(GLKNamedEffectProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "GLKNamedEffect"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "GLKNamedEffect"u8);
         private static class Cache_PrepareToDraw { internal static nint Value; }
         public void PrepareToDraw() =>
             ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PrepareToDraw.Value, Native.Library, "prepareToDraw"u8));

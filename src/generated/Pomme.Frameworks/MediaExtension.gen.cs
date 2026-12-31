@@ -22,7 +22,8 @@ public static unsafe partial class MediaExtension
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MEFormatReaderExtensionProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MEFormatReaderExtension"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MEFormatReaderExtension"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_Init { internal static nint Value; }
         public MEFormatReaderExtensionProtocol Init() =>
@@ -35,7 +36,8 @@ public static unsafe partial class MediaExtension
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MEFormatReaderProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MEFormatReader"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MEFormatReader"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_LoadFileInfoWithCompletionHandler { internal static nint Value; }
         public void LoadFileInfoWithCompletionHandler(nint arg_completionHandler) =>
@@ -118,7 +120,8 @@ public static unsafe partial class MediaExtension
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(METrackReaderProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "METrackReader"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "METrackReader"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_LoadTrackInfoWithCompletionHandler { internal static nint Value; }
         public void LoadTrackInfoWithCompletionHandler(nint arg_completionHandler) =>
@@ -226,7 +229,8 @@ public static unsafe partial class MediaExtension
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MESampleCursorProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MESampleCursor"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MESampleCursor"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_StepInDecodeOrderByCountCompletionHandler { internal static nint Value; }
@@ -450,7 +454,8 @@ public static unsafe partial class MediaExtension
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MEVideoDecoderExtensionProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MEVideoDecoderExtension"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MEVideoDecoderExtension"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_Init { internal static nint Value; }
         public MEVideoDecoderExtensionProtocol Init() =>
@@ -463,7 +468,8 @@ public static unsafe partial class MediaExtension
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MEVideoDecoderProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MEVideoDecoder"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MEVideoDecoder"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_DecodeFrameFromSampleBufferOptionsCompletionHandler { internal static nint Value; }
         public void DecodeFrameFromSampleBufferOptionsCompletionHandler(void* arg_sampleBuffer, MediaExtension.MEDecodeFrameOptions arg_options, nint arg_completionHandler) =>
@@ -566,7 +572,8 @@ public static unsafe partial class MediaExtension
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MERAWProcessorExtensionProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MERAWProcessorExtension"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MERAWProcessorExtension"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_Init { internal static nint Value; }
         public MERAWProcessorExtensionProtocol Init() =>
@@ -579,7 +586,8 @@ public static unsafe partial class MediaExtension
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MERAWProcessorProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MERAWProcessor"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MERAWProcessor"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_ProcessFrameFromImageBufferCompletionHandler { internal static nint Value; }
         public void ProcessFrameFromImageBufferCompletionHandler(void* arg_inputFrame, nint arg_completionHandler) =>

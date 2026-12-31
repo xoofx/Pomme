@@ -810,7 +810,8 @@ public static unsafe partial class CoreText
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(CTAdaptiveImageProvidingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "CTAdaptiveImageProviding"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "CTAdaptiveImageProviding"u8);
         private static class Cache_ImageForProposedSizeScaleFactorImageOffsetImageSize { internal static nint Value; }
         public void* ImageForProposedSizeScaleFactorImageOffsetImageSize(CoreFoundation.CGSize arg_proposedSize, double arg_scaleFactor, CoreFoundation.CGPoint* arg_outImageOffset, CoreFoundation.CGSize* arg_outImageSize) =>
             ((delegate* unmanaged<nint, nint, CoreFoundation.CGSize, double, CoreFoundation.CGPoint*, CoreFoundation.CGSize*, void*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ImageForProposedSizeScaleFactorImageOffsetImageSize.Value, Native.Library, "imageForProposedSize:scaleFactor:imageOffset:imageSize:"u8), arg_proposedSize, arg_scaleFactor, arg_outImageOffset, arg_outImageSize);

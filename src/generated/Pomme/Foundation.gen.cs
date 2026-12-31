@@ -497,7 +497,8 @@ public static unsafe partial class Foundation
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSCopyingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSCopying"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSCopying"u8);
         private static class Cache_CopyWithZone { internal static nint Value; }
         public ObjCRuntime.ObjCObject CopyWithZone(void* arg_zone) =>
             ((delegate* unmanaged<nint, nint, void*, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CopyWithZone.Value, Native.Library, "copyWithZone:"u8), arg_zone);
@@ -506,7 +507,8 @@ public static unsafe partial class Foundation
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSMutableCopyingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSMutableCopying"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSMutableCopying"u8);
         private static class Cache_MutableCopyWithZone { internal static nint Value; }
         public ObjCRuntime.ObjCObject MutableCopyWithZone(void* arg_zone) =>
             ((delegate* unmanaged<nint, nint, void*, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MutableCopyWithZone.Value, Native.Library, "mutableCopyWithZone:"u8), arg_zone);
@@ -515,7 +517,8 @@ public static unsafe partial class Foundation
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSSecureCodingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSSecureCoding"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSSecureCoding"u8);
         public Foundation.NSCodingProtocol AsNSCodingProtocol => new(Handle);
         private static class Cache_SupportsSecureCoding { internal static nint Value; }
         public static bool SupportsSecureCoding(ObjCRuntime.ObjCClass receiver) =>
@@ -974,7 +977,8 @@ public static unsafe partial class Foundation
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSCodingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSCoding"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSCoding"u8);
         private static class Cache_EncodeWithCoder { internal static nint Value; }
         public void EncodeWithCoder(Foundation.NSCoder arg_coder) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSCoder, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EncodeWithCoder.Value, Native.Library, "encodeWithCoder:"u8), arg_coder);
@@ -986,7 +990,8 @@ public static unsafe partial class Foundation
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSDiscardableContentProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSDiscardableContent"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSDiscardableContent"u8);
         private static class Cache_BeginContentAccess { internal static nint Value; }
         public bool BeginContentAccess() =>
             ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BeginContentAccess.Value, Native.Library, "beginContentAccess"u8));
@@ -1014,7 +1019,8 @@ public static unsafe partial class Foundation
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSFastEnumerationProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSFastEnumeration"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSFastEnumeration"u8);
         private static class Cache_CountByEnumeratingWithStateObjectsCount { internal static nint Value; }
         public nuint CountByEnumeratingWithStateObjectsCount(Foundation.NSFastEnumerationState* arg_state, ObjCRuntime.ObjCObject* arg_buffer, nuint arg_len) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSFastEnumerationState*, ObjCRuntime.ObjCObject*, nuint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CountByEnumeratingWithStateObjectsCount.Value, Native.Library, "countByEnumeratingWithState:objects:count:"u8), arg_state, arg_buffer, arg_len);
@@ -2363,7 +2369,8 @@ public static unsafe partial class Foundation
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSItemProviderWritingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSItemProviderWriting"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSItemProviderWriting"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_ItemProviderVisibilityForRepresentationWithTypeIdentifier { internal static nint Value; }
         public static bool CanInvoke_ItemProviderVisibilityForRepresentationWithTypeIdentifier(ObjCRuntime.ObjCClass receiver) =>
@@ -2567,7 +2574,8 @@ public static unsafe partial class Foundation
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSItemProviderReadingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSItemProviderReading"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSItemProviderReading"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_ObjectWithItemProviderDataTypeIdentifierError { internal static nint Value; }
         public static NSItemProviderReadingProtocol ObjectWithItemProviderDataTypeIdentifierError(ObjCRuntime.ObjCClass receiver, Foundation.NSData arg_data, Foundation.NSString arg_typeIdentifier, Foundation.NSError* arg_outError) =>
@@ -3243,7 +3251,8 @@ public static unsafe partial class Foundation
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSProgressReportingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSProgressReporting"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSProgressReporting"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_Progress { internal static nint Value; }
         public Foundation.NSProgress Progress() =>
@@ -5657,7 +5666,8 @@ public static unsafe partial class Foundation
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSDecimalNumberBehaviorsProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSDecimalNumberBehaviors"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSDecimalNumberBehaviors"u8);
         private static class Cache_RoundingMode { internal static nint Value; }
         public Foundation.NSRoundingMode RoundingMode() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSRoundingMode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RoundingMode.Value, Native.Library, "roundingMode"u8));
@@ -7199,7 +7209,8 @@ public static unsafe partial class Foundation
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSPortDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSPortDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSPortDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_HandlePortMessage { internal static nint Value; }
         public bool CanInvoke_HandlePortMessage() =>
@@ -7430,7 +7441,8 @@ public static unsafe partial class Foundation
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSConnectionDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSConnectionDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSConnectionDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_MakeNewConnectionSender { internal static nint Value; }
         public bool CanInvoke_MakeNewConnectionSender() =>
@@ -7628,7 +7640,8 @@ public static unsafe partial class Foundation
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSURLHandleClientProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSURLHandleClient"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSURLHandleClient"u8);
         private static class Cache_URLHandleResourceDataDidBecomeAvailable { internal static nint Value; }
         public void URLHandleResourceDataDidBecomeAvailable(Foundation.NSURLHandle arg_sender, Foundation.NSData arg_newBytes) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSURLHandle, Foundation.NSData, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_URLHandleResourceDataDidBecomeAvailable.Value, Native.Library, "URLHandle:resourceDataDidBecomeAvailable:"u8), arg_sender, arg_newBytes);
@@ -8162,7 +8175,8 @@ public static unsafe partial class Foundation
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSFileManagerDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSFileManagerDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSFileManagerDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_FileManagerShouldCopyItemAtPathToPath { internal static nint Value; }
         public bool CanInvoke_FileManagerShouldCopyItemAtPathToPath() =>
@@ -8462,7 +8476,8 @@ public static unsafe partial class Foundation
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSXPCProxyCreatingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSXPCProxyCreating"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSXPCProxyCreating"u8);
         private static class Cache_RemoteObjectProxy { internal static nint Value; }
         public ObjCRuntime.ObjCObject RemoteObjectProxy() =>
             ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RemoteObjectProxy.Value, Native.Library, "remoteObjectProxy"u8));
@@ -9057,7 +9072,8 @@ public static unsafe partial class Foundation
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSURLSessionTaskDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSURLSessionTaskDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSURLSessionTaskDelegate"u8);
         public Foundation.NSURLSessionDelegateProtocol AsNSURLSessionDelegateProtocol => new(Handle);
         private static class Cache_URLSessionDidCreateTask { internal static nint Value; }
         public bool CanInvoke_URLSessionDidCreateTask() =>
@@ -9373,7 +9389,8 @@ public static unsafe partial class Foundation
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSStreamDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSStreamDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSStreamDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_StreamHandleEvent { internal static nint Value; }
         public bool CanInvoke_StreamHandleEvent() =>
@@ -9891,7 +9908,8 @@ public static unsafe partial class Foundation
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSKeyedArchiverDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSKeyedArchiverDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSKeyedArchiverDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_ArchiverWillEncodeObject { internal static nint Value; }
         public bool CanInvoke_ArchiverWillEncodeObject() =>
@@ -10027,7 +10045,8 @@ public static unsafe partial class Foundation
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSKeyedUnarchiverDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSKeyedUnarchiverDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSKeyedUnarchiverDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_UnarchiverCannotDecodeObjectOfClassNameOriginalClasses { internal static nint Value; }
         public bool CanInvoke_UnarchiverCannotDecodeObjectOfClassNameOriginalClasses() =>
@@ -10059,7 +10078,8 @@ public static unsafe partial class Foundation
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSLockingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSLocking"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSLocking"u8);
         private static class Cache_Lock { internal static nint Value; }
         public void Lock() =>
             ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Lock.Value, Native.Library, "lock"u8));
@@ -10634,7 +10654,8 @@ public static unsafe partial class Foundation
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSMachPortDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSMachPortDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSMachPortDelegate"u8);
         public Foundation.NSPortDelegateProtocol AsNSPortDelegateProtocol => new(Handle);
         private static class Cache_HandleMachMessage { internal static nint Value; }
         public bool CanInvoke_HandleMachMessage() =>
@@ -11138,7 +11159,8 @@ public static unsafe partial class Foundation
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSURLAuthenticationChallengeSenderProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSURLAuthenticationChallengeSender"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSURLAuthenticationChallengeSender"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_UseCredentialForAuthenticationChallenge { internal static nint Value; }
         public void UseCredentialForAuthenticationChallenge(Foundation.NSURLCredential arg_credential, Foundation.NSURLAuthenticationChallenge arg_challenge) =>
@@ -11440,7 +11462,8 @@ public static unsafe partial class Foundation
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSURLConnectionDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSURLConnectionDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSURLConnectionDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_ConnectionDidFailWithError { internal static nint Value; }
         public bool CanInvoke_ConnectionDidFailWithError() =>
@@ -11477,7 +11500,8 @@ public static unsafe partial class Foundation
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSURLConnectionDataDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSURLConnectionDataDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSURLConnectionDataDelegate"u8);
         public Foundation.NSURLConnectionDelegateProtocol AsNSURLConnectionDelegateProtocol => new(Handle);
         private static class Cache_ConnectionWillSendRequestRedirectResponse { internal static nint Value; }
         public bool CanInvoke_ConnectionWillSendRequestRedirectResponse() =>
@@ -11519,7 +11543,8 @@ public static unsafe partial class Foundation
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSURLConnectionDownloadDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSURLConnectionDownloadDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSURLConnectionDownloadDelegate"u8);
         public Foundation.NSURLConnectionDelegateProtocol AsNSURLConnectionDelegateProtocol => new(Handle);
         private static class Cache_ConnectionDidWriteDataTotalBytesWrittenExpectedTotalBytes { internal static nint Value; }
         public bool CanInvoke_ConnectionDidWriteDataTotalBytesWrittenExpectedTotalBytes() =>
@@ -11586,7 +11611,8 @@ public static unsafe partial class Foundation
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSURLProtocolClientProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSURLProtocolClient"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSURLProtocolClient"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_URLProtocolWasRedirectedToRequestRedirectResponse { internal static nint Value; }
         public void URLProtocolWasRedirectedToRequestRedirectResponse(Foundation.NSURLProtocol arg_protocol, Foundation.NSURLRequest arg_request, Foundation.NSURLResponse arg_redirectResponse) =>
@@ -12069,7 +12095,8 @@ public static unsafe partial class Foundation
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSXMLParserDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSXMLParserDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSXMLParserDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_ParserDidStartDocument { internal static nint Value; }
         public bool CanInvoke_ParserDidStartDocument() =>
@@ -12217,7 +12244,8 @@ public static unsafe partial class Foundation
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSXPCListenerDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSXPCListenerDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSXPCListenerDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_ListenerShouldAcceptNewConnection { internal static nint Value; }
         public bool CanInvoke_ListenerShouldAcceptNewConnection() =>
@@ -12382,7 +12410,8 @@ public static unsafe partial class Foundation
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSCacheDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSCacheDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSCacheDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_CacheWillEvictObject { internal static nint Value; }
         public bool CanInvoke_CacheWillEvictObject() =>
@@ -12437,7 +12466,8 @@ public static unsafe partial class Foundation
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSPredicateValidatingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSPredicateValidating"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSPredicateValidating"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_VisitPredicateError { internal static nint Value; }
         public bool CanInvoke_VisitPredicateError() =>
@@ -12792,7 +12822,8 @@ public static unsafe partial class Foundation
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSExtensionRequestHandlingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSExtensionRequestHandling"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSExtensionRequestHandling"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_BeginRequestWithExtensionContext { internal static nint Value; }
         public void BeginRequestWithExtensionContext(Foundation.NSExtensionContext arg_context) =>
@@ -12875,7 +12906,8 @@ public static unsafe partial class Foundation
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSFilePresenterProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSFilePresenter"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSFilePresenter"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_RelinquishPresentedItemToReader { internal static nint Value; }
         public bool CanInvoke_RelinquishPresentedItemToReader() =>
@@ -13286,7 +13318,8 @@ public static unsafe partial class Foundation
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSMetadataQueryDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSMetadataQueryDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSMetadataQueryDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_MetadataQueryReplacementObjectForResultObject { internal static nint Value; }
         public bool CanInvoke_MetadataQueryReplacementObjectForResultObject() =>
@@ -13452,7 +13485,8 @@ public static unsafe partial class Foundation
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSNetServiceDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSNetServiceDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSNetServiceDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_NetServiceWillPublish { internal static nint Value; }
         public bool CanInvoke_NetServiceWillPublish() =>
@@ -13545,7 +13579,8 @@ public static unsafe partial class Foundation
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSNetServiceBrowserDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSNetServiceBrowserDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSNetServiceBrowserDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_NetServiceBrowserWillSearch { internal static nint Value; }
         public bool CanInvoke_NetServiceBrowserWillSearch() =>
@@ -14112,7 +14147,8 @@ public static unsafe partial class Foundation
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSURLSessionDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSURLSessionDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSURLSessionDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_URLSessionDidBecomeInvalidWithError { internal static nint Value; }
         public bool CanInvoke_URLSessionDidBecomeInvalidWithError() =>
@@ -14397,7 +14433,8 @@ public static unsafe partial class Foundation
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSURLSessionDataDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSURLSessionDataDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSURLSessionDataDelegate"u8);
         public Foundation.NSURLSessionTaskDelegateProtocol AsNSURLSessionTaskDelegateProtocol => new(Handle);
         private static class Cache_URLSessionDataTaskDidReceiveResponseCompletionHandler { internal static nint Value; }
         public bool CanInvoke_URLSessionDataTaskDidReceiveResponseCompletionHandler() =>
@@ -14429,7 +14466,8 @@ public static unsafe partial class Foundation
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSURLSessionDownloadDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSURLSessionDownloadDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSURLSessionDownloadDelegate"u8);
         public Foundation.NSURLSessionTaskDelegateProtocol AsNSURLSessionTaskDelegateProtocol => new(Handle);
         private static class Cache_URLSessionDownloadTaskDidFinishDownloadingToURL { internal static nint Value; }
         public void URLSessionDownloadTaskDidFinishDownloadingToURL(Foundation.NSURLSession arg_session, Foundation.NSURLSessionDownloadTask arg_downloadTask, Foundation.NSURL arg_location) =>
@@ -14449,7 +14487,8 @@ public static unsafe partial class Foundation
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSURLSessionStreamDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSURLSessionStreamDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSURLSessionStreamDelegate"u8);
         public Foundation.NSURLSessionTaskDelegateProtocol AsNSURLSessionTaskDelegateProtocol => new(Handle);
         private static class Cache_URLSessionReadClosedForStreamTask { internal static nint Value; }
         public bool CanInvoke_URLSessionReadClosedForStreamTask() =>
@@ -14476,7 +14515,8 @@ public static unsafe partial class Foundation
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSURLSessionWebSocketDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSURLSessionWebSocketDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSURLSessionWebSocketDelegate"u8);
         public Foundation.NSURLSessionTaskDelegateProtocol AsNSURLSessionTaskDelegateProtocol => new(Handle);
         private static class Cache_URLSessionWebSocketTaskDidOpenWithProtocol { internal static nint Value; }
         public bool CanInvoke_URLSessionWebSocketTaskDidOpenWithProtocol() =>
@@ -14621,7 +14661,8 @@ public static unsafe partial class Foundation
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSUserActivityDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSUserActivityDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSUserActivityDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_UserActivityWillSave { internal static nint Value; }
         public bool CanInvoke_UserActivityWillSave() =>
@@ -15974,7 +16015,8 @@ public static unsafe partial class Foundation
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSURLDownloadDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSURLDownloadDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSURLDownloadDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_DownloadDidBegin { internal static nint Value; }
         public bool CanInvoke_DownloadDidBegin() =>
@@ -16977,7 +17019,8 @@ public static unsafe partial class Foundation
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSSpellServerDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSSpellServerDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSSpellServerDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_SpellServerFindMisspelledWordInStringLanguageWordCountCountOnly { internal static nint Value; }
         public bool CanInvoke_SpellServerFindMisspelledWordInStringLanguageWordCountCountOnly() =>
@@ -17209,7 +17252,8 @@ public static unsafe partial class Foundation
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSUserNotificationCenterDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSUserNotificationCenterDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSUserNotificationCenterDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_UserNotificationCenterDidDeliverNotification { internal static nint Value; }
         public bool CanInvoke_UserNotificationCenterDidDeliverNotification() =>
@@ -18889,8 +18933,8 @@ public static unsafe partial class Foundation
         public ObjCRuntime.ObjCObject ReplacementObjectForPortCoder(Foundation.NSPortCoder arg_coder) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSPortCoder, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ReplacementObjectForPortCoder.Value, Native.Library, "replacementObjectForPortCoder:"u8), arg_coder);
         private static class Cache_ClassForPortCoder { internal static nint Value; }
-        public ObjCRuntime.ObjCClass* ClassForPortCoder() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCClass*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ClassForPortCoder.Value, Native.Library, "classForPortCoder"u8));
+        public ObjCRuntime.ObjCClass ClassForPortCoder() =>
+            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCClass>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ClassForPortCoder.Value, Native.Library, "classForPortCoder"u8));
         private static class Cache_InverseForRelationshipKey { internal static nint Value; }
         public Foundation.NSString InverseForRelationshipKey(Foundation.NSString arg_relationshipKey) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InverseForRelationshipKey.Value, Native.Library, "inverseForRelationshipKey:"u8), arg_relationshipKey);

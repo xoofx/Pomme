@@ -543,7 +543,8 @@ public static unsafe partial class OpenDirectory
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(ODQueryDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "ODQueryDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "ODQueryDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_QueryFoundResultsError { internal static nint Value; }
         public void QueryFoundResultsError(OpenDirectory.ODQuery arg_inQuery, Foundation.NSArray arg_inResults, Foundation.NSError arg_inError) =>

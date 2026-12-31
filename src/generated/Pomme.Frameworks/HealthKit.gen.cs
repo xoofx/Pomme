@@ -2228,7 +2228,8 @@ public static unsafe partial class HealthKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(HKWorkoutSessionDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "HKWorkoutSessionDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "HKWorkoutSessionDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_WorkoutSessionDidChangeToStateFromStateDate { internal static nint Value; }
         public void WorkoutSessionDidChangeToStateFromStateDate(HealthKit.HKWorkoutSession arg_workoutSession, HealthKit.HKWorkoutSessionState arg_toState, HealthKit.HKWorkoutSessionState arg_fromState, Foundation.NSDate arg_date) =>
@@ -2386,7 +2387,8 @@ public static unsafe partial class HealthKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(HKLiveWorkoutBuilderDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "HKLiveWorkoutBuilderDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "HKLiveWorkoutBuilderDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_WorkoutBuilderDidCollectDataOfTypes { internal static nint Value; }
         public void WorkoutBuilderDidCollectDataOfTypes(HealthKit.HKLiveWorkoutBuilder arg_workoutBuilder, Foundation.NSSet arg_collectedTypes) =>

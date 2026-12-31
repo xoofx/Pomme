@@ -9,7 +9,13 @@ public static unsafe partial class ObjCRuntime
     [StructLayout(LayoutKind.Explicit, Size = 8, Pack = 8)]
     public partial struct objc_object
     {
-        [FieldOffset(0)] public ObjCRuntime.ObjCClass* isa;
+        [FieldOffset(0)] public ObjCRuntime.ObjCClass isa;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 16, Pack = 8)]
+    public partial struct objc_method_description
+    {
+        [FieldOffset(0)] public ObjCRuntime.ObjCSelector name;
+        [FieldOffset(8)] public sbyte* types;
     }
     [StructLayout(LayoutKind.Explicit, Size = 16, Pack = 8)]
     public partial struct objc_property_attribute_t
@@ -21,7 +27,8 @@ public static unsafe partial class ObjCRuntime
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSObjectProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSObject"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NSObject"u8);
         private static class Cache_IsEqual { internal static nint Value; }
         public bool IsEqual(ObjCRuntime.ObjCObject arg_object) =>
             ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsEqual.Value, Native.Library, "isEqual:"u8), arg_object);
@@ -396,8 +403,8 @@ public static unsafe partial class ObjCRuntime
     public static void method_getArgumentType(void* arg_m, uint arg_index, sbyte* arg_dst, nuint arg_dst_len) =>
         ((delegate* unmanaged<void*, uint, sbyte*, nuint, void>) ObjCRuntime.Export(ref Cache_method_getArgumentType.Value, Native.Library, "method_getArgumentType"))(arg_m, arg_index, arg_dst, arg_dst_len);
     private static class Cache_method_getDescription { internal static nint Value; }
-    public static void* method_getDescription(void* arg_m) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_method_getDescription.Value, Native.Library, "method_getDescription"))(arg_m);
+    public static ObjCRuntime.objc_method_description* method_getDescription(void* arg_m) =>
+        ((delegate* unmanaged<void*, ObjCRuntime.objc_method_description*>) ObjCRuntime.Export(ref Cache_method_getDescription.Value, Native.Library, "method_getDescription"))(arg_m);
     private static class Cache_method_setImplementation { internal static nint Value; }
     public static void* method_setImplementation(void* arg_m, void* arg_imp) =>
         ((delegate* unmanaged<void*, void*, void*>) ObjCRuntime.Export(ref Cache_method_setImplementation.Value, Native.Library, "method_setImplementation"))(arg_m, arg_imp);
@@ -440,9 +447,12 @@ public static unsafe partial class ObjCRuntime
     private static class Cache_protocol_getName { internal static nint Value; }
     public static sbyte* protocol_getName(ObjCRuntime.ObjCProtocol arg_proto) =>
         ((delegate* unmanaged<ObjCRuntime.ObjCProtocol, sbyte*>) ObjCRuntime.Export(ref Cache_protocol_getName.Value, Native.Library, "protocol_getName"))(arg_proto);
+    private static class Cache_protocol_getMethodDescription { internal static nint Value; }
+    public static ObjCRuntime.objc_method_description protocol_getMethodDescription(ObjCRuntime.ObjCProtocol arg_proto, ObjCRuntime.ObjCSelector arg_aSel, bool arg_isRequiredMethod, bool arg_isInstanceMethod) =>
+        ((delegate* unmanaged<ObjCRuntime.ObjCProtocol, ObjCRuntime.ObjCSelector, bool, bool, ObjCRuntime.objc_method_description>) ObjCRuntime.Export(ref Cache_protocol_getMethodDescription.Value, Native.Library, "protocol_getMethodDescription"))(arg_proto, arg_aSel, arg_isRequiredMethod, arg_isInstanceMethod);
     private static class Cache_protocol_copyMethodDescriptionList { internal static nint Value; }
-    public static void* protocol_copyMethodDescriptionList(ObjCRuntime.ObjCProtocol arg_proto, bool arg_isRequiredMethod, bool arg_isInstanceMethod, uint* arg_outCount) =>
-        ((delegate* unmanaged<ObjCRuntime.ObjCProtocol, bool, bool, uint*, void*>) ObjCRuntime.Export(ref Cache_protocol_copyMethodDescriptionList.Value, Native.Library, "protocol_copyMethodDescriptionList"))(arg_proto, arg_isRequiredMethod, arg_isInstanceMethod, arg_outCount);
+    public static ObjCRuntime.objc_method_description* protocol_copyMethodDescriptionList(ObjCRuntime.ObjCProtocol arg_proto, bool arg_isRequiredMethod, bool arg_isInstanceMethod, uint* arg_outCount) =>
+        ((delegate* unmanaged<ObjCRuntime.ObjCProtocol, bool, bool, uint*, ObjCRuntime.objc_method_description*>) ObjCRuntime.Export(ref Cache_protocol_copyMethodDescriptionList.Value, Native.Library, "protocol_copyMethodDescriptionList"))(arg_proto, arg_isRequiredMethod, arg_isInstanceMethod, arg_outCount);
     private static class Cache_protocol_getProperty { internal static nint Value; }
     public static void* protocol_getProperty(ObjCRuntime.ObjCProtocol arg_proto, sbyte* arg_name, bool arg_isRequiredProperty, bool arg_isInstanceProperty) =>
         ((delegate* unmanaged<ObjCRuntime.ObjCProtocol, sbyte*, bool, bool, void*>) ObjCRuntime.Export(ref Cache_protocol_getProperty.Value, Native.Library, "protocol_getProperty"))(arg_proto, arg_name, arg_isRequiredProperty, arg_isInstanceProperty);

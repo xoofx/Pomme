@@ -79,7 +79,8 @@ public static unsafe partial class Intents
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(INIntentHandlerProvidingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "INIntentHandlerProviding"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "INIntentHandlerProviding"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_HandlerForIntent { internal static nint Value; }
         public ObjCRuntime.ObjCObject HandlerForIntent(Intents.INIntent arg_intent) =>
@@ -145,7 +146,8 @@ public static unsafe partial class Intents
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(INAnswerCallIntentHandlingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "INAnswerCallIntentHandling"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "INAnswerCallIntentHandling"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_HandleAnswerCallCompletion { internal static nint Value; }
         public void HandleAnswerCallCompletion(Intents.INAnswerCallIntent arg_intent, nint arg_completion) =>
@@ -348,7 +350,8 @@ public static unsafe partial class Intents
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(INHangUpCallIntentHandlingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "INHangUpCallIntentHandling"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "INHangUpCallIntentHandling"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_HandleHangUpCallCompletion { internal static nint Value; }
         public void HandleHangUpCallCompletion(Intents.INHangUpCallIntent arg_intent, nint arg_completion) =>
@@ -453,7 +456,8 @@ public static unsafe partial class Intents
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(INSearchCallHistoryIntentHandlingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "INSearchCallHistoryIntentHandling"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "INSearchCallHistoryIntentHandling"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_HandleSearchCallHistoryCompletion { internal static nint Value; }
         public void HandleSearchCallHistoryCompletion(Intents.INSearchCallHistoryIntent arg_intent, nint arg_completion) =>
@@ -590,7 +594,8 @@ public static unsafe partial class Intents
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(INStartAudioCallIntentHandlingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "INStartAudioCallIntentHandling"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "INStartAudioCallIntentHandling"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_HandleStartAudioCallCompletion { internal static nint Value; }
         public void HandleStartAudioCallCompletion(Intents.INStartAudioCallIntent arg_intent, nint arg_completion) =>
@@ -690,7 +695,8 @@ public static unsafe partial class Intents
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(INStartCallIntentHandlingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "INStartCallIntentHandling"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "INStartCallIntentHandling"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_HandleStartCallCompletion { internal static nint Value; }
         public void HandleStartCallCompletion(Intents.INStartCallIntent arg_intent, nint arg_completion) =>
@@ -812,7 +818,8 @@ public static unsafe partial class Intents
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(INStartVideoCallIntentHandlingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "INStartVideoCallIntentHandling"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "INStartVideoCallIntentHandling"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_HandleStartVideoCallCompletion { internal static nint Value; }
         public void HandleStartVideoCallCompletion(Intents.INStartVideoCallIntent arg_intent, nint arg_completion) =>
@@ -880,7 +887,8 @@ public static unsafe partial class Intents
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(INSpeakableProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "INSpeakable"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "INSpeakable"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_SpokenPhrase { internal static nint Value; }
         public Foundation.NSString SpokenPhrase() =>
@@ -904,7 +912,8 @@ public static unsafe partial class Intents
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(INActivateCarSignalIntentHandlingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "INActivateCarSignalIntentHandling"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "INActivateCarSignalIntentHandling"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_HandleActivateCarSignalCompletion { internal static nint Value; }
         public void HandleActivateCarSignalCompletion(Intents.INActivateCarSignalIntent arg_intent, nint arg_completion) =>
@@ -1000,7 +1009,8 @@ public static unsafe partial class Intents
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(INGetCarLockStatusIntentHandlingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "INGetCarLockStatusIntentHandling"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "INGetCarLockStatusIntentHandling"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_HandleGetCarLockStatusCompletion { internal static nint Value; }
         public void HandleGetCarLockStatusCompletion(Intents.INGetCarLockStatusIntent arg_intent, nint arg_completion) =>
@@ -1054,7 +1064,8 @@ public static unsafe partial class Intents
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(INGetCarPowerLevelStatusIntentHandlingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "INGetCarPowerLevelStatusIntentHandling"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "INGetCarPowerLevelStatusIntentHandling"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_HandleGetCarPowerLevelStatusCompletion { internal static nint Value; }
         public void HandleGetCarPowerLevelStatusCompletion(Intents.INGetCarPowerLevelStatusIntent arg_intent, nint arg_completion) =>
@@ -1196,7 +1207,8 @@ public static unsafe partial class Intents
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(INGetCarPowerLevelStatusIntentResponseObserverProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "INGetCarPowerLevelStatusIntentResponseObserver"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "INGetCarPowerLevelStatusIntentResponseObserver"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_GetCarPowerLevelStatusResponseDidUpdate { internal static nint Value; }
         public void GetCarPowerLevelStatusResponseDidUpdate(Intents.INGetCarPowerLevelStatusIntentResponse arg_response) =>
@@ -1217,7 +1229,8 @@ public static unsafe partial class Intents
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(INListCarsIntentHandlingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "INListCarsIntentHandling"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "INListCarsIntentHandling"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_HandleListCarsCompletion { internal static nint Value; }
         public void HandleListCarsCompletion(Intents.INListCarsIntent arg_intent, nint arg_completion) =>
@@ -1337,7 +1350,8 @@ public static unsafe partial class Intents
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(INSaveProfileInCarIntentHandlingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "INSaveProfileInCarIntentHandling"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "INSaveProfileInCarIntentHandling"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_HandleSaveProfileInCarCompletion { internal static nint Value; }
         public void HandleSaveProfileInCarCompletion(Intents.INSaveProfileInCarIntent arg_intent, nint arg_completion) =>
@@ -1424,7 +1438,8 @@ public static unsafe partial class Intents
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(INSetAudioSourceInCarIntentHandlingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "INSetAudioSourceInCarIntentHandling"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "INSetAudioSourceInCarIntentHandling"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_HandleSetAudioSourceInCarCompletion { internal static nint Value; }
         public void HandleSetAudioSourceInCarCompletion(Intents.INSetAudioSourceInCarIntent arg_intent, nint arg_completion) =>
@@ -1508,7 +1523,8 @@ public static unsafe partial class Intents
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(INSetCarLockStatusIntentHandlingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "INSetCarLockStatusIntentHandling"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "INSetCarLockStatusIntentHandling"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_HandleSetCarLockStatusCompletion { internal static nint Value; }
         public void HandleSetCarLockStatusCompletion(Intents.INSetCarLockStatusIntent arg_intent, nint arg_completion) =>
@@ -1597,7 +1613,8 @@ public static unsafe partial class Intents
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(INSetClimateSettingsInCarIntentHandlingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "INSetClimateSettingsInCarIntentHandling"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "INSetClimateSettingsInCarIntentHandling"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_HandleSetClimateSettingsInCarCompletion { internal static nint Value; }
         public void HandleSetClimateSettingsInCarCompletion(Intents.INSetClimateSettingsInCarIntent arg_intent, nint arg_completion) =>
@@ -1782,7 +1799,8 @@ public static unsafe partial class Intents
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(INSetDefrosterSettingsInCarIntentHandlingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "INSetDefrosterSettingsInCarIntentHandling"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "INSetDefrosterSettingsInCarIntentHandling"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_HandleSetDefrosterSettingsInCarCompletion { internal static nint Value; }
         public void HandleSetDefrosterSettingsInCarCompletion(Intents.INSetDefrosterSettingsInCarIntent arg_intent, nint arg_completion) =>
@@ -1872,7 +1890,8 @@ public static unsafe partial class Intents
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(INSetProfileInCarIntentHandlingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "INSetProfileInCarIntentHandling"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "INSetProfileInCarIntentHandling"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_HandleSetProfileInCarCompletion { internal static nint Value; }
         public void HandleSetProfileInCarCompletion(Intents.INSetProfileInCarIntent arg_intent, nint arg_completion) =>
@@ -1956,7 +1975,8 @@ public static unsafe partial class Intents
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(INSetSeatSettingsInCarIntentHandlingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "INSetSeatSettingsInCarIntentHandling"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "INSetSeatSettingsInCarIntentHandling"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_HandleSetSeatSettingsInCarCompletion { internal static nint Value; }
         public void HandleSetSeatSettingsInCarCompletion(Intents.INSetSeatSettingsInCarIntent arg_intent, nint arg_completion) =>
@@ -2034,7 +2054,8 @@ public static unsafe partial class Intents
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(INCancelWorkoutIntentHandlingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "INCancelWorkoutIntentHandling"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "INCancelWorkoutIntentHandling"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_HandleCancelWorkoutCompletion { internal static nint Value; }
         public void HandleCancelWorkoutCompletion(Intents.INCancelWorkoutIntent arg_intent, nint arg_completion) =>
@@ -2082,7 +2103,8 @@ public static unsafe partial class Intents
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(INEndWorkoutIntentHandlingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "INEndWorkoutIntentHandling"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "INEndWorkoutIntentHandling"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_HandleEndWorkoutCompletion { internal static nint Value; }
         public void HandleEndWorkoutCompletion(Intents.INEndWorkoutIntent arg_intent, nint arg_completion) =>
@@ -2130,7 +2152,8 @@ public static unsafe partial class Intents
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(INPauseWorkoutIntentHandlingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "INPauseWorkoutIntentHandling"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "INPauseWorkoutIntentHandling"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_HandlePauseWorkoutCompletion { internal static nint Value; }
         public void HandlePauseWorkoutCompletion(Intents.INPauseWorkoutIntent arg_intent, nint arg_completion) =>
@@ -2178,7 +2201,8 @@ public static unsafe partial class Intents
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(INResumeWorkoutIntentHandlingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "INResumeWorkoutIntentHandling"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "INResumeWorkoutIntentHandling"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_HandleResumeWorkoutCompletion { internal static nint Value; }
         public void HandleResumeWorkoutCompletion(Intents.INResumeWorkoutIntent arg_intent, nint arg_completion) =>
@@ -2238,7 +2262,8 @@ public static unsafe partial class Intents
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(INStartWorkoutIntentHandlingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "INStartWorkoutIntentHandling"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "INStartWorkoutIntentHandling"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_HandleStartWorkoutCompletion { internal static nint Value; }
         public void HandleStartWorkoutCompletion(Intents.INStartWorkoutIntent arg_intent, nint arg_completion) =>
@@ -2350,7 +2375,8 @@ public static unsafe partial class Intents
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(INShareFocusStatusIntentHandlingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "INShareFocusStatusIntentHandling"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "INShareFocusStatusIntentHandling"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_HandleShareFocusStatusCompletion { internal static nint Value; }
         public void HandleShareFocusStatusCompletion(Intents.INShareFocusStatusIntent arg_intent, nint arg_completion) =>
@@ -2498,7 +2524,8 @@ public static unsafe partial class Intents
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(INAddMediaIntentHandlingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "INAddMediaIntentHandling"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "INAddMediaIntentHandling"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_HandleAddMediaCompletion { internal static nint Value; }
         public void HandleAddMediaCompletion(Intents.INAddMediaIntent arg_intent, nint arg_completion) =>
@@ -2643,7 +2670,8 @@ public static unsafe partial class Intents
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(INPlayMediaIntentHandlingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "INPlayMediaIntentHandling"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "INPlayMediaIntentHandling"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_HandlePlayMediaCompletion { internal static nint Value; }
         public void HandlePlayMediaCompletion(Intents.INPlayMediaIntent arg_intent, nint arg_completion) =>
@@ -2784,7 +2812,8 @@ public static unsafe partial class Intents
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(INSearchForMediaIntentHandlingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "INSearchForMediaIntentHandling"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "INSearchForMediaIntentHandling"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_HandleSearchForMediaCompletion { internal static nint Value; }
         public void HandleSearchForMediaCompletion(Intents.INSearchForMediaIntent arg_intent, nint arg_completion) =>
@@ -2861,7 +2890,8 @@ public static unsafe partial class Intents
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(INUpdateMediaAffinityIntentHandlingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "INUpdateMediaAffinityIntentHandling"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "INUpdateMediaAffinityIntentHandling"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_HandleUpdateMediaAffinityCompletion { internal static nint Value; }
         public void HandleUpdateMediaAffinityCompletion(Intents.INUpdateMediaAffinityIntent arg_intent, nint arg_completion) =>
@@ -2957,7 +2987,8 @@ public static unsafe partial class Intents
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(INSetRadioStationIntentHandlingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "INSetRadioStationIntentHandling"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "INSetRadioStationIntentHandling"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_HandleSetRadioStationCompletion { internal static nint Value; }
         public void HandleSetRadioStationCompletion(Intents.INSetRadioStationIntent arg_intent, nint arg_completion) =>
@@ -3042,7 +3073,8 @@ public static unsafe partial class Intents
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(INEditMessageIntentHandlingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "INEditMessageIntentHandling"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "INEditMessageIntentHandling"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_HandleEditMessageCompletion { internal static nint Value; }
         public void HandleEditMessageCompletion(Intents.INEditMessageIntent arg_intent, nint arg_completion) =>
@@ -3135,7 +3167,8 @@ public static unsafe partial class Intents
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(INSearchForMessagesIntentHandlingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "INSearchForMessagesIntentHandling"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "INSearchForMessagesIntentHandling"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_HandleSearchForMessagesCompletion { internal static nint Value; }
         public void HandleSearchForMessagesCompletion(Intents.INSearchForMessagesIntent arg_intent, nint arg_completion) =>
@@ -3438,7 +3471,8 @@ public static unsafe partial class Intents
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(INSendMessageIntentHandlingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "INSendMessageIntentHandling"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "INSendMessageIntentHandling"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_HandleSendMessageCompletion { internal static nint Value; }
         public void HandleSendMessageCompletion(Intents.INSendMessageIntent arg_intent, nint arg_completion) =>
@@ -3548,7 +3582,8 @@ public static unsafe partial class Intents
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(INSetMessageAttributeIntentHandlingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "INSetMessageAttributeIntentHandling"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "INSetMessageAttributeIntentHandling"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_HandleSetMessageAttributeCompletion { internal static nint Value; }
         public void HandleSetMessageAttributeCompletion(Intents.INSetMessageAttributeIntent arg_intent, nint arg_completion) =>
@@ -3610,7 +3645,8 @@ public static unsafe partial class Intents
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(INUnsendMessagesIntentHandlingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "INUnsendMessagesIntentHandling"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "INUnsendMessagesIntentHandling"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_HandleUnsendMessagesCompletion { internal static nint Value; }
         public void HandleUnsendMessagesCompletion(Intents.INUnsendMessagesIntent arg_intent, nint arg_completion) =>
@@ -3777,7 +3813,8 @@ public static unsafe partial class Intents
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(INAddTasksIntentHandlingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "INAddTasksIntentHandling"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "INAddTasksIntentHandling"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_HandleAddTasksCompletion { internal static nint Value; }
         public void HandleAddTasksCompletion(Intents.INAddTasksIntent arg_intent, nint arg_completion) =>
@@ -4004,7 +4041,8 @@ public static unsafe partial class Intents
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(INAppendToNoteIntentHandlingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "INAppendToNoteIntentHandling"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "INAppendToNoteIntentHandling"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_HandleAppendToNoteCompletion { internal static nint Value; }
         public void HandleAppendToNoteCompletion(Intents.INAppendToNoteIntent arg_intent, nint arg_completion) =>
@@ -4103,7 +4141,8 @@ public static unsafe partial class Intents
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(INCreateNoteIntentHandlingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "INCreateNoteIntentHandling"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "INCreateNoteIntentHandling"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_HandleCreateNoteCompletion { internal static nint Value; }
         public void HandleCreateNoteCompletion(Intents.INCreateNoteIntent arg_intent, nint arg_completion) =>
@@ -4173,7 +4212,8 @@ public static unsafe partial class Intents
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(INCreateTaskListIntentHandlingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "INCreateTaskListIntentHandling"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "INCreateTaskListIntentHandling"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_HandleCreateTaskListCompletion { internal static nint Value; }
         public void HandleCreateTaskListCompletion(Intents.INCreateTaskListIntent arg_intent, nint arg_completion) =>
@@ -4243,7 +4283,8 @@ public static unsafe partial class Intents
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(INDeleteTasksIntentHandlingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "INDeleteTasksIntentHandling"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "INDeleteTasksIntentHandling"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_HandleDeleteTasksCompletion { internal static nint Value; }
         public void HandleDeleteTasksCompletion(Intents.INDeleteTasksIntent arg_intent, nint arg_completion) =>
@@ -4383,7 +4424,8 @@ public static unsafe partial class Intents
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(INSearchForNotebookItemsIntentHandlingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "INSearchForNotebookItemsIntentHandling"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "INSearchForNotebookItemsIntentHandling"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_HandleSearchForNotebookItemsCompletion { internal static nint Value; }
         public void HandleSearchForNotebookItemsCompletion(Intents.INSearchForNotebookItemsIntent arg_intent, nint arg_completion) =>
@@ -4608,7 +4650,8 @@ public static unsafe partial class Intents
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(INSetTaskAttributeIntentHandlingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "INSetTaskAttributeIntentHandling"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "INSetTaskAttributeIntentHandling"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_HandleSetTaskAttributeCompletion { internal static nint Value; }
         public void HandleSetTaskAttributeCompletion(Intents.INSetTaskAttributeIntent arg_intent, nint arg_completion) =>
@@ -4712,7 +4755,8 @@ public static unsafe partial class Intents
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(INSnoozeTasksIntentHandlingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "INSnoozeTasksIntentHandling"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "INSnoozeTasksIntentHandling"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_HandleSnoozeTasksCompletion { internal static nint Value; }
         public void HandleSnoozeTasksCompletion(Intents.INSnoozeTasksIntent arg_intent, nint arg_completion) =>
@@ -4922,7 +4966,8 @@ public static unsafe partial class Intents
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(INPayBillIntentHandlingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "INPayBillIntentHandling"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "INPayBillIntentHandling"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_HandlePayBillCompletion { internal static nint Value; }
         public void HandlePayBillCompletion(Intents.INPayBillIntent arg_intent, nint arg_completion) =>
@@ -5162,7 +5207,8 @@ public static unsafe partial class Intents
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(INRequestPaymentIntentHandlingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "INRequestPaymentIntentHandling"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "INRequestPaymentIntentHandling"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_HandleRequestPaymentCompletion { internal static nint Value; }
         public void HandleRequestPaymentCompletion(Intents.INRequestPaymentIntent arg_intent, nint arg_completion) =>
@@ -5355,7 +5401,8 @@ public static unsafe partial class Intents
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(INSearchForAccountsIntentHandlingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "INSearchForAccountsIntentHandling"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "INSearchForAccountsIntentHandling"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_HandleSearchForAccountsCompletion { internal static nint Value; }
         public void HandleSearchForAccountsCompletion(Intents.INSearchForAccountsIntent arg_intent, nint arg_completion) =>
@@ -5464,7 +5511,8 @@ public static unsafe partial class Intents
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(INSearchForBillsIntentHandlingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "INSearchForBillsIntentHandling"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "INSearchForBillsIntentHandling"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_HandleSearchForBillsCompletion { internal static nint Value; }
         public void HandleSearchForBillsCompletion(Intents.INSearchForBillsIntent arg_intent, nint arg_completion) =>
@@ -5558,7 +5606,8 @@ public static unsafe partial class Intents
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(INSendPaymentIntentHandlingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "INSendPaymentIntentHandling"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "INSendPaymentIntentHandling"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_HandleSendPaymentCompletion { internal static nint Value; }
         public void HandleSendPaymentCompletion(Intents.INSendPaymentIntent arg_intent, nint arg_completion) =>
@@ -5672,7 +5721,8 @@ public static unsafe partial class Intents
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(INTransferMoneyIntentHandlingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "INTransferMoneyIntentHandling"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "INTransferMoneyIntentHandling"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_HandleTransferMoneyCompletion { internal static nint Value; }
         public void HandleTransferMoneyCompletion(Intents.INTransferMoneyIntent arg_intent, nint arg_completion) =>
@@ -5800,7 +5850,8 @@ public static unsafe partial class Intents
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(INSearchForPhotosIntentHandlingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "INSearchForPhotosIntentHandling"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "INSearchForPhotosIntentHandling"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_HandleSearchForPhotosCompletion { internal static nint Value; }
         public void HandleSearchForPhotosCompletion(Intents.INSearchForPhotosIntent arg_intent, nint arg_completion) =>
@@ -5893,7 +5944,8 @@ public static unsafe partial class Intents
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(INStartPhotoPlaybackIntentHandlingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "INStartPhotoPlaybackIntentHandling"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "INStartPhotoPlaybackIntentHandling"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_HandleStartPhotoPlaybackCompletion { internal static nint Value; }
         public void HandleStartPhotoPlaybackCompletion(Intents.INStartPhotoPlaybackIntent arg_intent, nint arg_completion) =>
@@ -5976,7 +6028,8 @@ public static unsafe partial class Intents
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(INGetRideStatusIntentHandlingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "INGetRideStatusIntentHandling"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "INGetRideStatusIntentHandling"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_HandleGetRideStatusCompletion { internal static nint Value; }
         public void HandleGetRideStatusCompletion(Intents.INGetRideStatusIntent arg_intent, nint arg_completion) =>
@@ -6409,7 +6462,8 @@ public static unsafe partial class Intents
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(INGetRideStatusIntentResponseObserverProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "INGetRideStatusIntentResponseObserver"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "INGetRideStatusIntentResponseObserver"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_GetRideStatusResponseDidUpdate { internal static nint Value; }
         public void GetRideStatusResponseDidUpdate(Intents.INGetRideStatusIntentResponse arg_response) =>
@@ -6436,7 +6490,8 @@ public static unsafe partial class Intents
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(INListRideOptionsIntentHandlingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "INListRideOptionsIntentHandling"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "INListRideOptionsIntentHandling"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_HandleListRideOptionsCompletion { internal static nint Value; }
         public void HandleListRideOptionsCompletion(Intents.INListRideOptionsIntent arg_intent, nint arg_completion) =>
@@ -6525,7 +6580,8 @@ public static unsafe partial class Intents
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(INRequestRideIntentHandlingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "INRequestRideIntentHandling"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "INRequestRideIntentHandling"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_HandleRequestRideCompletion { internal static nint Value; }
         public void HandleRequestRideCompletion(Intents.INRequestRideIntent arg_intent, nint arg_completion) =>
@@ -6599,7 +6655,8 @@ public static unsafe partial class Intents
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(INCancelRideIntentHandlingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "INCancelRideIntentHandling"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "INCancelRideIntentHandling"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_HandleCancelRideCompletion { internal static nint Value; }
         public void HandleCancelRideCompletion(Intents.INCancelRideIntent arg_intent, nint arg_completion) =>
@@ -6666,7 +6723,8 @@ public static unsafe partial class Intents
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(INSendRideFeedbackIntentHandlingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "INSendRideFeedbackIntentHandling"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "INSendRideFeedbackIntentHandling"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_HandleSendRideFeedbackCompletion { internal static nint Value; }
         public void HandleSendRideFeedbackCompletion(Intents.INSendRideFeedbackIntent arg_sendRideFeedbackintent, nint arg_completion) =>
@@ -6709,7 +6767,8 @@ public static unsafe partial class Intents
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(INGetVisualCodeIntentHandlingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "INGetVisualCodeIntentHandling"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "INGetVisualCodeIntentHandling"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_HandleGetVisualCodeCompletion { internal static nint Value; }
         public void HandleGetVisualCodeCompletion(Intents.INGetVisualCodeIntent arg_intent, nint arg_completion) =>
@@ -6763,7 +6822,8 @@ public static unsafe partial class Intents
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(INCallsDomainHandlingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "INCallsDomainHandling"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "INCallsDomainHandling"u8);
         public Intents.INStartAudioCallIntentHandlingProtocol AsINStartAudioCallIntentHandlingProtocol => new(Handle);
         public Intents.INStartVideoCallIntentHandlingProtocol AsINStartVideoCallIntentHandlingProtocol => new(Handle);
         public Intents.INSearchCallHistoryIntentHandlingProtocol AsINSearchCallHistoryIntentHandlingProtocol => new(Handle);
@@ -6772,7 +6832,8 @@ public static unsafe partial class Intents
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(INCarCommandsDomainHandlingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "INCarCommandsDomainHandling"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "INCarCommandsDomainHandling"u8);
         public Intents.INActivateCarSignalIntentHandlingProtocol AsINActivateCarSignalIntentHandlingProtocol => new(Handle);
         public Intents.INSetCarLockStatusIntentHandlingProtocol AsINSetCarLockStatusIntentHandlingProtocol => new(Handle);
         public Intents.INGetCarLockStatusIntentHandlingProtocol AsINGetCarLockStatusIntentHandlingProtocol => new(Handle);
@@ -6782,7 +6843,8 @@ public static unsafe partial class Intents
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(INCarPlayDomainHandlingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "INCarPlayDomainHandling"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "INCarPlayDomainHandling"u8);
         public Intents.INSetAudioSourceInCarIntentHandlingProtocol AsINSetAudioSourceInCarIntentHandlingProtocol => new(Handle);
         public Intents.INSetClimateSettingsInCarIntentHandlingProtocol AsINSetClimateSettingsInCarIntentHandlingProtocol => new(Handle);
         public Intents.INSetDefrosterSettingsInCarIntentHandlingProtocol AsINSetDefrosterSettingsInCarIntentHandlingProtocol => new(Handle);
@@ -6794,7 +6856,8 @@ public static unsafe partial class Intents
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(INWorkoutsDomainHandlingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "INWorkoutsDomainHandling"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "INWorkoutsDomainHandling"u8);
         public Intents.INStartWorkoutIntentHandlingProtocol AsINStartWorkoutIntentHandlingProtocol => new(Handle);
         public Intents.INPauseWorkoutIntentHandlingProtocol AsINPauseWorkoutIntentHandlingProtocol => new(Handle);
         public Intents.INEndWorkoutIntentHandlingProtocol AsINEndWorkoutIntentHandlingProtocol => new(Handle);
@@ -6805,14 +6868,16 @@ public static unsafe partial class Intents
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(INRadioDomainHandlingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "INRadioDomainHandling"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "INRadioDomainHandling"u8);
         public Intents.INSetRadioStationIntentHandlingProtocol AsINSetRadioStationIntentHandlingProtocol => new(Handle);
     }
     public readonly partial struct INMessagesDomainHandlingProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(INMessagesDomainHandlingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "INMessagesDomainHandling"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "INMessagesDomainHandling"u8);
         public Intents.INSendMessageIntentHandlingProtocol AsINSendMessageIntentHandlingProtocol => new(Handle);
         public Intents.INSearchForMessagesIntentHandlingProtocol AsINSearchForMessagesIntentHandlingProtocol => new(Handle);
         public Intents.INSetMessageAttributeIntentHandlingProtocol AsINSetMessageAttributeIntentHandlingProtocol => new(Handle);
@@ -6821,7 +6886,8 @@ public static unsafe partial class Intents
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(INPaymentsDomainHandlingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "INPaymentsDomainHandling"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "INPaymentsDomainHandling"u8);
         public Intents.INSendPaymentIntentHandlingProtocol AsINSendPaymentIntentHandlingProtocol => new(Handle);
         public Intents.INRequestPaymentIntentHandlingProtocol AsINRequestPaymentIntentHandlingProtocol => new(Handle);
         public Intents.INPayBillIntentHandlingProtocol AsINPayBillIntentHandlingProtocol => new(Handle);
@@ -6833,7 +6899,8 @@ public static unsafe partial class Intents
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(INPhotosDomainHandlingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "INPhotosDomainHandling"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "INPhotosDomainHandling"u8);
         public Intents.INSearchForPhotosIntentHandlingProtocol AsINSearchForPhotosIntentHandlingProtocol => new(Handle);
         public Intents.INStartPhotoPlaybackIntentHandlingProtocol AsINStartPhotoPlaybackIntentHandlingProtocol => new(Handle);
     }
@@ -6841,7 +6908,8 @@ public static unsafe partial class Intents
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(INRidesharingDomainHandlingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "INRidesharingDomainHandling"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "INRidesharingDomainHandling"u8);
         public Intents.INListRideOptionsIntentHandlingProtocol AsINListRideOptionsIntentHandlingProtocol => new(Handle);
         public Intents.INRequestRideIntentHandlingProtocol AsINRequestRideIntentHandlingProtocol => new(Handle);
         public Intents.INGetRideStatusIntentHandlingProtocol AsINGetRideStatusIntentHandlingProtocol => new(Handle);
@@ -6852,7 +6920,8 @@ public static unsafe partial class Intents
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(INNotebookDomainHandlingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "INNotebookDomainHandling"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "INNotebookDomainHandling"u8);
         public Intents.INCreateNoteIntentHandlingProtocol AsINCreateNoteIntentHandlingProtocol => new(Handle);
         public Intents.INAppendToNoteIntentHandlingProtocol AsINAppendToNoteIntentHandlingProtocol => new(Handle);
         public Intents.INAddTasksIntentHandlingProtocol AsINAddTasksIntentHandlingProtocol => new(Handle);
@@ -6864,7 +6933,8 @@ public static unsafe partial class Intents
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(INVisualCodeDomainHandlingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "INVisualCodeDomainHandling"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "INVisualCodeDomainHandling"u8);
         public Intents.INGetVisualCodeIntentHandlingProtocol AsINGetVisualCodeIntentHandlingProtocol => new(Handle);
     }
     public readonly partial struct INInteraction(nint handle) : ObjCRuntime.IObjCObject
@@ -8264,7 +8334,8 @@ public static unsafe partial class Intents
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(INBookRestaurantReservationIntentHandlingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "INBookRestaurantReservationIntentHandling"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "INBookRestaurantReservationIntentHandling"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_HandleBookRestaurantReservationCompletion { internal static nint Value; }
         public void HandleBookRestaurantReservationCompletion(Intents.INBookRestaurantReservationIntent arg_intent, nint arg_completion) =>
@@ -8372,7 +8443,8 @@ public static unsafe partial class Intents
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(INGetAvailableRestaurantReservationBookingsIntentHandlingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "INGetAvailableRestaurantReservationBookingsIntentHandling"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "INGetAvailableRestaurantReservationBookingsIntentHandling"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_HandleGetAvailableRestaurantReservationBookingsCompletion { internal static nint Value; }
         public void HandleGetAvailableRestaurantReservationBookingsCompletion(Intents.INGetAvailableRestaurantReservationBookingsIntent arg_intent, nint arg_completion) =>
@@ -8473,7 +8545,8 @@ public static unsafe partial class Intents
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(INGetUserCurrentRestaurantReservationBookingsIntentHandlingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "INGetUserCurrentRestaurantReservationBookingsIntentHandling"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "INGetUserCurrentRestaurantReservationBookingsIntentHandling"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_HandleGetUserCurrentRestaurantReservationBookingsCompletion { internal static nint Value; }
         public void HandleGetUserCurrentRestaurantReservationBookingsCompletion(Intents.INGetUserCurrentRestaurantReservationBookingsIntent arg_intent, nint arg_completion) =>
@@ -8530,7 +8603,8 @@ public static unsafe partial class Intents
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(INGetAvailableRestaurantReservationBookingDefaultsIntentHandlingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "INGetAvailableRestaurantReservationBookingDefaultsIntentHandling"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "INGetAvailableRestaurantReservationBookingDefaultsIntentHandling"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_HandleGetAvailableRestaurantReservationBookingDefaultsCompletion { internal static nint Value; }
         public void HandleGetAvailableRestaurantReservationBookingDefaultsCompletion(Intents.INGetAvailableRestaurantReservationBookingDefaultsIntent arg_intent, nint arg_completion) =>
@@ -8596,7 +8670,8 @@ public static unsafe partial class Intents
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(INGetRestaurantGuestIntentHandlingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "INGetRestaurantGuestIntentHandling"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "INGetRestaurantGuestIntentHandling"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_HandleGetRestaurantGuestCompletion { internal static nint Value; }
         public void HandleGetRestaurantGuestCompletion(Intents.INGetRestaurantGuestIntent arg_intent, nint arg_completion) =>

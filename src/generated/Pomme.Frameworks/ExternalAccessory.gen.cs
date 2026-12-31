@@ -74,7 +74,8 @@ public static unsafe partial class ExternalAccessory
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(EAAccessoryDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "EAAccessoryDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "EAAccessoryDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_AccessoryDidDisconnect { internal static nint Value; }
         public bool CanInvoke_AccessoryDidDisconnect() =>
@@ -126,7 +127,8 @@ public static unsafe partial class ExternalAccessory
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(EAWiFiUnconfiguredAccessoryBrowserDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "EAWiFiUnconfiguredAccessoryBrowserDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "EAWiFiUnconfiguredAccessoryBrowserDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
     }
     public readonly partial struct EAWiFiUnconfiguredAccessory(nint handle) : ObjCRuntime.IObjCObject

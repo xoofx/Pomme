@@ -273,7 +273,8 @@ public static unsafe partial class CoreWLAN
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(CWEventDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "CWEventDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "CWEventDelegate"u8);
         private static class Cache_ClientConnectionInterrupted { internal static nint Value; }
         public bool CanInvoke_ClientConnectionInterrupted() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ClientConnectionInterrupted.Value, Native.Library, "clientConnectionInterrupted"u8)));
@@ -363,11 +364,11 @@ public static unsafe partial class CoreWLAN
         public bool StopMonitoringAllEventsAndReturnError(Foundation.NSError* arg_error) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSError*, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StopMonitoringAllEventsAndReturnError.Value, Native.Library, "stopMonitoringAllEventsAndReturnError:"u8), arg_error);
         private static class Cache_Delegate { internal static nint Value; }
-        public ObjCRuntime.ObjCObject* Delegate() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8));
+        public ObjCRuntime.ObjCObject Delegate() =>
+            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Delegate.Value, Native.Library, "delegate"u8));
         private static class Cache_SetDelegate { internal static nint Value; }
-        public void SetDelegate(ObjCRuntime.ObjCObject* arg_delegate) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject*, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_delegate);
+        public void SetDelegate(ObjCRuntime.ObjCObject arg_delegate) =>
+            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDelegate.Value, Native.Library, "setDelegate:"u8), arg_delegate);
     }
     public readonly partial struct CWMutableConfiguration(nint handle) : ObjCRuntime.IObjCObject
     {

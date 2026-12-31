@@ -932,7 +932,8 @@ public static unsafe partial class Carbon
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(IMKTextInputProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "IMKTextInput"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "IMKTextInput"u8);
         private static class Cache_InsertTextReplacementRange { internal static nint Value; }
         public void InsertTextReplacementRange(ObjCRuntime.ObjCObject arg_string, Foundation.NSRange arg_replacementRange) =>
             ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, Foundation.NSRange, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InsertTextReplacementRange.Value, Native.Library, "insertText:replacementRange:"u8), arg_string, arg_replacementRange);
@@ -992,7 +993,8 @@ public static unsafe partial class Carbon
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(IMKUnicodeTextInputProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "IMKUnicodeTextInput"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "IMKUnicodeTextInput"u8);
         private static class Cache_InsertText { internal static nint Value; }
         public void InsertText(ObjCRuntime.ObjCObject arg_string) =>
             ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InsertText.Value, Native.Library, "insertText:"u8), arg_string);
@@ -7929,7 +7931,7 @@ public static unsafe partial class Carbon
     private static class Cache_kTISNotifyEnabledKeyboardInputSourcesChanged { internal static nint Value; }
     public static void* kTISNotifyEnabledKeyboardInputSourcesChanged => *(void**)ObjCRuntime.Export(ref Cache_kTISNotifyEnabledKeyboardInputSourcesChanged.Value, Native.Library, "kTISNotifyEnabledKeyboardInputSourcesChanged");
     private static class Cache_IMKTextOrientationName { internal static nint Value; }
-    public static Foundation.NSString* IMKTextOrientationName => *(Foundation.NSString**)ObjCRuntime.Export(ref Cache_IMKTextOrientationName.Value, Native.Library, "IMKTextOrientationName");
+    public static Foundation.NSString IMKTextOrientationName => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_IMKTextOrientationName.Value, Native.Library, "IMKTextOrientationName");
     private static class Cache_kFontPanelATSUFontIDKey { internal static nint Value; }
     public static void* kFontPanelATSUFontIDKey => *(void**)ObjCRuntime.Export(ref Cache_kFontPanelATSUFontIDKey.Value, Native.Library, "kFontPanelATSUFontIDKey");
     private static class Cache_kFontPanelVariationAxesKey { internal static nint Value; }

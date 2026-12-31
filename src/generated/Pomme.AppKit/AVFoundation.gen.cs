@@ -10,7 +10,8 @@ public static unsafe partial class AVFoundation
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(AVAsynchronousKeyValueLoadingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "AVAsynchronousKeyValueLoading"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "AVAsynchronousKeyValueLoading"u8);
         private static class Cache_StatusOfValueForKeyError { internal static nint Value; }
         public AVFoundation.AVKeyValueStatus StatusOfValueForKeyError(Foundation.NSString arg_key, Foundation.NSError* arg_outError) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, Foundation.NSError*, AVFoundation.AVKeyValueStatus>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StatusOfValueForKeyError.Value, Native.Library, "statusOfValueForKey:error:"u8), arg_key, arg_outError);
@@ -87,7 +88,8 @@ public static unsafe partial class AVFoundation
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(AVContentKeySessionDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "AVContentKeySessionDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "AVContentKeySessionDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_ContentKeySessionDidProvideContentKeyRequest { internal static nint Value; }
         public void ContentKeySessionDidProvideContentKeyRequest(AVFoundation.AVContentKeySession arg_session, AVFoundation.AVContentKeyRequest arg_keyRequest) =>
@@ -237,7 +239,8 @@ public static unsafe partial class AVFoundation
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(AVContentKeyRecipientProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "AVContentKeyRecipient"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "AVContentKeyRecipient"u8);
         private static class Cache_ContentKeySessionDidProvideContentKey { internal static nint Value; }
         public bool CanInvoke_ContentKeySessionDidProvideContentKey() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ContentKeySessionDidProvideContentKey.Value, Native.Library, "contentKeySession:didProvideContentKey:"u8)));
@@ -1046,7 +1049,8 @@ public static unsafe partial class AVFoundation
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(AVAssetResourceLoaderDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "AVAssetResourceLoaderDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "AVAssetResourceLoaderDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_ResourceLoaderShouldWaitForLoadingOfRequestedResource { internal static nint Value; }
         public bool CanInvoke_ResourceLoaderShouldWaitForLoadingOfRequestedResource() =>
@@ -1209,7 +1213,8 @@ public static unsafe partial class AVFoundation
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(AVFragmentMindingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "AVFragmentMinding"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "AVFragmentMinding"u8);
         private static class Cache_IsAssociatedWithFragmentMinder { internal static nint Value; }
         public bool IsAssociatedWithFragmentMinder() =>
             ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsAssociatedWithFragmentMinder.Value, Native.Library, "isAssociatedWithFragmentMinder"u8));
@@ -1589,7 +1594,8 @@ public static unsafe partial class AVFoundation
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(AVVideoCompositingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "AVVideoCompositing"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "AVVideoCompositing"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_RenderContextChanged { internal static nint Value; }
         public void RenderContextChanged(AVFoundation.AVVideoCompositionRenderContext arg_newRenderContext) =>
@@ -1643,7 +1649,8 @@ public static unsafe partial class AVFoundation
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(AVVideoCompositionInstructionProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "AVVideoCompositionInstruction"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "AVVideoCompositionInstruction"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_TimeRange { internal static nint Value; }
         public CoreMedia.CMTimeRange TimeRange() =>
@@ -2320,7 +2327,8 @@ public static unsafe partial class AVFoundation
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(AVVideoCompositionValidationHandlingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "AVVideoCompositionValidationHandling"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "AVVideoCompositionValidationHandling"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_VideoCompositionShouldContinueValidatingAfterFindingInvalidValueForKey { internal static nint Value; }
         public bool CanInvoke_VideoCompositionShouldContinueValidatingAfterFindingInvalidValueForKey() =>
@@ -2553,7 +2561,8 @@ public static unsafe partial class AVFoundation
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(AVAssetReaderCaptionValidationHandlingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "AVAssetReaderCaptionValidationHandling"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "AVAssetReaderCaptionValidationHandling"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_CaptionAdaptorDidVendCaptionSkippingUnsupportedSourceSyntaxElements { internal static nint Value; }
         public bool CanInvoke_CaptionAdaptorDidVendCaptionSkippingUnsupportedSourceSyntaxElements() =>
@@ -3183,7 +3192,8 @@ public static unsafe partial class AVFoundation
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(AVAssetWriterDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "AVAssetWriterDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "AVAssetWriterDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_AssetWriterDidOutputSegmentDataSegmentTypeSegmentReport { internal static nint Value; }
         public bool CanInvoke_AssetWriterDidOutputSegmentDataSegmentTypeSegmentReport() =>
@@ -3386,13 +3396,15 @@ public static unsafe partial class AVFoundation
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(AVMetricEventStreamPublisherProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "AVMetricEventStreamPublisher"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "AVMetricEventStreamPublisher"u8);
     }
     public readonly partial struct AVMetricEventStreamSubscriberProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(AVMetricEventStreamSubscriberProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "AVMetricEventStreamSubscriber"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "AVMetricEventStreamSubscriber"u8);
         private static class Cache_PublisherDidReceiveEvent { internal static nint Value; }
         public void PublisherDidReceiveEvent(AVFoundation.AVMetricEventStreamPublisherProtocol arg_publisher, AVFoundation.AVMetricEvent arg_event) =>
             ((delegate* unmanaged<nint, nint, AVFoundation.AVMetricEventStreamPublisherProtocol, AVFoundation.AVMetricEvent, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PublisherDidReceiveEvent.Value, Native.Library, "publisher:didReceiveEvent:"u8), arg_publisher, arg_event);
@@ -3891,7 +3903,8 @@ public static unsafe partial class AVFoundation
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(AVAssetDownloadDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "AVAssetDownloadDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "AVAssetDownloadDelegate"u8);
         public Foundation.NSURLSessionTaskDelegateProtocol AsNSURLSessionTaskDelegateProtocol => new(Handle);
         private static class Cache_URLSessionAssetDownloadTaskDidFinishDownloadingToURL { internal static nint Value; }
         public bool CanInvoke_URLSessionAssetDownloadTaskDidFinishDownloadingToURL() =>
@@ -6032,7 +6045,8 @@ public static unsafe partial class AVFoundation
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(AVPlayerPlaybackCoordinatorDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "AVPlayerPlaybackCoordinatorDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "AVPlayerPlaybackCoordinatorDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_PlaybackCoordinatorIdentifierForPlayerItem { internal static nint Value; }
         public bool CanInvoke_PlaybackCoordinatorIdentifierForPlayerItem() =>
@@ -6191,7 +6205,8 @@ public static unsafe partial class AVFoundation
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(AVPlaybackCoordinatorPlaybackControlDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "AVPlaybackCoordinatorPlaybackControlDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "AVPlaybackCoordinatorPlaybackControlDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_PlaybackCoordinatorDidIssuePlayCommandCompletionHandler { internal static nint Value; }
         public void PlaybackCoordinatorDidIssuePlayCommandCompletionHandler(AVFoundation.AVDelegatingPlaybackCoordinator arg_coordinator, AVFoundation.AVDelegatingPlaybackCoordinatorPlayCommand arg_playCommand, nint arg_completionHandler) =>
@@ -6525,7 +6540,8 @@ public static unsafe partial class AVFoundation
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(AVPlayerItemMetadataCollectorPushDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "AVPlayerItemMetadataCollectorPushDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "AVPlayerItemMetadataCollectorPushDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_MetadataCollectorDidCollectDateRangeMetadataGroupsIndexesOfNewGroupsIndexesOfModifiedGroups { internal static nint Value; }
         public void MetadataCollectorDidCollectDateRangeMetadataGroupsIndexesOfNewGroupsIndexesOfModifiedGroups(AVFoundation.AVPlayerItemMetadataCollector arg_metadataCollector, Foundation.NSArray arg_metadataGroups, Foundation.NSIndexSet arg_indexesOfNewGroups, Foundation.NSIndexSet arg_indexesOfModifiedGroups) =>
@@ -6567,7 +6583,8 @@ public static unsafe partial class AVFoundation
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(AVPlayerItemOutputPullDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "AVPlayerItemOutputPullDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "AVPlayerItemOutputPullDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_OutputMediaDataWillChange { internal static nint Value; }
         public bool CanInvoke_OutputMediaDataWillChange() =>
@@ -6616,7 +6633,8 @@ public static unsafe partial class AVFoundation
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(AVPlayerItemLegibleOutputPushDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "AVPlayerItemLegibleOutputPushDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "AVPlayerItemLegibleOutputPushDelegate"u8);
         public AVFoundation.AVPlayerItemOutputPushDelegateProtocol AsAVPlayerItemOutputPushDelegateProtocol => new(Handle);
         private static class Cache_LegibleOutputDidOutputAttributedStringsNativeSampleBuffersForItemTime { internal static nint Value; }
         public bool CanInvoke_LegibleOutputDidOutputAttributedStringsNativeSampleBuffersForItemTime() =>
@@ -6628,7 +6646,8 @@ public static unsafe partial class AVFoundation
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(AVPlayerItemOutputPushDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "AVPlayerItemOutputPushDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "AVPlayerItemOutputPushDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_OutputSequenceWasFlushed { internal static nint Value; }
         public bool CanInvoke_OutputSequenceWasFlushed() =>
@@ -6666,7 +6685,8 @@ public static unsafe partial class AVFoundation
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(AVPlayerItemMetadataOutputPushDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "AVPlayerItemMetadataOutputPushDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "AVPlayerItemMetadataOutputPushDelegate"u8);
         public AVFoundation.AVPlayerItemOutputPushDelegateProtocol AsAVPlayerItemOutputPushDelegateProtocol => new(Handle);
         private static class Cache_MetadataOutputDidOutputTimedMetadataGroupsFromPlayerItemTrack { internal static nint Value; }
         public bool CanInvoke_MetadataOutputDidOutputTimedMetadataGroupsFromPlayerItemTrack() =>
@@ -6710,7 +6730,8 @@ public static unsafe partial class AVFoundation
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(AVPlayerItemRenderedLegibleOutputPushDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "AVPlayerItemRenderedLegibleOutputPushDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "AVPlayerItemRenderedLegibleOutputPushDelegate"u8);
         public AVFoundation.AVPlayerItemOutputPushDelegateProtocol AsAVPlayerItemOutputPushDelegateProtocol => new(Handle);
         private static class Cache_RenderedLegibleOutputDidOutputRenderedCaptionImagesForItemTime { internal static nint Value; }
         public bool CanInvoke_RenderedLegibleOutputDidOutputRenderedCaptionImagesForItemTime() =>
@@ -7107,14 +7128,16 @@ public static unsafe partial class AVFoundation
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(AVPlayerItemIntegratedTimelineObserverProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "AVPlayerItemIntegratedTimelineObserver"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "AVPlayerItemIntegratedTimelineObserver"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
     }
     public readonly partial struct AVQueuedSampleBufferRenderingProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(AVQueuedSampleBufferRenderingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "AVQueuedSampleBufferRendering"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "AVQueuedSampleBufferRendering"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_EnqueueSampleBuffer { internal static nint Value; }
         public void EnqueueSampleBuffer(void* arg_sampleBuffer) =>
@@ -8704,7 +8727,8 @@ public static unsafe partial class AVFoundation
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(AVCaptureSessionControlsDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "AVCaptureSessionControlsDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "AVCaptureSessionControlsDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_SessionControlsDidBecomeActive { internal static nint Value; }
         public void SessionControlsDidBecomeActive(AVFoundation.AVCaptureSession arg_session) =>
@@ -8737,7 +8761,8 @@ public static unsafe partial class AVFoundation
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(AVCaptureSessionDeferredStartDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "AVCaptureSessionDeferredStartDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "AVCaptureSessionDeferredStartDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_SessionWillRunDeferredStart { internal static nint Value; }
         public void SessionWillRunDeferredStart(AVFoundation.AVCaptureSession arg_session) =>
@@ -8805,7 +8830,8 @@ public static unsafe partial class AVFoundation
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(AVCaptureAudioDataOutputSampleBufferDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "AVCaptureAudioDataOutputSampleBufferDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "AVCaptureAudioDataOutputSampleBufferDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_CaptureOutputDidOutputSampleBufferFromConnection { internal static nint Value; }
         public bool CanInvoke_CaptureOutputDidOutputSampleBufferFromConnection() =>
@@ -8878,7 +8904,8 @@ public static unsafe partial class AVFoundation
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(AVCaptureDepthDataOutputDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "AVCaptureDepthDataOutputDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "AVCaptureDepthDataOutputDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_DepthDataOutputDidOutputDepthDataTimestampConnection { internal static nint Value; }
         public bool CanInvoke_DepthDataOutputDidOutputDepthDataTimestampConnection() =>
@@ -8954,7 +8981,8 @@ public static unsafe partial class AVFoundation
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(AVCaptureFileOutputDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "AVCaptureFileOutputDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "AVCaptureFileOutputDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_CaptureOutputShouldProvideSampleAccurateRecordingStart { internal static nint Value; }
         public bool CaptureOutputShouldProvideSampleAccurateRecordingStart(AVFoundation.AVCaptureOutput arg_output) =>
@@ -8969,7 +8997,8 @@ public static unsafe partial class AVFoundation
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(AVCaptureFileOutputRecordingDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "AVCaptureFileOutputRecordingDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "AVCaptureFileOutputRecordingDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_CaptureOutputDidStartRecordingToOutputFileAtURLFromConnections { internal static nint Value; }
         public bool CanInvoke_CaptureOutputDidStartRecordingToOutputFileAtURLFromConnections() =>
@@ -9252,7 +9281,8 @@ public static unsafe partial class AVFoundation
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(AVCaptureMetadataOutputObjectsDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "AVCaptureMetadataOutputObjectsDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "AVCaptureMetadataOutputObjectsDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_CaptureOutputDidOutputMetadataObjectsFromConnection { internal static nint Value; }
         public bool CanInvoke_CaptureOutputDidOutputMetadataObjectsFromConnection() =>
@@ -9437,7 +9467,8 @@ public static unsafe partial class AVFoundation
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(AVCapturePhotoCaptureDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "AVCapturePhotoCaptureDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "AVCapturePhotoCaptureDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_CaptureOutputWillBeginCaptureForResolvedSettings { internal static nint Value; }
         public bool CanInvoke_CaptureOutputWillBeginCaptureForResolvedSettings() =>
@@ -9495,7 +9526,8 @@ public static unsafe partial class AVFoundation
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(AVCapturePhotoOutputReadinessCoordinatorDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "AVCapturePhotoOutputReadinessCoordinatorDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "AVCapturePhotoOutputReadinessCoordinatorDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_ReadinessCoordinatorCaptureReadinessDidChange { internal static nint Value; }
         public bool CanInvoke_ReadinessCoordinatorCaptureReadinessDidChange() =>
@@ -9601,7 +9633,8 @@ public static unsafe partial class AVFoundation
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(AVCapturePhotoFileDataRepresentationCustomizerProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "AVCapturePhotoFileDataRepresentationCustomizer"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "AVCapturePhotoFileDataRepresentationCustomizer"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_ReplacementMetadataForPhoto { internal static nint Value; }
         public bool CanInvoke_ReplacementMetadataForPhoto() =>
@@ -9770,7 +9803,8 @@ public static unsafe partial class AVFoundation
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(AVCaptureVideoDataOutputSampleBufferDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "AVCaptureVideoDataOutputSampleBufferDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "AVCaptureVideoDataOutputSampleBufferDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_CaptureOutputDidOutputSampleBufferFromConnection { internal static nint Value; }
         public bool CanInvoke_CaptureOutputDidOutputSampleBufferFromConnection() =>
@@ -9810,7 +9844,8 @@ public static unsafe partial class AVFoundation
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(AVCaptureDataOutputSynchronizerDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "AVCaptureDataOutputSynchronizerDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "AVCaptureDataOutputSynchronizerDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_DataOutputSynchronizerDidOutputSynchronizedDataCollection { internal static nint Value; }
         public void DataOutputSynchronizerDidOutputSynchronizedDataCollection(AVFoundation.AVCaptureDataOutputSynchronizer arg_synchronizer, AVFoundation.AVCaptureSynchronizedDataCollection arg_synchronizedDataCollection) =>
@@ -10079,7 +10114,8 @@ public static unsafe partial class AVFoundation
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(AVExternalSyncDeviceDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "AVExternalSyncDeviceDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "AVExternalSyncDeviceDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_ExternalSyncDeviceStatusDidChange { internal static nint Value; }
         public bool CanInvoke_ExternalSyncDeviceStatusDidChange() =>
@@ -10356,7 +10392,8 @@ public static unsafe partial class AVFoundation
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(AVCaptureTimecodeGeneratorDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "AVCaptureTimecodeGeneratorDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "AVCaptureTimecodeGeneratorDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_TimecodeGeneratorDidReceiveUpdateFromSource { internal static nint Value; }
         public void TimecodeGeneratorDidReceiveUpdateFromSource(AVFoundation.AVCaptureTimecodeGenerator arg_generator, AVFoundation.AVCaptureTimecode arg_timecode, AVFoundation.AVCaptureTimecodeSource arg_source) =>

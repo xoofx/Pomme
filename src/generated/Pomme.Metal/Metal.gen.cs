@@ -10,7 +10,8 @@ public static unsafe partial class Metal
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MTLTextureProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MTLTexture"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MTLTexture"u8);
         public Metal.MTLResourceProtocol AsMTLResourceProtocol => new(Handle);
         private static class Cache_GetBytesBytesPerRowBytesPerImageFromRegionMipmapLevelSlice { internal static nint Value; }
         public void GetBytesBytesPerRowBytesPerImageFromRegionMipmapLevelSlice(void* arg_pixelBytes, nuint arg_bytesPerRow, nuint arg_bytesPerImage, Metal.MTLRegion arg_region, nuint arg_level, nuint arg_slice) =>
@@ -140,7 +141,8 @@ public static unsafe partial class Metal
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MTLResourceProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MTLResource"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MTLResource"u8);
         public Metal.MTLAllocationProtocol AsMTLAllocationProtocol => new(Handle);
         private static class Cache_SetPurgeableState { internal static nint Value; }
         public Metal.MTLPurgeableState SetPurgeableState(Metal.MTLPurgeableState arg_state) =>
@@ -189,7 +191,8 @@ public static unsafe partial class Metal
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MTLAllocationProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MTLAllocation"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MTLAllocation"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_AllocatedSize { internal static nint Value; }
         public nuint AllocatedSize() =>
@@ -199,7 +202,8 @@ public static unsafe partial class Metal
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MTLDeviceProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MTLDevice"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MTLDevice"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_NewLogStateWithDescriptorError { internal static nint Value; }
         public Metal.MTLLogStateProtocol NewLogStateWithDescriptorError(Metal.MTLLogStateDescriptor arg_descriptor, Foundation.NSError* arg_error) =>
@@ -627,7 +631,8 @@ public static unsafe partial class Metal
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MTLHeapProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MTLHeap"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MTLHeap"u8);
         public Metal.MTLAllocationProtocol AsMTLAllocationProtocol => new(Handle);
         private static class Cache_MaxAvailableSizeWithAlignment { internal static nint Value; }
         public nuint MaxAvailableSizeWithAlignment(nuint arg_alignment) =>
@@ -697,7 +702,8 @@ public static unsafe partial class Metal
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MTLBufferProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MTLBuffer"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MTLBuffer"u8);
         public Metal.MTLResourceProtocol AsMTLResourceProtocol => new(Handle);
         private static class Cache_Contents { internal static nint Value; }
         public void* Contents() =>
@@ -865,7 +871,8 @@ public static unsafe partial class Metal
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MTLTensorProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MTLTensor"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MTLTensor"u8);
         public Metal.MTLResourceProtocol AsMTLResourceProtocol => new(Handle);
         private static class Cache_ReplaceSliceOriginSliceDimensionsWithBytesStrides { internal static nint Value; }
         public void ReplaceSliceOriginSliceDimensionsWithBytesStrides(Metal.MTLTensorExtents arg_sliceOrigin, Metal.MTLTensorExtents arg_sliceDimensions, void* arg_bytes, Metal.MTLTensorExtents arg_strides) =>
@@ -1058,7 +1065,8 @@ public static unsafe partial class Metal
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MTLCommandEncoderProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MTLCommandEncoder"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MTLCommandEncoder"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_EndEncoding { internal static nint Value; }
         public void EndEncoding() =>
@@ -1309,7 +1317,8 @@ public static unsafe partial class Metal
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MTLBindingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MTLBinding"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MTLBinding"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_Name { internal static nint Value; }
         public Foundation.NSString Name() =>
@@ -1334,7 +1343,8 @@ public static unsafe partial class Metal
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MTLBufferBindingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MTLBufferBinding"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MTLBufferBinding"u8);
         public Metal.MTLBindingProtocol AsMTLBindingProtocol => new(Handle);
         private static class Cache_BufferAlignment { internal static nint Value; }
         public nuint BufferAlignment() =>
@@ -1356,7 +1366,8 @@ public static unsafe partial class Metal
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MTLThreadgroupBindingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MTLThreadgroupBinding"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MTLThreadgroupBinding"u8);
         public Metal.MTLBindingProtocol AsMTLBindingProtocol => new(Handle);
         private static class Cache_ThreadgroupMemoryAlignment { internal static nint Value; }
         public nuint ThreadgroupMemoryAlignment() =>
@@ -1369,7 +1380,8 @@ public static unsafe partial class Metal
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MTLTextureBindingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MTLTextureBinding"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MTLTextureBinding"u8);
         public Metal.MTLBindingProtocol AsMTLBindingProtocol => new(Handle);
         private static class Cache_TextureType { internal static nint Value; }
         public Metal.MTLTextureType TextureType() =>
@@ -1388,7 +1400,8 @@ public static unsafe partial class Metal
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MTLObjectPayloadBindingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MTLObjectPayloadBinding"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MTLObjectPayloadBinding"u8);
         public Metal.MTLBindingProtocol AsMTLBindingProtocol => new(Handle);
         private static class Cache_ObjectPayloadAlignment { internal static nint Value; }
         public nuint ObjectPayloadAlignment() =>
@@ -1401,7 +1414,8 @@ public static unsafe partial class Metal
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MTLTensorBindingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MTLTensorBinding"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MTLTensorBinding"u8);
         public Metal.MTLBindingProtocol AsMTLBindingProtocol => new(Handle);
         private static class Cache_TensorDataType { internal static nint Value; }
         public Metal.MTLTensorDataType TensorDataType() =>
@@ -1480,7 +1494,8 @@ public static unsafe partial class Metal
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MTLBinaryArchiveProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MTLBinaryArchive"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MTLBinaryArchive"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_AddComputePipelineFunctionsWithDescriptorError { internal static nint Value; }
         public bool AddComputePipelineFunctionsWithDescriptorError(Metal.MTLComputePipelineDescriptor arg_descriptor, Foundation.NSError* arg_error) =>
@@ -1572,7 +1587,8 @@ public static unsafe partial class Metal
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MTLLibraryProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MTLLibrary"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MTLLibrary"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_NewFunctionWithName { internal static nint Value; }
         public Metal.MTLFunctionProtocol NewFunctionWithName(Foundation.NSString arg_functionName) =>
@@ -1621,7 +1637,8 @@ public static unsafe partial class Metal
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MTLRenderPipelineStateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MTLRenderPipelineState"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MTLRenderPipelineState"u8);
         public Metal.MTLAllocationProtocol AsMTLAllocationProtocol => new(Handle);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_FunctionHandleWithNameStage { internal static nint Value; }
@@ -1707,7 +1724,8 @@ public static unsafe partial class Metal
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MTLComputePipelineStateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MTLComputePipelineState"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MTLComputePipelineState"u8);
         public Metal.MTLAllocationProtocol AsMTLAllocationProtocol => new(Handle);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_FunctionHandleWithName { internal static nint Value; }
@@ -1769,7 +1787,8 @@ public static unsafe partial class Metal
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MTLDynamicLibraryProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MTLDynamicLibrary"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MTLDynamicLibrary"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_SerializeToURLError { internal static nint Value; }
         public bool SerializeToURLError(Foundation.NSURL arg_url, Foundation.NSError* arg_error) =>
@@ -1863,7 +1882,8 @@ public static unsafe partial class Metal
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MTLFunctionProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MTLFunction"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MTLFunction"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_NewArgumentEncoderWithBufferIndex { internal static nint Value; }
         public Metal.MTLArgumentEncoderProtocol NewArgumentEncoderWithBufferIndex(nuint arg_bufferIndex) =>
@@ -1909,7 +1929,8 @@ public static unsafe partial class Metal
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MTLArgumentEncoderProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MTLArgumentEncoder"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MTLArgumentEncoder"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_SetArgumentBufferOffset { internal static nint Value; }
         public void SetArgumentBufferOffset(Metal.MTLBufferProtocol arg_argumentBuffer, nuint arg_offset) =>
@@ -2140,7 +2161,8 @@ public static unsafe partial class Metal
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MTLCounterProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MTLCounter"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MTLCounter"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_Name { internal static nint Value; }
         public Foundation.NSString Name() =>
@@ -2150,7 +2172,8 @@ public static unsafe partial class Metal
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MTLCounterSetProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MTLCounterSet"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MTLCounterSet"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_Name { internal static nint Value; }
         public Foundation.NSString Name() =>
@@ -2196,7 +2219,8 @@ public static unsafe partial class Metal
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MTLCounterSampleBufferProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MTLCounterSampleBuffer"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MTLCounterSampleBuffer"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_ResolveCounterRange { internal static nint Value; }
         public Foundation.NSData ResolveCounterRange(Foundation.NSRange arg_range) =>
@@ -2215,7 +2239,8 @@ public static unsafe partial class Metal
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MTL4CompilerTaskProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MTL4CompilerTask"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MTL4CompilerTask"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_WaitUntilCompleted { internal static nint Value; }
         public void WaitUntilCompleted() =>
@@ -2231,7 +2256,8 @@ public static unsafe partial class Metal
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MTL4CompilerProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MTL4Compiler"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MTL4Compiler"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_NewLibraryWithDescriptorError { internal static nint Value; }
         public Metal.MTLLibraryProtocol NewLibraryWithDescriptorError(Metal.MTL4LibraryDescriptor arg_descriptor, Foundation.NSError* arg_error) =>
@@ -2328,7 +2354,8 @@ public static unsafe partial class Metal
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MTL4PipelineDataSetSerializerProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MTL4PipelineDataSetSerializer"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MTL4PipelineDataSetSerializer"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_SerializeAsArchiveAndFlushToURLError { internal static nint Value; }
         public bool SerializeAsArchiveAndFlushToURLError(Foundation.NSURL arg_url, Foundation.NSError* arg_error) =>
@@ -2356,7 +2383,8 @@ public static unsafe partial class Metal
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MTL4ArchiveProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MTL4Archive"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MTL4Archive"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_NewComputePipelineStateWithDescriptorError { internal static nint Value; }
         public Metal.MTLComputePipelineStateProtocol NewComputePipelineStateWithDescriptorError(Metal.MTL4ComputePipelineDescriptor arg_descriptor, Foundation.NSError* arg_error) =>
@@ -2384,7 +2412,8 @@ public static unsafe partial class Metal
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MTL4BinaryFunctionProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MTL4BinaryFunction"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MTL4BinaryFunction"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_Name { internal static nint Value; }
         public Foundation.NSString Name() =>
@@ -2397,7 +2426,8 @@ public static unsafe partial class Metal
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MTL4MachineLearningPipelineStateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MTL4MachineLearningPipelineState"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MTL4MachineLearningPipelineState"u8);
         public Metal.MTLAllocationProtocol AsMTLAllocationProtocol => new(Handle);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_Label { internal static nint Value; }
@@ -2614,7 +2644,8 @@ public static unsafe partial class Metal
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MTLLogStateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MTLLogState"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MTLLogState"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_AddLogHandler { internal static nint Value; }
         public void AddLogHandler(nint arg_block) =>
@@ -2645,7 +2676,8 @@ public static unsafe partial class Metal
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MTLCommandQueueProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MTLCommandQueue"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MTLCommandQueue"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_CommandBuffer { internal static nint Value; }
         public Metal.MTLCommandBufferProtocol CommandBuffer() =>
@@ -2769,7 +2801,8 @@ public static unsafe partial class Metal
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MTLDepthStencilStateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MTLDepthStencilState"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MTLDepthStencilState"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_Label { internal static nint Value; }
         public Foundation.NSString Label() =>
@@ -2869,7 +2902,8 @@ public static unsafe partial class Metal
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MTLSamplerStateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MTLSamplerState"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MTLSamplerState"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_Label { internal static nint Value; }
         public Foundation.NSString Label() =>
@@ -3095,7 +3129,8 @@ public static unsafe partial class Metal
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MTLFunctionStitchingNodeProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MTLFunctionStitchingNode"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MTLFunctionStitchingNode"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
     }
@@ -3103,7 +3138,8 @@ public static unsafe partial class Metal
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MTLFunctionStitchingAttributeProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MTLFunctionStitchingAttribute"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MTLFunctionStitchingAttribute"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
     }
     public readonly partial struct MTLComputePipelineDescriptor(nint handle) : ObjCRuntime.IObjCObject
@@ -4069,7 +4105,8 @@ public static unsafe partial class Metal
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MTLFenceProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MTLFence"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MTLFence"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_Device { internal static nint Value; }
         public Metal.MTLDeviceProtocol Device() =>
@@ -4133,7 +4170,8 @@ public static unsafe partial class Metal
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MTLRasterizationRateMapProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MTLRasterizationRateMap"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MTLRasterizationRateMap"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_CopyParameterDataToBufferOffset { internal static nint Value; }
         public void CopyParameterDataToBufferOffset(Metal.MTLBufferProtocol arg_buffer, nuint arg_offset) =>
@@ -4276,7 +4314,8 @@ public static unsafe partial class Metal
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MTLIndirectCommandBufferProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MTLIndirectCommandBuffer"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MTLIndirectCommandBuffer"u8);
         public Metal.MTLResourceProtocol AsMTLResourceProtocol => new(Handle);
         private static class Cache_ResetWithRange { internal static nint Value; }
         public void ResetWithRange(Foundation.NSRange arg_range) =>
@@ -4421,7 +4460,8 @@ public static unsafe partial class Metal
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MTLEventProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MTLEvent"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MTLEvent"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_Device { internal static nint Value; }
         public Metal.MTLDeviceProtocol Device() =>
@@ -4437,7 +4477,8 @@ public static unsafe partial class Metal
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MTLSharedEventProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MTLSharedEvent"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MTLSharedEvent"u8);
         public Metal.MTLEventProtocol AsMTLEventProtocol => new(Handle);
         private static class Cache_NotifyListenerAtValueBlock { internal static nint Value; }
         public void NotifyListenerAtValueBlock(Metal.MTLSharedEventListener arg_listener, ulong arg_value, nint arg_block) =>
@@ -4471,7 +4512,8 @@ public static unsafe partial class Metal
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MTLIOFileHandleProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MTLIOFileHandle"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MTLIOFileHandle"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_Label { internal static nint Value; }
         public Foundation.NSString Label() =>
@@ -4484,7 +4526,8 @@ public static unsafe partial class Metal
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MTLIOCommandQueueProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MTLIOCommandQueue"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MTLIOCommandQueue"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_EnqueueBarrier { internal static nint Value; }
         public void EnqueueBarrier() =>
@@ -4545,7 +4588,8 @@ public static unsafe partial class Metal
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MTLIOScratchBufferAllocatorProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MTLIOScratchBufferAllocator"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MTLIOScratchBufferAllocator"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_NewScratchBufferWithMinimumSize { internal static nint Value; }
         public Metal.MTLIOScratchBufferProtocol NewScratchBufferWithMinimumSize(nuint arg_minimumSize) =>
@@ -4555,7 +4599,8 @@ public static unsafe partial class Metal
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MTLIOScratchBufferProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MTLIOScratchBuffer"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MTLIOScratchBuffer"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_Buffer { internal static nint Value; }
         public Metal.MTLBufferProtocol Buffer() =>
@@ -4602,7 +4647,8 @@ public static unsafe partial class Metal
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MTLAccelerationStructureProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MTLAccelerationStructure"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MTLAccelerationStructure"u8);
         public Metal.MTLResourceProtocol AsMTLResourceProtocol => new(Handle);
         private static class Cache_Size { internal static nint Value; }
         public nuint Size() =>
@@ -4615,7 +4661,8 @@ public static unsafe partial class Metal
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MTLResidencySetProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MTLResidencySet"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MTLResidencySet"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_RequestResidency { internal static nint Value; }
         public void RequestResidency() =>
@@ -4685,7 +4732,8 @@ public static unsafe partial class Metal
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MTLFunctionHandleProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MTLFunctionHandle"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MTLFunctionHandle"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_FunctionType { internal static nint Value; }
         public Metal.MTLFunctionType FunctionType() =>
@@ -4704,7 +4752,8 @@ public static unsafe partial class Metal
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MTL4CommandAllocatorProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MTL4CommandAllocator"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MTL4CommandAllocator"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_AllocatedSize { internal static nint Value; }
         public ulong AllocatedSize() =>
@@ -4738,7 +4787,8 @@ public static unsafe partial class Metal
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MTL4CommandQueueProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MTL4CommandQueue"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MTL4CommandQueue"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_CommitCount { internal static nint Value; }
         public void CommitCount(Metal.MTL4CommandBufferProtocol* arg_commandBuffers, nuint arg_count) =>
@@ -4814,7 +4864,8 @@ public static unsafe partial class Metal
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MTL4CommandBufferProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MTL4CommandBuffer"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MTL4CommandBuffer"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_BeginCommandBufferWithAllocator { internal static nint Value; }
         public void BeginCommandBufferWithAllocator(Metal.MTL4CommandAllocatorProtocol arg_allocator) =>
@@ -4869,7 +4920,8 @@ public static unsafe partial class Metal
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MTL4ArgumentTableProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MTL4ArgumentTable"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MTL4ArgumentTable"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_SetAddressAtIndex { internal static nint Value; }
         public void SetAddressAtIndex(ulong arg_gpuAddress, nuint arg_bindingIndex) =>
@@ -4942,7 +4994,8 @@ public static unsafe partial class Metal
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MTLTextureViewPoolProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MTLTextureViewPool"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MTLTextureViewPool"u8);
         public Metal.MTLResourceViewPoolProtocol AsMTLResourceViewPoolProtocol => new(Handle);
         private static class Cache_SetTextureViewAtIndex { internal static nint Value; }
         public Metal.MTLResourceID SetTextureViewAtIndex(Metal.MTLTextureProtocol arg_texture, nuint arg_index) =>
@@ -4994,7 +5047,8 @@ public static unsafe partial class Metal
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MTL4CounterHeapProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MTL4CounterHeap"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MTL4CounterHeap"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_ResolveCounterRange { internal static nint Value; }
         public Foundation.NSData ResolveCounterRange(Foundation.NSRange arg_range) =>
@@ -5196,7 +5250,8 @@ public static unsafe partial class Metal
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MTLResourceStateCommandEncoderProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MTLResourceStateCommandEncoder"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MTLResourceStateCommandEncoder"u8);
         public Metal.MTLCommandEncoderProtocol AsMTLCommandEncoderProtocol => new(Handle);
         private static class Cache_UpdateTextureMappingsModeRegionsMipLevelsSlicesNumRegions { internal static nint Value; }
         public bool CanInvoke_UpdateTextureMappingsModeRegionsMipLevelsSlicesNumRegions() =>
@@ -5601,7 +5656,8 @@ public static unsafe partial class Metal
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MTLBlitCommandEncoderProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MTLBlitCommandEncoder"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MTLBlitCommandEncoder"u8);
         public Metal.MTLCommandEncoderProtocol AsMTLCommandEncoderProtocol => new(Handle);
         private static class Cache_SynchronizeResource { internal static nint Value; }
         public void SynchronizeResource(Metal.MTLResourceProtocol arg_resource) =>
@@ -5717,7 +5773,8 @@ public static unsafe partial class Metal
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MTLCommandBufferEncoderInfoProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MTLCommandBufferEncoderInfo"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MTLCommandBufferEncoderInfo"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_Label { internal static nint Value; }
         public Foundation.NSString Label() =>
@@ -5733,7 +5790,8 @@ public static unsafe partial class Metal
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MTLCommandBufferProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MTLCommandBuffer"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MTLCommandBuffer"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_Enqueue { internal static nint Value; }
         public void Enqueue() =>
@@ -5857,7 +5915,8 @@ public static unsafe partial class Metal
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MTLLogContainerProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MTLLogContainer"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MTLLogContainer"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         public Foundation.NSFastEnumerationProtocol AsNSFastEnumerationProtocol => new(Handle);
     }
@@ -5865,7 +5924,8 @@ public static unsafe partial class Metal
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MTLDrawableProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MTLDrawable"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MTLDrawable"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_Present { internal static nint Value; }
         public void Present() =>
@@ -5890,7 +5950,8 @@ public static unsafe partial class Metal
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MTLRenderCommandEncoderProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MTLRenderCommandEncoder"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MTLRenderCommandEncoder"u8);
         public Metal.MTLCommandEncoderProtocol AsMTLCommandEncoderProtocol => new(Handle);
         private static class Cache_SetRenderPipelineState { internal static nint Value; }
         public void SetRenderPipelineState(Metal.MTLRenderPipelineStateProtocol arg_pipelineState) =>
@@ -6290,7 +6351,8 @@ public static unsafe partial class Metal
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MTLComputeCommandEncoderProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MTLComputeCommandEncoder"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MTLComputeCommandEncoder"u8);
         public Metal.MTLCommandEncoderProtocol AsMTLCommandEncoderProtocol => new(Handle);
         private static class Cache_SetComputePipelineState { internal static nint Value; }
         public void SetComputePipelineState(Metal.MTLComputePipelineStateProtocol arg_state) =>
@@ -6476,7 +6538,8 @@ public static unsafe partial class Metal
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MTLParallelRenderCommandEncoderProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MTLParallelRenderCommandEncoder"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MTLParallelRenderCommandEncoder"u8);
         public Metal.MTLCommandEncoderProtocol AsMTLCommandEncoderProtocol => new(Handle);
         private static class Cache_RenderCommandEncoder { internal static nint Value; }
         public Metal.MTLRenderCommandEncoderProtocol RenderCommandEncoder() =>
@@ -6504,7 +6567,8 @@ public static unsafe partial class Metal
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MTLAccelerationStructureCommandEncoderProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MTLAccelerationStructureCommandEncoder"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MTLAccelerationStructureCommandEncoder"u8);
         public Metal.MTLCommandEncoderProtocol AsMTLCommandEncoderProtocol => new(Handle);
         private static class Cache_BuildAccelerationStructureDescriptorScratchBufferScratchBufferOffset { internal static nint Value; }
         public void BuildAccelerationStructureDescriptorScratchBufferScratchBufferOffset(Metal.MTLAccelerationStructureProtocol arg_accelerationStructure, Metal.MTLAccelerationStructureDescriptor arg_descriptor, Metal.MTLBufferProtocol arg_scratchBuffer, nuint arg_scratchBufferOffset) =>
@@ -6636,7 +6700,8 @@ public static unsafe partial class Metal
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MTLVisibleFunctionTableProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MTLVisibleFunctionTable"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MTLVisibleFunctionTable"u8);
         public Metal.MTLResourceProtocol AsMTLResourceProtocol => new(Handle);
         private static class Cache_SetFunctionAtIndex { internal static nint Value; }
         public void SetFunctionAtIndex(Metal.MTLFunctionHandleProtocol arg_function, nuint arg_index) =>
@@ -6652,7 +6717,8 @@ public static unsafe partial class Metal
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MTLIntersectionFunctionTableProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MTLIntersectionFunctionTable"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MTLIntersectionFunctionTable"u8);
         public Metal.MTLResourceProtocol AsMTLResourceProtocol => new(Handle);
         private static class Cache_SetBufferOffsetAtIndex { internal static nint Value; }
         public void SetBufferOffsetAtIndex(Metal.MTLBufferProtocol arg_buffer, nuint arg_offset, nuint arg_index) =>
@@ -7714,7 +7780,8 @@ public static unsafe partial class Metal
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MTL4CommandEncoderProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MTL4CommandEncoder"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MTL4CommandEncoder"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_BarrierAfterQueueStagesBeforeStagesVisibilityOptions { internal static nint Value; }
         public void BarrierAfterQueueStagesBeforeStagesVisibilityOptions(Metal.MTLStages arg_afterQueueStages, Metal.MTLStages arg_beforeStages, Metal.MTL4VisibilityOptions arg_visibilityOptions) =>
@@ -7757,7 +7824,8 @@ public static unsafe partial class Metal
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MTL4RenderCommandEncoderProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MTL4RenderCommandEncoder"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MTL4RenderCommandEncoder"u8);
         public Metal.MTL4CommandEncoderProtocol AsMTL4CommandEncoderProtocol => new(Handle);
         private static class Cache_SetColorAttachmentMap { internal static nint Value; }
         public void SetColorAttachmentMap(Metal.MTLLogicalToPhysicalColorAttachmentMap arg_mapping) =>
@@ -8004,7 +8072,8 @@ public static unsafe partial class Metal
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MTL4ComputeCommandEncoderProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MTL4ComputeCommandEncoder"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MTL4ComputeCommandEncoder"u8);
         public Metal.MTL4CommandEncoderProtocol AsMTL4CommandEncoderProtocol => new(Handle);
         private static class Cache_Stages { internal static nint Value; }
         public Metal.MTLStages Stages() =>
@@ -8119,7 +8188,8 @@ public static unsafe partial class Metal
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MTL4MachineLearningCommandEncoderProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MTL4MachineLearningCommandEncoder"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MTL4MachineLearningCommandEncoder"u8);
         public Metal.MTL4CommandEncoderProtocol AsMTL4CommandEncoderProtocol => new(Handle);
         private static class Cache_SetPipelineState { internal static nint Value; }
         public void SetPipelineState(Metal.MTL4MachineLearningPipelineStateProtocol arg_pipelineState) =>
@@ -8155,7 +8225,8 @@ public static unsafe partial class Metal
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MTL4CommitFeedbackProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MTL4CommitFeedback"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MTL4CommitFeedback"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_Error { internal static nint Value; }
         public Foundation.NSError Error() =>
@@ -8288,7 +8359,8 @@ public static unsafe partial class Metal
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MTLCaptureScopeProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MTLCaptureScope"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MTLCaptureScope"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_BeginScope { internal static nint Value; }
         public void BeginScope() =>
@@ -8316,7 +8388,8 @@ public static unsafe partial class Metal
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MTLIndirectRenderCommandProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MTLIndirectRenderCommand"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MTLIndirectRenderCommand"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_SetRenderPipelineState { internal static nint Value; }
         public void SetRenderPipelineState(Metal.MTLRenderPipelineStateProtocol arg_pipelineState) =>
@@ -8389,7 +8462,8 @@ public static unsafe partial class Metal
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MTLIndirectComputeCommandProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MTLIndirectComputeCommand"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MTLIndirectComputeCommand"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_SetComputePipelineState { internal static nint Value; }
         public void SetComputePipelineState(Metal.MTLComputePipelineStateProtocol arg_pipelineState) =>
@@ -8435,7 +8509,8 @@ public static unsafe partial class Metal
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MTLFunctionLogDebugLocationProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MTLFunctionLogDebugLocation"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MTLFunctionLogDebugLocation"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_FunctionName { internal static nint Value; }
         public Foundation.NSString FunctionName() =>
@@ -8454,7 +8529,8 @@ public static unsafe partial class Metal
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MTLFunctionLogProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MTLFunctionLog"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MTLFunctionLog"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_Type { internal static nint Value; }
         public Metal.MTLFunctionLogType Type() =>
@@ -8507,7 +8583,8 @@ public static unsafe partial class Metal
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MTLIOCommandBufferProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MTLIOCommandBuffer"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MTLIOCommandBuffer"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_AddCompletedHandler { internal static nint Value; }
         public void AddCompletedHandler(nint arg_block) =>
@@ -8568,7 +8645,8 @@ public static unsafe partial class Metal
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MTLResourceViewPoolProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MTLResourceViewPool"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MTLResourceViewPool"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_CopyResourceViewsFromPoolSourceRangeDestinationIndex { internal static nint Value; }
         public Metal.MTLResourceID CopyResourceViewsFromPoolSourceRangeDestinationIndex(Metal.MTLResourceViewPoolProtocol arg_sourcePool, Foundation.NSRange arg_sourceRange, nuint arg_destinationIndex) =>

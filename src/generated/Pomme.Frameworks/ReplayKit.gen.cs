@@ -24,7 +24,8 @@ public static unsafe partial class ReplayKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(RPPreviewViewControllerDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "RPPreviewViewControllerDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "RPPreviewViewControllerDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_PreviewControllerDidFinish { internal static nint Value; }
         public bool CanInvoke_PreviewControllerDidFinish() =>
@@ -156,7 +157,8 @@ public static unsafe partial class ReplayKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(RPScreenRecorderDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "RPScreenRecorderDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "RPScreenRecorderDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_ScreenRecorderDidStopRecordingWithPreviewViewControllerError { internal static nint Value; }
         public bool CanInvoke_ScreenRecorderDidStopRecordingWithPreviewViewControllerError() =>
@@ -190,7 +192,8 @@ public static unsafe partial class ReplayKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(RPBroadcastActivityControllerDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "RPBroadcastActivityControllerDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "RPBroadcastActivityControllerDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_BroadcastActivityControllerDidFinishWithBroadcastControllerError { internal static nint Value; }
         public void BroadcastActivityControllerDidFinishWithBroadcastControllerError(ReplayKit.RPBroadcastActivityController arg_broadcastActivityController, ReplayKit.RPBroadcastController arg_broadcastController, Foundation.NSError arg_error) =>
@@ -238,7 +241,8 @@ public static unsafe partial class ReplayKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(RPBroadcastControllerDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "RPBroadcastControllerDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "RPBroadcastControllerDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_BroadcastControllerDidFinishWithError { internal static nint Value; }
         public bool CanInvoke_BroadcastControllerDidFinishWithError() =>

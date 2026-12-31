@@ -64,7 +64,8 @@ public static unsafe partial class PushKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(PKPushRegistryDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "PKPushRegistryDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "PKPushRegistryDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_PushRegistryDidUpdatePushCredentialsForType { internal static nint Value; }
         public void PushRegistryDidUpdatePushCredentialsForType(PushKit.PKPushRegistry arg_registry, PushKit.PKPushCredentials arg_pushCredentials, Foundation.NSString arg_type) =>

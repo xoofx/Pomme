@@ -69,11 +69,11 @@ public static unsafe partial class _LocationEssentials
         public CLLocation InitWithCoordinateAltitudeHorizontalAccuracyVerticalAccuracyCourseCourseAccuracySpeedSpeedAccuracyTimestampSourceInfo(_LocationEssentials.CLLocationCoordinate2D arg_coordinate, double arg_altitude, double arg_hAccuracy, double arg_vAccuracy, double arg_course, double arg_courseAccuracy, double arg_speed, double arg_speedAccuracy, Foundation.NSDate arg_timestamp, _LocationEssentials.CLLocationSourceInformation arg_sourceInfo) =>
             ((delegate* unmanaged<nint, nint, _LocationEssentials.CLLocationCoordinate2D, double, double, double, double, double, double, double, Foundation.NSDate, _LocationEssentials.CLLocationSourceInformation, CLLocation>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithCoordinateAltitudeHorizontalAccuracyVerticalAccuracyCourseCourseAccuracySpeedSpeedAccuracyTimestampSourceInfo.Value, Native.Library, "initWithCoordinate:altitude:horizontalAccuracy:verticalAccuracy:course:courseAccuracy:speed:speedAccuracy:timestamp:sourceInfo:"u8), arg_coordinate, arg_altitude, arg_hAccuracy, arg_vAccuracy, arg_course, arg_courseAccuracy, arg_speed, arg_speedAccuracy, arg_timestamp, arg_sourceInfo);
         private static class Cache_GetDistanceFrom { internal static nint Value; }
-        public double GetDistanceFrom(_LocationEssentials.CLLocation* arg_location) =>
-            ((delegate* unmanaged<nint, nint, _LocationEssentials.CLLocation*, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GetDistanceFrom.Value, Native.Library, "getDistanceFrom:"u8), arg_location);
+        public double GetDistanceFrom(_LocationEssentials.CLLocation arg_location) =>
+            ((delegate* unmanaged<nint, nint, _LocationEssentials.CLLocation, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GetDistanceFrom.Value, Native.Library, "getDistanceFrom:"u8), arg_location);
         private static class Cache_DistanceFromLocation { internal static nint Value; }
-        public double DistanceFromLocation(_LocationEssentials.CLLocation* arg_location) =>
-            ((delegate* unmanaged<nint, nint, _LocationEssentials.CLLocation*, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DistanceFromLocation.Value, Native.Library, "distanceFromLocation:"u8), arg_location);
+        public double DistanceFromLocation(_LocationEssentials.CLLocation arg_location) =>
+            ((delegate* unmanaged<nint, nint, _LocationEssentials.CLLocation, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DistanceFromLocation.Value, Native.Library, "distanceFromLocation:"u8), arg_location);
         private static class Cache_Coordinate { internal static nint Value; }
         public _LocationEssentials.CLLocationCoordinate2D Coordinate() =>
             ((delegate* unmanaged<nint, nint, _LocationEssentials.CLLocationCoordinate2D>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Coordinate.Value, Native.Library, "coordinate"u8));

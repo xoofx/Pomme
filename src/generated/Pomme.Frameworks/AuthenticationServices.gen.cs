@@ -68,7 +68,8 @@ public static unsafe partial class AuthenticationServices
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(ASWebAuthenticationPresentationContextProvidingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "ASWebAuthenticationPresentationContextProviding"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "ASWebAuthenticationPresentationContextProviding"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_PresentationAnchorForWebAuthenticationSession { internal static nint Value; }
         public AppKit.NSWindow PresentationAnchorForWebAuthenticationSession(AuthenticationServices.ASWebAuthenticationSession arg_session) =>
@@ -78,7 +79,8 @@ public static unsafe partial class AuthenticationServices
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(ASWebAuthenticationSessionRequestDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "ASWebAuthenticationSessionRequestDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "ASWebAuthenticationSessionRequestDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_AuthenticationSessionRequestDidCompleteWithCallbackURL { internal static nint Value; }
         public bool CanInvoke_AuthenticationSessionRequestDidCompleteWithCallbackURL() =>
@@ -135,7 +137,8 @@ public static unsafe partial class AuthenticationServices
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(ASWebAuthenticationSessionWebBrowserSessionHandlingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "ASWebAuthenticationSessionWebBrowserSessionHandling"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "ASWebAuthenticationSessionWebBrowserSessionHandling"u8);
         private static class Cache_BeginHandlingWebAuthenticationSessionRequest { internal static nint Value; }
         public void BeginHandlingWebAuthenticationSessionRequest(AuthenticationServices.ASWebAuthenticationSessionRequest arg_request) =>
             ((delegate* unmanaged<nint, nint, AuthenticationServices.ASWebAuthenticationSessionRequest, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BeginHandlingWebAuthenticationSessionRequest.Value, Native.Library, "beginHandlingWebAuthenticationSessionRequest:"u8), arg_request);
@@ -244,7 +247,8 @@ public static unsafe partial class AuthenticationServices
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(ASCredentialIdentityProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "ASCredentialIdentity"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "ASCredentialIdentity"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_ServiceIdentifier { internal static nint Value; }
         public AuthenticationServices.ASCredentialServiceIdentifier ServiceIdentifier() =>
@@ -345,7 +349,8 @@ public static unsafe partial class AuthenticationServices
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(ASAuthorizationCredentialProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "ASAuthorizationCredential"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "ASAuthorizationCredential"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
@@ -545,7 +550,8 @@ public static unsafe partial class AuthenticationServices
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(ASAuthorizationProviderProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "ASAuthorizationProvider"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "ASAuthorizationProvider"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
     }
     public readonly partial struct ASAuthorizationAppleIDCredential(nint handle) : ObjCRuntime.IObjCObject
@@ -662,7 +668,8 @@ public static unsafe partial class AuthenticationServices
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(ASAuthorizationControllerDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "ASAuthorizationControllerDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "ASAuthorizationControllerDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_AuthorizationControllerDidCompleteWithAuthorization { internal static nint Value; }
         public bool CanInvoke_AuthorizationControllerDidCompleteWithAuthorization() =>
@@ -714,7 +721,8 @@ public static unsafe partial class AuthenticationServices
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(ASAuthorizationControllerPresentationContextProvidingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "ASAuthorizationControllerPresentationContextProviding"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "ASAuthorizationControllerPresentationContextProviding"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_PresentationAnchorForAuthorizationController { internal static nint Value; }
         public AppKit.NSWindow PresentationAnchorForAuthorizationController(AuthenticationServices.ASAuthorizationController arg_controller) =>
@@ -812,7 +820,8 @@ public static unsafe partial class AuthenticationServices
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(ASAuthorizationProviderExtensionAuthorizationRequestHandlerProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "ASAuthorizationProviderExtensionAuthorizationRequestHandler"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "ASAuthorizationProviderExtensionAuthorizationRequestHandler"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_BeginAuthorizationWithRequest { internal static nint Value; }
         public void BeginAuthorizationWithRequest(AuthenticationServices.ASAuthorizationProviderExtensionAuthorizationRequest arg_request) =>
@@ -1429,7 +1438,8 @@ public static unsafe partial class AuthenticationServices
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(ASAuthorizationPublicKeyCredentialRegistrationRequestProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "ASAuthorizationPublicKeyCredentialRegistrationRequest"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "ASAuthorizationPublicKeyCredentialRegistrationRequest"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
@@ -1477,7 +1487,8 @@ public static unsafe partial class AuthenticationServices
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(ASCredentialRequestProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "ASCredentialRequest"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "ASCredentialRequest"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
@@ -1790,7 +1801,8 @@ public static unsafe partial class AuthenticationServices
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(ASAuthorizationPublicKeyCredentialDescriptorProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "ASAuthorizationPublicKeyCredentialDescriptor"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "ASAuthorizationPublicKeyCredentialDescriptor"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
@@ -1805,7 +1817,8 @@ public static unsafe partial class AuthenticationServices
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(ASAccountAuthenticationModificationControllerDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "ASAccountAuthenticationModificationControllerDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "ASAccountAuthenticationModificationControllerDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_AccountAuthenticationModificationControllerDidSuccessfullyCompleteRequestWithUserInfo { internal static nint Value; }
         public bool CanInvoke_AccountAuthenticationModificationControllerDidSuccessfullyCompleteRequestWithUserInfo() =>
@@ -1845,7 +1858,8 @@ public static unsafe partial class AuthenticationServices
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(ASAccountAuthenticationModificationControllerPresentationContextProvidingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "ASAccountAuthenticationModificationControllerPresentationContextProviding"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "ASAccountAuthenticationModificationControllerPresentationContextProviding"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_PresentationAnchorForAccountAuthenticationModificationController { internal static nint Value; }
         public AppKit.NSWindow PresentationAnchorForAccountAuthenticationModificationController(AuthenticationServices.ASAccountAuthenticationModificationController arg_controller) =>
@@ -1970,7 +1984,8 @@ public static unsafe partial class AuthenticationServices
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(ASPublicKeyCredentialProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "ASPublicKeyCredential"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "ASPublicKeyCredential"u8);
         public AuthenticationServices.ASAuthorizationCredentialProtocol AsASAuthorizationCredentialProtocol => new(Handle);
         private static class Cache_RawClientDataJSON { internal static nint Value; }
         public Foundation.NSData RawClientDataJSON() =>
@@ -1983,7 +1998,8 @@ public static unsafe partial class AuthenticationServices
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(ASAuthorizationPublicKeyCredentialAssertionProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "ASAuthorizationPublicKeyCredentialAssertion"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "ASAuthorizationPublicKeyCredentialAssertion"u8);
         public AuthenticationServices.ASPublicKeyCredentialProtocol AsASPublicKeyCredentialProtocol => new(Handle);
         private static class Cache_RawAuthenticatorData { internal static nint Value; }
         public Foundation.NSData RawAuthenticatorData() =>
@@ -2031,7 +2047,8 @@ public static unsafe partial class AuthenticationServices
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(ASAuthorizationPublicKeyCredentialAssertionRequestProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "ASAuthorizationPublicKeyCredentialAssertionRequest"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "ASAuthorizationPublicKeyCredentialAssertionRequest"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
@@ -2064,7 +2081,8 @@ public static unsafe partial class AuthenticationServices
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(ASAuthorizationWebBrowserExternallyAuthenticatableRequestProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "ASAuthorizationWebBrowserExternallyAuthenticatableRequest"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "ASAuthorizationWebBrowserExternallyAuthenticatableRequest"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_AuthenticatedContext { internal static nint Value; }
         public LocalAuthentication.LAContext AuthenticatedContext() =>
@@ -2077,7 +2095,8 @@ public static unsafe partial class AuthenticationServices
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(ASAuthorizationWebBrowserPlatformPublicKeyCredentialAssertionRequestProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "ASAuthorizationWebBrowserPlatformPublicKeyCredentialAssertionRequest"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "ASAuthorizationWebBrowserPlatformPublicKeyCredentialAssertionRequest"u8);
         private static class Cache_ClientData { internal static nint Value; }
         public AuthenticationServices.ASPublicKeyCredentialClientData ClientData() =>
             ((delegate* unmanaged<nint, nint, AuthenticationServices.ASPublicKeyCredentialClientData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ClientData.Value, Native.Library, "clientData"u8));
@@ -2190,7 +2209,8 @@ public static unsafe partial class AuthenticationServices
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(ASAuthorizationWebBrowserPlatformPublicKeyCredentialRegistrationRequestProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "ASAuthorizationWebBrowserPlatformPublicKeyCredentialRegistrationRequest"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "ASAuthorizationWebBrowserPlatformPublicKeyCredentialRegistrationRequest"u8);
         private static class Cache_ClientData { internal static nint Value; }
         public AuthenticationServices.ASPublicKeyCredentialClientData ClientData() =>
             ((delegate* unmanaged<nint, nint, AuthenticationServices.ASPublicKeyCredentialClientData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ClientData.Value, Native.Library, "clientData"u8));
@@ -2259,7 +2279,8 @@ public static unsafe partial class AuthenticationServices
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(ASAuthorizationWebBrowserPlatformPublicKeyCredentialProviderProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "ASAuthorizationWebBrowserPlatformPublicKeyCredentialProvider"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "ASAuthorizationWebBrowserPlatformPublicKeyCredentialProvider"u8);
         private static class Cache_CreateCredentialRegistrationRequestWithClientDataNameUserID { internal static nint Value; }
         public AuthenticationServices.ASAuthorizationPlatformPublicKeyCredentialRegistrationRequest CreateCredentialRegistrationRequestWithClientDataNameUserID(AuthenticationServices.ASPublicKeyCredentialClientData arg_clientData, Foundation.NSString arg_name, Foundation.NSData arg_userID) =>
             ((delegate* unmanaged<nint, nint, AuthenticationServices.ASPublicKeyCredentialClientData, Foundation.NSString, Foundation.NSData, AuthenticationServices.ASAuthorizationPlatformPublicKeyCredentialRegistrationRequest>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CreateCredentialRegistrationRequestWithClientDataNameUserID.Value, Native.Library, "createCredentialRegistrationRequestWithClientData:name:userID:"u8), arg_clientData, arg_name, arg_userID);
@@ -2299,7 +2320,8 @@ public static unsafe partial class AuthenticationServices
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(ASAuthorizationPublicKeyCredentialRegistrationProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "ASAuthorizationPublicKeyCredentialRegistration"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "ASAuthorizationPublicKeyCredentialRegistration"u8);
         public AuthenticationServices.ASPublicKeyCredentialProtocol AsASPublicKeyCredentialProtocol => new(Handle);
         private static class Cache_RawAttestationObject { internal static nint Value; }
         public Foundation.NSData RawAttestationObject() =>
@@ -2393,7 +2415,8 @@ public static unsafe partial class AuthenticationServices
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(ASAuthorizationWebBrowserSecurityKeyPublicKeyCredentialAssertionRequestProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "ASAuthorizationWebBrowserSecurityKeyPublicKeyCredentialAssertionRequest"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "ASAuthorizationWebBrowserSecurityKeyPublicKeyCredentialAssertionRequest"u8);
         private static class Cache_ClientData { internal static nint Value; }
         public AuthenticationServices.ASPublicKeyCredentialClientData ClientData() =>
             ((delegate* unmanaged<nint, nint, AuthenticationServices.ASPublicKeyCredentialClientData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ClientData.Value, Native.Library, "clientData"u8));
@@ -2430,7 +2453,8 @@ public static unsafe partial class AuthenticationServices
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(ASAuthorizationWebBrowserSecurityKeyPublicKeyCredentialProviderProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "ASAuthorizationWebBrowserSecurityKeyPublicKeyCredentialProvider"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "ASAuthorizationWebBrowserSecurityKeyPublicKeyCredentialProvider"u8);
         private static class Cache_CreateCredentialRegistrationRequestWithClientDataDisplayNameNameUserID { internal static nint Value; }
         public AuthenticationServices.ASAuthorizationSecurityKeyPublicKeyCredentialRegistrationRequest CreateCredentialRegistrationRequestWithClientDataDisplayNameNameUserID(AuthenticationServices.ASPublicKeyCredentialClientData arg_clientData, Foundation.NSString arg_displayName, Foundation.NSString arg_name, Foundation.NSData arg_userID) =>
             ((delegate* unmanaged<nint, nint, AuthenticationServices.ASPublicKeyCredentialClientData, Foundation.NSString, Foundation.NSString, Foundation.NSData, AuthenticationServices.ASAuthorizationSecurityKeyPublicKeyCredentialRegistrationRequest>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CreateCredentialRegistrationRequestWithClientDataDisplayNameNameUserID.Value, Native.Library, "createCredentialRegistrationRequestWithClientData:displayName:name:userID:"u8), arg_clientData, arg_displayName, arg_name, arg_userID);
@@ -2513,7 +2537,8 @@ public static unsafe partial class AuthenticationServices
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(ASAuthorizationWebBrowserSecurityKeyPublicKeyCredentialRegistrationRequestProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "ASAuthorizationWebBrowserSecurityKeyPublicKeyCredentialRegistrationRequest"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "ASAuthorizationWebBrowserSecurityKeyPublicKeyCredentialRegistrationRequest"u8);
         private static class Cache_ClientData { internal static nint Value; }
         public AuthenticationServices.ASPublicKeyCredentialClientData ClientData() =>
             ((delegate* unmanaged<nint, nint, AuthenticationServices.ASPublicKeyCredentialClientData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ClientData.Value, Native.Library, "clientData"u8));
@@ -2583,7 +2608,8 @@ public static unsafe partial class AuthenticationServices
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(ASAuthorizationProviderExtensionRegistrationHandlerProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "ASAuthorizationProviderExtensionRegistrationHandler"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "ASAuthorizationProviderExtensionRegistrationHandler"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_BeginDeviceRegistrationUsingLoginManagerOptionsCompletion { internal static nint Value; }
         public void BeginDeviceRegistrationUsingLoginManagerOptionsCompletion(AuthenticationServices.ASAuthorizationProviderExtensionLoginManager arg_loginManager, AuthenticationServices.ASAuthorizationProviderExtensionRequestOptions arg_options, nint arg_completion) =>

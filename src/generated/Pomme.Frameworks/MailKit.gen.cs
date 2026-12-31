@@ -29,7 +29,8 @@ public static unsafe partial class MailKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MEExtensionProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MEExtension"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MEExtension"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_HandlerForComposeSession { internal static nint Value; }
         public bool CanInvoke_HandlerForComposeSession() =>
@@ -56,7 +57,8 @@ public static unsafe partial class MailKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MEComposeSessionHandlerProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MEComposeSessionHandler"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MEComposeSessionHandler"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_MailComposeSessionDidBegin { internal static nint Value; }
         public void MailComposeSessionDidBegin(MailKit.MEComposeSession arg_session) =>
@@ -185,7 +187,8 @@ public static unsafe partial class MailKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MEMessageActionHandlerProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MEMessageActionHandler"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MEMessageActionHandler"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_DecideActionForMessageCompletionHandler { internal static nint Value; }
         public void DecideActionForMessageCompletionHandler(MailKit.MEMessage arg_message, nint arg_completionHandler) =>
@@ -200,7 +203,8 @@ public static unsafe partial class MailKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MEContentBlockerProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MEContentBlocker"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MEContentBlocker"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_ContentRulesJSON { internal static nint Value; }
         public Foundation.NSData ContentRulesJSON() =>
@@ -210,7 +214,8 @@ public static unsafe partial class MailKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MEMessageSecurityHandlerProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MEMessageSecurityHandler"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MEMessageSecurityHandler"u8);
         public MailKit.MEMessageEncoderProtocol AsMEMessageEncoderProtocol => new(Handle);
         public MailKit.MEMessageDecoderProtocol AsMEMessageDecoderProtocol => new(Handle);
         private static class Cache_ExtensionViewControllerForMessageSigners { internal static nint Value; }
@@ -315,7 +320,8 @@ public static unsafe partial class MailKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MEMessageEncoderProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MEMessageEncoder"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MEMessageEncoder"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_GetEncodingStatusForMessageComposeContextCompletionHandler { internal static nint Value; }
         public void GetEncodingStatusForMessageComposeContextCompletionHandler(MailKit.MEMessage arg_message, MailKit.MEComposeContext arg_composeContext, nint arg_completionHandler) =>
@@ -497,7 +503,8 @@ public static unsafe partial class MailKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(MEMessageDecoderProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "MEMessageDecoder"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MEMessageDecoder"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_DecodedMessageForMessageData { internal static nint Value; }
         public MailKit.MEDecodedMessage DecodedMessageForMessageData(Foundation.NSData arg_data) =>

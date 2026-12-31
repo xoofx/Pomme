@@ -476,7 +476,8 @@ public static unsafe partial class FSKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(FSManageableResourceMaintenanceOperationsProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "FSManageableResourceMaintenanceOperations"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "FSManageableResourceMaintenanceOperations"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_StartCheckWithTaskOptionsError { internal static nint Value; }
         public Foundation.NSProgress StartCheckWithTaskOptionsError(FSKit.FSTask arg_task, FSKit.FSTaskOptions arg_options, Foundation.NSError* arg_error) =>
@@ -682,7 +683,8 @@ public static unsafe partial class FSKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(FSVolumePathConfOperationsProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "FSVolumePathConfOperations"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "FSVolumePathConfOperations"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_MaximumLinkCount { internal static nint Value; }
         public nint MaximumLinkCount() =>
@@ -814,7 +816,8 @@ public static unsafe partial class FSKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(FSVolumeOperationsProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "FSVolumeOperations"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "FSVolumeOperations"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         public FSKit.FSVolumePathConfOperationsProtocol AsFSVolumePathConfOperationsProtocol => new(Handle);
         private static class Cache_MountWithOptionsReplyHandler { internal static nint Value; }
@@ -896,7 +899,8 @@ public static unsafe partial class FSKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(FSVolumeXattrOperationsProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "FSVolumeXattrOperations"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "FSVolumeXattrOperations"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_SupportedXattrNamesForItem { internal static nint Value; }
         public bool CanInvoke_SupportedXattrNamesForItem() =>
@@ -927,7 +931,8 @@ public static unsafe partial class FSKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(FSVolumeOpenCloseOperationsProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "FSVolumeOpenCloseOperations"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "FSVolumeOpenCloseOperations"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_OpenItemWithModesReplyHandler { internal static nint Value; }
         public void OpenItemWithModesReplyHandler(FSKit.FSItem arg_item, FSKit.FSVolumeOpenModes arg_modes, nint arg_reply) =>
@@ -950,7 +955,8 @@ public static unsafe partial class FSKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(FSVolumeReadWriteOperationsProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "FSVolumeReadWriteOperations"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "FSVolumeReadWriteOperations"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_ReadFromFileOffsetLengthIntoBufferReplyHandler { internal static nint Value; }
         public void ReadFromFileOffsetLengthIntoBufferReplyHandler(FSKit.FSItem arg_item, long arg_offset, nuint arg_length, FSKit.FSMutableFileDataBuffer arg_buffer, nint arg_reply) =>
@@ -963,7 +969,8 @@ public static unsafe partial class FSKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(FSVolumeAccessCheckOperationsProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "FSVolumeAccessCheckOperations"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "FSVolumeAccessCheckOperations"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_CheckAccessToItemRequestedAccessReplyHandler { internal static nint Value; }
         public void CheckAccessToItemRequestedAccessReplyHandler(FSKit.FSItem arg_theItem, FSKit.FSAccessMask arg_access, nint arg_reply) =>
@@ -983,7 +990,8 @@ public static unsafe partial class FSKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(FSVolumeRenameOperationsProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "FSVolumeRenameOperations"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "FSVolumeRenameOperations"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_SetVolumeNameReplyHandler { internal static nint Value; }
         public void SetVolumeNameReplyHandler(FSKit.FSFileName arg_name, nint arg_reply) =>
@@ -1003,7 +1011,8 @@ public static unsafe partial class FSKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(FSVolumePreallocateOperationsProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "FSVolumePreallocateOperations"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "FSVolumePreallocateOperations"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_PreallocateSpaceForItemAtOffsetLengthFlagsReplyHandler { internal static nint Value; }
         public void PreallocateSpaceForItemAtOffsetLengthFlagsReplyHandler(FSKit.FSItem arg_item, long arg_offset, nuint arg_length, FSKit.FSPreallocateFlags arg_flags, nint arg_reply) =>
@@ -1023,7 +1032,8 @@ public static unsafe partial class FSKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(FSVolumeItemDeactivationProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "FSVolumeItemDeactivation"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "FSVolumeItemDeactivation"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_DeactivateItemReplyHandler { internal static nint Value; }
         public void DeactivateItemReplyHandler(FSKit.FSItem arg_item, nint arg_reply) =>
@@ -1047,7 +1057,8 @@ public static unsafe partial class FSKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(FSVolumeKernelOffloadedIOOperationsProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "FSVolumeKernelOffloadedIOOperations"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "FSVolumeKernelOffloadedIOOperations"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_BlockmapFileOffsetLengthFlagsOperationIDPackerReplyHandler { internal static nint Value; }
         public void BlockmapFileOffsetLengthFlagsOperationIDPackerReplyHandler(FSKit.FSItem arg_file, long arg_offset, nuint arg_length, FSKit.FSBlockmapFlags arg_flags, nuint arg_operationID, FSKit.FSExtentPacker arg_packer, nint arg_reply) =>
@@ -1071,7 +1082,8 @@ public static unsafe partial class FSKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(FSFileSystemBaseProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "FSFileSystemBase"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "FSFileSystemBase"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_WipeResourceCompletionHandler { internal static nint Value; }
         public void WipeResourceCompletionHandler(FSKit.FSBlockDeviceResource arg_resource, nint arg_completion) =>
@@ -1105,7 +1117,8 @@ public static unsafe partial class FSKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(FSUnaryFileSystemOperationsProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "FSUnaryFileSystemOperations"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "FSUnaryFileSystemOperations"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_ProbeResourceReplyHandler { internal static nint Value; }
         public void ProbeResourceReplyHandler(FSKit.FSResource arg_resource, nint arg_reply) =>

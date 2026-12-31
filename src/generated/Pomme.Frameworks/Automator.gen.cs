@@ -86,11 +86,11 @@ public static unsafe partial class Automator
         public void SetProgressValue(double arg_progressValue) =>
             ((delegate* unmanaged<nint, nint, double, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetProgressValue.Value, Native.Library, "setProgressValue:"u8), arg_progressValue);
         private static class Cache_Output { internal static nint Value; }
-        public ObjCRuntime.ObjCObject* Output() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Output.Value, Native.Library, "output"u8));
+        public ObjCRuntime.ObjCObject Output() =>
+            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Output.Value, Native.Library, "output"u8));
         private static class Cache_SetOutput { internal static nint Value; }
-        public void SetOutput(ObjCRuntime.ObjCObject* arg_output) =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject*, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetOutput.Value, Native.Library, "setOutput:"u8), arg_output);
+        public void SetOutput(ObjCRuntime.ObjCObject arg_output) =>
+            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetOutput.Value, Native.Library, "setOutput:"u8), arg_output);
         private static class Cache_IsStopped { internal static nint Value; }
         public bool IsStopped() =>
             ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsStopped.Value, Native.Library, "isStopped"u8));
@@ -205,8 +205,8 @@ public static unsafe partial class Automator
         public void SetInput(ObjCRuntime.ObjCObject arg_input) =>
             ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetInput.Value, Native.Library, "setInput:"u8), arg_input);
         private static class Cache_Output { internal static nint Value; }
-        public ObjCRuntime.ObjCObject* Output() =>
-            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Output.Value, Native.Library, "output"u8));
+        public ObjCRuntime.ObjCObject Output() =>
+            ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Output.Value, Native.Library, "output"u8));
     }
     public readonly partial struct AMWorkflowController(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -282,7 +282,8 @@ public static unsafe partial class Automator
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(AMWorkflowControllerDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "AMWorkflowControllerDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "AMWorkflowControllerDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_WorkflowControllerWillRun { internal static nint Value; }
         public bool CanInvoke_WorkflowControllerWillRun() =>

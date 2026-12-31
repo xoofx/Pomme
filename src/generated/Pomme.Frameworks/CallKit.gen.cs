@@ -302,7 +302,8 @@ public static unsafe partial class CallKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(CXProviderDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "CXProviderDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "CXProviderDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_ProviderDidReset { internal static nint Value; }
         public void ProviderDidReset(CallKit.CXProvider arg_provider) =>
@@ -508,7 +509,8 @@ public static unsafe partial class CallKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(CXCallObserverDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "CXCallObserverDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "CXCallObserverDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_CallObserverCallChanged { internal static nint Value; }
         public void CallObserverCallChanged(CallKit.CXCallObserver arg_callObserver, CallKit.CXCall arg_call) =>
@@ -610,7 +612,8 @@ public static unsafe partial class CallKit
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(CXCallDirectoryExtensionContextDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "CXCallDirectoryExtensionContextDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "CXCallDirectoryExtensionContextDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_RequestFailedForExtensionContextWithError { internal static nint Value; }
         public void RequestFailedForExtensionContextWithError(CallKit.CXCallDirectoryExtensionContext arg_extensionContext, Foundation.NSError arg_error) =>

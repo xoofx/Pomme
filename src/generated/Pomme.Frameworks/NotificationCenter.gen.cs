@@ -10,7 +10,8 @@ public static unsafe partial class NotificationCenter
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NCWidgetProvidingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NCWidgetProviding"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NCWidgetProviding"u8);
         public Foundation.NSExtensionRequestHandlingProtocol AsNSExtensionRequestHandlingProtocol => new(Handle);
         private static class Cache_WidgetPerformUpdateWithCompletionHandler { internal static nint Value; }
         public bool CanInvoke_WidgetPerformUpdateWithCompletionHandler() =>
@@ -109,7 +110,8 @@ public static unsafe partial class NotificationCenter
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NCWidgetListViewDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NCWidgetListViewDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NCWidgetListViewDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_WidgetListViewControllerForRow { internal static nint Value; }
         public AppKit.NSViewController WidgetListViewControllerForRow(NotificationCenter.NCWidgetListViewController arg_list, nuint arg_row) =>
@@ -182,7 +184,8 @@ public static unsafe partial class NotificationCenter
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NCWidgetSearchViewDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NCWidgetSearchViewDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "NCWidgetSearchViewDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_WidgetSearchSearchForTermMaxResults { internal static nint Value; }
         public void WidgetSearchSearchForTermMaxResults(NotificationCenter.NCWidgetSearchViewController arg_controller, Foundation.NSString arg_searchTerm, nuint arg_max) =>

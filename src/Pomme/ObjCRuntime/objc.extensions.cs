@@ -84,8 +84,13 @@ public static unsafe partial class ObjCRuntime
         return new(handle);
     }
 
-    internal static ObjCProtocol GetProtocol(nint library, ReadOnlySpan<byte> name)
+    internal static ObjCProtocol GetProtocol(ref nint cache, nint library, ReadOnlySpan<byte> name)
     {
-        fixed (byte* p = name) return objc_getProtocol((sbyte*)p);
+        var handle = Volatile.Read(ref cache);
+        if (handle != 0) return new(handle);
+        fixed (byte* p = name) handle = objc_getProtocol((sbyte*)p).Handle;
+        // A protocol absent from the current images can be registered by a later framework.
+        if (handle != 0) Volatile.Write(ref cache, handle);
+        return new(handle);
     }
 }

@@ -10,7 +10,8 @@ public static unsafe partial class Vision
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(VNRequestRevisionProvidingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "VNRequestRevisionProviding"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "VNRequestRevisionProviding"u8);
         private static class Cache_RequestRevision { internal static nint Value; }
         public nuint RequestRevision() =>
             ((delegate* unmanaged<nint, nint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RequestRevision.Value, Native.Library, "requestRevision"u8));
@@ -953,7 +954,8 @@ public static unsafe partial class Vision
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(VNRequestProgressProvidingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "VNRequestProgressProviding"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "VNRequestProgressProviding"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_ProgressHandler { internal static nint Value; }
         public nint ProgressHandler() =>
@@ -969,7 +971,8 @@ public static unsafe partial class Vision
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(VNFaceObservationAcceptingProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "VNFaceObservationAccepting"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "VNFaceObservationAccepting"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_InputFaceObservations { internal static nint Value; }
         public Foundation.NSArray InputFaceObservations() =>

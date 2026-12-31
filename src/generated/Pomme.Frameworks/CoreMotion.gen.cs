@@ -246,7 +246,8 @@ public static unsafe partial class CoreMotion
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(CMFallDetectionDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "CMFallDetectionDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "CMFallDetectionDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_FallDetectionManagerDidDetectEventCompletionHandler { internal static nint Value; }
         public bool CanInvoke_FallDetectionManagerDidDetectEventCompletionHandler() =>
@@ -439,7 +440,8 @@ public static unsafe partial class CoreMotion
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(CMHeadphoneMotionManagerDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "CMHeadphoneMotionManagerDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "CMHeadphoneMotionManagerDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_HeadphoneMotionManagerDidConnect { internal static nint Value; }
         public bool CanInvoke_HeadphoneMotionManagerDidConnect() =>
@@ -862,7 +864,8 @@ public static unsafe partial class CoreMotion
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(CMWaterSubmersionManagerDelegateProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "CMWaterSubmersionManagerDelegate"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "CMWaterSubmersionManagerDelegate"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_ManagerDidUpdateEvent { internal static nint Value; }
         public void ManagerDidUpdateEvent(CoreMotion.CMWaterSubmersionManager arg_manager, CoreMotion.CMWaterSubmersionEvent arg_event) =>

@@ -28,7 +28,8 @@ public static unsafe partial class VideoToolbox
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(VTFrameProcessorConfigurationProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "VTFrameProcessorConfiguration"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "VTFrameProcessorConfiguration"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_IsSupported { internal static nint Value; }
         public static bool IsSupported(ObjCRuntime.ObjCClass receiver) =>
@@ -101,7 +102,8 @@ public static unsafe partial class VideoToolbox
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(VTFrameProcessorParametersProtocol value) => new(value.Handle);
-        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "VTFrameProcessorParameters"u8);
+        private static class Cache_Protocol { internal static nint Value; }
+        public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "VTFrameProcessorParameters"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_SourceFrame { internal static nint Value; }
         public VideoToolbox.VTFrameProcessorFrame SourceFrame() =>
