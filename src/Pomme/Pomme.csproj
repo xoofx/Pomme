@@ -14,8 +14,15 @@
   </PropertyGroup>
   <ItemGroup Condition="$([MSBuild]::IsOSPlatform('OSX'))">
     <None Include="$(PommeNativeDir)/libPommeNative.dylib" Link="libPommeNative.dylib"
-          CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+          CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest"
+          Pack="true" PackagePath="runtimes/osx-arm64/native/" />
+    <None Include="$(PommeNativeDir)/libPommeNative.a" Pack="true" PackagePath="buildTransitive/osx-arm64/" />
+    <None Include="../native/Pomme.targets" Pack="true" PackagePath="buildTransitive/" />
   </ItemGroup>
+  <Target Name="RequirePommeNative" BeforeTargets="GenerateNuspec">
+    <Error Condition="!$([MSBuild]::IsOSPlatform('OSX')) or !Exists('$(PommeNativeDir)/libPommeNative.a') or !Exists('$(PommeNativeDir)/libPommeNative.dylib')"
+           Text="Pack Pomme on macOS after building the native exception bridge." />
+  </Target>
   <Target Name="BuildPommeNative" BeforeTargets="PrepareForBuild"
           Condition="$([MSBuild]::IsOSPlatform('OSX'))"
           Inputs="../native/PommeException.m;../native/PommeException.h;../native/build.sh;../generated/Dispatch.gen.m"

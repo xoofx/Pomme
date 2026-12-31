@@ -10,4 +10,5 @@
   <ItemGroup>
     <ProjectReference Include="../../src/Pomme/Pomme.csproj" />
   </ItemGroup>
+  <Import Project="../../src/native/Pomme.targets" />
 </Project>

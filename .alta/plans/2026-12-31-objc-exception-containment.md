@@ -17,6 +17,6 @@ Missing protection must fail closed. No process-wide hooks or per-call runtime s
 ## Phases
 - [x] 1. Implement and test native exception snapshots and managed translation.
 - [x] 2. Generate protected arm64 message and C calls, guard runtime helpers and build native assets.
-- [ ] 3. Package and test CoreCLR and static NativeAOT consumption and trimming.
+- [x] 3. Package and test CoreCLR and static NativeAOT consumption and trimming.
 - [ ] 4. Exercise isolated failures, ABI shapes, nested callbacks, concurrency and ownership.
 - [ ] 5. Measure allocations, latency and size; verify regeneration, CI, docs and full suite.

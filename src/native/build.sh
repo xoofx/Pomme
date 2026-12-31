@@ -7,7 +7,9 @@ mkdir -p "$out"
 out=$(cd "$out" && pwd)
 cd "$(dirname "$0")"
 compile() {
-    xcrun --sdk macosx clang -target arm64-apple-macos26.0 -O2 -Wall -Werror \
+    # The bridge itself uses only long-standing Foundation APIs. Match .NET 11's
+    # NativeAOT linker baseline; the bindings still require macOS 26 at runtime.
+    xcrun --sdk macosx clang -target arm64-apple-macos14.0 -O2 -Wall -Werror \
         -fobjc-exceptions -fno-objc-arc -fvisibility=hidden -I. "$@"
 }
 compile -c PommeException.m -o "$out/Exception.o"
