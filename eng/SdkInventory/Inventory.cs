@@ -42,7 +42,7 @@ internal static class Inventory
         var includeRoot = Path.Combine(sdk, "usr/include");
         if (!Directory.Exists(includeRoot)) throw new IOException("SDK usr/include directory is missing.");
         var includes = Files(sdk, includeRoot).Where(IsHeader).Select(x => Relative(sdk, x)).ToList();
-        var selected = options.Frameworks.Distinct(StringComparer.Ordinal).Select(selector =>
+        var selected = options.All ? frameworks : options.Frameworks.Distinct(StringComparer.Ordinal).Select(selector =>
         {
             var matches = frameworks.Where(x => x.Name == selector || x.Path == selector).ToList();
             return matches.Count == 1 ? matches[0] :
@@ -65,6 +65,33 @@ internal static class Inventory
 
         return new Report(1, "Independent SDK declaration inventory; not binding coverage.",
             version, canonicalName, options.Target, options.Language, clangVersion, frameworks, includes, extractions);
+    }
+
+    internal static List<string> Compare(Report inventory, IEnumerable<string> manifest)
+    {
+        using var rows = manifest.GetEnumerator();
+        if (!rows.MoveNext() || rows.Current != $"#pomme-bindings-v1\t{inventory.SdkCanonicalName}\t{inventory.Target}")
+            throw new ArgumentException("Expected a Pomme binding manifest for the same SDK and target.");
+
+        var emitted = new HashSet<string>(StringComparer.Ordinal);
+        while (rows.MoveNext())
+        {
+            var row = rows.Current.Split('\t');
+            if (row.Length != 2 || row.Any(string.IsNullOrWhiteSpace))
+                throw new ArgumentException("Expected a Clang USR and a managed member name per row.");
+            emitted.Add(row[0]);
+        }
+
+        var gaps = new List<string>();
+        foreach (var group in inventory.Extractions)
+        {
+            if (group.Status != "extracted") continue;
+            var missing = group.Symbols.Where(s => !emitted.Contains(s.Usr)).ToArray();
+            Console.WriteLine($"{group.Framework}: {group.Symbols.Count - missing.Length}/{group.Symbols.Count} USRs matched");
+            foreach (var symbol in missing)
+                gaps.Add($"{symbol.Header}:{symbol.Line}\t{symbol.Kind}\t{symbol.Usr}");
+        }
+        return gaps;
     }
 
     internal static List<Framework> ScanFrameworks(string sdk)

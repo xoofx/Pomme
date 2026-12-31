@@ -3,6 +3,7 @@
 // See license.txt file in the project root for full license information.
 
 using System.Diagnostics;
+using System.Text.Json;
 using CppAst;
 using Pomme.CodeGen;
 
@@ -22,6 +23,7 @@ Console.Error.WriteLine("Preview only: the published parser lacks availability m
 #endif
 
 var sdk = Environment.GetEnvironmentVariable("SDKROOT") ?? Xcrun("--sdk", "macosx", "--show-sdk-path");
+const string target = "arm64-apple-macos26.0";
 var clang = Xcrun("clang", "-print-resource-dir");
 var options = new CppParserOptions
 {
@@ -34,7 +36,7 @@ var options = new CppParserOptions
     ParseComments = false,
     AdditionalArguments =
     {
-        "--target=arm64-apple-macos26.0", "-fblocks", "-isysroot", sdk,
+        "--target=" + target, "-fblocks", "-isysroot", sdk,
         "-resource-dir", clang,
     },
 };
@@ -61,7 +63,11 @@ if (compilation.HasErrors)
 
 var generator = new GeneratorApp(compilation);
 generator.Run(args[0]);
-if (args.Length == 2) generator.WriteManifest(args[1]);
+if (args.Length == 2)
+{
+    using var settings = JsonDocument.Parse(File.ReadAllText(Path.Combine(sdk, "SDKSettings.json")));
+    generator.WriteManifest(args[1], settings.RootElement.GetProperty("CanonicalName").GetString()!, target);
+}
 return 0;
 
 static string Xcrun(params string[] args)

@@ -2,7 +2,7 @@
 
 A dependency-free .NET 11 console tool, deliberately separate from Pomme's generator,
 generated source and tests. It produces a deterministic JSON inventory, **not binding
-coverage**. No binding files are read and no percentage is calculated.
+coverage**. Optionally compare its symbol identities with a generator manifest. No runtime coverage percentage is calculated.
 
 ## Run
 
@@ -23,7 +23,8 @@ scanned, but the real-SDK self-test requires 26.5. The default target is
 `arm64-apple-macos26.5`; use `--target x86_64-apple-macos26.5` for another architecture.
 Clang defaults to `/usr/bin/clang`; `--clang /absolute/path/to/clang` overrides it.
 
-- Omit `--framework` to discover/count files only, without invoking Clang.
+- Omit both `--framework` and `--all` to list files without invoking Clang.
+- Use `--all` to attempt each top-level and nested bundle in order. Expect a large report and failures where headers need special handling. This does not scan Swift declarations.
 - Repeat `--framework` to extract several frameworks independently. Use either an
   exact bundle name (`Metal`) or its SDK-relative path. Ambiguous names and unknown
   selectors fail rather than silently selecting something else.
@@ -75,10 +76,23 @@ Clang's symbol graph is not an exhaustive model of the SDK: preprocessing,
 availability, architecture, extraction support and language affect which records
 exist. This tool neither asserts completeness for macros/members/overloads nor
 inventories runtime-only or Swift-only APIs. Zero reported records is not zero APIs.
-For future coverage work, independently export emitted binding identities keyed by
-USR and match under the same SDK/target/language/toolchain, with explicit exclusion,
-unsupported, and failure categories. A symbol present here is not evidence that a
-usable binding exists, and a matching count alone cannot establish coverage.
+## Match generated declarations
+
+Pass `--bindings tmp/bindings.tsv --target arm64-apple-macos26.0` with the selected
+frameworks to compare by Clang USR. See [generation instructions](../../doc/readme.md#generation-and-coverage).
+The first TSV row records the SDK canonical name and target; both must match. Each
+remaining row associates one USR with a managed name. A property is mapped to
+its getter only if the parser's known accessors were emitted. The same USR can
+have several projections; it counts only once per extracted framework.
+
+The JSON inventory stays independent. The comparison writes a sorted-by-inventory
+list of unmatched symbols to `<output>.unmatched.tsv`, with header, line, kind and USR.
+Exit 2 means symbols remain unmatched; exit 1 takes precedence for invalid input,
+a failed extraction or a selected bundle without extractable headers. A match
+does not check signature, ownership, runtime availability or ABI. The Clang
+symbol graph uses ARC while the raw parser does not, and compiler versions can
+differ. An unmatched USR may denote a macro, unavailable declaration, alias,
+manual equivalent or a genuine gap. Review it rather than adjusting the denominator.
 
 ## Test
 

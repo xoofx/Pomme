@@ -21,17 +21,17 @@ internal sealed partial class GeneratorApp
 
     // Key by Clang USR, never by C# spelling: categories, aliases and class/instance
     // methods can all produce names which would be ambiguous in a text comparison.
-    public void WriteManifest(string path)
+    public void WriteManifest(string path, string sdk, string target)
     {
         var entries = _bound.Select(pair => (Info: compilation.DeclarationInfo.GetValueOrDefault(pair.Key), pair.Value))
             .Where(x => !string.IsNullOrEmpty(x.Info.Usr) && !x.Info.IsUnavailable)
             .Select(x => $"{x.Info.Usr}\t{x.Value}").Distinct().Order(StringComparer.Ordinal);
-        File.WriteAllLines(path, entries);
+        File.WriteAllLines(path, entries.Prepend($"#pomme-bindings-v1\t{sdk}\t{target}"));
     }
 #else
     // Compatibility with CppAst 0.26.0 for building the solution without sibling checkouts.
     private static bool Unavailable(ICppDeclaration declaration) => false;
     private static bool Optional(CppFunction function) => false;
-    public void WriteManifest(string path) => throw new NotSupportedException("The released parser does not expose USRs.");
+    public void WriteManifest(string path, string sdk, string target) => throw new NotSupportedException("The released parser does not expose USRs.");
 #endif
 }

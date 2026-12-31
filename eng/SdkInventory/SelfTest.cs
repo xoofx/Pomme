@@ -47,6 +47,8 @@ internal static class SelfTest
             fixtureOptions.Frameworks.AddRange(["Widget", "Nested", "SwiftOnly"]);
             var report = await Inventory.Create(fixtureOptions);
             Check(report.Frameworks.Count == 3, "public, nested and Swift-only framework discovery");
+            var all = await Inventory.Create(new Options { Sdk = root, Clang = options.Clang, All = true });
+            Check(all.Extractions.Count == 3, "--all includes nested and Swift-only bundles");
             Check(report.PublicHeaderCount == 5 && report.UsrIncludeHeaders.Count == 2, "header counts and alias deduplication");
             Check(report.Frameworks.Single(x => x.Name == "SwiftOnly").HasSwiftModule, "Swift module marker");
             var widget = report.Extractions.Single(x => x.Framework == bundle);
@@ -60,6 +62,14 @@ internal static class SelfTest
             Check(report.Extractions.Single(x => x.Framework.Contains("SwiftOnly.framework", StringComparison.Ordinal)).Status == "no-public-headers",
                 "Swift-only extraction is explicitly unavailable");
             Check(Inventory.Serialize(report) == Inventory.Serialize(await Inventory.Create(fixtureOptions)), "byte-identical fixture rerun");
+
+            var heading = $"#pomme-bindings-v1\t{report.SdkCanonicalName}\t{report.Target}";
+            var symbols = report.Extractions.SelectMany(x => x.Symbols).ToArray();
+            var manifest = symbols.Select(x => x.Usr + "\tWidget." + x.Name).Prepend(heading).ToArray();
+            Check(Inventory.Compare(report, manifest).Count == 0, "matching manifest");
+            var gaps = Inventory.Compare(report, manifest.SkipLast(1));
+            Check(gaps.Count == 1 && gaps[0].EndsWith(symbols[^1].Usr, StringComparison.Ordinal), "missing declaration");
+            await Throws(() => { Inventory.Compare(report, ["bad header"]); return Task.FromResult(report); }, "manifest mismatch");
 
             // Validate ownership filtering, duplicate USRs and ordinal ordering independently of Clang output ordering.
             var header = Path.Combine(root, bundle, "Headers/Extra.h");
