@@ -3,7 +3,9 @@
 set -eu
 cd "$(dirname "$0")/.."
 project=samples/HelloPomme
-dotnet publish "$project" -r osx-arm64 -c Release -p:StripSymbols=false -o tmp/aot
+# Exercise source-based linking outside the default obj directory.
+artifacts="$PWD/tmp/aot-artifacts"
+dotnet publish "$project" -r osx-arm64 -c Release -p:StripSymbols=false --artifacts-path "$artifacts" -o tmp/aot
 test ! -e tmp/aot/libPommeNative.dylib
 tmp/aot/HelloPomme
 nm -j tmp/aot/HelloPomme > tmp/aot/native-symbols.txt
@@ -13,7 +15,7 @@ if grep -Eq '^_pomme_v1_.*(MTL|CGRect|CATransform3D)' tmp/aot/native-symbols.txt
     exit 1
 fi
 echo "Linked protected entry points: $(grep -c '^_pomme_v1_' tmp/aot/native-symbols.txt)"
-map="$project/obj/Release/net11.0/osx-arm64/native/HelloPomme.map.xml"
+map="$artifacts/obj/HelloPomme/release_osx-arm64/native/HelloPomme.map.xml"
 grep -q 'Pomme_Pomme_Foundation_NSString' "$map"
 if grep -E 'Pomme_Pomme_(Metal|AppKit|Foundation_(NSURL|NSCalendar|NSString_Cache_Substring))' "$map"; then
     echo "Unexpected bindings in the NativeAOT map" >&2

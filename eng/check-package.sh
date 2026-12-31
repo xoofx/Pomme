@@ -34,6 +34,10 @@ for name, dependency in dependencies.items():
         assert all(link.startswith("https://") for link in re.findall(r"\]\(([^)]+)\)", readme)), name
 print("Verified XML documentation, README links and package version constraints.")
 PY
+# Two independent top-level packages must not silently resolve to a mixed runtime.
+other="$version.2"
+(cd src && dotnet pack Pomme -c Release --no-build -p:MinVerVersionOverride="$other" -p:PackageOutputPath="$work/feed" &&
+    dotnet pack Pomme.Matter -c Release --no-build -p:MinVerVersionOverride="$other" -p:PackageOutputPath="$work/feed")
 mkdir "$work/app"
 cp eng/PackageProbe/Program.cs "$work/app/"
 cat > "$work/app/Consumer.csproj" <<EOF
@@ -41,6 +45,7 @@ cat > "$work/app/Consumer.csproj" <<EOF
   <PropertyGroup>
     <TargetFramework>net11.0</TargetFramework>
     <OutputType>Exe</OutputType>
+    <MatterVersion>$version</MatterVersion>
     <ImplicitUsings>enable</ImplicitUsings>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <InvariantGlobalization>true</InvariantGlobalization>
@@ -48,12 +53,18 @@ cat > "$work/app/Consumer.csproj" <<EOF
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Pomme.Frameworks" Version="[$version]" />
-    <PackageReference Include="Pomme.Matter" Version="[$version]" />
+    <PackageReference Include="Pomme.Matter" Version="[\$(MatterVersion)]" />
   </ItemGroup>
 </Project>
 EOF
 cd "$work/app"
 ulimit -c 0
+if dotnet restore --source "$work/feed" -p:MatterVersion="$other" > "$work/conflict.log" 2>&1; then
+    echo "Mixed Pomme packages were accepted" >&2
+    exit 1
+fi
+grep -Eq 'NU1107:.*Pomme|NU1608:.*Pomme' "$work/conflict.log" || { cat "$work/conflict.log"; exit 1; }
+echo "Conflicting Pomme runtime requirements rejected."
 dotnet publish -c Release -r osx-arm64 --no-self-contained -o "$work/jit"
 test -f "$work/jit/libPommeNative.dylib"
 "$work/jit/Consumer"

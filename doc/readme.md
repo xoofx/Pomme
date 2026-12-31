@@ -106,7 +106,7 @@ sh eng/measure-dispatch.sh
 sh eng/check-samples.sh all
 ```
 
-The ABI file is a compile-only reference, not a runtime dependency. [Exception probes](../eng/ExceptionProbe/README.md) run intentionally failing operations in child processes. The package probe consumes local packages on both runtimes and checks that a missing bridge fails closed. The NativeAOT check executes a Foundation-only consumer and inspects its compiler map and strings for unrelated bindings. It is not a guarantee about every possible consumer. Tests measure **managed allocations on the calling thread after warm-up**, not native allocations, initial framework loading, block creation, exceptions or explicit string conversions. Metal integration tests require a GPU; an inconclusive test does not verify that path.
+The ABI file is a compile-only reference, not a runtime dependency. [Exception probes](../eng/ExceptionProbe/README.md) run intentionally failing operations in child processes. The package probe rejects mixed runtime dependencies, runs a local feed consumer on both runtimes and checks that a missing bridge fails closed. The NativeAOT check executes a Foundation-only consumer and inspects its compiler map and strings for unrelated bindings. It is not a guarantee about every possible consumer. Tests measure **managed allocations on the calling thread after warm-up**, not native allocations, initial framework loading, block creation, exceptions or explicit string conversions. Metal integration tests require a GPU; an inconclusive test does not verify that path.
 
 ## Generation and coverage
 

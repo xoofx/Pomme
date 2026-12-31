@@ -19,6 +19,13 @@
     <None Include="$(PommeNativeDir)/libPommeNative.a" Pack="true" PackagePath="buildTransitive/osx-arm64/" />
     <None Include="../native/Pomme.targets" Pack="true" PackagePath="buildTransitive/" />
   </ItemGroup>
+  <!-- Source consumers must resolve the same archive that this project built, even
+       when the SDK places intermediates outside the project (e.g. ArtifactsPath). -->
+  <Target Name="GetPommeNativeArchive" Returns="@(_PommeArchive)">
+    <ItemGroup>
+      <_PommeArchive Include="$([MSBuild]::NormalizePath('$(MSBuildProjectDirectory)', '$(PommeNativeDir)', 'libPommeNative.a'))" />
+    </ItemGroup>
+  </Target>
   <Target Name="RequirePommeNative" BeforeTargets="GenerateNuspec">
     <Error Condition="!$([MSBuild]::IsOSPlatform('OSX')) or !Exists('$(PommeNativeDir)/libPommeNative.a') or !Exists('$(PommeNativeDir)/libPommeNative.dylib')"
            Text="Pack Pomme on macOS after building the native exception bridge." />
