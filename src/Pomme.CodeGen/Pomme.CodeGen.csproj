@@ -5,7 +5,10 @@
     <RuntimeIdentifier>$(NETCoreSdkRuntimeIdentifier)</RuntimeIdentifier>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="CppAst.CodeGen" Condition="'$(CppAstCodeGenProject)' == ''" />
-    <ProjectReference Include="$(CppAstCodeGenProject)" Condition="'$(CppAstCodeGenProject)' != ''" />
+    <PackageReference Include="CppAst.CodeGen" Condition="'$(UseLocalCppAst)' != 'true'" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(UseLocalCppAst)' == 'true'">
+    <ProjectReference Include="../../../CppAst.NET/src/CppAst/CppAst.csproj" />
+    <ProjectReference Include="../../../CppAst.CodeGen/src/CppAst.CodeGen/CppAst.CodeGen.csproj" />
   </ItemGroup>
 </Project>

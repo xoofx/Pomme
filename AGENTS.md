@@ -62,4 +62,4 @@ Run native tests on a Mac. Report the architecture, SDK version, skipped tests a
 
 ## Local References
 
-By default the generator uses NuGet. For local work pass `-p:CppAstCodeGenProject="$HOME/code/CppAst.CodeGen/src/CppAst.CodeGen/CppAst.CodeGen.csproj"` to `dotnet build` or `dotnet run`. Verify the released dependency path again before shipping.
+By default the generator uses NuGet. Check out `../CppAst.NET` and `../CppAst.CodeGen` beside Pomme, then from `src` run `dotnet build Pomme.CodeGen -c Release -p:UseLocalCppAst=true`. Pass the same switch to `dotnet run` to test local changes. Keep paths relative to the project, not the user profile. The C consumer is in `../XenoAtom/XenoAtom.Interop` relative to the repository root. Verify the released dependency path again before shipping.
