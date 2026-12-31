@@ -49,7 +49,7 @@ Each executable checks its native results and exits nonzero on failure.
 | Project | Demonstrates |
 | --- | --- |
 | [HelloPomme](HelloPomme/Program.cs) | Autorelease scope, Unicode and NSString length. Minimal NativeAOT consumer. |
-| [FoundationJson](FoundationJson/Program.cs) | NSData, JSON serialization, dictionary and array views, and ordinary NSError handling. |
+| [FoundationJson](FoundationJson/Program.cs) | NSData, JSON serialization, dictionary views, typed array enumeration and ordinary NSError handling. |
 | [OperationQueue](OperationQueue/Program.cs) | NSBlockOperation, native execution dependencies, callback failures and worker pools. |
 | [ScriptHost](ScriptHost/Program.cs) | Passing an NSString to JavaScriptCore, reading object properties and handling a JS exception. |
 | [MetalCompute](MetalCompute/Program.cs) | Compiling a moving-average kernel, reading shared buffers, checking a completion handler and comparing 1,003 GPU results with the CPU. |

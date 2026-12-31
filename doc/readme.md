@@ -70,7 +70,34 @@ if (receiver.CanInvoke_DebugDescription())
 
 Check optional selectors with their generated `CanInvoke_` methods. Use `RespondsToSelector` and `ConformsToProtocol` for dynamic checks. A class can adopt multiple protocols. [FrameworkTests](../src/Pomme.Tests/FrameworkTests.cs) registers a native subclass with a managed `UnmanagedCallersOnly` implementation. Its native type encoding and function pointer signature must agree. Managed exceptions must never escape a native callback.
 
-`ObjCBlock` owns one copied native block for **void (^)(void)** only. Use `WithHandle` for the duration of a call; the receiver must copy the block if it escapes. Dispose the managed owner even if the native receiver took a copy. Inspect `Exception` after completion. Do not pass an async lambda. Creating a block allocates managed and native state; reuse a previously constructed delegate to avoid a closure per call. For Metal scheduling and completion, create a reusable `Metal.MTLCommandBufferHandler` and register it with `AddScheduledHandler` or `AddCompletedHandler` before committing. Its argument is a borrowed command buffer protocol view. Inspect the handler's `Exception` after completion. For display notifications, use `drawable.AsMTLDrawableProtocol.AddPresentedHandler(handler)` with an `MTLDrawablePresentedHandler` before presenting. GPU completion is not the same as presentation. Other block signatures remain raw pointers; never pass a parameterless block where an argument is required.
+### Choosing a block
+
+Use the exact native signature. Creating a handler allocates managed and native state. Reuse it for repeated calls. Arguments are borrowed during the callback; callbacks must be synchronous, never async lambdas. Inspect `Exception` after completion: the first failure is recorded instead of unwinding through native code.
+
+| Native operation | Handler and lifetime |
+| --- | --- |
+| `void (^)(void)` | `ObjCBlock.WithHandle` lends a pointer for one call. The receiver must copy it if it escapes. |
+| [Array enumeration](../samples/FoundationJson/Program.cs) | `NSArrayEnumerationHandler` receives the object, index and `ref bool stop`. Set it to true to stop. Concurrent enumeration may already have other callbacks in flight. |
+| Notification delivery | `NSNotificationHandler` receives a notification. A nil queue runs on the posting thread. Posting to another queue can block; don't suspend it or hold a lock the callback needs. |
+| Command scheduling or completion | Register `MTLCommandBufferHandler` before committing. The argument is a borrowed command buffer protocol view. |
+| [Drawable presentation](../samples/MetalWindows/Renderer.cs) | Register `MTLDrawablePresentedHandler` before presenting. GPU completion is not a presentation notification. |
+
+Disposal releases the caller's block, not the receiver's native copies. Remove observers explicitly:
+
+```csharp
+var center = Foundation.NSNotificationCenter.DefaultCenter();
+var name = Foundation.NSString.FromString("Example.Changed");
+using var handler = new Foundation.NSNotificationHandler(note => Console.WriteLine(note.Name()));
+var token = center.AddObserverForNameObjectQueueUsingBlock(name, default, default, handler);
+try
+{
+    center.PostNotificationNameObject(name, default);
+    if (handler.Exception != null) throw new InvalidOperationException("Observer failed", handler.Exception);
+}
+finally { center.RemoveObserver(token); }
+```
+
+Other block signatures remain raw pointers. Never substitute a parameterless block for a callback that takes arguments.
 
 ## Metal compute
 

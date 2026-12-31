@@ -22,6 +22,7 @@ verify the exposed surface independently. Push reviewed increments to main.
 - [x] 6. Publish dependencies; switch Pomme and XenoAtom.Interop to NuGet
 - [x] Custom source output paths and NuGet conflict checks
 - [x] Typed opaque C references and Core Foundation spans
-- [ ] Foundation callback checks
+- [x] Foundation callback checks
+- [ ] Reconcile factory, Metal lifetime and release review findings
 - [ ] 7. User guide, reviews, CI, consumer checks and reconciliation
 - [ ] 8. Release Pomme 0.1.0 and verify the tag workflow

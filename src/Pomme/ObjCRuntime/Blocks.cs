@@ -28,14 +28,26 @@ public sealed unsafe partial class ObjCBlock : IDisposable
     private readonly State _state;
 
     /// <summary>Creates a native-owned block. Even synchronous use has a native allocation.</summary>
-    public ObjCBlock(Action callback) : this(callback, (delegate* unmanaged[Cdecl]<Literal*, void>)&Invoke, false) { }
+    public ObjCBlock(Action callback) : this(callback, (delegate* unmanaged[Cdecl]<Literal*, void>)&Invoke, EmptyAbi.Descriptor) { }
 
-    // Only expose object-argument blocks to typed wrappers. Their signature is not
+    // Only expose typed-argument blocks to typed wrappers. Their signatures are not
     // interchangeable with the parameterless block accepted by libdispatch.
-    internal static ObjCBlock CreateObjectHandler(Action<nint> callback) =>
-        new(callback, (delegate* unmanaged[Cdecl]<Literal*, nint, void>)&InvokeObject, true);
+    internal sealed class ObjectSignature
+    {
+        private readonly Descriptor* _descriptor;
 
-    private ObjCBlock(Delegate callback, void* invoke, bool hasObject)
+        internal ObjectSignature(ReadOnlySpan<byte> signature) => _descriptor = CreateDescriptor(signature);
+
+        internal ObjCBlock Create(Action<nint> callback) =>
+            new(callback, (delegate* unmanaged[Cdecl]<Literal*, nint, void>)&InvokeObject, _descriptor);
+    }
+
+    internal delegate void ObjectIndexStopCallback(nint obj, nuint index, ref bool stop);
+
+    internal static ObjCBlock CreateObjectIndexStopHandler(ObjectIndexStopCallback callback) =>
+        new(callback, (delegate* unmanaged[Cdecl]<Literal*, nint, nuint, byte*, void>)&InvokeObjectIndexStop, ObjectIndexStopAbi.Descriptor);
+
+    private ObjCBlock(Delegate callback, void* invoke, Descriptor* descriptor)
     {
         ArgumentNullException.ThrowIfNull(callback);
         ObjCRuntime.RequireSupportedPlatform();
@@ -46,13 +58,13 @@ public sealed unsafe partial class ObjCBlock : IDisposable
         }
 
         // Initialize ABI metadata and allocate the owner before acquiring a native/GC root.
-        var descriptor = hasObject ? Abi.ObjectDescriptor : Abi.EmptyDescriptor;
+        var stackClass = Abi.StackClass;
         _handle = new BlockHandle();
         _state = new State(callback);
         var context = GCHandle.ToIntPtr(GCHandle.Alloc(_state));
         var literal = new Literal
         {
-            Isa = Abi.StackClass,
+            Isa = stackClass,
             Flags = (1 << 25) | (1 << 30), // BLOCK_HAS_COPY_DISPOSE | BLOCK_HAS_SIGNATURE
             Invoke = invoke,
             Descriptor = descriptor,
@@ -99,18 +111,28 @@ public sealed unsafe partial class ObjCBlock : IDisposable
         WithHandle(use, static (pointer, action) => action(pointer));
     }
 
-    // Metal uses explicit state to avoid allocating a closure for each registration.
+    // Typed wrappers pass explicit state to avoid allocating a closure per call.
     internal void WithHandle<TState>(TState state, Action<nint, TState> use)
     {
         ArgumentNullException.ThrowIfNull(use);
         // SafeHandle can still accept AddRef after Dispose while another lease is active.
         // Detach the owner on disposal; each existing lease keeps its own reference.
+        WithHandle((state, use), static (pointer, args) =>
+        {
+            args.use(pointer, args.state);
+            return true;
+        });
+    }
+
+    internal TResult WithHandle<TState, TResult>(TState state, Func<nint, TState, TResult> use)
+    {
+        ArgumentNullException.ThrowIfNull(use);
         var handle = Volatile.Read(ref _handle) ?? throw new ObjectDisposedException(nameof(ObjCBlock));
         var added = false;
         try
         {
             handle.DangerousAddRef(ref added);
-            use(handle.DangerousGetHandle(), state);
+            return use(handle.DangerousGetHandle(), state);
         }
         finally
         {
@@ -151,34 +173,41 @@ public sealed unsafe partial class ObjCBlock : IDisposable
     private static class Abi
     {
         internal static readonly nint StackClass;
-        internal static readonly Descriptor* EmptyDescriptor;
-        internal static readonly Descriptor* ObjectDescriptor;
 
         static Abi()
         {
             // Keep the system library loaded for the unmanaged entry points' lifetime.
             var library = NativeLibrary.Load(SystemLibrary);
             StackClass = NativeLibrary.GetExport(library, "_NSConcreteStackBlock");
-            // The implicit block occupies the first pointer slot, followed by any argument.
-            EmptyDescriptor = CreateDescriptor("v8@?0\0"u8);
-            ObjectDescriptor = CreateDescriptor("v16@?0@8\0"u8);
         }
+    }
 
-        private static Descriptor* CreateDescriptor(ReadOnlySpan<byte> signature)
+    private static Descriptor* CreateDescriptor(ReadOnlySpan<byte> signature)
+    {
+        // Type-lifetime storage: a native copy must never reference movable/temporary metadata.
+        var descriptor = (Descriptor*)RuntimeHelpers.AllocateTypeAssociatedMemory(
+            typeof(ObjCBlock), sizeof(Descriptor) + signature.Length);
+        *descriptor = new Descriptor
         {
-            // Type-lifetime storage: a native copy must never reference movable/temporary metadata.
-            var descriptor = (Descriptor*)RuntimeHelpers.AllocateTypeAssociatedMemory(
-                typeof(ObjCBlock), sizeof(Descriptor) + signature.Length);
-            *descriptor = new Descriptor
-            {
-                Size = (nuint)sizeof(Literal),
-                Copy = &Copy,
-                Dispose = &Destroy,
-                Signature = (byte*)(descriptor + 1),
-            };
-            signature.CopyTo(new Span<byte>(descriptor->Signature, signature.Length));
-            return descriptor;
-        }
+            Size = (nuint)sizeof(Literal),
+            Copy = &Copy,
+            Dispose = &Destroy,
+            Signature = (byte*)(descriptor + 1),
+        };
+        signature.CopyTo(new Span<byte>(descriptor->Signature, signature.Length));
+        return descriptor;
+    }
+
+    // Isolate each shape's descriptor so NativeAOT retains only reachable block shapes.
+    // The implicit block occupies the first pointer slot, followed by any arguments.
+    private static class EmptyAbi
+    {
+        internal static readonly Descriptor* Descriptor = CreateDescriptor("v8@?0\0"u8);
+    }
+
+    private static class ObjectIndexStopAbi
+    {
+        internal static readonly Descriptor* Descriptor = CreateDescriptor("v32@?0@8Q16^B24\0"u8);
     }
 
     private sealed class State(Delegate callback)
@@ -208,27 +237,76 @@ public sealed unsafe partial class ObjCBlock : IDisposable
     private static State GetState(Literal* block) =>
         (State)GCHandle.FromIntPtr(block->Context).Target!;
 
-    [UnmanagedCallersOnly(CallConvs = [typeof(CallConvCdecl)])]
-    private static void Invoke(Literal* block) => InvokeCore(block, 0);
+    private static (State State, Delegate Callback) GetInvocationTarget(Literal* block)
+    {
+        var state = GetState(block);
+        var callback = Volatile.Read(ref state.Callback)
+            ?? throw new InvalidOperationException("Managed block callback was already released.");
+        return (state, callback);
+    }
 
     [UnmanagedCallersOnly(CallConvs = [typeof(CallConvCdecl)])]
-    private static void InvokeObject(Literal* block, nint argument) => InvokeCore(block, argument);
-
-    private static void InvokeCore(Literal* block, nint argument)
+    private static void Invoke(Literal* block)
     {
         try
         {
-            var state = GetState(block);
-            var callback = Volatile.Read(ref state.Callback)
-                ?? throw new InvalidOperationException("Managed block callback was already released.");
+            var (state, callback) = GetInvocationTarget(block);
             try
             {
-                if (callback is Action action) action();
-                else ((Action<nint>)callback)(argument);
+                ((Action)callback)();
             }
             catch (Exception exception)
             {
                 Interlocked.CompareExchange(ref state.Exception, exception, null);
+            }
+        }
+        catch (Exception exception)
+        {
+            Environment.FailFast("Invalid managed block context during invocation.", exception);
+        }
+    }
+
+    [UnmanagedCallersOnly(CallConvs = [typeof(CallConvCdecl)])]
+    private static void InvokeObject(Literal* block, nint argument)
+    {
+        try
+        {
+            var (state, callback) = GetInvocationTarget(block);
+            try
+            {
+                ((Action<nint>)callback)(argument);
+            }
+            catch (Exception exception)
+            {
+                Interlocked.CompareExchange(ref state.Exception, exception, null);
+            }
+        }
+        catch (Exception exception)
+        {
+            Environment.FailFast("Invalid managed block context during invocation.", exception);
+        }
+    }
+
+    [UnmanagedCallersOnly(CallConvs = [typeof(CallConvCdecl)])]
+    private static void InvokeObjectIndexStop(Literal* block, nint obj, nuint index, byte* stop)
+    {
+        try
+        {
+            var (state, callback) = GetInvocationTarget(block);
+            var shouldStop = stop != null && *stop != 0;
+            var initialStop = shouldStop;
+            try
+            {
+                ((ObjectIndexStopCallback)callback)(obj, index, ref shouldStop);
+            }
+            catch (Exception exception)
+            {
+                Interlocked.CompareExchange(ref state.Exception, exception, null);
+            }
+            finally
+            {
+                // Never clear a stop already requested by another enumerator.
+                if (stop != null && shouldStop && !initialStop) *stop = 1;
             }
         }
         catch (Exception exception)

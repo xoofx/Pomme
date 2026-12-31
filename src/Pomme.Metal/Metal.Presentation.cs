@@ -11,13 +11,14 @@ public static partial class Metal
     /// Disposing the handler releases the caller's copy, not callbacks already registered with Metal.</remarks>
     public sealed class MTLDrawablePresentedHandler : IDisposable
     {
+        private static readonly ObjCBlock.ObjectSignature s_signature = new("v16@?0@\"<MTLDrawable>\"8\0"u8);
         internal readonly ObjCBlock Block;
 
         /// <summary>Create one managed callback and its native block.</summary>
         public MTLDrawablePresentedHandler(Action<MTLDrawableProtocol> callback)
         {
             ArgumentNullException.ThrowIfNull(callback);
-            Block = ObjCBlock.CreateObjectHandler(handle => callback(new(handle)));
+            Block = s_signature.Create(handle => callback(new(handle)));
         }
 
         /// <summary>The first managed callback failure, if any.</summary>

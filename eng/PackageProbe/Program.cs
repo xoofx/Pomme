@@ -29,6 +29,21 @@ if (text.Length() != 5 || AppKit.NSPasteboardTypeString.Length() == 0 ||
     CoreGraphics.CGRectZero.size.width != 0)
     throw new Exception("Package dispatch check failed.");
 
+var center = Foundation.NSNotificationCenter.DefaultCenter();
+var delivered = false;
+using var observer = new Foundation.NSNotificationHandler(_ => delivered = true);
+var token = center.AddObserverForNameObjectQueueUsingBlock(text, default, default, observer);
+try
+{
+    observer.Dispose(); // The center must own a native copy independent of the handler.
+    center.PostNotificationNameObject(text, default);
+    if (!delivered || observer.Exception != null) throw new Exception("Notification delivery failed.", observer.Exception);
+}
+finally
+{
+    center.RemoveObserver(token);
+}
+
 try
 {
     text.CharacterAtIndex(100);

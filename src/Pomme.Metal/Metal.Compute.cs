@@ -272,13 +272,14 @@ public static unsafe partial class Metal
     /// </remarks>
     public sealed class MTLCommandBufferHandler : IDisposable
     {
+        private static readonly ObjCBlock.ObjectSignature s_signature = new("v16@?0@\"<MTLCommandBuffer>\"8\0"u8);
         internal readonly ObjCBlock Block;
 
         /// <summary>Create one managed callback and its native block.</summary>
         public MTLCommandBufferHandler(Action<MTLCommandBufferProtocol> callback)
         {
             ArgumentNullException.ThrowIfNull(callback);
-            Block = ObjCBlock.CreateObjectHandler(handle => callback(new(handle)));
+            Block = s_signature.Create(handle => callback(new(handle)));
         }
 
         /// <summary>The first managed callback failure, if any. Inspect after completion.</summary>

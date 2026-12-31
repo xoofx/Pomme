@@ -19,8 +19,10 @@ unsafe
     var fruit = new NSString(dictionary.ObjectForKey(NSString.FromUtf8("fruit"u8)).Handle);
     var quantities = new NSArray(dictionary.ObjectForKey(NSString.FromUtf8("quantities"u8)).Handle);
     var total = 0;
-    for (nuint i = 0; i < quantities.Count(); i++)
-        total += new NSNumber(quantities.ObjectAtIndex(i).Handle).IntValue();
+    using var sum = new NSArrayEnumerationHandler((ObjCRuntime.ObjCObject item, nuint _, ref bool _) =>
+        total += new NSNumber(item.Handle).IntValue());
+    quantities.EnumerateObjectsUsingBlock(sum);
+    if (sum.Exception != null) throw new InvalidDataException("Invalid quantity.", sum.Exception);
     if (fruit.ToString() != "Pêche" || total != 26) throw new InvalidDataException("Unexpected JSON values.");
 
     var json = NSJSONSerialization.DataWithJSONObjectOptionsError(root, NSJSONWritingOptions.NSJSONWritingSortedKeys, &error);
