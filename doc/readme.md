@@ -50,7 +50,7 @@ if (receiver.CanInvoke_DebugDescription())
 
 Check optional selectors with their generated `CanInvoke_` methods. Use `RespondsToSelector` and `ConformsToProtocol` for dynamic checks. A class can adopt multiple protocols. [FrameworkTests](../src/Pomme.Tests/FrameworkTests.cs) registers a native subclass with a managed `UnmanagedCallersOnly` implementation. Its native type encoding and function pointer signature must agree. Managed exceptions must never escape a native callback.
 
-`ObjCBlock` owns one copied native block for **void (^)(void)** only. Use `WithHandle` for the duration of a call; the receiver must copy the block if it escapes. Dispose the managed owner even if the native receiver took a copy. Inspect `Exception` after completion. Do not pass an async lambda. Creating a block allocates managed and native state; reuse a previously constructed delegate to avoid a closure per call. For Metal scheduling and completion, create a reusable `Metal.MTLCommandBufferHandler` and register it with `AddScheduledHandler` or `AddCompletedHandler` before committing. Its argument is a borrowed command buffer protocol view. Inspect the handler's `Exception` after completion. Other block signatures remain raw pointers; never pass a parameterless block where an argument is required.
+`ObjCBlock` owns one copied native block for **void (^)(void)** only. Use `WithHandle` for the duration of a call; the receiver must copy the block if it escapes. Dispose the managed owner even if the native receiver took a copy. Inspect `Exception` after completion. Do not pass an async lambda. Creating a block allocates managed and native state; reuse a previously constructed delegate to avoid a closure per call. For Metal scheduling and completion, create a reusable `Metal.MTLCommandBufferHandler` and register it with `AddScheduledHandler` or `AddCompletedHandler` before committing. Its argument is a borrowed command buffer protocol view. Inspect the handler's `Exception` after completion. For display notifications, use `drawable.AsMTLDrawableProtocol.AddPresentedHandler(handler)` with an `MTLDrawablePresentedHandler` before presenting. GPU completion is not the same as presentation. Other block signatures remain raw pointers; never pass a parameterless block where an argument is required.
 
 ## Metal compute
 
@@ -86,7 +86,9 @@ command.WaitUntilCompleted();
 Console.WriteLine(buffer.AsSpan<uint>()[31]); // 32
 ```
 
-Owned compute wrappers implement `IDisposable`. Dispose exactly once, not once per struct copy. Buffer spans borrow shared memory and must not outlive the buffer or race GPU access. Keep resources on the same device. Shader compilation here is Metal's runtime compilation of MSL, **not** a C# shader compiler or an offline metallib toolchain.
+Owned compute wrappers implement `IDisposable`. Copies share one release: disposing any copy clears every copy's `Handle`. Do not race disposal with use. Use `device.AsProtocol.Name()` to call the raw API without transferring ownership. A previously borrowed view stays a pointer after disposal, not a live object.
+
+Owners allocate shared state at creation. Sequential command and encoder creation reuses that state after warmup; overlapping lifetimes may allocate. Raw protocol handles never allocate ownership state. Buffer spans borrow shared memory and must not outlive the buffer or race GPU access. Keep resources on the same device. Shader compilation here is Metal's runtime compilation of MSL, **not** a C# shader compiler or an offline metallib toolchain.
 
 ## Build and verify
 

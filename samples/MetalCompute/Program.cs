@@ -67,5 +67,5 @@ for (int i = 0; i < count; i++)
     float expected = (samples[Math.Max(i - 1, 0)] + 2 * samples[i] + samples[Math.Min(i + 1, count - 1)]) / 4;
     if (results[i] != expected) throw new InvalidOperationException($"Mismatch at {i}: {results[i]} != {expected}.");
 }
-Console.WriteLine($"{new MTLDeviceProtocol(device.Handle).Name()}: {count} GPU results match the CPU.");
+Console.WriteLine($"{device.AsProtocol.Name()}: {count} GPU results match the CPU.");
 return 0;

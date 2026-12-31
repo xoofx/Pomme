@@ -243,6 +243,46 @@ public class MetalTests
     }
 
     [TestMethod]
+    public void CopiesShareOneReleaseAndCannotDisposeLaterCommands()
+    {
+        RequireMacOS();
+        using var pool = new AutoreleasePool();
+        using var device = GetDevice();
+        using var buffer = device.CreateSharedBuffer(16);
+        Assert.AreEqual(buffer.Length, buffer.AsProtocol.Length());
+        var alias = buffer;
+        alias.Dispose();
+        alias.Dispose();
+        Assert.IsTrue(buffer.IsNull);
+        Assert.IsTrue(buffer.AsProtocol.IsNull);
+        Assert.ThrowsExactly<InvalidOperationException>(() => _ = buffer.Length);
+
+        using var queue = device.CreateCommandQueue();
+        using var previous = queue.CreateCommandBuffer();
+        using var oldEncoder = previous.CreateComputeCommandEncoder();
+        oldEncoder.EndEncoding();
+        oldEncoder.Dispose();
+        previous.Dispose();
+
+        using var current = queue.CreateCommandBuffer();
+        using var overlapping = queue.CreateCommandBuffer();
+        Assert.AreNotEqual(current.Handle, overlapping.Handle);
+        using var encoder = current.CreateComputeCommandEncoder();
+        previous.Dispose();
+        oldEncoder.Dispose();
+        Assert.IsTrue(previous.IsNull);
+        Assert.IsTrue(oldEncoder.IsNull);
+        Assert.ThrowsExactly<InvalidOperationException>(() => previous.Commit());
+        Assert.ThrowsExactly<InvalidOperationException>(() => oldEncoder.EndEncoding());
+        Assert.IsFalse(encoder.AsProtocol.IsNull);
+        encoder.EndEncoding();
+        current.Commit();
+        overlapping.Commit();
+        current.WaitUntilCompleted();
+        overlapping.WaitUntilCompleted();
+    }
+
+    [TestMethod]
     public void WarmedComputeDispatchAllocatesNoManagedMemory()
     {
         RequireMacOS();
