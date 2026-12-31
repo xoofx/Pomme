@@ -32,6 +32,7 @@ jobs:
       - run: sh ../eng/check-aot.sh
       - run: sh ../eng/check-exceptions.sh
       - run: sh ../eng/check-package.sh
+      - run: sh ../eng/check-samples.sh cpu
       - run: dotnet run --project ../eng/SdkInventory -c Release -- --self-test
 
   release:

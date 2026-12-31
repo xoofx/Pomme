@@ -8,6 +8,7 @@ Low-level macOS bindings for .NET 11. The first target is the public macOS 26.5 
 - `src/Pomme.CodeGen/`: command-line SDK importer using CppAst and CppAst.CodeGen. `src/generated/` contains its managed and native output, not a place to fix bugs.
 - `src/native/`: the Objective-C exception boundary. Apple Clang builds it from source; the runtime package carries the dylib and NativeAOT archive.
 - `src/Pomme.Tests/`: MSTest integration and regression tests on macOS.
+- `samples/`: independent consumers. Run `sh eng/check-samples.sh all` from the root with a Metal GPU and desktop; `cpu` builds the GPU examples without running them.
 - `readme.md` goes into the package. Keep it and `doc/readme.md` in sync with what works, not what the SDK declares.
 
 ## Build & Test

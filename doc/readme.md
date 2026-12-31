@@ -1,5 +1,7 @@
 # Pomme user guide
 
+Start with the [runnable samples](../samples/readme.md), including the Solstice AppKit and Metal application. See [application readiness and iOS requirements](applications.md) for what is and is not validated.
+
 ## Calling conventions and ownership
 
 Pomme targets plain `net11.0` with disabled runtime marshalling. Frameworks are static classes in the `Pomme` namespace. C names are retained; Objective-C selector components become PascalCase method names. For example, `substringWithRange:` becomes `SubstringWithRange`. Properties are represented by their native accessor methods. Class methods are static. A class method on a protocol receives the implementing class explicitly.
@@ -88,7 +90,7 @@ Owned compute wrappers implement `IDisposable`. Dispose exactly once, not once p
 
 ## Build and verify
 
-Building from source requires Apple Clang and the macOS SDK (Command Line Tools or Xcode). NuGet includes `libPommeNative.dylib` for CoreCLR and links a static archive for `dotnet publish -r osx-arm64 -p:PublishAot=true`. No runtime compilation or fallback to raw dispatch occurs. Keep all Pomme packages at the same version. Direct project references copy the dylib; to statically link a source checkout, explicitly import [Pomme.targets](../src/native/Pomme.targets) as in [HelloPomme](../samples/HelloPomme/HelloPomme.csproj).
+Building from source requires Apple Clang and the macOS SDK (Command Line Tools or Xcode). NuGet includes `libPommeNative.dylib` for CoreCLR and links a static archive for `dotnet publish -r osx-arm64 -p:PublishAot=true`. No runtime compilation or fallback to raw dispatch occurs. Keep all Pomme packages at the same version. Direct project references copy the dylib; to statically link a source checkout, explicitly import [Pomme.targets](../src/native/Pomme.targets) as in [the samples](../samples/Directory.Build.targets).
 
 From the repository root on Apple silicon:
 
@@ -99,6 +101,7 @@ sh eng/check-aot.sh
 sh eng/check-exceptions.sh
 sh eng/check-package.sh
 sh eng/measure-dispatch.sh
+sh eng/check-samples.sh all
 ```
 
 The ABI file is a compile-only reference, not a runtime dependency. [Exception probes](../eng/ExceptionProbe/README.md) run intentionally failing operations in child processes. The package probe consumes local packages on both runtimes and checks that a missing bridge fails closed. The NativeAOT check executes a Foundation-only consumer and inspects its compiler map and strings for unrelated bindings. It is not a guarantee about every possible consumer. Tests measure **managed allocations on the calling thread after warm-up**, not native allocations, initial framework loading, block creation, exceptions or explicit string conversions. Metal integration tests require a GPU; an inconclusive test does not verify that path.
