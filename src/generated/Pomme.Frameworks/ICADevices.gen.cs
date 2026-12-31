@@ -6,6 +6,34 @@ public static unsafe partial class ICADevices
 {
     internal const string ICADevicesLibraryName = "/System/Library/Frameworks/ICADevices.framework/ICADevices";
     internal static class Native { internal static readonly nint Library = ObjCRuntime.LoadLibrary(ICADevicesLibraryName); }
+    [StructLayout(LayoutKind.Explicit, Size = 46, Pack = 2)]
+    public partial struct ICAPTPPassThroughPB
+    {
+        [FieldOffset(0)] public uint commandCode;
+        [FieldOffset(4)] public uint resultCode;
+        [FieldOffset(8)] public uint numOfInputParams;
+        [FieldOffset(12)] public uint numOfOutputParams;
+        [System.Runtime.CompilerServices.InlineArray(4)]
+        public struct Array_params { private uint _element0; }
+        [FieldOffset(16)] public Array_params @params;
+        [FieldOffset(32)] public uint dataUsageMode;
+        [FieldOffset(36)] public uint flags;
+        [FieldOffset(40)] public uint dataSize;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_data { private byte _element0; }
+        [FieldOffset(44)] public Array_data data;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 24, Pack = 2)]
+    public partial struct ICAPTPEventDataset
+    {
+        [FieldOffset(0)] public uint dataLength;
+        [FieldOffset(4)] public ushort containerType;
+        [FieldOffset(6)] public ushort eventCode;
+        [FieldOffset(8)] public uint transactionID;
+        [System.Runtime.CompilerServices.InlineArray(3)]
+        public struct Array_params { private uint _element0; }
+        [FieldOffset(12)] public Array_params @params;
+    }
     [StructLayout(LayoutKind.Explicit, Size = 10, Pack = 2)]
     public partial struct ICAHeader
     {
@@ -96,19 +124,19 @@ public static unsafe partial class ICADevices
     {
         [FieldOffset(0)] public ICADevices.ICAHeader header;
         [FieldOffset(10)] public uint @object;
-        [FieldOffset(14)] public void* dirFSRef;
+        [FieldOffset(14)] public CoreServices.FSRef* dirFSRef;
         [FieldOffset(22)] public uint flags;
         [FieldOffset(26)] public uint fileType;
         [FieldOffset(30)] public uint fileCreator;
         [FieldOffset(34)] public int rotationAngle;
-        [FieldOffset(38)] public void* fileFSRef;
+        [FieldOffset(38)] public CoreServices.FSRef* fileFSRef;
     }
     [StructLayout(LayoutKind.Explicit, Size = 26, Pack = 2)]
     public partial struct ICAUploadFilePB
     {
         [FieldOffset(0)] public ICADevices.ICAHeader header;
         [FieldOffset(10)] public uint parentObject;
-        [FieldOffset(14)] public void* fileFSRef;
+        [FieldOffset(14)] public CoreServices.FSRef* fileFSRef;
         [FieldOffset(22)] public uint flags;
     }
     [StructLayout(LayoutKind.Explicit, Size = 18, Pack = 2)]
@@ -202,6 +230,29 @@ public static unsafe partial class ICADevices
         [FieldOffset(0)] public ICADevices.ICDHeader header;
         [FieldOffset(10)] public uint @object;
     }
+    [StructLayout(LayoutKind.Explicit, Size = 124, Pack = 2)]
+    public partial struct ObjectInfo
+    {
+        [FieldOffset(0)] public uint icaObject;
+        [FieldOffset(4)] public ulong reserved;
+        [FieldOffset(12)] public ICADevices.ICAObjectInfo icaObjectInfo;
+        [FieldOffset(20)] public uint uniqueID;
+        [FieldOffset(24)] public uint thumbnailSize;
+        [FieldOffset(28)] public uint dataSize;
+        [FieldOffset(32)] public uint dataWidth;
+        [FieldOffset(36)] public uint dataHeight;
+        [System.Runtime.CompilerServices.InlineArray(32)]
+        public struct Array_name { private byte _element0; }
+        [FieldOffset(40)] public Array_name name;
+        [System.Runtime.CompilerServices.InlineArray(20)]
+        public struct Array_creationDate { private byte _element0; }
+        [FieldOffset(72)] public Array_creationDate creationDate;
+        [FieldOffset(92)] public uint flags;
+        [FieldOffset(96)] public sbyte* privateData;
+        [FieldOffset(104)] public ulong uniqueIDFireWire;
+        [FieldOffset(112)] public uint tag;
+        [FieldOffset(116)] public ulong dataSize64;
+    }
     [StructLayout(LayoutKind.Explicit, Size = 58, Pack = 2)]
     public partial struct ICD_ObjectSendMessagePB
     {
@@ -237,6 +288,28 @@ public static unsafe partial class ICADevices
         [FieldOffset(144)] public void* f_ICD_WriteDataToFileDescriptor;
         [FieldOffset(152)] public void* f_ICD_WriteDataToFileDescriptor64;
         [FieldOffset(160)] public void* f_ICD_ReadFileData64;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 116, Pack = 2)]
+    public partial struct ScannerObjectInfo
+    {
+        [FieldOffset(0)] public uint icaObject;
+        [FieldOffset(4)] public ulong reserved;
+        [FieldOffset(12)] public ICADevices.ICAObjectInfo icaObjectInfo;
+        [FieldOffset(20)] public uint uniqueID;
+        [FieldOffset(24)] public ulong uniqueIDFireWire;
+        [FieldOffset(32)] public uint thumbnailSize;
+        [FieldOffset(36)] public uint dataSize;
+        [FieldOffset(40)] public uint dataWidth;
+        [FieldOffset(44)] public uint dataHeight;
+        [System.Runtime.CompilerServices.InlineArray(32)]
+        public struct Array_name { private byte _element0; }
+        [FieldOffset(48)] public Array_name name;
+        [System.Runtime.CompilerServices.InlineArray(20)]
+        public struct Array_creationDate { private byte _element0; }
+        [FieldOffset(80)] public Array_creationDate creationDate;
+        [FieldOffset(100)] public uint flags;
+        [FieldOffset(104)] public sbyte* privateData;
+        [FieldOffset(112)] public uint tag;
     }
     [StructLayout(LayoutKind.Explicit, Size = 58, Pack = 2)]
     public partial struct ICD_ScannerObjectSendMessagePB
@@ -346,6 +419,148 @@ public static unsafe partial class ICADevices
         [FieldOffset(200)] public void* f_ICD_ScannerWriteDataToFileDescriptor;
         [FieldOffset(208)] public void* f_ICD_ScannerWriteDataToFileDescriptor64;
     }
+    [StructLayout(LayoutKind.Explicit, Size = 112, Pack = 4)]
+    public partial struct ICARawFileHeader
+    {
+        [FieldOffset(0)] public uint imageDataOffset;
+        [FieldOffset(4)] public uint version;
+        [FieldOffset(8)] public uint imageWidth;
+        [FieldOffset(12)] public uint imageHeight;
+        [FieldOffset(16)] public uint bytesPerRow;
+        [FieldOffset(20)] public uint numberOfComponents;
+        [FieldOffset(24)] public uint bitsPerComponent;
+        [FieldOffset(28)] public uint bitsPerPixel;
+        [FieldOffset(32)] public uint cgColorSpaceModel;
+        [FieldOffset(36)] public uint bitmapInfo;
+        [FieldOffset(40)] public uint orientation;
+        [FieldOffset(44)] public uint dpi;
+        [System.Runtime.CompilerServices.InlineArray(64)]
+        public struct Array_colorSyncModeStr { private sbyte _element0; }
+        [FieldOffset(48)] public Array_colorSyncModeStr colorSyncModeStr;
+    }
+    public const uint kICAPBVersion = unchecked((uint)65536);
+    public const int kICACommunicationErr = unchecked((int)-9900);
+    public const int kICADeviceNotFoundErr = unchecked((int)-9901);
+    public const int kICADeviceNotOpenErr = unchecked((int)-9902);
+    public const int kICAFileCorruptedErr = unchecked((int)-9903);
+    public const int kICAIOPendingErr = unchecked((int)-9904);
+    public const int kICAInvalidObjectErr = unchecked((int)-9905);
+    public const int kICAInvalidPropertyErr = unchecked((int)-9906);
+    public const int kICAIndexOutOfRangeErr = unchecked((int)-9907);
+    public const int kICAPropertyTypeNotFoundErr = unchecked((int)-9908);
+    public const int kICACannotYieldDevice = unchecked((int)-9909);
+    public const int kICADataTypeNotFoundErr = unchecked((int)-9910);
+    public const int kICADeviceMemoryAllocationErr = unchecked((int)-9911);
+    public const int kICADeviceInternalErr = unchecked((int)-9912);
+    public const int kICADeviceInvalidParamErr = unchecked((int)-9913);
+    public const int kICADeviceAlreadyOpenErr = unchecked((int)-9914);
+    public const int kICADeviceLocationIDNotFoundErr = unchecked((int)-9915);
+    public const int kICADeviceGUIDNotFoundErr = unchecked((int)-9916);
+    public const int kICADeviceIOServicePathNotFoundErr = unchecked((int)-9917);
+    public const int kICADeviceUnsupportedErr = unchecked((int)-9918);
+    public const int kICAFrameworkInternalErr = unchecked((int)-9919);
+    public const int kICAExtensionInternalErr = unchecked((int)-9920);
+    public const int kICAInvalidSessionErr = unchecked((int)-9921);
+    public const int kICASandboxViolation = unchecked((int)-9922);
+    public const int kICASecureSessionRequired = unchecked((int)-9923);
+    public const uint kICADevice = unchecked((uint)1768121462);
+    public const uint kICADeviceCamera = unchecked((uint)1668117089);
+    public const uint kICADeviceScanner = unchecked((uint)1935892846);
+    public const uint kICADeviceMFP = unchecked((uint)1835429920);
+    public const uint kICADevicePhone = unchecked((uint)1885892462);
+    public const uint kICADevicePDA = unchecked((uint)1885626656);
+    public const uint kICADeviceOther = unchecked((uint)1685025896);
+    public const uint kICAList = unchecked((uint)1868720748);
+    public const uint kICADirectory = unchecked((uint)1684632165);
+    public const uint kICAFile = unchecked((uint)1718185061);
+    public const uint kICAFileImage = unchecked((uint)1768776039);
+    public const uint kICAFileMovie = unchecked((uint)1836019574);
+    public const uint kICAFileAudio = unchecked((uint)1635083375);
+    public const uint kICAFileFirmware = unchecked((uint)1718186605);
+    public const uint kICAFileOther = unchecked((uint)1869899877);
+    public const uint kICAProperty = unchecked((uint)1886547824);
+    public const uint kICAPropertyImageWidth = unchecked((uint)808529968);
+    public const uint kICAPropertyImageHeight = unchecked((uint)808529969);
+    public const uint kICAPropertyImageBitDepth = unchecked((uint)808529970);
+    public const uint kICAPropertyImageDPI = unchecked((uint)808530241);
+    public const uint kICAPropertyImageExposureTime = unchecked((uint)942815553);
+    public const uint kICAPropertyImageFNumber = unchecked((uint)942815556);
+    public const uint kICAPropertyImageDateOriginal = unchecked((uint)959459379);
+    public const uint kICAPropertyImageDateDigitized = unchecked((uint)959459380);
+    public const uint kICAPropertyImageShutterSpeed = unchecked((uint)959590449);
+    public const uint kICAPropertyImageAperture = unchecked((uint)959590450);
+    public const uint kICAPropertyImageFlash = unchecked((uint)959590457);
+    public const uint kICAPropertyColorSpace = unchecked((uint)1093677105);
+    public const uint kICAPropertyImageFilename = unchecked((uint)1768319340);
+    public const uint kICAPropertyImageSize = unchecked((uint)1769171322);
+    public const uint kICAPropertyImageData = unchecked((uint)1768186228);
+    public const uint kICAPropertyImageThumbnail = unchecked((uint)1953002861);
+    public const uint kICAPropertyColorSyncProfile = unchecked((uint)1886547814);
+    public const uint kICATypeUInt8 = unchecked((uint)1969827896);
+    public const uint kICATypeUInt16 = unchecked((uint)1969828150);
+    public const uint kICATypeUInt32 = unchecked((uint)1969828658);
+    public const uint kICATypeUInt64 = unchecked((uint)1969829428);
+    public const uint kICATypeSInt16 = unchecked((uint)1936273718);
+    public const uint kICATypeSInt32 = unchecked((uint)1936274226);
+    public const uint kICATypeSInt64 = unchecked((uint)1936274996);
+    public const uint kICATypeFloat = unchecked((uint)1718382433);
+    public const uint kICATypeFixed = unchecked((uint)1936289383);
+    public const uint kICATypeBoolean = unchecked((uint)1651470188);
+    public const uint kICATypeString = unchecked((uint)1413830740);
+    public const uint kICATypeData = unchecked((uint)1684108385);
+    public const uint kICATypeThumbnail = unchecked((uint)1953002861);
+    public const uint kICAFlagReadWriteAccess = unchecked((uint)1);
+    public const uint kICAFlagReadAccess = unchecked((uint)2);
+    public const uint kICAButtonScan = unchecked((uint)1935892846);
+    public const uint kICAButtonCopy = unchecked((uint)1668247673);
+    public const uint kICAButtonEMail = unchecked((uint)1835100524);
+    public const uint kICAButtonWeb = unchecked((uint)2003132960);
+    public const uint kICACameraPassThruSend = unchecked((uint)0);
+    public const uint kICACameraPassThruReceive = unchecked((uint)1);
+    public const uint kICACameraPassThruNotUsed = unchecked((uint)2);
+    public const uint kICAAllowMultipleImages = unchecked((uint)1);
+    public const uint kICADownloadAndReturnPathArray = unchecked((uint)2);
+    public const uint kICAThumbnailFormatJPEG = unchecked((uint)1785750887);
+    public const uint kICAThumbnailFormatTIFF = unchecked((uint)1953064550);
+    public const uint kICAThumbnailFormatPNG = unchecked((uint)1886283552);
+    public const uint kICAMessageConnect = unchecked((uint)1869636974);
+    public const uint kICAMessageDisconnect = unchecked((uint)1668050803);
+    public const uint kICAMessageReset = unchecked((uint)1919251301);
+    public const uint kICAMessageCheckDevice = unchecked((uint)1667787620);
+    public const uint kICAMessageCameraReadClock = unchecked((uint)1919118443);
+    public const uint kICAMessageGetLastButtonPressed = unchecked((uint)1651797567);
+    public const uint kICAMessageGetEventData = unchecked((uint)1835492708);
+    public const uint kICAMessageDeviceYield = unchecked((uint)2036950380);
+    public const uint kICAMessageCameraPassThrough = unchecked((uint)1885434739);
+    public const uint kICAMessageScannerOverviewSelectionChanged = unchecked((uint)1634887009);
+    public const uint kDeleteAfterDownload = unchecked((uint)1);
+    public const uint kCreateCustomIcon = unchecked((uint)2);
+    public const uint kAddMetaDataToFinderComment = unchecked((uint)4);
+    public const uint kAdjustCreationDate = unchecked((uint)8);
+    public const uint kSetFileTypeAndCreator = unchecked((uint)16);
+    public const uint kRotateImage = unchecked((uint)64);
+    public const uint kDontEmbedColorSyncProfile = unchecked((uint)128);
+    public const uint kICAUploadFileAsIs = unchecked((uint)0);
+    public const uint kICAUploadFileScaleToFit = unchecked((uint)1);
+    public const uint kICD_FileData = unchecked((uint)1718185061);
+    public const uint kICD_MetaData = unchecked((uint)1835365473);
+    public const uint kICD_ThumbnailData = unchecked((uint)1953002861);
+    public const uint kICD_ThumbnailDataFormatJPEG = unchecked((uint)1953132647);
+    public const uint kICD_ThumbnailDataFormatTIFF = unchecked((uint)1953786214);
+    public const uint kICD_ThumbnailDataFormatPNG = unchecked((uint)1953525351);
+    public const uint hasChildrenMask = unchecked((uint)1);
+    public const uint hasThumbnailMask = unchecked((uint)2);
+    public const uint fileLockedMask = unchecked((uint)4);
+    public const uint rawImageFormatMask = unchecked((uint)8);
+    public const uint fileInTempCacheMask = unchecked((uint)16);
+    public const uint largeFileSizeMask = unchecked((uint)256);
+    public const uint addedAfterCCCMask = unchecked((uint)32);
+    public const uint kICS_FileData = unchecked((uint)1718185061);
+    public const uint kICS_MetaData = unchecked((uint)1835365473);
+    public const uint kICS_ThumbnailData = unchecked((uint)1953002861);
+    public const uint kICS_ThumbnailDataFormatJPEG = unchecked((uint)1953132647);
+    public const uint kICS_ThumbnailDataFormatTIFF = unchecked((uint)1953786214);
+    public const uint kICS_ThumbnailDataFormatPNG = unchecked((uint)1953525351);
     private static class Cache_ICAImportImage { internal static nint Value; }
     public static short ICAImportImage(ICADevices.ICAImportImagePB* arg_pb, void* arg_completion) =>
         ((delegate* unmanaged<ICADevices.ICAImportImagePB*, void*, short>) ObjCRuntime.Export(ref Cache_ICAImportImage.Value, Native.Library, "ICAImportImage"))(arg_pb, arg_completion);
@@ -425,14 +640,14 @@ public static unsafe partial class ICADevices
     public static int ICD_main(int arg_argc, sbyte** arg_argv) =>
         ((delegate* unmanaged<int, sbyte**, int>) ObjCRuntime.Export(ref Cache_ICD_main.Value, Native.Library, "ICD_main"))(arg_argc, arg_argv);
     private static class Cache_ICDGetStandardPropertyData { internal static nint Value; }
-    public static short ICDGetStandardPropertyData(void* arg_objectInfo, void* arg_pb) =>
-        ((delegate* unmanaged<void*, void*, short>) ObjCRuntime.Export(ref Cache_ICDGetStandardPropertyData.Value, Native.Library, "ICDGetStandardPropertyData"))(arg_objectInfo, arg_pb);
+    public static short ICDGetStandardPropertyData(ICADevices.ObjectInfo* arg_objectInfo, void* arg_pb) =>
+        ((delegate* unmanaged<ICADevices.ObjectInfo*, void*, short>) ObjCRuntime.Export(ref Cache_ICDGetStandardPropertyData.Value, Native.Library, "ICDGetStandardPropertyData"))(arg_objectInfo, arg_pb);
     private static class Cache_ICDNewObjectInfoCreated { internal static nint Value; }
-    public static short ICDNewObjectInfoCreated(void* arg_parentInfo, uint arg_index, uint* arg_newICAObject) =>
-        ((delegate* unmanaged<void*, uint, uint*, short>) ObjCRuntime.Export(ref Cache_ICDNewObjectInfoCreated.Value, Native.Library, "ICDNewObjectInfoCreated"))(arg_parentInfo, arg_index, arg_newICAObject);
+    public static short ICDNewObjectInfoCreated(ICADevices.ObjectInfo* arg_parentInfo, uint arg_index, uint* arg_newICAObject) =>
+        ((delegate* unmanaged<ICADevices.ObjectInfo*, uint, uint*, short>) ObjCRuntime.Export(ref Cache_ICDNewObjectInfoCreated.Value, Native.Library, "ICDNewObjectInfoCreated"))(arg_parentInfo, arg_index, arg_newICAObject);
     private static class Cache_ICDNewObjectCreated { internal static nint Value; }
-    public static short ICDNewObjectCreated(void* arg_parentInfo, void* arg_objectInfo, void* arg_completion) =>
-        ((delegate* unmanaged<void*, void*, void*, short>) ObjCRuntime.Export(ref Cache_ICDNewObjectCreated.Value, Native.Library, "ICDNewObjectCreated"))(arg_parentInfo, arg_objectInfo, arg_completion);
+    public static short ICDNewObjectCreated(ICADevices.ObjectInfo* arg_parentInfo, ICADevices.ObjectInfo* arg_objectInfo, void* arg_completion) =>
+        ((delegate* unmanaged<ICADevices.ObjectInfo*, ICADevices.ObjectInfo*, void*, short>) ObjCRuntime.Export(ref Cache_ICDNewObjectCreated.Value, Native.Library, "ICDNewObjectCreated"))(arg_parentInfo, arg_objectInfo, arg_completion);
     private static class Cache_ICDCopyDeviceInfoDictionary { internal static nint Value; }
     public static short ICDCopyDeviceInfoDictionary(sbyte* arg_deviceName, void** arg_theDict) =>
         ((delegate* unmanaged<sbyte*, void**, short>) ObjCRuntime.Export(ref Cache_ICDCopyDeviceInfoDictionary.Value, Native.Library, "ICDCopyDeviceInfoDictionary"))(arg_deviceName, arg_theDict);
@@ -488,11 +703,11 @@ public static unsafe partial class ICADevices
     public static int ICD_ScannerMain(int arg_argc, sbyte** arg_argv) =>
         ((delegate* unmanaged<int, sbyte**, int>) ObjCRuntime.Export(ref Cache_ICD_ScannerMain.Value, Native.Library, "ICD_ScannerMain"))(arg_argc, arg_argv);
     private static class Cache_ICDScannerGetStandardPropertyData { internal static nint Value; }
-    public static short ICDScannerGetStandardPropertyData(void* arg_objectInfo, void* arg_pb) =>
-        ((delegate* unmanaged<void*, void*, short>) ObjCRuntime.Export(ref Cache_ICDScannerGetStandardPropertyData.Value, Native.Library, "ICDScannerGetStandardPropertyData"))(arg_objectInfo, arg_pb);
+    public static short ICDScannerGetStandardPropertyData(ICADevices.ScannerObjectInfo* arg_objectInfo, void* arg_pb) =>
+        ((delegate* unmanaged<ICADevices.ScannerObjectInfo*, void*, short>) ObjCRuntime.Export(ref Cache_ICDScannerGetStandardPropertyData.Value, Native.Library, "ICDScannerGetStandardPropertyData"))(arg_objectInfo, arg_pb);
     private static class Cache_ICDScannerNewObjectInfoCreated { internal static nint Value; }
-    public static short ICDScannerNewObjectInfoCreated(void* arg_parentInfo, uint arg_index, uint* arg_newICAObject) =>
-        ((delegate* unmanaged<void*, uint, uint*, short>) ObjCRuntime.Export(ref Cache_ICDScannerNewObjectInfoCreated.Value, Native.Library, "ICDScannerNewObjectInfoCreated"))(arg_parentInfo, arg_index, arg_newICAObject);
+    public static short ICDScannerNewObjectInfoCreated(ICADevices.ScannerObjectInfo* arg_parentInfo, uint arg_index, uint* arg_newICAObject) =>
+        ((delegate* unmanaged<ICADevices.ScannerObjectInfo*, uint, uint*, short>) ObjCRuntime.Export(ref Cache_ICDScannerNewObjectInfoCreated.Value, Native.Library, "ICDScannerNewObjectInfoCreated"))(arg_parentInfo, arg_index, arg_newICAObject);
     private static class Cache_ICDScannerCopyDeviceInfoDictionary { internal static nint Value; }
     public static short ICDScannerCopyDeviceInfoDictionary(sbyte* arg_deviceName, void** arg_theDict) =>
         ((delegate* unmanaged<sbyte*, void**, short>) ObjCRuntime.Export(ref Cache_ICDScannerCopyDeviceInfoDictionary.Value, Native.Library, "ICDScannerCopyDeviceInfoDictionary"))(arg_deviceName, arg_theDict);

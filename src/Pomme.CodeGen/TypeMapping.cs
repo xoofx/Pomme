@@ -53,7 +53,20 @@ internal sealed partial class GeneratorApp
         _ => null
     } : null;
 
+    // Inline header functions have no exported address. Metal.Inlines.cs implements these.
+    private static readonly HashSet<string> MetalHelpers =
+    [
+        "MTLOriginMake", "MTLSizeMake", "MTLRegionMake1D", "MTLRegionMake2D", "MTLRegionMake3D",
+        "MTLSamplePositionMake", "MTLCoordinate2DMake", "MTLClearColorMake", "MTLTextureSwizzleChannelsMake",
+        "MTLIndirectCommandBufferExecutionRangeMake", "MTL4BufferRangeMake", "MTLPackedFloat3Make",
+        "MTLPackedFloatQuaternionMake"
+    ];
+
+    private static bool PackedFloat3(CppClass c) =>
+        c.Name == "_MTLPackedFloat3" && c.SizeOf == 12 && c.AlignOf == 4 && Framework(c) == "Metal";
+
     private static bool SupportedStruct(CppClass c) =>
+        PackedFloat3(c) ||
         c.IsDefinition && c.AlignOf is > 0 and <= 8 && c.SizeOf > 0 && c.Fields.Count > 0 &&
         c.Fields.All(f => !f.IsBitField && Identifier(f.Name) && SupportedField(f.Type));
 
@@ -62,19 +75,42 @@ internal sealed partial class GeneratorApp
         CppQualifiedType q => SupportedField(q.ElementType),
         CppTypedef d => SupportedField(d.ElementType),
         CppPointerType or CppEnum => true,
+        CppArrayType { Size: > 0 } a => ArrayElement(a.ElementType) && SupportedField(a.ElementType),
         CppClass { ClassKind: CppClassKind.Struct } c => Framework(c) != null && Identifier(c.Name) && SupportedStruct(c),
         CppPrimitiveType { Kind: CppPrimitiveKind.Bool or CppPrimitiveKind.Float or CppPrimitiveKind.Double } => true,
         _ => Integer(t) != null
     };
 
+    private static CppType Unwrap(CppType type)
+    {
+        while (type is CppTypedef or CppQualifiedType)
+            type = type is CppTypedef t ? t.ElementType : ((CppQualifiedType)type).ElementType;
+        return type;
+    }
+
+    private static bool ArrayElement(CppType element) =>
+        Unwrap(element) is CppPrimitiveType or CppEnum or CppClass { ClassKind: CppClassKind.Struct };
+
     private void WriteStruct(CppClass s, string name)
     {
+        // Anonymous overlapping x/y/z and elements[3] views, not a 16-byte SIMD vector.
+        if (PackedFloat3(s)) return;
         _writer.WriteLine($"[StructLayout(LayoutKind.Explicit, Size = {s.SizeOf}, Pack = {s.AlignOf})]");
         _writer.WriteLine($"public partial struct {name}");
         _writer.OpenBraceBlock();
         foreach (var field in s.Fields)
         {
-            var type = Map(field.Type) ?? throw new InvalidOperationException($"Unknown {name}.{field.Name}");
+            Record(field, $"{_types[s]}.{field.Name}");
+            string type;
+            if (Unwrap(field.Type) is CppArrayType array)
+            {
+                var element = Map(array.ElementType) ?? throw new InvalidOperationException($"Unknown {name}.{field.Name} element");
+                type = $"Array_{field.Name}";
+                _writer.WriteLine($"[System.Runtime.CompilerServices.InlineArray({array.Size})]");
+                _writer.WriteLine($"public struct {type} {{ private {element} _element0; }}");
+            }
+            else
+                type = Map(field.Type) ?? throw new InvalidOperationException($"Unknown {name}.{field.Name}");
             _writer.WriteLine($"[FieldOffset({field.Offset})] public {type} {CSharpHelper.EscapeName(field.Name)};");
         }
         _writer.CloseBraceBlock();

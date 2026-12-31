@@ -1000,14 +1000,24 @@ public static unsafe partial class Foundation
         public bool IsContentDiscarded() =>
             ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsContentDiscarded.Value, Native.Library, "isContentDiscarded"u8));
     }
+    [StructLayout(LayoutKind.Explicit, Size = 64, Pack = 8)]
+    public partial struct NSFastEnumerationState
+    {
+        [FieldOffset(0)] public ulong state;
+        [FieldOffset(8)] public ObjCRuntime.ObjCObject* itemsPtr;
+        [FieldOffset(16)] public ulong* mutationsPtr;
+        [System.Runtime.CompilerServices.InlineArray(5)]
+        public struct Array_extra { private ulong _element0; }
+        [FieldOffset(24)] public Array_extra extra;
+    }
     public readonly partial struct NSFastEnumerationProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
         public nint Handle { get; } = handle;
         public static implicit operator ObjCRuntime.ObjCObject(NSFastEnumerationProtocol value) => new(value.Handle);
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(Native.Library, "NSFastEnumeration"u8);
         private static class Cache_CountByEnumeratingWithStateObjectsCount { internal static nint Value; }
-        public nuint CountByEnumeratingWithStateObjectsCount(void* arg_state, ObjCRuntime.ObjCObject* arg_buffer, nuint arg_len) =>
-            ((delegate* unmanaged<nint, nint, void*, ObjCRuntime.ObjCObject*, nuint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CountByEnumeratingWithStateObjectsCount.Value, Native.Library, "countByEnumeratingWithState:objects:count:"u8), arg_state, arg_buffer, arg_len);
+        public nuint CountByEnumeratingWithStateObjectsCount(Foundation.NSFastEnumerationState* arg_state, ObjCRuntime.ObjCObject* arg_buffer, nuint arg_len) =>
+            ((delegate* unmanaged<nint, nint, Foundation.NSFastEnumerationState*, ObjCRuntime.ObjCObject*, nuint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CountByEnumeratingWithStateObjectsCount.Value, Native.Library, "countByEnumeratingWithState:objects:count:"u8), arg_state, arg_buffer, arg_len);
     }
     public readonly partial struct NSEnumerator(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -2159,8 +2169,8 @@ public static unsafe partial class Foundation
         public static ObjCRuntime.ObjCObject SharedKeySetForKeys(Foundation.NSArray arg_keys) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray, ObjCRuntime.ObjCObject>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SharedKeySetForKeys.Value, Native.Library, "sharedKeySetForKeys:"u8), arg_keys);
         private static class Cache_CountByEnumeratingWithStateObjectsCount { internal static nint Value; }
-        public nuint CountByEnumeratingWithStateObjectsCount(void* arg_state, ObjCRuntime.ObjCObject* arg_buffer, nuint arg_len) =>
-            ((delegate* unmanaged<nint, nint, void*, ObjCRuntime.ObjCObject*, nuint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CountByEnumeratingWithStateObjectsCount.Value, Native.Library, "countByEnumeratingWithState:objects:count:"u8), arg_state, arg_buffer, arg_len);
+        public nuint CountByEnumeratingWithStateObjectsCount(Foundation.NSFastEnumerationState* arg_state, ObjCRuntime.ObjCObject* arg_buffer, nuint arg_len) =>
+            ((delegate* unmanaged<nint, nint, Foundation.NSFastEnumerationState*, ObjCRuntime.ObjCObject*, nuint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_CountByEnumeratingWithStateObjectsCount.Value, Native.Library, "countByEnumeratingWithState:objects:count:"u8), arg_state, arg_buffer, arg_len);
         private static class Cache_FileSize { internal static nint Value; }
         public ulong FileSize() =>
             ((delegate* unmanaged<nint, nint, ulong>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FileSize.Value, Native.Library, "fileSize"u8));
@@ -18999,6 +19009,212 @@ public static unsafe partial class Foundation
         public bool ScriptingContains(ObjCRuntime.ObjCObject arg_object) =>
             ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ScriptingContains.Value, Native.Library, "scriptingContains:"u8), arg_object);
     }
+    public const ulong NSScannedOption = unchecked((ulong)1);
+    public const ulong NSCollectorDisabledOption = unchecked((ulong)2);
+    public const ulong NSASCIIStringEncoding = unchecked((ulong)1);
+    public const ulong NSNEXTSTEPStringEncoding = unchecked((ulong)2);
+    public const ulong NSJapaneseEUCStringEncoding = unchecked((ulong)3);
+    public const ulong NSUTF8StringEncoding = unchecked((ulong)4);
+    public const ulong NSISOLatin1StringEncoding = unchecked((ulong)5);
+    public const ulong NSSymbolStringEncoding = unchecked((ulong)6);
+    public const ulong NSNonLossyASCIIStringEncoding = unchecked((ulong)7);
+    public const ulong NSShiftJISStringEncoding = unchecked((ulong)8);
+    public const ulong NSISOLatin2StringEncoding = unchecked((ulong)9);
+    public const ulong NSUnicodeStringEncoding = unchecked((ulong)10);
+    public const ulong NSWindowsCP1251StringEncoding = unchecked((ulong)11);
+    public const ulong NSWindowsCP1252StringEncoding = unchecked((ulong)12);
+    public const ulong NSWindowsCP1253StringEncoding = unchecked((ulong)13);
+    public const ulong NSWindowsCP1254StringEncoding = unchecked((ulong)14);
+    public const ulong NSWindowsCP1250StringEncoding = unchecked((ulong)15);
+    public const ulong NSISO2022JPStringEncoding = unchecked((ulong)21);
+    public const ulong NSMacOSRomanStringEncoding = unchecked((ulong)30);
+    public const ulong NSUTF16StringEncoding = unchecked((ulong)10);
+    public const ulong NSUTF16BigEndianStringEncoding = unchecked((ulong)2415919360);
+    public const ulong NSUTF16LittleEndianStringEncoding = unchecked((ulong)2483028224);
+    public const ulong NSUTF32StringEncoding = unchecked((ulong)2348810496);
+    public const ulong NSUTF32BigEndianStringEncoding = unchecked((ulong)2550137088);
+    public const ulong NSUTF32LittleEndianStringEncoding = unchecked((ulong)2617245952);
+    public const ulong NSProprietaryStringEncoding = unchecked((ulong)65536);
+    public const uint NSBundleExecutableArchitectureI386 = unchecked((uint)7);
+    public const uint NSBundleExecutableArchitecturePPC = unchecked((uint)18);
+    public const uint NSBundleExecutableArchitectureX86_64 = unchecked((uint)16777223);
+    public const uint NSBundleExecutableArchitecturePPC64 = unchecked((uint)16777234);
+    public const uint NSBundleExecutableArchitectureARM64 = unchecked((uint)16777228);
+    public const uint NS_UnknownByteOrder = unchecked((uint)0);
+    public const uint NS_LittleEndian = unchecked((uint)1);
+    public const uint NS_BigEndian = unchecked((uint)2);
+    public const uint NSWrapCalendarComponents = unchecked((uint)1);
+    public const long NSDateComponentUndefined = unchecked((long)9223372036854775807);
+    public const long NSUndefinedDateComponent = unchecked((long)9223372036854775807);
+    public const uint NSOpenStepUnicodeReservedBase = unchecked((uint)62464);
+    public const uint NSWindowsNTOperatingSystem = unchecked((uint)1);
+    public const uint NSWindows95OperatingSystem = unchecked((uint)2);
+    public const uint NSSolarisOperatingSystem = unchecked((uint)3);
+    public const uint NSHPUXOperatingSystem = unchecked((uint)4);
+    public const uint NSMACHOperatingSystem = unchecked((uint)5);
+    public const uint NSSunOSOperatingSystem = unchecked((uint)6);
+    public const uint NSOSF1OperatingSystem = unchecked((uint)7);
+    public const ulong NSTextCheckingAllSystemTypes = unchecked((ulong)4294967295);
+    public const ulong NSTextCheckingAllCustomTypes = unchecked((ulong)-4294967296);
+    public const ulong NSTextCheckingAllTypes = unchecked((ulong)-1);
+    public const long NSURLErrorCancelledReasonUserForceQuitApplication = unchecked((long)0);
+    public const long NSURLErrorCancelledReasonBackgroundUpdatesDisabled = unchecked((long)1);
+    public const long NSURLErrorCancelledReasonInsufficientSystemResources = unchecked((long)2);
+    public const long NSURLErrorUnknown = unchecked((long)-1);
+    public const long NSURLErrorCancelled = unchecked((long)-999);
+    public const long NSURLErrorBadURL = unchecked((long)-1000);
+    public const long NSURLErrorTimedOut = unchecked((long)-1001);
+    public const long NSURLErrorUnsupportedURL = unchecked((long)-1002);
+    public const long NSURLErrorCannotFindHost = unchecked((long)-1003);
+    public const long NSURLErrorCannotConnectToHost = unchecked((long)-1004);
+    public const long NSURLErrorNetworkConnectionLost = unchecked((long)-1005);
+    public const long NSURLErrorDNSLookupFailed = unchecked((long)-1006);
+    public const long NSURLErrorHTTPTooManyRedirects = unchecked((long)-1007);
+    public const long NSURLErrorResourceUnavailable = unchecked((long)-1008);
+    public const long NSURLErrorNotConnectedToInternet = unchecked((long)-1009);
+    public const long NSURLErrorRedirectToNonExistentLocation = unchecked((long)-1010);
+    public const long NSURLErrorBadServerResponse = unchecked((long)-1011);
+    public const long NSURLErrorUserCancelledAuthentication = unchecked((long)-1012);
+    public const long NSURLErrorUserAuthenticationRequired = unchecked((long)-1013);
+    public const long NSURLErrorZeroByteResource = unchecked((long)-1014);
+    public const long NSURLErrorCannotDecodeRawData = unchecked((long)-1015);
+    public const long NSURLErrorCannotDecodeContentData = unchecked((long)-1016);
+    public const long NSURLErrorCannotParseResponse = unchecked((long)-1017);
+    public const long NSURLErrorAppTransportSecurityRequiresSecureConnection = unchecked((long)-1022);
+    public const long NSURLErrorFileDoesNotExist = unchecked((long)-1100);
+    public const long NSURLErrorFileIsDirectory = unchecked((long)-1101);
+    public const long NSURLErrorNoPermissionsToReadFile = unchecked((long)-1102);
+    public const long NSURLErrorDataLengthExceedsMaximum = unchecked((long)-1103);
+    public const long NSURLErrorFileOutsideSafeArea = unchecked((long)-1104);
+    public const long NSURLErrorSecureConnectionFailed = unchecked((long)-1200);
+    public const long NSURLErrorServerCertificateHasBadDate = unchecked((long)-1201);
+    public const long NSURLErrorServerCertificateUntrusted = unchecked((long)-1202);
+    public const long NSURLErrorServerCertificateHasUnknownRoot = unchecked((long)-1203);
+    public const long NSURLErrorServerCertificateNotYetValid = unchecked((long)-1204);
+    public const long NSURLErrorClientCertificateRejected = unchecked((long)-1205);
+    public const long NSURLErrorClientCertificateRequired = unchecked((long)-1206);
+    public const long NSURLErrorCannotLoadFromNetwork = unchecked((long)-2000);
+    public const long NSURLErrorCannotCreateFile = unchecked((long)-3000);
+    public const long NSURLErrorCannotOpenFile = unchecked((long)-3001);
+    public const long NSURLErrorCannotCloseFile = unchecked((long)-3002);
+    public const long NSURLErrorCannotWriteToFile = unchecked((long)-3003);
+    public const long NSURLErrorCannotRemoveFile = unchecked((long)-3004);
+    public const long NSURLErrorCannotMoveFile = unchecked((long)-3005);
+    public const long NSURLErrorDownloadDecodingFailedMidStream = unchecked((long)-3006);
+    public const long NSURLErrorDownloadDecodingFailedToComplete = unchecked((long)-3007);
+    public const long NSURLErrorInternationalRoamingOff = unchecked((long)-1018);
+    public const long NSURLErrorCallIsActive = unchecked((long)-1019);
+    public const long NSURLErrorDataNotAllowed = unchecked((long)-1020);
+    public const long NSURLErrorRequestBodyStreamExhausted = unchecked((long)-1021);
+    public const long NSURLErrorBackgroundSessionRequiresSharedContainer = unchecked((long)-995);
+    public const long NSURLErrorBackgroundSessionInUseByAnotherProcess = unchecked((long)-996);
+    public const long NSURLErrorBackgroundSessionWasDisconnected = unchecked((long)-997);
+    public const long NSFileNoSuchFileError = unchecked((long)4);
+    public const long NSFileLockingError = unchecked((long)255);
+    public const long NSFileReadUnknownError = unchecked((long)256);
+    public const long NSFileReadNoPermissionError = unchecked((long)257);
+    public const long NSFileReadInvalidFileNameError = unchecked((long)258);
+    public const long NSFileReadCorruptFileError = unchecked((long)259);
+    public const long NSFileReadNoSuchFileError = unchecked((long)260);
+    public const long NSFileReadInapplicableStringEncodingError = unchecked((long)261);
+    public const long NSFileReadUnsupportedSchemeError = unchecked((long)262);
+    public const long NSFileReadTooLargeError = unchecked((long)263);
+    public const long NSFileReadUnknownStringEncodingError = unchecked((long)264);
+    public const long NSFileWriteUnknownError = unchecked((long)512);
+    public const long NSFileWriteNoPermissionError = unchecked((long)513);
+    public const long NSFileWriteInvalidFileNameError = unchecked((long)514);
+    public const long NSFileWriteFileExistsError = unchecked((long)516);
+    public const long NSFileWriteInapplicableStringEncodingError = unchecked((long)517);
+    public const long NSFileWriteUnsupportedSchemeError = unchecked((long)518);
+    public const long NSFileWriteOutOfSpaceError = unchecked((long)640);
+    public const long NSFileWriteVolumeReadOnlyError = unchecked((long)642);
+    public const long NSFileManagerUnmountUnknownError = unchecked((long)768);
+    public const long NSFileManagerUnmountBusyError = unchecked((long)769);
+    public const long NSKeyValueValidationError = unchecked((long)1024);
+    public const long NSFormattingError = unchecked((long)2048);
+    public const long NSUserCancelledError = unchecked((long)3072);
+    public const long NSFeatureUnsupportedError = unchecked((long)3328);
+    public const long NSExecutableNotLoadableError = unchecked((long)3584);
+    public const long NSExecutableArchitectureMismatchError = unchecked((long)3585);
+    public const long NSExecutableRuntimeMismatchError = unchecked((long)3586);
+    public const long NSExecutableLoadError = unchecked((long)3587);
+    public const long NSExecutableLinkError = unchecked((long)3588);
+    public const long NSFileErrorMinimum = unchecked((long)0);
+    public const long NSFileErrorMaximum = unchecked((long)1023);
+    public const long NSValidationErrorMinimum = unchecked((long)1024);
+    public const long NSValidationErrorMaximum = unchecked((long)2047);
+    public const long NSExecutableErrorMinimum = unchecked((long)3584);
+    public const long NSExecutableErrorMaximum = unchecked((long)3839);
+    public const long NSFormattingErrorMinimum = unchecked((long)2048);
+    public const long NSFormattingErrorMaximum = unchecked((long)2559);
+    public const long NSPropertyListReadCorruptError = unchecked((long)3840);
+    public const long NSPropertyListReadUnknownVersionError = unchecked((long)3841);
+    public const long NSPropertyListReadStreamError = unchecked((long)3842);
+    public const long NSPropertyListWriteStreamError = unchecked((long)3851);
+    public const long NSPropertyListWriteInvalidError = unchecked((long)3852);
+    public const long NSPropertyListErrorMinimum = unchecked((long)3840);
+    public const long NSPropertyListErrorMaximum = unchecked((long)4095);
+    public const long NSXPCConnectionInterrupted = unchecked((long)4097);
+    public const long NSXPCConnectionInvalid = unchecked((long)4099);
+    public const long NSXPCConnectionReplyInvalid = unchecked((long)4101);
+    public const long NSXPCConnectionCodeSigningRequirementFailure = unchecked((long)4102);
+    public const long NSXPCConnectionErrorMinimum = unchecked((long)4096);
+    public const long NSXPCConnectionErrorMaximum = unchecked((long)4224);
+    public const long NSUbiquitousFileUnavailableError = unchecked((long)4353);
+    public const long NSUbiquitousFileNotUploadedDueToQuotaError = unchecked((long)4354);
+    public const long NSUbiquitousFileUbiquityServerNotAvailable = unchecked((long)4355);
+    public const long NSUbiquitousFileErrorMinimum = unchecked((long)4352);
+    public const long NSUbiquitousFileErrorMaximum = unchecked((long)4607);
+    public const long NSUserActivityHandoffFailedError = unchecked((long)4608);
+    public const long NSUserActivityConnectionUnavailableError = unchecked((long)4609);
+    public const long NSUserActivityRemoteApplicationTimedOutError = unchecked((long)4610);
+    public const long NSUserActivityHandoffUserInfoTooLargeError = unchecked((long)4611);
+    public const long NSUserActivityErrorMinimum = unchecked((long)4608);
+    public const long NSUserActivityErrorMaximum = unchecked((long)4863);
+    public const long NSCoderReadCorruptError = unchecked((long)4864);
+    public const long NSCoderValueNotFoundError = unchecked((long)4865);
+    public const long NSCoderInvalidValueError = unchecked((long)4866);
+    public const long NSCoderErrorMinimum = unchecked((long)4864);
+    public const long NSCoderErrorMaximum = unchecked((long)4991);
+    public const long NSBundleErrorMinimum = unchecked((long)4992);
+    public const long NSBundleErrorMaximum = unchecked((long)5119);
+    public const long NSBundleOnDemandResourceOutOfSpaceError = unchecked((long)4992);
+    public const long NSBundleOnDemandResourceExceededMaximumSizeError = unchecked((long)4993);
+    public const long NSBundleOnDemandResourceInvalidTagError = unchecked((long)4994);
+    public const long NSCloudSharingNetworkFailureError = unchecked((long)5120);
+    public const long NSCloudSharingQuotaExceededError = unchecked((long)5121);
+    public const long NSCloudSharingTooManyParticipantsError = unchecked((long)5122);
+    public const long NSCloudSharingConflictError = unchecked((long)5123);
+    public const long NSCloudSharingNoPermissionError = unchecked((long)5124);
+    public const long NSCloudSharingOtherError = unchecked((long)5375);
+    public const long NSCloudSharingErrorMinimum = unchecked((long)5120);
+    public const long NSCloudSharingErrorMaximum = unchecked((long)5375);
+    public const long NSCompressionFailedError = unchecked((long)5376);
+    public const long NSDecompressionFailedError = unchecked((long)5377);
+    public const long NSCompressionErrorMinimum = unchecked((long)5376);
+    public const long NSCompressionErrorMaximum = unchecked((long)5503);
+    public const long NSUbiquitousKeyValueStoreServerChange = unchecked((long)0);
+    public const long NSUbiquitousKeyValueStoreInitialSyncChange = unchecked((long)1);
+    public const long NSUbiquitousKeyValueStoreQuotaViolationChange = unchecked((long)2);
+    public const long NSUbiquitousKeyValueStoreAccountChange = unchecked((long)3);
+    public const long NSNoScriptError = unchecked((long)0);
+    public const long NSReceiverEvaluationScriptError = unchecked((long)1);
+    public const long NSKeySpecifierEvaluationScriptError = unchecked((long)2);
+    public const long NSArgumentEvaluationScriptError = unchecked((long)3);
+    public const long NSReceiversCantHandleCommandScriptError = unchecked((long)4);
+    public const long NSRequiredArgumentsMissingScriptError = unchecked((long)5);
+    public const long NSArgumentsWrongScriptError = unchecked((long)6);
+    public const long NSUnknownKeyScriptError = unchecked((long)7);
+    public const long NSInternalScriptError = unchecked((long)8);
+    public const long NSOperationNotSupportedForKeyScriptError = unchecked((long)9);
+    public const long NSCannotCreateScriptCommandError = unchecked((long)10);
+    public const long NSNoSpecifierError = unchecked((long)0);
+    public const long NSNoTopLevelContainersSpecifierError = unchecked((long)1);
+    public const long NSContainerSpecifierError = unchecked((long)2);
+    public const long NSUnknownKeySpecifierError = unchecked((long)3);
+    public const long NSInvalidIndexSpecifierError = unchecked((long)4);
+    public const long NSInternalSpecifierError = unchecked((long)5);
+    public const long NSOperationNotSupportedForKeySpecifierError = unchecked((long)6);
     private static class Cache_NSStringFromSelector { internal static nint Value; }
     public static Foundation.NSString NSStringFromSelector(ObjCRuntime.ObjCSelector arg_aSelector) =>
         ((delegate* unmanaged<ObjCRuntime.ObjCSelector, Foundation.NSString>) ObjCRuntime.Export(ref Cache_NSStringFromSelector.Value, Native.Library, "NSStringFromSelector"))(arg_aSelector);

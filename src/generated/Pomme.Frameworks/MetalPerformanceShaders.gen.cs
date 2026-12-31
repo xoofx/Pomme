@@ -652,6 +652,20 @@ public static unsafe partial class MetalPerformanceShaders
         public void AppendBuffer(nuint arg_size) =>
             ((delegate* unmanaged<nint, nint, nuint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AppendBuffer.Value, Native.Library, "appendBuffer:"u8), arg_size);
     }
+    [StructLayout(LayoutKind.Explicit, Size = 88, Pack = 8)]
+    public partial struct MPSStateTextureInfo
+    {
+        [FieldOffset(0)] public nuint width;
+        [FieldOffset(8)] public nuint height;
+        [FieldOffset(16)] public nuint depth;
+        [FieldOffset(24)] public nuint arrayLength;
+        [FieldOffset(32)] public Metal.MTLPixelFormat pixelFormat;
+        [FieldOffset(40)] public Metal.MTLTextureType textureType;
+        [FieldOffset(48)] public Metal.MTLTextureUsage usage;
+        [System.Runtime.CompilerServices.InlineArray(4)]
+        public struct Array__reserved { private nuint _element0; }
+        [FieldOffset(56)] public Array__reserved _reserved;
+    }
     public readonly partial struct MPSState(nint handle) : ObjCRuntime.IObjCObject
     {
         public nint Handle { get; } = handle;
@@ -692,6 +706,9 @@ public static unsafe partial class MetalPerformanceShaders
         private static class Cache_BufferSizeAtIndex { internal static nint Value; }
         public nuint BufferSizeAtIndex(nuint arg_index) =>
             ((delegate* unmanaged<nint, nint, nuint, nuint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BufferSizeAtIndex.Value, Native.Library, "bufferSizeAtIndex:"u8), arg_index);
+        private static class Cache_TextureInfoAtIndex { internal static nint Value; }
+        public MetalPerformanceShaders.MPSStateTextureInfo TextureInfoAtIndex(nuint arg_index) =>
+            ((delegate* unmanaged<nint, nint, nuint, MetalPerformanceShaders.MPSStateTextureInfo>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_TextureInfoAtIndex.Value, Native.Library, "textureInfoAtIndex:"u8), arg_index);
         private static class Cache_ResourceTypeAtIndex { internal static nint Value; }
         public MetalPerformanceShaders.MPSStateResourceType ResourceTypeAtIndex(nuint arg_index) =>
             ((delegate* unmanaged<nint, nint, nuint, MetalPerformanceShaders.MPSStateResourceType>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResourceTypeAtIndex.Value, Native.Library, "resourceTypeAtIndex:"u8), arg_index);
@@ -9775,6 +9792,20 @@ public static unsafe partial class MetalPerformanceShaders
         public bool ResultImageIsNeeded() =>
             ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ResultImageIsNeeded.Value, Native.Library, "resultImageIsNeeded"u8));
     }
+    [StructLayout(LayoutKind.Explicit, Size = 128, Pack = 8)]
+    public partial struct MPSNDArrayOffsets
+    {
+        [System.Runtime.CompilerServices.InlineArray(16)]
+        public struct Array_dimensions { private nint _element0; }
+        [FieldOffset(0)] public Array_dimensions dimensions;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 128, Pack = 8)]
+    public partial struct MPSNDArraySizes
+    {
+        [System.Runtime.CompilerServices.InlineArray(16)]
+        public struct Array_dimensions { private nuint _element0; }
+        [FieldOffset(0)] public Array_dimensions dimensions;
+    }
     public readonly partial struct MPSNDArrayMultiaryBase(nint handle) : ObjCRuntime.IObjCObject
     {
         public nint Handle { get; } = handle;
@@ -9782,9 +9813,21 @@ public static unsafe partial class MetalPerformanceShaders
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSNDArrayMultiaryBase"u8);
         public MetalPerformanceShaders.MPSKernel AsMPSKernel => new(Handle);
+        private static class Cache_OffsetsAtSourceIndex { internal static nint Value; }
+        public MetalPerformanceShaders.MPSNDArrayOffsets OffsetsAtSourceIndex(nuint arg_sourceIndex) =>
+            ((delegate* unmanaged<nint, nint, nuint, MetalPerformanceShaders.MPSNDArrayOffsets>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_OffsetsAtSourceIndex.Value, Native.Library, "offsetsAtSourceIndex:"u8), arg_sourceIndex);
         private static class Cache_EdgeModeAtSourceIndex { internal static nint Value; }
         public MetalPerformanceShaders.MPSImageEdgeMode EdgeModeAtSourceIndex(nuint arg_sourceIndex) =>
             ((delegate* unmanaged<nint, nint, nuint, MetalPerformanceShaders.MPSImageEdgeMode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EdgeModeAtSourceIndex.Value, Native.Library, "edgeModeAtSourceIndex:"u8), arg_sourceIndex);
+        private static class Cache_KernelSizesForSourceIndex { internal static nint Value; }
+        public MetalPerformanceShaders.MPSNDArraySizes KernelSizesForSourceIndex(nuint arg_sourceIndex) =>
+            ((delegate* unmanaged<nint, nint, nuint, MetalPerformanceShaders.MPSNDArraySizes>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_KernelSizesForSourceIndex.Value, Native.Library, "kernelSizesForSourceIndex:"u8), arg_sourceIndex);
+        private static class Cache_StridesForSourceIndex { internal static nint Value; }
+        public MetalPerformanceShaders.MPSNDArrayOffsets StridesForSourceIndex(nuint arg_sourceIndex) =>
+            ((delegate* unmanaged<nint, nint, nuint, MetalPerformanceShaders.MPSNDArrayOffsets>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_StridesForSourceIndex.Value, Native.Library, "stridesForSourceIndex:"u8), arg_sourceIndex);
+        private static class Cache_DilationRatesForSourceIndex { internal static nint Value; }
+        public MetalPerformanceShaders.MPSNDArraySizes DilationRatesForSourceIndex(nuint arg_sourceIndex) =>
+            ((delegate* unmanaged<nint, nint, nuint, MetalPerformanceShaders.MPSNDArraySizes>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DilationRatesForSourceIndex.Value, Native.Library, "dilationRatesForSourceIndex:"u8), arg_sourceIndex);
         private static class Cache_InitWithDeviceSourceCount { internal static nint Value; }
         public MPSNDArrayMultiaryBase InitWithDeviceSourceCount(Metal.MTLDeviceProtocol arg_device, nuint arg_count) =>
             ((delegate* unmanaged<nint, nint, Metal.MTLDeviceProtocol, nuint, MPSNDArrayMultiaryBase>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithDeviceSourceCount.Value, Native.Library, "initWithDevice:sourceCount:"u8), arg_device, arg_count);
@@ -9884,9 +9927,21 @@ public static unsafe partial class MetalPerformanceShaders
         private static class Cache_EncodeToCommandBufferSourceArrayResultStateDestinationArray { internal static nint Value; }
         public void EncodeToCommandBufferSourceArrayResultStateDestinationArray(Metal.MTLCommandBufferProtocol arg_cmdBuf, MetalPerformanceShaders.MPSNDArray arg_sourceArray, MetalPerformanceShaders.MPSState arg_outGradientState, MetalPerformanceShaders.MPSNDArray arg_destination) =>
             ((delegate* unmanaged<nint, nint, Metal.MTLCommandBufferProtocol, MetalPerformanceShaders.MPSNDArray, MetalPerformanceShaders.MPSState, MetalPerformanceShaders.MPSNDArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EncodeToCommandBufferSourceArrayResultStateDestinationArray.Value, Native.Library, "encodeToCommandBuffer:sourceArray:resultState:destinationArray:"u8), arg_cmdBuf, arg_sourceArray, arg_outGradientState, arg_destination);
+        private static class Cache_Offsets { internal static nint Value; }
+        public MetalPerformanceShaders.MPSNDArrayOffsets Offsets() =>
+            ((delegate* unmanaged<nint, nint, MetalPerformanceShaders.MPSNDArrayOffsets>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Offsets.Value, Native.Library, "offsets"u8));
         private static class Cache_EdgeMode { internal static nint Value; }
         public MetalPerformanceShaders.MPSImageEdgeMode EdgeMode() =>
             ((delegate* unmanaged<nint, nint, MetalPerformanceShaders.MPSImageEdgeMode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EdgeMode.Value, Native.Library, "edgeMode"u8));
+        private static class Cache_KernelSizes { internal static nint Value; }
+        public MetalPerformanceShaders.MPSNDArraySizes KernelSizes() =>
+            ((delegate* unmanaged<nint, nint, MetalPerformanceShaders.MPSNDArraySizes>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_KernelSizes.Value, Native.Library, "kernelSizes"u8));
+        private static class Cache_Strides { internal static nint Value; }
+        public MetalPerformanceShaders.MPSNDArrayOffsets Strides() =>
+            ((delegate* unmanaged<nint, nint, MetalPerformanceShaders.MPSNDArrayOffsets>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Strides.Value, Native.Library, "strides"u8));
+        private static class Cache_DilationRates { internal static nint Value; }
+        public MetalPerformanceShaders.MPSNDArraySizes DilationRates() =>
+            ((delegate* unmanaged<nint, nint, MetalPerformanceShaders.MPSNDArraySizes>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DilationRates.Value, Native.Library, "dilationRates"u8));
     }
     public readonly partial struct MPSNDArrayUnaryGradientKernel(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -9933,12 +9988,36 @@ public static unsafe partial class MetalPerformanceShaders
         private static class Cache_EncodeToCommandBufferPrimarySourceArraySecondarySourceArrayResultStateDestinationArray { internal static nint Value; }
         public void EncodeToCommandBufferPrimarySourceArraySecondarySourceArrayResultStateDestinationArray(Metal.MTLCommandBufferProtocol arg_cmdBuf, MetalPerformanceShaders.MPSNDArray arg_primarySourceArray, MetalPerformanceShaders.MPSNDArray arg_secondarySourceArray, MetalPerformanceShaders.MPSState arg_outGradientState, MetalPerformanceShaders.MPSNDArray arg_destination) =>
             ((delegate* unmanaged<nint, nint, Metal.MTLCommandBufferProtocol, MetalPerformanceShaders.MPSNDArray, MetalPerformanceShaders.MPSNDArray, MetalPerformanceShaders.MPSState, MetalPerformanceShaders.MPSNDArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EncodeToCommandBufferPrimarySourceArraySecondarySourceArrayResultStateDestinationArray.Value, Native.Library, "encodeToCommandBuffer:primarySourceArray:secondarySourceArray:resultState:destinationArray:"u8), arg_cmdBuf, arg_primarySourceArray, arg_secondarySourceArray, arg_outGradientState, arg_destination);
+        private static class Cache_PrimaryOffsets { internal static nint Value; }
+        public MetalPerformanceShaders.MPSNDArrayOffsets PrimaryOffsets() =>
+            ((delegate* unmanaged<nint, nint, MetalPerformanceShaders.MPSNDArrayOffsets>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PrimaryOffsets.Value, Native.Library, "primaryOffsets"u8));
         private static class Cache_PrimaryEdgeMode { internal static nint Value; }
         public MetalPerformanceShaders.MPSImageEdgeMode PrimaryEdgeMode() =>
             ((delegate* unmanaged<nint, nint, MetalPerformanceShaders.MPSImageEdgeMode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PrimaryEdgeMode.Value, Native.Library, "primaryEdgeMode"u8));
+        private static class Cache_PrimaryKernelSizes { internal static nint Value; }
+        public MetalPerformanceShaders.MPSNDArraySizes PrimaryKernelSizes() =>
+            ((delegate* unmanaged<nint, nint, MetalPerformanceShaders.MPSNDArraySizes>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PrimaryKernelSizes.Value, Native.Library, "primaryKernelSizes"u8));
+        private static class Cache_PrimaryStrides { internal static nint Value; }
+        public MetalPerformanceShaders.MPSNDArrayOffsets PrimaryStrides() =>
+            ((delegate* unmanaged<nint, nint, MetalPerformanceShaders.MPSNDArrayOffsets>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PrimaryStrides.Value, Native.Library, "primaryStrides"u8));
+        private static class Cache_PrimaryDilationRates { internal static nint Value; }
+        public MetalPerformanceShaders.MPSNDArraySizes PrimaryDilationRates() =>
+            ((delegate* unmanaged<nint, nint, MetalPerformanceShaders.MPSNDArraySizes>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PrimaryDilationRates.Value, Native.Library, "primaryDilationRates"u8));
+        private static class Cache_SecondaryOffsets { internal static nint Value; }
+        public MetalPerformanceShaders.MPSNDArrayOffsets SecondaryOffsets() =>
+            ((delegate* unmanaged<nint, nint, MetalPerformanceShaders.MPSNDArrayOffsets>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SecondaryOffsets.Value, Native.Library, "secondaryOffsets"u8));
         private static class Cache_SecondaryEdgeMode { internal static nint Value; }
         public MetalPerformanceShaders.MPSImageEdgeMode SecondaryEdgeMode() =>
             ((delegate* unmanaged<nint, nint, MetalPerformanceShaders.MPSImageEdgeMode>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SecondaryEdgeMode.Value, Native.Library, "secondaryEdgeMode"u8));
+        private static class Cache_SecondaryKernelSizes { internal static nint Value; }
+        public MetalPerformanceShaders.MPSNDArraySizes SecondaryKernelSizes() =>
+            ((delegate* unmanaged<nint, nint, MetalPerformanceShaders.MPSNDArraySizes>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SecondaryKernelSizes.Value, Native.Library, "secondaryKernelSizes"u8));
+        private static class Cache_SecondaryStrides { internal static nint Value; }
+        public MetalPerformanceShaders.MPSNDArrayOffsets SecondaryStrides() =>
+            ((delegate* unmanaged<nint, nint, MetalPerformanceShaders.MPSNDArrayOffsets>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SecondaryStrides.Value, Native.Library, "secondaryStrides"u8));
+        private static class Cache_SecondaryDilationRates { internal static nint Value; }
+        public MetalPerformanceShaders.MPSNDArraySizes SecondaryDilationRates() =>
+            ((delegate* unmanaged<nint, nint, MetalPerformanceShaders.MPSNDArraySizes>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SecondaryDilationRates.Value, Native.Library, "secondaryDilationRates"u8));
     }
     public readonly partial struct MPSNDArrayBinaryPrimaryGradientKernel(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -10015,6 +10094,12 @@ public static unsafe partial class MetalPerformanceShaders
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MPSNDArrayStridedSlice"u8);
         public MetalPerformanceShaders.MPSNDArrayUnaryKernel AsMPSNDArrayUnaryKernel => new(Handle);
+        private static class Cache_Strides { internal static nint Value; }
+        public MetalPerformanceShaders.MPSNDArrayOffsets Strides() =>
+            ((delegate* unmanaged<nint, nint, MetalPerformanceShaders.MPSNDArrayOffsets>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Strides.Value, Native.Library, "strides"u8));
+        private static class Cache_SetStrides { internal static nint Value; }
+        public void SetStrides(MetalPerformanceShaders.MPSNDArrayOffsets arg_strides) =>
+            ((delegate* unmanaged<nint, nint, MetalPerformanceShaders.MPSNDArrayOffsets, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetStrides.Value, Native.Library, "setStrides:"u8), arg_strides);
     }
     public readonly partial struct MPSNDArrayStridedSliceGradient(nint handle) : ObjCRuntime.IObjCObject
     {

@@ -6,11 +6,20 @@ public static unsafe partial class DirectoryService
 {
     internal const string DirectoryServiceLibraryName = "/System/Library/Frameworks/DirectoryService.framework/DirectoryService";
     internal static class Native { internal static readonly nint Library = ObjCRuntime.LoadLibrary(DirectoryServiceLibraryName); }
+    [StructLayout(LayoutKind.Explicit, Size = 12, Pack = 4)]
+    public partial struct tDataBuffer
+    {
+        [FieldOffset(0)] public uint fBufferSize;
+        [FieldOffset(4)] public uint fBufferLength;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_fBufferData { private sbyte _element0; }
+        [FieldOffset(8)] public Array_fBufferData fBufferData;
+    }
     [StructLayout(LayoutKind.Explicit, Size = 16, Pack = 8)]
     public partial struct tDataList
     {
         [FieldOffset(0)] public uint fDataNodeCount;
-        [FieldOffset(8)] public void* fDataListHead;
+        [FieldOffset(8)] public DirectoryService.tDataBuffer* fDataListHead;
     }
     [StructLayout(LayoutKind.Explicit, Size = 20, Pack = 4)]
     public partial struct tAccessControlEntry
@@ -20,6 +29,30 @@ public static unsafe partial class DirectoryService
         [FieldOffset(8)] public uint fDirNodeMemberFlags;
         [FieldOffset(12)] public uint fOwnerFlags;
         [FieldOffset(16)] public uint fAdministratorFlags;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 16, Pack = 4)]
+    public partial struct tAttributeValueEntry
+    {
+        [FieldOffset(0)] public uint fAttributeValueID;
+        [FieldOffset(4)] public DirectoryService.tDataBuffer fAttributeValueData;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 48, Pack = 4)]
+    public partial struct tAttributeEntry
+    {
+        [FieldOffset(0)] public uint fReserved1;
+        [FieldOffset(4)] public DirectoryService.tAccessControlEntry fReserved2;
+        [FieldOffset(24)] public uint fAttributeValueCount;
+        [FieldOffset(28)] public uint fAttributeDataSize;
+        [FieldOffset(32)] public uint fAttributeValueMaxSize;
+        [FieldOffset(36)] public DirectoryService.tDataBuffer fAttributeSignature;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 40, Pack = 4)]
+    public partial struct tRecordEntry
+    {
+        [FieldOffset(0)] public uint fReserved1;
+        [FieldOffset(4)] public DirectoryService.tAccessControlEntry fReserved2;
+        [FieldOffset(24)] public uint fRecordAttributeCount;
+        [FieldOffset(28)] public DirectoryService.tDataBuffer fRecordNameAndType;
     }
     public enum tDirStatus : int
     {
@@ -304,8 +337,8 @@ public static unsafe partial class DirectoryService
     public static DirectoryService.tDirStatus dsOpenDirService(uint* arg_outDirReference) =>
         ((delegate* unmanaged<uint*, DirectoryService.tDirStatus>) ObjCRuntime.Export(ref Cache_dsOpenDirService.Value, Native.Library, "dsOpenDirService"))(arg_outDirReference);
     private static class Cache_dsOpenDirServiceProxy { internal static nint Value; }
-    public static DirectoryService.tDirStatus dsOpenDirServiceProxy(uint* arg_outDirRef, sbyte* arg_inHostOrIPAddress, uint arg_inIPPort, void* arg_inAuthMethod, void* arg_inAuthStepData, void* arg_outAuthStepDataResponse, uint* arg_ioContinueData) =>
-        ((delegate* unmanaged<uint*, sbyte*, uint, void*, void*, void*, uint*, DirectoryService.tDirStatus>) ObjCRuntime.Export(ref Cache_dsOpenDirServiceProxy.Value, Native.Library, "dsOpenDirServiceProxy"))(arg_outDirRef, arg_inHostOrIPAddress, arg_inIPPort, arg_inAuthMethod, arg_inAuthStepData, arg_outAuthStepDataResponse, arg_ioContinueData);
+    public static DirectoryService.tDirStatus dsOpenDirServiceProxy(uint* arg_outDirRef, sbyte* arg_inHostOrIPAddress, uint arg_inIPPort, DirectoryService.tDataBuffer* arg_inAuthMethod, DirectoryService.tDataBuffer* arg_inAuthStepData, DirectoryService.tDataBuffer* arg_outAuthStepDataResponse, uint* arg_ioContinueData) =>
+        ((delegate* unmanaged<uint*, sbyte*, uint, DirectoryService.tDataBuffer*, DirectoryService.tDataBuffer*, DirectoryService.tDataBuffer*, uint*, DirectoryService.tDirStatus>) ObjCRuntime.Export(ref Cache_dsOpenDirServiceProxy.Value, Native.Library, "dsOpenDirServiceProxy"))(arg_outDirRef, arg_inHostOrIPAddress, arg_inIPPort, arg_inAuthMethod, arg_inAuthStepData, arg_outAuthStepDataResponse, arg_ioContinueData);
     private static class Cache_dsOpenDirServiceLocal { internal static nint Value; }
     public static DirectoryService.tDirStatus dsOpenDirServiceLocal(uint* arg_outDirRef, sbyte* arg_inFilePath) =>
         ((delegate* unmanaged<uint*, sbyte*, DirectoryService.tDirStatus>) ObjCRuntime.Export(ref Cache_dsOpenDirServiceLocal.Value, Native.Library, "dsOpenDirServiceLocal"))(arg_outDirRef, arg_inFilePath);
@@ -328,17 +361,17 @@ public static unsafe partial class DirectoryService
     public static DirectoryService.tDirStatus dsGetDirNodeCountWithInfo(uint arg_inDirReference, uint* arg_outDirectoryNodeCount, uint* arg_outDirectoryNodeChangeToken) =>
         ((delegate* unmanaged<uint, uint*, uint*, DirectoryService.tDirStatus>) ObjCRuntime.Export(ref Cache_dsGetDirNodeCountWithInfo.Value, Native.Library, "dsGetDirNodeCountWithInfo"))(arg_inDirReference, arg_outDirectoryNodeCount, arg_outDirectoryNodeChangeToken);
     private static class Cache_dsGetDirNodeList { internal static nint Value; }
-    public static DirectoryService.tDirStatus dsGetDirNodeList(uint arg_inDirReference, void* arg_inOutDataBufferPtr, uint* arg_outDirNodeCount, uint* arg_inOutContinueData) =>
-        ((delegate* unmanaged<uint, void*, uint*, uint*, DirectoryService.tDirStatus>) ObjCRuntime.Export(ref Cache_dsGetDirNodeList.Value, Native.Library, "dsGetDirNodeList"))(arg_inDirReference, arg_inOutDataBufferPtr, arg_outDirNodeCount, arg_inOutContinueData);
+    public static DirectoryService.tDirStatus dsGetDirNodeList(uint arg_inDirReference, DirectoryService.tDataBuffer* arg_inOutDataBufferPtr, uint* arg_outDirNodeCount, uint* arg_inOutContinueData) =>
+        ((delegate* unmanaged<uint, DirectoryService.tDataBuffer*, uint*, uint*, DirectoryService.tDirStatus>) ObjCRuntime.Export(ref Cache_dsGetDirNodeList.Value, Native.Library, "dsGetDirNodeList"))(arg_inDirReference, arg_inOutDataBufferPtr, arg_outDirNodeCount, arg_inOutContinueData);
     private static class Cache_dsReleaseContinueData { internal static nint Value; }
     public static DirectoryService.tDirStatus dsReleaseContinueData(uint arg_inDirReference, uint arg_inContinueData) =>
         ((delegate* unmanaged<uint, uint, DirectoryService.tDirStatus>) ObjCRuntime.Export(ref Cache_dsReleaseContinueData.Value, Native.Library, "dsReleaseContinueData"))(arg_inDirReference, arg_inContinueData);
     private static class Cache_dsFindDirNodes { internal static nint Value; }
-    public static DirectoryService.tDirStatus dsFindDirNodes(uint arg_inDirReference, void* arg_inOutDataBufferPtr, DirectoryService.tDataList* arg_inNodeNamePattern, DirectoryService.tDirPatternMatch arg_inPatternMatchType, uint* arg_outDirNodeCount, uint* arg_inOutContinueData) =>
-        ((delegate* unmanaged<uint, void*, DirectoryService.tDataList*, DirectoryService.tDirPatternMatch, uint*, uint*, DirectoryService.tDirStatus>) ObjCRuntime.Export(ref Cache_dsFindDirNodes.Value, Native.Library, "dsFindDirNodes"))(arg_inDirReference, arg_inOutDataBufferPtr, arg_inNodeNamePattern, arg_inPatternMatchType, arg_outDirNodeCount, arg_inOutContinueData);
+    public static DirectoryService.tDirStatus dsFindDirNodes(uint arg_inDirReference, DirectoryService.tDataBuffer* arg_inOutDataBufferPtr, DirectoryService.tDataList* arg_inNodeNamePattern, DirectoryService.tDirPatternMatch arg_inPatternMatchType, uint* arg_outDirNodeCount, uint* arg_inOutContinueData) =>
+        ((delegate* unmanaged<uint, DirectoryService.tDataBuffer*, DirectoryService.tDataList*, DirectoryService.tDirPatternMatch, uint*, uint*, DirectoryService.tDirStatus>) ObjCRuntime.Export(ref Cache_dsFindDirNodes.Value, Native.Library, "dsFindDirNodes"))(arg_inDirReference, arg_inOutDataBufferPtr, arg_inNodeNamePattern, arg_inPatternMatchType, arg_outDirNodeCount, arg_inOutContinueData);
     private static class Cache_dsGetDirNodeName { internal static nint Value; }
-    public static DirectoryService.tDirStatus dsGetDirNodeName(uint arg_inDirReference, void* arg_inOutDataBuffer, uint arg_inDirNodeIndex, DirectoryService.tDataList** arg_inOutDataList) =>
-        ((delegate* unmanaged<uint, void*, uint, DirectoryService.tDataList**, DirectoryService.tDirStatus>) ObjCRuntime.Export(ref Cache_dsGetDirNodeName.Value, Native.Library, "dsGetDirNodeName"))(arg_inDirReference, arg_inOutDataBuffer, arg_inDirNodeIndex, arg_inOutDataList);
+    public static DirectoryService.tDirStatus dsGetDirNodeName(uint arg_inDirReference, DirectoryService.tDataBuffer* arg_inOutDataBuffer, uint arg_inDirNodeIndex, DirectoryService.tDataList** arg_inOutDataList) =>
+        ((delegate* unmanaged<uint, DirectoryService.tDataBuffer*, uint, DirectoryService.tDataList**, DirectoryService.tDirStatus>) ObjCRuntime.Export(ref Cache_dsGetDirNodeName.Value, Native.Library, "dsGetDirNodeName"))(arg_inDirReference, arg_inOutDataBuffer, arg_inDirNodeIndex, arg_inOutDataList);
     private static class Cache_dsOpenDirNode { internal static nint Value; }
     public static DirectoryService.tDirStatus dsOpenDirNode(uint arg_inDirReference, DirectoryService.tDataList* arg_inDirNodeName, uint* arg_outDirNodeReference) =>
         ((delegate* unmanaged<uint, DirectoryService.tDataList*, uint*, DirectoryService.tDirStatus>) ObjCRuntime.Export(ref Cache_dsOpenDirNode.Value, Native.Library, "dsOpenDirNode"))(arg_inDirReference, arg_inDirNodeName, arg_outDirNodeReference);
@@ -346,26 +379,26 @@ public static unsafe partial class DirectoryService
     public static DirectoryService.tDirStatus dsCloseDirNode(uint arg_inDirNodeReference) =>
         ((delegate* unmanaged<uint, DirectoryService.tDirStatus>) ObjCRuntime.Export(ref Cache_dsCloseDirNode.Value, Native.Library, "dsCloseDirNode"))(arg_inDirNodeReference);
     private static class Cache_dsGetDirNodeInfo { internal static nint Value; }
-    public static DirectoryService.tDirStatus dsGetDirNodeInfo(uint arg_inDirNodeReference, DirectoryService.tDataList* arg_inDirNodeInfoTypeList, void* arg_inOutDataBuffer, int arg_inAttributeInfoOnly, uint* arg_outAttributeInfoCount, uint* arg_outAttributeListRef, uint* arg_inOutContinueData) =>
-        ((delegate* unmanaged<uint, DirectoryService.tDataList*, void*, int, uint*, uint*, uint*, DirectoryService.tDirStatus>) ObjCRuntime.Export(ref Cache_dsGetDirNodeInfo.Value, Native.Library, "dsGetDirNodeInfo"))(arg_inDirNodeReference, arg_inDirNodeInfoTypeList, arg_inOutDataBuffer, arg_inAttributeInfoOnly, arg_outAttributeInfoCount, arg_outAttributeListRef, arg_inOutContinueData);
+    public static DirectoryService.tDirStatus dsGetDirNodeInfo(uint arg_inDirNodeReference, DirectoryService.tDataList* arg_inDirNodeInfoTypeList, DirectoryService.tDataBuffer* arg_inOutDataBuffer, int arg_inAttributeInfoOnly, uint* arg_outAttributeInfoCount, uint* arg_outAttributeListRef, uint* arg_inOutContinueData) =>
+        ((delegate* unmanaged<uint, DirectoryService.tDataList*, DirectoryService.tDataBuffer*, int, uint*, uint*, uint*, DirectoryService.tDirStatus>) ObjCRuntime.Export(ref Cache_dsGetDirNodeInfo.Value, Native.Library, "dsGetDirNodeInfo"))(arg_inDirNodeReference, arg_inDirNodeInfoTypeList, arg_inOutDataBuffer, arg_inAttributeInfoOnly, arg_outAttributeInfoCount, arg_outAttributeListRef, arg_inOutContinueData);
     private static class Cache_dsGetRecordList { internal static nint Value; }
-    public static DirectoryService.tDirStatus dsGetRecordList(uint arg_inDirNodeReference, void* arg_inOutDataBuffer, DirectoryService.tDataList* arg_inRecordNameList, DirectoryService.tDirPatternMatch arg_inPatternMatchType, DirectoryService.tDataList* arg_inRecordTypeList, DirectoryService.tDataList* arg_inAttributeTypeList, int arg_inAttributeInfoOnly, uint* arg_inOutRecordEntryCount, uint* arg_inOutContinueData) =>
-        ((delegate* unmanaged<uint, void*, DirectoryService.tDataList*, DirectoryService.tDirPatternMatch, DirectoryService.tDataList*, DirectoryService.tDataList*, int, uint*, uint*, DirectoryService.tDirStatus>) ObjCRuntime.Export(ref Cache_dsGetRecordList.Value, Native.Library, "dsGetRecordList"))(arg_inDirNodeReference, arg_inOutDataBuffer, arg_inRecordNameList, arg_inPatternMatchType, arg_inRecordTypeList, arg_inAttributeTypeList, arg_inAttributeInfoOnly, arg_inOutRecordEntryCount, arg_inOutContinueData);
+    public static DirectoryService.tDirStatus dsGetRecordList(uint arg_inDirNodeReference, DirectoryService.tDataBuffer* arg_inOutDataBuffer, DirectoryService.tDataList* arg_inRecordNameList, DirectoryService.tDirPatternMatch arg_inPatternMatchType, DirectoryService.tDataList* arg_inRecordTypeList, DirectoryService.tDataList* arg_inAttributeTypeList, int arg_inAttributeInfoOnly, uint* arg_inOutRecordEntryCount, uint* arg_inOutContinueData) =>
+        ((delegate* unmanaged<uint, DirectoryService.tDataBuffer*, DirectoryService.tDataList*, DirectoryService.tDirPatternMatch, DirectoryService.tDataList*, DirectoryService.tDataList*, int, uint*, uint*, DirectoryService.tDirStatus>) ObjCRuntime.Export(ref Cache_dsGetRecordList.Value, Native.Library, "dsGetRecordList"))(arg_inDirNodeReference, arg_inOutDataBuffer, arg_inRecordNameList, arg_inPatternMatchType, arg_inRecordTypeList, arg_inAttributeTypeList, arg_inAttributeInfoOnly, arg_inOutRecordEntryCount, arg_inOutContinueData);
     private static class Cache_dsGetRecordEntry { internal static nint Value; }
-    public static DirectoryService.tDirStatus dsGetRecordEntry(uint arg_inDirNodeReference, void* arg_inOutDataBuffer, uint arg_inRecordEntryIndex, uint* arg_outAttributeListRef, void** arg_outRecordEntryPtr) =>
-        ((delegate* unmanaged<uint, void*, uint, uint*, void**, DirectoryService.tDirStatus>) ObjCRuntime.Export(ref Cache_dsGetRecordEntry.Value, Native.Library, "dsGetRecordEntry"))(arg_inDirNodeReference, arg_inOutDataBuffer, arg_inRecordEntryIndex, arg_outAttributeListRef, arg_outRecordEntryPtr);
+    public static DirectoryService.tDirStatus dsGetRecordEntry(uint arg_inDirNodeReference, DirectoryService.tDataBuffer* arg_inOutDataBuffer, uint arg_inRecordEntryIndex, uint* arg_outAttributeListRef, DirectoryService.tRecordEntry** arg_outRecordEntryPtr) =>
+        ((delegate* unmanaged<uint, DirectoryService.tDataBuffer*, uint, uint*, DirectoryService.tRecordEntry**, DirectoryService.tDirStatus>) ObjCRuntime.Export(ref Cache_dsGetRecordEntry.Value, Native.Library, "dsGetRecordEntry"))(arg_inDirNodeReference, arg_inOutDataBuffer, arg_inRecordEntryIndex, arg_outAttributeListRef, arg_outRecordEntryPtr);
     private static class Cache_dsGetAttributeEntry { internal static nint Value; }
-    public static DirectoryService.tDirStatus dsGetAttributeEntry(uint arg_inDirNodeReference, void* arg_inOutDataBuffer, uint arg_inAttributeListRef, uint arg_inAttributeInfoIndex, uint* arg_outAttributeValueListRef, void** arg_outAttributeInfoPtr) =>
-        ((delegate* unmanaged<uint, void*, uint, uint, uint*, void**, DirectoryService.tDirStatus>) ObjCRuntime.Export(ref Cache_dsGetAttributeEntry.Value, Native.Library, "dsGetAttributeEntry"))(arg_inDirNodeReference, arg_inOutDataBuffer, arg_inAttributeListRef, arg_inAttributeInfoIndex, arg_outAttributeValueListRef, arg_outAttributeInfoPtr);
+    public static DirectoryService.tDirStatus dsGetAttributeEntry(uint arg_inDirNodeReference, DirectoryService.tDataBuffer* arg_inOutDataBuffer, uint arg_inAttributeListRef, uint arg_inAttributeInfoIndex, uint* arg_outAttributeValueListRef, DirectoryService.tAttributeEntry** arg_outAttributeInfoPtr) =>
+        ((delegate* unmanaged<uint, DirectoryService.tDataBuffer*, uint, uint, uint*, DirectoryService.tAttributeEntry**, DirectoryService.tDirStatus>) ObjCRuntime.Export(ref Cache_dsGetAttributeEntry.Value, Native.Library, "dsGetAttributeEntry"))(arg_inDirNodeReference, arg_inOutDataBuffer, arg_inAttributeListRef, arg_inAttributeInfoIndex, arg_outAttributeValueListRef, arg_outAttributeInfoPtr);
     private static class Cache_dsGetAttributeValue { internal static nint Value; }
-    public static DirectoryService.tDirStatus dsGetAttributeValue(uint arg_inDirNodeReference, void* arg_inOutDataBuffer, uint arg_inAttributeValueIndex, uint arg_inAttributeValueListRef, void** arg_outAttributeValue) =>
-        ((delegate* unmanaged<uint, void*, uint, uint, void**, DirectoryService.tDirStatus>) ObjCRuntime.Export(ref Cache_dsGetAttributeValue.Value, Native.Library, "dsGetAttributeValue"))(arg_inDirNodeReference, arg_inOutDataBuffer, arg_inAttributeValueIndex, arg_inAttributeValueListRef, arg_outAttributeValue);
+    public static DirectoryService.tDirStatus dsGetAttributeValue(uint arg_inDirNodeReference, DirectoryService.tDataBuffer* arg_inOutDataBuffer, uint arg_inAttributeValueIndex, uint arg_inAttributeValueListRef, DirectoryService.tAttributeValueEntry** arg_outAttributeValue) =>
+        ((delegate* unmanaged<uint, DirectoryService.tDataBuffer*, uint, uint, DirectoryService.tAttributeValueEntry**, DirectoryService.tDirStatus>) ObjCRuntime.Export(ref Cache_dsGetAttributeValue.Value, Native.Library, "dsGetAttributeValue"))(arg_inDirNodeReference, arg_inOutDataBuffer, arg_inAttributeValueIndex, arg_inAttributeValueListRef, arg_outAttributeValue);
     private static class Cache_dsGetNextAttributeEntry { internal static nint Value; }
-    public static DirectoryService.tDirStatus dsGetNextAttributeEntry(uint arg_inDirNodeReference, void* arg_inOutDataBuffer, uint arg_inAttributeListRef, uint arg_inAttributeInfoIndex, int* arg_inOutAttributeOffset, uint* arg_outAttributeValueListRef, void** arg_outAttributeInfoPtr) =>
-        ((delegate* unmanaged<uint, void*, uint, uint, int*, uint*, void**, DirectoryService.tDirStatus>) ObjCRuntime.Export(ref Cache_dsGetNextAttributeEntry.Value, Native.Library, "dsGetNextAttributeEntry"))(arg_inDirNodeReference, arg_inOutDataBuffer, arg_inAttributeListRef, arg_inAttributeInfoIndex, arg_inOutAttributeOffset, arg_outAttributeValueListRef, arg_outAttributeInfoPtr);
+    public static DirectoryService.tDirStatus dsGetNextAttributeEntry(uint arg_inDirNodeReference, DirectoryService.tDataBuffer* arg_inOutDataBuffer, uint arg_inAttributeListRef, uint arg_inAttributeInfoIndex, int* arg_inOutAttributeOffset, uint* arg_outAttributeValueListRef, DirectoryService.tAttributeEntry** arg_outAttributeInfoPtr) =>
+        ((delegate* unmanaged<uint, DirectoryService.tDataBuffer*, uint, uint, int*, uint*, DirectoryService.tAttributeEntry**, DirectoryService.tDirStatus>) ObjCRuntime.Export(ref Cache_dsGetNextAttributeEntry.Value, Native.Library, "dsGetNextAttributeEntry"))(arg_inDirNodeReference, arg_inOutDataBuffer, arg_inAttributeListRef, arg_inAttributeInfoIndex, arg_inOutAttributeOffset, arg_outAttributeValueListRef, arg_outAttributeInfoPtr);
     private static class Cache_dsGetNextAttributeValue { internal static nint Value; }
-    public static DirectoryService.tDirStatus dsGetNextAttributeValue(uint arg_inDirNodeReference, void* arg_inOutDataBuffer, uint arg_inAttributeValueIndex, int* arg_inOutAttributeValueOffset, uint arg_inAttributeValueListRef, void** arg_outAttributeValue) =>
-        ((delegate* unmanaged<uint, void*, uint, int*, uint, void**, DirectoryService.tDirStatus>) ObjCRuntime.Export(ref Cache_dsGetNextAttributeValue.Value, Native.Library, "dsGetNextAttributeValue"))(arg_inDirNodeReference, arg_inOutDataBuffer, arg_inAttributeValueIndex, arg_inOutAttributeValueOffset, arg_inAttributeValueListRef, arg_outAttributeValue);
+    public static DirectoryService.tDirStatus dsGetNextAttributeValue(uint arg_inDirNodeReference, DirectoryService.tDataBuffer* arg_inOutDataBuffer, uint arg_inAttributeValueIndex, int* arg_inOutAttributeValueOffset, uint arg_inAttributeValueListRef, DirectoryService.tAttributeValueEntry** arg_outAttributeValue) =>
+        ((delegate* unmanaged<uint, DirectoryService.tDataBuffer*, uint, int*, uint, DirectoryService.tAttributeValueEntry**, DirectoryService.tDirStatus>) ObjCRuntime.Export(ref Cache_dsGetNextAttributeValue.Value, Native.Library, "dsGetNextAttributeValue"))(arg_inDirNodeReference, arg_inOutDataBuffer, arg_inAttributeValueIndex, arg_inOutAttributeValueOffset, arg_inAttributeValueListRef, arg_outAttributeValue);
     private static class Cache_dsCloseAttributeList { internal static nint Value; }
     public static DirectoryService.tDirStatus dsCloseAttributeList(uint arg_inAttributeListRef) =>
         ((delegate* unmanaged<uint, DirectoryService.tDirStatus>) ObjCRuntime.Export(ref Cache_dsCloseAttributeList.Value, Native.Library, "dsCloseAttributeList"))(arg_inAttributeListRef);
@@ -373,23 +406,23 @@ public static unsafe partial class DirectoryService
     public static DirectoryService.tDirStatus dsCloseAttributeValueList(uint arg_inAttributeValueListRef) =>
         ((delegate* unmanaged<uint, DirectoryService.tDirStatus>) ObjCRuntime.Export(ref Cache_dsCloseAttributeValueList.Value, Native.Library, "dsCloseAttributeValueList"))(arg_inAttributeValueListRef);
     private static class Cache_dsOpenRecord { internal static nint Value; }
-    public static DirectoryService.tDirStatus dsOpenRecord(uint arg_inDirNodeReference, void* arg_inRecordType, void* arg_inRecordName, uint* arg_outRecordReference) =>
-        ((delegate* unmanaged<uint, void*, void*, uint*, DirectoryService.tDirStatus>) ObjCRuntime.Export(ref Cache_dsOpenRecord.Value, Native.Library, "dsOpenRecord"))(arg_inDirNodeReference, arg_inRecordType, arg_inRecordName, arg_outRecordReference);
+    public static DirectoryService.tDirStatus dsOpenRecord(uint arg_inDirNodeReference, DirectoryService.tDataBuffer* arg_inRecordType, DirectoryService.tDataBuffer* arg_inRecordName, uint* arg_outRecordReference) =>
+        ((delegate* unmanaged<uint, DirectoryService.tDataBuffer*, DirectoryService.tDataBuffer*, uint*, DirectoryService.tDirStatus>) ObjCRuntime.Export(ref Cache_dsOpenRecord.Value, Native.Library, "dsOpenRecord"))(arg_inDirNodeReference, arg_inRecordType, arg_inRecordName, arg_outRecordReference);
     private static class Cache_dsGetRecordReferenceInfo { internal static nint Value; }
-    public static DirectoryService.tDirStatus dsGetRecordReferenceInfo(uint arg_inRecordReference, void** arg_outRecordInfo) =>
-        ((delegate* unmanaged<uint, void**, DirectoryService.tDirStatus>) ObjCRuntime.Export(ref Cache_dsGetRecordReferenceInfo.Value, Native.Library, "dsGetRecordReferenceInfo"))(arg_inRecordReference, arg_outRecordInfo);
+    public static DirectoryService.tDirStatus dsGetRecordReferenceInfo(uint arg_inRecordReference, DirectoryService.tRecordEntry** arg_outRecordInfo) =>
+        ((delegate* unmanaged<uint, DirectoryService.tRecordEntry**, DirectoryService.tDirStatus>) ObjCRuntime.Export(ref Cache_dsGetRecordReferenceInfo.Value, Native.Library, "dsGetRecordReferenceInfo"))(arg_inRecordReference, arg_outRecordInfo);
     private static class Cache_dsGetRecordAttributeInfo { internal static nint Value; }
-    public static DirectoryService.tDirStatus dsGetRecordAttributeInfo(uint arg_inRecordReference, void* arg_inAttributeType, void** arg_outAttributeInfoPtr) =>
-        ((delegate* unmanaged<uint, void*, void**, DirectoryService.tDirStatus>) ObjCRuntime.Export(ref Cache_dsGetRecordAttributeInfo.Value, Native.Library, "dsGetRecordAttributeInfo"))(arg_inRecordReference, arg_inAttributeType, arg_outAttributeInfoPtr);
+    public static DirectoryService.tDirStatus dsGetRecordAttributeInfo(uint arg_inRecordReference, DirectoryService.tDataBuffer* arg_inAttributeType, DirectoryService.tAttributeEntry** arg_outAttributeInfoPtr) =>
+        ((delegate* unmanaged<uint, DirectoryService.tDataBuffer*, DirectoryService.tAttributeEntry**, DirectoryService.tDirStatus>) ObjCRuntime.Export(ref Cache_dsGetRecordAttributeInfo.Value, Native.Library, "dsGetRecordAttributeInfo"))(arg_inRecordReference, arg_inAttributeType, arg_outAttributeInfoPtr);
     private static class Cache_dsGetRecordAttributeValueByID { internal static nint Value; }
-    public static DirectoryService.tDirStatus dsGetRecordAttributeValueByID(uint arg_inRecordReference, void* arg_inAttributeType, uint arg_inValueID, void** arg_outEntryPtr) =>
-        ((delegate* unmanaged<uint, void*, uint, void**, DirectoryService.tDirStatus>) ObjCRuntime.Export(ref Cache_dsGetRecordAttributeValueByID.Value, Native.Library, "dsGetRecordAttributeValueByID"))(arg_inRecordReference, arg_inAttributeType, arg_inValueID, arg_outEntryPtr);
+    public static DirectoryService.tDirStatus dsGetRecordAttributeValueByID(uint arg_inRecordReference, DirectoryService.tDataBuffer* arg_inAttributeType, uint arg_inValueID, DirectoryService.tAttributeValueEntry** arg_outEntryPtr) =>
+        ((delegate* unmanaged<uint, DirectoryService.tDataBuffer*, uint, DirectoryService.tAttributeValueEntry**, DirectoryService.tDirStatus>) ObjCRuntime.Export(ref Cache_dsGetRecordAttributeValueByID.Value, Native.Library, "dsGetRecordAttributeValueByID"))(arg_inRecordReference, arg_inAttributeType, arg_inValueID, arg_outEntryPtr);
     private static class Cache_dsGetRecordAttributeValueByIndex { internal static nint Value; }
-    public static DirectoryService.tDirStatus dsGetRecordAttributeValueByIndex(uint arg_inRecordReference, void* arg_inAttributeType, uint arg_inValueIndex, void** arg_outEntryPtr) =>
-        ((delegate* unmanaged<uint, void*, uint, void**, DirectoryService.tDirStatus>) ObjCRuntime.Export(ref Cache_dsGetRecordAttributeValueByIndex.Value, Native.Library, "dsGetRecordAttributeValueByIndex"))(arg_inRecordReference, arg_inAttributeType, arg_inValueIndex, arg_outEntryPtr);
+    public static DirectoryService.tDirStatus dsGetRecordAttributeValueByIndex(uint arg_inRecordReference, DirectoryService.tDataBuffer* arg_inAttributeType, uint arg_inValueIndex, DirectoryService.tAttributeValueEntry** arg_outEntryPtr) =>
+        ((delegate* unmanaged<uint, DirectoryService.tDataBuffer*, uint, DirectoryService.tAttributeValueEntry**, DirectoryService.tDirStatus>) ObjCRuntime.Export(ref Cache_dsGetRecordAttributeValueByIndex.Value, Native.Library, "dsGetRecordAttributeValueByIndex"))(arg_inRecordReference, arg_inAttributeType, arg_inValueIndex, arg_outEntryPtr);
     private static class Cache_dsGetRecordAttributeValueByValue { internal static nint Value; }
-    public static DirectoryService.tDirStatus dsGetRecordAttributeValueByValue(uint arg_inRecordReference, void* arg_inAttributeType, void* arg_inAttributeValue, void** arg_outEntryPtr) =>
-        ((delegate* unmanaged<uint, void*, void*, void**, DirectoryService.tDirStatus>) ObjCRuntime.Export(ref Cache_dsGetRecordAttributeValueByValue.Value, Native.Library, "dsGetRecordAttributeValueByValue"))(arg_inRecordReference, arg_inAttributeType, arg_inAttributeValue, arg_outEntryPtr);
+    public static DirectoryService.tDirStatus dsGetRecordAttributeValueByValue(uint arg_inRecordReference, DirectoryService.tDataBuffer* arg_inAttributeType, DirectoryService.tDataBuffer* arg_inAttributeValue, DirectoryService.tAttributeValueEntry** arg_outEntryPtr) =>
+        ((delegate* unmanaged<uint, DirectoryService.tDataBuffer*, DirectoryService.tDataBuffer*, DirectoryService.tAttributeValueEntry**, DirectoryService.tDirStatus>) ObjCRuntime.Export(ref Cache_dsGetRecordAttributeValueByValue.Value, Native.Library, "dsGetRecordAttributeValueByValue"))(arg_inRecordReference, arg_inAttributeType, arg_inAttributeValue, arg_outEntryPtr);
     private static class Cache_dsFlushRecord { internal static nint Value; }
     public static DirectoryService.tDirStatus dsFlushRecord(uint arg_inRecordReference) =>
         ((delegate* unmanaged<uint, DirectoryService.tDirStatus>) ObjCRuntime.Export(ref Cache_dsFlushRecord.Value, Native.Library, "dsFlushRecord"))(arg_inRecordReference);
@@ -397,86 +430,86 @@ public static unsafe partial class DirectoryService
     public static DirectoryService.tDirStatus dsCloseRecord(uint arg_inRecordReference) =>
         ((delegate* unmanaged<uint, DirectoryService.tDirStatus>) ObjCRuntime.Export(ref Cache_dsCloseRecord.Value, Native.Library, "dsCloseRecord"))(arg_inRecordReference);
     private static class Cache_dsSetRecordName { internal static nint Value; }
-    public static DirectoryService.tDirStatus dsSetRecordName(uint arg_inRecordReference, void* arg_inNewRecordName) =>
-        ((delegate* unmanaged<uint, void*, DirectoryService.tDirStatus>) ObjCRuntime.Export(ref Cache_dsSetRecordName.Value, Native.Library, "dsSetRecordName"))(arg_inRecordReference, arg_inNewRecordName);
+    public static DirectoryService.tDirStatus dsSetRecordName(uint arg_inRecordReference, DirectoryService.tDataBuffer* arg_inNewRecordName) =>
+        ((delegate* unmanaged<uint, DirectoryService.tDataBuffer*, DirectoryService.tDirStatus>) ObjCRuntime.Export(ref Cache_dsSetRecordName.Value, Native.Library, "dsSetRecordName"))(arg_inRecordReference, arg_inNewRecordName);
     private static class Cache_dsSetRecordType { internal static nint Value; }
-    public static DirectoryService.tDirStatus dsSetRecordType(uint arg_inRecordReference, void* arg_inNewRecordType) =>
-        ((delegate* unmanaged<uint, void*, DirectoryService.tDirStatus>) ObjCRuntime.Export(ref Cache_dsSetRecordType.Value, Native.Library, "dsSetRecordType"))(arg_inRecordReference, arg_inNewRecordType);
+    public static DirectoryService.tDirStatus dsSetRecordType(uint arg_inRecordReference, DirectoryService.tDataBuffer* arg_inNewRecordType) =>
+        ((delegate* unmanaged<uint, DirectoryService.tDataBuffer*, DirectoryService.tDirStatus>) ObjCRuntime.Export(ref Cache_dsSetRecordType.Value, Native.Library, "dsSetRecordType"))(arg_inRecordReference, arg_inNewRecordType);
     private static class Cache_dsDeleteRecord { internal static nint Value; }
     public static DirectoryService.tDirStatus dsDeleteRecord(uint arg_inRecordReference) =>
         ((delegate* unmanaged<uint, DirectoryService.tDirStatus>) ObjCRuntime.Export(ref Cache_dsDeleteRecord.Value, Native.Library, "dsDeleteRecord"))(arg_inRecordReference);
     private static class Cache_dsCreateRecord { internal static nint Value; }
-    public static DirectoryService.tDirStatus dsCreateRecord(uint arg_inDirNodeReference, void* arg_inRecordType, void* arg_inRecordName) =>
-        ((delegate* unmanaged<uint, void*, void*, DirectoryService.tDirStatus>) ObjCRuntime.Export(ref Cache_dsCreateRecord.Value, Native.Library, "dsCreateRecord"))(arg_inDirNodeReference, arg_inRecordType, arg_inRecordName);
+    public static DirectoryService.tDirStatus dsCreateRecord(uint arg_inDirNodeReference, DirectoryService.tDataBuffer* arg_inRecordType, DirectoryService.tDataBuffer* arg_inRecordName) =>
+        ((delegate* unmanaged<uint, DirectoryService.tDataBuffer*, DirectoryService.tDataBuffer*, DirectoryService.tDirStatus>) ObjCRuntime.Export(ref Cache_dsCreateRecord.Value, Native.Library, "dsCreateRecord"))(arg_inDirNodeReference, arg_inRecordType, arg_inRecordName);
     private static class Cache_dsCreateRecordAndOpen { internal static nint Value; }
-    public static DirectoryService.tDirStatus dsCreateRecordAndOpen(uint arg_inDirNodeReference, void* arg_inRecordType, void* arg_inRecordName, uint* arg_outRecordReference) =>
-        ((delegate* unmanaged<uint, void*, void*, uint*, DirectoryService.tDirStatus>) ObjCRuntime.Export(ref Cache_dsCreateRecordAndOpen.Value, Native.Library, "dsCreateRecordAndOpen"))(arg_inDirNodeReference, arg_inRecordType, arg_inRecordName, arg_outRecordReference);
+    public static DirectoryService.tDirStatus dsCreateRecordAndOpen(uint arg_inDirNodeReference, DirectoryService.tDataBuffer* arg_inRecordType, DirectoryService.tDataBuffer* arg_inRecordName, uint* arg_outRecordReference) =>
+        ((delegate* unmanaged<uint, DirectoryService.tDataBuffer*, DirectoryService.tDataBuffer*, uint*, DirectoryService.tDirStatus>) ObjCRuntime.Export(ref Cache_dsCreateRecordAndOpen.Value, Native.Library, "dsCreateRecordAndOpen"))(arg_inDirNodeReference, arg_inRecordType, arg_inRecordName, arg_outRecordReference);
     private static class Cache_dsAddAttribute { internal static nint Value; }
-    public static DirectoryService.tDirStatus dsAddAttribute(uint arg_inRecordReference, void* arg_inNewAttribute, DirectoryService.tAccessControlEntry* arg_inNewAttributeAccess, void* arg_inFirstAttributeValue) =>
-        ((delegate* unmanaged<uint, void*, DirectoryService.tAccessControlEntry*, void*, DirectoryService.tDirStatus>) ObjCRuntime.Export(ref Cache_dsAddAttribute.Value, Native.Library, "dsAddAttribute"))(arg_inRecordReference, arg_inNewAttribute, arg_inNewAttributeAccess, arg_inFirstAttributeValue);
+    public static DirectoryService.tDirStatus dsAddAttribute(uint arg_inRecordReference, DirectoryService.tDataBuffer* arg_inNewAttribute, DirectoryService.tAccessControlEntry* arg_inNewAttributeAccess, DirectoryService.tDataBuffer* arg_inFirstAttributeValue) =>
+        ((delegate* unmanaged<uint, DirectoryService.tDataBuffer*, DirectoryService.tAccessControlEntry*, DirectoryService.tDataBuffer*, DirectoryService.tDirStatus>) ObjCRuntime.Export(ref Cache_dsAddAttribute.Value, Native.Library, "dsAddAttribute"))(arg_inRecordReference, arg_inNewAttribute, arg_inNewAttributeAccess, arg_inFirstAttributeValue);
     private static class Cache_dsRemoveAttribute { internal static nint Value; }
-    public static DirectoryService.tDirStatus dsRemoveAttribute(uint arg_inRecordReference, void* arg_inAttribute) =>
-        ((delegate* unmanaged<uint, void*, DirectoryService.tDirStatus>) ObjCRuntime.Export(ref Cache_dsRemoveAttribute.Value, Native.Library, "dsRemoveAttribute"))(arg_inRecordReference, arg_inAttribute);
+    public static DirectoryService.tDirStatus dsRemoveAttribute(uint arg_inRecordReference, DirectoryService.tDataBuffer* arg_inAttribute) =>
+        ((delegate* unmanaged<uint, DirectoryService.tDataBuffer*, DirectoryService.tDirStatus>) ObjCRuntime.Export(ref Cache_dsRemoveAttribute.Value, Native.Library, "dsRemoveAttribute"))(arg_inRecordReference, arg_inAttribute);
     private static class Cache_dsAddAttributeValue { internal static nint Value; }
-    public static DirectoryService.tDirStatus dsAddAttributeValue(uint arg_inRecordReference, void* arg_inAttributeType, void* arg_inAttributeValue) =>
-        ((delegate* unmanaged<uint, void*, void*, DirectoryService.tDirStatus>) ObjCRuntime.Export(ref Cache_dsAddAttributeValue.Value, Native.Library, "dsAddAttributeValue"))(arg_inRecordReference, arg_inAttributeType, arg_inAttributeValue);
+    public static DirectoryService.tDirStatus dsAddAttributeValue(uint arg_inRecordReference, DirectoryService.tDataBuffer* arg_inAttributeType, DirectoryService.tDataBuffer* arg_inAttributeValue) =>
+        ((delegate* unmanaged<uint, DirectoryService.tDataBuffer*, DirectoryService.tDataBuffer*, DirectoryService.tDirStatus>) ObjCRuntime.Export(ref Cache_dsAddAttributeValue.Value, Native.Library, "dsAddAttributeValue"))(arg_inRecordReference, arg_inAttributeType, arg_inAttributeValue);
     private static class Cache_dsRemoveAttributeValue { internal static nint Value; }
-    public static DirectoryService.tDirStatus dsRemoveAttributeValue(uint arg_inRecordReference, void* arg_inAttributeType, uint arg_inAttributeValueID) =>
-        ((delegate* unmanaged<uint, void*, uint, DirectoryService.tDirStatus>) ObjCRuntime.Export(ref Cache_dsRemoveAttributeValue.Value, Native.Library, "dsRemoveAttributeValue"))(arg_inRecordReference, arg_inAttributeType, arg_inAttributeValueID);
+    public static DirectoryService.tDirStatus dsRemoveAttributeValue(uint arg_inRecordReference, DirectoryService.tDataBuffer* arg_inAttributeType, uint arg_inAttributeValueID) =>
+        ((delegate* unmanaged<uint, DirectoryService.tDataBuffer*, uint, DirectoryService.tDirStatus>) ObjCRuntime.Export(ref Cache_dsRemoveAttributeValue.Value, Native.Library, "dsRemoveAttributeValue"))(arg_inRecordReference, arg_inAttributeType, arg_inAttributeValueID);
     private static class Cache_dsSetAttributeValue { internal static nint Value; }
-    public static DirectoryService.tDirStatus dsSetAttributeValue(uint arg_inRecordReference, void* arg_inAttributeType, void* arg_inAttributeValuePtr) =>
-        ((delegate* unmanaged<uint, void*, void*, DirectoryService.tDirStatus>) ObjCRuntime.Export(ref Cache_dsSetAttributeValue.Value, Native.Library, "dsSetAttributeValue"))(arg_inRecordReference, arg_inAttributeType, arg_inAttributeValuePtr);
+    public static DirectoryService.tDirStatus dsSetAttributeValue(uint arg_inRecordReference, DirectoryService.tDataBuffer* arg_inAttributeType, DirectoryService.tAttributeValueEntry* arg_inAttributeValuePtr) =>
+        ((delegate* unmanaged<uint, DirectoryService.tDataBuffer*, DirectoryService.tAttributeValueEntry*, DirectoryService.tDirStatus>) ObjCRuntime.Export(ref Cache_dsSetAttributeValue.Value, Native.Library, "dsSetAttributeValue"))(arg_inRecordReference, arg_inAttributeType, arg_inAttributeValuePtr);
     private static class Cache_dsSetAttributeValues { internal static nint Value; }
-    public static DirectoryService.tDirStatus dsSetAttributeValues(uint arg_inRecordReference, void* arg_inAttributeType, DirectoryService.tDataList* arg_inAttributeValuesPtr) =>
-        ((delegate* unmanaged<uint, void*, DirectoryService.tDataList*, DirectoryService.tDirStatus>) ObjCRuntime.Export(ref Cache_dsSetAttributeValues.Value, Native.Library, "dsSetAttributeValues"))(arg_inRecordReference, arg_inAttributeType, arg_inAttributeValuesPtr);
+    public static DirectoryService.tDirStatus dsSetAttributeValues(uint arg_inRecordReference, DirectoryService.tDataBuffer* arg_inAttributeType, DirectoryService.tDataList* arg_inAttributeValuesPtr) =>
+        ((delegate* unmanaged<uint, DirectoryService.tDataBuffer*, DirectoryService.tDataList*, DirectoryService.tDirStatus>) ObjCRuntime.Export(ref Cache_dsSetAttributeValues.Value, Native.Library, "dsSetAttributeValues"))(arg_inRecordReference, arg_inAttributeType, arg_inAttributeValuesPtr);
     private static class Cache_dsDoDirNodeAuth { internal static nint Value; }
-    public static DirectoryService.tDirStatus dsDoDirNodeAuth(uint arg_inDirNodeReference, void* arg_inDirNodeAuthName, int arg_inDirNodeAuthOnlyFlag, void* arg_inAuthStepData, void* arg_outAuthStepDataResponse, uint* arg_inOutContinueData) =>
-        ((delegate* unmanaged<uint, void*, int, void*, void*, uint*, DirectoryService.tDirStatus>) ObjCRuntime.Export(ref Cache_dsDoDirNodeAuth.Value, Native.Library, "dsDoDirNodeAuth"))(arg_inDirNodeReference, arg_inDirNodeAuthName, arg_inDirNodeAuthOnlyFlag, arg_inAuthStepData, arg_outAuthStepDataResponse, arg_inOutContinueData);
+    public static DirectoryService.tDirStatus dsDoDirNodeAuth(uint arg_inDirNodeReference, DirectoryService.tDataBuffer* arg_inDirNodeAuthName, int arg_inDirNodeAuthOnlyFlag, DirectoryService.tDataBuffer* arg_inAuthStepData, DirectoryService.tDataBuffer* arg_outAuthStepDataResponse, uint* arg_inOutContinueData) =>
+        ((delegate* unmanaged<uint, DirectoryService.tDataBuffer*, int, DirectoryService.tDataBuffer*, DirectoryService.tDataBuffer*, uint*, DirectoryService.tDirStatus>) ObjCRuntime.Export(ref Cache_dsDoDirNodeAuth.Value, Native.Library, "dsDoDirNodeAuth"))(arg_inDirNodeReference, arg_inDirNodeAuthName, arg_inDirNodeAuthOnlyFlag, arg_inAuthStepData, arg_outAuthStepDataResponse, arg_inOutContinueData);
     private static class Cache_dsDoDirNodeAuthOnRecordType { internal static nint Value; }
-    public static DirectoryService.tDirStatus dsDoDirNodeAuthOnRecordType(uint arg_inDirNodeReference, void* arg_inDirNodeAuthName, int arg_inDirNodeAuthOnlyFlag, void* arg_inAuthStepData, void* arg_outAuthStepDataResponse, uint* arg_inOutContinueData, void* arg_inRecordType) =>
-        ((delegate* unmanaged<uint, void*, int, void*, void*, uint*, void*, DirectoryService.tDirStatus>) ObjCRuntime.Export(ref Cache_dsDoDirNodeAuthOnRecordType.Value, Native.Library, "dsDoDirNodeAuthOnRecordType"))(arg_inDirNodeReference, arg_inDirNodeAuthName, arg_inDirNodeAuthOnlyFlag, arg_inAuthStepData, arg_outAuthStepDataResponse, arg_inOutContinueData, arg_inRecordType);
+    public static DirectoryService.tDirStatus dsDoDirNodeAuthOnRecordType(uint arg_inDirNodeReference, DirectoryService.tDataBuffer* arg_inDirNodeAuthName, int arg_inDirNodeAuthOnlyFlag, DirectoryService.tDataBuffer* arg_inAuthStepData, DirectoryService.tDataBuffer* arg_outAuthStepDataResponse, uint* arg_inOutContinueData, DirectoryService.tDataBuffer* arg_inRecordType) =>
+        ((delegate* unmanaged<uint, DirectoryService.tDataBuffer*, int, DirectoryService.tDataBuffer*, DirectoryService.tDataBuffer*, uint*, DirectoryService.tDataBuffer*, DirectoryService.tDirStatus>) ObjCRuntime.Export(ref Cache_dsDoDirNodeAuthOnRecordType.Value, Native.Library, "dsDoDirNodeAuthOnRecordType"))(arg_inDirNodeReference, arg_inDirNodeAuthName, arg_inDirNodeAuthOnlyFlag, arg_inAuthStepData, arg_outAuthStepDataResponse, arg_inOutContinueData, arg_inRecordType);
     private static class Cache_dsDoAttributeValueSearch { internal static nint Value; }
-    public static DirectoryService.tDirStatus dsDoAttributeValueSearch(uint arg_inDirNodeReference, void* arg_inOutDataBuffer, DirectoryService.tDataList* arg_inRecordTypeList, void* arg_inAttributeType, DirectoryService.tDirPatternMatch arg_inPatternMatchType, void* arg_inPattern2Match, uint* arg_inOutMatchRecordCount, uint* arg_inOutContinueData) =>
-        ((delegate* unmanaged<uint, void*, DirectoryService.tDataList*, void*, DirectoryService.tDirPatternMatch, void*, uint*, uint*, DirectoryService.tDirStatus>) ObjCRuntime.Export(ref Cache_dsDoAttributeValueSearch.Value, Native.Library, "dsDoAttributeValueSearch"))(arg_inDirNodeReference, arg_inOutDataBuffer, arg_inRecordTypeList, arg_inAttributeType, arg_inPatternMatchType, arg_inPattern2Match, arg_inOutMatchRecordCount, arg_inOutContinueData);
+    public static DirectoryService.tDirStatus dsDoAttributeValueSearch(uint arg_inDirNodeReference, DirectoryService.tDataBuffer* arg_inOutDataBuffer, DirectoryService.tDataList* arg_inRecordTypeList, DirectoryService.tDataBuffer* arg_inAttributeType, DirectoryService.tDirPatternMatch arg_inPatternMatchType, DirectoryService.tDataBuffer* arg_inPattern2Match, uint* arg_inOutMatchRecordCount, uint* arg_inOutContinueData) =>
+        ((delegate* unmanaged<uint, DirectoryService.tDataBuffer*, DirectoryService.tDataList*, DirectoryService.tDataBuffer*, DirectoryService.tDirPatternMatch, DirectoryService.tDataBuffer*, uint*, uint*, DirectoryService.tDirStatus>) ObjCRuntime.Export(ref Cache_dsDoAttributeValueSearch.Value, Native.Library, "dsDoAttributeValueSearch"))(arg_inDirNodeReference, arg_inOutDataBuffer, arg_inRecordTypeList, arg_inAttributeType, arg_inPatternMatchType, arg_inPattern2Match, arg_inOutMatchRecordCount, arg_inOutContinueData);
     private static class Cache_dsDoMultipleAttributeValueSearch { internal static nint Value; }
-    public static DirectoryService.tDirStatus dsDoMultipleAttributeValueSearch(uint arg_inDirNodeReference, void* arg_inOutDataBuffer, DirectoryService.tDataList* arg_inRecordTypeList, void* arg_inAttributeType, DirectoryService.tDirPatternMatch arg_inPatternMatchType, DirectoryService.tDataList* arg_inPatterns2Match, uint* arg_inOutMatchRecordCount, uint* arg_inOutContinueData) =>
-        ((delegate* unmanaged<uint, void*, DirectoryService.tDataList*, void*, DirectoryService.tDirPatternMatch, DirectoryService.tDataList*, uint*, uint*, DirectoryService.tDirStatus>) ObjCRuntime.Export(ref Cache_dsDoMultipleAttributeValueSearch.Value, Native.Library, "dsDoMultipleAttributeValueSearch"))(arg_inDirNodeReference, arg_inOutDataBuffer, arg_inRecordTypeList, arg_inAttributeType, arg_inPatternMatchType, arg_inPatterns2Match, arg_inOutMatchRecordCount, arg_inOutContinueData);
+    public static DirectoryService.tDirStatus dsDoMultipleAttributeValueSearch(uint arg_inDirNodeReference, DirectoryService.tDataBuffer* arg_inOutDataBuffer, DirectoryService.tDataList* arg_inRecordTypeList, DirectoryService.tDataBuffer* arg_inAttributeType, DirectoryService.tDirPatternMatch arg_inPatternMatchType, DirectoryService.tDataList* arg_inPatterns2Match, uint* arg_inOutMatchRecordCount, uint* arg_inOutContinueData) =>
+        ((delegate* unmanaged<uint, DirectoryService.tDataBuffer*, DirectoryService.tDataList*, DirectoryService.tDataBuffer*, DirectoryService.tDirPatternMatch, DirectoryService.tDataList*, uint*, uint*, DirectoryService.tDirStatus>) ObjCRuntime.Export(ref Cache_dsDoMultipleAttributeValueSearch.Value, Native.Library, "dsDoMultipleAttributeValueSearch"))(arg_inDirNodeReference, arg_inOutDataBuffer, arg_inRecordTypeList, arg_inAttributeType, arg_inPatternMatchType, arg_inPatterns2Match, arg_inOutMatchRecordCount, arg_inOutContinueData);
     private static class Cache_dsDoAttributeValueSearchWithData { internal static nint Value; }
-    public static DirectoryService.tDirStatus dsDoAttributeValueSearchWithData(uint arg_inDirNodeReference, void* arg_inOutDataBuffer, DirectoryService.tDataList* arg_inRecordTypeList, void* arg_inAttributeMatchType, DirectoryService.tDirPatternMatch arg_inPatternMatchType, void* arg_inPatternToMatch, DirectoryService.tDataList* arg_inAttributeTypeRequestList, int arg_inAttributeInfoOnly, uint* arg_inOutMatchRecordCount, uint* arg_inOutContinueData) =>
-        ((delegate* unmanaged<uint, void*, DirectoryService.tDataList*, void*, DirectoryService.tDirPatternMatch, void*, DirectoryService.tDataList*, int, uint*, uint*, DirectoryService.tDirStatus>) ObjCRuntime.Export(ref Cache_dsDoAttributeValueSearchWithData.Value, Native.Library, "dsDoAttributeValueSearchWithData"))(arg_inDirNodeReference, arg_inOutDataBuffer, arg_inRecordTypeList, arg_inAttributeMatchType, arg_inPatternMatchType, arg_inPatternToMatch, arg_inAttributeTypeRequestList, arg_inAttributeInfoOnly, arg_inOutMatchRecordCount, arg_inOutContinueData);
+    public static DirectoryService.tDirStatus dsDoAttributeValueSearchWithData(uint arg_inDirNodeReference, DirectoryService.tDataBuffer* arg_inOutDataBuffer, DirectoryService.tDataList* arg_inRecordTypeList, DirectoryService.tDataBuffer* arg_inAttributeMatchType, DirectoryService.tDirPatternMatch arg_inPatternMatchType, DirectoryService.tDataBuffer* arg_inPatternToMatch, DirectoryService.tDataList* arg_inAttributeTypeRequestList, int arg_inAttributeInfoOnly, uint* arg_inOutMatchRecordCount, uint* arg_inOutContinueData) =>
+        ((delegate* unmanaged<uint, DirectoryService.tDataBuffer*, DirectoryService.tDataList*, DirectoryService.tDataBuffer*, DirectoryService.tDirPatternMatch, DirectoryService.tDataBuffer*, DirectoryService.tDataList*, int, uint*, uint*, DirectoryService.tDirStatus>) ObjCRuntime.Export(ref Cache_dsDoAttributeValueSearchWithData.Value, Native.Library, "dsDoAttributeValueSearchWithData"))(arg_inDirNodeReference, arg_inOutDataBuffer, arg_inRecordTypeList, arg_inAttributeMatchType, arg_inPatternMatchType, arg_inPatternToMatch, arg_inAttributeTypeRequestList, arg_inAttributeInfoOnly, arg_inOutMatchRecordCount, arg_inOutContinueData);
     private static class Cache_dsDoMultipleAttributeValueSearchWithData { internal static nint Value; }
-    public static DirectoryService.tDirStatus dsDoMultipleAttributeValueSearchWithData(uint arg_inDirNodeReference, void* arg_inOutDataBuffer, DirectoryService.tDataList* arg_inRecordTypeList, void* arg_inAttributeMatchType, DirectoryService.tDirPatternMatch arg_inPatternMatchType, DirectoryService.tDataList* arg_inPatternsToMatch, DirectoryService.tDataList* arg_inAttributeTypeRequestList, int arg_inAttributeInfoOnly, uint* arg_inOutMatchRecordCount, uint* arg_inOutContinueData) =>
-        ((delegate* unmanaged<uint, void*, DirectoryService.tDataList*, void*, DirectoryService.tDirPatternMatch, DirectoryService.tDataList*, DirectoryService.tDataList*, int, uint*, uint*, DirectoryService.tDirStatus>) ObjCRuntime.Export(ref Cache_dsDoMultipleAttributeValueSearchWithData.Value, Native.Library, "dsDoMultipleAttributeValueSearchWithData"))(arg_inDirNodeReference, arg_inOutDataBuffer, arg_inRecordTypeList, arg_inAttributeMatchType, arg_inPatternMatchType, arg_inPatternsToMatch, arg_inAttributeTypeRequestList, arg_inAttributeInfoOnly, arg_inOutMatchRecordCount, arg_inOutContinueData);
+    public static DirectoryService.tDirStatus dsDoMultipleAttributeValueSearchWithData(uint arg_inDirNodeReference, DirectoryService.tDataBuffer* arg_inOutDataBuffer, DirectoryService.tDataList* arg_inRecordTypeList, DirectoryService.tDataBuffer* arg_inAttributeMatchType, DirectoryService.tDirPatternMatch arg_inPatternMatchType, DirectoryService.tDataList* arg_inPatternsToMatch, DirectoryService.tDataList* arg_inAttributeTypeRequestList, int arg_inAttributeInfoOnly, uint* arg_inOutMatchRecordCount, uint* arg_inOutContinueData) =>
+        ((delegate* unmanaged<uint, DirectoryService.tDataBuffer*, DirectoryService.tDataList*, DirectoryService.tDataBuffer*, DirectoryService.tDirPatternMatch, DirectoryService.tDataList*, DirectoryService.tDataList*, int, uint*, uint*, DirectoryService.tDirStatus>) ObjCRuntime.Export(ref Cache_dsDoMultipleAttributeValueSearchWithData.Value, Native.Library, "dsDoMultipleAttributeValueSearchWithData"))(arg_inDirNodeReference, arg_inOutDataBuffer, arg_inRecordTypeList, arg_inAttributeMatchType, arg_inPatternMatchType, arg_inPatternsToMatch, arg_inAttributeTypeRequestList, arg_inAttributeInfoOnly, arg_inOutMatchRecordCount, arg_inOutContinueData);
     private static class Cache_dsDoPlugInCustomCall { internal static nint Value; }
-    public static DirectoryService.tDirStatus dsDoPlugInCustomCall(uint arg_inDirNodeReference, uint arg_inCustomRequestCode, void* arg_inCustomRequestData, void* arg_outCustomRequestResponse) =>
-        ((delegate* unmanaged<uint, uint, void*, void*, DirectoryService.tDirStatus>) ObjCRuntime.Export(ref Cache_dsDoPlugInCustomCall.Value, Native.Library, "dsDoPlugInCustomCall"))(arg_inDirNodeReference, arg_inCustomRequestCode, arg_inCustomRequestData, arg_outCustomRequestResponse);
+    public static DirectoryService.tDirStatus dsDoPlugInCustomCall(uint arg_inDirNodeReference, uint arg_inCustomRequestCode, DirectoryService.tDataBuffer* arg_inCustomRequestData, DirectoryService.tDataBuffer* arg_outCustomRequestResponse) =>
+        ((delegate* unmanaged<uint, uint, DirectoryService.tDataBuffer*, DirectoryService.tDataBuffer*, DirectoryService.tDirStatus>) ObjCRuntime.Export(ref Cache_dsDoPlugInCustomCall.Value, Native.Library, "dsDoPlugInCustomCall"))(arg_inDirNodeReference, arg_inCustomRequestCode, arg_inCustomRequestData, arg_outCustomRequestResponse);
     private static class Cache_dsVerifyDirRefNum { internal static nint Value; }
     public static DirectoryService.tDirStatus dsVerifyDirRefNum(uint arg_inDirReference) =>
         ((delegate* unmanaged<uint, DirectoryService.tDirStatus>) ObjCRuntime.Export(ref Cache_dsVerifyDirRefNum.Value, Native.Library, "dsVerifyDirRefNum"))(arg_inDirReference);
     private static class Cache_dsDataBufferAllocate { internal static nint Value; }
-    public static void* dsDataBufferAllocate(uint arg_inDirReference, uint arg_inBufferSize) =>
-        ((delegate* unmanaged<uint, uint, void*>) ObjCRuntime.Export(ref Cache_dsDataBufferAllocate.Value, Native.Library, "dsDataBufferAllocate"))(arg_inDirReference, arg_inBufferSize);
+    public static DirectoryService.tDataBuffer* dsDataBufferAllocate(uint arg_inDirReference, uint arg_inBufferSize) =>
+        ((delegate* unmanaged<uint, uint, DirectoryService.tDataBuffer*>) ObjCRuntime.Export(ref Cache_dsDataBufferAllocate.Value, Native.Library, "dsDataBufferAllocate"))(arg_inDirReference, arg_inBufferSize);
     private static class Cache_dsDataBufferDeAllocate { internal static nint Value; }
-    public static DirectoryService.tDirStatus dsDataBufferDeAllocate(uint arg_inDirReference, void* arg_inDataBufferPtr) =>
-        ((delegate* unmanaged<uint, void*, DirectoryService.tDirStatus>) ObjCRuntime.Export(ref Cache_dsDataBufferDeAllocate.Value, Native.Library, "dsDataBufferDeAllocate"))(arg_inDirReference, arg_inDataBufferPtr);
+    public static DirectoryService.tDirStatus dsDataBufferDeAllocate(uint arg_inDirReference, DirectoryService.tDataBuffer* arg_inDataBufferPtr) =>
+        ((delegate* unmanaged<uint, DirectoryService.tDataBuffer*, DirectoryService.tDirStatus>) ObjCRuntime.Export(ref Cache_dsDataBufferDeAllocate.Value, Native.Library, "dsDataBufferDeAllocate"))(arg_inDirReference, arg_inDataBufferPtr);
     private static class Cache_dsDataNodeAllocateBlock { internal static nint Value; }
-    public static void* dsDataNodeAllocateBlock(uint arg_inDirReference, uint arg_inDataNodeSize, uint arg_inDataNodeLength, void* arg_inDataNodeBuffer) =>
-        ((delegate* unmanaged<uint, uint, uint, void*, void*>) ObjCRuntime.Export(ref Cache_dsDataNodeAllocateBlock.Value, Native.Library, "dsDataNodeAllocateBlock"))(arg_inDirReference, arg_inDataNodeSize, arg_inDataNodeLength, arg_inDataNodeBuffer);
+    public static DirectoryService.tDataBuffer* dsDataNodeAllocateBlock(uint arg_inDirReference, uint arg_inDataNodeSize, uint arg_inDataNodeLength, void* arg_inDataNodeBuffer) =>
+        ((delegate* unmanaged<uint, uint, uint, void*, DirectoryService.tDataBuffer*>) ObjCRuntime.Export(ref Cache_dsDataNodeAllocateBlock.Value, Native.Library, "dsDataNodeAllocateBlock"))(arg_inDirReference, arg_inDataNodeSize, arg_inDataNodeLength, arg_inDataNodeBuffer);
     private static class Cache_dsDataNodeAllocateString { internal static nint Value; }
-    public static void* dsDataNodeAllocateString(uint arg_inDirReference, sbyte* arg_inCString) =>
-        ((delegate* unmanaged<uint, sbyte*, void*>) ObjCRuntime.Export(ref Cache_dsDataNodeAllocateString.Value, Native.Library, "dsDataNodeAllocateString"))(arg_inDirReference, arg_inCString);
+    public static DirectoryService.tDataBuffer* dsDataNodeAllocateString(uint arg_inDirReference, sbyte* arg_inCString) =>
+        ((delegate* unmanaged<uint, sbyte*, DirectoryService.tDataBuffer*>) ObjCRuntime.Export(ref Cache_dsDataNodeAllocateString.Value, Native.Library, "dsDataNodeAllocateString"))(arg_inDirReference, arg_inCString);
     private static class Cache_dsDataNodeDeAllocate { internal static nint Value; }
-    public static DirectoryService.tDirStatus dsDataNodeDeAllocate(uint arg_inDirReference, void* arg_inDataNodePtr) =>
-        ((delegate* unmanaged<uint, void*, DirectoryService.tDirStatus>) ObjCRuntime.Export(ref Cache_dsDataNodeDeAllocate.Value, Native.Library, "dsDataNodeDeAllocate"))(arg_inDirReference, arg_inDataNodePtr);
+    public static DirectoryService.tDirStatus dsDataNodeDeAllocate(uint arg_inDirReference, DirectoryService.tDataBuffer* arg_inDataNodePtr) =>
+        ((delegate* unmanaged<uint, DirectoryService.tDataBuffer*, DirectoryService.tDirStatus>) ObjCRuntime.Export(ref Cache_dsDataNodeDeAllocate.Value, Native.Library, "dsDataNodeDeAllocate"))(arg_inDirReference, arg_inDataNodePtr);
     private static class Cache_dsDataNodeSetLength { internal static nint Value; }
-    public static DirectoryService.tDirStatus dsDataNodeSetLength(void* arg_inDataNodePtr, uint arg_inDataNodeLength) =>
-        ((delegate* unmanaged<void*, uint, DirectoryService.tDirStatus>) ObjCRuntime.Export(ref Cache_dsDataNodeSetLength.Value, Native.Library, "dsDataNodeSetLength"))(arg_inDataNodePtr, arg_inDataNodeLength);
+    public static DirectoryService.tDirStatus dsDataNodeSetLength(DirectoryService.tDataBuffer* arg_inDataNodePtr, uint arg_inDataNodeLength) =>
+        ((delegate* unmanaged<DirectoryService.tDataBuffer*, uint, DirectoryService.tDirStatus>) ObjCRuntime.Export(ref Cache_dsDataNodeSetLength.Value, Native.Library, "dsDataNodeSetLength"))(arg_inDataNodePtr, arg_inDataNodeLength);
     private static class Cache_dsDataNodeGetLength { internal static nint Value; }
-    public static uint dsDataNodeGetLength(void* arg_inDataNodePtr) =>
-        ((delegate* unmanaged<void*, uint>) ObjCRuntime.Export(ref Cache_dsDataNodeGetLength.Value, Native.Library, "dsDataNodeGetLength"))(arg_inDataNodePtr);
+    public static uint dsDataNodeGetLength(DirectoryService.tDataBuffer* arg_inDataNodePtr) =>
+        ((delegate* unmanaged<DirectoryService.tDataBuffer*, uint>) ObjCRuntime.Export(ref Cache_dsDataNodeGetLength.Value, Native.Library, "dsDataNodeGetLength"))(arg_inDataNodePtr);
     private static class Cache_dsDataNodeGetSize { internal static nint Value; }
-    public static uint dsDataNodeGetSize(void* arg_inDataNodePtr) =>
-        ((delegate* unmanaged<void*, uint>) ObjCRuntime.Export(ref Cache_dsDataNodeGetSize.Value, Native.Library, "dsDataNodeGetSize"))(arg_inDataNodePtr);
+    public static uint dsDataNodeGetSize(DirectoryService.tDataBuffer* arg_inDataNodePtr) =>
+        ((delegate* unmanaged<DirectoryService.tDataBuffer*, uint>) ObjCRuntime.Export(ref Cache_dsDataNodeGetSize.Value, Native.Library, "dsDataNodeGetSize"))(arg_inDataNodePtr);
     private static class Cache_dsDataListAllocate { internal static nint Value; }
     public static DirectoryService.tDataList* dsDataListAllocate(uint arg_inDirReference) =>
         ((delegate* unmanaged<uint, DirectoryService.tDataList*>) ObjCRuntime.Export(ref Cache_dsDataListAllocate.Value, Native.Library, "dsDataListAllocate"))(arg_inDirReference);
@@ -511,8 +544,8 @@ public static unsafe partial class DirectoryService
     public static uint dsGetDataLength(DirectoryService.tDataList* arg_inDataList) =>
         ((delegate* unmanaged<DirectoryService.tDataList*, uint>) ObjCRuntime.Export(ref Cache_dsGetDataLength.Value, Native.Library, "dsGetDataLength"))(arg_inDataList);
     private static class Cache_dsDataListInsertAfter { internal static nint Value; }
-    public static DirectoryService.tDirStatus dsDataListInsertAfter(uint arg_inDirReferences, DirectoryService.tDataList* arg_inDataList, void* arg_inInsertDataNode, uint arg_inNodeIndex) =>
-        ((delegate* unmanaged<uint, DirectoryService.tDataList*, void*, uint, DirectoryService.tDirStatus>) ObjCRuntime.Export(ref Cache_dsDataListInsertAfter.Value, Native.Library, "dsDataListInsertAfter"))(arg_inDirReferences, arg_inDataList, arg_inInsertDataNode, arg_inNodeIndex);
+    public static DirectoryService.tDirStatus dsDataListInsertAfter(uint arg_inDirReferences, DirectoryService.tDataList* arg_inDataList, DirectoryService.tDataBuffer* arg_inInsertDataNode, uint arg_inNodeIndex) =>
+        ((delegate* unmanaged<uint, DirectoryService.tDataList*, DirectoryService.tDataBuffer*, uint, DirectoryService.tDirStatus>) ObjCRuntime.Export(ref Cache_dsDataListInsertAfter.Value, Native.Library, "dsDataListInsertAfter"))(arg_inDirReferences, arg_inDataList, arg_inInsertDataNode, arg_inNodeIndex);
     private static class Cache_dsDataListMergeListAfter { internal static nint Value; }
     public static DirectoryService.tDirStatus dsDataListMergeListAfter(DirectoryService.tDataList* arg_inTargetList, DirectoryService.tDataList* arg_inSourceList, uint arg_inNodeIndex) =>
         ((delegate* unmanaged<DirectoryService.tDataList*, DirectoryService.tDataList*, uint, DirectoryService.tDirStatus>) ObjCRuntime.Export(ref Cache_dsDataListMergeListAfter.Value, Native.Library, "dsDataListMergeListAfter"))(arg_inTargetList, arg_inSourceList, arg_inNodeIndex);
@@ -523,26 +556,26 @@ public static unsafe partial class DirectoryService
     public static DirectoryService.tDirStatus dsDataListDeleteThisNode(uint arg_inDirReference, DirectoryService.tDataList* arg_inDataList, uint arg_inNodeIndex) =>
         ((delegate* unmanaged<uint, DirectoryService.tDataList*, uint, DirectoryService.tDirStatus>) ObjCRuntime.Export(ref Cache_dsDataListDeleteThisNode.Value, Native.Library, "dsDataListDeleteThisNode"))(arg_inDirReference, arg_inDataList, arg_inNodeIndex);
     private static class Cache_dsDataListGetNodeAlloc { internal static nint Value; }
-    public static DirectoryService.tDirStatus dsDataListGetNodeAlloc(uint arg_inDirReference, DirectoryService.tDataList* arg_inDataListPtr, uint arg_inNodeIndex, void** arg_outDataNode) =>
-        ((delegate* unmanaged<uint, DirectoryService.tDataList*, uint, void**, DirectoryService.tDirStatus>) ObjCRuntime.Export(ref Cache_dsDataListGetNodeAlloc.Value, Native.Library, "dsDataListGetNodeAlloc"))(arg_inDirReference, arg_inDataListPtr, arg_inNodeIndex, arg_outDataNode);
+    public static DirectoryService.tDirStatus dsDataListGetNodeAlloc(uint arg_inDirReference, DirectoryService.tDataList* arg_inDataListPtr, uint arg_inNodeIndex, DirectoryService.tDataBuffer** arg_outDataNode) =>
+        ((delegate* unmanaged<uint, DirectoryService.tDataList*, uint, DirectoryService.tDataBuffer**, DirectoryService.tDirStatus>) ObjCRuntime.Export(ref Cache_dsDataListGetNodeAlloc.Value, Native.Library, "dsDataListGetNodeAlloc"))(arg_inDirReference, arg_inDataListPtr, arg_inNodeIndex, arg_outDataNode);
     private static class Cache_dsAllocAttributeValueEntry { internal static nint Value; }
-    public static void* dsAllocAttributeValueEntry(uint arg_inDirRef, uint arg_inAttrValueID, void* arg_inAttrValueData, uint arg_inAttrValueDataLen) =>
-        ((delegate* unmanaged<uint, uint, void*, uint, void*>) ObjCRuntime.Export(ref Cache_dsAllocAttributeValueEntry.Value, Native.Library, "dsAllocAttributeValueEntry"))(arg_inDirRef, arg_inAttrValueID, arg_inAttrValueData, arg_inAttrValueDataLen);
+    public static DirectoryService.tAttributeValueEntry* dsAllocAttributeValueEntry(uint arg_inDirRef, uint arg_inAttrValueID, void* arg_inAttrValueData, uint arg_inAttrValueDataLen) =>
+        ((delegate* unmanaged<uint, uint, void*, uint, DirectoryService.tAttributeValueEntry*>) ObjCRuntime.Export(ref Cache_dsAllocAttributeValueEntry.Value, Native.Library, "dsAllocAttributeValueEntry"))(arg_inDirRef, arg_inAttrValueID, arg_inAttrValueData, arg_inAttrValueDataLen);
     private static class Cache_dsDeallocAttributeValueEntry { internal static nint Value; }
-    public static DirectoryService.tDirStatus dsDeallocAttributeValueEntry(uint arg_inDirRef, void* arg_inAttrValueEntry) =>
-        ((delegate* unmanaged<uint, void*, DirectoryService.tDirStatus>) ObjCRuntime.Export(ref Cache_dsDeallocAttributeValueEntry.Value, Native.Library, "dsDeallocAttributeValueEntry"))(arg_inDirRef, arg_inAttrValueEntry);
+    public static DirectoryService.tDirStatus dsDeallocAttributeValueEntry(uint arg_inDirRef, DirectoryService.tAttributeValueEntry* arg_inAttrValueEntry) =>
+        ((delegate* unmanaged<uint, DirectoryService.tAttributeValueEntry*, DirectoryService.tDirStatus>) ObjCRuntime.Export(ref Cache_dsDeallocAttributeValueEntry.Value, Native.Library, "dsDeallocAttributeValueEntry"))(arg_inDirRef, arg_inAttrValueEntry);
     private static class Cache_dsDeallocAttributeEntry { internal static nint Value; }
-    public static DirectoryService.tDirStatus dsDeallocAttributeEntry(uint arg_inDirRef, void* arg_inAttrEntry) =>
-        ((delegate* unmanaged<uint, void*, DirectoryService.tDirStatus>) ObjCRuntime.Export(ref Cache_dsDeallocAttributeEntry.Value, Native.Library, "dsDeallocAttributeEntry"))(arg_inDirRef, arg_inAttrEntry);
+    public static DirectoryService.tDirStatus dsDeallocAttributeEntry(uint arg_inDirRef, DirectoryService.tAttributeEntry* arg_inAttrEntry) =>
+        ((delegate* unmanaged<uint, DirectoryService.tAttributeEntry*, DirectoryService.tDirStatus>) ObjCRuntime.Export(ref Cache_dsDeallocAttributeEntry.Value, Native.Library, "dsDeallocAttributeEntry"))(arg_inDirRef, arg_inAttrEntry);
     private static class Cache_dsDeallocRecordEntry { internal static nint Value; }
-    public static DirectoryService.tDirStatus dsDeallocRecordEntry(uint arg_inDirRef, void* arg_inRecEntry) =>
-        ((delegate* unmanaged<uint, void*, DirectoryService.tDirStatus>) ObjCRuntime.Export(ref Cache_dsDeallocRecordEntry.Value, Native.Library, "dsDeallocRecordEntry"))(arg_inDirRef, arg_inRecEntry);
+    public static DirectoryService.tDirStatus dsDeallocRecordEntry(uint arg_inDirRef, DirectoryService.tRecordEntry* arg_inRecEntry) =>
+        ((delegate* unmanaged<uint, DirectoryService.tRecordEntry*, DirectoryService.tDirStatus>) ObjCRuntime.Export(ref Cache_dsDeallocRecordEntry.Value, Native.Library, "dsDeallocRecordEntry"))(arg_inDirRef, arg_inRecEntry);
     private static class Cache_dsGetRecordNameFromEntry { internal static nint Value; }
-    public static DirectoryService.tDirStatus dsGetRecordNameFromEntry(void* arg_inRecEntryPtr, sbyte** arg_outRecName) =>
-        ((delegate* unmanaged<void*, sbyte**, DirectoryService.tDirStatus>) ObjCRuntime.Export(ref Cache_dsGetRecordNameFromEntry.Value, Native.Library, "dsGetRecordNameFromEntry"))(arg_inRecEntryPtr, arg_outRecName);
+    public static DirectoryService.tDirStatus dsGetRecordNameFromEntry(DirectoryService.tRecordEntry* arg_inRecEntryPtr, sbyte** arg_outRecName) =>
+        ((delegate* unmanaged<DirectoryService.tRecordEntry*, sbyte**, DirectoryService.tDirStatus>) ObjCRuntime.Export(ref Cache_dsGetRecordNameFromEntry.Value, Native.Library, "dsGetRecordNameFromEntry"))(arg_inRecEntryPtr, arg_outRecName);
     private static class Cache_dsGetRecordTypeFromEntry { internal static nint Value; }
-    public static DirectoryService.tDirStatus dsGetRecordTypeFromEntry(void* arg_inRecEntryPtr, sbyte** arg_outRecType) =>
-        ((delegate* unmanaged<void*, sbyte**, DirectoryService.tDirStatus>) ObjCRuntime.Export(ref Cache_dsGetRecordTypeFromEntry.Value, Native.Library, "dsGetRecordTypeFromEntry"))(arg_inRecEntryPtr, arg_outRecType);
+    public static DirectoryService.tDirStatus dsGetRecordTypeFromEntry(DirectoryService.tRecordEntry* arg_inRecEntryPtr, sbyte** arg_outRecType) =>
+        ((delegate* unmanaged<DirectoryService.tRecordEntry*, sbyte**, DirectoryService.tDirStatus>) ObjCRuntime.Export(ref Cache_dsGetRecordTypeFromEntry.Value, Native.Library, "dsGetRecordTypeFromEntry"))(arg_inRecEntryPtr, arg_outRecType);
     private static class Cache_dsParseAuthAuthority { internal static nint Value; }
     public static DirectoryService.tDirStatus dsParseAuthAuthority(sbyte* arg_inAuthAuthority, sbyte** arg_outVersion, sbyte** arg_outAuthTag, sbyte** arg_outAuthData) =>
         ((delegate* unmanaged<sbyte*, sbyte**, sbyte**, sbyte**, DirectoryService.tDirStatus>) ObjCRuntime.Export(ref Cache_dsParseAuthAuthority.Value, Native.Library, "dsParseAuthAuthority"))(arg_inAuthAuthority, arg_outVersion, arg_outAuthTag, arg_outAuthData);
@@ -550,30 +583,30 @@ public static unsafe partial class DirectoryService
     public static sbyte* dsCopyDirStatusName(int arg_inDirStatus) =>
         ((delegate* unmanaged<int, sbyte*>) ObjCRuntime.Export(ref Cache_dsCopyDirStatusName.Value, Native.Library, "dsCopyDirStatusName"))(arg_inDirStatus);
     private static class Cache_dsAppendAuthBufferWithAuthorityAttribute { internal static nint Value; }
-    public static DirectoryService.tDirStatus dsAppendAuthBufferWithAuthorityAttribute(uint arg_inNodeRef, void* arg_inRecordListBuffPtr, void* arg_inAttributePtr, uint arg_inValueRef, sbyte* arg_inUserName, void* arg_inOutAuthBuffer) =>
-        ((delegate* unmanaged<uint, void*, void*, uint, sbyte*, void*, DirectoryService.tDirStatus>) ObjCRuntime.Export(ref Cache_dsAppendAuthBufferWithAuthorityAttribute.Value, Native.Library, "dsAppendAuthBufferWithAuthorityAttribute"))(arg_inNodeRef, arg_inRecordListBuffPtr, arg_inAttributePtr, arg_inValueRef, arg_inUserName, arg_inOutAuthBuffer);
+    public static DirectoryService.tDirStatus dsAppendAuthBufferWithAuthorityAttribute(uint arg_inNodeRef, DirectoryService.tDataBuffer* arg_inRecordListBuffPtr, DirectoryService.tAttributeEntry* arg_inAttributePtr, uint arg_inValueRef, sbyte* arg_inUserName, DirectoryService.tDataBuffer* arg_inOutAuthBuffer) =>
+        ((delegate* unmanaged<uint, DirectoryService.tDataBuffer*, DirectoryService.tAttributeEntry*, uint, sbyte*, DirectoryService.tDataBuffer*, DirectoryService.tDirStatus>) ObjCRuntime.Export(ref Cache_dsAppendAuthBufferWithAuthorityAttribute.Value, Native.Library, "dsAppendAuthBufferWithAuthorityAttribute"))(arg_inNodeRef, arg_inRecordListBuffPtr, arg_inAttributePtr, arg_inValueRef, arg_inUserName, arg_inOutAuthBuffer);
     private static class Cache_dsAppendAuthBufferWithAuthorityStrings { internal static nint Value; }
-    public static DirectoryService.tDirStatus dsAppendAuthBufferWithAuthorityStrings(sbyte* arg_inUserName, sbyte** arg_inAuthAuthority, void* arg_inOutAuthBuffer) =>
-        ((delegate* unmanaged<sbyte*, sbyte**, void*, DirectoryService.tDirStatus>) ObjCRuntime.Export(ref Cache_dsAppendAuthBufferWithAuthorityStrings.Value, Native.Library, "dsAppendAuthBufferWithAuthorityStrings"))(arg_inUserName, arg_inAuthAuthority, arg_inOutAuthBuffer);
+    public static DirectoryService.tDirStatus dsAppendAuthBufferWithAuthorityStrings(sbyte* arg_inUserName, sbyte** arg_inAuthAuthority, DirectoryService.tDataBuffer* arg_inOutAuthBuffer) =>
+        ((delegate* unmanaged<sbyte*, sbyte**, DirectoryService.tDataBuffer*, DirectoryService.tDirStatus>) ObjCRuntime.Export(ref Cache_dsAppendAuthBufferWithAuthorityStrings.Value, Native.Library, "dsAppendAuthBufferWithAuthorityStrings"))(arg_inUserName, arg_inAuthAuthority, arg_inOutAuthBuffer);
     private static class Cache_dsServiceInformationAllocate { internal static nint Value; }
-    public static DirectoryService.tDirStatus dsServiceInformationAllocate(void* arg_inServiceInfo, uint arg_inBufferSize, void** arg_outPackedServiceInfo) =>
-        ((delegate* unmanaged<void*, uint, void**, DirectoryService.tDirStatus>) ObjCRuntime.Export(ref Cache_dsServiceInformationAllocate.Value, Native.Library, "dsServiceInformationAllocate"))(arg_inServiceInfo, arg_inBufferSize, arg_outPackedServiceInfo);
+    public static DirectoryService.tDirStatus dsServiceInformationAllocate(void* arg_inServiceInfo, uint arg_inBufferSize, DirectoryService.tDataBuffer** arg_outPackedServiceInfo) =>
+        ((delegate* unmanaged<void*, uint, DirectoryService.tDataBuffer**, DirectoryService.tDirStatus>) ObjCRuntime.Export(ref Cache_dsServiceInformationAllocate.Value, Native.Library, "dsServiceInformationAllocate"))(arg_inServiceInfo, arg_inBufferSize, arg_outPackedServiceInfo);
     private static class Cache_dsAppendStringToList { internal static nint Value; }
     public static DirectoryService.tDirStatus dsAppendStringToList(DirectoryService.tDataList* arg_inDataList, sbyte* arg_inCString) =>
         ((delegate* unmanaged<DirectoryService.tDataList*, sbyte*, DirectoryService.tDirStatus>) ObjCRuntime.Export(ref Cache_dsAppendStringToList.Value, Native.Library, "dsAppendStringToList"))(arg_inDataList, arg_inCString);
     private static class Cache_dsDataListInsertNode { internal static nint Value; }
-    public static DirectoryService.tDirStatus dsDataListInsertNode(DirectoryService.tDataList* arg_inDataList, void* arg_inAfterDataNode, void* arg_inInsertDataNode) =>
-        ((delegate* unmanaged<DirectoryService.tDataList*, void*, void*, DirectoryService.tDirStatus>) ObjCRuntime.Export(ref Cache_dsDataListInsertNode.Value, Native.Library, "dsDataListInsertNode"))(arg_inDataList, arg_inAfterDataNode, arg_inInsertDataNode);
+    public static DirectoryService.tDirStatus dsDataListInsertNode(DirectoryService.tDataList* arg_inDataList, DirectoryService.tDataBuffer* arg_inAfterDataNode, DirectoryService.tDataBuffer* arg_inInsertDataNode) =>
+        ((delegate* unmanaged<DirectoryService.tDataList*, DirectoryService.tDataBuffer*, DirectoryService.tDataBuffer*, DirectoryService.tDirStatus>) ObjCRuntime.Export(ref Cache_dsDataListInsertNode.Value, Native.Library, "dsDataListInsertNode"))(arg_inDataList, arg_inAfterDataNode, arg_inInsertDataNode);
     private static class Cache_dsDataListMergeList { internal static nint Value; }
-    public static DirectoryService.tDirStatus dsDataListMergeList(DirectoryService.tDataList* arg_inDataList, void* arg_inAfterDataNode, DirectoryService.tDataList* arg_inMergeDataList) =>
-        ((delegate* unmanaged<DirectoryService.tDataList*, void*, DirectoryService.tDataList*, DirectoryService.tDirStatus>) ObjCRuntime.Export(ref Cache_dsDataListMergeList.Value, Native.Library, "dsDataListMergeList"))(arg_inDataList, arg_inAfterDataNode, arg_inMergeDataList);
+    public static DirectoryService.tDirStatus dsDataListMergeList(DirectoryService.tDataList* arg_inDataList, DirectoryService.tDataBuffer* arg_inAfterDataNode, DirectoryService.tDataList* arg_inMergeDataList) =>
+        ((delegate* unmanaged<DirectoryService.tDataList*, DirectoryService.tDataBuffer*, DirectoryService.tDataList*, DirectoryService.tDirStatus>) ObjCRuntime.Export(ref Cache_dsDataListMergeList.Value, Native.Library, "dsDataListMergeList"))(arg_inDataList, arg_inAfterDataNode, arg_inMergeDataList);
     private static class Cache_dsDataListRemoveThisNode { internal static nint Value; }
     public static DirectoryService.tDirStatus dsDataListRemoveThisNode(DirectoryService.tDataList* arg_inDataList, uint arg_inNodeIndex, uint arg_inDeleteCount) =>
         ((delegate* unmanaged<DirectoryService.tDataList*, uint, uint, DirectoryService.tDirStatus>) ObjCRuntime.Export(ref Cache_dsDataListRemoveThisNode.Value, Native.Library, "dsDataListRemoveThisNode"))(arg_inDataList, arg_inNodeIndex, arg_inDeleteCount);
     private static class Cache_dsDataListRemoveNodes { internal static nint Value; }
-    public static DirectoryService.tDirStatus dsDataListRemoveNodes(DirectoryService.tDataList* arg_inDataList, void* arg_in1stDataNode, uint arg_inDeleteCount) =>
-        ((delegate* unmanaged<DirectoryService.tDataList*, void*, uint, DirectoryService.tDirStatus>) ObjCRuntime.Export(ref Cache_dsDataListRemoveNodes.Value, Native.Library, "dsDataListRemoveNodes"))(arg_inDataList, arg_in1stDataNode, arg_inDeleteCount);
+    public static DirectoryService.tDirStatus dsDataListRemoveNodes(DirectoryService.tDataList* arg_inDataList, DirectoryService.tDataBuffer* arg_in1stDataNode, uint arg_inDeleteCount) =>
+        ((delegate* unmanaged<DirectoryService.tDataList*, DirectoryService.tDataBuffer*, uint, DirectoryService.tDirStatus>) ObjCRuntime.Export(ref Cache_dsDataListRemoveNodes.Value, Native.Library, "dsDataListRemoveNodes"))(arg_inDataList, arg_in1stDataNode, arg_inDeleteCount);
     private static class Cache_dsDataListGetNode { internal static nint Value; }
-    public static DirectoryService.tDirStatus dsDataListGetNode(DirectoryService.tDataList* arg_inDataListPtr, uint arg_inNodeIndex, void** arg_outDataNode) =>
-        ((delegate* unmanaged<DirectoryService.tDataList*, uint, void**, DirectoryService.tDirStatus>) ObjCRuntime.Export(ref Cache_dsDataListGetNode.Value, Native.Library, "dsDataListGetNode"))(arg_inDataListPtr, arg_inNodeIndex, arg_outDataNode);
+    public static DirectoryService.tDirStatus dsDataListGetNode(DirectoryService.tDataList* arg_inDataListPtr, uint arg_inNodeIndex, DirectoryService.tDataBuffer** arg_outDataNode) =>
+        ((delegate* unmanaged<DirectoryService.tDataList*, uint, DirectoryService.tDataBuffer**, DirectoryService.tDirStatus>) ObjCRuntime.Export(ref Cache_dsDataListGetNode.Value, Native.Library, "dsDataListGetNode"))(arg_inDataListPtr, arg_inNodeIndex, arg_outDataNode);
 }

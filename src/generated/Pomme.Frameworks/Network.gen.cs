@@ -465,6 +465,13 @@ public static unsafe partial class Network
         nw_ws_response_status_accept = unchecked((uint)1),
         nw_ws_response_status_reject = unchecked((uint)2),
     }
+    public const uint nw_browse_result_change_invalid = unchecked((uint)0);
+    public const uint nw_browse_result_change_identical = unchecked((uint)1);
+    public const uint nw_browse_result_change_result_added = unchecked((uint)2);
+    public const uint nw_browse_result_change_result_removed = unchecked((uint)4);
+    public const uint nw_browse_result_change_interface_added = unchecked((uint)8);
+    public const uint nw_browse_result_change_interface_removed = unchecked((uint)16);
+    public const uint nw_browse_result_change_txt_record_changed = unchecked((uint)32);
     private static class Cache_nw_retain { internal static nint Value; }
     public static void* nw_retain(void* arg_obj) =>
         ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_nw_retain.Value, Native.Library, "nw_retain"))(arg_obj);

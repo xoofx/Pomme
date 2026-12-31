@@ -35,7 +35,11 @@ internal sealed partial class GeneratorApp(CppCompilation compilation)
             {
                 CppClass { ClassKind: CppClassKind.ObjCProtocol } p => p.Name + "Protocol",
                 CppClass { ClassKind: CppClassKind.ObjCInterface } c when c.Name != "Protocol" => c.Name,
-                CppClass { ClassKind: CppClassKind.Struct } s when SupportedStruct(s) => s.Name == "_NSRange" ? "NSRange" : s.Name,
+                CppClass { ClassKind: CppClassKind.Struct } s when SupportedStruct(s) => s.Name switch
+                {
+                    "_NSRange" or "_MTLPackedFloat3" or "_MTLPackedFloat4x3" or "_MTLAxisAlignedBoundingBox" => s.Name[1..],
+                    _ => s.Name
+                },
                 CppEnum { IsAnonymous: false, Items.Count: > 0 } e when Integer(e.IntegerType) != null => e.Name,
                 _ => null
             };
@@ -101,15 +105,32 @@ internal sealed partial class GeneratorApp(CppCompilation compilation)
                 _writer.WriteLine($"public static {view} As{framework}(this {type} value) => new(value.Handle);");
                 WriteObject(target, view, categories.ToArray(), true);
             }
+            foreach (var anonymous in group.OfType<CppEnum>().Where(e => string.IsNullOrEmpty(e.Name) || e.IsAnonymous))
+            {
+                if (Integer(anonymous.IntegerType) is not { } type) continue;
+                foreach (var item in anonymous.Items)
+                {
+                    if (!PublicSymbol(item.Name) || !names.Add(item.Name) || Unavailable(item)) continue;
+                    Record(item, $"{framework}.{item.Name}");
+                    _writer.WriteLine($"public const {type} {CSharpHelper.EscapeName(item.Name)} = unchecked(({type}){item.Value});");
+                }
+            }
             foreach (var function in group.OfType<CppFunction>())
             {
-                if (function.LinkageKind != CppLinkageKind.External || function.Flags.HasFlag(CppFunctionFlags.Inline))
+                if (framework == "Metal" && MetalHelpers.Contains(function.Name))
+                    Record(function, $"Metal.{function.Name}");
+                else if (function.LinkageKind != CppLinkageKind.External || function.Flags.HasFlag(CppFunctionFlags.Inline))
                     Skip(function, function.Name, "no external entry point");
                 else if (PublicSymbol(function.Name) && names.Add(function.Name))
                     WriteCall(function, null, function.Name, function.Name);
             }
             foreach (var field in group.OfType<CppField>())
             {
+                if (framework == "Metal" && field.Name is "MTLAttributeStrideStatic" or "MTLBufferLayoutStrideDynamic")
+                {
+                    Record(field, $"Metal.{field.Name}");
+                    continue;
+                }
                 if (field.StorageQualifier != CppStorageQualifier.Extern || !PublicSymbol(field.Name) || !names.Add(field.Name))
                     continue;
                 var type = Map(field.Type);

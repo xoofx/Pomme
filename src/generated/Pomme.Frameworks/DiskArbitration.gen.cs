@@ -6,6 +6,29 @@ public static unsafe partial class DiskArbitration
 {
     internal const string DiskArbitrationLibraryName = "/System/Library/Frameworks/DiskArbitration.framework/DiskArbitration";
     internal static class Native { internal static readonly nint Library = ObjCRuntime.LoadLibrary(DiskArbitrationLibraryName); }
+    public const int kDAReturnSuccess = unchecked((int)0);
+    public const int kDAReturnError = unchecked((int)-119930879);
+    public const int kDAReturnBusy = unchecked((int)-119930878);
+    public const int kDAReturnBadArgument = unchecked((int)-119930877);
+    public const int kDAReturnExclusiveAccess = unchecked((int)-119930876);
+    public const int kDAReturnNoResources = unchecked((int)-119930875);
+    public const int kDAReturnNotFound = unchecked((int)-119930874);
+    public const int kDAReturnNotMounted = unchecked((int)-119930873);
+    public const int kDAReturnNotPermitted = unchecked((int)-119930872);
+    public const int kDAReturnNotPrivileged = unchecked((int)-119930871);
+    public const int kDAReturnNotReady = unchecked((int)-119930870);
+    public const int kDAReturnNotWritable = unchecked((int)-119930869);
+    public const int kDAReturnUnsupported = unchecked((int)-119930868);
+    public const uint kDADiskMountOptionDefault = unchecked((uint)0);
+    public const uint kDADiskMountOptionWhole = unchecked((uint)1);
+    public const uint kDADiskMountOptionNoFollow = unchecked((uint)2);
+    public const uint kDADiskRenameOptionDefault = unchecked((uint)0);
+    public const uint kDADiskUnmountOptionDefault = unchecked((uint)0);
+    public const uint kDADiskUnmountOptionForce = unchecked((uint)524288);
+    public const uint kDADiskUnmountOptionWhole = unchecked((uint)1);
+    public const uint kDADiskEjectOptionDefault = unchecked((uint)0);
+    public const uint kDADiskClaimOptionDefault = unchecked((uint)0);
+    public const uint kDADiskOptionDefault = unchecked((uint)0);
     private static class Cache_DASessionGetTypeID { internal static nint Value; }
     public static ulong DASessionGetTypeID() =>
         ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_DASessionGetTypeID.Value, Native.Library, "DASessionGetTypeID"))();

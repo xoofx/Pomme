@@ -6,6 +6,26 @@ public static unsafe partial class LatentSemanticMapping
 {
     internal const string LatentSemanticMappingLibraryName = "/System/Library/Frameworks/LatentSemanticMapping.framework/LatentSemanticMapping";
     internal static class Native { internal static readonly nint Library = ObjCRuntime.LoadLibrary(LatentSemanticMappingLibraryName); }
+    public const int kLSMMapOutOfState = unchecked((int)-6640);
+    public const int kLSMMapNoSuchCategory = unchecked((int)-6641);
+    public const int kLSMMapWriteError = unchecked((int)-6642);
+    public const int kLSMMapBadPath = unchecked((int)-6643);
+    public const int kLSMMapBadCluster = unchecked((int)-6644);
+    public const int kLSMMapOverflow = unchecked((int)-6645);
+    public const uint kLSMMapPairs = unchecked((uint)1);
+    public const uint kLSMMapTriplets = unchecked((uint)2);
+    public const uint kLSMMapHashText = unchecked((uint)256);
+    public const uint kLSMClusterCategories = unchecked((uint)0);
+    public const uint kLSMClusterWords = unchecked((uint)1);
+    public const uint kLSMClusterTokens = unchecked((uint)2);
+    public const uint kLSMClusterKMeans = unchecked((uint)0);
+    public const uint kLSMClusterAgglomerative = unchecked((uint)4);
+    public const uint kLSMResultBestWords = unchecked((uint)1);
+    public const uint kLSMMapDiscardCounts = unchecked((uint)1);
+    public const uint kLSMMapLoadMutable = unchecked((uint)2);
+    public const uint kLSMTextPreserveCase = unchecked((uint)1);
+    public const uint kLSMTextPreserveAcronyms = unchecked((uint)2);
+    public const uint kLSMTextApplySpamHeuristics = unchecked((uint)4);
     private static class Cache_LSMMapGetTypeID { internal static nint Value; }
     public static ulong LSMMapGetTypeID() =>
         ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_LSMMapGetTypeID.Value, Native.Library, "LSMMapGetTypeID"))();

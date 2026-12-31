@@ -175,6 +175,19 @@ public static unsafe partial class IOSurface
     {
         kIOSurfaceMemoryLedgerFlagNoFootprint = unchecked((uint)1),
     }
+    public const uint kIOSurfaceDefaultCache = unchecked((uint)0);
+    public const uint kIOSurfaceInhibitCache = unchecked((uint)1);
+    public const uint kIOSurfaceWriteThruCache = unchecked((uint)2);
+    public const uint kIOSurfaceCopybackCache = unchecked((uint)3);
+    public const uint kIOSurfaceWriteCombineCache = unchecked((uint)4);
+    public const uint kIOSurfaceCopybackInnerCache = unchecked((uint)5);
+    public const uint kIOSurfaceMapCacheShift = unchecked((uint)8);
+    public const uint kIOSurfaceMapDefaultCache = unchecked((uint)0);
+    public const uint kIOSurfaceMapInhibitCache = unchecked((uint)256);
+    public const uint kIOSurfaceMapWriteThruCache = unchecked((uint)512);
+    public const uint kIOSurfaceMapCopybackCache = unchecked((uint)768);
+    public const uint kIOSurfaceMapWriteCombineCache = unchecked((uint)1024);
+    public const uint kIOSurfaceMapCopybackInnerCache = unchecked((uint)1280);
     private static class Cache_IOSurfaceGetTypeID { internal static nint Value; }
     public static ulong IOSurfaceGetTypeID() =>
         ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_IOSurfaceGetTypeID.Value, Native.Library, "IOSurfaceGetTypeID"))();

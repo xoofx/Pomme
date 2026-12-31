@@ -27,14 +27,14 @@ public static unsafe partial class CoreAudioKit
         public AppKit.NSView AsNSView => new(Handle);
         public CoreAudioKit.AUCustomViewPersistentDataProtocol AsAUCustomViewPersistentDataProtocol => new(Handle);
         private static class Cache_InitWithAudioUnit { internal static nint Value; }
-        public CoreAudioKit.AUGenericView InitWithAudioUnit(void* arg_au) =>
-            ((delegate* unmanaged<nint, nint, void*, CoreAudioKit.AUGenericView>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithAudioUnit.Value, Native.Library, "initWithAudioUnit:"u8), arg_au);
+        public CoreAudioKit.AUGenericView InitWithAudioUnit(CoreServices.ComponentInstanceRecord* arg_au) =>
+            ((delegate* unmanaged<nint, nint, CoreServices.ComponentInstanceRecord*, CoreAudioKit.AUGenericView>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithAudioUnit.Value, Native.Library, "initWithAudioUnit:"u8), arg_au);
         private static class Cache_InitWithAudioUnitDisplayFlags { internal static nint Value; }
-        public CoreAudioKit.AUGenericView InitWithAudioUnitDisplayFlags(void* arg_inAudioUnit, CoreAudioKit.AUGenericViewDisplayFlags arg_inFlags) =>
-            ((delegate* unmanaged<nint, nint, void*, CoreAudioKit.AUGenericViewDisplayFlags, CoreAudioKit.AUGenericView>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithAudioUnitDisplayFlags.Value, Native.Library, "initWithAudioUnit:displayFlags:"u8), arg_inAudioUnit, arg_inFlags);
+        public CoreAudioKit.AUGenericView InitWithAudioUnitDisplayFlags(CoreServices.ComponentInstanceRecord* arg_inAudioUnit, CoreAudioKit.AUGenericViewDisplayFlags arg_inFlags) =>
+            ((delegate* unmanaged<nint, nint, CoreServices.ComponentInstanceRecord*, CoreAudioKit.AUGenericViewDisplayFlags, CoreAudioKit.AUGenericView>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithAudioUnitDisplayFlags.Value, Native.Library, "initWithAudioUnit:displayFlags:"u8), arg_inAudioUnit, arg_inFlags);
         private static class Cache_AudioUnit { internal static nint Value; }
-        public void* AudioUnit() =>
-            ((delegate* unmanaged<nint, nint, void*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AudioUnit.Value, Native.Library, "audioUnit"u8));
+        public CoreServices.ComponentInstanceRecord* AudioUnit() =>
+            ((delegate* unmanaged<nint, nint, CoreServices.ComponentInstanceRecord*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AudioUnit.Value, Native.Library, "audioUnit"u8));
         private static class Cache_ShowsExpertParameters { internal static nint Value; }
         public bool ShowsExpertParameters() =>
             ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ShowsExpertParameters.Value, Native.Library, "showsExpertParameters"u8));
@@ -50,11 +50,11 @@ public static unsafe partial class CoreAudioKit
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AUPannerView"u8);
         public AppKit.NSView AsNSView => new(Handle);
         private static class Cache_AUPannerViewWithAudioUnit { internal static nint Value; }
-        public static CoreAudioKit.AUPannerView AUPannerViewWithAudioUnit(void* arg_au) =>
-            ((delegate* unmanaged<nint, nint, void*, CoreAudioKit.AUPannerView>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AUPannerViewWithAudioUnit.Value, Native.Library, "AUPannerViewWithAudioUnit:"u8), arg_au);
+        public static CoreAudioKit.AUPannerView AUPannerViewWithAudioUnit(CoreServices.ComponentInstanceRecord* arg_au) =>
+            ((delegate* unmanaged<nint, nint, CoreServices.ComponentInstanceRecord*, CoreAudioKit.AUPannerView>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AUPannerViewWithAudioUnit.Value, Native.Library, "AUPannerViewWithAudioUnit:"u8), arg_au);
         private static class Cache_AudioUnit { internal static nint Value; }
-        public void* AudioUnit() =>
-            ((delegate* unmanaged<nint, nint, void*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AudioUnit.Value, Native.Library, "audioUnit"u8));
+        public CoreServices.ComponentInstanceRecord* AudioUnit() =>
+            ((delegate* unmanaged<nint, nint, CoreServices.ComponentInstanceRecord*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AudioUnit.Value, Native.Library, "audioUnit"u8));
     }
     public readonly partial struct CANetworkBrowserWindowController(nint handle) : ObjCRuntime.IObjCObject
     {

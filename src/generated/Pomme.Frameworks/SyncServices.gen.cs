@@ -623,6 +623,11 @@ public static unsafe partial class SyncServices
         public void SetStoresFastSyncDetailsAtURLForPersistentStore(Foundation.NSURL arg_url, CoreData.NSPersistentStore arg_store) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSURL, CoreData.NSPersistentStore, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetStoresFastSyncDetailsAtURLForPersistentStore.Value, Native.Library, "setStoresFastSyncDetailsAtURL:forPersistentStore:"u8), arg_url, arg_store);
     }
+    public const uint ISyncSessionClientAlreadySyncingError = unchecked((uint)100);
+    public const uint ISyncSessionUserCanceledSessionError = unchecked((uint)101);
+    public const uint ISyncSessionDriverRegistrationError = unchecked((uint)200);
+    public const uint ISyncSessionDriverPullFailureError = unchecked((uint)201);
+    public const uint ISyncSessionDriverFatalError = unchecked((uint)300);
     private static class Cache_ISyncChangePropertyActionKey { internal static nint Value; }
     public static Foundation.NSString ISyncChangePropertyActionKey => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_ISyncChangePropertyActionKey.Value, Native.Library, "ISyncChangePropertyActionKey");
     private static class Cache_ISyncChangePropertySet { internal static nint Value; }

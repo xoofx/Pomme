@@ -344,6 +344,11 @@ public static unsafe partial class AddressBook
         kABSearchAnd = unchecked((uint)0),
         kABSearchOr = unchecked((uint)1),
     }
+    public const uint ABAddRecordsError = unchecked((uint)1001);
+    public const uint ABRemoveRecordsError = unchecked((uint)1002);
+    public const uint ABPropertyValueValidationError = unchecked((uint)1012);
+    public const uint ABPropertyUnsupportedBySourceError = unchecked((uint)1013);
+    public const uint ABPropertyReadOnlyError = unchecked((uint)1014);
     private static class Cache_ABLocalizedPropertyOrLabel { internal static nint Value; }
     public static Foundation.NSString ABLocalizedPropertyOrLabel(Foundation.NSString arg_propertyOrLabel) =>
         ((delegate* unmanaged<Foundation.NSString, Foundation.NSString>) ObjCRuntime.Export(ref Cache_ABLocalizedPropertyOrLabel.Value, Native.Library, "ABLocalizedPropertyOrLabel"))(arg_propertyOrLabel);

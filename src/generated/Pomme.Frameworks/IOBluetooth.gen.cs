@@ -6,6 +6,41 @@ public static unsafe partial class IOBluetooth
 {
     internal const string IOBluetoothLibraryName = "/System/Library/Frameworks/IOBluetooth.framework/IOBluetooth";
     internal static class Native { internal static readonly nint Library = ObjCRuntime.LoadLibrary(IOBluetoothLibraryName); }
+    [StructLayout(LayoutKind.Explicit, Size = 6, Pack = 1)]
+    public partial struct BluetoothDeviceAddress
+    {
+        [System.Runtime.CompilerServices.InlineArray(6)]
+        public struct Array_data { private byte _element0; }
+        [FieldOffset(0)] public Array_data data;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 16, Pack = 1)]
+    public partial struct BluetoothKey
+    {
+        [System.Runtime.CompilerServices.InlineArray(16)]
+        public struct Array_data { private byte _element0; }
+        [FieldOffset(0)] public Array_data data;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 16, Pack = 1)]
+    public partial struct BluetoothIRK
+    {
+        [System.Runtime.CompilerServices.InlineArray(16)]
+        public struct Array_data { private byte _element0; }
+        [FieldOffset(0)] public Array_data data;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 16, Pack = 1)]
+    public partial struct BluetoothPINCode
+    {
+        [System.Runtime.CompilerServices.InlineArray(16)]
+        public struct Array_data { private byte _element0; }
+        [FieldOffset(0)] public Array_data data;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 8, Pack = 1)]
+    public partial struct BluetoothSetEventMask
+    {
+        [System.Runtime.CompilerServices.InlineArray(8)]
+        public struct Array_data { private byte _element0; }
+        [FieldOffset(0)] public Array_data data;
+    }
     [StructLayout(LayoutKind.Explicit, Size = 24, Pack = 4)]
     public partial struct BluetoothL2CAPQualityOfServiceOptions
     {
@@ -26,6 +61,36 @@ public static unsafe partial class IOBluetooth
         [FieldOffset(4)] public ushort retransmissionTimeout;
         [FieldOffset(6)] public ushort monitorTimeout;
         [FieldOffset(8)] public ushort maxPDUPayloadSize;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 64, Pack = 1)]
+    public partial struct BluetoothHCISupportedCommands
+    {
+        [System.Runtime.CompilerServices.InlineArray(64)]
+        public struct Array_data { private byte _element0; }
+        [FieldOffset(0)] public Array_data data;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 8, Pack = 1)]
+    public partial struct BluetoothHCISupportedFeatures
+    {
+        [System.Runtime.CompilerServices.InlineArray(8)]
+        public struct Array_data { private byte _element0; }
+        [FieldOffset(0)] public Array_data data;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 10, Pack = 1)]
+    public partial struct BluetoothHCIExtendedFeaturesInfo
+    {
+        [FieldOffset(0)] public byte page;
+        [FieldOffset(1)] public byte maxPage;
+        [System.Runtime.CompilerServices.InlineArray(8)]
+        public struct Array_data { private byte _element0; }
+        [FieldOffset(2)] public Array_data data;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 7, Pack = 1)]
+    public partial struct BluetoothEventFilterCondition
+    {
+        [System.Runtime.CompilerServices.InlineArray(7)]
+        public struct Array_data { private byte _element0; }
+        [FieldOffset(0)] public Array_data data;
     }
     [StructLayout(LayoutKind.Explicit, Size = 4, Pack = 2)]
     public partial struct BluetoothHCIFailedContactInfo
@@ -201,11 +266,26 @@ public static unsafe partial class IOBluetooth
         [FieldOffset(0)] public ushort scanInterval;
         [FieldOffset(2)] public ushort scanWindow;
     }
+    [StructLayout(LayoutKind.Explicit, Size = 3, Pack = 1)]
+    public partial struct BluetoothHCIInquiryAccessCode
+    {
+        [System.Runtime.CompilerServices.InlineArray(3)]
+        public struct Array_data { private byte _element0; }
+        [FieldOffset(0)] public Array_data data;
+    }
     [StructLayout(LayoutKind.Explicit, Size = 16, Pack = 8)]
     public partial struct BluetoothHCICurrentInquiryAccessCodes
     {
         [FieldOffset(0)] public byte count;
-        [FieldOffset(8)] public void* codes;
+        [FieldOffset(8)] public IOBluetooth.BluetoothHCIInquiryAccessCode* codes;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 193, Pack = 1)]
+    public partial struct BluetoothHCICurrentInquiryAccessCodesForWrite
+    {
+        [FieldOffset(0)] public byte count;
+        [System.Runtime.CompilerServices.InlineArray(192)]
+        public struct Array_codes { private byte _element0; }
+        [FieldOffset(1)] public Array_codes codes;
     }
     [StructLayout(LayoutKind.Explicit, Size = 4, Pack = 2)]
     public partial struct BluetoothHCILinkSupervisionTimeout
@@ -225,12 +305,156 @@ public static unsafe partial class IOBluetooth
         [FieldOffset(0)] public ushort handle;
         [FieldOffset(2)] public ushort timeout;
     }
+    [StructLayout(LayoutKind.Explicit, Size = 120, Pack = 8)]
+    public partial struct BluetoothTransportInfo
+    {
+        [FieldOffset(0)] public uint productID;
+        [FieldOffset(4)] public uint vendorID;
+        [FieldOffset(8)] public uint type;
+        [System.Runtime.CompilerServices.InlineArray(35)]
+        public struct Array_productName { private sbyte _element0; }
+        [FieldOffset(12)] public Array_productName productName;
+        [System.Runtime.CompilerServices.InlineArray(35)]
+        public struct Array_vendorName { private sbyte _element0; }
+        [FieldOffset(47)] public Array_vendorName vendorName;
+        [FieldOffset(88)] public ulong totalDataBytesSent;
+        [FieldOffset(96)] public ulong totalSCOBytesSent;
+        [FieldOffset(104)] public ulong totalDataBytesReceived;
+        [FieldOffset(112)] public ulong totalSCOBytesReceived;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 20, Pack = 4)]
+    public partial struct BluetoothHCIInquiryResult
+    {
+        [FieldOffset(0)] public IOBluetooth.BluetoothDeviceAddress deviceAddress;
+        [FieldOffset(6)] public byte pageScanRepetitionMode;
+        [FieldOffset(7)] public byte pageScanPeriodMode;
+        [FieldOffset(8)] public byte pageScanMode;
+        [FieldOffset(12)] public uint classOfDevice;
+        [FieldOffset(16)] public ushort clockOffset;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 1004, Pack = 4)]
+    public partial struct BluetoothHCIInquiryResults
+    {
+        [System.Runtime.CompilerServices.InlineArray(50)]
+        public struct Array_results { private IOBluetooth.BluetoothHCIInquiryResult _element0; }
+        [FieldOffset(0)] public Array_results results;
+        [FieldOffset(1000)] public uint count;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 16, Pack = 4)]
+    public partial struct BluetoothHCIInquiryWithRSSIResult
+    {
+        [FieldOffset(0)] public IOBluetooth.BluetoothDeviceAddress deviceAddress;
+        [FieldOffset(6)] public byte pageScanRepetitionMode;
+        [FieldOffset(7)] public byte reserved;
+        [FieldOffset(8)] public uint classOfDevice;
+        [FieldOffset(12)] public ushort clockOffset;
+        [FieldOffset(14)] public sbyte RSSIValue;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 804, Pack = 4)]
+    public partial struct BluetoothHCIInquiryWithRSSIResults
+    {
+        [System.Runtime.CompilerServices.InlineArray(50)]
+        public struct Array_results { private IOBluetooth.BluetoothHCIInquiryWithRSSIResult _element0; }
+        [FieldOffset(0)] public Array_results results;
+        [FieldOffset(800)] public uint count;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 240, Pack = 1)]
+    public partial struct BluetoothHCIExtendedInquiryResponse
+    {
+        [System.Runtime.CompilerServices.InlineArray(240)]
+        public struct Array_data { private byte _element0; }
+        [FieldOffset(0)] public Array_data data;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 241, Pack = 1)]
+    public partial struct BluetoothHCIReadExtendedInquiryResponseResults
+    {
+        [FieldOffset(0)] public byte outFECRequired;
+        [FieldOffset(1)] public IOBluetooth.BluetoothHCIExtendedInquiryResponse extendedInquiryResponse;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 260, Pack = 4)]
+    public partial struct BluetoothHCIExtendedInquiryResult
+    {
+        [FieldOffset(0)] public byte numberOfReponses;
+        [FieldOffset(1)] public IOBluetooth.BluetoothDeviceAddress deviceAddress;
+        [FieldOffset(7)] public byte pageScanRepetitionMode;
+        [FieldOffset(8)] public byte reserved;
+        [FieldOffset(12)] public uint classOfDevice;
+        [FieldOffset(16)] public ushort clockOffset;
+        [FieldOffset(18)] public sbyte RSSIValue;
+        [FieldOffset(19)] public IOBluetooth.BluetoothHCIExtendedInquiryResponse extendedInquiryResponse;
+    }
     [StructLayout(LayoutKind.Explicit, Size = 8, Pack = 4)]
     public partial struct BluetoothHCIReadLMPHandleResults
     {
         [FieldOffset(0)] public ushort handle;
         [FieldOffset(2)] public byte lmp_handle;
         [FieldOffset(4)] public uint reserved;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 16, Pack = 1)]
+    public partial struct BluetoothHCISimplePairingOOBData
+    {
+        [System.Runtime.CompilerServices.InlineArray(16)]
+        public struct Array_data { private byte _element0; }
+        [FieldOffset(0)] public Array_data data;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 32, Pack = 1)]
+    public partial struct BluetoothHCIReadLocalOOBDataResults
+    {
+        [FieldOffset(0)] public IOBluetooth.BluetoothHCISimplePairingOOBData hash;
+        [FieldOffset(16)] public IOBluetooth.BluetoothHCISimplePairingOOBData randomizer;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 9, Pack = 1)]
+    public partial struct BluetoothIOCapabilityResponse
+    {
+        [FieldOffset(0)] public IOBluetooth.BluetoothDeviceAddress deviceAddress;
+        [FieldOffset(6)] public byte ioCapability;
+        [FieldOffset(7)] public byte OOBDataPresence;
+        [FieldOffset(8)] public byte authenticationRequirements;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 12, Pack = 4)]
+    public partial struct BluetoothUserPasskeyNotification
+    {
+        [FieldOffset(0)] public IOBluetooth.BluetoothDeviceAddress deviceAddress;
+        [FieldOffset(8)] public uint passkey;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 7, Pack = 1)]
+    public partial struct BluetoothKeypressNotification
+    {
+        [FieldOffset(0)] public IOBluetooth.BluetoothDeviceAddress deviceAddress;
+        [FieldOffset(6)] public byte notificationType;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 14, Pack = 1)]
+    public partial struct BluetoothRemoteHostSupportedFeaturesNotification
+    {
+        [FieldOffset(0)] public IOBluetooth.BluetoothDeviceAddress deviceAddress;
+        [FieldOffset(6)] public IOBluetooth.BluetoothHCISupportedFeatures hostSupportedFeatures;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 10, Pack = 1)]
+    public partial struct BluetoothAFHHostChannelClassification
+    {
+        [System.Runtime.CompilerServices.InlineArray(10)]
+        public struct Array_data { private byte _element0; }
+        [FieldOffset(0)] public Array_data data;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 14, Pack = 2)]
+    public partial struct BluetoothAFHResults
+    {
+        [FieldOffset(0)] public ushort handle;
+        [FieldOffset(2)] public byte mode;
+        [System.Runtime.CompilerServices.InlineArray(10)]
+        public struct Array_afhMap { private byte _element0; }
+        [FieldOffset(3)] public Array_afhMap afhMap;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 12, Pack = 4)]
+    public partial struct BluetoothUserConfirmationRequest
+    {
+        [FieldOffset(0)] public IOBluetooth.BluetoothDeviceAddress deviceAddress;
+        [FieldOffset(8)] public uint numericValue;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 6, Pack = 1)]
+    public partial struct BluetoothHCIEventSimplePairingCompleteResults
+    {
+        [FieldOffset(0)] public IOBluetooth.BluetoothDeviceAddress deviceAddress;
     }
     [StructLayout(LayoutKind.Explicit, Size = 16, Pack = 4)]
     public partial struct BluetoothSynchronousConnectionInfo
@@ -270,6 +494,18 @@ public static unsafe partial class IOBluetooth
         [FieldOffset(72)] public byte retransmissionEffort;
         [FieldOffset(74)] public ushort packetType;
     }
+    [StructLayout(LayoutKind.Explicit, Size = 18, Pack = 2)]
+    public partial struct BluetoothHCIEventSynchronousConnectionCompleteResults
+    {
+        [FieldOffset(0)] public ushort connectionHandle;
+        [FieldOffset(2)] public IOBluetooth.BluetoothDeviceAddress deviceAddress;
+        [FieldOffset(8)] public byte linkType;
+        [FieldOffset(9)] public byte transmissionInterval;
+        [FieldOffset(10)] public byte retransmissionWindow;
+        [FieldOffset(12)] public ushort receivePacketLength;
+        [FieldOffset(14)] public ushort transmitPacketLength;
+        [FieldOffset(16)] public byte airMode;
+    }
     [StructLayout(LayoutKind.Explicit, Size = 8, Pack = 2)]
     public partial struct BluetoothHCIEventSynchronousConnectionChangedResults
     {
@@ -279,6 +515,40 @@ public static unsafe partial class IOBluetooth
         [FieldOffset(4)] public ushort receivePacketLength;
         [FieldOffset(6)] public ushort transmitPacketLength;
     }
+    [StructLayout(LayoutKind.Explicit, Size = 10, Pack = 2)]
+    public partial struct BluetoothHCIEventConnectionCompleteResults
+    {
+        [FieldOffset(0)] public ushort connectionHandle;
+        [FieldOffset(2)] public IOBluetooth.BluetoothDeviceAddress deviceAddress;
+        [FieldOffset(8)] public byte linkType;
+        [FieldOffset(9)] public byte encryptionMode;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 17, Pack = 1)]
+    public partial struct BluetoothHCIEventLEConnectionCompleteResults
+    {
+        [FieldOffset(0)] public ushort connectionHandle;
+        [FieldOffset(2)] public byte role;
+        [FieldOffset(3)] public byte peerAddressType;
+        [FieldOffset(4)] public IOBluetooth.BluetoothDeviceAddress peerAddress;
+        [FieldOffset(10)] public ushort connInterval;
+        [FieldOffset(12)] public ushort connLatency;
+        [FieldOffset(14)] public ushort supervisionTimeout;
+        [FieldOffset(16)] public byte masterClockAccuracy;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 29, Pack = 1)]
+    public partial struct BluetoothHCIEventLEEnhancedConnectionCompleteResults
+    {
+        [FieldOffset(0)] public ushort connectionHandle;
+        [FieldOffset(2)] public byte role;
+        [FieldOffset(3)] public byte peerAddressType;
+        [FieldOffset(4)] public IOBluetooth.BluetoothDeviceAddress peerAddress;
+        [FieldOffset(10)] public IOBluetooth.BluetoothDeviceAddress localResolvablePrivateAddress;
+        [FieldOffset(16)] public IOBluetooth.BluetoothDeviceAddress peerResolvablePrivateAddress;
+        [FieldOffset(22)] public ushort connInterval;
+        [FieldOffset(24)] public ushort connLatency;
+        [FieldOffset(26)] public ushort supervisionTimeout;
+        [FieldOffset(28)] public byte masterClockAccuracy;
+    }
     [StructLayout(LayoutKind.Explicit, Size = 8, Pack = 1)]
     public partial struct BluetoothHCIEventLEConnectionUpdateCompleteResults
     {
@@ -287,11 +557,29 @@ public static unsafe partial class IOBluetooth
         [FieldOffset(4)] public ushort connLatency;
         [FieldOffset(6)] public ushort supervisionTimeout;
     }
+    [StructLayout(LayoutKind.Explicit, Size = 10, Pack = 1)]
+    public partial struct BluetoothHCIEventLEReadRemoteUsedFeaturesCompleteResults
+    {
+        [FieldOffset(0)] public ushort connectionHandle;
+        [FieldOffset(2)] public IOBluetooth.BluetoothHCISupportedFeatures usedFeatures;
+    }
     [StructLayout(LayoutKind.Explicit, Size = 4, Pack = 2)]
     public partial struct BluetoothHCIEventDisconnectionCompleteResults
     {
         [FieldOffset(0)] public ushort connectionHandle;
         [FieldOffset(2)] public byte reason;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 10, Pack = 2)]
+    public partial struct BluetoothHCIEventReadSupportedFeaturesResults
+    {
+        [FieldOffset(0)] public ushort connectionHandle;
+        [FieldOffset(2)] public IOBluetooth.BluetoothHCISupportedFeatures supportedFeatures;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 12, Pack = 2)]
+    public partial struct BluetoothHCIEventReadExtendedFeaturesResults
+    {
+        [FieldOffset(0)] public ushort connectionHandle;
+        [FieldOffset(2)] public IOBluetooth.BluetoothHCIExtendedFeaturesInfo supportedFeaturesInfo;
     }
     [StructLayout(LayoutKind.Explicit, Size = 8, Pack = 2)]
     public partial struct BluetoothHCIEventReadRemoteVersionInfoResults
@@ -301,11 +589,33 @@ public static unsafe partial class IOBluetooth
         [FieldOffset(4)] public ushort manufacturerName;
         [FieldOffset(6)] public ushort lmpSubversion;
     }
+    [StructLayout(LayoutKind.Explicit, Size = 254, Pack = 1)]
+    public partial struct BluetoothHCIEventRemoteNameRequestResults
+    {
+        [FieldOffset(0)] public IOBluetooth.BluetoothDeviceAddress deviceAddress;
+        [System.Runtime.CompilerServices.InlineArray(248)]
+        public struct Array_deviceName { private byte _element0; }
+        [FieldOffset(6)] public Array_deviceName deviceName;
+    }
     [StructLayout(LayoutKind.Explicit, Size = 4, Pack = 2)]
     public partial struct BluetoothHCIEventReadClockOffsetResults
     {
         [FieldOffset(0)] public ushort connectionHandle;
         [FieldOffset(2)] public ushort clockOffset;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 16, Pack = 4)]
+    public partial struct BluetoothHCIEventConnectionRequestResults
+    {
+        [FieldOffset(0)] public IOBluetooth.BluetoothDeviceAddress deviceAddress;
+        [FieldOffset(8)] public uint classOfDevice;
+        [FieldOffset(12)] public byte linkType;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 23, Pack = 1)]
+    public partial struct BluetoothHCIEventLinkKeyNotificationResults
+    {
+        [FieldOffset(0)] public IOBluetooth.BluetoothDeviceAddress deviceAddress;
+        [FieldOffset(6)] public IOBluetooth.BluetoothKey linkKey;
+        [FieldOffset(22)] public byte keyType;
     }
     [StructLayout(LayoutKind.Explicit, Size = 4, Pack = 2)]
     public partial struct BluetoothHCIEventMaxSlotsChangeResults
@@ -358,6 +668,13 @@ public static unsafe partial class IOBluetooth
     {
         [FieldOffset(0)] public ushort connectionHandle;
     }
+    [StructLayout(LayoutKind.Explicit, Size = 10, Pack = 2)]
+    public partial struct BluetoothHCIEventRoleChangeResults
+    {
+        [FieldOffset(0)] public ushort connectionHandle;
+        [FieldOffset(2)] public IOBluetooth.BluetoothDeviceAddress deviceAddress;
+        [FieldOffset(8)] public byte role;
+    }
     [StructLayout(LayoutKind.Explicit, Size = 1, Pack = 1)]
     public partial struct BluetoothHCIEventDataBufferOverflowResults
     {
@@ -369,10 +686,46 @@ public static unsafe partial class IOBluetooth
         [FieldOffset(0)] public ushort connectionHandle;
         [FieldOffset(2)] public ushort packetType;
     }
+    [StructLayout(LayoutKind.Explicit, Size = 12, Pack = 2)]
+    public partial struct BluetoothHCIEventReadRemoteSupportedFeaturesResults
+    {
+        [FieldOffset(0)] public byte error;
+        [FieldOffset(2)] public ushort connectionHandle;
+        [FieldOffset(4)] public IOBluetooth.BluetoothHCISupportedFeatures lmpFeatures;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 14, Pack = 2)]
+    public partial struct BluetoothHCIEventReadRemoteExtendedFeaturesResults
+    {
+        [FieldOffset(0)] public byte error;
+        [FieldOffset(2)] public ushort connectionHandle;
+        [FieldOffset(4)] public byte page;
+        [FieldOffset(5)] public byte maxPage;
+        [FieldOffset(6)] public IOBluetooth.BluetoothHCISupportedFeatures lmpFeatures;
+    }
     [StructLayout(LayoutKind.Explicit, Size = 2, Pack = 2)]
     public partial struct BluetoothHCIEventQoSViolationResults
     {
         [FieldOffset(0)] public ushort connectionHandle;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 7, Pack = 1)]
+    public partial struct BluetoothHCIEventPageScanModeChangeResults
+    {
+        [FieldOffset(0)] public IOBluetooth.BluetoothDeviceAddress deviceAddress;
+        [FieldOffset(6)] public byte pageScanMode;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 7, Pack = 1)]
+    public partial struct BluetoothHCIEventPageScanRepetitionModeChangeResults
+    {
+        [FieldOffset(0)] public IOBluetooth.BluetoothDeviceAddress deviceAddress;
+        [FieldOffset(6)] public byte pageScanRepetitionMode;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 256, Pack = 1)]
+    public partial struct BluetoothHCIEventVendorSpecificResults
+    {
+        [FieldOffset(0)] public byte length;
+        [System.Runtime.CompilerServices.InlineArray(255)]
+        public struct Array_data { private byte _element0; }
+        [FieldOffset(1)] public Array_data data;
     }
     [StructLayout(LayoutKind.Explicit, Size = 2, Pack = 2)]
     public partial struct BluetoothHCIEventEncryptionKeyRefreshCompleteResults
@@ -388,6 +741,23 @@ public static unsafe partial class IOBluetooth
         [FieldOffset(6)] public ushort minRemoteTimeout;
         [FieldOffset(8)] public ushort minLocalTimeout;
     }
+    [StructLayout(LayoutKind.Explicit, Size = 256, Pack = 1)]
+    public partial struct BluetoothHCIEventLEMetaResults
+    {
+        [FieldOffset(0)] public byte length;
+        [System.Runtime.CompilerServices.InlineArray(255)]
+        public struct Array_data { private byte _element0; }
+        [FieldOffset(1)] public Array_data data;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 12, Pack = 2)]
+    public partial struct BluetoothHCIEventLELongTermKeyRequestResults
+    {
+        [FieldOffset(0)] public ushort connectionHandle;
+        [System.Runtime.CompilerServices.InlineArray(8)]
+        public struct Array_randomNumber { private byte _element0; }
+        [FieldOffset(2)] public Array_randomNumber randomNumber;
+        [FieldOffset(10)] public ushort ediv;
+    }
     [StructLayout(LayoutKind.Explicit, Size = 40, Pack = 8)]
     public partial struct BluetoothHCIRequestCallbackInfo
     {
@@ -397,13 +767,24 @@ public static unsafe partial class IOBluetooth
         [FieldOffset(24)] public ulong asyncIDRefCon;
         [FieldOffset(32)] public ulong reserved;
     }
+    [StructLayout(LayoutKind.Explicit, Size = 268, Pack = 4)]
+    public partial struct IOBluetoothDeviceSearchDeviceAttributes
+    {
+        [FieldOffset(0)] public IOBluetooth.BluetoothDeviceAddress address;
+        [System.Runtime.CompilerServices.InlineArray(248)]
+        public struct Array_name { private byte _element0; }
+        [FieldOffset(6)] public Array_name name;
+        [FieldOffset(256)] public uint serviceClassMajor;
+        [FieldOffset(260)] public uint deviceClassMajor;
+        [FieldOffset(264)] public uint deviceClassMinor;
+    }
     [StructLayout(LayoutKind.Explicit, Size = 24, Pack = 8)]
     public partial struct IOBluetoothDeviceSearchAttributes
     {
         [FieldOffset(0)] public uint options;
         [FieldOffset(4)] public uint maxResults;
         [FieldOffset(8)] public uint deviceAttributeCount;
-        [FieldOffset(16)] public void* attributeList;
+        [FieldOffset(16)] public IOBluetooth.IOBluetoothDeviceSearchDeviceAttributes* attributeList;
     }
     public readonly partial struct IOBluetoothObject(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -456,11 +837,11 @@ public static unsafe partial class IOBluetooth
         public IOBluetooth.IOBluetoothUserNotification RegisterForDisconnectNotificationSelector(ObjCRuntime.ObjCObject arg_observer, ObjCRuntime.ObjCSelector arg_inSelector) =>
             ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, ObjCRuntime.ObjCSelector, IOBluetooth.IOBluetoothUserNotification>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RegisterForDisconnectNotificationSelector.Value, Native.Library, "registerForDisconnectNotification:selector:"u8), arg_observer, arg_inSelector);
         private static class Cache_DeviceWithAddress { internal static nint Value; }
-        public static IOBluetoothDevice DeviceWithAddress(void* arg_address) =>
-            ((delegate* unmanaged<nint, nint, void*, IOBluetoothDevice>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DeviceWithAddress.Value, Native.Library, "deviceWithAddress:"u8), arg_address);
+        public static IOBluetoothDevice DeviceWithAddress(IOBluetooth.BluetoothDeviceAddress* arg_address) =>
+            ((delegate* unmanaged<nint, nint, IOBluetooth.BluetoothDeviceAddress*, IOBluetoothDevice>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DeviceWithAddress.Value, Native.Library, "deviceWithAddress:"u8), arg_address);
         private static class Cache_WithAddress { internal static nint Value; }
-        public static IOBluetoothDevice WithAddress(void* arg_address) =>
-            ((delegate* unmanaged<nint, nint, void*, IOBluetoothDevice>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_WithAddress.Value, Native.Library, "withAddress:"u8), arg_address);
+        public static IOBluetoothDevice WithAddress(IOBluetooth.BluetoothDeviceAddress* arg_address) =>
+            ((delegate* unmanaged<nint, nint, IOBluetooth.BluetoothDeviceAddress*, IOBluetoothDevice>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_WithAddress.Value, Native.Library, "withAddress:"u8), arg_address);
         private static class Cache_DeviceWithAddressString { internal static nint Value; }
         public static IOBluetoothDevice DeviceWithAddressString(Foundation.NSString arg_address) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString, IOBluetoothDevice>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DeviceWithAddressString.Value, Native.Library, "deviceWithAddressString:"u8), arg_address);
@@ -513,8 +894,8 @@ public static unsafe partial class IOBluetooth
         public Foundation.NSDate GetLastNameUpdate() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSDate>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GetLastNameUpdate.Value, Native.Library, "getLastNameUpdate"u8));
         private static class Cache_GetAddress { internal static nint Value; }
-        public void* GetAddress() =>
-            ((delegate* unmanaged<nint, nint, void*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GetAddress.Value, Native.Library, "getAddress"u8));
+        public IOBluetooth.BluetoothDeviceAddress* GetAddress() =>
+            ((delegate* unmanaged<nint, nint, IOBluetooth.BluetoothDeviceAddress*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GetAddress.Value, Native.Library, "getAddress"u8));
         private static class Cache_GetAddressString { internal static nint Value; }
         public Foundation.NSString GetAddressString() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GetAddressString.Value, Native.Library, "getAddressString"u8));
@@ -1178,8 +1559,8 @@ public static unsafe partial class IOBluetooth
         public void SetDevice(IOBluetooth.IOBluetoothDevice arg_inDevice) =>
             ((delegate* unmanaged<nint, nint, IOBluetooth.IOBluetoothDevice, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetDevice.Value, Native.Library, "setDevice:"u8), arg_inDevice);
         private static class Cache_ReplyPINCodePINCode { internal static nint Value; }
-        public void ReplyPINCodePINCode(ulong arg_PINCodeSize, void* arg_PINCode) =>
-            ((delegate* unmanaged<nint, nint, ulong, void*, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ReplyPINCodePINCode.Value, Native.Library, "replyPINCode:PINCode:"u8), arg_PINCodeSize, arg_PINCode);
+        public void ReplyPINCodePINCode(ulong arg_PINCodeSize, IOBluetooth.BluetoothPINCode* arg_PINCode) =>
+            ((delegate* unmanaged<nint, nint, ulong, IOBluetooth.BluetoothPINCode*, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ReplyPINCodePINCode.Value, Native.Library, "replyPINCode:PINCode:"u8), arg_PINCodeSize, arg_PINCode);
         private static class Cache_ReplyUserConfirmation { internal static nint Value; }
         public void ReplyUserConfirmation(bool arg_reply) =>
             ((delegate* unmanaged<nint, nint, bool, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ReplyUserConfirmation.Value, Native.Library, "replyUserConfirmation:"u8), arg_reply);
@@ -3535,6 +3916,889 @@ public static unsafe partial class IOBluetooth
         public static Foundation.NSMutableDictionary WithOBEXHeadersDataHeadersDataSize(void* arg_inHeadersData, nuint arg_inDataSize) =>
             ((delegate* unmanaged<nint, nint, void*, nuint, Foundation.NSMutableDictionary>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_WithOBEXHeadersDataHeadersDataSize.Value, Native.Library, "withOBEXHeadersData:headersDataSize:"u8), arg_inHeadersData, arg_inDataSize);
     }
+    public const uint kBluetoothServiceClassMajorLimitedDiscoverableMode = unchecked((uint)1);
+    public const uint kBluetoothServiceClassMajorReserved1 = unchecked((uint)2);
+    public const uint kBluetoothServiceClassMajorReserved2 = unchecked((uint)4);
+    public const uint kBluetoothServiceClassMajorPositioning = unchecked((uint)8);
+    public const uint kBluetoothServiceClassMajorNetworking = unchecked((uint)16);
+    public const uint kBluetoothServiceClassMajorRendering = unchecked((uint)32);
+    public const uint kBluetoothServiceClassMajorCapturing = unchecked((uint)64);
+    public const uint kBluetoothServiceClassMajorObjectTransfer = unchecked((uint)128);
+    public const uint kBluetoothServiceClassMajorAudio = unchecked((uint)256);
+    public const uint kBluetoothServiceClassMajorTelephony = unchecked((uint)512);
+    public const uint kBluetoothServiceClassMajorInformation = unchecked((uint)1024);
+    public const uint kBluetoothServiceClassMajorAny = unchecked((uint)707406378);
+    public const uint kBluetoothServiceClassMajorNone = unchecked((uint)1852796517);
+    public const uint kBluetoothServiceClassMajorEnd = unchecked((uint)1852796518);
+    public const uint kBluetoothDeviceClassMajorMiscellaneous = unchecked((uint)0);
+    public const uint kBluetoothDeviceClassMajorComputer = unchecked((uint)1);
+    public const uint kBluetoothDeviceClassMajorPhone = unchecked((uint)2);
+    public const uint kBluetoothDeviceClassMajorLANAccessPoint = unchecked((uint)3);
+    public const uint kBluetoothDeviceClassMajorAudio = unchecked((uint)4);
+    public const uint kBluetoothDeviceClassMajorPeripheral = unchecked((uint)5);
+    public const uint kBluetoothDeviceClassMajorImaging = unchecked((uint)6);
+    public const uint kBluetoothDeviceClassMajorWearable = unchecked((uint)7);
+    public const uint kBluetoothDeviceClassMajorToy = unchecked((uint)8);
+    public const uint kBluetoothDeviceClassMajorHealth = unchecked((uint)9);
+    public const uint kBluetoothDeviceClassMajorUnclassified = unchecked((uint)31);
+    public const uint kBluetoothDeviceClassMajorAny = unchecked((uint)707406378);
+    public const uint kBluetoothDeviceClassMajorNone = unchecked((uint)1852796517);
+    public const uint kBluetoothDeviceClassMajorEnd = unchecked((uint)1852796518);
+    public const uint kBluetoothDeviceClassMinorComputerUnclassified = unchecked((uint)0);
+    public const uint kBluetoothDeviceClassMinorComputerDesktopWorkstation = unchecked((uint)1);
+    public const uint kBluetoothDeviceClassMinorComputerServer = unchecked((uint)2);
+    public const uint kBluetoothDeviceClassMinorComputerLaptop = unchecked((uint)3);
+    public const uint kBluetoothDeviceClassMinorComputerHandheld = unchecked((uint)4);
+    public const uint kBluetoothDeviceClassMinorComputerPalmSized = unchecked((uint)5);
+    public const uint kBluetoothDeviceClassMinorComputerWearable = unchecked((uint)6);
+    public const uint kBluetoothDeviceClassMinorPhoneUnclassified = unchecked((uint)0);
+    public const uint kBluetoothDeviceClassMinorPhoneCellular = unchecked((uint)1);
+    public const uint kBluetoothDeviceClassMinorPhoneCordless = unchecked((uint)2);
+    public const uint kBluetoothDeviceClassMinorPhoneSmartPhone = unchecked((uint)3);
+    public const uint kBluetoothDeviceClassMinorPhoneWiredModemOrVoiceGateway = unchecked((uint)4);
+    public const uint kBluetoothDeviceClassMinorPhoneCommonISDNAccess = unchecked((uint)5);
+    public const uint kBluetoothDeviceClassMinorAudioUnclassified = unchecked((uint)0);
+    public const uint kBluetoothDeviceClassMinorAudioHeadset = unchecked((uint)1);
+    public const uint kBluetoothDeviceClassMinorAudioHandsFree = unchecked((uint)2);
+    public const uint kBluetoothDeviceClassMinorAudioReserved1 = unchecked((uint)3);
+    public const uint kBluetoothDeviceClassMinorAudioMicrophone = unchecked((uint)4);
+    public const uint kBluetoothDeviceClassMinorAudioLoudspeaker = unchecked((uint)5);
+    public const uint kBluetoothDeviceClassMinorAudioHeadphones = unchecked((uint)6);
+    public const uint kBluetoothDeviceClassMinorAudioPortable = unchecked((uint)7);
+    public const uint kBluetoothDeviceClassMinorAudioCar = unchecked((uint)8);
+    public const uint kBluetoothDeviceClassMinorAudioSetTopBox = unchecked((uint)9);
+    public const uint kBluetoothDeviceClassMinorAudioHiFi = unchecked((uint)10);
+    public const uint kBluetoothDeviceClassMinorAudioVCR = unchecked((uint)11);
+    public const uint kBluetoothDeviceClassMinorAudioVideoCamera = unchecked((uint)12);
+    public const uint kBluetoothDeviceClassMinorAudioCamcorder = unchecked((uint)13);
+    public const uint kBluetoothDeviceClassMinorAudioVideoMonitor = unchecked((uint)14);
+    public const uint kBluetoothDeviceClassMinorAudioVideoDisplayAndLoudspeaker = unchecked((uint)15);
+    public const uint kBluetoothDeviceClassMinorAudioVideoConferencing = unchecked((uint)16);
+    public const uint kBluetoothDeviceClassMinorAudioReserved2 = unchecked((uint)17);
+    public const uint kBluetoothDeviceClassMinorAudioGamingToy = unchecked((uint)18);
+    public const uint kBluetoothDeviceClassMinorPeripheral1Keyboard = unchecked((uint)16);
+    public const uint kBluetoothDeviceClassMinorPeripheral1Pointing = unchecked((uint)32);
+    public const uint kBluetoothDeviceClassMinorPeripheral1Combo = unchecked((uint)48);
+    public const uint kBluetoothDeviceClassMinorPeripheral2Unclassified = unchecked((uint)0);
+    public const uint kBluetoothDeviceClassMinorPeripheral2Joystick = unchecked((uint)1);
+    public const uint kBluetoothDeviceClassMinorPeripheral2Gamepad = unchecked((uint)2);
+    public const uint kBluetoothDeviceClassMinorPeripheral2RemoteControl = unchecked((uint)3);
+    public const uint kBluetoothDeviceClassMinorPeripheral2SensingDevice = unchecked((uint)4);
+    public const uint kBluetoothDeviceClassMinorPeripheral2DigitizerTablet = unchecked((uint)5);
+    public const uint kBluetoothDeviceClassMinorPeripheral2CardReader = unchecked((uint)6);
+    public const uint kBluetoothDeviceClassMinorPeripheral2DigitalPen = unchecked((uint)7);
+    public const uint kBluetoothDeviceClassMinorPeripheral2HandheldScanner = unchecked((uint)8);
+    public const uint kBluetoothDeviceClassMinorPeripheral2GesturalInputDevice = unchecked((uint)9);
+    public const uint kBluetoothDeviceClassMinorPeripheral2AnyPointing = unchecked((uint)1886349678);
+    public const uint kBluetoothDeviceClassMinorImaging1Display = unchecked((uint)4);
+    public const uint kBluetoothDeviceClassMinorImaging1Camera = unchecked((uint)8);
+    public const uint kBluetoothDeviceClassMinorImaging1Scanner = unchecked((uint)16);
+    public const uint kBluetoothDeviceClassMinorImaging1Printer = unchecked((uint)32);
+    public const uint kBluetoothDeviceClassMinorImaging2Unclassified = unchecked((uint)0);
+    public const uint kBluetoothDeviceClassMinorWearableWristWatch = unchecked((uint)1);
+    public const uint kBluetoothDeviceClassMinorWearablePager = unchecked((uint)2);
+    public const uint kBluetoothDeviceClassMinorWearableJacket = unchecked((uint)3);
+    public const uint kBluetoothDeviceClassMinorWearableHelmet = unchecked((uint)4);
+    public const uint kBluetoothDeviceClassMinorWearableGlasses = unchecked((uint)5);
+    public const uint kBluetoothDeviceClassMinorToyRobot = unchecked((uint)1);
+    public const uint kBluetoothDeviceClassMinorToyVehicle = unchecked((uint)2);
+    public const uint kBluetoothDeviceClassMinorToyDollActionFigure = unchecked((uint)3);
+    public const uint kBluetoothDeviceClassMinorToyController = unchecked((uint)4);
+    public const uint kBluetoothDeviceClassMinorToyGame = unchecked((uint)5);
+    public const uint kBluetoothDeviceClassMinorHealthUndefined = unchecked((uint)0);
+    public const uint kBluetoothDeviceClassMinorHealthBloodPressureMonitor = unchecked((uint)1);
+    public const uint kBluetoothDeviceClassMinorHealthThermometer = unchecked((uint)2);
+    public const uint kBluetoothDeviceClassMinorHealthScale = unchecked((uint)3);
+    public const uint kBluetoothDeviceClassMinorHealthGlucoseMeter = unchecked((uint)4);
+    public const uint kBluetoothDeviceClassMinorHealthPulseOximeter = unchecked((uint)5);
+    public const uint kBluetoothDeviceClassMinorHealthHeartRateMonitor = unchecked((uint)6);
+    public const uint kBluetoothDeviceClassMinorHealthDataDisplay = unchecked((uint)7);
+    public const uint kBluetoothDeviceClassMinorAny = unchecked((uint)707406378);
+    public const uint kBluetoothDeviceClassMinorNone = unchecked((uint)1852796517);
+    public const uint kBluetoothDeviceClassMinorEnd = unchecked((uint)1852796518);
+    public const uint kBluetoothGAPAppearanceUnknown = unchecked((uint)0);
+    public const uint kBluetoothGAPAppearanceGenericPhone = unchecked((uint)64);
+    public const uint kBluetoothGAPAppearanceGenericComputer = unchecked((uint)128);
+    public const uint kBluetoothGAPAppearanceGenericWatch = unchecked((uint)192);
+    public const uint kBluetoothGAPAppearanceGenericClock = unchecked((uint)256);
+    public const uint kBluetoothGAPAppearanceGenericDisplay = unchecked((uint)320);
+    public const uint kBluetoothGAPAppearanceGenericRemoteControl = unchecked((uint)384);
+    public const uint kBluetoothGAPAppearanceGenericEyeGlasses = unchecked((uint)448);
+    public const uint kBluetoothGAPAppearanceGenericTag = unchecked((uint)512);
+    public const uint kBluetoothGAPAppearanceGenericKeyring = unchecked((uint)576);
+    public const uint kBluetoothGAPAppearanceGenericMediaPlayer = unchecked((uint)640);
+    public const uint kBluetoothGAPAppearanceGenericBarcodeScanner = unchecked((uint)704);
+    public const uint kBluetoothGAPAppearanceGenericThermometer = unchecked((uint)768);
+    public const uint kBluetoothGAPAppearanceGenericHeartrateSensor = unchecked((uint)832);
+    public const uint kBluetoothGAPAppearanceGenericBloodPressure = unchecked((uint)896);
+    public const uint kBluetoothGAPAppearanceGenericHumanInterfaceDevice = unchecked((uint)960);
+    public const uint kBluetoothGAPAppearanceHumanInterfaceDeviceKeyboard = unchecked((uint)961);
+    public const uint kBluetoothGAPAppearanceHumanInterfaceDeviceMouse = unchecked((uint)962);
+    public const uint kBluetoothGAPAppearanceHumanInterfaceDeviceJoystick = unchecked((uint)963);
+    public const uint kBluetoothGAPAppearanceHumanInterfaceDeviceGamepad = unchecked((uint)964);
+    public const uint kBluetoothGAPAppearanceHumanInterfaceDeviceDigitizerTablet = unchecked((uint)965);
+    public const uint kBluetoothGAPAppearanceHumanInterfaceDeviceCardReader = unchecked((uint)966);
+    public const uint kBluetoothGAPAppearanceHumanInterfaceDeviceDigitalPen = unchecked((uint)967);
+    public const uint kBluetoothGAPAppearanceHumanInterfaceDeviceBarcodeScanner = unchecked((uint)968);
+    public const uint kBluetoothGAPAppearanceGenericGlucoseMeter = unchecked((uint)1024);
+    public const uint kBluetoothGAPAppearanceGenericRunningWalkingSensor = unchecked((uint)1088);
+    public const uint kBluetoothGAPAppearanceGenericCycling = unchecked((uint)1152);
+    public const uint kBluetoothL2CAPPSMSDP = unchecked((uint)1);
+    public const uint kBluetoothL2CAPPSMRFCOMM = unchecked((uint)3);
+    public const uint kBluetoothL2CAPPSMTCS_BIN = unchecked((uint)5);
+    public const uint kBluetoothL2CAPPSMTCS_BIN_Cordless = unchecked((uint)7);
+    public const uint kBluetoothL2CAPPSMBNEP = unchecked((uint)15);
+    public const uint kBluetoothL2CAPPSMHIDControl = unchecked((uint)17);
+    public const uint kBluetoothL2CAPPSMHIDInterrupt = unchecked((uint)19);
+    public const uint kBluetoothL2CAPPSMAVCTP = unchecked((uint)23);
+    public const uint kBluetoothL2CAPPSMAVDTP = unchecked((uint)25);
+    public const uint kBluetoothL2CAPPSMAVCTP_Browsing = unchecked((uint)27);
+    public const uint kBluetoothL2CAPPSMUID_C_Plane = unchecked((uint)29);
+    public const uint kBluetoothL2CAPPSMATT = unchecked((uint)31);
+    public const uint kBluetoothL2CAPPSMReservedStart = unchecked((uint)1);
+    public const uint kBluetoothL2CAPPSMReservedEnd = unchecked((uint)4096);
+    public const uint kBluetoothL2CAPPSMDynamicStart = unchecked((uint)4097);
+    public const uint kBluetoothL2CAPPSMAACP = unchecked((uint)4097);
+    public const uint kBluetoothL2CAPPSMD2D = unchecked((uint)4111);
+    public const uint kBluetoothL2CAPPSMDynamicEnd = unchecked((uint)65535);
+    public const uint kBluetoothL2CAPPSMNone = unchecked((uint)0);
+    public const uint kBluetoothSDPUUID16Base = unchecked((uint)0);
+    public const uint kBluetoothSDPUUID16SDP = unchecked((uint)1);
+    public const uint kBluetoothSDPUUID16UDP = unchecked((uint)2);
+    public const uint kBluetoothSDPUUID16RFCOMM = unchecked((uint)3);
+    public const uint kBluetoothSDPUUID16TCP = unchecked((uint)4);
+    public const uint kBluetoothSDPUUID16TCSBIN = unchecked((uint)5);
+    public const uint kBluetoothSDPUUID16TCSAT = unchecked((uint)6);
+    public const uint kBluetoothSDPUUID16ATT = unchecked((uint)7);
+    public const uint kBluetoothSDPUUID16OBEX = unchecked((uint)8);
+    public const uint kBluetoothSDPUUID16IP = unchecked((uint)9);
+    public const uint kBluetoothSDPUUID16FTP = unchecked((uint)10);
+    public const uint kBluetoothSDPUUID16HTTP = unchecked((uint)12);
+    public const uint kBluetoothSDPUUID16WSP = unchecked((uint)14);
+    public const uint kBluetoothSDPUUID16BNEP = unchecked((uint)15);
+    public const uint kBluetoothSDPUUID16UPNP = unchecked((uint)16);
+    public const uint kBluetoothSDPUUID16HIDP = unchecked((uint)17);
+    public const uint kBluetoothSDPUUID16HardcopyControlChannel = unchecked((uint)18);
+    public const uint kBluetoothSDPUUID16HardcopyDataChannel = unchecked((uint)20);
+    public const uint kBluetoothSDPUUID16HardcopyNotification = unchecked((uint)22);
+    public const uint kBluetoothSDPUUID16AVCTP = unchecked((uint)23);
+    public const uint kBluetoothSDPUUID16AVDTP = unchecked((uint)25);
+    public const uint kBluetoothSDPUUID16CMPT = unchecked((uint)27);
+    public const uint kBluetoothSDPUUID16UDI_C_Plane = unchecked((uint)29);
+    public const uint kBluetoothSDPUUID16MCAPControlChannel = unchecked((uint)30);
+    public const uint kBluetoothSDPUUID16MCAPDataChannel = unchecked((uint)31);
+    public const uint kBluetoothSDPUUID16L2CAP = unchecked((uint)256);
+    public const uint kBluetoothConnectionHandleSerialDeviceReserved = unchecked((uint)4095);
+    public const uint kBluetoothConnectionHandleNone = unchecked((uint)65535);
+    public const uint kBluetoothEncryptionEnableOff = unchecked((uint)0);
+    public const uint kBluetoothEncryptionEnableOn = unchecked((uint)1);
+    public const uint kBluetoothEncryptionEnableBREDRE0 = unchecked((uint)1);
+    public const uint kBluetoothEncryptionEnableLEAESCCM = unchecked((uint)1);
+    public const uint kBluetoothEncryptionEnableBREDRAESCCM = unchecked((uint)2);
+    public const uint kBluetoothKeyFlagSemiPermanent = unchecked((uint)0);
+    public const uint kBluetoothKeyFlagTemporary = unchecked((uint)1);
+    public const uint kBluetoothKeyTypeCombination = unchecked((uint)0);
+    public const uint kBluetoothKeyTypeLocalUnit = unchecked((uint)1);
+    public const uint kBluetoothKeyTypeRemoteUnit = unchecked((uint)2);
+    public const uint kBluetoothKeyTypeDebugCombination = unchecked((uint)3);
+    public const uint kBluetoothKeyTypeUnauthenticatedCombination = unchecked((uint)4);
+    public const uint kBluetoothKeyTypeAuthenticatedCombination = unchecked((uint)5);
+    public const uint kBluetoothKeyTypeChangedCombination = unchecked((uint)6);
+    public const uint kBluetoothKeyTypeUnauthenticatedCombinationP256 = unchecked((uint)7);
+    public const uint kBluetoothKeyTypeAuthenticatedCombinationP256 = unchecked((uint)8);
+    public const uint kBluetoothPacketTypeReserved1 = unchecked((uint)1);
+    public const uint kBluetoothPacketType2DH1Omit = unchecked((uint)2);
+    public const uint kBluetoothPacketType3DH1Omit = unchecked((uint)4);
+    public const uint kBluetoothPacketTypeDM1 = unchecked((uint)8);
+    public const uint kBluetoothPacketTypeDH1 = unchecked((uint)16);
+    public const uint kBluetoothPacketTypeHV1 = unchecked((uint)32);
+    public const uint kBluetoothPacketTypeHV2 = unchecked((uint)64);
+    public const uint kBluetoothPacketTypeHV3 = unchecked((uint)128);
+    public const uint kBluetoothPacketTypeDV = unchecked((uint)256);
+    public const uint kBluetoothPacketType2DH3Omit = unchecked((uint)256);
+    public const uint kBluetoothPacketType3DH3Omit = unchecked((uint)512);
+    public const uint kBluetoothPacketTypeAUX = unchecked((uint)512);
+    public const uint kBluetoothPacketTypeDM3 = unchecked((uint)1024);
+    public const uint kBluetoothPacketTypeDH3 = unchecked((uint)2048);
+    public const uint kBluetoothPacketType2DH5Omit = unchecked((uint)4096);
+    public const uint kBluetoothPacketType3DM5Omit = unchecked((uint)8192);
+    public const uint kBluetoothPacketTypeDM5 = unchecked((uint)16384);
+    public const uint kBluetoothPacketTypeDH5 = unchecked((uint)32768);
+    public const uint kBluetoothPacketTypeEnd = unchecked((uint)32769);
+    public const uint kBluetoothSynchronousConnectionPacketTypeNone = unchecked((uint)0);
+    public const uint kBluetoothSynchronousConnectionPacketTypeHV1 = unchecked((uint)1);
+    public const uint kBluetoothSynchronousConnectionPacketTypeHV2 = unchecked((uint)2);
+    public const uint kBluetoothSynchronousConnectionPacketTypeHV3 = unchecked((uint)4);
+    public const uint kBluetoothSynchronousConnectionPacketTypeEV3 = unchecked((uint)8);
+    public const uint kBluetoothSynchronousConnectionPacketTypeEV4 = unchecked((uint)16);
+    public const uint kBluetoothSynchronousConnectionPacketTypeEV5 = unchecked((uint)32);
+    public const uint kBluetoothSynchronousConnectionPacketType2EV3Omit = unchecked((uint)64);
+    public const uint kBluetoothSynchronousConnectionPacketType3EV3Omit = unchecked((uint)128);
+    public const uint kBluetoothSynchronousConnectionPacketType2EV5Omit = unchecked((uint)256);
+    public const uint kBluetoothSynchronousConnectionPacketType3EV5Omit = unchecked((uint)512);
+    public const uint kBluetoothSynchronousConnectionPacketTypeFutureUse = unchecked((uint)64512);
+    public const uint kBluetoothSynchronousConnectionPacketTypeAll = unchecked((uint)65535);
+    public const uint kBluetoothSynchronousConnectionPacketTypeEnd = unchecked((uint)65536);
+    public const uint kBluetoothGeneralInquiryAccessCodeIndex = unchecked((uint)0);
+    public const uint kBluetoothGeneralInquiryAccessCodeLAPValue = unchecked((uint)10390323);
+    public const uint kBluetoothLimitedInquiryAccessCodeIndex = unchecked((uint)1);
+    public const uint kBluetoothLimitedInquiryAccessCodeLAPValue = unchecked((uint)10390272);
+    public const uint kBluetoothLimitedInquiryAccessCodeEnd = unchecked((uint)10390273);
+    public const uint kBluetoothPageScanRepetitionModeR0 = unchecked((uint)0);
+    public const uint kBluetoothPageScanRepetitionModeR1 = unchecked((uint)1);
+    public const uint kBluetoothPageScanRepetitionModeR2 = unchecked((uint)2);
+    public const uint kBluetoothPageScanPeriodModeP0 = unchecked((uint)0);
+    public const uint kBluetoothPageScanPeriodModeP1 = unchecked((uint)1);
+    public const uint kBluetoothPageScanPeriodModeP2 = unchecked((uint)2);
+    public const uint kBluetoothPageScanModeMandatory = unchecked((uint)0);
+    public const uint kBluetoothPageScanModeOptional1 = unchecked((uint)1);
+    public const uint kBluetoothPageScanModeOptional2 = unchecked((uint)2);
+    public const uint kBluetoothPageScanModeOptional3 = unchecked((uint)3);
+    public const uint kBluetoothHCIErroneousDataReportingDisabled = unchecked((uint)0);
+    public const uint kBluetoothHCIErroneousDataReportingEnabled = unchecked((uint)1);
+    public const uint kBluetoothHCIErroneousDataReportingReservedStart = unchecked((uint)2);
+    public const uint kBluetoothHCIErroneousDataReportingReservedEnd = unchecked((uint)255);
+    public const uint kBluetoothDeviceNameMaxLength = unchecked((uint)248);
+    public const uint kBluetoothDontAllowRoleSwitch = unchecked((uint)0);
+    public const uint kBluetoothAllowRoleSwitch = unchecked((uint)1);
+    public const uint kBluetoothRoleBecomeCentral = unchecked((uint)0);
+    public const uint kBluetoothRoleRemainPeripheral = unchecked((uint)1);
+    public const uint kBluetoothRoleBecomeMaster = unchecked((uint)0);
+    public const uint kBluetoothRoleRemainSlave = unchecked((uint)1);
+    public const uint kBluetoothL2CAPMaxPacketSize = unchecked((uint)65535);
+    public const uint kBluetoothACLLogicalChannelReserved = unchecked((uint)0);
+    public const uint kBluetoothACLLogicalChannelL2CAPContinue = unchecked((uint)1);
+    public const uint kBluetoothACLLogicalChannelL2CAPStart = unchecked((uint)2);
+    public const uint kBluetoothACLLogicalChannelLMP = unchecked((uint)3);
+    public const uint kBluetoothL2CAPChannelNull = unchecked((uint)0);
+    public const uint kBluetoothL2CAPChannelSignalling = unchecked((uint)1);
+    public const uint kBluetoothL2CAPChannelConnectionLessData = unchecked((uint)2);
+    public const uint kBluetoothL2CAPChannelAMPManagerProtocol = unchecked((uint)3);
+    public const uint kBluetoothL2CAPChannelAttributeProtocol = unchecked((uint)4);
+    public const uint kBluetoothL2CAPChannelLESignalling = unchecked((uint)5);
+    public const uint kBluetoothL2CAPChannelSecurityManager = unchecked((uint)6);
+    public const uint kBluetoothL2CAPChannelBREDRSecurityManager = unchecked((uint)7);
+    public const uint kBluetoothL2CAPChannelReservedStart = unchecked((uint)8);
+    public const uint kBluetoothL2CAPChannelLEAP = unchecked((uint)42);
+    public const uint kBluetoothL2CAPChannelLEAS = unchecked((uint)43);
+    public const uint kBluetoothL2CAPChannelMagicPairing = unchecked((uint)48);
+    public const uint kBluetoothL2CAPChannelMagnet = unchecked((uint)58);
+    public const uint kBluetoothL2CAPChannelReservedEnd = unchecked((uint)62);
+    public const uint kBluetoothL2CAPChannelAMPTestManager = unchecked((uint)63);
+    public const uint kBluetoothL2CAPChannelDynamicStart = unchecked((uint)64);
+    public const uint kBluetoothL2CAPChannelDynamicEnd = unchecked((uint)65535);
+    public const uint kBluetoothL2CAPChannelEnd = unchecked((uint)65535);
+    public const uint kBluetoothL2CAPFlushTimeoutUseExisting = unchecked((uint)0);
+    public const uint kBluetoothL2CAPFlushTimeoutImmediate = unchecked((uint)1);
+    public const uint kBluetoothL2CAPFlushTimeoutForever = unchecked((uint)65535);
+    public const uint kBluetoothL2CAPFlushTimeoutEnd = unchecked((uint)65536);
+    public const uint kBluetoothL2CAPInfoTypeMaxConnectionlessMTUSize = unchecked((uint)1);
+    public const uint kBluetoothL2CAPPacketHeaderSize = unchecked((uint)4);
+    public const uint kBluetoothL2CAPConfigurationOptionMTULength = unchecked((uint)2);
+    public const uint kBluetoothL2CAPConfigurationOptionFlushTimeoutLength = unchecked((uint)2);
+    public const uint kBluetoothL2CAPConfigurationOptionQoSLength = unchecked((uint)22);
+    public const uint kBluetoothL2CAPConfigurationOptionRetransmissionAndFlowControlLength = unchecked((uint)9);
+    public const uint kBluetoothLETXTimeMin = unchecked((uint)328);
+    public const uint kBluetoothLETXTimeDefault = unchecked((uint)328);
+    public const uint kBluetoothLETXTimeMax = unchecked((uint)2120);
+    public const uint kBluetoothLETXOctetsMin = unchecked((uint)27);
+    public const uint kBluetoothLETXOctetsDefault = unchecked((uint)27);
+    public const uint kBluetoothLETXOctetsMax = unchecked((uint)251);
+    public const uint kBluetoothL2CAPMTULowEnergyDefault = unchecked((uint)27);
+    public const uint kBluetoothL2CAPMTULowEnergyMax = unchecked((uint)251);
+    public const uint kBluetoothL2CAPMTUMinimum = unchecked((uint)48);
+    public const uint kBluetoothL2CAPMTUDefault = unchecked((uint)1017);
+    public const uint kBluetoothL2CAPMTUMaximum = unchecked((uint)65535);
+    public const uint kBluetoothL2CAPMTUStart = unchecked((uint)32767);
+    public const uint kBluetoothL2CAPMTUSIG = unchecked((uint)48);
+    public const uint kBluetoothL2CAPFlushTimeoutDefault = unchecked((uint)65535);
+    public const uint kBluetoothL2CAPQoSFlagsDefault = unchecked((uint)0);
+    public const uint kBluetoothL2CAPQoSTypeDefault = unchecked((uint)1);
+    public const uint kBluetoothL2CAPQoSTokenRateDefault = unchecked((uint)0);
+    public const uint kBluetoothL2CAPQoSTokenBucketSizeDefault = unchecked((uint)0);
+    public const uint kBluetoothL2CAPQoSPeakBandwidthDefault = unchecked((uint)0);
+    public const uint kBluetoothL2CAPQoSLatencyDefault = unchecked((uint)-1);
+    public const uint kBluetoothL2CAPQoSDelayVariationDefault = unchecked((uint)-1);
+    public const uint kBluetoothLEMaxTXTimeMin = unchecked((uint)328);
+    public const uint kBluetoothLEMaxTXTimeDefault = unchecked((uint)27);
+    public const uint kBluetoothLEMaxTXTimeMax = unchecked((uint)2120);
+    public const uint kBluetoothLEMaxTXOctetsMin = unchecked((uint)27);
+    public const uint kBluetoothLEMaxTXOctetsDefault = unchecked((uint)128);
+    public const uint kBluetoothLEMaxTXOctetsMax = unchecked((uint)251);
+    public const uint kBluetoothLESecurityManagerNoBonding = unchecked((uint)0);
+    public const uint kBluetoothLESecurityManagerBonding = unchecked((uint)1);
+    public const uint kBluetoothLESecurityManagerReservedStart = unchecked((uint)2);
+    public const uint kBluetoothLESecurityManagerReservedEnd = unchecked((uint)3);
+    public const uint kBluetoothHCIOpCodeNoOp = unchecked((uint)0);
+    public const uint kBluetoothHCICommandGroupNoOp = unchecked((uint)0);
+    public const uint kBluetoothHCICommandNoOp = unchecked((uint)0);
+    public const uint kBluetoothHCICommandGroupLinkControl = unchecked((uint)1);
+    public const uint kBluetoothHCICommandInquiry = unchecked((uint)1);
+    public const uint kBluetoothHCICommandInquiryCancel = unchecked((uint)2);
+    public const uint kBluetoothHCICommandPeriodicInquiryMode = unchecked((uint)3);
+    public const uint kBluetoothHCICommandExitPeriodicInquiryMode = unchecked((uint)4);
+    public const uint kBluetoothHCICommandCreateConnection = unchecked((uint)5);
+    public const uint kBluetoothHCICommandDisconnect = unchecked((uint)6);
+    public const uint kBluetoothHCICommandAddSCOConnection = unchecked((uint)7);
+    public const uint kBluetoothHCICommandCreateConnectionCancel = unchecked((uint)8);
+    public const uint kBluetoothHCICommandAcceptConnectionRequest = unchecked((uint)9);
+    public const uint kBluetoothHCICommandRejectConnectionRequest = unchecked((uint)10);
+    public const uint kBluetoothHCICommandLinkKeyRequestReply = unchecked((uint)11);
+    public const uint kBluetoothHCICommandLinkKeyRequestNegativeReply = unchecked((uint)12);
+    public const uint kBluetoothHCICommandPINCodeRequestReply = unchecked((uint)13);
+    public const uint kBluetoothHCICommandPINCodeRequestNegativeReply = unchecked((uint)14);
+    public const uint kBluetoothHCICommandChangeConnectionPacketType = unchecked((uint)15);
+    public const uint kBluetoothHCICommandAuthenticationRequested = unchecked((uint)17);
+    public const uint kBluetoothHCICommandSetConnectionEncryption = unchecked((uint)19);
+    public const uint kBluetoothHCICommandChangeConnectionLinkKey = unchecked((uint)21);
+    public const uint kBluetoothHCICommandMasterLinkKey = unchecked((uint)23);
+    public const uint kBluetoothHCICommandRemoteNameRequest = unchecked((uint)25);
+    public const uint kBluetoothHCICommandReadRemoteSupportedFeatures = unchecked((uint)27);
+    public const uint kBluetoothHCICommandReadRemoteExtendedFeatures = unchecked((uint)28);
+    public const uint kBluetoothHCICommandReadRemoteVersionInformation = unchecked((uint)29);
+    public const uint kBluetoothHCICommandReadClockOffset = unchecked((uint)31);
+    public const uint kBluetoothHCICommandRemoteNameRequestCancel = unchecked((uint)26);
+    public const uint kBluetoothHCICommandReadLMPHandle = unchecked((uint)32);
+    public const uint kBluetoothHCICommandSetupSynchronousConnection = unchecked((uint)40);
+    public const uint kBluetoothHCICommandAcceptSynchronousConnectionRequest = unchecked((uint)41);
+    public const uint kBluetoothHCICommandRejectSynchronousConnectionRequest = unchecked((uint)42);
+    public const uint kBluetoothHCICommandIOCapabilityRequestReply = unchecked((uint)43);
+    public const uint kBluetoothHCICommandUserConfirmationRequestReply = unchecked((uint)44);
+    public const uint kBluetoothHCICommandUserConfirmationRequestNegativeReply = unchecked((uint)45);
+    public const uint kBluetoothHCICommandUserPasskeyRequestReply = unchecked((uint)46);
+    public const uint kBluetoothHCICommandUserPasskeyRequestNegativeReply = unchecked((uint)47);
+    public const uint kBluetoothHCICommandRemoteOOBDataRequestReply = unchecked((uint)48);
+    public const uint kBluetoothHCICommandRemoteOOBDataRequestNegativeReply = unchecked((uint)51);
+    public const uint kBluetoothHCICommandIOCapabilityRequestNegativeReply = unchecked((uint)52);
+    public const uint kBluetoothHCICommandEnhancedSetupSynchronousConnection = unchecked((uint)61);
+    public const uint kBluetoothHCICommandEnhancedAcceptSynchronousConnectionRequest = unchecked((uint)62);
+    public const uint kBluetoothHCICommandTruncatedPage = unchecked((uint)63);
+    public const uint kBluetoothHCICommandTruncatedPageCancel = unchecked((uint)64);
+    public const uint kBluetoothHCICommandSetConnectionlessPeripheralBroadcast = unchecked((uint)65);
+    public const uint kBluetoothHCICommandSetConnectionlessPeripheralBroadcastReceive = unchecked((uint)66);
+    public const uint kBluetoothHCICommandStartSynchronizationTrain = unchecked((uint)67);
+    public const uint kBluetoothHCICommandReceiveSynchronizationTrain = unchecked((uint)68);
+    public const uint kBluetoothHCICommandRemoteOOBExtendedDataRequestReply = unchecked((uint)69);
+    public const uint kBluetoothHCICommandSetConnectionlessSlaveBroadcast = unchecked((uint)65);
+    public const uint kBluetoothHCICommandSetConnectionlessSlaveBroadcastReceive = unchecked((uint)66);
+    public const uint kBluetoothHCICommandGroupLinkPolicy = unchecked((uint)2);
+    public const uint kBluetoothHCICommandHoldMode = unchecked((uint)1);
+    public const uint kBluetoothHCICommandSniffMode = unchecked((uint)3);
+    public const uint kBluetoothHCICommandExitSniffMode = unchecked((uint)4);
+    public const uint kBluetoothHCICommandParkMode = unchecked((uint)5);
+    public const uint kBluetoothHCICommandExitParkMode = unchecked((uint)6);
+    public const uint kBluetoothHCICommandQoSSetup = unchecked((uint)7);
+    public const uint kBluetoothHCICommandRoleDiscovery = unchecked((uint)9);
+    public const uint kBluetoothHCICommandSwitchRole = unchecked((uint)11);
+    public const uint kBluetoothHCICommandReadLinkPolicySettings = unchecked((uint)12);
+    public const uint kBluetoothHCICommandWriteLinkPolicySettings = unchecked((uint)13);
+    public const uint kBluetoothHCICommandReadDefaultLinkPolicySettings = unchecked((uint)14);
+    public const uint kBluetoothHCICommandWriteDefaultLinkPolicySettings = unchecked((uint)15);
+    public const uint kBluetoothHCICommandFlowSpecification = unchecked((uint)16);
+    public const uint kBluetoothHCICommandSniffSubrating = unchecked((uint)17);
+    public const uint kBluetoothHCICommandAcceptSniffRequest = unchecked((uint)49);
+    public const uint kBluetoothHCICommandRejectSniffRequest = unchecked((uint)50);
+    public const uint kBluetoothHCICommandGroupHostController = unchecked((uint)3);
+    public const uint kBluetoothHCICommandSetEventMask = unchecked((uint)1);
+    public const uint kBluetoothHCICommandReset = unchecked((uint)3);
+    public const uint kBluetoothHCICommandSetEventFilter = unchecked((uint)5);
+    public const uint kBluetoothHCICommandFlush = unchecked((uint)8);
+    public const uint kBluetoothHCICommandReadPINType = unchecked((uint)9);
+    public const uint kBluetoothHCICommandWritePINType = unchecked((uint)10);
+    public const uint kBluetoothHCICommandCreateNewUnitKey = unchecked((uint)11);
+    public const uint kBluetoothHCICommandReadStoredLinkKey = unchecked((uint)13);
+    public const uint kBluetoothHCICommandWriteStoredLinkKey = unchecked((uint)17);
+    public const uint kBluetoothHCICommandDeleteStoredLinkKey = unchecked((uint)18);
+    public const uint kBluetoothHCICommandChangeLocalName = unchecked((uint)19);
+    public const uint kBluetoothHCICommandReadLocalName = unchecked((uint)20);
+    public const uint kBluetoothHCICommandReadConnectionAcceptTimeout = unchecked((uint)21);
+    public const uint kBluetoothHCICommandWriteConnectionAcceptTimeout = unchecked((uint)22);
+    public const uint kBluetoothHCICommandReadPageTimeout = unchecked((uint)23);
+    public const uint kBluetoothHCICommandWritePageTimeout = unchecked((uint)24);
+    public const uint kBluetoothHCICommandReadScanEnable = unchecked((uint)25);
+    public const uint kBluetoothHCICommandWriteScanEnable = unchecked((uint)26);
+    public const uint kBluetoothHCICommandReadPageScanActivity = unchecked((uint)27);
+    public const uint kBluetoothHCICommandWritePageScanActivity = unchecked((uint)28);
+    public const uint kBluetoothHCICommandReadInquiryScanActivity = unchecked((uint)29);
+    public const uint kBluetoothHCICommandWriteInquiryScanActivity = unchecked((uint)30);
+    public const uint kBluetoothHCICommandReadAuthenticationEnable = unchecked((uint)31);
+    public const uint kBluetoothHCICommandWriteAuthenticationEnable = unchecked((uint)32);
+    public const uint kBluetoothHCICommandReadEncryptionMode = unchecked((uint)33);
+    public const uint kBluetoothHCICommandWriteEncryptionMode = unchecked((uint)34);
+    public const uint kBluetoothHCICommandReadClassOfDevice = unchecked((uint)35);
+    public const uint kBluetoothHCICommandWriteClassOfDevice = unchecked((uint)36);
+    public const uint kBluetoothHCICommandReadVoiceSetting = unchecked((uint)37);
+    public const uint kBluetoothHCICommandWriteVoiceSetting = unchecked((uint)38);
+    public const uint kBluetoothHCICommandReadAutomaticFlushTimeout = unchecked((uint)39);
+    public const uint kBluetoothHCICommandWriteAutomaticFlushTimeout = unchecked((uint)40);
+    public const uint kBluetoothHCICommandReadNumberOfBroadcastRetransmissions = unchecked((uint)41);
+    public const uint kBluetoothHCICommandWriteNumberOfBroadcastRetransmissions = unchecked((uint)42);
+    public const uint kBluetoothHCICommandReadHoldModeActivity = unchecked((uint)43);
+    public const uint kBluetoothHCICommandWriteHoldModeActivity = unchecked((uint)44);
+    public const uint kBluetoothHCICommandReadTransmitPowerLevel = unchecked((uint)45);
+    public const uint kBluetoothHCICommandReadSCOFlowControlEnable = unchecked((uint)46);
+    public const uint kBluetoothHCICommandWriteSCOFlowControlEnable = unchecked((uint)47);
+    public const uint kBluetoothHCICommandSetHostControllerToHostFlowControl = unchecked((uint)49);
+    public const uint kBluetoothHCICommandHostBufferSize = unchecked((uint)51);
+    public const uint kBluetoothHCICommandHostNumberOfCompletedPackets = unchecked((uint)53);
+    public const uint kBluetoothHCICommandReadLinkSupervisionTimeout = unchecked((uint)54);
+    public const uint kBluetoothHCICommandWriteLinkSupervisionTimeout = unchecked((uint)55);
+    public const uint kBluetoothHCICommandReadNumberOfSupportedIAC = unchecked((uint)56);
+    public const uint kBluetoothHCICommandReadCurrentIACLAP = unchecked((uint)57);
+    public const uint kBluetoothHCICommandWriteCurrentIACLAP = unchecked((uint)58);
+    public const uint kBluetoothHCICommandReadPageScanPeriodMode = unchecked((uint)59);
+    public const uint kBluetoothHCICommandWritePageScanPeriodMode = unchecked((uint)60);
+    public const uint kBluetoothHCICommandReadPageScanMode = unchecked((uint)61);
+    public const uint kBluetoothHCICommandWritePageScanMode = unchecked((uint)62);
+    public const uint kBluetoothHCICommandSetAFHClassification = unchecked((uint)63);
+    public const uint kBluetoothHCICommandReadInquiryScanType = unchecked((uint)66);
+    public const uint kBluetoothHCICommandWriteInquiryScanType = unchecked((uint)67);
+    public const uint kBluetoothHCICommandReadInquiryMode = unchecked((uint)68);
+    public const uint kBluetoothHCICommandWriteInquiryMode = unchecked((uint)69);
+    public const uint kBluetoothHCICommandReadPageScanType = unchecked((uint)70);
+    public const uint kBluetoothHCICommandWritePageScanType = unchecked((uint)71);
+    public const uint kBluetoothHCICommandReadAFHChannelAssessmentMode = unchecked((uint)72);
+    public const uint kBluetoothHCICommandWriteAFHChannelAssessmentMode = unchecked((uint)73);
+    public const uint kBluetoothHCICommandReadExtendedInquiryResponse = unchecked((uint)81);
+    public const uint kBluetoothHCICommandWriteExtendedInquiryResponse = unchecked((uint)82);
+    public const uint kBluetoothHCICommandRefreshEncryptionKey = unchecked((uint)83);
+    public const uint kBluetoothHCICommandReadSimplePairingMode = unchecked((uint)85);
+    public const uint kBluetoothHCICommandWriteSimplePairingMode = unchecked((uint)86);
+    public const uint kBluetoothHCICommandReadLocalOOBData = unchecked((uint)87);
+    public const uint kBluetoothHCICommandReadInquiryResponseTransmitPower = unchecked((uint)88);
+    public const uint kBluetoothHCICommandWriteInquiryResponseTransmitPower = unchecked((uint)89);
+    public const uint kBluetoothHCICommandSendKeypressNotification = unchecked((uint)96);
+    public const uint kBluetoothHCICommandReadDefaultErroneousDataReporting = unchecked((uint)90);
+    public const uint kBluetoothHCICommandWriteDefaultErroneousDataReporting = unchecked((uint)91);
+    public const uint kBluetoothHCICommandEnhancedFlush = unchecked((uint)95);
+    public const uint kBluetoothHCICommandReadLogicalLinkAcceptTimeout = unchecked((uint)97);
+    public const uint kBluetoothHCICommandWriteLogicalLinkAcceptTimeout = unchecked((uint)98);
+    public const uint kBluetoothHCICommandSetEventMaskPageTwo = unchecked((uint)99);
+    public const uint kBluetoothHCICommandReadLocationData = unchecked((uint)100);
+    public const uint kBluetoothHCICommandWriteLocationData = unchecked((uint)101);
+    public const uint kBluetoothHCICommandReadFlowControlMode = unchecked((uint)102);
+    public const uint kBluetoothHCICommandWriteFlowControlMode = unchecked((uint)103);
+    public const uint kBluetoothHCICommandReadEnhancedTransmitPowerLevel = unchecked((uint)104);
+    public const uint kBluetoothHCICommandReadBestEffortFlushTimeout = unchecked((uint)105);
+    public const uint kBluetoothHCICommandWriteBestEffortFlushTimeout = unchecked((uint)106);
+    public const uint kBluetoothHCICommandShortRangeMode = unchecked((uint)107);
+    public const uint kBluetoothHCICommandReadLEHostSupported = unchecked((uint)108);
+    public const uint kBluetoothHCICommandWriteLEHostSupported = unchecked((uint)109);
+    public const uint kBluetoothHCICommandSetMWSChannelParameters = unchecked((uint)110);
+    public const uint kBluetoothHCICommandSetExternalFrameConfiguration = unchecked((uint)111);
+    public const uint kBluetoothHCICommandSetMWSSignaling = unchecked((uint)112);
+    public const uint kBluetoothHCICommandSetMWSTransportLayer = unchecked((uint)113);
+    public const uint kBluetoothHCICommandSetMWSScanFrequencyTable = unchecked((uint)114);
+    public const uint kBluetoothHCICommandSetMWSPATTERNConfiguration = unchecked((uint)115);
+    public const uint kBluetoothHCICommandSetReservedLTADDR = unchecked((uint)116);
+    public const uint kBluetoothHCICommandDeleteReservedLTADDR = unchecked((uint)117);
+    public const uint kBluetoothHCICommandSetConnectionlessPeripheralBroadcastData = unchecked((uint)118);
+    public const uint kBluetoothHCICommandReadSynchronizationTrainParameters = unchecked((uint)119);
+    public const uint kBluetoothHCICommandWriteSynchronizationTrainParameters = unchecked((uint)120);
+    public const uint kBluetoothHCICommandReadSecureConnectionsHostSupport = unchecked((uint)121);
+    public const uint kBluetoothHCICommandWriteSecureConnectionsHostSupport = unchecked((uint)122);
+    public const uint kBluetoothHCICommandReadAuthenticatedPayloadTimeout = unchecked((uint)123);
+    public const uint kBluetoothHCICommandWriteAuthenticatedPayloadTimeout = unchecked((uint)124);
+    public const uint kBluetoothHCICommandReadLocalOOBExtendedData = unchecked((uint)125);
+    public const uint kBluetoothHCICommandReadExtendedPageTimeout = unchecked((uint)126);
+    public const uint kBluetoothHCICommandWriteExtendedPageTimeout = unchecked((uint)127);
+    public const uint kBluetoothHCICommandReadExtendedInquiryLength = unchecked((uint)128);
+    public const uint kBluetoothHCICommandWriteExtendedInquiryLength = unchecked((uint)129);
+    public const uint kBluetoothHCICommandSetConnectionlessSlaveBroadcastData = unchecked((uint)118);
+    public const uint kBluetoothHCICommandGroupInformational = unchecked((uint)4);
+    public const uint kBluetoothHCICommandReadLocalVersionInformation = unchecked((uint)1);
+    public const uint kBluetoothHCICommandReadLocalSupportedCommands = unchecked((uint)2);
+    public const uint kBluetoothHCICommandReadLocalSupportedFeatures = unchecked((uint)3);
+    public const uint kBluetoothHCICommandReadLocalExtendedFeatures = unchecked((uint)4);
+    public const uint kBluetoothHCICommandReadBufferSize = unchecked((uint)5);
+    public const uint kBluetoothHCICommandReadCountryCode = unchecked((uint)7);
+    public const uint kBluetoothHCICommandReadDeviceAddress = unchecked((uint)9);
+    public const uint kBluetoothHCICommandReadDataBlockSize = unchecked((uint)10);
+    public const uint kBluetoothHCICommandReadLocalSupportedCodecs = unchecked((uint)11);
+    public const uint kBluetoothHCICommandGroupStatus = unchecked((uint)5);
+    public const uint kBluetoothHCICommandReadFailedContactCounter = unchecked((uint)1);
+    public const uint kBluetoothHCICommandResetFailedContactCounter = unchecked((uint)2);
+    public const uint kBluetoothHCICommandGetLinkQuality = unchecked((uint)3);
+    public const uint kBluetoothHCICommandReadRSSI = unchecked((uint)5);
+    public const uint kBluetoothHCICommandReadAFHMappings = unchecked((uint)6);
+    public const uint kBluetoothHCICommandReadClock = unchecked((uint)7);
+    public const uint kBluetoothHCICommandReadEncryptionKeySize = unchecked((uint)8);
+    public const uint kBluetoothHCICommandReadLocalAMPInfo = unchecked((uint)9);
+    public const uint kBluetoothHCICommandReadLocalAMPASSOC = unchecked((uint)10);
+    public const uint kBluetoothHCICommandWriteRemoteAMPASSOC = unchecked((uint)11);
+    public const uint kBluetoothHCICommandGetMWSTransportLayerConfiguration = unchecked((uint)12);
+    public const uint kBluetoothHCICommandSetTriggeredClockCapture = unchecked((uint)13);
+    public const uint kBluetoothHCICommandGroupTesting = unchecked((uint)6);
+    public const uint kBluetoothHCICommandReadLoopbackMode = unchecked((uint)1);
+    public const uint kBluetoothHCICommandWriteLoopbackMode = unchecked((uint)2);
+    public const uint kBluetoothHCICommandEnableDeviceUnderTestMode = unchecked((uint)3);
+    public const uint kBluetoothHCICommandWriteSimplePairingDebugMode = unchecked((uint)4);
+    public const uint kBluetoothHCICommandEnableAMPReceiverReports = unchecked((uint)7);
+    public const uint kBluetoothHCICommandAMPTestEnd = unchecked((uint)8);
+    public const uint kBluetoothHCICommandAMPTest = unchecked((uint)9);
+    public const uint kBluetoothHCICommandGroupLowEnergy = unchecked((uint)8);
+    public const uint kBluetoothHCICommandLESetEventMask = unchecked((uint)1);
+    public const uint kBluetoothHCICommandLEReadBufferSize = unchecked((uint)2);
+    public const uint kBluetoothHCICommandLEReadLocalSupportedFeatures = unchecked((uint)3);
+    public const uint kBluetoothHCICommandLESetRandomAddress = unchecked((uint)5);
+    public const uint kBluetoothHCICommandLESetAdvertisingParameters = unchecked((uint)6);
+    public const uint kBluetoothHCICommandLEReadAdvertisingChannelTxPower = unchecked((uint)7);
+    public const uint kBluetoothHCICommandLESetAdvertisingData = unchecked((uint)8);
+    public const uint kBluetoothHCICommandLESetScanResponseData = unchecked((uint)9);
+    public const uint kBluetoothHCICommandLESetAdvertiseEnable = unchecked((uint)10);
+    public const uint kBluetoothHCICommandLESetScanParameters = unchecked((uint)11);
+    public const uint kBluetoothHCICommandLESetScanEnable = unchecked((uint)12);
+    public const uint kBluetoothHCICommandLECreateConnection = unchecked((uint)13);
+    public const uint kBluetoothHCICommandLECreateConnectionCancel = unchecked((uint)14);
+    public const uint kBluetoothHCICommandLEReadWhiteListSize = unchecked((uint)15);
+    public const uint kBluetoothHCICommandLEClearWhiteList = unchecked((uint)16);
+    public const uint kBluetoothHCICommandLEAddDeviceToWhiteList = unchecked((uint)17);
+    public const uint kBluetoothHCICommandLERemoveDeviceFromWhiteList = unchecked((uint)18);
+    public const uint kBluetoothHCICommandLEConnectionUpdate = unchecked((uint)19);
+    public const uint kBluetoothHCICommandLESetHostChannelClassification = unchecked((uint)20);
+    public const uint kBluetoothHCICommandLEReadChannelMap = unchecked((uint)21);
+    public const uint kBluetoothHCICommandLEReadRemoteUsedFeatures = unchecked((uint)22);
+    public const uint kBluetoothHCICommandLEEncrypt = unchecked((uint)23);
+    public const uint kBluetoothHCICommandLERand = unchecked((uint)24);
+    public const uint kBluetoothHCICommandLEStartEncryption = unchecked((uint)25);
+    public const uint kBluetoothHCICommandLELongTermKeyRequestReply = unchecked((uint)26);
+    public const uint kBluetoothHCICommandLELongTermKeyRequestNegativeReply = unchecked((uint)27);
+    public const uint kBluetoothHCICommandLEReadSupportedStates = unchecked((uint)28);
+    public const uint kBluetoothHCICommandLEReceiverTest = unchecked((uint)29);
+    public const uint kBluetoothHCICommandLETransmitterTest = unchecked((uint)30);
+    public const uint kBluetoothHCICommandLETestEnd = unchecked((uint)31);
+    public const uint kBluetoothHCICommandLERemoteConnectionParameterRequestReply = unchecked((uint)32);
+    public const uint kBluetoothHCICommandLERemoteConnectionParameterRequestNegativeReply = unchecked((uint)33);
+    public const uint kBluetoothHCICommandLESetDataLength = unchecked((uint)34);
+    public const uint kBluetoothHCICommandLEReadSuggestedDefaultDataLength = unchecked((uint)35);
+    public const uint kBluetoothHCICommandLEWriteSuggestedDefaultDataLength = unchecked((uint)36);
+    public const uint kBluetoothHCICommandLEReadLocalP256PublicKey = unchecked((uint)37);
+    public const uint kBluetoothHCICommandLEGenerateDHKey = unchecked((uint)38);
+    public const uint kBluetoothHCICommandLEAddDeviceToResolvingList = unchecked((uint)39);
+    public const uint kBluetoothHCICommandLERemoveDeviceFromResolvingList = unchecked((uint)40);
+    public const uint kBluetoothHCICommandLEClearResolvingList = unchecked((uint)41);
+    public const uint kBluetoothHCICommandLEReadResolvingListSize = unchecked((uint)42);
+    public const uint kBluetoothHCICommandLEReadPeerResolvableAddress = unchecked((uint)43);
+    public const uint kBluetoothHCICommandLEReadLocalResolvableAddress = unchecked((uint)44);
+    public const uint kBluetoothHCICommandLESetAddressResolutionEnable = unchecked((uint)45);
+    public const uint kBluetoothHCICommandLESetResolvablePrivateAddressTimeout = unchecked((uint)46);
+    public const uint kBluetoothHCICommandLEReadMaximumDataLength = unchecked((uint)47);
+    public const uint kBluetoothHCICommandLEReadPhy = unchecked((uint)48);
+    public const uint kBluetoothHCICommandLESetDefaultPhy = unchecked((uint)49);
+    public const uint kBluetoothHCICommandLESetPhy = unchecked((uint)50);
+    public const uint kBluetoothHCICommandLEEnhancedReceiverTest = unchecked((uint)51);
+    public const uint kBluetoothHCICommandLEEnhancedTransmitterTest = unchecked((uint)52);
+    public const uint kBluetoothHCICommandLESetAdvertisingSetRandomAddress = unchecked((uint)53);
+    public const uint kBluetoothHCICommandLESetExtendedAdvertisingParameters = unchecked((uint)54);
+    public const uint kBluetoothHCICommandLESetExtendedAdvertisingData = unchecked((uint)55);
+    public const uint kBluetoothHCICommandLESetExtendedScanResponseData = unchecked((uint)56);
+    public const uint kBluetoothHCICommandLESetExtendedAdvertisingEnableCommand = unchecked((uint)57);
+    public const uint kBluetoothHCICommandLEReadMaximumAdvertisingDataLength = unchecked((uint)58);
+    public const uint kBluetoothHCICommandLEReadNumberofSupportedAdvertisingSets = unchecked((uint)59);
+    public const uint kBluetoothHCICommandLERemoveAdvertisingSet = unchecked((uint)60);
+    public const uint kBluetoothHCICommandLEClearAdvertisingSets = unchecked((uint)61);
+    public const uint kBluetoothHCICommandLESetPeriodicAdvertisingParameters = unchecked((uint)62);
+    public const uint kBluetoothHCICommandLESetPeriodicAdvertisingData = unchecked((uint)63);
+    public const uint kBluetoothHCICommandLESetPeriodicAdvertisingEnable = unchecked((uint)64);
+    public const uint kBluetoothHCICommandLESetExtendedScanParameters = unchecked((uint)65);
+    public const uint kBluetoothHCICommandLESetExtendedScanEnable = unchecked((uint)66);
+    public const uint kBluetoothHCICommandLEExtendedCreateConnection = unchecked((uint)67);
+    public const uint kBluetoothHCICommandLEPeriodicAdvertisingCreateSync = unchecked((uint)68);
+    public const uint kBluetoothHCICommandLEPeriodicAdvertisingCreateSyncCancel = unchecked((uint)69);
+    public const uint kBluetoothHCICommandLEPeriodicAdvertisingTerminateSync = unchecked((uint)70);
+    public const uint kBluetoothHCICommandLEAddDeviceToPeriodicAdvertiserList = unchecked((uint)71);
+    public const uint kBluetoothHCICommandLERemoveDeviceFromPeriodicAdvertiserList = unchecked((uint)72);
+    public const uint kBluetoothHCICommandLEClearPeriodicAdvertiserList = unchecked((uint)73);
+    public const uint kBluetoothHCICommandLEReadPeriodicAdvertiserListSize = unchecked((uint)74);
+    public const uint kBluetoothHCICommandLEReadTransmitPower = unchecked((uint)75);
+    public const uint kBluetoothHCICommandLEReadRFPathCompensation = unchecked((uint)76);
+    public const uint kBluetoothHCICommandLEWriteRFPathCompensation = unchecked((uint)77);
+    public const uint kBluetoothHCICommandLESetPrivacyMode = unchecked((uint)78);
+    public const uint kBluetoothHCICommandGroupLogoTesting = unchecked((uint)62);
+    public const uint kBluetoothHCICommandGroupVendorSpecific = unchecked((uint)63);
+    public const uint kBluetoothHCICommandGroupMax = unchecked((uint)64);
+    public const uint kBluetoothHCICommandMax = unchecked((uint)1023);
+    public const uint kBluetoothHCILoopbackModeOff = unchecked((uint)0);
+    public const uint kBluetoothHCILoopbackModeLocal = unchecked((uint)1);
+    public const uint kBluetoothHCILoopbackModeRemote = unchecked((uint)2);
+    public const uint kMaximumNumberOfInquiryAccessCodes = unchecked((uint)64);
+    public const uint kBluetoothHCICommandPacketHeaderSize = unchecked((uint)3);
+    public const uint kBluetoothHCICommandPacketMaxDataSize = unchecked((uint)255);
+    public const uint kBluetoothHCIMaxCommandPacketSize = unchecked((uint)258);
+    public const uint kBluetoothHCIEventPacketHeaderSize = unchecked((uint)2);
+    public const uint kBluetoothHCIEventPacketMaxDataSize = unchecked((uint)255);
+    public const uint kBluetoothHCIMaxEventPacketSize = unchecked((uint)257);
+    public const uint kBluetoothHCIDataPacketHeaderSize = unchecked((uint)4);
+    public const uint kBluetoothHCIDataPacketMaxDataSize = unchecked((uint)65535);
+    public const uint kBluetoothHCIMaxDataPacketSize = unchecked((uint)65539);
+    public const uint kBluetoothVoiceSettingInputCodingMask = unchecked((uint)768);
+    public const uint kBluetoothVoiceSettingInputCodingLinearInputCoding = unchecked((uint)0);
+    public const uint kBluetoothVoiceSettingInputCodingULawInputCoding = unchecked((uint)256);
+    public const uint kBluetoothVoiceSettingInputCodingALawInputCoding = unchecked((uint)512);
+    public const uint kBluetoothVoiceSettingInputDataFormatMask = unchecked((uint)192);
+    public const uint kBluetoothVoiceSettingInputDataFormat1sComplement = unchecked((uint)0);
+    public const uint kBluetoothVoiceSettingInputDataFormat2sComplement = unchecked((uint)64);
+    public const uint kBluetoothVoiceSettingInputDataFormatSignMagnitude = unchecked((uint)128);
+    public const uint kBluetoothVoiceSettingInputDataFormatUnsigned = unchecked((uint)192);
+    public const uint kBluetoothVoiceSettingInputSampleSizeMask = unchecked((uint)32);
+    public const uint kBluetoothVoiceSettingInputSampleSize8Bit = unchecked((uint)0);
+    public const uint kBluetoothVoiceSettingInputSampleSize16Bit = unchecked((uint)32);
+    public const uint kBluetoothVoiceSettingPCMBitPositionMask = unchecked((uint)28);
+    public const uint kBluetoothVoiceSettingAirCodingFormatMask = unchecked((uint)3);
+    public const uint kBluetoothVoiceSettingAirCodingFormatCVSD = unchecked((uint)0);
+    public const uint kBluetoothVoiceSettingAirCodingFormatULaw = unchecked((uint)1);
+    public const uint kBluetoothVoiceSettingAirCodingFormatALaw = unchecked((uint)2);
+    public const uint kBluetoothVoiceSettingAirCodingFormatTransparentData = unchecked((uint)3);
+    public const uint kBluetoothAirModeULawLog = unchecked((uint)0);
+    public const uint kBluetoothAirModeALawLog = unchecked((uint)1);
+    public const uint kBluetoothAirModeCVSD = unchecked((uint)2);
+    public const uint kBluetoothAirModeTransparentData = unchecked((uint)3);
+    public const uint kBluetoothHCIEventInquiryComplete = unchecked((uint)1);
+    public const uint kBluetoothHCIEventInquiryResult = unchecked((uint)2);
+    public const uint kBluetoothHCIEventConnectionComplete = unchecked((uint)3);
+    public const uint kBluetoothHCIEventConnectionRequest = unchecked((uint)4);
+    public const uint kBluetoothHCIEventDisconnectionComplete = unchecked((uint)5);
+    public const uint kBluetoothHCIEventAuthenticationComplete = unchecked((uint)6);
+    public const uint kBluetoothHCIEventRemoteNameRequestComplete = unchecked((uint)7);
+    public const uint kBluetoothHCIEventEncryptionChange = unchecked((uint)8);
+    public const uint kBluetoothHCIEventChangeConnectionLinkKeyComplete = unchecked((uint)9);
+    public const uint kBluetoothHCIEventMasterLinkKeyComplete = unchecked((uint)10);
+    public const uint kBluetoothHCIEventReadRemoteSupportedFeaturesComplete = unchecked((uint)11);
+    public const uint kBluetoothHCIEventReadRemoteVersionInformationComplete = unchecked((uint)12);
+    public const uint kBluetoothHCIEventQoSSetupComplete = unchecked((uint)13);
+    public const uint kBluetoothHCIEventCommandComplete = unchecked((uint)14);
+    public const uint kBluetoothHCIEventCommandStatus = unchecked((uint)15);
+    public const uint kBluetoothHCIEventHardwareError = unchecked((uint)16);
+    public const uint kBluetoothHCIEventFlushOccurred = unchecked((uint)17);
+    public const uint kBluetoothHCIEventRoleChange = unchecked((uint)18);
+    public const uint kBluetoothHCIEventNumberOfCompletedPackets = unchecked((uint)19);
+    public const uint kBluetoothHCIEventModeChange = unchecked((uint)20);
+    public const uint kBluetoothHCIEventReturnLinkKeys = unchecked((uint)21);
+    public const uint kBluetoothHCIEventPINCodeRequest = unchecked((uint)22);
+    public const uint kBluetoothHCIEventLinkKeyRequest = unchecked((uint)23);
+    public const uint kBluetoothHCIEventLinkKeyNotification = unchecked((uint)24);
+    public const uint kBluetoothHCIEventLoopbackCommand = unchecked((uint)25);
+    public const uint kBluetoothHCIEventDataBufferOverflow = unchecked((uint)26);
+    public const uint kBluetoothHCIEventMaxSlotsChange = unchecked((uint)27);
+    public const uint kBluetoothHCIEventReadClockOffsetComplete = unchecked((uint)28);
+    public const uint kBluetoothHCIEventConnectionPacketType = unchecked((uint)29);
+    public const uint kBluetoothHCIEventQoSViolation = unchecked((uint)30);
+    public const uint kBluetoothHCIEventPageScanModeChange = unchecked((uint)31);
+    public const uint kBluetoothHCIEventPageScanRepetitionModeChange = unchecked((uint)32);
+    public const uint kBluetoothHCIEventFlowSpecificationComplete = unchecked((uint)33);
+    public const uint kBluetoothHCIEventInquiryResultWithRSSI = unchecked((uint)34);
+    public const uint kBluetoothHCIEventReadRemoteExtendedFeaturesComplete = unchecked((uint)35);
+    public const uint kBluetoothHCIEventSynchronousConnectionComplete = unchecked((uint)44);
+    public const uint kBluetoothHCIEventSynchronousConnectionChanged = unchecked((uint)45);
+    public const uint kBluetoothHCIEventSniffSubrating = unchecked((uint)46);
+    public const uint kBluetoothHCIEventExtendedInquiryResult = unchecked((uint)47);
+    public const uint kBluetoothHCIEventEncryptionKeyRefreshComplete = unchecked((uint)48);
+    public const uint kBluetoothHCIEventIOCapabilityRequest = unchecked((uint)49);
+    public const uint kBluetoothHCIEventIOCapabilityResponse = unchecked((uint)50);
+    public const uint kBluetoothHCIEventUserConfirmationRequest = unchecked((uint)51);
+    public const uint kBluetoothHCIEventUserPasskeyRequest = unchecked((uint)52);
+    public const uint kBluetoothHCIEventRemoteOOBDataRequest = unchecked((uint)53);
+    public const uint kBluetoothHCIEventSimplePairingComplete = unchecked((uint)54);
+    public const uint kBluetoothHCIEventLinkSupervisionTimeoutChanged = unchecked((uint)56);
+    public const uint kBluetoothHCIEventEnhancedFlushComplete = unchecked((uint)57);
+    public const uint kBluetoothHCIEventUserPasskeyNotification = unchecked((uint)59);
+    public const uint kBluetoothHCIEventKeypressNotification = unchecked((uint)60);
+    public const uint kBluetoothHCIEventRemoteHostSupportedFeaturesNotification = unchecked((uint)61);
+    public const uint kBluetoothHCIEventLEMetaEvent = unchecked((uint)62);
+    public const uint kBluetoothHCISubEventLEConnectionComplete = unchecked((uint)1);
+    public const uint kBluetoothHCISubEventLEAdvertisingReport = unchecked((uint)2);
+    public const uint kBluetoothHCISubEventLEConnectionUpdateComplete = unchecked((uint)3);
+    public const uint kBluetoothHCISubEventLEReadRemoteUsedFeaturesComplete = unchecked((uint)4);
+    public const uint kBluetoothHCISubEventLELongTermKeyRequest = unchecked((uint)5);
+    public const uint kBluetoothHCISubEventLERemoteConnectionParameterRequest = unchecked((uint)6);
+    public const uint kBluetoothHCISubEventLEDataLengthChange = unchecked((uint)7);
+    public const uint kBluetoothHCISubEventLEReadLocalP256PublicKeyComplete = unchecked((uint)8);
+    public const uint kBluetoothHCISubEventLEGenerateDHKeyComplete = unchecked((uint)9);
+    public const uint kBluetoothHCISubEventLEEnhancedConnectionComplete = unchecked((uint)10);
+    public const uint kBluetoothHCISubEventLEDirectAdvertisingReport = unchecked((uint)11);
+    public const uint kBluetoothHCISubEventLEPhyUpdateComplete = unchecked((uint)12);
+    public const uint kBluetoothHCISubEventLEExtendedAdvertising = unchecked((uint)13);
+    public const uint kBluetoothHCISubEventLEPeriodicAdvertisingSyncEstablished = unchecked((uint)14);
+    public const uint kBluetoothHCISubEventLEPeriodicAdvertisingReport = unchecked((uint)15);
+    public const uint kBluetoothHCISubEventLEPeriodicAdvertisingSyncLost = unchecked((uint)16);
+    public const uint kBluetoothHCISubEventLEScanTimeout = unchecked((uint)17);
+    public const uint kBluetoothHCISubEventLEAdvertisingSetTerminated = unchecked((uint)18);
+    public const uint kBluetoothHCISubEventLEScanRequestReceived = unchecked((uint)19);
+    public const uint kBluetoothHCISubEventLEChannelSelectionAlgorithm = unchecked((uint)20);
+    public const uint kBluetoothHCIEventPhysicalLinkComplete = unchecked((uint)64);
+    public const uint kBluetoothHCIEventChannelSelected = unchecked((uint)65);
+    public const uint kBluetoothHCIEventDisconnectionPhysicalLinkComplete = unchecked((uint)66);
+    public const uint kBluetoothHCIEventPhysicalLinkLossEarlyWarning = unchecked((uint)67);
+    public const uint kBluetoothHCIEventPhysicalLinkRecovery = unchecked((uint)68);
+    public const uint kBluetoothHCIEventLogicalLinkComplete = unchecked((uint)69);
+    public const uint kBluetoothHCIEventDisconnectionLogicalLinkComplete = unchecked((uint)70);
+    public const uint kBluetoothHCIEventFlowSpecModifyComplete = unchecked((uint)71);
+    public const uint kBluetoothHCIEventNumberOfCompletedDataBlocks = unchecked((uint)72);
+    public const uint kBluetoothHCIEventShortRangeModeChangeComplete = unchecked((uint)76);
+    public const uint kBluetoothHCIEventAMPStatusChange = unchecked((uint)77);
+    public const uint kBluetoothHCIEventAMPStartTest = unchecked((uint)73);
+    public const uint kBluetoothHCIEventAMPTestEnd = unchecked((uint)74);
+    public const uint kBluetoothHCIEventAMPReceiverReport = unchecked((uint)75);
+    public const uint kBluetoothHCIEventLogoTesting = unchecked((uint)254);
+    public const uint kBluetoothHCIEventVendorSpecific = unchecked((uint)255);
+    public const uint kBluetoothHCIEventMaskNone = unchecked((uint)0);
+    public const uint kBluetoothHCIEventMaskInquiryComplete = unchecked((uint)1);
+    public const uint kBluetoothHCIEventMaskInquiryResult = unchecked((uint)2);
+    public const uint kBluetoothHCIEventMaskConnectionComplete = unchecked((uint)4);
+    public const uint kBluetoothHCIEventMaskConnectionRequest = unchecked((uint)8);
+    public const uint kBluetoothHCIEventMaskDisconnectionComplete = unchecked((uint)16);
+    public const uint kBluetoothHCIEventMaskAuthenticationComplete = unchecked((uint)32);
+    public const uint kBluetoothHCIEventMaskRemoteNameRequestComplete = unchecked((uint)64);
+    public const uint kBluetoothHCIEventMaskEncryptionChange = unchecked((uint)128);
+    public const uint kBluetoothHCIEventMaskChangeConnectionLinkKeyComplete = unchecked((uint)256);
+    public const uint kBluetoothHCIEventMaskMasterLinkKeyComplete = unchecked((uint)512);
+    public const uint kBluetoothHCIEventMaskReadRemoteSupportedFeaturesComplete = unchecked((uint)1024);
+    public const uint kBluetoothHCIEventMaskReadRemoteVersionInformationComplete = unchecked((uint)2048);
+    public const uint kBluetoothHCIEventMaskQoSSetupComplete = unchecked((uint)4096);
+    public const uint kBluetoothHCIEventMaskCommandComplete = unchecked((uint)8192);
+    public const uint kBluetoothHCIEventMaskCommandStatus = unchecked((uint)16384);
+    public const uint kBluetoothHCIEventMaskHardwareError = unchecked((uint)32768);
+    public const uint kBluetoothHCIEventMaskFlushOccurred = unchecked((uint)65536);
+    public const uint kBluetoothHCIEventMaskRoleChange = unchecked((uint)131072);
+    public const uint kBluetoothHCIEventMaskNumberOfCompletedPackets = unchecked((uint)262144);
+    public const uint kBluetoothHCIEventMaskModeChange = unchecked((uint)524288);
+    public const uint kBluetoothHCIEventMaskReturnLinkKeys = unchecked((uint)1048576);
+    public const uint kBluetoothHCIEventMaskPINCodeRequest = unchecked((uint)2097152);
+    public const uint kBluetoothHCIEventMaskLinkKeyRequest = unchecked((uint)4194304);
+    public const uint kBluetoothHCIEventMaskLinkKeyNotification = unchecked((uint)8388608);
+    public const uint kBluetoothHCIEventMaskLoopbackCommand = unchecked((uint)16777216);
+    public const uint kBluetoothHCIEventMaskDataBufferOverflow = unchecked((uint)33554432);
+    public const uint kBluetoothHCIEventMaskMaxSlotsChange = unchecked((uint)67108864);
+    public const uint kBluetoothHCIEventMaskReadClockOffsetComplete = unchecked((uint)134217728);
+    public const uint kBluetoothHCIEventMaskConnectionPacketTypeChanged = unchecked((uint)268435456);
+    public const uint kBluetoothHCIEventMaskQoSViolation = unchecked((uint)536870912);
+    public const uint kBluetoothHCIEventMaskPageScanModeChange = unchecked((uint)1073741824);
+    public const uint kBluetoothHCIEventMaskPageScanRepetitionModeChange = unchecked((uint)-2147483648);
+    public const uint kBluetoothHCIEventMaskAll = unchecked((uint)-1);
+    public const uint kBluetoothHCIEventMaskDefault = unchecked((uint)-1);
+    public const uint kBluetoothHCIErrorSuccess = unchecked((uint)0);
+    public const uint kBluetoothHCIErrorUnknownHCICommand = unchecked((uint)1);
+    public const uint kBluetoothHCIErrorNoConnection = unchecked((uint)2);
+    public const uint kBluetoothHCIErrorHardwareFailure = unchecked((uint)3);
+    public const uint kBluetoothHCIErrorPageTimeout = unchecked((uint)4);
+    public const uint kBluetoothHCIErrorAuthenticationFailure = unchecked((uint)5);
+    public const uint kBluetoothHCIErrorKeyMissing = unchecked((uint)6);
+    public const uint kBluetoothHCIErrorMemoryFull = unchecked((uint)7);
+    public const uint kBluetoothHCIErrorConnectionTimeout = unchecked((uint)8);
+    public const uint kBluetoothHCIErrorMaxNumberOfConnections = unchecked((uint)9);
+    public const uint kBluetoothHCIErrorMaxNumberOfSCOConnectionsToADevice = unchecked((uint)10);
+    public const uint kBluetoothHCIErrorACLConnectionAlreadyExists = unchecked((uint)11);
+    public const uint kBluetoothHCIErrorCommandDisallowed = unchecked((uint)12);
+    public const uint kBluetoothHCIErrorHostRejectedLimitedResources = unchecked((uint)13);
+    public const uint kBluetoothHCIErrorHostRejectedSecurityReasons = unchecked((uint)14);
+    public const uint kBluetoothHCIErrorHostRejectedRemoteDeviceIsPersonal = unchecked((uint)15);
+    public const uint kBluetoothHCIErrorHostTimeout = unchecked((uint)16);
+    public const uint kBluetoothHCIErrorUnsupportedFeatureOrParameterValue = unchecked((uint)17);
+    public const uint kBluetoothHCIErrorInvalidHCICommandParameters = unchecked((uint)18);
+    public const uint kBluetoothHCIErrorOtherEndTerminatedConnectionUserEnded = unchecked((uint)19);
+    public const uint kBluetoothHCIErrorOtherEndTerminatedConnectionLowResources = unchecked((uint)20);
+    public const uint kBluetoothHCIErrorOtherEndTerminatedConnectionAboutToPowerOff = unchecked((uint)21);
+    public const uint kBluetoothHCIErrorConnectionTerminatedByLocalHost = unchecked((uint)22);
+    public const uint kBluetoothHCIErrorRepeatedAttempts = unchecked((uint)23);
+    public const uint kBluetoothHCIErrorPairingNotAllowed = unchecked((uint)24);
+    public const uint kBluetoothHCIErrorUnknownLMPPDU = unchecked((uint)25);
+    public const uint kBluetoothHCIErrorUnsupportedRemoteFeature = unchecked((uint)26);
+    public const uint kBluetoothHCIErrorSCOOffsetRejected = unchecked((uint)27);
+    public const uint kBluetoothHCIErrorSCOIntervalRejected = unchecked((uint)28);
+    public const uint kBluetoothHCIErrorSCOAirModeRejected = unchecked((uint)29);
+    public const uint kBluetoothHCIErrorInvalidLMPParameters = unchecked((uint)30);
+    public const uint kBluetoothHCIErrorUnspecifiedError = unchecked((uint)31);
+    public const uint kBluetoothHCIErrorUnsupportedLMPParameterValue = unchecked((uint)32);
+    public const uint kBluetoothHCIErrorRoleChangeNotAllowed = unchecked((uint)33);
+    public const uint kBluetoothHCIErrorLMPResponseTimeout = unchecked((uint)34);
+    public const uint kBluetoothHCIErrorLMPErrorTransactionCollision = unchecked((uint)35);
+    public const uint kBluetoothHCIErrorLMPPDUNotAllowed = unchecked((uint)36);
+    public const uint kBluetoothHCIErrorEncryptionModeNotAcceptable = unchecked((uint)37);
+    public const uint kBluetoothHCIErrorUnitKeyUsed = unchecked((uint)38);
+    public const uint kBluetoothHCIErrorQoSNotSupported = unchecked((uint)39);
+    public const uint kBluetoothHCIErrorInstantPassed = unchecked((uint)40);
+    public const uint kBluetoothHCIErrorPairingWithUnitKeyNotSupported = unchecked((uint)41);
+    public const uint kBluetoothHCIErrorHostRejectedUnacceptableDeviceAddress = unchecked((uint)15);
+    public const uint kBluetoothHCIErrorDifferentTransactionCollision = unchecked((uint)42);
+    public const uint kBluetoothHCIErrorQoSUnacceptableParameter = unchecked((uint)44);
+    public const uint kBluetoothHCIErrorQoSRejected = unchecked((uint)45);
+    public const uint kBluetoothHCIErrorChannelClassificationNotSupported = unchecked((uint)46);
+    public const uint kBluetoothHCIErrorInsufficientSecurity = unchecked((uint)47);
+    public const uint kBluetoothHCIErrorParameterOutOfMandatoryRange = unchecked((uint)48);
+    public const uint kBluetoothHCIErrorRoleSwitchPending = unchecked((uint)49);
+    public const uint kBluetoothHCIErrorReservedSlotViolation = unchecked((uint)52);
+    public const uint kBluetoothHCIErrorRoleSwitchFailed = unchecked((uint)53);
+    public const uint kBluetoothHCIErrorExtendedInquiryResponseTooLarge = unchecked((uint)54);
+    public const uint kBluetoothHCIErrorSecureSimplePairingNotSupportedByHost = unchecked((uint)55);
+    public const uint kBluetoothHCIErrorHostBusyPairing = unchecked((uint)56);
+    public const uint kBluetoothHCIErrorConnectionRejectedDueToNoSuitableChannelFound = unchecked((uint)57);
+    public const uint kBluetoothHCIErrorControllerBusy = unchecked((uint)58);
+    public const uint kBluetoothHCIErrorUnacceptableConnectionInterval = unchecked((uint)59);
+    public const uint kBluetoothHCIErrorDirectedAdvertisingTimeout = unchecked((uint)60);
+    public const uint kBluetoothHCIErrorConnectionTerminatedDueToMICFailure = unchecked((uint)61);
+    public const uint kBluetoothHCIErrorConnectionFailedToBeEstablished = unchecked((uint)62);
+    public const uint kBluetoothHCIErrorMACConnectionFailed = unchecked((uint)63);
+    public const uint kBluetoothHCIErrorCoarseClockAdjustmentRejected = unchecked((uint)64);
+    public const uint kBluetoothHCIErrorMax = unchecked((uint)64);
+    public const uint kBluetoothHCIErrorPowerIsOFF = unchecked((uint)65);
+    public const uint kBluetoothHCITransportUSBClassCode = unchecked((uint)224);
+    public const uint kBluetoothHCITransportUSBSubClassCode = unchecked((uint)1);
+    public const uint kBluetoothHCITransportUSBProtocolCode = unchecked((uint)1);
+    public const uint kBluetoothL2CAPTCIEventIDReserved = unchecked((uint)0);
+    public const uint kBluetoothL2CAPTCIEventIDL2CA_ConnectInd = unchecked((uint)1);
+    public const uint kBluetoothL2CAPTCIEventIDL2CA_ConfigInd = unchecked((uint)2);
+    public const uint kBluetoothL2CAPTCIEventIDL2CA_DisconnectInd = unchecked((uint)3);
+    public const uint kBluetoothL2CAPTCIEventIDL2CA_QoSViolationInd = unchecked((uint)4);
+    public const uint kBluetoothL2CAPTCIEventIDL2CA_TimeOutInd = unchecked((uint)5);
+    public const uint kBluetoothL2CAPTCICommandReserved = unchecked((uint)0);
+    public const uint kBluetoothL2CAPTCICommandL2CA_ConnectReq = unchecked((uint)1);
+    public const uint kBluetoothL2CAPTCICommandL2CA_DisconnectReq = unchecked((uint)2);
+    public const uint kBluetoothL2CAPTCICommandL2CA_ConfigReq = unchecked((uint)3);
+    public const uint kBluetoothL2CAPTCICommandL2CA_DisableCLT = unchecked((uint)4);
+    public const uint kBluetoothL2CAPTCICommandL2CA_EnableCLT = unchecked((uint)5);
+    public const uint kBluetoothL2CAPTCICommandL2CA_GroupCreate = unchecked((uint)6);
+    public const uint kBluetoothL2CAPTCICommandL2CA_GroupClose = unchecked((uint)7);
+    public const uint kBluetoothL2CAPTCICommandL2CA_GroupAddMember = unchecked((uint)8);
+    public const uint kBluetoothL2CAPTCICommandL2CA_GroupRemoveMember = unchecked((uint)9);
+    public const uint kBluetoothL2CAPTCICommandL2CA_GroupMembership = unchecked((uint)10);
+    public const uint kBluetoothL2CAPTCICommandL2CA_WriteData = unchecked((uint)11);
+    public const uint kBluetoothL2CAPTCICommandL2CA_ReadData = unchecked((uint)12);
+    public const uint kBluetoothL2CAPTCICommandL2CA_Ping = unchecked((uint)13);
+    public const uint kBluetoothL2CAPTCICommandL2CA_GetInfo = unchecked((uint)14);
+    public const uint kBluetoothL2CAPTCICommandL2CA_Reserved1 = unchecked((uint)15);
+    public const uint kBluetoothL2CAPTCICommandL2CA_Reserved2 = unchecked((uint)16);
+    public const uint kBluetoothL2CAPTCICommandL2CA_ConnectResp = unchecked((uint)17);
+    public const uint kBluetoothL2CAPTCICommandL2CA_DisconnectResp = unchecked((uint)18);
+    public const uint kBluetoothL2CAPTCICommandL2CA_ConfigResp = unchecked((uint)19);
+    public const uint kBluetoothSDPPDUIDReserved = unchecked((uint)0);
+    public const uint kBluetoothSDPPDUIDErrorResponse = unchecked((uint)1);
+    public const uint kBluetoothSDPPDUIDServiceSearchRequest = unchecked((uint)2);
+    public const uint kBluetoothSDPPDUIDServiceSearchResponse = unchecked((uint)3);
+    public const uint kBluetoothSDPPDUIDServiceAttributeRequest = unchecked((uint)4);
+    public const uint kBluetoothSDPPDUIDServiceAttributeResponse = unchecked((uint)5);
+    public const uint kBluetoothSDPPDUIDServiceSearchAttributeRequest = unchecked((uint)6);
+    public const uint kBluetoothSDPPDUIDServiceSearchAttributeResponse = unchecked((uint)7);
+    public const uint kBluetoothSDPErrorCodeSuccess = unchecked((uint)0);
+    public const uint kBluetoothSDPErrorCodeReserved = unchecked((uint)0);
+    public const uint kBluetoothSDPErrorCodeInvalidSDPVersion = unchecked((uint)1);
+    public const uint kBluetoothSDPErrorCodeInvalidServiceRecordHandle = unchecked((uint)2);
+    public const uint kBluetoothSDPErrorCodeInvalidRequestSyntax = unchecked((uint)3);
+    public const uint kBluetoothSDPErrorCodeInvalidPDUSize = unchecked((uint)4);
+    public const uint kBluetoothSDPErrorCodeInvalidContinuationState = unchecked((uint)5);
+    public const uint kBluetoothSDPErrorCodeInsufficientResources = unchecked((uint)6);
+    public const uint kBluetoothSDPErrorCodeReservedStart = unchecked((uint)7);
+    public const uint kBluetoothSDPErrorCodeReservedEnd = unchecked((uint)65535);
+    public const uint kBluetoothSDPDataElementTypeNil = unchecked((uint)0);
+    public const uint kBluetoothSDPDataElementTypeUnsignedInt = unchecked((uint)1);
+    public const uint kBluetoothSDPDataElementTypeSignedInt = unchecked((uint)2);
+    public const uint kBluetoothSDPDataElementTypeUUID = unchecked((uint)3);
+    public const uint kBluetoothSDPDataElementTypeString = unchecked((uint)4);
+    public const uint kBluetoothSDPDataElementTypeBoolean = unchecked((uint)5);
+    public const uint kBluetoothSDPDataElementTypeDataElementSequence = unchecked((uint)6);
+    public const uint kBluetoothSDPDataElementTypeDataElementAlternative = unchecked((uint)7);
+    public const uint kBluetoothSDPDataElementTypeURL = unchecked((uint)8);
+    public const uint kBluetoothSDPDataElementTypeReservedStart = unchecked((uint)9);
+    public const uint kBluetoothSDPDataElementTypeReservedEnd = unchecked((uint)31);
     private static class Cache_IOBluetoothIgnoreHIDDevice { internal static nint Value; }
     public static void IOBluetoothIgnoreHIDDevice(void* arg_device) =>
         ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_IOBluetoothIgnoreHIDDevice.Value, Native.Library, "IOBluetoothIgnoreHIDDevice"))(arg_device);
@@ -3554,14 +4818,14 @@ public static unsafe partial class IOBluetooth
     public static int IOBluetoothRemoveSCOAudioDevice(void* arg_device) =>
         ((delegate* unmanaged<void*, int>) ObjCRuntime.Export(ref Cache_IOBluetoothRemoveSCOAudioDevice.Value, Native.Library, "IOBluetoothRemoveSCOAudioDevice"))(arg_device);
     private static class Cache_IOBluetoothNSStringToDeviceAddress { internal static nint Value; }
-    public static int IOBluetoothNSStringToDeviceAddress(Foundation.NSString arg_inNameString, void* arg_outDeviceAddress) =>
-        ((delegate* unmanaged<Foundation.NSString, void*, int>) ObjCRuntime.Export(ref Cache_IOBluetoothNSStringToDeviceAddress.Value, Native.Library, "IOBluetoothNSStringToDeviceAddress"))(arg_inNameString, arg_outDeviceAddress);
+    public static int IOBluetoothNSStringToDeviceAddress(Foundation.NSString arg_inNameString, IOBluetooth.BluetoothDeviceAddress* arg_outDeviceAddress) =>
+        ((delegate* unmanaged<Foundation.NSString, IOBluetooth.BluetoothDeviceAddress*, int>) ObjCRuntime.Export(ref Cache_IOBluetoothNSStringToDeviceAddress.Value, Native.Library, "IOBluetoothNSStringToDeviceAddress"))(arg_inNameString, arg_outDeviceAddress);
     private static class Cache_IOBluetoothNSStringFromDeviceAddress { internal static nint Value; }
-    public static Foundation.NSString IOBluetoothNSStringFromDeviceAddress(void* arg_deviceAddress) =>
-        ((delegate* unmanaged<void*, Foundation.NSString>) ObjCRuntime.Export(ref Cache_IOBluetoothNSStringFromDeviceAddress.Value, Native.Library, "IOBluetoothNSStringFromDeviceAddress"))(arg_deviceAddress);
+    public static Foundation.NSString IOBluetoothNSStringFromDeviceAddress(IOBluetooth.BluetoothDeviceAddress* arg_deviceAddress) =>
+        ((delegate* unmanaged<IOBluetooth.BluetoothDeviceAddress*, Foundation.NSString>) ObjCRuntime.Export(ref Cache_IOBluetoothNSStringFromDeviceAddress.Value, Native.Library, "IOBluetoothNSStringFromDeviceAddress"))(arg_deviceAddress);
     private static class Cache_IOBluetoothNSStringFromDeviceAddressColon { internal static nint Value; }
-    public static Foundation.NSString IOBluetoothNSStringFromDeviceAddressColon(void* arg_deviceAddress) =>
-        ((delegate* unmanaged<void*, Foundation.NSString>) ObjCRuntime.Export(ref Cache_IOBluetoothNSStringFromDeviceAddressColon.Value, Native.Library, "IOBluetoothNSStringFromDeviceAddressColon"))(arg_deviceAddress);
+    public static Foundation.NSString IOBluetoothNSStringFromDeviceAddressColon(IOBluetooth.BluetoothDeviceAddress* arg_deviceAddress) =>
+        ((delegate* unmanaged<IOBluetooth.BluetoothDeviceAddress*, Foundation.NSString>) ObjCRuntime.Export(ref Cache_IOBluetoothNSStringFromDeviceAddressColon.Value, Native.Library, "IOBluetoothNSStringFromDeviceAddressColon"))(arg_deviceAddress);
     private static class Cache_IOBluetoothIsFileAppleDesignatedPIMData { internal static nint Value; }
     public static byte IOBluetoothIsFileAppleDesignatedPIMData(Foundation.NSString arg_inFileName) =>
         ((delegate* unmanaged<Foundation.NSString, byte>) ObjCRuntime.Export(ref Cache_IOBluetoothIsFileAppleDesignatedPIMData.Value, Native.Library, "IOBluetoothIsFileAppleDesignatedPIMData"))(arg_inFileName);

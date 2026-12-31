@@ -451,6 +451,14 @@ public static unsafe partial class CalendarStore
         CalRecurrenceMonthly = unchecked((uint)2),
         CalRecurrenceYearly = unchecked((uint)3),
     }
+    public const uint CalPriorityNone = unchecked((uint)0);
+    public const uint CalPriorityHigh = unchecked((uint)1);
+    public const uint CalPriorityMedium = unchecked((uint)5);
+    public const uint CalPriorityLow = unchecked((uint)9);
+    public const uint CalCalendarNotEditableError = unchecked((uint)1025);
+    public const uint CalDateInvalidError = unchecked((uint)1026);
+    public const uint CalCalendarNotInRepository = unchecked((uint)1027);
+    public const uint CalCalendarTitleNotUniqueError = unchecked((uint)1028);
     private static class Cache_CalCalendarsChangedNotification { internal static nint Value; }
     public static Foundation.NSString CalCalendarsChangedNotification => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_CalCalendarsChangedNotification.Value, Native.Library, "CalCalendarsChangedNotification");
     private static class Cache_CalEventsChangedNotification { internal static nint Value; }

@@ -673,6 +673,113 @@ public static unsafe partial class IOUSBHost
         IOUSBHostCIEndpointStatePaused = unchecked((uint)2),
         IOUSBHostCIEndpointStateActive = unchecked((uint)3),
     }
+    public const uint IOUSBHostCIPortStatusPowered = unchecked((uint)1);
+    public const uint IOUSBHostCIPortStatusOvercurrent = unchecked((uint)2);
+    public const uint IOUSBHostCIPortStatusConnected = unchecked((uint)4);
+    public const uint IOUSBHostCIPortStatusLinkState = unchecked((uint)240);
+    public const uint IOUSBHostCIPortStatusLinkStatePhase = unchecked((uint)4);
+    public const uint IOUSBHostCIPortStatusSpeed = unchecked((uint)1792);
+    public const uint IOUSBHostCIPortStatusSpeedPhase = unchecked((uint)8);
+    public const uint IOUSBHostCIPortStatusOvercurrentChange = unchecked((uint)131072);
+    public const uint IOUSBHostCIPortStatusConnectChange = unchecked((uint)262144);
+    public const uint IOUSBHostCIPortStatusLinkStateChange = unchecked((uint)1048576);
+    public const uint IOUSBHostCIPortStatusChangeMask = unchecked((uint)1441792);
+    public const uint IOUSBHostCIDoorbellDeviceAddress = unchecked((uint)255);
+    public const uint IOUSBHostCIDoorbellDeviceAddressPhase = unchecked((uint)0);
+    public const uint IOUSBHostCIDoorbellEndpointAddress = unchecked((uint)65280);
+    public const uint IOUSBHostCIDoorbellEndpointAddressPhase = unchecked((uint)8);
+    public const uint IOUSBHostCIDoorbellStreamID = unchecked((uint)-65536);
+    public const uint IOUSBHostCIDoorbellStreamIDPhase = unchecked((uint)16);
+    public const uint IOUSBHostCIMessageControlType = unchecked((uint)63);
+    public const uint IOUSBHostCIMessageControlTypePhase = unchecked((uint)0);
+    public const uint IOUSBHostCIMessageControlStatus = unchecked((uint)3840);
+    public const uint IOUSBHostCIMessageControlStatusPhase = unchecked((uint)8);
+    public const uint IOUSBHostCIMessageControlNoResponse = unchecked((uint)16384);
+    public const uint IOUSBHostCIMessageControlValid = unchecked((uint)32768);
+    public const uint IOUSBHostCICapabilitiesMessageControlPortCount = unchecked((uint)983040);
+    public const uint IOUSBHostCICapabilitiesMessageControlPortCountPhase = unchecked((uint)16);
+    public const uint IOUSBHostCICapabilitiesMessageData0CommandTimeoutThreshold = unchecked((uint)3);
+    public const uint IOUSBHostCICapabilitiesMessageData0CommandTimeoutThresholdPhase = unchecked((uint)0);
+    public const uint IOUSBHostCICapabilitiesMessageData0ConnectionLatency = unchecked((uint)240);
+    public const uint IOUSBHostCICapabilitiesMessageData0ConnectionLatencyPhase = unchecked((uint)4);
+    public const uint IOUSBHostCIPortCapabilitiesMessageControlPortNumber = unchecked((uint)983040);
+    public const uint IOUSBHostCIPortCapabilitiesMessageControlPortNumberPhase = unchecked((uint)16);
+    public const uint IOUSBHostCIPortCapabilitiesMessageControlInternalConnector = unchecked((uint)8388608);
+    public const uint IOUSBHostCIPortCapabilitiesMessageControlConnectorType = unchecked((uint)-16777216);
+    public const uint IOUSBHostCIPortCapabilitiesMessageControlConnectorTypePhase = unchecked((uint)24);
+    public const uint IOUSBHostCIPortCapabilitiesMessageData0MaxPower = unchecked((uint)255);
+    public const uint IOUSBHostCIPortCapabilitiesMessageData0MaxPowerPhase = unchecked((uint)0);
+    public const uint IOUSBHostCICommandMessageControlStatus = unchecked((uint)3840);
+    public const uint IOUSBHostCICommandMessageControlStatusPhase = unchecked((uint)8);
+    public const uint IOUSBHostCICommandMessageData0RootPort = unchecked((uint)15);
+    public const uint IOUSBHostCICommandMessageData0RootPortPhase = unchecked((uint)0);
+    public const uint IOUSBHostCICommandMessageData0DeviceAddress = unchecked((uint)255);
+    public const uint IOUSBHostCICommandMessageData0DeviceAddressPhase = unchecked((uint)0);
+    public const uint IOUSBHostCICommandMessageData0EndpointAddress = unchecked((uint)65280);
+    public const uint IOUSBHostCICommandMessageData0EndpointAddressPhase = unchecked((uint)8);
+    public const uint IOUSBHostCICommandMessageData0StreamID = unchecked((uint)-65536);
+    public const uint IOUSBHostCICommandMessageData0StreamIDPhase = unchecked((uint)16);
+    public const uint IOUSBHostCIPortEventMessageData0PortNumber = unchecked((uint)15);
+    public const uint IOUSBHostCIPortEventMessageData0PortNumberPhase = unchecked((uint)0);
+    public const uint IOUSBHostCIPortStatusCommandData1Powered = unchecked((uint)1);
+    public const uint IOUSBHostCIPortStatusCommandData1Overcurrent = unchecked((uint)2);
+    public const uint IOUSBHostCIPortStatusCommandData1Connected = unchecked((uint)4);
+    public const uint IOUSBHostCIPortStatusCommandData1LinkState = unchecked((uint)240);
+    public const uint IOUSBHostCIPortStatusCommandData1LinkStatePhase = unchecked((uint)4);
+    public const uint IOUSBHostCIPortStatusCommandData1Speed = unchecked((uint)1792);
+    public const uint IOUSBHostCIPortStatusCommandData1SpeedPhase = unchecked((uint)8);
+    public const uint IOUSBHostCIPortStatusCommandData1OvercurrentChange = unchecked((uint)131072);
+    public const uint IOUSBHostCIPortStatusCommandData1ConnectChange = unchecked((uint)262144);
+    public const uint IOUSBHostCIPortStatusCommandData1LinkStateChange = unchecked((uint)1048576);
+    public const uint IOUSBHostCIPortStatusCommandData1ChangeMask = unchecked((uint)1441792);
+    public const uint IOUSBHostCIDeviceCreateCommandData0RootPort = unchecked((uint)15);
+    public const uint IOUSBHostCIDeviceCreateCommandData0RootPortPhase = unchecked((uint)0);
+    public const uint IOUSBHostCIDeviceCreateCommandData0Route = unchecked((uint)16777200);
+    public const uint IOUSBHostCIDeviceCreateCommandData0RoutePhase = unchecked((uint)4);
+    public const uint IOUSBHostCIDeviceCreateCommandData1DeviceAddress = unchecked((uint)255);
+    public const uint IOUSBHostCIDeviceCreateCommandData1DeviceAddressPhase = unchecked((uint)0);
+    public const ulong IOUSBHostCIDeviceUpdateCommandData1DescriptorAddress = unchecked((ulong)-1);
+    public const ulong IOUSBHostCIDeviceUpdateCommandData1DescriptorAddressPhase = unchecked((ulong)0);
+    public const ulong IOUSBHostCIEndpointCreateCommandData1Descriptor = unchecked((ulong)-1);
+    public const ulong IOUSBHostCIEndpointCreateCommandData1DescriptorPhase = unchecked((ulong)0);
+    public const ulong IOUSBHostCIEndpointUpdateCommandData1Descriptor = unchecked((ulong)-1);
+    public const ulong IOUSBHostCIEndpointUpdateCommandData1DescriptorPhase = unchecked((ulong)0);
+    public const uint IOUSBHostCIEndpointResetCommandData1ClearState = unchecked((uint)1);
+    public const ulong IOUSBHostCIEndpointSetNextTransferCommandData1Address = unchecked((ulong)-1);
+    public const ulong IOUSBHostCIEndpointSetNextTransferCommandData1AddressPhase = unchecked((ulong)0);
+    public const ulong IOUSBHostCISetupTransferData1bmRequestType = unchecked((ulong)255);
+    public const ulong IOUSBHostCISetupTransferData1bmRequestTypePhase = unchecked((ulong)0);
+    public const ulong IOUSBHostCISetupTransferData1bRequest = unchecked((ulong)65280);
+    public const ulong IOUSBHostCISetupTransferData1bRequestPhase = unchecked((ulong)8);
+    public const ulong IOUSBHostCISetupTransferData1wValue = unchecked((ulong)4294901760);
+    public const ulong IOUSBHostCISetupTransferData1wValuePhase = unchecked((ulong)16);
+    public const ulong IOUSBHostCISetupTransferData1wIndex = unchecked((ulong)281470681743360);
+    public const ulong IOUSBHostCISetupTransferData1wIndexPhase = unchecked((ulong)32);
+    public const ulong IOUSBHostCISetupTransferData1wLength = unchecked((ulong)-281474976710656);
+    public const ulong IOUSBHostCISetupTransferData1wLengthPhase = unchecked((ulong)48);
+    public const uint IOUSBHostCINormalTransferData0Length = unchecked((uint)268435455);
+    public const uint IOUSBHostCINormalTransferData0LengthPhase = unchecked((uint)0);
+    public const ulong IOUSBHostCINormalTransferData1Buffer = unchecked((ulong)-1);
+    public const ulong IOUSBHostCINormalTransferData1BufferPhase = unchecked((ulong)0);
+    public const uint IOUSBHostCIIsochronousTransferControlFrameNumber = unchecked((uint)16711680);
+    public const uint IOUSBHostCIIsochronousTransferControlFrameNumberPhase = unchecked((uint)16);
+    public const uint IOUSBHostCIIsochronousTransferControlASAP = unchecked((uint)16777216);
+    public const uint IOUSBHostCIIsochronousTransferData0Length = unchecked((uint)268435455);
+    public const uint IOUSBHostCIIsochronousTransferData0LengthPhase = unchecked((uint)0);
+    public const ulong IOUSBHostCIIsochronousTransferData1Buffer = unchecked((ulong)-1);
+    public const ulong IOUSBHostCIIsochronousTransferData1BufferPhase = unchecked((ulong)0);
+    public const ulong IOUSBHostCILinkData1TransferStructureAddress = unchecked((ulong)-1);
+    public const ulong IOUSBHostCILinkData1TransferStructureAddressPhase = unchecked((ulong)0);
+    public const uint IOUSBHostCITransferCompletionMessageControlStatus = unchecked((uint)3840);
+    public const uint IOUSBHostCITransferCompletionMessageControlStatusPhase = unchecked((uint)8);
+    public const uint IOUSBHostCITransferCompletionMessageControlDeviceAddress = unchecked((uint)16711680);
+    public const uint IOUSBHostCITransferCompletionMessageControlDeviceAddressPhase = unchecked((uint)16);
+    public const uint IOUSBHostCITransferCompletionMessageControlEndpointAddress = unchecked((uint)-16777216);
+    public const uint IOUSBHostCITransferCompletionMessageControlEndpointAddressPhase = unchecked((uint)24);
+    public const uint IOUSBHostCITransferCompletionMessageData0TransferLength = unchecked((uint)268435455);
+    public const uint IOUSBHostCITransferCompletionMessageData0TransferLengthPhase = unchecked((uint)0);
+    public const ulong IOUSBHostCITransferCompletionMessageData1TransferStructure = unchecked((ulong)-1);
+    public const ulong IOUSBHostCITransferCompletionMessageData1TransferStructurePhase = unchecked((ulong)0);
     private static class Cache_IOUSBGetNextDescriptor { internal static nint Value; }
     public static IOKit.IOUSBDescriptorHeader* IOUSBGetNextDescriptor(IOKit.IOUSBConfigurationDescriptor* arg_configurationDescriptor, IOKit.IOUSBDescriptorHeader* arg_currentDescriptor) =>
         ((delegate* unmanaged<IOKit.IOUSBConfigurationDescriptor*, IOKit.IOUSBDescriptorHeader*, IOKit.IOUSBDescriptorHeader*>) ObjCRuntime.Export(ref Cache_IOUSBGetNextDescriptor.Value, Native.Library, "IOUSBGetNextDescriptor"))(arg_configurationDescriptor, arg_currentDescriptor);
@@ -710,14 +817,14 @@ public static unsafe partial class IOUSBHost
     public static void* IOUSBGetSuperSpeedPlusDeviceCapabilityDescriptor(IOKit.IOUSBBOSDescriptor* arg_bosDescriptor) =>
         ((delegate* unmanaged<IOKit.IOUSBBOSDescriptor*, void*>) ObjCRuntime.Export(ref Cache_IOUSBGetSuperSpeedPlusDeviceCapabilityDescriptor.Value, Native.Library, "IOUSBGetSuperSpeedPlusDeviceCapabilityDescriptor"))(arg_bosDescriptor);
     private static class Cache_IOUSBGetContainerIDDescriptor { internal static nint Value; }
-    public static void* IOUSBGetContainerIDDescriptor(IOKit.IOUSBBOSDescriptor* arg_bosDescriptor) =>
-        ((delegate* unmanaged<IOKit.IOUSBBOSDescriptor*, void*>) ObjCRuntime.Export(ref Cache_IOUSBGetContainerIDDescriptor.Value, Native.Library, "IOUSBGetContainerIDDescriptor"))(arg_bosDescriptor);
+    public static IOKit.IOUSBDeviceCapabilityContainerID* IOUSBGetContainerIDDescriptor(IOKit.IOUSBBOSDescriptor* arg_bosDescriptor) =>
+        ((delegate* unmanaged<IOKit.IOUSBBOSDescriptor*, IOKit.IOUSBDeviceCapabilityContainerID*>) ObjCRuntime.Export(ref Cache_IOUSBGetContainerIDDescriptor.Value, Native.Library, "IOUSBGetContainerIDDescriptor"))(arg_bosDescriptor);
     private static class Cache_IOUSBGetPlatformCapabilityDescriptor { internal static nint Value; }
-    public static void* IOUSBGetPlatformCapabilityDescriptor(IOKit.IOUSBBOSDescriptor* arg_bosDescriptor) =>
-        ((delegate* unmanaged<IOKit.IOUSBBOSDescriptor*, void*>) ObjCRuntime.Export(ref Cache_IOUSBGetPlatformCapabilityDescriptor.Value, Native.Library, "IOUSBGetPlatformCapabilityDescriptor"))(arg_bosDescriptor);
+    public static IOKit.IOUSBPlatformCapabilityDescriptor* IOUSBGetPlatformCapabilityDescriptor(IOKit.IOUSBBOSDescriptor* arg_bosDescriptor) =>
+        ((delegate* unmanaged<IOKit.IOUSBBOSDescriptor*, IOKit.IOUSBPlatformCapabilityDescriptor*>) ObjCRuntime.Export(ref Cache_IOUSBGetPlatformCapabilityDescriptor.Value, Native.Library, "IOUSBGetPlatformCapabilityDescriptor"))(arg_bosDescriptor);
     private static class Cache_IOUSBGetPlatformCapabilityDescriptorWithUUID { internal static nint Value; }
-    public static void* IOUSBGetPlatformCapabilityDescriptorWithUUID(IOKit.IOUSBBOSDescriptor* arg_bosDescriptor, byte* arg_uuid) =>
-        ((delegate* unmanaged<IOKit.IOUSBBOSDescriptor*, byte*, void*>) ObjCRuntime.Export(ref Cache_IOUSBGetPlatformCapabilityDescriptorWithUUID.Value, Native.Library, "IOUSBGetPlatformCapabilityDescriptorWithUUID"))(arg_bosDescriptor, arg_uuid);
+    public static IOKit.IOUSBPlatformCapabilityDescriptor* IOUSBGetPlatformCapabilityDescriptorWithUUID(IOKit.IOUSBBOSDescriptor* arg_bosDescriptor, byte* arg_uuid) =>
+        ((delegate* unmanaged<IOKit.IOUSBBOSDescriptor*, byte*, IOKit.IOUSBPlatformCapabilityDescriptor*>) ObjCRuntime.Export(ref Cache_IOUSBGetPlatformCapabilityDescriptorWithUUID.Value, Native.Library, "IOUSBGetPlatformCapabilityDescriptorWithUUID"))(arg_bosDescriptor, arg_uuid);
     private static class Cache_IOUSBGetBillboardDescriptor { internal static nint Value; }
     public static void* IOUSBGetBillboardDescriptor(IOKit.IOUSBBOSDescriptor* arg_bosDescriptor) =>
         ((delegate* unmanaged<IOKit.IOUSBBOSDescriptor*, void*>) ObjCRuntime.Export(ref Cache_IOUSBGetBillboardDescriptor.Value, Native.Library, "IOUSBGetBillboardDescriptor"))(arg_bosDescriptor);

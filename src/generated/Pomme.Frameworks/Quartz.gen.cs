@@ -1867,6 +1867,13 @@ public static unsafe partial class Quartz
         public Quartz.IKFilterUIView ViewForUIConfigurationExcludedKeys(Foundation.NSDictionary arg_inUIConfiguration, Foundation.NSArray arg_inKeys) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSDictionary, Foundation.NSArray, Quartz.IKFilterUIView>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ViewForUIConfigurationExcludedKeys.Value, Native.Library, "viewForUIConfiguration:excludedKeys:"u8), arg_inUIConfiguration, arg_inKeys);
     }
+    public const uint IKCellsStyleNone = unchecked((uint)0);
+    public const uint IKCellsStyleShadowed = unchecked((uint)1);
+    public const uint IKCellsStyleOutlined = unchecked((uint)2);
+    public const uint IKCellsStyleTitled = unchecked((uint)4);
+    public const uint IKCellsStyleSubtitled = unchecked((uint)8);
+    public const uint IKGroupBezelStyle = unchecked((uint)0);
+    public const uint IKGroupDisclosureStyle = unchecked((uint)1);
     private static class Cache_QCPlugInAttributeNameKey { internal static nint Value; }
     public static Foundation.NSString QCPlugInAttributeNameKey => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_QCPlugInAttributeNameKey.Value, Native.Library, "QCPlugInAttributeNameKey");
     private static class Cache_QCPlugInAttributeDescriptionKey { internal static nint Value; }

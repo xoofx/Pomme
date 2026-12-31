@@ -6,6 +6,13 @@ public static unsafe partial class ColorSync
 {
     internal const string ColorSyncLibraryName = "/System/Library/Frameworks/ColorSync.framework/ColorSync";
     internal static class Native { internal static readonly nint Library = ObjCRuntime.LoadLibrary(ColorSyncLibraryName); }
+    [StructLayout(LayoutKind.Explicit, Size = 16, Pack = 1)]
+    public partial struct ColorSyncMD5
+    {
+        [System.Runtime.CompilerServices.InlineArray(16)]
+        public struct Array_digest { private byte _element0; }
+        [FieldOffset(0)] public Array_digest digest;
+    }
     public enum ColorSyncDataDepth : uint
     {
         kColorSync1BitGamut = unchecked((uint)1),
@@ -27,6 +34,13 @@ public static unsafe partial class ColorSync
         kColorSyncAlphaNoneSkipLast = unchecked((uint)5),
         kColorSyncAlphaNoneSkipFirst = unchecked((uint)6),
     }
+    public const uint kColorSyncAlphaInfoMask = unchecked((uint)31);
+    public const uint kColorSyncByteOrderMask = unchecked((uint)28672);
+    public const uint kColorSyncByteOrderDefault = unchecked((uint)0);
+    public const uint kColorSyncByteOrder16Little = unchecked((uint)4096);
+    public const uint kColorSyncByteOrder32Little = unchecked((uint)8192);
+    public const uint kColorSyncByteOrder16Big = unchecked((uint)12288);
+    public const uint kColorSyncByteOrder32Big = unchecked((uint)16384);
     private static class Cache_ColorSyncProfileGetTypeID { internal static nint Value; }
     public static ulong ColorSyncProfileGetTypeID() =>
         ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_ColorSyncProfileGetTypeID.Value, Native.Library, "ColorSyncProfileGetTypeID"))();
@@ -84,6 +98,9 @@ public static unsafe partial class ColorSync
     private static class Cache_ColorSyncProfileEstimateGamma { internal static nint Value; }
     public static float ColorSyncProfileEstimateGamma(void* arg_prof, void** arg_error) =>
         ((delegate* unmanaged<void*, void**, float>) ObjCRuntime.Export(ref Cache_ColorSyncProfileEstimateGamma.Value, Native.Library, "ColorSyncProfileEstimateGamma"))(arg_prof, arg_error);
+    private static class Cache_ColorSyncProfileGetMD5 { internal static nint Value; }
+    public static ColorSync.ColorSyncMD5 ColorSyncProfileGetMD5(void* arg_prof) =>
+        ((delegate* unmanaged<void*, ColorSync.ColorSyncMD5>) ObjCRuntime.Export(ref Cache_ColorSyncProfileGetMD5.Value, Native.Library, "ColorSyncProfileGetMD5"))(arg_prof);
     private static class Cache_ColorSyncProfileCopyData { internal static nint Value; }
     public static void* ColorSyncProfileCopyData(void* arg_prof, void** arg_error) =>
         ((delegate* unmanaged<void*, void**, void*>) ObjCRuntime.Export(ref Cache_ColorSyncProfileCopyData.Value, Native.Library, "ColorSyncProfileCopyData"))(arg_prof, arg_error);

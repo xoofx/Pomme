@@ -12,6 +12,27 @@ public static unsafe partial class ApplicationServices
         [FieldOffset(0)] public short fontFamily;
         [FieldOffset(2)] public short fontStyle;
     }
+    [StructLayout(LayoutKind.Explicit, Size = 64, Pack = 2)]
+    public partial struct FMFontFamilyIterator
+    {
+        [System.Runtime.CompilerServices.InlineArray(16)]
+        public struct Array_reserved { private uint _element0; }
+        [FieldOffset(0)] public Array_reserved reserved;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 64, Pack = 2)]
+    public partial struct FMFontIterator
+    {
+        [System.Runtime.CompilerServices.InlineArray(16)]
+        public struct Array_reserved { private uint _element0; }
+        [FieldOffset(0)] public Array_reserved reserved;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 64, Pack = 2)]
+    public partial struct FMFontFamilyInstanceIterator
+    {
+        [System.Runtime.CompilerServices.InlineArray(16)]
+        public struct Array_reserved { private uint _element0; }
+        [FieldOffset(0)] public Array_reserved reserved;
+    }
     [StructLayout(LayoutKind.Explicit, Size = 116, Pack = 2)]
     public partial struct ATSFontMetrics
     {
@@ -30,6 +51,25 @@ public static unsafe partial class ApplicationServices
         [FieldOffset(92)] public double italicAngle;
         [FieldOffset(100)] public double underlinePosition;
         [FieldOffset(108)] public double underlineThickness;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 24, Pack = 2)]
+    public partial struct ATSUCurvePath
+    {
+        [FieldOffset(0)] public uint vectors;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_controlBits { private uint _element0; }
+        [FieldOffset(4)] public Array_controlBits controlBits;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_vector { private CoreFoundation.CGPoint _element0; }
+        [FieldOffset(8)] public Array_vector vector;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 28, Pack = 2)]
+    public partial struct ATSUCurvePaths
+    {
+        [FieldOffset(0)] public uint contours;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_contour { private ApplicationServices.ATSUCurvePath _element0; }
+        [FieldOffset(4)] public Array_contour contour;
     }
     [StructLayout(LayoutKind.Explicit, Size = 48, Pack = 2)]
     public partial struct ATSGlyphIdealMetrics
@@ -104,6 +144,59 @@ public static unsafe partial class ApplicationServices
         [FieldOffset(2)] public ushort Y;
         [FieldOffset(4)] public ushort Z;
     }
+    [StructLayout(LayoutKind.Explicit, Size = 128, Pack = 2)]
+    public partial struct CM2Header
+    {
+        [FieldOffset(0)] public uint size;
+        [FieldOffset(4)] public uint CMMType;
+        [FieldOffset(8)] public uint profileVersion;
+        [FieldOffset(12)] public uint profileClass;
+        [FieldOffset(16)] public uint dataColorSpace;
+        [FieldOffset(20)] public uint profileConnectionSpace;
+        [FieldOffset(24)] public ApplicationServices.CMDateTime dateTime;
+        [FieldOffset(36)] public uint CS2profileSignature;
+        [FieldOffset(40)] public uint platform;
+        [FieldOffset(44)] public uint flags;
+        [FieldOffset(48)] public uint deviceManufacturer;
+        [FieldOffset(52)] public uint deviceModel;
+        [System.Runtime.CompilerServices.InlineArray(2)]
+        public struct Array_deviceAttributes { private uint _element0; }
+        [FieldOffset(56)] public Array_deviceAttributes deviceAttributes;
+        [FieldOffset(64)] public uint renderingIntent;
+        [FieldOffset(68)] public ApplicationServices.CMFixedXYZColor white;
+        [FieldOffset(80)] public uint creator;
+        [System.Runtime.CompilerServices.InlineArray(44)]
+        public struct Array_reserved { private sbyte _element0; }
+        [FieldOffset(84)] public Array_reserved reserved;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 128, Pack = 2)]
+    public partial struct CM4Header
+    {
+        [FieldOffset(0)] public uint size;
+        [FieldOffset(4)] public uint CMMType;
+        [FieldOffset(8)] public uint profileVersion;
+        [FieldOffset(12)] public uint profileClass;
+        [FieldOffset(16)] public uint dataColorSpace;
+        [FieldOffset(20)] public uint profileConnectionSpace;
+        [FieldOffset(24)] public ApplicationServices.CMDateTime dateTime;
+        [FieldOffset(36)] public uint CS2profileSignature;
+        [FieldOffset(40)] public uint platform;
+        [FieldOffset(44)] public uint flags;
+        [FieldOffset(48)] public uint deviceManufacturer;
+        [FieldOffset(52)] public uint deviceModel;
+        [System.Runtime.CompilerServices.InlineArray(2)]
+        public struct Array_deviceAttributes { private uint _element0; }
+        [FieldOffset(56)] public Array_deviceAttributes deviceAttributes;
+        [FieldOffset(64)] public uint renderingIntent;
+        [FieldOffset(68)] public ApplicationServices.CMFixedXYZColor white;
+        [FieldOffset(80)] public uint creator;
+        [System.Runtime.CompilerServices.InlineArray(16)]
+        public struct Array_digest { private byte _element0; }
+        [FieldOffset(84)] public Array_digest digest;
+        [System.Runtime.CompilerServices.InlineArray(28)]
+        public struct Array_reserved { private sbyte _element0; }
+        [FieldOffset(100)] public Array_reserved reserved;
+    }
     [StructLayout(LayoutKind.Explicit, Size = 12, Pack = 2)]
     public partial struct CMTagRecord
     {
@@ -111,12 +204,89 @@ public static unsafe partial class ApplicationServices
         [FieldOffset(4)] public uint elementOffset;
         [FieldOffset(8)] public uint elementSize;
     }
+    [StructLayout(LayoutKind.Explicit, Size = 16, Pack = 2)]
+    public partial struct CMTagElemTable
+    {
+        [FieldOffset(0)] public uint count;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_tagList { private ApplicationServices.CMTagRecord _element0; }
+        [FieldOffset(4)] public Array_tagList tagList;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 146, Pack = 2)]
+    public partial struct CM2Profile
+    {
+        [FieldOffset(0)] public ApplicationServices.CM2Header header;
+        [FieldOffset(128)] public ApplicationServices.CMTagElemTable tagTable;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_elemData { private sbyte _element0; }
+        [FieldOffset(144)] public Array_elemData elemData;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 44, Pack = 2)]
+    public partial struct CMAdaptationMatrixType
+    {
+        [FieldOffset(0)] public uint typeDescriptor;
+        [FieldOffset(4)] public uint reserved;
+        [System.Runtime.CompilerServices.InlineArray(9)]
+        public struct Array_adaptationMatrix { private int _element0; }
+        [FieldOffset(8)] public Array_adaptationMatrix adaptationMatrix;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 14, Pack = 2)]
+    public partial struct CMCurveType
+    {
+        [FieldOffset(0)] public uint typeDescriptor;
+        [FieldOffset(4)] public uint reserved;
+        [FieldOffset(8)] public uint countValue;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_data { private ushort _element0; }
+        [FieldOffset(12)] public Array_data data;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 14, Pack = 2)]
+    public partial struct CMDataType
+    {
+        [FieldOffset(0)] public uint typeDescriptor;
+        [FieldOffset(4)] public uint reserved;
+        [FieldOffset(8)] public uint dataFlag;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_data { private sbyte _element0; }
+        [FieldOffset(12)] public Array_data data;
+    }
     [StructLayout(LayoutKind.Explicit, Size = 20, Pack = 2)]
     public partial struct CMDateTimeType
     {
         [FieldOffset(0)] public uint typeDescriptor;
         [FieldOffset(4)] public uint reserved;
         [FieldOffset(8)] public ApplicationServices.CMDateTime dateTime;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 34, Pack = 2)]
+    public partial struct CMMultiFunctLutType
+    {
+        [FieldOffset(0)] public uint typeDescriptor;
+        [FieldOffset(4)] public uint reserved;
+        [FieldOffset(8)] public byte inputChannels;
+        [FieldOffset(9)] public byte outputChannels;
+        [FieldOffset(10)] public ushort reserved2;
+        [FieldOffset(12)] public uint offsetBcurves;
+        [FieldOffset(16)] public uint offsetMatrix;
+        [FieldOffset(20)] public uint offsetMcurves;
+        [FieldOffset(24)] public uint offsetCLUT;
+        [FieldOffset(28)] public uint offsetAcurves;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_data { private byte _element0; }
+        [FieldOffset(32)] public Array_data data;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 22, Pack = 1)]
+    public partial struct CMMultiFunctCLUTType
+    {
+        [System.Runtime.CompilerServices.InlineArray(16)]
+        public struct Array_gridPoints { private byte _element0; }
+        [FieldOffset(0)] public Array_gridPoints gridPoints;
+        [FieldOffset(16)] public byte entrySize;
+        [System.Runtime.CompilerServices.InlineArray(3)]
+        public struct Array_reserved { private byte _element0; }
+        [FieldOffset(17)] public Array_reserved reserved;
+        [System.Runtime.CompilerServices.InlineArray(2)]
+        public struct Array_data { private byte _element0; }
+        [FieldOffset(20)] public Array_data data;
     }
     [StructLayout(LayoutKind.Explicit, Size = 36, Pack = 2)]
     public partial struct CMMeasurementType
@@ -129,6 +299,112 @@ public static unsafe partial class ApplicationServices
         [FieldOffset(28)] public uint flare;
         [FieldOffset(32)] public uint illuminant;
     }
+    [StructLayout(LayoutKind.Explicit, Size = 18, Pack = 2)]
+    public partial struct CMNamedColorType
+    {
+        [FieldOffset(0)] public uint typeDescriptor;
+        [FieldOffset(4)] public uint reserved;
+        [FieldOffset(8)] public uint vendorFlag;
+        [FieldOffset(12)] public uint count;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_prefixName { private byte _element0; }
+        [FieldOffset(16)] public Array_prefixName prefixName;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 40, Pack = 2)]
+    public partial struct CMNamedColor2EntryType
+    {
+        [System.Runtime.CompilerServices.InlineArray(32)]
+        public struct Array_rootName { private byte _element0; }
+        [FieldOffset(0)] public Array_rootName rootName;
+        [System.Runtime.CompilerServices.InlineArray(3)]
+        public struct Array_PCSColorCoords { private ushort _element0; }
+        [FieldOffset(32)] public Array_PCSColorCoords PCSColorCoords;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_DeviceColorCoords { private ushort _element0; }
+        [FieldOffset(38)] public Array_DeviceColorCoords DeviceColorCoords;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 86, Pack = 2)]
+    public partial struct CMNamedColor2Type
+    {
+        [FieldOffset(0)] public uint typeDescriptor;
+        [FieldOffset(4)] public uint reserved;
+        [FieldOffset(8)] public uint vendorFlag;
+        [FieldOffset(12)] public uint count;
+        [FieldOffset(16)] public uint deviceChannelCount;
+        [System.Runtime.CompilerServices.InlineArray(32)]
+        public struct Array_prefixName { private byte _element0; }
+        [FieldOffset(20)] public Array_prefixName prefixName;
+        [System.Runtime.CompilerServices.InlineArray(32)]
+        public struct Array_suffixName { private byte _element0; }
+        [FieldOffset(52)] public Array_suffixName suffixName;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_data { private sbyte _element0; }
+        [FieldOffset(84)] public Array_data data;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 56, Pack = 2)]
+    public partial struct CMNativeDisplayInfo
+    {
+        [FieldOffset(0)] public uint dataSize;
+        [FieldOffset(4)] public ApplicationServices.CMFixedXYColor redPhosphor;
+        [FieldOffset(12)] public ApplicationServices.CMFixedXYColor greenPhosphor;
+        [FieldOffset(20)] public ApplicationServices.CMFixedXYColor bluePhosphor;
+        [FieldOffset(28)] public ApplicationServices.CMFixedXYColor whitePoint;
+        [FieldOffset(36)] public int redGammaValue;
+        [FieldOffset(40)] public int greenGammaValue;
+        [FieldOffset(44)] public int blueGammaValue;
+        [FieldOffset(48)] public ushort gammaChannels;
+        [FieldOffset(50)] public ushort gammaEntryCount;
+        [FieldOffset(52)] public ushort gammaEntrySize;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_gammaData { private sbyte _element0; }
+        [FieldOffset(54)] public Array_gammaData gammaData;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 64, Pack = 2)]
+    public partial struct CMNativeDisplayInfoType
+    {
+        [FieldOffset(0)] public uint typeDescriptor;
+        [FieldOffset(4)] public uint reserved;
+        [FieldOffset(8)] public ApplicationServices.CMNativeDisplayInfo nativeDisplayInfo;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 16, Pack = 2)]
+    public partial struct CMParametricCurveType
+    {
+        [FieldOffset(0)] public uint typeDescriptor;
+        [FieldOffset(4)] public uint reserved;
+        [FieldOffset(8)] public ushort functionType;
+        [FieldOffset(10)] public ushort reserved2;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_value { private int _element0; }
+        [FieldOffset(12)] public Array_value value;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 14, Pack = 2)]
+    public partial struct CMTextDescriptionType
+    {
+        [FieldOffset(0)] public uint typeDescriptor;
+        [FieldOffset(4)] public uint reserved;
+        [FieldOffset(8)] public uint ASCIICount;
+        [System.Runtime.CompilerServices.InlineArray(2)]
+        public struct Array_ASCIIName { private byte _element0; }
+        [FieldOffset(12)] public Array_ASCIIName ASCIIName;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 10, Pack = 2)]
+    public partial struct CMTextType
+    {
+        [FieldOffset(0)] public uint typeDescriptor;
+        [FieldOffset(4)] public uint reserved;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_text { private byte _element0; }
+        [FieldOffset(8)] public Array_text text;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 10, Pack = 2)]
+    public partial struct CMUnicodeTextType
+    {
+        [FieldOffset(0)] public uint typeDescriptor;
+        [FieldOffset(4)] public uint reserved;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_text { private ushort _element0; }
+        [FieldOffset(8)] public Array_text text;
+    }
     [StructLayout(LayoutKind.Explicit, Size = 12, Pack = 2)]
     public partial struct CMScreeningChannelRec
     {
@@ -136,12 +412,77 @@ public static unsafe partial class ApplicationServices
         [FieldOffset(4)] public int angle;
         [FieldOffset(8)] public uint spotFunction;
     }
+    [StructLayout(LayoutKind.Explicit, Size = 28, Pack = 2)]
+    public partial struct CMScreeningType
+    {
+        [FieldOffset(0)] public uint typeDescriptor;
+        [FieldOffset(4)] public uint reserved;
+        [FieldOffset(8)] public uint screeningFlag;
+        [FieldOffset(12)] public uint channelCount;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_channelInfo { private ApplicationServices.CMScreeningChannelRec _element0; }
+        [FieldOffset(16)] public Array_channelInfo channelInfo;
+    }
     [StructLayout(LayoutKind.Explicit, Size = 12, Pack = 2)]
     public partial struct CMSignatureType
     {
         [FieldOffset(0)] public uint typeDescriptor;
         [FieldOffset(4)] public uint reserved;
         [FieldOffset(8)] public uint signature;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 12, Pack = 2)]
+    public partial struct CMS15Fixed16ArrayType
+    {
+        [FieldOffset(0)] public uint typeDescriptor;
+        [FieldOffset(4)] public uint reserved;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_value { private int _element0; }
+        [FieldOffset(8)] public Array_value value;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 12, Pack = 2)]
+    public partial struct CMU16Fixed16ArrayType
+    {
+        [FieldOffset(0)] public uint typeDescriptor;
+        [FieldOffset(4)] public uint reserved;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_value { private uint _element0; }
+        [FieldOffset(8)] public Array_value value;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 10, Pack = 2)]
+    public partial struct CMUInt8ArrayType
+    {
+        [FieldOffset(0)] public uint typeDescriptor;
+        [FieldOffset(4)] public uint reserved;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_value { private byte _element0; }
+        [FieldOffset(8)] public Array_value value;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 10, Pack = 2)]
+    public partial struct CMUInt16ArrayType
+    {
+        [FieldOffset(0)] public uint typeDescriptor;
+        [FieldOffset(4)] public uint reserved;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_value { private ushort _element0; }
+        [FieldOffset(8)] public Array_value value;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 12, Pack = 2)]
+    public partial struct CMUInt32ArrayType
+    {
+        [FieldOffset(0)] public uint typeDescriptor;
+        [FieldOffset(4)] public uint reserved;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_value { private uint _element0; }
+        [FieldOffset(8)] public Array_value value;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 12, Pack = 2)]
+    public partial struct CMUInt64ArrayType
+    {
+        [FieldOffset(0)] public uint typeDescriptor;
+        [FieldOffset(4)] public uint reserved;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_value { private uint _element0; }
+        [FieldOffset(8)] public Array_value value;
     }
     [StructLayout(LayoutKind.Explicit, Size = 36, Pack = 2)]
     public partial struct CMViewingConditionsType
@@ -152,11 +493,60 @@ public static unsafe partial class ApplicationServices
         [FieldOffset(20)] public ApplicationServices.CMFixedXYZColor surround;
         [FieldOffset(32)] public uint stdIlluminant;
     }
+    [StructLayout(LayoutKind.Explicit, Size = 20, Pack = 2)]
+    public partial struct CMXYZType
+    {
+        [FieldOffset(0)] public uint typeDescriptor;
+        [FieldOffset(4)] public uint reserved;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_XYZ { private ApplicationServices.CMFixedXYZColor _element0; }
+        [FieldOffset(8)] public Array_XYZ XYZ;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 14, Pack = 2)]
+    public partial struct CMProfileSequenceDescType
+    {
+        [FieldOffset(0)] public uint typeDescriptor;
+        [FieldOffset(4)] public uint reserved;
+        [FieldOffset(8)] public uint count;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_data { private sbyte _element0; }
+        [FieldOffset(12)] public Array_data data;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 14, Pack = 2)]
+    public partial struct CMUcrBgType
+    {
+        [FieldOffset(0)] public uint typeDescriptor;
+        [FieldOffset(4)] public uint reserved;
+        [FieldOffset(8)] public uint ucrCount;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_ucrValues { private ushort _element0; }
+        [FieldOffset(12)] public Array_ucrValues ucrValues;
+    }
     [StructLayout(LayoutKind.Explicit, Size = 8, Pack = 2)]
     public partial struct CMIntentCRDVMSize
     {
         [FieldOffset(0)] public uint renderingIntent;
         [FieldOffset(4)] public uint VMSize;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 20, Pack = 2)]
+    public partial struct CMPS2CRDVMSizeType
+    {
+        [FieldOffset(0)] public uint typeDescriptor;
+        [FieldOffset(4)] public uint reserved;
+        [FieldOffset(8)] public uint count;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_intentCRD { private ApplicationServices.CMIntentCRDVMSize _element0; }
+        [FieldOffset(12)] public Array_intentCRD intentCRD;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 8, Pack = 2)]
+    public partial struct CMVideoCardGammaTable
+    {
+        [FieldOffset(0)] public ushort channels;
+        [FieldOffset(2)] public ushort entryCount;
+        [FieldOffset(4)] public ushort entrySize;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_data { private sbyte _element0; }
+        [FieldOffset(6)] public Array_data data;
     }
     [StructLayout(LayoutKind.Explicit, Size = 36, Pack = 2)]
     public partial struct CMVideoCardGammaFormula
@@ -190,6 +580,18 @@ public static unsafe partial class ApplicationServices
         [FieldOffset(4)] public uint reserved;
         [FieldOffset(8)] public ApplicationServices.CMMakeAndModel makeAndModel;
     }
+    [StructLayout(LayoutKind.Explicit, Size = 12, Pack = 2)]
+    public partial struct CMMultiLocalizedUniCodeEntryRec
+    {
+        [System.Runtime.CompilerServices.InlineArray(2)]
+        public struct Array_languageCode { private sbyte _element0; }
+        [FieldOffset(0)] public Array_languageCode languageCode;
+        [System.Runtime.CompilerServices.InlineArray(2)]
+        public struct Array_regionCode { private sbyte _element0; }
+        [FieldOffset(2)] public Array_regionCode regionCode;
+        [FieldOffset(4)] public uint textLength;
+        [FieldOffset(8)] public uint textOffset;
+    }
     [StructLayout(LayoutKind.Explicit, Size = 16, Pack = 2)]
     public partial struct CMMultiLocalizedUniCodeType
     {
@@ -204,6 +606,17 @@ public static unsafe partial class ApplicationServices
         [FieldOffset(0)] public uint renderingIntent;
         [FieldOffset(4)] public uint transformTag;
         [FieldOffset(8)] public void* profile;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 32, Pack = 8)]
+    public partial struct NCMConcatProfileSet
+    {
+        [FieldOffset(0)] public uint cmm;
+        [FieldOffset(4)] public uint flags;
+        [FieldOffset(8)] public uint flagsMask;
+        [FieldOffset(12)] public uint profileCount;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_profileSpecs { private ApplicationServices.NCMConcatProfileSpec _element0; }
+        [FieldOffset(16)] public Array_profileSpecs profileSpecs;
     }
     [StructLayout(LayoutKind.Explicit, Size = 6, Pack = 2)]
     public partial struct CMRGBColor
@@ -267,10 +680,60 @@ public static unsafe partial class ApplicationServices
     {
         [FieldOffset(0)] public ushort gray;
     }
+    [StructLayout(LayoutKind.Explicit, Size = 5, Pack = 1)]
+    public partial struct CMMultichannel5Color
+    {
+        [System.Runtime.CompilerServices.InlineArray(5)]
+        public struct Array_components { private byte _element0; }
+        [FieldOffset(0)] public Array_components components;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 6, Pack = 1)]
+    public partial struct CMMultichannel6Color
+    {
+        [System.Runtime.CompilerServices.InlineArray(6)]
+        public struct Array_components { private byte _element0; }
+        [FieldOffset(0)] public Array_components components;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 7, Pack = 1)]
+    public partial struct CMMultichannel7Color
+    {
+        [System.Runtime.CompilerServices.InlineArray(7)]
+        public struct Array_components { private byte _element0; }
+        [FieldOffset(0)] public Array_components components;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 8, Pack = 1)]
+    public partial struct CMMultichannel8Color
+    {
+        [System.Runtime.CompilerServices.InlineArray(8)]
+        public struct Array_components { private byte _element0; }
+        [FieldOffset(0)] public Array_components components;
+    }
     [StructLayout(LayoutKind.Explicit, Size = 4, Pack = 4)]
     public partial struct CMNamedColor
     {
         [FieldOffset(0)] public uint namedColorIndex;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 904, Pack = 8)]
+    public partial struct CMMInfo
+    {
+        [FieldOffset(0)] public nuint dataSize;
+        [FieldOffset(8)] public uint CMMType;
+        [FieldOffset(12)] public uint CMMMfr;
+        [FieldOffset(16)] public uint CMMVersion;
+        [System.Runtime.CompilerServices.InlineArray(32)]
+        public struct Array_ASCIIName { private byte _element0; }
+        [FieldOffset(20)] public Array_ASCIIName ASCIIName;
+        [System.Runtime.CompilerServices.InlineArray(256)]
+        public struct Array_ASCIIDesc { private byte _element0; }
+        [FieldOffset(52)] public Array_ASCIIDesc ASCIIDesc;
+        [FieldOffset(312)] public ulong UniCodeNameCount;
+        [System.Runtime.CompilerServices.InlineArray(32)]
+        public struct Array_UniCodeName { private ushort _element0; }
+        [FieldOffset(320)] public Array_UniCodeName UniCodeName;
+        [FieldOffset(384)] public ulong UniCodeDescCount;
+        [System.Runtime.CompilerServices.InlineArray(256)]
+        public struct Array_UniCodeDesc { private ushort _element0; }
+        [FieldOffset(392)] public Array_UniCodeDesc UniCodeDesc;
     }
     [StructLayout(LayoutKind.Explicit, Size = 56, Pack = 8)]
     public partial struct CMBitmap
@@ -288,6 +751,13 @@ public static unsafe partial class ApplicationServices
     public partial struct CMHandleLocation
     {
         [FieldOffset(0)] public sbyte** h;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 1024, Pack = 1)]
+    public partial struct CMPathLocation
+    {
+        [System.Runtime.CompilerServices.InlineArray(1024)]
+        public struct Array_path { private sbyte _element0; }
+        [FieldOffset(0)] public Array_path path;
     }
     [StructLayout(LayoutKind.Explicit, Size = 16, Pack = 8)]
     public partial struct CMBufferLocation
@@ -327,6 +797,34 @@ public static unsafe partial class ApplicationServices
         [FieldOffset(0)] public short value;
         [FieldOffset(2)] public ApplicationServices.RGBColor rgb;
     }
+    [StructLayout(LayoutKind.Explicit, Size = 16, Pack = 2)]
+    public partial struct ColorTable
+    {
+        [FieldOffset(0)] public int ctSeed;
+        [FieldOffset(4)] public short ctFlags;
+        [FieldOffset(6)] public short ctSize;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_ctTable { private ApplicationServices.ColorSpec _element0; }
+        [FieldOffset(8)] public Array_ctTable ctTable;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 8, Pack = 1)]
+    public partial struct Pattern
+    {
+        [System.Runtime.CompilerServices.InlineArray(8)]
+        public struct Array_pat { private byte _element0; }
+        [FieldOffset(0)] public Array_pat pat;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 44, Pack = 2)]
+    public partial struct PixPat
+    {
+        [FieldOffset(0)] public short patType;
+        [FieldOffset(2)] public void** patMap;
+        [FieldOffset(10)] public sbyte** patData;
+        [FieldOffset(18)] public sbyte** patXData;
+        [FieldOffset(26)] public short patXValid;
+        [FieldOffset(28)] public sbyte** patXMap;
+        [FieldOffset(36)] public ApplicationServices.Pattern pat1Data;
+    }
     [StructLayout(LayoutKind.Explicit, Size = 8, Pack = 2)]
     public partial struct FontInfo
     {
@@ -364,6 +862,102 @@ public static unsafe partial class ApplicationServices
         [FieldOffset(144)] public void* newProc5;
         [FieldOffset(152)] public void* newProc6;
     }
+    [StructLayout(LayoutKind.Explicit, Size = 174, Pack = 2)]
+    public partial struct GrafPort
+    {
+        [System.Runtime.CompilerServices.InlineArray(87)]
+        public struct Array_whatever { private short _element0; }
+        [FieldOffset(0)] public Array_whatever whatever;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 260, Pack = 2)]
+    public partial struct ICFontRecord
+    {
+        [FieldOffset(0)] public short size;
+        [FieldOffset(2)] public byte face;
+        [FieldOffset(3)] public sbyte pad;
+        [System.Runtime.CompilerServices.InlineArray(256)]
+        public struct Array_font { private byte _element0; }
+        [FieldOffset(4)] public Array_font font;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 512, Pack = 1)]
+    public partial struct ICCharTable
+    {
+        [System.Runtime.CompilerServices.InlineArray(256)]
+        public struct Array_netToMac { private byte _element0; }
+        [FieldOffset(0)] public Array_netToMac netToMac;
+        [System.Runtime.CompilerServices.InlineArray(256)]
+        public struct Array_macToNet { private byte _element0; }
+        [FieldOffset(256)] public Array_macToNet macToNet;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 68, Pack = 2)]
+    public partial struct ICAppSpec
+    {
+        [FieldOffset(0)] public uint fCreator;
+        [System.Runtime.CompilerServices.InlineArray(64)]
+        public struct Array_name { private byte _element0; }
+        [FieldOffset(4)] public Array_name name;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 70, Pack = 2)]
+    public partial struct ICAppSpecList
+    {
+        [FieldOffset(0)] public short numberOfItems;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_appSpecs { private ApplicationServices.ICAppSpec _element0; }
+        [FieldOffset(2)] public Array_appSpecs appSpecs;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 112, Pack = 2)]
+    public partial struct ICFileSpec
+    {
+        [System.Runtime.CompilerServices.InlineArray(32)]
+        public struct Array_volName { private byte _element0; }
+        [FieldOffset(0)] public Array_volName volName;
+        [FieldOffset(32)] public int volCreationDate;
+        [FieldOffset(36)] public CoreServices.FSSpec fss;
+        [FieldOffset(106)] public CoreServices.AliasRecord alias;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 1302, Pack = 2)]
+    public partial struct ICMapEntry
+    {
+        [FieldOffset(0)] public short totalLength;
+        [FieldOffset(2)] public short fixedLength;
+        [FieldOffset(4)] public short version;
+        [FieldOffset(6)] public uint fileType;
+        [FieldOffset(10)] public uint fileCreator;
+        [FieldOffset(14)] public uint postCreator;
+        [FieldOffset(18)] public int flags;
+        [System.Runtime.CompilerServices.InlineArray(256)]
+        public struct Array_extension { private byte _element0; }
+        [FieldOffset(22)] public Array_extension extension;
+        [System.Runtime.CompilerServices.InlineArray(256)]
+        public struct Array_creatorAppName { private byte _element0; }
+        [FieldOffset(278)] public Array_creatorAppName creatorAppName;
+        [System.Runtime.CompilerServices.InlineArray(256)]
+        public struct Array_postAppName { private byte _element0; }
+        [FieldOffset(534)] public Array_postAppName postAppName;
+        [System.Runtime.CompilerServices.InlineArray(256)]
+        public struct Array_MIMEType { private byte _element0; }
+        [FieldOffset(790)] public Array_MIMEType MIMEType;
+        [System.Runtime.CompilerServices.InlineArray(256)]
+        public struct Array_entryName { private byte _element0; }
+        [FieldOffset(1046)] public Array_entryName entryName;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 260, Pack = 2)]
+    public partial struct ICServiceEntry
+    {
+        [System.Runtime.CompilerServices.InlineArray(256)]
+        public struct Array_name { private byte _element0; }
+        [FieldOffset(0)] public Array_name name;
+        [FieldOffset(256)] public short port;
+        [FieldOffset(258)] public short flags;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 262, Pack = 2)]
+    public partial struct ICServices
+    {
+        [FieldOffset(0)] public short count;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_services { private ApplicationServices.ICServiceEntry _element0; }
+        [FieldOffset(2)] public Array_services services;
+    }
     [StructLayout(LayoutKind.Explicit, Size = 10, Pack = 2)]
     public partial struct SizeResourceRec
     {
@@ -384,6 +978,19 @@ public static unsafe partial class ApplicationServices
     {
         [FieldOffset(0)] public double hRes;
         [FieldOffset(8)] public double vRes;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 99, Pack = 1)]
+    public partial struct PMLanguageInfo
+    {
+        [System.Runtime.CompilerServices.InlineArray(33)]
+        public struct Array_level { private byte _element0; }
+        [FieldOffset(0)] public Array_level level;
+        [System.Runtime.CompilerServices.InlineArray(33)]
+        public struct Array_version { private byte _element0; }
+        [FieldOffset(33)] public Array_version version;
+        [System.Runtime.CompilerServices.InlineArray(33)]
+        public struct Array_release { private byte _element0; }
+        [FieldOffset(66)] public Array_release release;
     }
     public readonly partial struct PDEPlugInProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -493,6 +1100,28 @@ public static unsafe partial class ApplicationServices
         [FieldOffset(22)] public short leading;
         [FieldOffset(24)] public short rowWords;
     }
+    [StructLayout(LayoutKind.Explicit, Size = 52, Pack = 2)]
+    public partial struct FamRec
+    {
+        [FieldOffset(0)] public short ffFlags;
+        [FieldOffset(2)] public short ffFamID;
+        [FieldOffset(4)] public short ffFirstChar;
+        [FieldOffset(6)] public short ffLastChar;
+        [FieldOffset(8)] public short ffAscent;
+        [FieldOffset(10)] public short ffDescent;
+        [FieldOffset(12)] public short ffLeading;
+        [FieldOffset(14)] public short ffWidMax;
+        [FieldOffset(16)] public int ffWTabOff;
+        [FieldOffset(20)] public int ffKernOff;
+        [FieldOffset(24)] public int ffStylOff;
+        [System.Runtime.CompilerServices.InlineArray(9)]
+        public struct Array_ffProperty { private short _element0; }
+        [FieldOffset(28)] public Array_ffProperty ffProperty;
+        [System.Runtime.CompilerServices.InlineArray(2)]
+        public struct Array_ffIntl { private short _element0; }
+        [FieldOffset(46)] public Array_ffIntl ffIntl;
+        [FieldOffset(50)] public short ffVersion;
+    }
     [StructLayout(LayoutKind.Explicit, Size = 6, Pack = 2)]
     public partial struct AsscEntry
     {
@@ -504,6 +1133,24 @@ public static unsafe partial class ApplicationServices
     public partial struct FontAssoc
     {
         [FieldOffset(0)] public short numAssoc;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 58, Pack = 2)]
+    public partial struct StyleTable
+    {
+        [FieldOffset(0)] public short fontClass;
+        [FieldOffset(2)] public int offset;
+        [FieldOffset(6)] public int reserved;
+        [System.Runtime.CompilerServices.InlineArray(48)]
+        public struct Array_indexes { private sbyte _element0; }
+        [FieldOffset(10)] public Array_indexes indexes;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 258, Pack = 2)]
+    public partial struct NameTable
+    {
+        [FieldOffset(0)] public short stringCount;
+        [System.Runtime.CompilerServices.InlineArray(256)]
+        public struct Array_baseFontName { private byte _element0; }
+        [FieldOffset(2)] public Array_baseFontName baseFontName;
     }
     [StructLayout(LayoutKind.Explicit, Size = 4, Pack = 2)]
     public partial struct KernPair
@@ -570,6 +1217,15 @@ public static unsafe partial class ApplicationServices
         [FieldOffset(32)] public short screenX;
         [FieldOffset(34)] public short caretX;
     }
+    [StructLayout(LayoutKind.Explicit, Size = 52, Pack = 2)]
+    public partial struct ATSUGlyphInfoArray
+    {
+        [FieldOffset(0)] public void* layout;
+        [FieldOffset(8)] public ulong numGlyphs;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_glyphs { private ApplicationServices.ATSUGlyphInfo _element0; }
+        [FieldOffset(16)] public Array_glyphs glyphs;
+    }
     [StructLayout(LayoutKind.Explicit, Size = 8, Pack = 2)]
     public partial struct ATSUStyleRunInfo
     {
@@ -593,11 +1249,43 @@ public static unsafe partial class ApplicationServices
         [FieldOffset(8)] public uint offsetToLayoutControls;
         [FieldOffset(12)] public uint offsetToLineInfo;
     }
+    [StructLayout(LayoutKind.Explicit, Size = 20, Pack = 2)]
+    public partial struct ATSFlatDataTextLayoutHeader
+    {
+        [FieldOffset(0)] public uint numFlattenedTextLayouts;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_flattenedTextLayouts { private ApplicationServices.ATSFlatDataTextLayoutDataHeader _element0; }
+        [FieldOffset(4)] public Array_flattenedTextLayouts flattenedTextLayouts;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 16, Pack = 2)]
+    public partial struct ATSFlatDataLayoutControlsDataHeader
+    {
+        [FieldOffset(0)] public uint numberOfLayoutControls;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_controlArray { private ApplicationServices.ATSUAttributeInfo _element0; }
+        [FieldOffset(4)] public Array_controlArray controlArray;
+    }
     [StructLayout(LayoutKind.Explicit, Size = 8, Pack = 2)]
     public partial struct ATSFlatDataLineInfoData
     {
         [FieldOffset(0)] public uint lineLength;
         [FieldOffset(4)] public uint numberOfLineControls;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 12, Pack = 2)]
+    public partial struct ATSFlatDataLineInfoHeader
+    {
+        [FieldOffset(0)] public uint numberOfLines;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_lineInfoArray { private ApplicationServices.ATSFlatDataLineInfoData _element0; }
+        [FieldOffset(4)] public Array_lineInfoArray lineInfoArray;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 12, Pack = 2)]
+    public partial struct ATSFlatDataStyleRunDataHeader
+    {
+        [FieldOffset(0)] public uint numberOfStyleRuns;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_styleRunArray { private ApplicationServices.ATSUStyleRunInfo _element0; }
+        [FieldOffset(4)] public Array_styleRunArray styleRunArray;
     }
     [StructLayout(LayoutKind.Explicit, Size = 16, Pack = 2)]
     public partial struct ATSFlatDataStyleListStyleDataHeader
@@ -606,6 +1294,14 @@ public static unsafe partial class ApplicationServices
         [FieldOffset(4)] public uint numberOfSetAttributes;
         [FieldOffset(8)] public uint numberOfSetFeatures;
         [FieldOffset(12)] public uint numberOfSetVariations;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 20, Pack = 2)]
+    public partial struct ATSFlatDataStyleListHeader
+    {
+        [FieldOffset(0)] public uint numberOfStyles;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_styleDataArray { private ApplicationServices.ATSFlatDataStyleListStyleDataHeader _element0; }
+        [FieldOffset(4)] public Array_styleDataArray styleDataArray;
     }
     [StructLayout(LayoutKind.Explicit, Size = 4, Pack = 2)]
     public partial struct ATSFlatDataStyleListFeatureData
@@ -634,11 +1330,53 @@ public static unsafe partial class ApplicationServices
         [FieldOffset(12)] public uint fontNameLanguage;
         [FieldOffset(16)] public uint fontNameLength;
     }
+    [StructLayout(LayoutKind.Explicit, Size = 24, Pack = 2)]
+    public partial struct ATSFlatDataFontSpecRawNameDataHeader
+    {
+        [FieldOffset(0)] public uint numberOfFlattenedNames;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_nameDataArray { private ApplicationServices.ATSFlatDataFontSpecRawNameData _element0; }
+        [FieldOffset(4)] public Array_nameDataArray nameDataArray;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 8, Pack = 2)]
+    public partial struct SpeechChannelRecord
+    {
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_data { private long _element0; }
+        [FieldOffset(0)] public Array_data data;
+    }
     [StructLayout(LayoutKind.Explicit, Size = 8, Pack = 2)]
     public partial struct VoiceSpec
     {
         [FieldOffset(0)] public uint creator;
         [FieldOffset(4)] public uint id;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 362, Pack = 2)]
+    public partial struct VoiceDescription
+    {
+        [FieldOffset(0)] public int length;
+        [FieldOffset(4)] public ApplicationServices.VoiceSpec voice;
+        [FieldOffset(12)] public int version;
+        [System.Runtime.CompilerServices.InlineArray(64)]
+        public struct Array_name { private byte _element0; }
+        [FieldOffset(16)] public Array_name name;
+        [System.Runtime.CompilerServices.InlineArray(256)]
+        public struct Array_comment { private byte _element0; }
+        [FieldOffset(80)] public Array_comment comment;
+        [FieldOffset(336)] public short gender;
+        [FieldOffset(338)] public short age;
+        [FieldOffset(340)] public short script;
+        [FieldOffset(342)] public short language;
+        [FieldOffset(344)] public short region;
+        [System.Runtime.CompilerServices.InlineArray(4)]
+        public struct Array_reserved { private int _element0; }
+        [FieldOffset(346)] public Array_reserved reserved;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 72, Pack = 2)]
+    public partial struct VoiceFileInfo
+    {
+        [FieldOffset(0)] public CoreServices.FSSpec fileSpec;
+        [FieldOffset(70)] public short resID;
     }
     [StructLayout(LayoutKind.Explicit, Size = 12, Pack = 2)]
     public partial struct SpeechStatusInfo
@@ -656,6 +1394,45 @@ public static unsafe partial class ApplicationServices
         [FieldOffset(4)] public long oldPos;
         [FieldOffset(12)] public short newest;
         [FieldOffset(14)] public long newPos;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 54, Pack = 2)]
+    public partial struct PhonemeInfo
+    {
+        [FieldOffset(0)] public short opcode;
+        [System.Runtime.CompilerServices.InlineArray(16)]
+        public struct Array_phStr { private byte _element0; }
+        [FieldOffset(2)] public Array_phStr phStr;
+        [System.Runtime.CompilerServices.InlineArray(32)]
+        public struct Array_exampleStr { private byte _element0; }
+        [FieldOffset(18)] public Array_exampleStr exampleStr;
+        [FieldOffset(50)] public short hiliteStart;
+        [FieldOffset(52)] public short hiliteEnd;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 56, Pack = 2)]
+    public partial struct PhonemeDescriptor
+    {
+        [FieldOffset(0)] public short phonemeCount;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_thePhonemes { private ApplicationServices.PhonemeInfo _element0; }
+        [FieldOffset(2)] public Array_thePhonemes thePhonemes;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 6, Pack = 2)]
+    public partial struct SpeechXtndData
+    {
+        [FieldOffset(0)] public uint synthCreator;
+        [System.Runtime.CompilerServices.InlineArray(2)]
+        public struct Array_synthData { private byte _element0; }
+        [FieldOffset(4)] public Array_synthData synthData;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 4, Pack = 1)]
+    public partial struct DelimiterInfo
+    {
+        [System.Runtime.CompilerServices.InlineArray(2)]
+        public struct Array_startDelimiter { private byte _element0; }
+        [FieldOffset(0)] public Array_startDelimiter startDelimiter;
+        [System.Runtime.CompilerServices.InlineArray(2)]
+        public struct Array_endDelimiter { private byte _element0; }
+        [FieldOffset(2)] public Array_endDelimiter endDelimiter;
     }
     public enum ATSFontFilterSelector : uint
     {
@@ -771,6 +1548,1163 @@ public static unsafe partial class ApplicationServices
         kPMPageToPaperMappingNone = unchecked((uint)1),
         kPMPageToPaperMappingScaleToFit = unchecked((uint)2),
     }
+    public const int kInvalidGeneration = unchecked((int)0);
+    public const int kInvalidFontFamily = unchecked((int)-1);
+    public const int kInvalidFont = unchecked((int)0);
+    public const uint kFMCurrentFilterFormat = unchecked((uint)0);
+    public const uint kFMFontTechnologyFilterSelector = unchecked((uint)1);
+    public const uint kFMFontContainerFilterSelector = unchecked((uint)2);
+    public const uint kFMGenerationFilterSelector = unchecked((uint)3);
+    public const uint kFMFontFamilyCallbackFilterSelector = unchecked((uint)4);
+    public const uint kFMFontCallbackFilterSelector = unchecked((uint)5);
+    public const uint kFMFontDirectoryFilterSelector = unchecked((uint)6);
+    public const uint kFMFontFileRefFilterSelector = unchecked((uint)10);
+    public const uint kFMTrueTypeFontTechnology = unchecked((uint)1953658213);
+    public const uint kFMPostScriptFontTechnology = unchecked((uint)1954115633);
+    public const uint kATSFontFormatUnspecified = unchecked((uint)0);
+    public const uint kATSGenerationUnspecified = unchecked((uint)0);
+    public const uint kATSFontContainerRefUnspecified = unchecked((uint)0);
+    public const uint kATSFontFamilyRefUnspecified = unchecked((uint)0);
+    public const uint kATSFontRefUnspecified = unchecked((uint)0);
+    public const uint kATSItalicQDSkew = unchecked((uint)16384);
+    public const uint kATSBoldQDStretch = unchecked((uint)98304);
+    public const uint kATSRadiansFactor = unchecked((uint)1144);
+    public const uint kATSCubicCurveType = unchecked((uint)1);
+    public const uint kATSQuadCurveType = unchecked((uint)2);
+    public const uint kATSOtherCurveType = unchecked((uint)3);
+    public const uint kATSDeletedGlyphcode = unchecked((uint)65535);
+    public const int kATSUseGlyphAdvance = unchecked((int)2147483647);
+    public const int kATSUseLineHeight = unchecked((int)2147483647);
+    public const int kATSNoTracking = unchecked((int)-2147483648);
+    public const uint kATSUseCaretOrigins = unchecked((uint)0);
+    public const uint kATSUseDeviceOrigins = unchecked((uint)1);
+    public const uint kATSUseFractionalOrigins = unchecked((uint)2);
+    public const uint kATSUseOriginFlags = unchecked((uint)3);
+    public const uint kATSULayoutOperationNone = unchecked((uint)0);
+    public const uint kATSULayoutOperationJustification = unchecked((uint)1);
+    public const uint kATSULayoutOperationMorph = unchecked((uint)2);
+    public const uint kATSULayoutOperationKerningAdjustment = unchecked((uint)4);
+    public const uint kATSULayoutOperationBaselineAdjustment = unchecked((uint)8);
+    public const uint kATSULayoutOperationTrackingAdjustment = unchecked((uint)16);
+    public const uint kATSULayoutOperationPostLayoutAdjustment = unchecked((uint)32);
+    public const uint kATSULayoutOperationAppleReserved = unchecked((uint)-64);
+    public const uint kATSULayoutOperationCallbackStatusHandled = unchecked((uint)0);
+    public const uint kATSULayoutOperationCallbackStatusContinue = unchecked((uint)1);
+    public const uint kATSLineNoLayoutOptions = unchecked((uint)0);
+    public const uint kATSLineIsDisplayOnly = unchecked((uint)1);
+    public const uint kATSLineHasNoHangers = unchecked((uint)2);
+    public const uint kATSLineHasNoOpticalAlignment = unchecked((uint)4);
+    public const uint kATSLineKeepSpacesOutOfMargin = unchecked((uint)8);
+    public const uint kATSLineNoSpecialJustification = unchecked((uint)16);
+    public const uint kATSLineLastNoJustification = unchecked((uint)32);
+    public const uint kATSLineFractDisable = unchecked((uint)64);
+    public const uint kATSLineImposeNoAngleForEnds = unchecked((uint)128);
+    public const uint kATSLineFillOutToWidth = unchecked((uint)256);
+    public const uint kATSLineTabAdjustEnabled = unchecked((uint)512);
+    public const uint kATSLineIgnoreFontLeading = unchecked((uint)1024);
+    public const uint kATSLineApplyAntiAliasing = unchecked((uint)2048);
+    public const uint kATSLineNoAntiAliasing = unchecked((uint)4096);
+    public const uint kATSLineDisableNegativeJustification = unchecked((uint)8192);
+    public const uint kATSLineDisableAutoAdjustDisplayPos = unchecked((uint)16384);
+    public const uint kATSLineUseQDRendering = unchecked((uint)32768);
+    public const uint kATSLineDisableAllJustification = unchecked((uint)65536);
+    public const uint kATSLineDisableAllGlyphMorphing = unchecked((uint)131072);
+    public const uint kATSLineDisableAllKerningAdjustments = unchecked((uint)262144);
+    public const uint kATSLineDisableAllBaselineAdjustments = unchecked((uint)524288);
+    public const uint kATSLineDisableAllTrackingAdjustments = unchecked((uint)1048576);
+    public const uint kATSLineDisableAllLayoutOperations = unchecked((uint)2031616);
+    public const uint kATSLineUseDeviceMetrics = unchecked((uint)16777216);
+    public const uint kATSLineBreakToNearestCharacter = unchecked((uint)33554432);
+    public const uint kATSLineAppleReserved = unchecked((uint)-52428800);
+    public const uint kATSStyleNoOptions = unchecked((uint)0);
+    public const uint kATSStyleNoHinting = unchecked((uint)1);
+    public const uint kATSStyleApplyAntiAliasing = unchecked((uint)2);
+    public const uint kATSStyleNoAntiAliasing = unchecked((uint)4);
+    public const uint kATSStyleAppleReserved = unchecked((uint)-8);
+    public const uint kATSStyleApplyHints = unchecked((uint)0);
+    public const uint kATSGlyphInfoAppleReserved = unchecked((uint)536608744);
+    public const uint kATSGlyphInfoIsAttachment = unchecked((uint)-2147483648);
+    public const uint kATSGlyphInfoIsLTHanger = unchecked((uint)1073741824);
+    public const uint kATSGlyphInfoIsRBHanger = unchecked((uint)536870912);
+    public const uint kATSGlyphInfoTerminatorGlyph = unchecked((uint)524288);
+    public const uint kATSGlyphInfoIsWhiteSpace = unchecked((uint)262144);
+    public const uint kATSGlyphInfoHasImposedWidth = unchecked((uint)16);
+    public const uint kATSGlyphInfoByteSizeMask = unchecked((uint)7);
+    public const uint kFontNoPlatform = unchecked((uint)-1);
+    public const uint kFontNoScript = unchecked((uint)-1);
+    public const uint kFontNoLanguage = unchecked((uint)-1);
+    public const uint kFontNoName = unchecked((uint)-1);
+    public const uint kATSOptionFlagsDefault = unchecked((uint)0);
+    public const uint kATSOptionFlagsComposeFontPostScriptName = unchecked((uint)1);
+    public const uint kATSOptionFlagsUseDataForkAsResourceFork = unchecked((uint)256);
+    public const uint kATSOptionFlagsUseResourceFork = unchecked((uint)512);
+    public const uint kATSOptionFlagsUseDataFork = unchecked((uint)768);
+    public const int kATSIterationCompleted = unchecked((int)-980);
+    public const int kATSInvalidFontFamilyAccess = unchecked((int)-981);
+    public const int kATSInvalidFontAccess = unchecked((int)-982);
+    public const int kATSIterationScopeModified = unchecked((int)-983);
+    public const int kATSInvalidFontTableAccess = unchecked((int)-984);
+    public const int kATSInvalidFontContainerAccess = unchecked((int)-985);
+    public const int kATSInvalidGlyphAccess = unchecked((int)-986);
+    public const uint kATSFontContextUnspecified = unchecked((uint)0);
+    public const uint kATSFontContextGlobal = unchecked((uint)1);
+    public const uint kATSFontContextLocal = unchecked((uint)2);
+    public const uint kATSOptionFlagsActivateDisabled = unchecked((uint)32);
+    public const uint kATSOptionFlagsProcessSubdirectories = unchecked((uint)64);
+    public const uint kATSOptionFlagsDoNotNotify = unchecked((uint)128);
+    public const uint kATSOptionFlagsRecordPersistently = unchecked((uint)262144);
+    public const uint kATSOptionFlagsIterateByPrecedenceMask = unchecked((uint)32);
+    public const uint kATSOptionFlagsIncludeDisabledMask = unchecked((uint)128);
+    public const uint kATSOptionFlagsIterationScopeMask = unchecked((uint)28672);
+    public const uint kATSOptionFlagsDefaultScope = unchecked((uint)0);
+    public const uint kATSOptionFlagsUnRestrictedScope = unchecked((uint)4096);
+    public const uint kATSOptionFlagsRestrictedScope = unchecked((uint)8192);
+    public const uint kATSFontFilterCurrentVersion = unchecked((uint)0);
+    public const uint kATSFontAutoActivationDefault = unchecked((uint)0);
+    public const uint kATSFontAutoActivationDisabled = unchecked((uint)1);
+    public const uint kATSFontAutoActivationEnabled = unchecked((uint)2);
+    public const uint kATSFontAutoActivationAsk = unchecked((uint)4);
+    public const uint cmICCProfileVersion4 = unchecked((uint)67108864);
+    public const uint cmICCProfileVersion2 = unchecked((uint)33554432);
+    public const uint cmICCProfileVersion21 = unchecked((uint)34603008);
+    public const uint cmCS2ProfileVersion = unchecked((uint)33554432);
+    public const uint cmCS1ProfileVersion = unchecked((uint)256);
+    public const int cmProfileMajorVersionMask = unchecked((int)-16777216);
+    public const int cmCurrentProfileMajorVersion = unchecked((int)33554432);
+    public const uint cmMagicNumber = unchecked((uint)1633907568);
+    public const int cmICCReservedFlagsMask = unchecked((int)65535);
+    public const int cmEmbeddedMask = unchecked((int)1);
+    public const int cmEmbeddedUseMask = unchecked((int)2);
+    public const int cmBlackPointCompensationMask = unchecked((int)4);
+    public const int cmCMSReservedFlagsMask = unchecked((int)-65536);
+    public const int cmQualityMask = unchecked((int)196608);
+    public const int cmInterpolationMask = unchecked((int)262144);
+    public const int cmGamutCheckingMask = unchecked((int)524288);
+    public const uint cmEmbeddedProfile = unchecked((uint)0);
+    public const uint cmEmbeddedUse = unchecked((uint)1);
+    public const uint cmNormalMode = unchecked((uint)0);
+    public const uint cmDraftMode = unchecked((uint)1);
+    public const uint cmBestMode = unchecked((uint)2);
+    public const uint cmBlackPointCompensation = unchecked((uint)1);
+    public const uint cmReflectiveTransparentMask = unchecked((uint)1);
+    public const uint cmGlossyMatteMask = unchecked((uint)2);
+    public const uint cmReflective = unchecked((uint)0);
+    public const uint cmGlossy = unchecked((uint)1);
+    public const uint cmPerceptual = unchecked((uint)0);
+    public const uint cmRelativeColorimetric = unchecked((uint)1);
+    public const uint cmSaturation = unchecked((uint)2);
+    public const uint cmAbsoluteColorimetric = unchecked((uint)3);
+    public const uint cmAsciiData = unchecked((uint)0);
+    public const uint cmBinaryData = unchecked((uint)1);
+    public const uint cmPrtrDefaultScreens = unchecked((uint)0);
+    public const uint cmLinesPer = unchecked((uint)1);
+    public const uint cmNumHeaderElements = unchecked((uint)10);
+    public const uint cmAToB0Tag = unchecked((uint)1093812784);
+    public const uint cmAToB1Tag = unchecked((uint)1093812785);
+    public const uint cmAToB2Tag = unchecked((uint)1093812786);
+    public const uint cmBlueColorantTag = unchecked((uint)1649957210);
+    public const uint cmBlueTRCTag = unchecked((uint)1649693251);
+    public const uint cmBToA0Tag = unchecked((uint)1110589744);
+    public const uint cmBToA1Tag = unchecked((uint)1110589745);
+    public const uint cmBToA2Tag = unchecked((uint)1110589746);
+    public const uint cmCalibrationDateTimeTag = unchecked((uint)1667329140);
+    public const uint cmChromaticAdaptationTag = unchecked((uint)1667785060);
+    public const uint cmCharTargetTag = unchecked((uint)1952543335);
+    public const uint cmCopyrightTag = unchecked((uint)1668313716);
+    public const uint cmDeviceMfgDescTag = unchecked((uint)1684893284);
+    public const uint cmDeviceModelDescTag = unchecked((uint)1684890724);
+    public const uint cmGamutTag = unchecked((uint)1734438260);
+    public const uint cmGrayTRCTag = unchecked((uint)1800688195);
+    public const uint cmGreenColorantTag = unchecked((uint)1733843290);
+    public const uint cmGreenTRCTag = unchecked((uint)1733579331);
+    public const uint cmLuminanceTag = unchecked((uint)1819635049);
+    public const uint cmMeasurementTag = unchecked((uint)1835360627);
+    public const uint cmMediaBlackPointTag = unchecked((uint)1651208308);
+    public const uint cmMediaWhitePointTag = unchecked((uint)2004119668);
+    public const uint cmNamedColorTag = unchecked((uint)1852010348);
+    public const uint cmNamedColor2Tag = unchecked((uint)1852009522);
+    public const uint cmPreview0Tag = unchecked((uint)1886545200);
+    public const uint cmPreview1Tag = unchecked((uint)1886545201);
+    public const uint cmPreview2Tag = unchecked((uint)1886545202);
+    public const uint cmProfileDescriptionTag = unchecked((uint)1684370275);
+    public const uint cmProfileSequenceDescTag = unchecked((uint)1886610801);
+    public const uint cmPS2CRD0Tag = unchecked((uint)1886610480);
+    public const uint cmPS2CRD1Tag = unchecked((uint)1886610481);
+    public const uint cmPS2CRD2Tag = unchecked((uint)1886610482);
+    public const uint cmPS2CRD3Tag = unchecked((uint)1886610483);
+    public const uint cmPS2CSATag = unchecked((uint)1886597747);
+    public const uint cmPS2RenderingIntentTag = unchecked((uint)1886597737);
+    public const uint cmRedColorantTag = unchecked((uint)1918392666);
+    public const uint cmRedTRCTag = unchecked((uint)1918128707);
+    public const uint cmScreeningDescTag = unchecked((uint)1935897188);
+    public const uint cmScreeningTag = unchecked((uint)1935897198);
+    public const uint cmTechnologyTag = unchecked((uint)1952801640);
+    public const uint cmUcrBgTag = unchecked((uint)1650877472);
+    public const uint cmViewingConditionsDescTag = unchecked((uint)1987405156);
+    public const uint cmViewingConditionsTag = unchecked((uint)1986618743);
+    public const uint cmPS2CRDVMSizeTag = unchecked((uint)1886615149);
+    public const uint cmVideoCardGammaTag = unchecked((uint)1986226036);
+    public const uint cmMakeAndModelTag = unchecked((uint)1835888484);
+    public const uint cmProfileDescriptionMLTag = unchecked((uint)1685283693);
+    public const uint cmNativeDisplayInfoTag = unchecked((uint)1852074350);
+    public const uint cmSigCrdInfoType = unchecked((uint)1668441193);
+    public const uint cmSigCurveType = unchecked((uint)1668641398);
+    public const uint cmSigDataType = unchecked((uint)1684108385);
+    public const uint cmSigDateTimeType = unchecked((uint)1685350765);
+    public const uint cmSigLut16Type = unchecked((uint)1835430962);
+    public const uint cmSigLut8Type = unchecked((uint)1835430961);
+    public const uint cmSigMeasurementType = unchecked((uint)1835360627);
+    public const uint cmSigMultiFunctA2BType = unchecked((uint)1832993312);
+    public const uint cmSigMultiFunctB2AType = unchecked((uint)1833058592);
+    public const uint cmSigNamedColorType = unchecked((uint)1852010348);
+    public const uint cmSigNamedColor2Type = unchecked((uint)1852009522);
+    public const uint cmSigParametricCurveType = unchecked((uint)1885434465);
+    public const uint cmSigProfileDescriptionType = unchecked((uint)1684370275);
+    public const uint cmSigProfileSequenceDescType = unchecked((uint)1886610801);
+    public const uint cmSigScreeningType = unchecked((uint)1935897198);
+    public const uint cmSigS15Fixed16Type = unchecked((uint)1936077618);
+    public const uint cmSigSignatureType = unchecked((uint)1936287520);
+    public const uint cmSigTextType = unchecked((uint)1952807028);
+    public const uint cmSigU16Fixed16Type = unchecked((uint)1969632050);
+    public const uint cmSigU1Fixed15Type = unchecked((uint)1969631542);
+    public const uint cmSigUInt8Type = unchecked((uint)1969827896);
+    public const uint cmSigUInt16Type = unchecked((uint)1969828150);
+    public const uint cmSigUInt32Type = unchecked((uint)1969828658);
+    public const uint cmSigUInt64Type = unchecked((uint)1969829428);
+    public const uint cmSigUcrBgType = unchecked((uint)1650877472);
+    public const uint cmSigUnicodeTextType = unchecked((uint)1970567284);
+    public const uint cmSigViewingConditionsType = unchecked((uint)1986618743);
+    public const uint cmSigXYZType = unchecked((uint)1482250784);
+    public const uint cmSigPS2CRDVMSizeType = unchecked((uint)1886615149);
+    public const uint cmSigVideoCardGammaType = unchecked((uint)1986226036);
+    public const uint cmSigMakeAndModelType = unchecked((uint)1835888484);
+    public const uint cmSigNativeDisplayInfoType = unchecked((uint)1852074350);
+    public const uint cmSigMultiLocalizedUniCodeType = unchecked((uint)1835824483);
+    public const uint cmTechnologyDigitalCamera = unchecked((uint)1684234605);
+    public const uint cmTechnologyFilmScanner = unchecked((uint)1718838126);
+    public const uint cmTechnologyReflectiveScanner = unchecked((uint)1920164718);
+    public const uint cmTechnologyInkJetPrinter = unchecked((uint)1768580468);
+    public const uint cmTechnologyThermalWaxPrinter = unchecked((uint)1953980792);
+    public const uint cmTechnologyElectrophotographicPrinter = unchecked((uint)1701865583);
+    public const uint cmTechnologyElectrostaticPrinter = unchecked((uint)1702065249);
+    public const uint cmTechnologyDyeSublimationPrinter = unchecked((uint)1685288290);
+    public const uint cmTechnologyPhotographicPaperPrinter = unchecked((uint)1919969391);
+    public const uint cmTechnologyFilmWriter = unchecked((uint)1718645358);
+    public const uint cmTechnologyVideoMonitor = unchecked((uint)1986618477);
+    public const uint cmTechnologyVideoCamera = unchecked((uint)1986618467);
+    public const uint cmTechnologyProjectionTelevision = unchecked((uint)1886024822);
+    public const uint cmTechnologyCRTDisplay = unchecked((uint)1129468960);
+    public const uint cmTechnologyPMDisplay = unchecked((uint)1347240992);
+    public const uint cmTechnologyAMDisplay = unchecked((uint)1095582752);
+    public const uint cmTechnologyPhotoCD = unchecked((uint)1263551300);
+    public const uint cmTechnologyPhotoImageSetter = unchecked((uint)1768777587);
+    public const uint cmTechnologyGravure = unchecked((uint)1735549302);
+    public const uint cmTechnologyOffsetLithography = unchecked((uint)1868981875);
+    public const uint cmTechnologySilkscreen = unchecked((uint)1936288875);
+    public const uint cmTechnologyFlexography = unchecked((uint)1718379896);
+    public const uint cmFlare0 = unchecked((uint)0);
+    public const uint cmFlare100 = unchecked((uint)1);
+    public const uint cmGeometryUnknown = unchecked((uint)0);
+    public const uint cmGeometry045or450 = unchecked((uint)1);
+    public const uint cmGeometry0dord0 = unchecked((uint)2);
+    public const uint cmStdobsUnknown = unchecked((uint)0);
+    public const uint cmStdobs1931TwoDegrees = unchecked((uint)1);
+    public const uint cmStdobs1964TenDegrees = unchecked((uint)2);
+    public const uint cmIlluminantUnknown = unchecked((uint)0);
+    public const uint cmIlluminantD50 = unchecked((uint)1);
+    public const uint cmIlluminantD65 = unchecked((uint)2);
+    public const uint cmIlluminantD93 = unchecked((uint)3);
+    public const uint cmIlluminantF2 = unchecked((uint)4);
+    public const uint cmIlluminantD55 = unchecked((uint)5);
+    public const uint cmIlluminantA = unchecked((uint)6);
+    public const uint cmIlluminantEquiPower = unchecked((uint)7);
+    public const uint cmIlluminantF8 = unchecked((uint)8);
+    public const uint cmSpotFunctionUnknown = unchecked((uint)0);
+    public const uint cmSpotFunctionDefault = unchecked((uint)1);
+    public const uint cmSpotFunctionRound = unchecked((uint)2);
+    public const uint cmSpotFunctionDiamond = unchecked((uint)3);
+    public const uint cmSpotFunctionEllipse = unchecked((uint)4);
+    public const uint cmSpotFunctionLine = unchecked((uint)5);
+    public const uint cmSpotFunctionSquare = unchecked((uint)6);
+    public const uint cmSpotFunctionCross = unchecked((uint)7);
+    public const uint cmXYZData = unchecked((uint)1482250784);
+    public const uint cmLabData = unchecked((uint)1281450528);
+    public const uint cmLuvData = unchecked((uint)1282766368);
+    public const uint cmYCbCrData = unchecked((uint)1497588338);
+    public const uint cmYxyData = unchecked((uint)1501067552);
+    public const uint cmRGBData = unchecked((uint)1380401696);
+    public const uint cmSRGBData = unchecked((uint)1934772034);
+    public const uint cmGrayData = unchecked((uint)1196573017);
+    public const uint cmHSVData = unchecked((uint)1213421088);
+    public const uint cmHLSData = unchecked((uint)1212961568);
+    public const uint cmCMYKData = unchecked((uint)1129142603);
+    public const uint cmCMYData = unchecked((uint)1129142560);
+    public const uint cmMCH5Data = unchecked((uint)1296255029);
+    public const uint cmMCH6Data = unchecked((uint)1296255030);
+    public const uint cmMCH7Data = unchecked((uint)1296255031);
+    public const uint cmMCH8Data = unchecked((uint)1296255032);
+    public const uint cm3CLRData = unchecked((uint)860048466);
+    public const uint cm4CLRData = unchecked((uint)876825682);
+    public const uint cm5CLRData = unchecked((uint)893602898);
+    public const uint cm6CLRData = unchecked((uint)910380114);
+    public const uint cm7CLRData = unchecked((uint)927157330);
+    public const uint cm8CLRData = unchecked((uint)943934546);
+    public const uint cm9CLRData = unchecked((uint)960711762);
+    public const uint cm10CLRData = unchecked((uint)1094929490);
+    public const uint cm11CLRData = unchecked((uint)1111706706);
+    public const uint cm12CLRData = unchecked((uint)1128483922);
+    public const uint cm13CLRData = unchecked((uint)1145261138);
+    public const uint cm14CLRData = unchecked((uint)1162038354);
+    public const uint cm15CLRData = unchecked((uint)1178815570);
+    public const uint cmNamedData = unchecked((uint)1312902469);
+    public const uint cmInputClass = unchecked((uint)1935896178);
+    public const uint cmDisplayClass = unchecked((uint)1835955314);
+    public const uint cmOutputClass = unchecked((uint)1886549106);
+    public const uint cmLinkClass = unchecked((uint)1818848875);
+    public const uint cmAbstractClass = unchecked((uint)1633842036);
+    public const uint cmColorSpaceClass = unchecked((uint)1936744803);
+    public const uint cmNamedColorClass = unchecked((uint)1852662636);
+    public const uint cmMacintosh = unchecked((uint)1095782476);
+    public const uint cmMicrosoft = unchecked((uint)1297303124);
+    public const uint cmSolaris = unchecked((uint)1398099543);
+    public const uint cmSiliconGraphics = unchecked((uint)1397180704);
+    public const uint cmTaligent = unchecked((uint)1413959252);
+    public const uint cmParametricType0 = unchecked((uint)0);
+    public const uint cmParametricType1 = unchecked((uint)1);
+    public const uint cmParametricType2 = unchecked((uint)2);
+    public const uint cmParametricType3 = unchecked((uint)3);
+    public const uint cmParametricType4 = unchecked((uint)4);
+    public const uint cmCS1ChromTag = unchecked((uint)1667789421);
+    public const uint cmCS1TRCTag = unchecked((uint)1953653536);
+    public const uint cmCS1NameTag = unchecked((uint)1851878757);
+    public const uint cmCS1CustTag = unchecked((uint)1668641652);
+    public const uint cmVideoCardGammaTableType = unchecked((uint)0);
+    public const uint cmVideoCardGammaFormulaType = unchecked((uint)1);
+    public const uint cmUseDefaultChromaticAdaptation = unchecked((uint)0);
+    public const uint cmLinearChromaticAdaptation = unchecked((uint)1);
+    public const uint cmVonKriesChromaticAdaptation = unchecked((uint)2);
+    public const uint cmBradfordChromaticAdaptation = unchecked((uint)3);
+    public const uint kDefaultCMMSignature = unchecked((uint)1634758764);
+    public const uint cmPS7bit = unchecked((uint)1);
+    public const uint cmPS8bit = unchecked((uint)2);
+    public const uint cmOpenReadSpool = unchecked((uint)1);
+    public const uint cmOpenWriteSpool = unchecked((uint)2);
+    public const uint cmReadSpool = unchecked((uint)3);
+    public const uint cmWriteSpool = unchecked((uint)4);
+    public const uint cmCloseSpool = unchecked((uint)5);
+    public const uint cmOpenReadAccess = unchecked((uint)1);
+    public const uint cmOpenWriteAccess = unchecked((uint)2);
+    public const uint cmReadAccess = unchecked((uint)3);
+    public const uint cmWriteAccess = unchecked((uint)4);
+    public const uint cmCloseAccess = unchecked((uint)5);
+    public const uint cmCreateNewAccess = unchecked((uint)6);
+    public const uint cmAbortWriteAccess = unchecked((uint)7);
+    public const uint cmBeginAccess = unchecked((uint)8);
+    public const uint cmEndAccess = unchecked((uint)9);
+    public const uint cmInputUse = unchecked((uint)1768845428);
+    public const uint cmOutputUse = unchecked((uint)1869968496);
+    public const uint cmDisplayUse = unchecked((uint)1685089401);
+    public const uint cmProofUse = unchecked((uint)1886549350);
+    public const int kNoTransform = unchecked((int)0);
+    public const int kUseAtoB = unchecked((int)1);
+    public const int kUseBtoA = unchecked((int)2);
+    public const int kUseBtoB = unchecked((int)3);
+    public const int kDeviceToPCS = unchecked((int)1);
+    public const int kPCSToDevice = unchecked((int)2);
+    public const int kPCSToPCS = unchecked((int)3);
+    public const int kUseProfileIntent = unchecked((int)-1);
+    public const int cmColorSpaceSpaceMask = unchecked((int)63);
+    public const int cmColorSpacePremulAlphaMask = unchecked((int)64);
+    public const int cmColorSpaceAlphaMask = unchecked((int)128);
+    public const int cmColorSpaceSpaceAndAlphaMask = unchecked((int)255);
+    public const int cmColorSpacePackingMask = unchecked((int)65280);
+    public const int cmColorSpaceEncodingMask = unchecked((int)983040);
+    public const int cmColorSpaceReservedMask = unchecked((int)-1048576);
+    public const uint cmNoColorPacking = unchecked((uint)0);
+    public const uint cmWord5ColorPacking = unchecked((uint)1280);
+    public const uint cmWord565ColorPacking = unchecked((uint)1536);
+    public const uint cmLong8ColorPacking = unchecked((uint)2048);
+    public const uint cmLong10ColorPacking = unchecked((uint)2560);
+    public const uint cmAlphaFirstPacking = unchecked((uint)4096);
+    public const uint cmOneBitDirectPacking = unchecked((uint)2816);
+    public const uint cmAlphaLastPacking = unchecked((uint)0);
+    public const uint cm8_8ColorPacking = unchecked((uint)10240);
+    public const uint cm16_8ColorPacking = unchecked((uint)8192);
+    public const uint cm24_8ColorPacking = unchecked((uint)8448);
+    public const uint cm32_8ColorPacking = unchecked((uint)2048);
+    public const uint cm40_8ColorPacking = unchecked((uint)8704);
+    public const uint cm48_8ColorPacking = unchecked((uint)8960);
+    public const uint cm56_8ColorPacking = unchecked((uint)9216);
+    public const uint cm64_8ColorPacking = unchecked((uint)9472);
+    public const uint cm32_16ColorPacking = unchecked((uint)9728);
+    public const uint cm48_16ColorPacking = unchecked((uint)10496);
+    public const uint cm64_16ColorPacking = unchecked((uint)10752);
+    public const uint cm32_32ColorPacking = unchecked((uint)9984);
+    public const uint cmLittleEndianPacking = unchecked((uint)16384);
+    public const uint cmReverseChannelPacking = unchecked((uint)32768);
+    public const uint cmSRGB16ChannelEncoding = unchecked((uint)65536);
+    public const uint cmNoSpace = unchecked((uint)0);
+    public const uint cmRGBSpace = unchecked((uint)1);
+    public const uint cmCMYKSpace = unchecked((uint)2);
+    public const uint cmHSVSpace = unchecked((uint)3);
+    public const uint cmHLSSpace = unchecked((uint)4);
+    public const uint cmYXYSpace = unchecked((uint)5);
+    public const uint cmXYZSpace = unchecked((uint)6);
+    public const uint cmLUVSpace = unchecked((uint)7);
+    public const uint cmLABSpace = unchecked((uint)8);
+    public const uint cmReservedSpace1 = unchecked((uint)9);
+    public const uint cmGraySpace = unchecked((uint)10);
+    public const uint cmReservedSpace2 = unchecked((uint)11);
+    public const uint cmGamutResultSpace = unchecked((uint)12);
+    public const uint cmNamedIndexedSpace = unchecked((uint)16);
+    public const uint cmMCFiveSpace = unchecked((uint)17);
+    public const uint cmMCSixSpace = unchecked((uint)18);
+    public const uint cmMCSevenSpace = unchecked((uint)19);
+    public const uint cmMCEightSpace = unchecked((uint)20);
+    public const uint cmAlphaPmulSpace = unchecked((uint)64);
+    public const uint cmAlphaSpace = unchecked((uint)128);
+    public const uint cmRGBASpace = unchecked((uint)129);
+    public const uint cmGrayASpace = unchecked((uint)138);
+    public const uint cmRGBAPmulSpace = unchecked((uint)193);
+    public const uint cmGrayAPmulSpace = unchecked((uint)202);
+    public const uint cmGray8Space = unchecked((uint)10250);
+    public const uint cmGray16Space = unchecked((uint)10);
+    public const uint cmGray16LSpace = unchecked((uint)16394);
+    public const uint cmGrayA16Space = unchecked((uint)8330);
+    public const uint cmGrayA32Space = unchecked((uint)138);
+    public const uint cmGrayA32LSpace = unchecked((uint)16522);
+    public const uint cmGrayA16PmulSpace = unchecked((uint)8394);
+    public const uint cmGrayA32PmulSpace = unchecked((uint)202);
+    public const uint cmGrayA32LPmulSpace = unchecked((uint)16586);
+    public const uint cmRGB16Space = unchecked((uint)1281);
+    public const uint cmRGB16LSpace = unchecked((uint)17665);
+    public const uint cmRGB565Space = unchecked((uint)1537);
+    public const uint cmRGB565LSpace = unchecked((uint)17921);
+    public const uint cmRGB24Space = unchecked((uint)8449);
+    public const uint cmRGB32Space = unchecked((uint)2049);
+    public const uint cmRGB48Space = unchecked((uint)10497);
+    public const uint cmRGB48LSpace = unchecked((uint)26881);
+    public const uint cmARGB32Space = unchecked((uint)6273);
+    public const uint cmARGB64Space = unchecked((uint)14977);
+    public const uint cmARGB64LSpace = unchecked((uint)31361);
+    public const uint cmRGBA32Space = unchecked((uint)2177);
+    public const uint cmRGBA64Space = unchecked((uint)10881);
+    public const uint cmRGBA64LSpace = unchecked((uint)27265);
+    public const uint cmARGB32PmulSpace = unchecked((uint)6337);
+    public const uint cmARGB64PmulSpace = unchecked((uint)15041);
+    public const uint cmARGB64LPmulSpace = unchecked((uint)31425);
+    public const uint cmRGBA32PmulSpace = unchecked((uint)2241);
+    public const uint cmRGBA64PmulSpace = unchecked((uint)10945);
+    public const uint cmRGBA64LPmulSpace = unchecked((uint)27329);
+    public const uint cmCMYK32Space = unchecked((uint)2050);
+    public const uint cmCMYK64Space = unchecked((uint)10754);
+    public const uint cmCMYK64LSpace = unchecked((uint)27138);
+    public const uint cmHSV32Space = unchecked((uint)2563);
+    public const uint cmHLS32Space = unchecked((uint)2564);
+    public const uint cmYXY32Space = unchecked((uint)2565);
+    public const uint cmXYZ24Space = unchecked((uint)8454);
+    public const uint cmXYZ32Space = unchecked((uint)2566);
+    public const uint cmXYZ48Space = unchecked((uint)10502);
+    public const uint cmXYZ48LSpace = unchecked((uint)26886);
+    public const uint cmLUV32Space = unchecked((uint)2567);
+    public const uint cmLAB24Space = unchecked((uint)8456);
+    public const uint cmLAB32Space = unchecked((uint)2568);
+    public const uint cmLAB48Space = unchecked((uint)10504);
+    public const uint cmLAB48LSpace = unchecked((uint)26888);
+    public const uint cmGamutResult1Space = unchecked((uint)2828);
+    public const uint cmNamedIndexed32Space = unchecked((uint)10000);
+    public const uint cmNamedIndexed32LSpace = unchecked((uint)26384);
+    public const uint cmMCFive8Space = unchecked((uint)8721);
+    public const uint cmMCSix8Space = unchecked((uint)8978);
+    public const uint cmMCSeven8Space = unchecked((uint)9235);
+    public const uint cmMCEight8Space = unchecked((uint)9492);
+    public const uint CS_MAX_PATH = unchecked((uint)1024);
+    public const uint cmNoProfileBase = unchecked((uint)0);
+    public const uint cmPathBasedProfile = unchecked((uint)5);
+    public const uint cmBufferBasedProfile = unchecked((uint)6);
+    public const uint cmOriginalProfileLocationSize = unchecked((uint)72);
+    public const uint cmCurrentProfileLocationSize = unchecked((uint)1032);
+    public const uint cmProfileIterateDataVersion1 = unchecked((uint)65536);
+    public const uint cmProfileIterateDataVersion2 = unchecked((uint)131072);
+    public const uint cmProfileIterateDataVersion3 = unchecked((uint)196608);
+    public const uint cmProfileIterateDataVersion4 = unchecked((uint)262144);
+    public const uint cmDeviceInfoVersion1 = unchecked((uint)65536);
+    public const uint cmDeviceProfileInfoVersion1 = unchecked((uint)65536);
+    public const uint cmDeviceProfileInfoVersion2 = unchecked((uint)131072);
+    public const uint cmCurrentDeviceInfoVersion = unchecked((uint)65536);
+    public const uint cmCurrentProfileInfoVersion = unchecked((uint)65536);
+    public const uint cmDefaultDeviceID = unchecked((uint)0);
+    public const uint cmDefaultProfileID = unchecked((uint)0);
+    public const int cmDeviceStateDefault = unchecked((int)0);
+    public const int cmDeviceStateOffline = unchecked((int)1);
+    public const int cmDeviceStateBusy = unchecked((int)2);
+    public const int cmDeviceStateForceNotify = unchecked((int)-2147483648);
+    public const int cmDeviceStateDeviceRsvdBits = unchecked((int)16711680);
+    public const int cmDeviceStateAppleRsvdBits = unchecked((int)-16711681);
+    public const uint cmIterateFactoryDeviceProfiles = unchecked((uint)1);
+    public const uint cmIterateCustomDeviceProfiles = unchecked((uint)2);
+    public const uint cmIterateCurrentDeviceProfiles = unchecked((uint)3);
+    public const uint cmIterateAllDeviceProfiles = unchecked((uint)4);
+    public const uint cmIterateDeviceProfilesMask = unchecked((uint)15);
+    public const int cmDeviceDBNotFoundErr = unchecked((int)-4227);
+    public const int cmDeviceAlreadyRegistered = unchecked((int)-4228);
+    public const int cmDeviceNotRegistered = unchecked((int)-4229);
+    public const int cmDeviceProfilesNotFound = unchecked((int)-4230);
+    public const int cmInternalCFErr = unchecked((int)-4231);
+    public const int cmPrefsSynchError = unchecked((int)-4232);
+    public const uint cmScannerDeviceClass = unchecked((uint)1935896178);
+    public const uint cmCameraDeviceClass = unchecked((uint)1668117089);
+    public const uint cmDisplayDeviceClass = unchecked((uint)1835955314);
+    public const uint cmPrinterDeviceClass = unchecked((uint)1886549106);
+    public const uint cmProofDeviceClass = unchecked((uint)1886549350);
+    public const uint srcCopy = unchecked((uint)0);
+    public const uint k1MonochromePixelFormat = unchecked((uint)1);
+    public const uint k2IndexedPixelFormat = unchecked((uint)2);
+    public const uint k4IndexedPixelFormat = unchecked((uint)4);
+    public const uint k8IndexedPixelFormat = unchecked((uint)8);
+    public const uint k16BE555PixelFormat = unchecked((uint)16);
+    public const uint k24RGBPixelFormat = unchecked((uint)24);
+    public const uint k32ARGBPixelFormat = unchecked((uint)32);
+    public const uint k1IndexedGrayPixelFormat = unchecked((uint)33);
+    public const uint k2IndexedGrayPixelFormat = unchecked((uint)34);
+    public const uint k4IndexedGrayPixelFormat = unchecked((uint)36);
+    public const uint k8IndexedGrayPixelFormat = unchecked((uint)40);
+    public const uint k16LE555PixelFormat = unchecked((uint)1278555445);
+    public const uint k16LE5551PixelFormat = unchecked((uint)892679473);
+    public const uint k16BE565PixelFormat = unchecked((uint)1110783541);
+    public const uint k16LE565PixelFormat = unchecked((uint)1278555701);
+    public const uint k24BGRPixelFormat = unchecked((uint)842285639);
+    public const uint k32BGRAPixelFormat = unchecked((uint)1111970369);
+    public const uint k32ABGRPixelFormat = unchecked((uint)1094862674);
+    public const uint k32RGBAPixelFormat = unchecked((uint)1380401729);
+    public const uint kYUVSPixelFormat = unchecked((uint)2037741171);
+    public const uint kYUVUPixelFormat = unchecked((uint)2037741173);
+    public const uint kYVU9PixelFormat = unchecked((uint)1498830137);
+    public const uint kYUV411PixelFormat = unchecked((uint)1496592689);
+    public const uint kYVYU422PixelFormat = unchecked((uint)1498831189);
+    public const uint kUYVY422PixelFormat = unchecked((uint)1431918169);
+    public const uint kYUV211PixelFormat = unchecked((uint)1496461617);
+    public const uint k2vuyPixelFormat = unchecked((uint)846624121);
+    public const uint kNoConstraint = unchecked((uint)0);
+    public const uint kVerticalConstraint = unchecked((uint)1);
+    public const uint kHorizontalConstraint = unchecked((uint)2);
+    public const uint kHIShapeEnumerateInit = unchecked((uint)1);
+    public const uint kHIShapeEnumerateRect = unchecked((uint)2);
+    public const uint kHIShapeEnumerateTerminate = unchecked((uint)3);
+    public const uint kHIShapeParseFromTop = unchecked((uint)0);
+    public const uint kHIShapeParseFromBottom = unchecked((uint)1);
+    public const uint kHIShapeParseFromLeft = unchecked((uint)0);
+    public const uint kHIShapeParseFromRight = unchecked((uint)2);
+    public const uint kHIShapeParseFromTopLeft = unchecked((uint)0);
+    public const uint kHIShapeParseFromBottomRight = unchecked((uint)3);
+    public const uint kAlignNone = unchecked((uint)0);
+    public const uint kAlignVerticalCenter = unchecked((uint)1);
+    public const uint kAlignTop = unchecked((uint)2);
+    public const uint kAlignBottom = unchecked((uint)3);
+    public const uint kAlignHorizontalCenter = unchecked((uint)4);
+    public const uint kAlignAbsoluteCenter = unchecked((uint)5);
+    public const uint kAlignCenterTop = unchecked((uint)6);
+    public const uint kAlignCenterBottom = unchecked((uint)7);
+    public const uint kAlignLeft = unchecked((uint)8);
+    public const uint kAlignCenterLeft = unchecked((uint)9);
+    public const uint kAlignTopLeft = unchecked((uint)10);
+    public const uint kAlignBottomLeft = unchecked((uint)11);
+    public const uint kAlignRight = unchecked((uint)12);
+    public const uint kAlignCenterRight = unchecked((uint)13);
+    public const uint kAlignTopRight = unchecked((uint)14);
+    public const uint kAlignBottomRight = unchecked((uint)15);
+    public const uint atNone = unchecked((uint)0);
+    public const uint atVerticalCenter = unchecked((uint)1);
+    public const uint atTop = unchecked((uint)2);
+    public const uint atBottom = unchecked((uint)3);
+    public const uint atHorizontalCenter = unchecked((uint)4);
+    public const uint atAbsoluteCenter = unchecked((uint)5);
+    public const uint atCenterTop = unchecked((uint)6);
+    public const uint atCenterBottom = unchecked((uint)7);
+    public const uint atLeft = unchecked((uint)8);
+    public const uint atCenterLeft = unchecked((uint)9);
+    public const uint atTopLeft = unchecked((uint)10);
+    public const uint atBottomLeft = unchecked((uint)11);
+    public const uint atRight = unchecked((uint)12);
+    public const uint atCenterRight = unchecked((uint)13);
+    public const uint atTopRight = unchecked((uint)14);
+    public const uint atBottomRight = unchecked((uint)15);
+    public const uint kTransformNone = unchecked((uint)0);
+    public const uint kTransformDisabled = unchecked((uint)1);
+    public const uint kTransformOffline = unchecked((uint)2);
+    public const uint kTransformOpen = unchecked((uint)3);
+    public const uint kTransformLabel1 = unchecked((uint)256);
+    public const uint kTransformLabel2 = unchecked((uint)512);
+    public const uint kTransformLabel3 = unchecked((uint)768);
+    public const uint kTransformLabel4 = unchecked((uint)1024);
+    public const uint kTransformLabel5 = unchecked((uint)1280);
+    public const uint kTransformLabel6 = unchecked((uint)1536);
+    public const uint kTransformLabel7 = unchecked((uint)1792);
+    public const uint kTransformSelected = unchecked((uint)16384);
+    public const uint kTransformSelectedDisabled = unchecked((uint)16385);
+    public const uint kTransformSelectedOffline = unchecked((uint)16386);
+    public const uint kTransformSelectedOpen = unchecked((uint)16387);
+    public const uint ttNone = unchecked((uint)0);
+    public const uint ttDisabled = unchecked((uint)1);
+    public const uint ttOffline = unchecked((uint)2);
+    public const uint ttOpen = unchecked((uint)3);
+    public const uint ttLabel1 = unchecked((uint)256);
+    public const uint ttLabel2 = unchecked((uint)512);
+    public const uint ttLabel3 = unchecked((uint)768);
+    public const uint ttLabel4 = unchecked((uint)1024);
+    public const uint ttLabel5 = unchecked((uint)1280);
+    public const uint ttLabel6 = unchecked((uint)1536);
+    public const uint ttLabel7 = unchecked((uint)1792);
+    public const uint ttSelected = unchecked((uint)16384);
+    public const uint ttSelectedDisabled = unchecked((uint)16385);
+    public const uint ttSelectedOffline = unchecked((uint)16386);
+    public const uint ttSelectedOpen = unchecked((uint)16387);
+    public const uint kSelectorLarge1Bit = unchecked((uint)1);
+    public const uint kSelectorLarge4Bit = unchecked((uint)2);
+    public const uint kSelectorLarge8Bit = unchecked((uint)4);
+    public const uint kSelectorLarge32Bit = unchecked((uint)8);
+    public const uint kSelectorLarge8BitMask = unchecked((uint)16);
+    public const uint kSelectorSmall1Bit = unchecked((uint)256);
+    public const uint kSelectorSmall4Bit = unchecked((uint)512);
+    public const uint kSelectorSmall8Bit = unchecked((uint)1024);
+    public const uint kSelectorSmall32Bit = unchecked((uint)2048);
+    public const uint kSelectorSmall8BitMask = unchecked((uint)4096);
+    public const uint kSelectorMini1Bit = unchecked((uint)65536);
+    public const uint kSelectorMini4Bit = unchecked((uint)131072);
+    public const uint kSelectorMini8Bit = unchecked((uint)262144);
+    public const uint kSelectorHuge1Bit = unchecked((uint)16777216);
+    public const uint kSelectorHuge4Bit = unchecked((uint)33554432);
+    public const uint kSelectorHuge8Bit = unchecked((uint)67108864);
+    public const uint kSelectorHuge32Bit = unchecked((uint)134217728);
+    public const uint kSelectorHuge8BitMask = unchecked((uint)268435456);
+    public const uint kSelectorAllLargeData = unchecked((uint)255);
+    public const uint kSelectorAllSmallData = unchecked((uint)65280);
+    public const uint kSelectorAllMiniData = unchecked((uint)16711680);
+    public const uint kSelectorAllHugeData = unchecked((uint)-16777216);
+    public const uint kSelectorAll1BitData = unchecked((uint)16843009);
+    public const uint kSelectorAll4BitData = unchecked((uint)33686018);
+    public const uint kSelectorAll8BitData = unchecked((uint)67372036);
+    public const uint kSelectorAll32BitData = unchecked((uint)134219784);
+    public const uint kSelectorAllAvailableData = unchecked((uint)-1);
+    public const uint svLarge1Bit = unchecked((uint)1);
+    public const uint svLarge4Bit = unchecked((uint)2);
+    public const uint svLarge8Bit = unchecked((uint)4);
+    public const uint svSmall1Bit = unchecked((uint)256);
+    public const uint svSmall4Bit = unchecked((uint)512);
+    public const uint svSmall8Bit = unchecked((uint)1024);
+    public const uint svMini1Bit = unchecked((uint)65536);
+    public const uint svMini4Bit = unchecked((uint)131072);
+    public const uint svMini8Bit = unchecked((uint)262144);
+    public const uint svAllLargeData = unchecked((uint)255);
+    public const uint svAllSmallData = unchecked((uint)65280);
+    public const uint svAllMiniData = unchecked((uint)16711680);
+    public const uint svAll1BitData = unchecked((uint)16843009);
+    public const uint svAll4BitData = unchecked((uint)33686018);
+    public const uint svAll8BitData = unchecked((uint)67372036);
+    public const uint svAllAvailableData = unchecked((uint)-1);
+    public const uint kPlotIconRefNormalFlags = unchecked((uint)0);
+    public const uint kPlotIconRefNoImage = unchecked((uint)2);
+    public const uint kPlotIconRefNoMask = unchecked((uint)4);
+    public const int icPrefNotFoundErr = unchecked((int)-666);
+    public const int icPermErr = unchecked((int)-667);
+    public const int icPrefDataErr = unchecked((int)-668);
+    public const int icInternalErr = unchecked((int)-669);
+    public const int icTruncatedErr = unchecked((int)-670);
+    public const int icNoMoreWritersErr = unchecked((int)-671);
+    public const int icNothingToOverrideErr = unchecked((int)-672);
+    public const int icNoURLErr = unchecked((int)-673);
+    public const int icConfigNotFoundErr = unchecked((int)-674);
+    public const int icConfigInappropriateErr = unchecked((int)-675);
+    public const int icProfileNotFoundErr = unchecked((int)-676);
+    public const int icTooManyProfilesErr = unchecked((int)-677);
+    public const uint kICComponentInterfaceVersion0 = unchecked((uint)0);
+    public const uint kICComponentInterfaceVersion1 = unchecked((uint)65536);
+    public const uint kICComponentInterfaceVersion2 = unchecked((uint)131072);
+    public const uint kICComponentInterfaceVersion3 = unchecked((uint)196608);
+    public const uint kICComponentInterfaceVersion4 = unchecked((uint)262144);
+    public const uint kICComponentInterfaceVersion = unchecked((uint)262144);
+    public const uint kICAttrLockedBit = unchecked((uint)0);
+    public const uint kICAttrVolatileBit = unchecked((uint)1);
+    public const uint kICAttrNoChange = unchecked((uint)-1);
+    public const uint kICAttrLockedMask = unchecked((uint)1);
+    public const uint kICAttrVolatileMask = unchecked((uint)2);
+    public const uint icNoPerm = unchecked((uint)0);
+    public const uint icReadOnlyPerm = unchecked((uint)1);
+    public const uint icReadWritePerm = unchecked((uint)2);
+    public const uint kICNilProfileID = unchecked((uint)0);
+    public const uint kICNoUserInteractionBit = unchecked((uint)0);
+    public const uint kICNoUserInteractionMask = unchecked((uint)1);
+    public const uint kICFileType = unchecked((uint)1229144432);
+    public const uint kICCreator = unchecked((uint)1229144432);
+    public const uint kInternetEventClass = unchecked((uint)1196773964);
+    public const uint kAEGetURL = unchecked((uint)1196773964);
+    public const uint kAEFetchURL = unchecked((uint)1179996748);
+    public const uint keyAEAttaching = unchecked((uint)1098146664);
+    public const uint kICEditPreferenceEventClass = unchecked((uint)1229144432);
+    public const uint kICEditPreferenceEvent = unchecked((uint)1229144432);
+    public const uint keyICEditPreferenceDestination = unchecked((uint)1684370292);
+    public const uint kICComponentVersion = unchecked((uint)0);
+    public const uint kICNumVersion = unchecked((uint)1);
+    public const uint kICFileSpecHeaderSize = unchecked((uint)106);
+    public const uint kICMapFixedLength = unchecked((uint)22);
+    public const uint kICMapBinaryBit = unchecked((uint)0);
+    public const uint kICMapResourceForkBit = unchecked((uint)1);
+    public const uint kICMapDataForkBit = unchecked((uint)2);
+    public const uint kICMapPostBit = unchecked((uint)3);
+    public const uint kICMapNotIncomingBit = unchecked((uint)4);
+    public const uint kICMapNotOutgoingBit = unchecked((uint)5);
+    public const uint kICMapBinaryMask = unchecked((uint)1);
+    public const uint kICMapResourceForkMask = unchecked((uint)2);
+    public const uint kICMapDataForkMask = unchecked((uint)4);
+    public const uint kICMapPostMask = unchecked((uint)8);
+    public const uint kICMapNotIncomingMask = unchecked((uint)16);
+    public const uint kICMapNotOutgoingMask = unchecked((uint)32);
+    public const uint kICServicesTCPBit = unchecked((uint)0);
+    public const uint kICServicesUDPBit = unchecked((uint)1);
+    public const uint kICServicesTCPMask = unchecked((uint)1);
+    public const uint kICServicesUDPMask = unchecked((uint)2);
+    public const uint kNoProcess = unchecked((uint)0);
+    public const uint kSystemProcess = unchecked((uint)1);
+    public const uint kCurrentProcess = unchecked((uint)2);
+    public const uint launchContinue = unchecked((uint)16384);
+    public const uint launchNoFileFlags = unchecked((uint)2048);
+    public const uint launchUseMinimum = unchecked((uint)1024);
+    public const uint launchDontSwitch = unchecked((uint)512);
+    public const uint launchAllow24Bit = unchecked((uint)256);
+    public const uint launchInhibitDaemon = unchecked((uint)128);
+    public const uint extendedBlock = unchecked((uint)19523);
+    public const uint extendedBlockLen = unchecked((uint)40);
+    public const uint modeReserved = unchecked((uint)16777216);
+    public const uint modeControlPanel = unchecked((uint)524288);
+    public const uint modeLaunchDontSwitch = unchecked((uint)262144);
+    public const uint modeDeskAccessory = unchecked((uint)131072);
+    public const uint modeMultiLaunch = unchecked((uint)65536);
+    public const uint modeNeedSuspendResume = unchecked((uint)16384);
+    public const uint modeCanBackground = unchecked((uint)4096);
+    public const uint modeDoesActivateOnFGSwitch = unchecked((uint)2048);
+    public const uint modeOnlyBackground = unchecked((uint)1024);
+    public const uint modeGetFrontClicks = unchecked((uint)512);
+    public const uint modeGetAppDiedMsg = unchecked((uint)256);
+    public const uint mode32BitCompatible = unchecked((uint)128);
+    public const uint modeHighLevelEventAware = unchecked((uint)64);
+    public const uint modeLocalAndRemoteHLEvents = unchecked((uint)32);
+    public const uint modeStationeryAware = unchecked((uint)16);
+    public const uint modeUseTextEditServices = unchecked((uint)8);
+    public const uint modeDisplayManagerAware = unchecked((uint)4);
+    public const uint kProcessTransformToForegroundApplication = unchecked((uint)1);
+    public const uint kProcessTransformToBackgroundApplication = unchecked((uint)2);
+    public const uint kProcessTransformToUIElementApplication = unchecked((uint)4);
+    public const int kProcessDictionaryIncludeAllInformationMask = unchecked((int)-1);
+    public const uint kQuitBeforeNormalTimeMask = unchecked((uint)1);
+    public const uint kQuitAtNormalTimeMask = unchecked((uint)2);
+    public const uint kQuitBeforeFBAsQuitMask = unchecked((uint)4);
+    public const uint kQuitBeforeShellQuitsMask = unchecked((uint)8);
+    public const uint kQuitBeforeTerminatorAppQuitsMask = unchecked((uint)16);
+    public const uint kQuitNeverMask = unchecked((uint)32);
+    public const uint kQuitOptionsMask = unchecked((uint)127);
+    public const uint kQuitNotQuitDuringInstallMask = unchecked((uint)256);
+    public const uint kQuitNotQuitDuringLogoutMask = unchecked((uint)512);
+    public const uint kSetFrontProcessFrontWindowOnly = unchecked((uint)1);
+    public const uint kSetFrontProcessCausedByUser = unchecked((uint)2);
+    public const uint initDev = unchecked((uint)0);
+    public const uint hitDev = unchecked((uint)1);
+    public const uint closeDev = unchecked((uint)2);
+    public const uint nulDev = unchecked((uint)3);
+    public const uint updateDev = unchecked((uint)4);
+    public const uint activDev = unchecked((uint)5);
+    public const uint deactivDev = unchecked((uint)6);
+    public const uint keyEvtDev = unchecked((uint)7);
+    public const uint macDev = unchecked((uint)8);
+    public const uint undoDev = unchecked((uint)9);
+    public const uint cutDev = unchecked((uint)10);
+    public const uint copyDev = unchecked((uint)11);
+    public const uint pasteDev = unchecked((uint)12);
+    public const uint clearDev = unchecked((uint)13);
+    public const uint cursorDev = unchecked((uint)14);
+    public const int cdevGenErr = unchecked((int)-1);
+    public const int cdevMemErr = unchecked((int)0);
+    public const int cdevResErr = unchecked((int)1);
+    public const int cdevUnset = unchecked((int)3);
+    public const int badPasteboardSyncErr = unchecked((int)-25130);
+    public const int badPasteboardIndexErr = unchecked((int)-25131);
+    public const int badPasteboardItemErr = unchecked((int)-25132);
+    public const int badPasteboardFlavorErr = unchecked((int)-25133);
+    public const int duplicatePasteboardFlavorErr = unchecked((int)-25134);
+    public const int notPasteboardOwnerErr = unchecked((int)-25135);
+    public const int noPasteboardPromiseKeeperErr = unchecked((int)-25136);
+    public const int badTranslationRefErr = unchecked((int)-3031);
+    public const uint kTranslationDataTranslation = unchecked((uint)1);
+    public const uint kTranslationFileTranslation = unchecked((uint)2);
+    public const uint kUAZoomFocusTypeOther = unchecked((uint)0);
+    public const uint kUAZoomFocusTypeInsertionPoint = unchecked((uint)1);
+    public const uint kPMCancel = unchecked((uint)128);
+    public const uint kPMDestinationInvalid = unchecked((uint)0);
+    public const uint kPMDestinationPrinter = unchecked((uint)1);
+    public const uint kPMDestinationFile = unchecked((uint)2);
+    public const uint kPMDestinationFax = unchecked((uint)3);
+    public const uint kPMDestinationPreview = unchecked((uint)4);
+    public const uint kPMDestinationProcessPDF = unchecked((uint)5);
+    public const uint kPMPortrait = unchecked((uint)1);
+    public const uint kPMLandscape = unchecked((uint)2);
+    public const uint kPMReversePortrait = unchecked((uint)3);
+    public const uint kPMReverseLandscape = unchecked((uint)4);
+    public const uint kPMPrinterIdle = unchecked((uint)3);
+    public const uint kPMPrinterProcessing = unchecked((uint)4);
+    public const uint kPMPrinterStopped = unchecked((uint)5);
+    public const uint kPMUnknownColorSpaceModel = unchecked((uint)0);
+    public const uint kPMGrayColorSpaceModel = unchecked((uint)1);
+    public const uint kPMRGBColorSpaceModel = unchecked((uint)2);
+    public const uint kPMCMYKColorSpaceModel = unchecked((uint)3);
+    public const uint kPMDevNColorSpaceModel = unchecked((uint)4);
+    public const uint kPMQualityLowest = unchecked((uint)0);
+    public const uint kPMQualityInkSaver = unchecked((uint)1);
+    public const uint kPMQualityDraft = unchecked((uint)4);
+    public const uint kPMQualityNormal = unchecked((uint)8);
+    public const uint kPMQualityPhoto = unchecked((uint)11);
+    public const uint kPMQualityBest = unchecked((uint)13);
+    public const uint kPMQualityHighest = unchecked((uint)15);
+    public const uint kPMPaperTypeUnknown = unchecked((uint)0);
+    public const uint kPMPaperTypePlain = unchecked((uint)1);
+    public const uint kPMPaperTypeCoated = unchecked((uint)2);
+    public const uint kPMPaperTypePremium = unchecked((uint)3);
+    public const uint kPMPaperTypeGlossy = unchecked((uint)4);
+    public const uint kPMPaperTypeTransparency = unchecked((uint)5);
+    public const uint kPMPaperTypeTShirt = unchecked((uint)6);
+    public const uint kPMScalingPinTopLeft = unchecked((uint)1);
+    public const uint kPMScalingPinTopRight = unchecked((uint)2);
+    public const uint kPMScalingPinBottomLeft = unchecked((uint)3);
+    public const uint kPMScalingPinBottomRight = unchecked((uint)4);
+    public const uint kPMScalingCenterOnPaper = unchecked((uint)5);
+    public const uint kPMScalingCenterOnImgArea = unchecked((uint)6);
+    public const uint kPMDuplexNone = unchecked((uint)1);
+    public const uint kPMDuplexNoTumble = unchecked((uint)2);
+    public const uint kPMDuplexTumble = unchecked((uint)3);
+    public const uint kPMSimplexTumble = unchecked((uint)4);
+    public const uint kPMLayoutLeftRightTopBottom = unchecked((uint)1);
+    public const uint kPMLayoutLeftRightBottomTop = unchecked((uint)2);
+    public const uint kPMLayoutRightLeftTopBottom = unchecked((uint)3);
+    public const uint kPMLayoutRightLeftBottomTop = unchecked((uint)4);
+    public const uint kPMLayoutTopBottomLeftRight = unchecked((uint)5);
+    public const uint kPMLayoutTopBottomRightLeft = unchecked((uint)6);
+    public const uint kPMLayoutBottomTopLeftRight = unchecked((uint)7);
+    public const uint kPMLayoutBottomTopRightLeft = unchecked((uint)8);
+    public const uint kPMBorderSingleHairline = unchecked((uint)1);
+    public const uint kPMBorderDoubleHairline = unchecked((uint)2);
+    public const uint kPMBorderSingleThickline = unchecked((uint)3);
+    public const uint kPMBorderDoubleThickline = unchecked((uint)4);
+    public const uint kPMHideInlineItems = unchecked((uint)0);
+    public const uint kPMShowDefaultInlineItems = unchecked((uint)32768);
+    public const uint kPMShowInlineCopies = unchecked((uint)1);
+    public const uint kPMShowInlinePageRange = unchecked((uint)2);
+    public const uint kPMShowInlinePageRangeWithSelection = unchecked((uint)64);
+    public const uint kPMShowInlinePaperSize = unchecked((uint)4);
+    public const uint kPMShowInlineOrientation = unchecked((uint)8);
+    public const uint kPMShowInlineScale = unchecked((uint)128);
+    public const uint kPMShowPageAttributesPDE = unchecked((uint)256);
+    public const uint kAllPPDDomains = unchecked((uint)1);
+    public const uint kSystemPPDDomain = unchecked((uint)2);
+    public const uint kLocalPPDDomain = unchecked((uint)3);
+    public const uint kNetworkPPDDomain = unchecked((uint)4);
+    public const uint kUserPPDDomain = unchecked((uint)5);
+    public const uint kCUPSPPDDomain = unchecked((uint)6);
+    public const int kPMNoError = unchecked((int)0);
+    public const int kPMGeneralError = unchecked((int)-30870);
+    public const int kPMOutOfScope = unchecked((int)-30871);
+    public const int kPMInvalidParameter = unchecked((int)-50);
+    public const int kPMNoDefaultPrinter = unchecked((int)-30872);
+    public const int kPMNotImplemented = unchecked((int)-30873);
+    public const int kPMNoSuchEntry = unchecked((int)-30874);
+    public const int kPMInvalidPrintSettings = unchecked((int)-30875);
+    public const int kPMInvalidPageFormat = unchecked((int)-30876);
+    public const int kPMValueOutOfRange = unchecked((int)-30877);
+    public const int kPMInvalidPrintSession = unchecked((int)-30879);
+    public const int kPMInvalidPrinter = unchecked((int)-30880);
+    public const int kPMObjectInUse = unchecked((int)-30881);
+    public const int kPMInvalidPreset = unchecked((int)-30899);
+    public const int kPMPrintAllPages = unchecked((int)-1);
+    public const uint kPMUnlocked = unchecked((uint)0);
+    public const uint kPMCoverPageNone = unchecked((uint)1);
+    public const uint kPMCoverPageBefore = unchecked((uint)2);
+    public const uint kPMCoverPageAfter = unchecked((uint)3);
+    public const int kPMAllocationFailure = unchecked((int)-108);
+    public const int kPMInternalError = unchecked((int)-30870);
+    public const int kPMInvalidIndex = unchecked((int)-30882);
+    public const int kPMStringConversionFailure = unchecked((int)-30883);
+    public const int kPMXMLParseError = unchecked((int)-30884);
+    public const int kPMInvalidJobTemplate = unchecked((int)-30885);
+    public const int kPMInvalidPrinterInfo = unchecked((int)-30886);
+    public const int kPMInvalidConnection = unchecked((int)-30887);
+    public const int kPMInvalidKey = unchecked((int)-30888);
+    public const int kPMInvalidValue = unchecked((int)-30889);
+    public const int kPMInvalidAllocator = unchecked((int)-30890);
+    public const int kPMInvalidTicket = unchecked((int)-30891);
+    public const int kPMInvalidItem = unchecked((int)-30892);
+    public const int kPMInvalidType = unchecked((int)-30893);
+    public const int kPMInvalidReply = unchecked((int)-30894);
+    public const int kPMInvalidFileType = unchecked((int)-30895);
+    public const int kPMInvalidObject = unchecked((int)-30896);
+    public const int kPMInvalidPaper = unchecked((int)-30897);
+    public const int kPMInvalidCalibrationTarget = unchecked((int)-30898);
+    public const int kPMNoDefaultItem = unchecked((int)-9500);
+    public const int kPMNoDefaultSettings = unchecked((int)-9501);
+    public const int kPMInvalidPDEContext = unchecked((int)-9530);
+    public const int kPMDontSwitchPDEError = unchecked((int)-9531);
+    public const int kPMUnableToFindProcess = unchecked((int)-9532);
+    public const int kPMFeatureNotInstalled = unchecked((int)-9533);
+    public const int kPMInvalidPBMRef = unchecked((int)-9540);
+    public const int kPMNoSelectedPrinters = unchecked((int)-9541);
+    public const int kPMInvalidLookupSpec = unchecked((int)-9542);
+    public const int kPMSyncRequestFailed = unchecked((int)-9543);
+    public const int kPMEditRequestFailed = unchecked((int)-9544);
+    public const int kPMPrBrowserNoUI = unchecked((int)-9545);
+    public const int kPMTicketTypeNotFound = unchecked((int)-9580);
+    public const int kPMUpdateTicketFailed = unchecked((int)-9581);
+    public const int kPMValidateTicketFailed = unchecked((int)-9582);
+    public const int kPMSubTicketNotFound = unchecked((int)-9583);
+    public const int kPMInvalidSubTicket = unchecked((int)-9584);
+    public const int kPMDeleteSubTicketFailed = unchecked((int)-9585);
+    public const int kPMItemIsLocked = unchecked((int)-9586);
+    public const int kPMTicketIsLocked = unchecked((int)-9587);
+    public const int kPMTemplateIsLocked = unchecked((int)-9588);
+    public const int kPMKeyNotFound = unchecked((int)-9589);
+    public const int kPMKeyNotUnique = unchecked((int)-9590);
+    public const int kPMUnknownDataType = unchecked((int)-9591);
+    public const int kPMCreateMessageFailed = unchecked((int)-9620);
+    public const int kPMServerCommunicationFailed = unchecked((int)-9621);
+    public const int kPMKeyOrValueNotFound = unchecked((int)-9623);
+    public const int kPMMessagingError = unchecked((int)-9624);
+    public const int kPMServerNotFound = unchecked((int)-9630);
+    public const int kPMServerAlreadyRunning = unchecked((int)-9631);
+    public const int kPMServerSuspended = unchecked((int)-9632);
+    public const int kPMServerAttributeRestricted = unchecked((int)-9633);
+    public const int kPMFileOrDirOperationFailed = unchecked((int)-9634);
+    public const int kPMUserOrGroupNotFound = unchecked((int)-9635);
+    public const int kPMPermissionError = unchecked((int)-9636);
+    public const int kPMUnknownMessage = unchecked((int)-9637);
+    public const int kPMQueueNotFound = unchecked((int)-9638);
+    public const int kPMQueueAlreadyExists = unchecked((int)-9639);
+    public const int kPMQueueJobFailed = unchecked((int)-9640);
+    public const int kPMJobNotFound = unchecked((int)-9641);
+    public const int kPMJobBusy = unchecked((int)-9642);
+    public const int kPMJobCanceled = unchecked((int)-9643);
+    public const int kPMDocumentNotFound = unchecked((int)-9644);
+    public const int kPMPMSymbolNotFound = unchecked((int)-9660);
+    public const int kPMIOMSymbolNotFound = unchecked((int)-9661);
+    public const int kPMCVMSymbolNotFound = unchecked((int)-9662);
+    public const int kPMInvalidPMContext = unchecked((int)-9663);
+    public const int kPMInvalidIOMContext = unchecked((int)-9664);
+    public const int kPMInvalidCVMContext = unchecked((int)-9665);
+    public const int kPMInvalidJobID = unchecked((int)-9666);
+    public const int kPMNoPrinterJobID = unchecked((int)-9667);
+    public const int kPMJobStreamOpenFailed = unchecked((int)-9668);
+    public const int kPMJobStreamReadFailed = unchecked((int)-9669);
+    public const int kPMJobStreamEndError = unchecked((int)-9670);
+    public const int kPMJobManagerAborted = unchecked((int)-9671);
+    public const int kPMJobGetTicketBadFormatError = unchecked((int)-9672);
+    public const int kPMJobGetTicketReadError = unchecked((int)-9673);
+    public const int kPMPluginNotFound = unchecked((int)-9701);
+    public const int kPMPluginRegisterationFailed = unchecked((int)-9702);
+    public const int kPMFontNotFound = unchecked((int)-9703);
+    public const int kPMFontNameTooLong = unchecked((int)-9704);
+    public const int kPMGeneralCGError = unchecked((int)-9705);
+    public const int kPMInvalidState = unchecked((int)-9706);
+    public const int kPMUnexpectedImagingError = unchecked((int)-9707);
+    public const int kPMInvalidPrinterAddress = unchecked((int)-9780);
+    public const int kPMOpenFailed = unchecked((int)-9781);
+    public const int kPMReadFailed = unchecked((int)-9782);
+    public const int kPMWriteFailed = unchecked((int)-9783);
+    public const int kPMStatusFailed = unchecked((int)-9784);
+    public const int kPMCloseFailed = unchecked((int)-9785);
+    public const int kPMUnsupportedConnection = unchecked((int)-9786);
+    public const int kPMIOAttrNotAvailable = unchecked((int)-9787);
+    public const int kPMReadGotZeroData = unchecked((int)-9788);
+    public const int kPMLastErrorCodeToMakeMaintenanceOfThisListEasier = unchecked((int)-9799);
+    public const uint kATSULineWidthTag = unchecked((uint)1);
+    public const uint kATSULineRotationTag = unchecked((uint)2);
+    public const uint kATSULineDirectionTag = unchecked((uint)3);
+    public const uint kATSULineJustificationFactorTag = unchecked((uint)4);
+    public const uint kATSULineFlushFactorTag = unchecked((uint)5);
+    public const uint kATSULineBaselineValuesTag = unchecked((uint)6);
+    public const uint kATSULineLayoutOptionsTag = unchecked((uint)7);
+    public const uint kATSULineAscentTag = unchecked((uint)8);
+    public const uint kATSULineDescentTag = unchecked((uint)9);
+    public const uint kATSULineLangRegionTag = unchecked((uint)10);
+    public const uint kATSULineTextLocatorTag = unchecked((uint)11);
+    public const uint kATSULineTruncationTag = unchecked((uint)12);
+    public const uint kATSULineFontFallbacksTag = unchecked((uint)13);
+    public const uint kATSULineDecimalTabCharacterTag = unchecked((uint)14);
+    public const uint kATSULayoutOperationOverrideTag = unchecked((uint)15);
+    public const uint kATSULineHighlightCGColorTag = unchecked((uint)17);
+    public const uint kATSUMaxLineTag = unchecked((uint)18);
+    public const uint kATSULineLanguageTag = unchecked((uint)10);
+    public const uint kATSUCGContextTag = unchecked((uint)32767);
+    public const uint kATSUQDBoldfaceTag = unchecked((uint)256);
+    public const uint kATSUQDItalicTag = unchecked((uint)257);
+    public const uint kATSUQDUnderlineTag = unchecked((uint)258);
+    public const uint kATSUQDCondensedTag = unchecked((uint)259);
+    public const uint kATSUQDExtendedTag = unchecked((uint)260);
+    public const uint kATSUFontTag = unchecked((uint)261);
+    public const uint kATSUSizeTag = unchecked((uint)262);
+    public const uint kATSUColorTag = unchecked((uint)263);
+    public const uint kATSULangRegionTag = unchecked((uint)264);
+    public const uint kATSUVerticalCharacterTag = unchecked((uint)265);
+    public const uint kATSUImposeWidthTag = unchecked((uint)266);
+    public const uint kATSUBeforeWithStreamShiftTag = unchecked((uint)267);
+    public const uint kATSUAfterWithStreamShiftTag = unchecked((uint)268);
+    public const uint kATSUCrossStreamShiftTag = unchecked((uint)269);
+    public const uint kATSUTrackingTag = unchecked((uint)270);
+    public const uint kATSUHangingInhibitFactorTag = unchecked((uint)271);
+    public const uint kATSUKerningInhibitFactorTag = unchecked((uint)272);
+    public const uint kATSUDecompositionFactorTag = unchecked((uint)273);
+    public const uint kATSUBaselineClassTag = unchecked((uint)274);
+    public const uint kATSUPriorityJustOverrideTag = unchecked((uint)275);
+    public const uint kATSUNoLigatureSplitTag = unchecked((uint)276);
+    public const uint kATSUNoCaretAngleTag = unchecked((uint)277);
+    public const uint kATSUSuppressCrossKerningTag = unchecked((uint)278);
+    public const uint kATSUNoOpticalAlignmentTag = unchecked((uint)279);
+    public const uint kATSUForceHangingTag = unchecked((uint)280);
+    public const uint kATSUNoSpecialJustificationTag = unchecked((uint)281);
+    public const uint kATSUStyleTextLocatorTag = unchecked((uint)282);
+    public const uint kATSUStyleRenderingOptionsTag = unchecked((uint)283);
+    public const uint kATSUAscentTag = unchecked((uint)284);
+    public const uint kATSUDescentTag = unchecked((uint)285);
+    public const uint kATSULeadingTag = unchecked((uint)286);
+    public const uint kATSUGlyphSelectorTag = unchecked((uint)287);
+    public const uint kATSURGBAlphaColorTag = unchecked((uint)288);
+    public const uint kATSUFontMatrixTag = unchecked((uint)289);
+    public const uint kATSUStyleUnderlineCountOptionTag = unchecked((uint)290);
+    public const uint kATSUStyleUnderlineColorOptionTag = unchecked((uint)291);
+    public const uint kATSUStyleStrikeThroughTag = unchecked((uint)292);
+    public const uint kATSUStyleStrikeThroughCountOptionTag = unchecked((uint)293);
+    public const uint kATSUStyleStrikeThroughColorOptionTag = unchecked((uint)294);
+    public const uint kATSUStyleDropShadowTag = unchecked((uint)295);
+    public const uint kATSUStyleDropShadowBlurOptionTag = unchecked((uint)296);
+    public const uint kATSUStyleDropShadowOffsetOptionTag = unchecked((uint)297);
+    public const uint kATSUStyleDropShadowColorOptionTag = unchecked((uint)298);
+    public const uint kATSUMaxStyleTag = unchecked((uint)299);
+    public const uint kATSULanguageTag = unchecked((uint)264);
+    public const uint kATSUMaxATSUITagValue = unchecked((uint)65535);
+    public const uint kATSUByCharacter = unchecked((uint)0);
+    public const uint kATSUByTypographicCluster = unchecked((uint)1);
+    public const uint kATSUByWord = unchecked((uint)2);
+    public const uint kATSUByCharacterCluster = unchecked((uint)3);
+    public const uint kATSUByCluster = unchecked((uint)1);
+    public const uint kATSUTruncateNone = unchecked((uint)0);
+    public const uint kATSUTruncateStart = unchecked((uint)1);
+    public const uint kATSUTruncateEnd = unchecked((uint)2);
+    public const uint kATSUTruncateMiddle = unchecked((uint)3);
+    public const uint kATSUTruncateSpecificationMask = unchecked((uint)7);
+    public const uint kATSUTruncFeatNoSquishing = unchecked((uint)8);
+    public const uint kATSUStyleSingleLineCount = unchecked((uint)1);
+    public const uint kATSUStyleDoubleLineCount = unchecked((uint)2);
+    public const uint kATSUStronglyHorizontal = unchecked((uint)0);
+    public const uint kATSUStronglyVertical = unchecked((uint)1);
+    public const uint kATSUStyleUnequal = unchecked((uint)0);
+    public const uint kATSUStyleContains = unchecked((uint)1);
+    public const uint kATSUStyleEquals = unchecked((uint)2);
+    public const uint kATSUStyleContainedBy = unchecked((uint)3);
+    public const uint kATSUDefaultFontFallbacks = unchecked((uint)0);
+    public const uint kATSULastResortOnlyFallback = unchecked((uint)1);
+    public const uint kATSUSequentialFallbacksPreferred = unchecked((uint)2);
+    public const uint kATSUSequentialFallbacksExclusive = unchecked((uint)3);
+    public const uint kATSULeftTab = unchecked((uint)0);
+    public const uint kATSUCenterTab = unchecked((uint)1);
+    public const uint kATSURightTab = unchecked((uint)2);
+    public const uint kATSUDecimalTab = unchecked((uint)3);
+    public const uint kATSUNumberTabTypes = unchecked((uint)4);
+    public const uint kGlyphCollectionGID = unchecked((uint)0);
+    public const uint kGlyphCollectionAdobeCNS1 = unchecked((uint)1);
+    public const uint kGlyphCollectionAdobeGB1 = unchecked((uint)2);
+    public const uint kGlyphCollectionAdobeJapan1 = unchecked((uint)3);
+    public const uint kGlyphCollectionAdobeJapan2 = unchecked((uint)4);
+    public const uint kGlyphCollectionAdobeKorea1 = unchecked((uint)5);
+    public const uint kGlyphCollectionUnspecified = unchecked((uint)255);
+    public const uint kInvertHighlighting = unchecked((uint)0);
+    public const uint kRedrawHighlighting = unchecked((uint)1);
+    public const uint kATSUBackgroundColor = unchecked((uint)0);
+    public const uint kATSUBackgroundCallback = unchecked((uint)1);
+    public const uint kATSULeftToRightBaseDirection = unchecked((uint)0);
+    public const uint kATSURightToLeftBaseDirection = unchecked((uint)1);
+    public const uint kATSUInvalidFontID = unchecked((uint)0);
+    public const uint kATSUUseLineControlWidth = unchecked((uint)2147483647);
+    public const uint kATSUNoSelector = unchecked((uint)65535);
+    public const uint kATSUFromTextBeginning = unchecked((uint)-1);
+    public const uint kATSUToTextEnd = unchecked((uint)-1);
+    public const uint kATSUFromPreviousLayout = unchecked((uint)-2);
+    public const uint kATSUFromFollowingLayout = unchecked((uint)-3);
+    public const uint kATSUUseGrafPortPenLoc = unchecked((uint)-1);
+    public const uint kATSUClearAll = unchecked((uint)-1);
+    public const uint kATSUDataStreamUnicodeStyledText = unchecked((uint)1970500716);
+    public const uint kATSUFlattenOptionNoOptionsMask = unchecked((uint)0);
+    public const uint kATSUUnFlattenOptionNoOptionsMask = unchecked((uint)0);
+    public const uint kATSFlatDataUstlVersion0 = unchecked((uint)0);
+    public const uint kATSFlatDataUstlVersion1 = unchecked((uint)1);
+    public const uint kATSFlatDataUstlVersion2 = unchecked((uint)2);
+    public const uint kATSFlatDataUstlCurrentVersion = unchecked((uint)2);
+    public const uint kATSFlattenedFontSpecifierRawNameData = unchecked((uint)1851878756);
+    public const uint kATSUDirectDataAdvanceDeltaFixedArray = unchecked((uint)0);
+    public const uint kATSUDirectDataBaselineDeltaFixedArray = unchecked((uint)1);
+    public const uint kATSUDirectDataDeviceDeltaSInt16Array = unchecked((uint)2);
+    public const uint kATSUDirectDataStyleIndexUInt16Array = unchecked((uint)3);
+    public const uint kATSUDirectDataStyleSettingATSUStyleSettingRefArray = unchecked((uint)4);
+    public const uint kATSUDirectDataLayoutRecordATSLayoutRecordVersion1 = unchecked((uint)100);
+    public const uint kATSUDirectDataLayoutRecordATSLayoutRecordCurrent = unchecked((uint)100);
+    public const uint kTextToSpeechSynthType = unchecked((uint)1953788771);
+    public const uint kTextToSpeechVoiceType = unchecked((uint)1953789540);
+    public const uint kTextToSpeechVoiceFileType = unchecked((uint)1953789542);
+    public const uint kTextToSpeechVoiceBundleType = unchecked((uint)1953789538);
+    public const int kNoEndingProsody = unchecked((int)1);
+    public const int kNoSpeechInterrupt = unchecked((int)2);
+    public const int kPreflightThenPause = unchecked((int)4);
+    public const int kImmediate = unchecked((int)0);
+    public const int kEndOfWord = unchecked((int)1);
+    public const int kEndOfSentence = unchecked((int)2);
+    public const uint soStatus = unchecked((uint)1937006964);
+    public const uint soErrors = unchecked((uint)1701999215);
+    public const uint soInputMode = unchecked((uint)1768845428);
+    public const uint soCharacterMode = unchecked((uint)1667785074);
+    public const uint soNumberMode = unchecked((uint)1852662386);
+    public const uint soRate = unchecked((uint)1918989413);
+    public const uint soPitchBase = unchecked((uint)1885495667);
+    public const uint soPitchMod = unchecked((uint)1886220132);
+    public const uint soVolume = unchecked((uint)1987013741);
+    public const uint soSynthType = unchecked((uint)1986359923);
+    public const uint soRecentSync = unchecked((uint)1937337955);
+    public const uint soPhonemeSymbols = unchecked((uint)1885893497);
+    public const uint soCurrentVoice = unchecked((uint)1668706168);
+    public const uint soCommandDelimiter = unchecked((uint)1684826477);
+    public const uint soReset = unchecked((uint)1920165236);
+    public const uint soCurrentA5 = unchecked((uint)1836663093);
+    public const uint soRefCon = unchecked((uint)1919247971);
+    public const uint soTextDoneCallBack = unchecked((uint)1952736098);
+    public const uint soSpeechDoneCallBack = unchecked((uint)1935958882);
+    public const uint soSyncCallBack = unchecked((uint)1937335138);
+    public const uint soErrorCallBack = unchecked((uint)1701995362);
+    public const uint soPhonemeCallBack = unchecked((uint)1885889378);
+    public const uint soWordCallBack = unchecked((uint)2003067746);
+    public const uint soSynthExtension = unchecked((uint)2020896356);
+    public const uint soSoundOutput = unchecked((uint)1936614511);
+    public const uint soOutputToFileWithCFURL = unchecked((uint)1869635942);
+    public const uint soOutputToExtAudioFile = unchecked((uint)1869635960);
+    public const uint soOutputToAudioDevice = unchecked((uint)1869635940);
+    public const uint soPhonemeOptions = unchecked((uint)1886351476);
+    public const uint modeText = unchecked((uint)1413830740);
+    public const uint modePhonemes = unchecked((uint)1346916174);
+    public const uint modeTune = unchecked((uint)1414876741);
+    public const uint modeNormal = unchecked((uint)1313821261);
+    public const uint modeLiteral = unchecked((uint)1280594508);
+    public const uint soVoiceDescription = unchecked((uint)1768842863);
+    public const uint soVoiceFile = unchecked((uint)1718773094);
+    public const int kSpeechGenerateTune = unchecked((int)1);
+    public const int kSpeechRelativePitch = unchecked((int)2);
+    public const int kSpeechRelativeDuration = unchecked((int)4);
+    public const int kSpeechShowSyllables = unchecked((int)8);
+    public const uint kAudioUnitSubType_SpeechSynthesis = unchecked((uint)1953788784);
+    public const uint kAudioUnitProperty_Voice = unchecked((uint)3330);
+    public const uint kAudioUnitProperty_SpeechChannel = unchecked((uint)3331);
+    public const short kNeuter = unchecked((short)0);
+    public const short kMale = unchecked((short)1);
+    public const short kFemale = unchecked((short)2);
     private static class Cache_HIShapeGetTypeID { internal static nint Value; }
     public static ulong HIShapeGetTypeID() =>
         ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_HIShapeGetTypeID.Value, Native.Library, "HIShapeGetTypeID"))();
@@ -877,14 +2811,14 @@ public static unsafe partial class ApplicationServices
     public static sbyte** InvokeIconGetterUPP(uint arg_theType, void* arg_yourDataPtr, void* arg_userUPP) =>
         ((delegate* unmanaged<uint, void*, void*, sbyte**>) ObjCRuntime.Export(ref Cache_InvokeIconGetterUPP.Value, Native.Library, "InvokeIconGetterUPP"))(arg_theType, arg_yourDataPtr, arg_userUPP);
     private static class Cache_IconRefToIconFamily { internal static nint Value; }
-    public static short IconRefToIconFamily(void* arg_theIconRef, uint arg_whichIcons, void*** arg_iconFamily) =>
-        ((delegate* unmanaged<void*, uint, void***, short>) ObjCRuntime.Export(ref Cache_IconRefToIconFamily.Value, Native.Library, "IconRefToIconFamily"))(arg_theIconRef, arg_whichIcons, arg_iconFamily);
+    public static short IconRefToIconFamily(void* arg_theIconRef, uint arg_whichIcons, CoreServices.IconFamilyResource*** arg_iconFamily) =>
+        ((delegate* unmanaged<void*, uint, CoreServices.IconFamilyResource***, short>) ObjCRuntime.Export(ref Cache_IconRefToIconFamily.Value, Native.Library, "IconRefToIconFamily"))(arg_theIconRef, arg_whichIcons, arg_iconFamily);
     private static class Cache_SetIconFamilyData { internal static nint Value; }
-    public static short SetIconFamilyData(void** arg_iconFamily, uint arg_iconType, sbyte** arg_h) =>
-        ((delegate* unmanaged<void**, uint, sbyte**, short>) ObjCRuntime.Export(ref Cache_SetIconFamilyData.Value, Native.Library, "SetIconFamilyData"))(arg_iconFamily, arg_iconType, arg_h);
+    public static short SetIconFamilyData(CoreServices.IconFamilyResource** arg_iconFamily, uint arg_iconType, sbyte** arg_h) =>
+        ((delegate* unmanaged<CoreServices.IconFamilyResource**, uint, sbyte**, short>) ObjCRuntime.Export(ref Cache_SetIconFamilyData.Value, Native.Library, "SetIconFamilyData"))(arg_iconFamily, arg_iconType, arg_h);
     private static class Cache_GetIconFamilyData { internal static nint Value; }
-    public static short GetIconFamilyData(void** arg_iconFamily, uint arg_iconType, sbyte** arg_h) =>
-        ((delegate* unmanaged<void**, uint, sbyte**, short>) ObjCRuntime.Export(ref Cache_GetIconFamilyData.Value, Native.Library, "GetIconFamilyData"))(arg_iconFamily, arg_iconType, arg_h);
+    public static short GetIconFamilyData(CoreServices.IconFamilyResource** arg_iconFamily, uint arg_iconType, sbyte** arg_h) =>
+        ((delegate* unmanaged<CoreServices.IconFamilyResource**, uint, sbyte**, short>) ObjCRuntime.Export(ref Cache_GetIconFamilyData.Value, Native.Library, "GetIconFamilyData"))(arg_iconFamily, arg_iconType, arg_h);
     private static class Cache_PlotIconRefInContext { internal static nint Value; }
     public static int PlotIconRefInContext(void* arg_inContext, CoreFoundation.CGRect* arg_inRect, short arg_inAlign, short arg_inTransform, ApplicationServices.RGBColor* arg_inLabelColor, uint arg_inFlags, void* arg_inIconRef) =>
         ((delegate* unmanaged<void*, CoreFoundation.CGRect*, short, short, ApplicationServices.RGBColor*, uint, void*, int>) ObjCRuntime.Export(ref Cache_PlotIconRefInContext.Value, Native.Library, "PlotIconRefInContext"))(arg_inContext, arg_inRect, arg_inAlign, arg_inTransform, arg_inLabelColor, arg_inFlags, arg_inIconRef);
@@ -970,35 +2904,35 @@ public static unsafe partial class ApplicationServices
     public static int ICSendGURLEvent(void* arg_inst, CoreServices.AEDesc* arg_theEvent) =>
         ((delegate* unmanaged<void*, CoreServices.AEDesc*, int>) ObjCRuntime.Export(ref Cache_ICSendGURLEvent.Value, Native.Library, "ICSendGURLEvent"))(arg_inst, arg_theEvent);
     private static class Cache_ICMapFilename { internal static nint Value; }
-    public static int ICMapFilename(void* arg_inst, byte* arg_filename, void* arg_entry) =>
-        ((delegate* unmanaged<void*, byte*, void*, int>) ObjCRuntime.Export(ref Cache_ICMapFilename.Value, Native.Library, "ICMapFilename"))(arg_inst, arg_filename, arg_entry);
+    public static int ICMapFilename(void* arg_inst, byte* arg_filename, ApplicationServices.ICMapEntry* arg_entry) =>
+        ((delegate* unmanaged<void*, byte*, ApplicationServices.ICMapEntry*, int>) ObjCRuntime.Export(ref Cache_ICMapFilename.Value, Native.Library, "ICMapFilename"))(arg_inst, arg_filename, arg_entry);
     private static class Cache_ICMapTypeCreator { internal static nint Value; }
-    public static int ICMapTypeCreator(void* arg_inst, uint arg_fType, uint arg_fCreator, byte* arg_filename, void* arg_entry) =>
-        ((delegate* unmanaged<void*, uint, uint, byte*, void*, int>) ObjCRuntime.Export(ref Cache_ICMapTypeCreator.Value, Native.Library, "ICMapTypeCreator"))(arg_inst, arg_fType, arg_fCreator, arg_filename, arg_entry);
+    public static int ICMapTypeCreator(void* arg_inst, uint arg_fType, uint arg_fCreator, byte* arg_filename, ApplicationServices.ICMapEntry* arg_entry) =>
+        ((delegate* unmanaged<void*, uint, uint, byte*, ApplicationServices.ICMapEntry*, int>) ObjCRuntime.Export(ref Cache_ICMapTypeCreator.Value, Native.Library, "ICMapTypeCreator"))(arg_inst, arg_fType, arg_fCreator, arg_filename, arg_entry);
     private static class Cache_ICMapEntriesFilename { internal static nint Value; }
-    public static int ICMapEntriesFilename(void* arg_inst, sbyte** arg_entries, byte* arg_filename, void* arg_entry) =>
-        ((delegate* unmanaged<void*, sbyte**, byte*, void*, int>) ObjCRuntime.Export(ref Cache_ICMapEntriesFilename.Value, Native.Library, "ICMapEntriesFilename"))(arg_inst, arg_entries, arg_filename, arg_entry);
+    public static int ICMapEntriesFilename(void* arg_inst, sbyte** arg_entries, byte* arg_filename, ApplicationServices.ICMapEntry* arg_entry) =>
+        ((delegate* unmanaged<void*, sbyte**, byte*, ApplicationServices.ICMapEntry*, int>) ObjCRuntime.Export(ref Cache_ICMapEntriesFilename.Value, Native.Library, "ICMapEntriesFilename"))(arg_inst, arg_entries, arg_filename, arg_entry);
     private static class Cache_ICMapEntriesTypeCreator { internal static nint Value; }
-    public static int ICMapEntriesTypeCreator(void* arg_inst, sbyte** arg_entries, uint arg_fType, uint arg_fCreator, byte* arg_filename, void* arg_entry) =>
-        ((delegate* unmanaged<void*, sbyte**, uint, uint, byte*, void*, int>) ObjCRuntime.Export(ref Cache_ICMapEntriesTypeCreator.Value, Native.Library, "ICMapEntriesTypeCreator"))(arg_inst, arg_entries, arg_fType, arg_fCreator, arg_filename, arg_entry);
+    public static int ICMapEntriesTypeCreator(void* arg_inst, sbyte** arg_entries, uint arg_fType, uint arg_fCreator, byte* arg_filename, ApplicationServices.ICMapEntry* arg_entry) =>
+        ((delegate* unmanaged<void*, sbyte**, uint, uint, byte*, ApplicationServices.ICMapEntry*, int>) ObjCRuntime.Export(ref Cache_ICMapEntriesTypeCreator.Value, Native.Library, "ICMapEntriesTypeCreator"))(arg_inst, arg_entries, arg_fType, arg_fCreator, arg_filename, arg_entry);
     private static class Cache_ICCountMapEntries { internal static nint Value; }
     public static int ICCountMapEntries(void* arg_inst, sbyte** arg_entries, long* arg_count) =>
         ((delegate* unmanaged<void*, sbyte**, long*, int>) ObjCRuntime.Export(ref Cache_ICCountMapEntries.Value, Native.Library, "ICCountMapEntries"))(arg_inst, arg_entries, arg_count);
     private static class Cache_ICGetIndMapEntry { internal static nint Value; }
-    public static int ICGetIndMapEntry(void* arg_inst, sbyte** arg_entries, long arg_index, long* arg_pos, void* arg_entry) =>
-        ((delegate* unmanaged<void*, sbyte**, long, long*, void*, int>) ObjCRuntime.Export(ref Cache_ICGetIndMapEntry.Value, Native.Library, "ICGetIndMapEntry"))(arg_inst, arg_entries, arg_index, arg_pos, arg_entry);
+    public static int ICGetIndMapEntry(void* arg_inst, sbyte** arg_entries, long arg_index, long* arg_pos, ApplicationServices.ICMapEntry* arg_entry) =>
+        ((delegate* unmanaged<void*, sbyte**, long, long*, ApplicationServices.ICMapEntry*, int>) ObjCRuntime.Export(ref Cache_ICGetIndMapEntry.Value, Native.Library, "ICGetIndMapEntry"))(arg_inst, arg_entries, arg_index, arg_pos, arg_entry);
     private static class Cache_ICGetMapEntry { internal static nint Value; }
-    public static int ICGetMapEntry(void* arg_inst, sbyte** arg_entries, long arg_pos, void* arg_entry) =>
-        ((delegate* unmanaged<void*, sbyte**, long, void*, int>) ObjCRuntime.Export(ref Cache_ICGetMapEntry.Value, Native.Library, "ICGetMapEntry"))(arg_inst, arg_entries, arg_pos, arg_entry);
+    public static int ICGetMapEntry(void* arg_inst, sbyte** arg_entries, long arg_pos, ApplicationServices.ICMapEntry* arg_entry) =>
+        ((delegate* unmanaged<void*, sbyte**, long, ApplicationServices.ICMapEntry*, int>) ObjCRuntime.Export(ref Cache_ICGetMapEntry.Value, Native.Library, "ICGetMapEntry"))(arg_inst, arg_entries, arg_pos, arg_entry);
     private static class Cache_ICSetMapEntry { internal static nint Value; }
-    public static int ICSetMapEntry(void* arg_inst, sbyte** arg_entries, long arg_pos, void* arg_entry) =>
-        ((delegate* unmanaged<void*, sbyte**, long, void*, int>) ObjCRuntime.Export(ref Cache_ICSetMapEntry.Value, Native.Library, "ICSetMapEntry"))(arg_inst, arg_entries, arg_pos, arg_entry);
+    public static int ICSetMapEntry(void* arg_inst, sbyte** arg_entries, long arg_pos, ApplicationServices.ICMapEntry* arg_entry) =>
+        ((delegate* unmanaged<void*, sbyte**, long, ApplicationServices.ICMapEntry*, int>) ObjCRuntime.Export(ref Cache_ICSetMapEntry.Value, Native.Library, "ICSetMapEntry"))(arg_inst, arg_entries, arg_pos, arg_entry);
     private static class Cache_ICDeleteMapEntry { internal static nint Value; }
     public static int ICDeleteMapEntry(void* arg_inst, sbyte** arg_entries, long arg_pos) =>
         ((delegate* unmanaged<void*, sbyte**, long, int>) ObjCRuntime.Export(ref Cache_ICDeleteMapEntry.Value, Native.Library, "ICDeleteMapEntry"))(arg_inst, arg_entries, arg_pos);
     private static class Cache_ICAddMapEntry { internal static nint Value; }
-    public static int ICAddMapEntry(void* arg_inst, sbyte** arg_entries, void* arg_entry) =>
-        ((delegate* unmanaged<void*, sbyte**, void*, int>) ObjCRuntime.Export(ref Cache_ICAddMapEntry.Value, Native.Library, "ICAddMapEntry"))(arg_inst, arg_entries, arg_entry);
+    public static int ICAddMapEntry(void* arg_inst, sbyte** arg_entries, ApplicationServices.ICMapEntry* arg_entry) =>
+        ((delegate* unmanaged<void*, sbyte**, ApplicationServices.ICMapEntry*, int>) ObjCRuntime.Export(ref Cache_ICAddMapEntry.Value, Native.Library, "ICAddMapEntry"))(arg_inst, arg_entries, arg_entry);
     private static class Cache_ICGetCurrentProfile { internal static nint Value; }
     public static int ICGetCurrentProfile(void* arg_inst, int* arg_currentID) =>
         ((delegate* unmanaged<void*, int*, int>) ObjCRuntime.Export(ref Cache_ICGetCurrentProfile.Value, Native.Library, "ICGetCurrentProfile"))(arg_inst, arg_currentID);
@@ -1060,8 +2994,8 @@ public static unsafe partial class ApplicationServices
     public static short KillProcess(void* arg_inProcess) =>
         ((delegate* unmanaged<void*, short>) ObjCRuntime.Export(ref Cache_KillProcess.Value, Native.Library, "KillProcess"))(arg_inProcess);
     private static class Cache_GetProcessBundleLocation { internal static nint Value; }
-    public static int GetProcessBundleLocation(void* arg_psn, void* arg_location) =>
-        ((delegate* unmanaged<void*, void*, int>) ObjCRuntime.Export(ref Cache_GetProcessBundleLocation.Value, Native.Library, "GetProcessBundleLocation"))(arg_psn, arg_location);
+    public static int GetProcessBundleLocation(void* arg_psn, CoreServices.FSRef* arg_location) =>
+        ((delegate* unmanaged<void*, CoreServices.FSRef*, int>) ObjCRuntime.Export(ref Cache_GetProcessBundleLocation.Value, Native.Library, "GetProcessBundleLocation"))(arg_psn, arg_location);
     private static class Cache_CopyProcessName { internal static nint Value; }
     public static int CopyProcessName(void* arg_psn, void** arg_name) =>
         ((delegate* unmanaged<void*, void**, int>) ObjCRuntime.Export(ref Cache_CopyProcessName.Value, Native.Library, "CopyProcessName"))(arg_psn, arg_name);
@@ -1138,8 +3072,8 @@ public static unsafe partial class ApplicationServices
     public static int TranslationPerformForData(void* arg_inTranslation, void* arg_inSourceData, void** arg_outDestinationData) =>
         ((delegate* unmanaged<void*, void*, void**, int>) ObjCRuntime.Export(ref Cache_TranslationPerformForData.Value, Native.Library, "TranslationPerformForData"))(arg_inTranslation, arg_inSourceData, arg_outDestinationData);
     private static class Cache_TranslationPerformForFile { internal static nint Value; }
-    public static int TranslationPerformForFile(void* arg_inTranslation, void* arg_inSourceFile, void* arg_inDestinationDirectory, void* arg_inDestinationName, void* arg_outTranslatedFile) =>
-        ((delegate* unmanaged<void*, void*, void*, void*, void*, int>) ObjCRuntime.Export(ref Cache_TranslationPerformForFile.Value, Native.Library, "TranslationPerformForFile"))(arg_inTranslation, arg_inSourceFile, arg_inDestinationDirectory, arg_inDestinationName, arg_outTranslatedFile);
+    public static int TranslationPerformForFile(void* arg_inTranslation, CoreServices.FSRef* arg_inSourceFile, CoreServices.FSRef* arg_inDestinationDirectory, void* arg_inDestinationName, CoreServices.FSRef* arg_outTranslatedFile) =>
+        ((delegate* unmanaged<void*, CoreServices.FSRef*, CoreServices.FSRef*, void*, CoreServices.FSRef*, int>) ObjCRuntime.Export(ref Cache_TranslationPerformForFile.Value, Native.Library, "TranslationPerformForFile"))(arg_inTranslation, arg_inSourceFile, arg_inDestinationDirectory, arg_inDestinationName, arg_outTranslatedFile);
     private static class Cache_TranslationPerformForURL { internal static nint Value; }
     public static int TranslationPerformForURL(void* arg_inTranslation, void* arg_inSourceURL, void* arg_inDestinationURL, void** arg_outTranslatedURL) =>
         ((delegate* unmanaged<void*, void*, void*, void**, int>) ObjCRuntime.Export(ref Cache_TranslationPerformForURL.Value, Native.Library, "TranslationPerformForURL"))(arg_inTranslation, arg_inSourceURL, arg_inDestinationURL, arg_outTranslatedURL);
@@ -1525,8 +3459,8 @@ public static unsafe partial class ApplicationServices
     public static int PMPrinterSetOutputResolution(void* arg_printer, void* arg_printSettings, ApplicationServices.PMResolution* arg_resolutionP) =>
         ((delegate* unmanaged<void*, void*, ApplicationServices.PMResolution*, int>) ObjCRuntime.Export(ref Cache_PMPrinterSetOutputResolution.Value, Native.Library, "PMPrinterSetOutputResolution"))(arg_printer, arg_printSettings, arg_resolutionP);
     private static class Cache_PMPrinterGetLanguageInfo { internal static nint Value; }
-    public static int PMPrinterGetLanguageInfo(void* arg_printer, void* arg_info) =>
-        ((delegate* unmanaged<void*, void*, int>) ObjCRuntime.Export(ref Cache_PMPrinterGetLanguageInfo.Value, Native.Library, "PMPrinterGetLanguageInfo"))(arg_printer, arg_info);
+    public static int PMPrinterGetLanguageInfo(void* arg_printer, ApplicationServices.PMLanguageInfo* arg_info) =>
+        ((delegate* unmanaged<void*, ApplicationServices.PMLanguageInfo*, int>) ObjCRuntime.Export(ref Cache_PMPrinterGetLanguageInfo.Value, Native.Library, "PMPrinterGetLanguageInfo"))(arg_printer, arg_info);
     private static class Cache_PMPrinterGetMakeAndModelName { internal static nint Value; }
     public static int PMPrinterGetMakeAndModelName(void* arg_printer, void** arg_makeAndModel) =>
         ((delegate* unmanaged<void*, void**, int>) ObjCRuntime.Export(ref Cache_PMPrinterGetMakeAndModelName.Value, Native.Library, "PMPrinterGetMakeAndModelName"))(arg_printer, arg_makeAndModel);
@@ -1678,23 +3612,23 @@ public static unsafe partial class ApplicationServices
     public static void DisposeSpeechWordUPP(void* arg_userUPP) =>
         ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_DisposeSpeechWordUPP.Value, Native.Library, "DisposeSpeechWordUPP"))(arg_userUPP);
     private static class Cache_InvokeSpeechTextDoneUPP { internal static nint Value; }
-    public static void InvokeSpeechTextDoneUPP(void* arg_chan, void* arg_refCon, void** arg_nextBuf, ulong* arg_byteLen, int* arg_controlFlags, void* arg_userUPP) =>
-        ((delegate* unmanaged<void*, void*, void**, ulong*, int*, void*, void>) ObjCRuntime.Export(ref Cache_InvokeSpeechTextDoneUPP.Value, Native.Library, "InvokeSpeechTextDoneUPP"))(arg_chan, arg_refCon, arg_nextBuf, arg_byteLen, arg_controlFlags, arg_userUPP);
+    public static void InvokeSpeechTextDoneUPP(ApplicationServices.SpeechChannelRecord* arg_chan, void* arg_refCon, void** arg_nextBuf, ulong* arg_byteLen, int* arg_controlFlags, void* arg_userUPP) =>
+        ((delegate* unmanaged<ApplicationServices.SpeechChannelRecord*, void*, void**, ulong*, int*, void*, void>) ObjCRuntime.Export(ref Cache_InvokeSpeechTextDoneUPP.Value, Native.Library, "InvokeSpeechTextDoneUPP"))(arg_chan, arg_refCon, arg_nextBuf, arg_byteLen, arg_controlFlags, arg_userUPP);
     private static class Cache_InvokeSpeechDoneUPP { internal static nint Value; }
-    public static void InvokeSpeechDoneUPP(void* arg_chan, void* arg_refCon, void* arg_userUPP) =>
-        ((delegate* unmanaged<void*, void*, void*, void>) ObjCRuntime.Export(ref Cache_InvokeSpeechDoneUPP.Value, Native.Library, "InvokeSpeechDoneUPP"))(arg_chan, arg_refCon, arg_userUPP);
+    public static void InvokeSpeechDoneUPP(ApplicationServices.SpeechChannelRecord* arg_chan, void* arg_refCon, void* arg_userUPP) =>
+        ((delegate* unmanaged<ApplicationServices.SpeechChannelRecord*, void*, void*, void>) ObjCRuntime.Export(ref Cache_InvokeSpeechDoneUPP.Value, Native.Library, "InvokeSpeechDoneUPP"))(arg_chan, arg_refCon, arg_userUPP);
     private static class Cache_InvokeSpeechSyncUPP { internal static nint Value; }
-    public static void InvokeSpeechSyncUPP(void* arg_chan, void* arg_refCon, uint arg_syncMessage, void* arg_userUPP) =>
-        ((delegate* unmanaged<void*, void*, uint, void*, void>) ObjCRuntime.Export(ref Cache_InvokeSpeechSyncUPP.Value, Native.Library, "InvokeSpeechSyncUPP"))(arg_chan, arg_refCon, arg_syncMessage, arg_userUPP);
+    public static void InvokeSpeechSyncUPP(ApplicationServices.SpeechChannelRecord* arg_chan, void* arg_refCon, uint arg_syncMessage, void* arg_userUPP) =>
+        ((delegate* unmanaged<ApplicationServices.SpeechChannelRecord*, void*, uint, void*, void>) ObjCRuntime.Export(ref Cache_InvokeSpeechSyncUPP.Value, Native.Library, "InvokeSpeechSyncUPP"))(arg_chan, arg_refCon, arg_syncMessage, arg_userUPP);
     private static class Cache_InvokeSpeechErrorUPP { internal static nint Value; }
-    public static void InvokeSpeechErrorUPP(void* arg_chan, void* arg_refCon, short arg_theError, long arg_bytePos, void* arg_userUPP) =>
-        ((delegate* unmanaged<void*, void*, short, long, void*, void>) ObjCRuntime.Export(ref Cache_InvokeSpeechErrorUPP.Value, Native.Library, "InvokeSpeechErrorUPP"))(arg_chan, arg_refCon, arg_theError, arg_bytePos, arg_userUPP);
+    public static void InvokeSpeechErrorUPP(ApplicationServices.SpeechChannelRecord* arg_chan, void* arg_refCon, short arg_theError, long arg_bytePos, void* arg_userUPP) =>
+        ((delegate* unmanaged<ApplicationServices.SpeechChannelRecord*, void*, short, long, void*, void>) ObjCRuntime.Export(ref Cache_InvokeSpeechErrorUPP.Value, Native.Library, "InvokeSpeechErrorUPP"))(arg_chan, arg_refCon, arg_theError, arg_bytePos, arg_userUPP);
     private static class Cache_InvokeSpeechPhonemeUPP { internal static nint Value; }
-    public static void InvokeSpeechPhonemeUPP(void* arg_chan, void* arg_refCon, short arg_phonemeOpcode, void* arg_userUPP) =>
-        ((delegate* unmanaged<void*, void*, short, void*, void>) ObjCRuntime.Export(ref Cache_InvokeSpeechPhonemeUPP.Value, Native.Library, "InvokeSpeechPhonemeUPP"))(arg_chan, arg_refCon, arg_phonemeOpcode, arg_userUPP);
+    public static void InvokeSpeechPhonemeUPP(ApplicationServices.SpeechChannelRecord* arg_chan, void* arg_refCon, short arg_phonemeOpcode, void* arg_userUPP) =>
+        ((delegate* unmanaged<ApplicationServices.SpeechChannelRecord*, void*, short, void*, void>) ObjCRuntime.Export(ref Cache_InvokeSpeechPhonemeUPP.Value, Native.Library, "InvokeSpeechPhonemeUPP"))(arg_chan, arg_refCon, arg_phonemeOpcode, arg_userUPP);
     private static class Cache_InvokeSpeechWordUPP { internal static nint Value; }
-    public static void InvokeSpeechWordUPP(void* arg_chan, void* arg_refCon, ulong arg_wordPos, ushort arg_wordLen, void* arg_userUPP) =>
-        ((delegate* unmanaged<void*, void*, ulong, ushort, void*, void>) ObjCRuntime.Export(ref Cache_InvokeSpeechWordUPP.Value, Native.Library, "InvokeSpeechWordUPP"))(arg_chan, arg_refCon, arg_wordPos, arg_wordLen, arg_userUPP);
+    public static void InvokeSpeechWordUPP(ApplicationServices.SpeechChannelRecord* arg_chan, void* arg_refCon, ulong arg_wordPos, ushort arg_wordLen, void* arg_userUPP) =>
+        ((delegate* unmanaged<ApplicationServices.SpeechChannelRecord*, void*, ulong, ushort, void*, void>) ObjCRuntime.Export(ref Cache_InvokeSpeechWordUPP.Value, Native.Library, "InvokeSpeechWordUPP"))(arg_chan, arg_refCon, arg_wordPos, arg_wordLen, arg_userUPP);
     private static class Cache_MakeVoiceSpec { internal static nint Value; }
     public static short MakeVoiceSpec(uint arg_creator, uint arg_id, ApplicationServices.VoiceSpec* arg_voice) =>
         ((delegate* unmanaged<uint, uint, ApplicationServices.VoiceSpec*, short>) ObjCRuntime.Export(ref Cache_MakeVoiceSpec.Value, Native.Library, "MakeVoiceSpec"))(arg_creator, arg_id, arg_voice);
@@ -1705,38 +3639,38 @@ public static unsafe partial class ApplicationServices
     public static short GetIndVoice(short arg_index, ApplicationServices.VoiceSpec* arg_voice) =>
         ((delegate* unmanaged<short, ApplicationServices.VoiceSpec*, short>) ObjCRuntime.Export(ref Cache_GetIndVoice.Value, Native.Library, "GetIndVoice"))(arg_index, arg_voice);
     private static class Cache_GetVoiceDescription { internal static nint Value; }
-    public static short GetVoiceDescription(ApplicationServices.VoiceSpec* arg_voice, void* arg_info, long arg_infoLength) =>
-        ((delegate* unmanaged<ApplicationServices.VoiceSpec*, void*, long, short>) ObjCRuntime.Export(ref Cache_GetVoiceDescription.Value, Native.Library, "GetVoiceDescription"))(arg_voice, arg_info, arg_infoLength);
+    public static short GetVoiceDescription(ApplicationServices.VoiceSpec* arg_voice, ApplicationServices.VoiceDescription* arg_info, long arg_infoLength) =>
+        ((delegate* unmanaged<ApplicationServices.VoiceSpec*, ApplicationServices.VoiceDescription*, long, short>) ObjCRuntime.Export(ref Cache_GetVoiceDescription.Value, Native.Library, "GetVoiceDescription"))(arg_voice, arg_info, arg_infoLength);
     private static class Cache_GetVoiceInfo { internal static nint Value; }
     public static short GetVoiceInfo(ApplicationServices.VoiceSpec* arg_voice, uint arg_selector, void* arg_voiceInfo) =>
         ((delegate* unmanaged<ApplicationServices.VoiceSpec*, uint, void*, short>) ObjCRuntime.Export(ref Cache_GetVoiceInfo.Value, Native.Library, "GetVoiceInfo"))(arg_voice, arg_selector, arg_voiceInfo);
     private static class Cache_NewSpeechChannel { internal static nint Value; }
-    public static short NewSpeechChannel(ApplicationServices.VoiceSpec* arg_voice, void** arg_chan) =>
-        ((delegate* unmanaged<ApplicationServices.VoiceSpec*, void**, short>) ObjCRuntime.Export(ref Cache_NewSpeechChannel.Value, Native.Library, "NewSpeechChannel"))(arg_voice, arg_chan);
+    public static short NewSpeechChannel(ApplicationServices.VoiceSpec* arg_voice, ApplicationServices.SpeechChannelRecord** arg_chan) =>
+        ((delegate* unmanaged<ApplicationServices.VoiceSpec*, ApplicationServices.SpeechChannelRecord**, short>) ObjCRuntime.Export(ref Cache_NewSpeechChannel.Value, Native.Library, "NewSpeechChannel"))(arg_voice, arg_chan);
     private static class Cache_DisposeSpeechChannel { internal static nint Value; }
-    public static short DisposeSpeechChannel(void* arg_chan) =>
-        ((delegate* unmanaged<void*, short>) ObjCRuntime.Export(ref Cache_DisposeSpeechChannel.Value, Native.Library, "DisposeSpeechChannel"))(arg_chan);
+    public static short DisposeSpeechChannel(ApplicationServices.SpeechChannelRecord* arg_chan) =>
+        ((delegate* unmanaged<ApplicationServices.SpeechChannelRecord*, short>) ObjCRuntime.Export(ref Cache_DisposeSpeechChannel.Value, Native.Library, "DisposeSpeechChannel"))(arg_chan);
     private static class Cache_SpeakString { internal static nint Value; }
     public static short SpeakString(byte* arg_textToBeSpoken) =>
         ((delegate* unmanaged<byte*, short>) ObjCRuntime.Export(ref Cache_SpeakString.Value, Native.Library, "SpeakString"))(arg_textToBeSpoken);
     private static class Cache_SpeakText { internal static nint Value; }
-    public static short SpeakText(void* arg_chan, void* arg_textBuf, ulong arg_textBytes) =>
-        ((delegate* unmanaged<void*, void*, ulong, short>) ObjCRuntime.Export(ref Cache_SpeakText.Value, Native.Library, "SpeakText"))(arg_chan, arg_textBuf, arg_textBytes);
+    public static short SpeakText(ApplicationServices.SpeechChannelRecord* arg_chan, void* arg_textBuf, ulong arg_textBytes) =>
+        ((delegate* unmanaged<ApplicationServices.SpeechChannelRecord*, void*, ulong, short>) ObjCRuntime.Export(ref Cache_SpeakText.Value, Native.Library, "SpeakText"))(arg_chan, arg_textBuf, arg_textBytes);
     private static class Cache_SpeakBuffer { internal static nint Value; }
-    public static short SpeakBuffer(void* arg_chan, void* arg_textBuf, ulong arg_textBytes, int arg_controlFlags) =>
-        ((delegate* unmanaged<void*, void*, ulong, int, short>) ObjCRuntime.Export(ref Cache_SpeakBuffer.Value, Native.Library, "SpeakBuffer"))(arg_chan, arg_textBuf, arg_textBytes, arg_controlFlags);
+    public static short SpeakBuffer(ApplicationServices.SpeechChannelRecord* arg_chan, void* arg_textBuf, ulong arg_textBytes, int arg_controlFlags) =>
+        ((delegate* unmanaged<ApplicationServices.SpeechChannelRecord*, void*, ulong, int, short>) ObjCRuntime.Export(ref Cache_SpeakBuffer.Value, Native.Library, "SpeakBuffer"))(arg_chan, arg_textBuf, arg_textBytes, arg_controlFlags);
     private static class Cache_StopSpeech { internal static nint Value; }
-    public static short StopSpeech(void* arg_chan) =>
-        ((delegate* unmanaged<void*, short>) ObjCRuntime.Export(ref Cache_StopSpeech.Value, Native.Library, "StopSpeech"))(arg_chan);
+    public static short StopSpeech(ApplicationServices.SpeechChannelRecord* arg_chan) =>
+        ((delegate* unmanaged<ApplicationServices.SpeechChannelRecord*, short>) ObjCRuntime.Export(ref Cache_StopSpeech.Value, Native.Library, "StopSpeech"))(arg_chan);
     private static class Cache_StopSpeechAt { internal static nint Value; }
-    public static short StopSpeechAt(void* arg_chan, int arg_whereToStop) =>
-        ((delegate* unmanaged<void*, int, short>) ObjCRuntime.Export(ref Cache_StopSpeechAt.Value, Native.Library, "StopSpeechAt"))(arg_chan, arg_whereToStop);
+    public static short StopSpeechAt(ApplicationServices.SpeechChannelRecord* arg_chan, int arg_whereToStop) =>
+        ((delegate* unmanaged<ApplicationServices.SpeechChannelRecord*, int, short>) ObjCRuntime.Export(ref Cache_StopSpeechAt.Value, Native.Library, "StopSpeechAt"))(arg_chan, arg_whereToStop);
     private static class Cache_PauseSpeechAt { internal static nint Value; }
-    public static short PauseSpeechAt(void* arg_chan, int arg_whereToPause) =>
-        ((delegate* unmanaged<void*, int, short>) ObjCRuntime.Export(ref Cache_PauseSpeechAt.Value, Native.Library, "PauseSpeechAt"))(arg_chan, arg_whereToPause);
+    public static short PauseSpeechAt(ApplicationServices.SpeechChannelRecord* arg_chan, int arg_whereToPause) =>
+        ((delegate* unmanaged<ApplicationServices.SpeechChannelRecord*, int, short>) ObjCRuntime.Export(ref Cache_PauseSpeechAt.Value, Native.Library, "PauseSpeechAt"))(arg_chan, arg_whereToPause);
     private static class Cache_ContinueSpeech { internal static nint Value; }
-    public static short ContinueSpeech(void* arg_chan) =>
-        ((delegate* unmanaged<void*, short>) ObjCRuntime.Export(ref Cache_ContinueSpeech.Value, Native.Library, "ContinueSpeech"))(arg_chan);
+    public static short ContinueSpeech(ApplicationServices.SpeechChannelRecord* arg_chan) =>
+        ((delegate* unmanaged<ApplicationServices.SpeechChannelRecord*, short>) ObjCRuntime.Export(ref Cache_ContinueSpeech.Value, Native.Library, "ContinueSpeech"))(arg_chan);
     private static class Cache_SpeechBusy { internal static nint Value; }
     public static short SpeechBusy() =>
         ((delegate* unmanaged<short>) ObjCRuntime.Export(ref Cache_SpeechBusy.Value, Native.Library, "SpeechBusy"))();
@@ -1744,44 +3678,44 @@ public static unsafe partial class ApplicationServices
     public static short SpeechBusySystemWide() =>
         ((delegate* unmanaged<short>) ObjCRuntime.Export(ref Cache_SpeechBusySystemWide.Value, Native.Library, "SpeechBusySystemWide"))();
     private static class Cache_SetSpeechRate { internal static nint Value; }
-    public static short SetSpeechRate(void* arg_chan, int arg_rate) =>
-        ((delegate* unmanaged<void*, int, short>) ObjCRuntime.Export(ref Cache_SetSpeechRate.Value, Native.Library, "SetSpeechRate"))(arg_chan, arg_rate);
+    public static short SetSpeechRate(ApplicationServices.SpeechChannelRecord* arg_chan, int arg_rate) =>
+        ((delegate* unmanaged<ApplicationServices.SpeechChannelRecord*, int, short>) ObjCRuntime.Export(ref Cache_SetSpeechRate.Value, Native.Library, "SetSpeechRate"))(arg_chan, arg_rate);
     private static class Cache_GetSpeechRate { internal static nint Value; }
-    public static short GetSpeechRate(void* arg_chan, int* arg_rate) =>
-        ((delegate* unmanaged<void*, int*, short>) ObjCRuntime.Export(ref Cache_GetSpeechRate.Value, Native.Library, "GetSpeechRate"))(arg_chan, arg_rate);
+    public static short GetSpeechRate(ApplicationServices.SpeechChannelRecord* arg_chan, int* arg_rate) =>
+        ((delegate* unmanaged<ApplicationServices.SpeechChannelRecord*, int*, short>) ObjCRuntime.Export(ref Cache_GetSpeechRate.Value, Native.Library, "GetSpeechRate"))(arg_chan, arg_rate);
     private static class Cache_SetSpeechPitch { internal static nint Value; }
-    public static short SetSpeechPitch(void* arg_chan, int arg_pitch) =>
-        ((delegate* unmanaged<void*, int, short>) ObjCRuntime.Export(ref Cache_SetSpeechPitch.Value, Native.Library, "SetSpeechPitch"))(arg_chan, arg_pitch);
+    public static short SetSpeechPitch(ApplicationServices.SpeechChannelRecord* arg_chan, int arg_pitch) =>
+        ((delegate* unmanaged<ApplicationServices.SpeechChannelRecord*, int, short>) ObjCRuntime.Export(ref Cache_SetSpeechPitch.Value, Native.Library, "SetSpeechPitch"))(arg_chan, arg_pitch);
     private static class Cache_GetSpeechPitch { internal static nint Value; }
-    public static short GetSpeechPitch(void* arg_chan, int* arg_pitch) =>
-        ((delegate* unmanaged<void*, int*, short>) ObjCRuntime.Export(ref Cache_GetSpeechPitch.Value, Native.Library, "GetSpeechPitch"))(arg_chan, arg_pitch);
+    public static short GetSpeechPitch(ApplicationServices.SpeechChannelRecord* arg_chan, int* arg_pitch) =>
+        ((delegate* unmanaged<ApplicationServices.SpeechChannelRecord*, int*, short>) ObjCRuntime.Export(ref Cache_GetSpeechPitch.Value, Native.Library, "GetSpeechPitch"))(arg_chan, arg_pitch);
     private static class Cache_SetSpeechInfo { internal static nint Value; }
-    public static short SetSpeechInfo(void* arg_chan, uint arg_selector, void* arg_speechInfo) =>
-        ((delegate* unmanaged<void*, uint, void*, short>) ObjCRuntime.Export(ref Cache_SetSpeechInfo.Value, Native.Library, "SetSpeechInfo"))(arg_chan, arg_selector, arg_speechInfo);
+    public static short SetSpeechInfo(ApplicationServices.SpeechChannelRecord* arg_chan, uint arg_selector, void* arg_speechInfo) =>
+        ((delegate* unmanaged<ApplicationServices.SpeechChannelRecord*, uint, void*, short>) ObjCRuntime.Export(ref Cache_SetSpeechInfo.Value, Native.Library, "SetSpeechInfo"))(arg_chan, arg_selector, arg_speechInfo);
     private static class Cache_GetSpeechInfo { internal static nint Value; }
-    public static short GetSpeechInfo(void* arg_chan, uint arg_selector, void* arg_speechInfo) =>
-        ((delegate* unmanaged<void*, uint, void*, short>) ObjCRuntime.Export(ref Cache_GetSpeechInfo.Value, Native.Library, "GetSpeechInfo"))(arg_chan, arg_selector, arg_speechInfo);
+    public static short GetSpeechInfo(ApplicationServices.SpeechChannelRecord* arg_chan, uint arg_selector, void* arg_speechInfo) =>
+        ((delegate* unmanaged<ApplicationServices.SpeechChannelRecord*, uint, void*, short>) ObjCRuntime.Export(ref Cache_GetSpeechInfo.Value, Native.Library, "GetSpeechInfo"))(arg_chan, arg_selector, arg_speechInfo);
     private static class Cache_TextToPhonemes { internal static nint Value; }
-    public static short TextToPhonemes(void* arg_chan, void* arg_textBuf, ulong arg_textBytes, sbyte** arg_phonemeBuf, long* arg_phonemeBytes) =>
-        ((delegate* unmanaged<void*, void*, ulong, sbyte**, long*, short>) ObjCRuntime.Export(ref Cache_TextToPhonemes.Value, Native.Library, "TextToPhonemes"))(arg_chan, arg_textBuf, arg_textBytes, arg_phonemeBuf, arg_phonemeBytes);
+    public static short TextToPhonemes(ApplicationServices.SpeechChannelRecord* arg_chan, void* arg_textBuf, ulong arg_textBytes, sbyte** arg_phonemeBuf, long* arg_phonemeBytes) =>
+        ((delegate* unmanaged<ApplicationServices.SpeechChannelRecord*, void*, ulong, sbyte**, long*, short>) ObjCRuntime.Export(ref Cache_TextToPhonemes.Value, Native.Library, "TextToPhonemes"))(arg_chan, arg_textBuf, arg_textBytes, arg_phonemeBuf, arg_phonemeBytes);
     private static class Cache_UseDictionary { internal static nint Value; }
-    public static short UseDictionary(void* arg_chan, sbyte** arg_dictionary) =>
-        ((delegate* unmanaged<void*, sbyte**, short>) ObjCRuntime.Export(ref Cache_UseDictionary.Value, Native.Library, "UseDictionary"))(arg_chan, arg_dictionary);
+    public static short UseDictionary(ApplicationServices.SpeechChannelRecord* arg_chan, sbyte** arg_dictionary) =>
+        ((delegate* unmanaged<ApplicationServices.SpeechChannelRecord*, sbyte**, short>) ObjCRuntime.Export(ref Cache_UseDictionary.Value, Native.Library, "UseDictionary"))(arg_chan, arg_dictionary);
     private static class Cache_SpeakCFString { internal static nint Value; }
-    public static short SpeakCFString(void* arg_chan, void* arg_aString, void* arg_options) =>
-        ((delegate* unmanaged<void*, void*, void*, short>) ObjCRuntime.Export(ref Cache_SpeakCFString.Value, Native.Library, "SpeakCFString"))(arg_chan, arg_aString, arg_options);
+    public static short SpeakCFString(ApplicationServices.SpeechChannelRecord* arg_chan, void* arg_aString, void* arg_options) =>
+        ((delegate* unmanaged<ApplicationServices.SpeechChannelRecord*, void*, void*, short>) ObjCRuntime.Export(ref Cache_SpeakCFString.Value, Native.Library, "SpeakCFString"))(arg_chan, arg_aString, arg_options);
     private static class Cache_UseSpeechDictionary { internal static nint Value; }
-    public static short UseSpeechDictionary(void* arg_chan, void* arg_speechDictionary) =>
-        ((delegate* unmanaged<void*, void*, short>) ObjCRuntime.Export(ref Cache_UseSpeechDictionary.Value, Native.Library, "UseSpeechDictionary"))(arg_chan, arg_speechDictionary);
+    public static short UseSpeechDictionary(ApplicationServices.SpeechChannelRecord* arg_chan, void* arg_speechDictionary) =>
+        ((delegate* unmanaged<ApplicationServices.SpeechChannelRecord*, void*, short>) ObjCRuntime.Export(ref Cache_UseSpeechDictionary.Value, Native.Library, "UseSpeechDictionary"))(arg_chan, arg_speechDictionary);
     private static class Cache_CopyPhonemesFromText { internal static nint Value; }
-    public static short CopyPhonemesFromText(void* arg_chan, void* arg_text, void** arg_phonemes) =>
-        ((delegate* unmanaged<void*, void*, void**, short>) ObjCRuntime.Export(ref Cache_CopyPhonemesFromText.Value, Native.Library, "CopyPhonemesFromText"))(arg_chan, arg_text, arg_phonemes);
+    public static short CopyPhonemesFromText(ApplicationServices.SpeechChannelRecord* arg_chan, void* arg_text, void** arg_phonemes) =>
+        ((delegate* unmanaged<ApplicationServices.SpeechChannelRecord*, void*, void**, short>) ObjCRuntime.Export(ref Cache_CopyPhonemesFromText.Value, Native.Library, "CopyPhonemesFromText"))(arg_chan, arg_text, arg_phonemes);
     private static class Cache_CopySpeechProperty { internal static nint Value; }
-    public static short CopySpeechProperty(void* arg_chan, void* arg_property, void** arg_object) =>
-        ((delegate* unmanaged<void*, void*, void**, short>) ObjCRuntime.Export(ref Cache_CopySpeechProperty.Value, Native.Library, "CopySpeechProperty"))(arg_chan, arg_property, arg_object);
+    public static short CopySpeechProperty(ApplicationServices.SpeechChannelRecord* arg_chan, void* arg_property, void** arg_object) =>
+        ((delegate* unmanaged<ApplicationServices.SpeechChannelRecord*, void*, void**, short>) ObjCRuntime.Export(ref Cache_CopySpeechProperty.Value, Native.Library, "CopySpeechProperty"))(arg_chan, arg_property, arg_object);
     private static class Cache_SetSpeechProperty { internal static nint Value; }
-    public static short SetSpeechProperty(void* arg_chan, void* arg_property, void* arg_object) =>
-        ((delegate* unmanaged<void*, void*, void*, short>) ObjCRuntime.Export(ref Cache_SetSpeechProperty.Value, Native.Library, "SetSpeechProperty"))(arg_chan, arg_property, arg_object);
+    public static short SetSpeechProperty(ApplicationServices.SpeechChannelRecord* arg_chan, void* arg_property, void* arg_object) =>
+        ((delegate* unmanaged<ApplicationServices.SpeechChannelRecord*, void*, void*, short>) ObjCRuntime.Export(ref Cache_SetSpeechProperty.Value, Native.Library, "SetSpeechProperty"))(arg_chan, arg_property, arg_object);
     private static class Cache_SpeechSynthesisRegisterModuleURL { internal static nint Value; }
     public static short SpeechSynthesisRegisterModuleURL(void* arg_url) =>
         ((delegate* unmanaged<void*, short>) ObjCRuntime.Export(ref Cache_SpeechSynthesisRegisterModuleURL.Value, Native.Library, "SpeechSynthesisRegisterModuleURL"))(arg_url);

@@ -6,6 +6,18 @@ public static unsafe partial class PCSC
 {
     internal const string PCSCLibraryName = "/System/Library/Frameworks/PCSC.framework/PCSC";
     internal static class Native { internal static readonly nint Library = ObjCRuntime.LoadLibrary(PCSCLibraryName); }
+    [StructLayout(LayoutKind.Explicit, Size = 61, Pack = 1)]
+    public partial struct SCARD_READERSTATE_A
+    {
+        [FieldOffset(0)] public sbyte* szReader;
+        [FieldOffset(8)] public void* pvUserData;
+        [FieldOffset(16)] public uint dwCurrentState;
+        [FieldOffset(20)] public uint dwEventState;
+        [FieldOffset(24)] public uint cbAtr;
+        [System.Runtime.CompilerServices.InlineArray(33)]
+        public struct Array_rgbAtr { private byte _element0; }
+        [FieldOffset(28)] public Array_rgbAtr rgbAtr;
+    }
     [StructLayout(LayoutKind.Explicit, Size = 8, Pack = 1)]
     public partial struct _SCARD_IO_REQUEST
     {
@@ -41,13 +53,85 @@ public static unsafe partial class PCSC
         [FieldOffset(184)] public void* pvfLogoutAll;
         [FieldOffset(192)] public void* pvfGetChallenge;
     }
+    [StructLayout(LayoutKind.Explicit, Size = 536, Pack = 8)]
+    public partial struct MSCTokenInfo
+    {
+        [System.Runtime.CompilerServices.InlineArray(150)]
+        public struct Array_tokenName { private sbyte _element0; }
+        [FieldOffset(0)] public Array_tokenName tokenName;
+        [System.Runtime.CompilerServices.InlineArray(52)]
+        public struct Array_slotName { private sbyte _element0; }
+        [FieldOffset(150)] public Array_slotName slotName;
+        [System.Runtime.CompilerServices.InlineArray(200)]
+        public struct Array_svProvider { private sbyte _element0; }
+        [FieldOffset(202)] public Array_svProvider svProvider;
+        [System.Runtime.CompilerServices.InlineArray(33)]
+        public struct Array_tokenId { private byte _element0; }
+        [FieldOffset(402)] public Array_tokenId tokenId;
+        [System.Runtime.CompilerServices.InlineArray(64)]
+        public struct Array_tokenApp { private byte _element0; }
+        [FieldOffset(435)] public Array_tokenApp tokenApp;
+        [FieldOffset(500)] public uint tokenAppLen;
+        [FieldOffset(504)] public uint tokenIdLength;
+        [FieldOffset(508)] public uint tokenState;
+        [FieldOffset(512)] public uint tokenType;
+        [FieldOffset(520)] public void* addParams;
+        [FieldOffset(528)] public uint addParamsSize;
+    }
     [StructLayout(LayoutKind.Explicit, Size = 32, Pack = 8)]
     public partial struct MSCEventWaitInfo
     {
         [FieldOffset(0)] public uint arraySize;
-        [FieldOffset(8)] public void* tokenArray;
+        [FieldOffset(8)] public PCSC.MSCTokenInfo* tokenArray;
         [FieldOffset(16)] public void* appData;
         [FieldOffset(24)] public void* callBack;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 912, Pack = 8)]
+    public partial struct MSCTokenConnection
+    {
+        [FieldOffset(0)] public int hContext;
+        [FieldOffset(4)] public int hCard;
+        [FieldOffset(8)] public PCSC._SCARD_IO_REQUEST* ioType;
+        [System.Runtime.CompilerServices.InlineArray(128)]
+        public struct Array_pMac { private byte _element0; }
+        [FieldOffset(16)] public Array_pMac pMac;
+        [FieldOffset(144)] public uint macSize;
+        [FieldOffset(152)] public void* tokenLibHandle;
+        [FieldOffset(160)] public PCSC.CFDyLibPointers libPointers;
+        [FieldOffset(360)] public PCSC.MSCTokenInfo tokenInfo;
+        [FieldOffset(896)] public byte loggedIDs;
+        [FieldOffset(900)] public uint shareMode;
+        [FieldOffset(904)] public void* rwCallback;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 1096, Pack = 4)]
+    public partial struct MSCInitTokenParams
+    {
+        [System.Runtime.CompilerServices.InlineArray(264)]
+        public struct Array_transportKey { private byte _element0; }
+        [FieldOffset(0)] public Array_transportKey transportKey;
+        [FieldOffset(264)] public uint transportKeyLen;
+        [FieldOffset(268)] public byte transportBehavior;
+        [FieldOffset(272)] public uint objectMemory;
+        [System.Runtime.CompilerServices.InlineArray(264)]
+        public struct Array_newTransportKey { private byte _element0; }
+        [FieldOffset(276)] public Array_newTransportKey newTransportKey;
+        [FieldOffset(540)] public uint newTransportKeyLen;
+        [System.Runtime.CompilerServices.InlineArray(264)]
+        public struct Array_defaultCHV { private byte _element0; }
+        [FieldOffset(544)] public Array_defaultCHV defaultCHV;
+        [FieldOffset(808)] public uint defaultCHVLen;
+        [FieldOffset(812)] public byte defaultCHVTries;
+        [System.Runtime.CompilerServices.InlineArray(264)]
+        public struct Array_defaultCHVUnblock { private byte _element0; }
+        [FieldOffset(813)] public Array_defaultCHVUnblock defaultCHVUnblock;
+        [FieldOffset(1080)] public uint defaultCHVUnblockSize;
+        [FieldOffset(1084)] public byte defaultCHVUnblockTries;
+        [FieldOffset(1086)] public ushort createObjectACL;
+        [FieldOffset(1088)] public ushort createKeysACL;
+        [FieldOffset(1090)] public ushort createPINsACL;
+        [FieldOffset(1092)] public byte maxNumberKeys;
+        [FieldOffset(1093)] public byte maxNumberPINs;
+        [FieldOffset(1094)] public ushort maxNumberObjects;
     }
     [StructLayout(LayoutKind.Explicit, Size = 4, Pack = 2)]
     public partial struct MSCKeyPolicy
@@ -113,6 +197,15 @@ public static unsafe partial class PCSC
         [FieldOffset(13)] public byte usedKeys;
         [FieldOffset(14)] public ushort loggedID;
     }
+    [StructLayout(LayoutKind.Explicit, Size = 28, Pack = 4)]
+    public partial struct MSCObjectInfo
+    {
+        [System.Runtime.CompilerServices.InlineArray(16)]
+        public struct Array_objectID { private sbyte _element0; }
+        [FieldOffset(0)] public Array_objectID objectID;
+        [FieldOffset(16)] public uint objectSize;
+        [FieldOffset(20)] public PCSC.MSCObjectACL objectACL;
+    }
     private static class Cache_pcsc_stringify_error { internal static nint Value; }
     public static sbyte* pcsc_stringify_error(int arg_err) =>
         ((delegate* unmanaged<int, sbyte*>) ObjCRuntime.Export(ref Cache_pcsc_stringify_error.Value, Native.Library, "pcsc_stringify_error"))(arg_err);
@@ -150,8 +243,8 @@ public static unsafe partial class PCSC
     public static int SCardStatus(int arg_hCard, sbyte* arg_mszReaderNames, uint* arg_pcchReaderLen, uint* arg_pdwState, uint* arg_pdwProtocol, byte* arg_pbAtr, uint* arg_pcbAtrLen) =>
         ((delegate* unmanaged<int, sbyte*, uint*, uint*, uint*, byte*, uint*, int>) ObjCRuntime.Export(ref Cache_SCardStatus.Value, Native.Library, "SCardStatus"))(arg_hCard, arg_mszReaderNames, arg_pcchReaderLen, arg_pdwState, arg_pdwProtocol, arg_pbAtr, arg_pcbAtrLen);
     private static class Cache_SCardGetStatusChange { internal static nint Value; }
-    public static int SCardGetStatusChange(int arg_hContext, uint arg_dwTimeout, void* arg_rgReaderStates, uint arg_cReaders) =>
-        ((delegate* unmanaged<int, uint, void*, uint, int>) ObjCRuntime.Export(ref Cache_SCardGetStatusChange.Value, Native.Library, "SCardGetStatusChange"))(arg_hContext, arg_dwTimeout, arg_rgReaderStates, arg_cReaders);
+    public static int SCardGetStatusChange(int arg_hContext, uint arg_dwTimeout, PCSC.SCARD_READERSTATE_A* arg_rgReaderStates, uint arg_cReaders) =>
+        ((delegate* unmanaged<int, uint, PCSC.SCARD_READERSTATE_A*, uint, int>) ObjCRuntime.Export(ref Cache_SCardGetStatusChange.Value, Native.Library, "SCardGetStatusChange"))(arg_hContext, arg_dwTimeout, arg_rgReaderStates, arg_cReaders);
     private static class Cache_SCardControl { internal static nint Value; }
     public static int SCardControl(int arg_hCard, void* arg_pbSendBuffer, uint arg_cbSendLength, void* arg_pbRecvBuffer, uint* arg_pcbRecvLength) =>
         ((delegate* unmanaged<int, void*, uint, void*, uint*, int>) ObjCRuntime.Export(ref Cache_SCardControl.Value, Native.Library, "SCardControl"))(arg_hCard, arg_pbSendBuffer, arg_cbSendLength, arg_pbRecvBuffer, arg_pcbRecvLength);
@@ -180,119 +273,119 @@ public static unsafe partial class PCSC
     public static void SCardUnload() =>
         ((delegate* unmanaged<void>) ObjCRuntime.Export(ref Cache_SCardUnload.Value, Native.Library, "SCardUnload"))();
     private static class Cache_MSCListTokens { internal static nint Value; }
-    public static uint MSCListTokens(uint arg_listScope, void* arg_tokenArray, uint* arg_arrayLength) =>
-        ((delegate* unmanaged<uint, void*, uint*, uint>) ObjCRuntime.Export(ref Cache_MSCListTokens.Value, Native.Library, "MSCListTokens"))(arg_listScope, arg_tokenArray, arg_arrayLength);
+    public static uint MSCListTokens(uint arg_listScope, PCSC.MSCTokenInfo* arg_tokenArray, uint* arg_arrayLength) =>
+        ((delegate* unmanaged<uint, PCSC.MSCTokenInfo*, uint*, uint>) ObjCRuntime.Export(ref Cache_MSCListTokens.Value, Native.Library, "MSCListTokens"))(arg_listScope, arg_tokenArray, arg_arrayLength);
     private static class Cache_MSCEstablishConnection { internal static nint Value; }
-    public static uint MSCEstablishConnection(void* arg_tokenStruct, uint arg_sharingMode, byte* arg_applicationName, uint arg_nameSize, void* arg_pConnection) =>
-        ((delegate* unmanaged<void*, uint, byte*, uint, void*, uint>) ObjCRuntime.Export(ref Cache_MSCEstablishConnection.Value, Native.Library, "MSCEstablishConnection"))(arg_tokenStruct, arg_sharingMode, arg_applicationName, arg_nameSize, arg_pConnection);
+    public static uint MSCEstablishConnection(PCSC.MSCTokenInfo* arg_tokenStruct, uint arg_sharingMode, byte* arg_applicationName, uint arg_nameSize, PCSC.MSCTokenConnection* arg_pConnection) =>
+        ((delegate* unmanaged<PCSC.MSCTokenInfo*, uint, byte*, uint, PCSC.MSCTokenConnection*, uint>) ObjCRuntime.Export(ref Cache_MSCEstablishConnection.Value, Native.Library, "MSCEstablishConnection"))(arg_tokenStruct, arg_sharingMode, arg_applicationName, arg_nameSize, arg_pConnection);
     private static class Cache_MSCReleaseConnection { internal static nint Value; }
-    public static uint MSCReleaseConnection(void* arg_pConnection, uint arg_endAction) =>
-        ((delegate* unmanaged<void*, uint, uint>) ObjCRuntime.Export(ref Cache_MSCReleaseConnection.Value, Native.Library, "MSCReleaseConnection"))(arg_pConnection, arg_endAction);
+    public static uint MSCReleaseConnection(PCSC.MSCTokenConnection* arg_pConnection, uint arg_endAction) =>
+        ((delegate* unmanaged<PCSC.MSCTokenConnection*, uint, uint>) ObjCRuntime.Export(ref Cache_MSCReleaseConnection.Value, Native.Library, "MSCReleaseConnection"))(arg_pConnection, arg_endAction);
     private static class Cache_MSCWaitForTokenEvent { internal static nint Value; }
-    public static uint MSCWaitForTokenEvent(void* arg_tokenArray, uint arg_arraySize, uint arg_timeoutValue) =>
-        ((delegate* unmanaged<void*, uint, uint, uint>) ObjCRuntime.Export(ref Cache_MSCWaitForTokenEvent.Value, Native.Library, "MSCWaitForTokenEvent"))(arg_tokenArray, arg_arraySize, arg_timeoutValue);
+    public static uint MSCWaitForTokenEvent(PCSC.MSCTokenInfo* arg_tokenArray, uint arg_arraySize, uint arg_timeoutValue) =>
+        ((delegate* unmanaged<PCSC.MSCTokenInfo*, uint, uint, uint>) ObjCRuntime.Export(ref Cache_MSCWaitForTokenEvent.Value, Native.Library, "MSCWaitForTokenEvent"))(arg_tokenArray, arg_arraySize, arg_timeoutValue);
     private static class Cache_MSCCancelEventWait { internal static nint Value; }
     public static uint MSCCancelEventWait() =>
         ((delegate* unmanaged<uint>) ObjCRuntime.Export(ref Cache_MSCCancelEventWait.Value, Native.Library, "MSCCancelEventWait"))();
     private static class Cache_MSCBeginTransaction { internal static nint Value; }
-    public static uint MSCBeginTransaction(void* arg_pConnection) =>
-        ((delegate* unmanaged<void*, uint>) ObjCRuntime.Export(ref Cache_MSCBeginTransaction.Value, Native.Library, "MSCBeginTransaction"))(arg_pConnection);
+    public static uint MSCBeginTransaction(PCSC.MSCTokenConnection* arg_pConnection) =>
+        ((delegate* unmanaged<PCSC.MSCTokenConnection*, uint>) ObjCRuntime.Export(ref Cache_MSCBeginTransaction.Value, Native.Library, "MSCBeginTransaction"))(arg_pConnection);
     private static class Cache_MSCEndTransaction { internal static nint Value; }
-    public static uint MSCEndTransaction(void* arg_pConnection, uint arg_endAction) =>
-        ((delegate* unmanaged<void*, uint, uint>) ObjCRuntime.Export(ref Cache_MSCEndTransaction.Value, Native.Library, "MSCEndTransaction"))(arg_pConnection, arg_endAction);
+    public static uint MSCEndTransaction(PCSC.MSCTokenConnection* arg_pConnection, uint arg_endAction) =>
+        ((delegate* unmanaged<PCSC.MSCTokenConnection*, uint, uint>) ObjCRuntime.Export(ref Cache_MSCEndTransaction.Value, Native.Library, "MSCEndTransaction"))(arg_pConnection, arg_endAction);
     private static class Cache_MSCWriteFramework { internal static nint Value; }
-    public static uint MSCWriteFramework(void* arg_pConnection, void* arg_pInitParams) =>
-        ((delegate* unmanaged<void*, void*, uint>) ObjCRuntime.Export(ref Cache_MSCWriteFramework.Value, Native.Library, "MSCWriteFramework"))(arg_pConnection, arg_pInitParams);
+    public static uint MSCWriteFramework(PCSC.MSCTokenConnection* arg_pConnection, PCSC.MSCInitTokenParams* arg_pInitParams) =>
+        ((delegate* unmanaged<PCSC.MSCTokenConnection*, PCSC.MSCInitTokenParams*, uint>) ObjCRuntime.Export(ref Cache_MSCWriteFramework.Value, Native.Library, "MSCWriteFramework"))(arg_pConnection, arg_pInitParams);
     private static class Cache_MSCGetStatus { internal static nint Value; }
-    public static uint MSCGetStatus(void* arg_pConnection, PCSC.MSCStatusInfo* arg_pStatusInfo) =>
-        ((delegate* unmanaged<void*, PCSC.MSCStatusInfo*, uint>) ObjCRuntime.Export(ref Cache_MSCGetStatus.Value, Native.Library, "MSCGetStatus"))(arg_pConnection, arg_pStatusInfo);
+    public static uint MSCGetStatus(PCSC.MSCTokenConnection* arg_pConnection, PCSC.MSCStatusInfo* arg_pStatusInfo) =>
+        ((delegate* unmanaged<PCSC.MSCTokenConnection*, PCSC.MSCStatusInfo*, uint>) ObjCRuntime.Export(ref Cache_MSCGetStatus.Value, Native.Library, "MSCGetStatus"))(arg_pConnection, arg_pStatusInfo);
     private static class Cache_MSCGetCapabilities { internal static nint Value; }
-    public static uint MSCGetCapabilities(void* arg_pConnection, uint arg_Tag, byte* arg_Value, uint* arg_Length) =>
-        ((delegate* unmanaged<void*, uint, byte*, uint*, uint>) ObjCRuntime.Export(ref Cache_MSCGetCapabilities.Value, Native.Library, "MSCGetCapabilities"))(arg_pConnection, arg_Tag, arg_Value, arg_Length);
+    public static uint MSCGetCapabilities(PCSC.MSCTokenConnection* arg_pConnection, uint arg_Tag, byte* arg_Value, uint* arg_Length) =>
+        ((delegate* unmanaged<PCSC.MSCTokenConnection*, uint, byte*, uint*, uint>) ObjCRuntime.Export(ref Cache_MSCGetCapabilities.Value, Native.Library, "MSCGetCapabilities"))(arg_pConnection, arg_Tag, arg_Value, arg_Length);
     private static class Cache_MSCExtendedFeature { internal static nint Value; }
-    public static uint MSCExtendedFeature(void* arg_pConnection, uint arg_extFeature, byte* arg_outData, uint arg_outLength, byte* arg_inData, uint* arg_inLength) =>
-        ((delegate* unmanaged<void*, uint, byte*, uint, byte*, uint*, uint>) ObjCRuntime.Export(ref Cache_MSCExtendedFeature.Value, Native.Library, "MSCExtendedFeature"))(arg_pConnection, arg_extFeature, arg_outData, arg_outLength, arg_inData, arg_inLength);
+    public static uint MSCExtendedFeature(PCSC.MSCTokenConnection* arg_pConnection, uint arg_extFeature, byte* arg_outData, uint arg_outLength, byte* arg_inData, uint* arg_inLength) =>
+        ((delegate* unmanaged<PCSC.MSCTokenConnection*, uint, byte*, uint, byte*, uint*, uint>) ObjCRuntime.Export(ref Cache_MSCExtendedFeature.Value, Native.Library, "MSCExtendedFeature"))(arg_pConnection, arg_extFeature, arg_outData, arg_outLength, arg_inData, arg_inLength);
     private static class Cache_MSCGenerateKeys { internal static nint Value; }
-    public static uint MSCGenerateKeys(void* arg_pConnection, byte arg_prvKeyNum, byte arg_pubKeyNum, PCSC.MSCGenKeyParams* arg_pParams) =>
-        ((delegate* unmanaged<void*, byte, byte, PCSC.MSCGenKeyParams*, uint>) ObjCRuntime.Export(ref Cache_MSCGenerateKeys.Value, Native.Library, "MSCGenerateKeys"))(arg_pConnection, arg_prvKeyNum, arg_pubKeyNum, arg_pParams);
+    public static uint MSCGenerateKeys(PCSC.MSCTokenConnection* arg_pConnection, byte arg_prvKeyNum, byte arg_pubKeyNum, PCSC.MSCGenKeyParams* arg_pParams) =>
+        ((delegate* unmanaged<PCSC.MSCTokenConnection*, byte, byte, PCSC.MSCGenKeyParams*, uint>) ObjCRuntime.Export(ref Cache_MSCGenerateKeys.Value, Native.Library, "MSCGenerateKeys"))(arg_pConnection, arg_prvKeyNum, arg_pubKeyNum, arg_pParams);
     private static class Cache_MSCImportKey { internal static nint Value; }
-    public static uint MSCImportKey(void* arg_pConnection, byte arg_keyNum, PCSC.MSCKeyACL* arg_pKeyACL, byte* arg_pKeyBlob, uint arg_keyBlobSize, PCSC.MSCKeyPolicy* arg_keyPolicy, void* arg_pAddParams, byte arg_addParamsSize) =>
-        ((delegate* unmanaged<void*, byte, PCSC.MSCKeyACL*, byte*, uint, PCSC.MSCKeyPolicy*, void*, byte, uint>) ObjCRuntime.Export(ref Cache_MSCImportKey.Value, Native.Library, "MSCImportKey"))(arg_pConnection, arg_keyNum, arg_pKeyACL, arg_pKeyBlob, arg_keyBlobSize, arg_keyPolicy, arg_pAddParams, arg_addParamsSize);
+    public static uint MSCImportKey(PCSC.MSCTokenConnection* arg_pConnection, byte arg_keyNum, PCSC.MSCKeyACL* arg_pKeyACL, byte* arg_pKeyBlob, uint arg_keyBlobSize, PCSC.MSCKeyPolicy* arg_keyPolicy, void* arg_pAddParams, byte arg_addParamsSize) =>
+        ((delegate* unmanaged<PCSC.MSCTokenConnection*, byte, PCSC.MSCKeyACL*, byte*, uint, PCSC.MSCKeyPolicy*, void*, byte, uint>) ObjCRuntime.Export(ref Cache_MSCImportKey.Value, Native.Library, "MSCImportKey"))(arg_pConnection, arg_keyNum, arg_pKeyACL, arg_pKeyBlob, arg_keyBlobSize, arg_keyPolicy, arg_pAddParams, arg_addParamsSize);
     private static class Cache_MSCExportKey { internal static nint Value; }
-    public static uint MSCExportKey(void* arg_pConnection, byte arg_keyNum, byte* arg_pKeyBlob, uint* arg_keyBlobSize, void* arg_pAddParams, byte arg_addParamsSize) =>
-        ((delegate* unmanaged<void*, byte, byte*, uint*, void*, byte, uint>) ObjCRuntime.Export(ref Cache_MSCExportKey.Value, Native.Library, "MSCExportKey"))(arg_pConnection, arg_keyNum, arg_pKeyBlob, arg_keyBlobSize, arg_pAddParams, arg_addParamsSize);
+    public static uint MSCExportKey(PCSC.MSCTokenConnection* arg_pConnection, byte arg_keyNum, byte* arg_pKeyBlob, uint* arg_keyBlobSize, void* arg_pAddParams, byte arg_addParamsSize) =>
+        ((delegate* unmanaged<PCSC.MSCTokenConnection*, byte, byte*, uint*, void*, byte, uint>) ObjCRuntime.Export(ref Cache_MSCExportKey.Value, Native.Library, "MSCExportKey"))(arg_pConnection, arg_keyNum, arg_pKeyBlob, arg_keyBlobSize, arg_pAddParams, arg_addParamsSize);
     private static class Cache_MSCComputeCrypt { internal static nint Value; }
-    public static uint MSCComputeCrypt(void* arg_pConnection, PCSC.MSCCryptInit* arg_cryptInit, byte* arg_pInputData, uint arg_inputDataSize, byte* arg_pOutputData, uint* arg_outputDataSize) =>
-        ((delegate* unmanaged<void*, PCSC.MSCCryptInit*, byte*, uint, byte*, uint*, uint>) ObjCRuntime.Export(ref Cache_MSCComputeCrypt.Value, Native.Library, "MSCComputeCrypt"))(arg_pConnection, arg_cryptInit, arg_pInputData, arg_inputDataSize, arg_pOutputData, arg_outputDataSize);
+    public static uint MSCComputeCrypt(PCSC.MSCTokenConnection* arg_pConnection, PCSC.MSCCryptInit* arg_cryptInit, byte* arg_pInputData, uint arg_inputDataSize, byte* arg_pOutputData, uint* arg_outputDataSize) =>
+        ((delegate* unmanaged<PCSC.MSCTokenConnection*, PCSC.MSCCryptInit*, byte*, uint, byte*, uint*, uint>) ObjCRuntime.Export(ref Cache_MSCComputeCrypt.Value, Native.Library, "MSCComputeCrypt"))(arg_pConnection, arg_cryptInit, arg_pInputData, arg_inputDataSize, arg_pOutputData, arg_outputDataSize);
     private static class Cache_MSCExtAuthenticate { internal static nint Value; }
-    public static uint MSCExtAuthenticate(void* arg_pConnection, byte arg_keyNum, byte arg_cipherMode, byte arg_cipherDirection, byte* arg_pData, uint arg_dataSize) =>
-        ((delegate* unmanaged<void*, byte, byte, byte, byte*, uint, uint>) ObjCRuntime.Export(ref Cache_MSCExtAuthenticate.Value, Native.Library, "MSCExtAuthenticate"))(arg_pConnection, arg_keyNum, arg_cipherMode, arg_cipherDirection, arg_pData, arg_dataSize);
+    public static uint MSCExtAuthenticate(PCSC.MSCTokenConnection* arg_pConnection, byte arg_keyNum, byte arg_cipherMode, byte arg_cipherDirection, byte* arg_pData, uint arg_dataSize) =>
+        ((delegate* unmanaged<PCSC.MSCTokenConnection*, byte, byte, byte, byte*, uint, uint>) ObjCRuntime.Export(ref Cache_MSCExtAuthenticate.Value, Native.Library, "MSCExtAuthenticate"))(arg_pConnection, arg_keyNum, arg_cipherMode, arg_cipherDirection, arg_pData, arg_dataSize);
     private static class Cache_MSCListKeys { internal static nint Value; }
-    public static uint MSCListKeys(void* arg_pConnection, byte arg_seqOption, PCSC.MSCKeyInfo* arg_pKeyInfo) =>
-        ((delegate* unmanaged<void*, byte, PCSC.MSCKeyInfo*, uint>) ObjCRuntime.Export(ref Cache_MSCListKeys.Value, Native.Library, "MSCListKeys"))(arg_pConnection, arg_seqOption, arg_pKeyInfo);
+    public static uint MSCListKeys(PCSC.MSCTokenConnection* arg_pConnection, byte arg_seqOption, PCSC.MSCKeyInfo* arg_pKeyInfo) =>
+        ((delegate* unmanaged<PCSC.MSCTokenConnection*, byte, PCSC.MSCKeyInfo*, uint>) ObjCRuntime.Export(ref Cache_MSCListKeys.Value, Native.Library, "MSCListKeys"))(arg_pConnection, arg_seqOption, arg_pKeyInfo);
     private static class Cache_MSCCreatePIN { internal static nint Value; }
-    public static uint MSCCreatePIN(void* arg_pConnection, byte arg_pinNum, byte arg_pinAttempts, byte* arg_pPinCode, uint arg_pinCodeSize, byte* arg_pUnblockCode, byte arg_unblockCodeSize) =>
-        ((delegate* unmanaged<void*, byte, byte, byte*, uint, byte*, byte, uint>) ObjCRuntime.Export(ref Cache_MSCCreatePIN.Value, Native.Library, "MSCCreatePIN"))(arg_pConnection, arg_pinNum, arg_pinAttempts, arg_pPinCode, arg_pinCodeSize, arg_pUnblockCode, arg_unblockCodeSize);
+    public static uint MSCCreatePIN(PCSC.MSCTokenConnection* arg_pConnection, byte arg_pinNum, byte arg_pinAttempts, byte* arg_pPinCode, uint arg_pinCodeSize, byte* arg_pUnblockCode, byte arg_unblockCodeSize) =>
+        ((delegate* unmanaged<PCSC.MSCTokenConnection*, byte, byte, byte*, uint, byte*, byte, uint>) ObjCRuntime.Export(ref Cache_MSCCreatePIN.Value, Native.Library, "MSCCreatePIN"))(arg_pConnection, arg_pinNum, arg_pinAttempts, arg_pPinCode, arg_pinCodeSize, arg_pUnblockCode, arg_unblockCodeSize);
     private static class Cache_MSCVerifyPIN { internal static nint Value; }
-    public static uint MSCVerifyPIN(void* arg_pConnection, byte arg_pinNum, byte* arg_pPinCode, uint arg_pinCodeSize) =>
-        ((delegate* unmanaged<void*, byte, byte*, uint, uint>) ObjCRuntime.Export(ref Cache_MSCVerifyPIN.Value, Native.Library, "MSCVerifyPIN"))(arg_pConnection, arg_pinNum, arg_pPinCode, arg_pinCodeSize);
+    public static uint MSCVerifyPIN(PCSC.MSCTokenConnection* arg_pConnection, byte arg_pinNum, byte* arg_pPinCode, uint arg_pinCodeSize) =>
+        ((delegate* unmanaged<PCSC.MSCTokenConnection*, byte, byte*, uint, uint>) ObjCRuntime.Export(ref Cache_MSCVerifyPIN.Value, Native.Library, "MSCVerifyPIN"))(arg_pConnection, arg_pinNum, arg_pPinCode, arg_pinCodeSize);
     private static class Cache_MSCChangePIN { internal static nint Value; }
-    public static uint MSCChangePIN(void* arg_pConnection, byte arg_pinNum, byte* arg_pOldPinCode, byte arg_oldPinCodeSize, byte* arg_pNewPinCode, byte arg_newPinCodeSize) =>
-        ((delegate* unmanaged<void*, byte, byte*, byte, byte*, byte, uint>) ObjCRuntime.Export(ref Cache_MSCChangePIN.Value, Native.Library, "MSCChangePIN"))(arg_pConnection, arg_pinNum, arg_pOldPinCode, arg_oldPinCodeSize, arg_pNewPinCode, arg_newPinCodeSize);
+    public static uint MSCChangePIN(PCSC.MSCTokenConnection* arg_pConnection, byte arg_pinNum, byte* arg_pOldPinCode, byte arg_oldPinCodeSize, byte* arg_pNewPinCode, byte arg_newPinCodeSize) =>
+        ((delegate* unmanaged<PCSC.MSCTokenConnection*, byte, byte*, byte, byte*, byte, uint>) ObjCRuntime.Export(ref Cache_MSCChangePIN.Value, Native.Library, "MSCChangePIN"))(arg_pConnection, arg_pinNum, arg_pOldPinCode, arg_oldPinCodeSize, arg_pNewPinCode, arg_newPinCodeSize);
     private static class Cache_MSCUnblockPIN { internal static nint Value; }
-    public static uint MSCUnblockPIN(void* arg_pConnection, byte arg_pinNum, byte* arg_pUnblockCode, uint arg_unblockCodeSize) =>
-        ((delegate* unmanaged<void*, byte, byte*, uint, uint>) ObjCRuntime.Export(ref Cache_MSCUnblockPIN.Value, Native.Library, "MSCUnblockPIN"))(arg_pConnection, arg_pinNum, arg_pUnblockCode, arg_unblockCodeSize);
+    public static uint MSCUnblockPIN(PCSC.MSCTokenConnection* arg_pConnection, byte arg_pinNum, byte* arg_pUnblockCode, uint arg_unblockCodeSize) =>
+        ((delegate* unmanaged<PCSC.MSCTokenConnection*, byte, byte*, uint, uint>) ObjCRuntime.Export(ref Cache_MSCUnblockPIN.Value, Native.Library, "MSCUnblockPIN"))(arg_pConnection, arg_pinNum, arg_pUnblockCode, arg_unblockCodeSize);
     private static class Cache_MSCListPINs { internal static nint Value; }
-    public static uint MSCListPINs(void* arg_pConnection, ushort* arg_pPinBitMask) =>
-        ((delegate* unmanaged<void*, ushort*, uint>) ObjCRuntime.Export(ref Cache_MSCListPINs.Value, Native.Library, "MSCListPINs"))(arg_pConnection, arg_pPinBitMask);
+    public static uint MSCListPINs(PCSC.MSCTokenConnection* arg_pConnection, ushort* arg_pPinBitMask) =>
+        ((delegate* unmanaged<PCSC.MSCTokenConnection*, ushort*, uint>) ObjCRuntime.Export(ref Cache_MSCListPINs.Value, Native.Library, "MSCListPINs"))(arg_pConnection, arg_pPinBitMask);
     private static class Cache_MSCCreateObject { internal static nint Value; }
-    public static uint MSCCreateObject(void* arg_pConnection, sbyte* arg_objectID, uint arg_objectSize, PCSC.MSCObjectACL* arg_pObjectACL) =>
-        ((delegate* unmanaged<void*, sbyte*, uint, PCSC.MSCObjectACL*, uint>) ObjCRuntime.Export(ref Cache_MSCCreateObject.Value, Native.Library, "MSCCreateObject"))(arg_pConnection, arg_objectID, arg_objectSize, arg_pObjectACL);
+    public static uint MSCCreateObject(PCSC.MSCTokenConnection* arg_pConnection, sbyte* arg_objectID, uint arg_objectSize, PCSC.MSCObjectACL* arg_pObjectACL) =>
+        ((delegate* unmanaged<PCSC.MSCTokenConnection*, sbyte*, uint, PCSC.MSCObjectACL*, uint>) ObjCRuntime.Export(ref Cache_MSCCreateObject.Value, Native.Library, "MSCCreateObject"))(arg_pConnection, arg_objectID, arg_objectSize, arg_pObjectACL);
     private static class Cache_MSCDeleteObject { internal static nint Value; }
-    public static uint MSCDeleteObject(void* arg_pConnection, sbyte* arg_objectID, byte arg_zeroFlag) =>
-        ((delegate* unmanaged<void*, sbyte*, byte, uint>) ObjCRuntime.Export(ref Cache_MSCDeleteObject.Value, Native.Library, "MSCDeleteObject"))(arg_pConnection, arg_objectID, arg_zeroFlag);
+    public static uint MSCDeleteObject(PCSC.MSCTokenConnection* arg_pConnection, sbyte* arg_objectID, byte arg_zeroFlag) =>
+        ((delegate* unmanaged<PCSC.MSCTokenConnection*, sbyte*, byte, uint>) ObjCRuntime.Export(ref Cache_MSCDeleteObject.Value, Native.Library, "MSCDeleteObject"))(arg_pConnection, arg_objectID, arg_zeroFlag);
     private static class Cache_MSCWriteObject { internal static nint Value; }
-    public static uint MSCWriteObject(void* arg_pConnection, sbyte* arg_objectID, uint arg_offset, byte* arg_pInputData, uint arg_dataSize, void* arg_rwCallback, void* arg_addParams) =>
-        ((delegate* unmanaged<void*, sbyte*, uint, byte*, uint, void*, void*, uint>) ObjCRuntime.Export(ref Cache_MSCWriteObject.Value, Native.Library, "MSCWriteObject"))(arg_pConnection, arg_objectID, arg_offset, arg_pInputData, arg_dataSize, arg_rwCallback, arg_addParams);
+    public static uint MSCWriteObject(PCSC.MSCTokenConnection* arg_pConnection, sbyte* arg_objectID, uint arg_offset, byte* arg_pInputData, uint arg_dataSize, void* arg_rwCallback, void* arg_addParams) =>
+        ((delegate* unmanaged<PCSC.MSCTokenConnection*, sbyte*, uint, byte*, uint, void*, void*, uint>) ObjCRuntime.Export(ref Cache_MSCWriteObject.Value, Native.Library, "MSCWriteObject"))(arg_pConnection, arg_objectID, arg_offset, arg_pInputData, arg_dataSize, arg_rwCallback, arg_addParams);
     private static class Cache_MSCReadObject { internal static nint Value; }
-    public static uint MSCReadObject(void* arg_pConnection, sbyte* arg_objectID, uint arg_offset, byte* arg_pOutputData, uint arg_dataSize, void* arg_rwCallback, void* arg_addParams) =>
-        ((delegate* unmanaged<void*, sbyte*, uint, byte*, uint, void*, void*, uint>) ObjCRuntime.Export(ref Cache_MSCReadObject.Value, Native.Library, "MSCReadObject"))(arg_pConnection, arg_objectID, arg_offset, arg_pOutputData, arg_dataSize, arg_rwCallback, arg_addParams);
+    public static uint MSCReadObject(PCSC.MSCTokenConnection* arg_pConnection, sbyte* arg_objectID, uint arg_offset, byte* arg_pOutputData, uint arg_dataSize, void* arg_rwCallback, void* arg_addParams) =>
+        ((delegate* unmanaged<PCSC.MSCTokenConnection*, sbyte*, uint, byte*, uint, void*, void*, uint>) ObjCRuntime.Export(ref Cache_MSCReadObject.Value, Native.Library, "MSCReadObject"))(arg_pConnection, arg_objectID, arg_offset, arg_pOutputData, arg_dataSize, arg_rwCallback, arg_addParams);
     private static class Cache_MSCReadAllocateObject { internal static nint Value; }
-    public static uint MSCReadAllocateObject(void* arg_pConnection, sbyte* arg_objectID, byte** arg_pOutputData, uint* arg_dataSize, void* arg_rwCallback, void* arg_addParams) =>
-        ((delegate* unmanaged<void*, sbyte*, byte**, uint*, void*, void*, uint>) ObjCRuntime.Export(ref Cache_MSCReadAllocateObject.Value, Native.Library, "MSCReadAllocateObject"))(arg_pConnection, arg_objectID, arg_pOutputData, arg_dataSize, arg_rwCallback, arg_addParams);
+    public static uint MSCReadAllocateObject(PCSC.MSCTokenConnection* arg_pConnection, sbyte* arg_objectID, byte** arg_pOutputData, uint* arg_dataSize, void* arg_rwCallback, void* arg_addParams) =>
+        ((delegate* unmanaged<PCSC.MSCTokenConnection*, sbyte*, byte**, uint*, void*, void*, uint>) ObjCRuntime.Export(ref Cache_MSCReadAllocateObject.Value, Native.Library, "MSCReadAllocateObject"))(arg_pConnection, arg_objectID, arg_pOutputData, arg_dataSize, arg_rwCallback, arg_addParams);
     private static class Cache_MSCListObjects { internal static nint Value; }
-    public static uint MSCListObjects(void* arg_pConnection, byte arg_seqOption, void* arg_pObjectInfo) =>
-        ((delegate* unmanaged<void*, byte, void*, uint>) ObjCRuntime.Export(ref Cache_MSCListObjects.Value, Native.Library, "MSCListObjects"))(arg_pConnection, arg_seqOption, arg_pObjectInfo);
+    public static uint MSCListObjects(PCSC.MSCTokenConnection* arg_pConnection, byte arg_seqOption, PCSC.MSCObjectInfo* arg_pObjectInfo) =>
+        ((delegate* unmanaged<PCSC.MSCTokenConnection*, byte, PCSC.MSCObjectInfo*, uint>) ObjCRuntime.Export(ref Cache_MSCListObjects.Value, Native.Library, "MSCListObjects"))(arg_pConnection, arg_seqOption, arg_pObjectInfo);
     private static class Cache_MSCLogoutAll { internal static nint Value; }
-    public static uint MSCLogoutAll(void* arg_pConnection) =>
-        ((delegate* unmanaged<void*, uint>) ObjCRuntime.Export(ref Cache_MSCLogoutAll.Value, Native.Library, "MSCLogoutAll"))(arg_pConnection);
+    public static uint MSCLogoutAll(PCSC.MSCTokenConnection* arg_pConnection) =>
+        ((delegate* unmanaged<PCSC.MSCTokenConnection*, uint>) ObjCRuntime.Export(ref Cache_MSCLogoutAll.Value, Native.Library, "MSCLogoutAll"))(arg_pConnection);
     private static class Cache_MSCGetChallenge { internal static nint Value; }
-    public static uint MSCGetChallenge(void* arg_pConnection, byte* arg_pSeed, ushort arg_seedSize, byte* arg_pRandomData, ushort arg_randomDataSize) =>
-        ((delegate* unmanaged<void*, byte*, ushort, byte*, ushort, uint>) ObjCRuntime.Export(ref Cache_MSCGetChallenge.Value, Native.Library, "MSCGetChallenge"))(arg_pConnection, arg_pSeed, arg_seedSize, arg_pRandomData, arg_randomDataSize);
+    public static uint MSCGetChallenge(PCSC.MSCTokenConnection* arg_pConnection, byte* arg_pSeed, ushort arg_seedSize, byte* arg_pRandomData, ushort arg_randomDataSize) =>
+        ((delegate* unmanaged<PCSC.MSCTokenConnection*, byte*, ushort, byte*, ushort, uint>) ObjCRuntime.Export(ref Cache_MSCGetChallenge.Value, Native.Library, "MSCGetChallenge"))(arg_pConnection, arg_pSeed, arg_seedSize, arg_pRandomData, arg_randomDataSize);
     private static class Cache_MSCGetKeyAttributes { internal static nint Value; }
-    public static uint MSCGetKeyAttributes(void* arg_pConnection, byte arg_keyNumber, PCSC.MSCKeyInfo* arg_pKeyInfo) =>
-        ((delegate* unmanaged<void*, byte, PCSC.MSCKeyInfo*, uint>) ObjCRuntime.Export(ref Cache_MSCGetKeyAttributes.Value, Native.Library, "MSCGetKeyAttributes"))(arg_pConnection, arg_keyNumber, arg_pKeyInfo);
+    public static uint MSCGetKeyAttributes(PCSC.MSCTokenConnection* arg_pConnection, byte arg_keyNumber, PCSC.MSCKeyInfo* arg_pKeyInfo) =>
+        ((delegate* unmanaged<PCSC.MSCTokenConnection*, byte, PCSC.MSCKeyInfo*, uint>) ObjCRuntime.Export(ref Cache_MSCGetKeyAttributes.Value, Native.Library, "MSCGetKeyAttributes"))(arg_pConnection, arg_keyNumber, arg_pKeyInfo);
     private static class Cache_MSCGetObjectAttributes { internal static nint Value; }
-    public static uint MSCGetObjectAttributes(void* arg_pConnection, sbyte* arg_objectID, void* arg_pObjectInfo) =>
-        ((delegate* unmanaged<void*, sbyte*, void*, uint>) ObjCRuntime.Export(ref Cache_MSCGetObjectAttributes.Value, Native.Library, "MSCGetObjectAttributes"))(arg_pConnection, arg_objectID, arg_pObjectInfo);
+    public static uint MSCGetObjectAttributes(PCSC.MSCTokenConnection* arg_pConnection, sbyte* arg_objectID, PCSC.MSCObjectInfo* arg_pObjectInfo) =>
+        ((delegate* unmanaged<PCSC.MSCTokenConnection*, sbyte*, PCSC.MSCObjectInfo*, uint>) ObjCRuntime.Export(ref Cache_MSCGetObjectAttributes.Value, Native.Library, "MSCGetObjectAttributes"))(arg_pConnection, arg_objectID, arg_pObjectInfo);
     private static class Cache_msc_error { internal static nint Value; }
     public static sbyte* msc_error(ulong arg_errorCode) =>
         ((delegate* unmanaged<ulong, sbyte*>) ObjCRuntime.Export(ref Cache_msc_error.Value, Native.Library, "msc_error"))(arg_errorCode);
     private static class Cache_MSCIsTokenReset { internal static nint Value; }
-    public static byte MSCIsTokenReset(void* arg_pConnection) =>
-        ((delegate* unmanaged<void*, byte>) ObjCRuntime.Export(ref Cache_MSCIsTokenReset.Value, Native.Library, "MSCIsTokenReset"))(arg_pConnection);
+    public static byte MSCIsTokenReset(PCSC.MSCTokenConnection* arg_pConnection) =>
+        ((delegate* unmanaged<PCSC.MSCTokenConnection*, byte>) ObjCRuntime.Export(ref Cache_MSCIsTokenReset.Value, Native.Library, "MSCIsTokenReset"))(arg_pConnection);
     private static class Cache_MSCClearReset { internal static nint Value; }
-    public static byte MSCClearReset(void* arg_pConnection) =>
-        ((delegate* unmanaged<void*, byte>) ObjCRuntime.Export(ref Cache_MSCClearReset.Value, Native.Library, "MSCClearReset"))(arg_pConnection);
+    public static byte MSCClearReset(PCSC.MSCTokenConnection* arg_pConnection) =>
+        ((delegate* unmanaged<PCSC.MSCTokenConnection*, byte>) ObjCRuntime.Export(ref Cache_MSCClearReset.Value, Native.Library, "MSCClearReset"))(arg_pConnection);
     private static class Cache_MSCIsTokenMoved { internal static nint Value; }
-    public static byte MSCIsTokenMoved(void* arg_pConnection) =>
-        ((delegate* unmanaged<void*, byte>) ObjCRuntime.Export(ref Cache_MSCIsTokenMoved.Value, Native.Library, "MSCIsTokenMoved"))(arg_pConnection);
+    public static byte MSCIsTokenMoved(PCSC.MSCTokenConnection* arg_pConnection) =>
+        ((delegate* unmanaged<PCSC.MSCTokenConnection*, byte>) ObjCRuntime.Export(ref Cache_MSCIsTokenMoved.Value, Native.Library, "MSCIsTokenMoved"))(arg_pConnection);
     private static class Cache_MSCIsTokenChanged { internal static nint Value; }
-    public static byte MSCIsTokenChanged(void* arg_pConnection) =>
-        ((delegate* unmanaged<void*, byte>) ObjCRuntime.Export(ref Cache_MSCIsTokenChanged.Value, Native.Library, "MSCIsTokenChanged"))(arg_pConnection);
+    public static byte MSCIsTokenChanged(PCSC.MSCTokenConnection* arg_pConnection) =>
+        ((delegate* unmanaged<PCSC.MSCTokenConnection*, byte>) ObjCRuntime.Export(ref Cache_MSCIsTokenChanged.Value, Native.Library, "MSCIsTokenChanged"))(arg_pConnection);
     private static class Cache_MSCIsTokenKnown { internal static nint Value; }
-    public static byte MSCIsTokenKnown(void* arg_pConnection) =>
-        ((delegate* unmanaged<void*, byte>) ObjCRuntime.Export(ref Cache_MSCIsTokenKnown.Value, Native.Library, "MSCIsTokenKnown"))(arg_pConnection);
+    public static byte MSCIsTokenKnown(PCSC.MSCTokenConnection* arg_pConnection) =>
+        ((delegate* unmanaged<PCSC.MSCTokenConnection*, byte>) ObjCRuntime.Export(ref Cache_MSCIsTokenKnown.Value, Native.Library, "MSCIsTokenKnown"))(arg_pConnection);
     private static class Cache_g_rgSCardT0Pci { internal static nint Value; }
     public static PCSC._SCARD_IO_REQUEST g_rgSCardT0Pci => *(PCSC._SCARD_IO_REQUEST*)ObjCRuntime.Export(ref Cache_g_rgSCardT0Pci.Value, Native.Library, "g_rgSCardT0Pci");
     private static class Cache_g_rgSCardT1Pci { internal static nint Value; }

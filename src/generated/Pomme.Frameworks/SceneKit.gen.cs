@@ -5566,6 +5566,13 @@ public static unsafe partial class SceneKit
         public void SetAnimationEvents(Foundation.NSArray arg_animationEvents) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetAnimationEvents.Value, Native.Library, "setAnimationEvents:"u8), arg_animationEvents);
     }
+    public const uint SCNProgramCompilationError = unchecked((uint)1);
+    public const uint SCNConsistencyInvalidURIError = unchecked((uint)1000);
+    public const uint SCNConsistencyInvalidCountError = unchecked((uint)1001);
+    public const uint SCNConsistencyInvalidArgumentError = unchecked((uint)1002);
+    public const uint SCNConsistencyMissingElementError = unchecked((uint)1003);
+    public const uint SCNConsistencyMissingAttributeError = unchecked((uint)1004);
+    public const uint SCNConsistencyXMLSchemaValidationError = unchecked((uint)1005);
     private static class Cache_SCNVector3EqualToVector3 { internal static nint Value; }
     public static bool SCNVector3EqualToVector3(SceneKit.SCNVector3 arg_a, SceneKit.SCNVector3 arg_b) =>
         ((delegate* unmanaged<SceneKit.SCNVector3, SceneKit.SCNVector3, bool>) ObjCRuntime.Export(ref Cache_SCNVector3EqualToVector3.Value, Native.Library, "SCNVector3EqualToVector3"))(arg_a, arg_b);

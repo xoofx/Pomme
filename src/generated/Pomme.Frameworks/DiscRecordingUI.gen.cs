@@ -260,6 +260,27 @@ public static unsafe partial class DiscRecordingUI
         public bool EraseProgressPanelEraseDidFinish(DiscRecordingUI.DREraseProgressPanel arg_theErasePanel, DiscRecording.DRErase arg_erase) =>
             ((delegate* unmanaged<nint, nint, DiscRecordingUI.DREraseProgressPanel, DiscRecording.DRErase, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_EraseProgressPanelEraseDidFinish.Value, Native.Library, "eraseProgressPanel:eraseDidFinish:"u8), arg_theErasePanel, arg_erase);
     }
+    public const uint kDRBurnSessionOK = unchecked((uint)1);
+    public const uint kDRBurnSessionCancel = unchecked((uint)0);
+    public const uint kBurnSessionSetupDialogOptionsCurrentVersion = unchecked((uint)1);
+    public const uint kBurnSessionSetupDialogDefaultOptions = unchecked((uint)0);
+    public const uint kBurnSessionSetupDialogForceClosedDiscs = unchecked((uint)1);
+    public const uint kBurnSessionSetupDialogDontHandleReservations = unchecked((uint)2);
+    public const uint kBurnSessionSetupDialogAllowTestBurns = unchecked((uint)-2147483644);
+    public const uint kDRBurnSessionSetupCallbacksCurrentVersion = unchecked((uint)1);
+    public const uint kDRBurnProgressSetupCallbacksCurrentVersion = unchecked((uint)1);
+    public const uint kBurnSessionProgressDialogOptionsCurrentVersion = unchecked((uint)1);
+    public const uint kBurnSessionProgressDialogDefaultOptions = unchecked((uint)0);
+    public const uint kBurnSessionProgressDialogDisplayVerboseProgress = unchecked((uint)1);
+    public const uint kDREraseSessionOK = unchecked((uint)1);
+    public const uint kDREraseSessionCancel = unchecked((uint)0);
+    public const uint kEraseSessionSetupDialogOptionsCurrentVersion = unchecked((uint)1);
+    public const uint kEraseSessionSetupDialogDefaultOptions = unchecked((uint)0);
+    public const uint kEraseSessionSetupDialogDontHandleReservations = unchecked((uint)1);
+    public const uint kDREraseSessionSetupCallbacksCurrentVersion = unchecked((uint)1);
+    public const uint kDREraseProgressSetupCallbacksCurrentVersion = unchecked((uint)1);
+    public const uint kEraseSessionProgressDialogOptionsCurrentVersion = unchecked((uint)1);
+    public const uint kEraseSessionProgressDialogDefaultOptions = unchecked((uint)0);
     private static class Cache_DRBurnSessionGetTypeID { internal static nint Value; }
     public static ulong DRBurnSessionGetTypeID() =>
         ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_DRBurnSessionGetTypeID.Value, Native.Library, "DRBurnSessionGetTypeID"))();

@@ -354,6 +354,11 @@ public static unsafe partial class IOBluetoothUI
         kBluetoothKeyboardJISReturn = unchecked((uint)2),
         kBluetoothKeyboardNoReturn = unchecked((uint)3),
     }
+    public const uint kIOBluetoothServiceBrowserControllerOptionsNone = unchecked((uint)0);
+    public const uint kIOBluetoothServiceBrowserControllerOptionsAutoStartInquiry = unchecked((uint)1);
+    public const uint kIOBluetoothServiceBrowserControllerOptionsDisconnectWhenDone = unchecked((uint)2);
+    public const int kIOBluetoothUISuccess = unchecked((int)-1000);
+    public const int kIOBluetoothUIUserCanceledErr = unchecked((int)-1001);
     private static class Cache_IOBluetoothValidateHardwareWithDescription { internal static nint Value; }
     public static int IOBluetoothValidateHardwareWithDescription(void* arg_cancelButtonTitle, void* arg_descriptionText) =>
         ((delegate* unmanaged<void*, void*, int>) ObjCRuntime.Export(ref Cache_IOBluetoothValidateHardwareWithDescription.Value, Native.Library, "IOBluetoothValidateHardwareWithDescription"))(arg_cancelButtonTitle, arg_descriptionText);

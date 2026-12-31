@@ -17,6 +17,11 @@ public static unsafe partial class MediaToolbox
         [FieldOffset(36)] public void* unprepare;
         [FieldOffset(44)] public void* process;
     }
+    public const uint kMTAudioProcessingTapCreationFlag_PreEffects = unchecked((uint)1);
+    public const uint kMTAudioProcessingTapCreationFlag_PostEffects = unchecked((uint)2);
+    public const uint kMTAudioProcessingTapFlag_StartOfStream = unchecked((uint)256);
+    public const uint kMTAudioProcessingTapFlag_EndOfStream = unchecked((uint)512);
+    public const int kMTAudioProcessingTapCallbacksVersion_0 = unchecked((int)0);
     private static class Cache_MTAudioProcessingTapGetTypeID { internal static nint Value; }
     public static ulong MTAudioProcessingTapGetTypeID() =>
         ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_MTAudioProcessingTapGetTypeID.Value, Native.Library, "MTAudioProcessingTapGetTypeID"))();
@@ -27,8 +32,8 @@ public static unsafe partial class MediaToolbox
     public static void* MTAudioProcessingTapGetStorage(void* arg_tap) =>
         ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_MTAudioProcessingTapGetStorage.Value, Native.Library, "MTAudioProcessingTapGetStorage"))(arg_tap);
     private static class Cache_MTAudioProcessingTapGetSourceAudio { internal static nint Value; }
-    public static int MTAudioProcessingTapGetSourceAudio(void* arg_tap, long arg_numberFrames, void* arg_bufferListInOut, uint* arg_flagsOut, CoreMedia.CMTimeRange* arg_timeRangeOut, long* arg_numberFramesOut) =>
-        ((delegate* unmanaged<void*, long, void*, uint*, CoreMedia.CMTimeRange*, long*, int>) ObjCRuntime.Export(ref Cache_MTAudioProcessingTapGetSourceAudio.Value, Native.Library, "MTAudioProcessingTapGetSourceAudio"))(arg_tap, arg_numberFrames, arg_bufferListInOut, arg_flagsOut, arg_timeRangeOut, arg_numberFramesOut);
+    public static int MTAudioProcessingTapGetSourceAudio(void* arg_tap, long arg_numberFrames, CoreAudioTypes.AudioBufferList* arg_bufferListInOut, uint* arg_flagsOut, CoreMedia.CMTimeRange* arg_timeRangeOut, long* arg_numberFramesOut) =>
+        ((delegate* unmanaged<void*, long, CoreAudioTypes.AudioBufferList*, uint*, CoreMedia.CMTimeRange*, long*, int>) ObjCRuntime.Export(ref Cache_MTAudioProcessingTapGetSourceAudio.Value, Native.Library, "MTAudioProcessingTapGetSourceAudio"))(arg_tap, arg_numberFrames, arg_bufferListInOut, arg_flagsOut, arg_timeRangeOut, arg_numberFramesOut);
     private static class Cache_MTRegisterProfessionalVideoWorkflowFormatReaders { internal static nint Value; }
     public static void MTRegisterProfessionalVideoWorkflowFormatReaders() =>
         ((delegate* unmanaged<void>) ObjCRuntime.Export(ref Cache_MTRegisterProfessionalVideoWorkflowFormatReaders.Value, Native.Library, "MTRegisterProfessionalVideoWorkflowFormatReaders"))();

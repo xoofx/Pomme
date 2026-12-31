@@ -54,6 +54,37 @@ public static unsafe partial class TWAIN
         [FieldOffset(4)] public uint Length;
         [FieldOffset(8)] public sbyte* TheMem;
     }
+    [StructLayout(LayoutKind.Explicit, Size = 42, Pack = 2)]
+    public partial struct TW_VERSION
+    {
+        [FieldOffset(0)] public ushort MajorNum;
+        [FieldOffset(2)] public ushort MinorNum;
+        [FieldOffset(4)] public ushort Language;
+        [FieldOffset(6)] public ushort Country;
+        [System.Runtime.CompilerServices.InlineArray(34)]
+        public struct Array_Info { private byte _element0; }
+        [FieldOffset(8)] public Array_Info Info;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 12, Pack = 4)]
+    public partial struct TW_ARRAY
+    {
+        [FieldOffset(0)] public ushort ItemType;
+        [FieldOffset(4)] public uint NumItems;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_ItemList { private byte _element0; }
+        [FieldOffset(8)] public Array_ItemList ItemList;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 20, Pack = 4)]
+    public partial struct TW_ENUMERATION
+    {
+        [FieldOffset(0)] public ushort ItemType;
+        [FieldOffset(4)] public uint NumItems;
+        [FieldOffset(8)] public uint CurrentIndex;
+        [FieldOffset(12)] public uint DefaultIndex;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_ItemList { private byte _element0; }
+        [FieldOffset(16)] public Array_ItemList ItemList;
+    }
     [StructLayout(LayoutKind.Explicit, Size = 8, Pack = 4)]
     public partial struct TW_ONEVALUE
     {
@@ -83,6 +114,47 @@ public static unsafe partial class TWAIN
         [FieldOffset(0)] public sbyte* pEvent;
         [FieldOffset(8)] public ushort TWMessage;
     }
+    [StructLayout(LayoutKind.Explicit, Size = 4, Pack = 1)]
+    public partial struct TW_GRAYRESPONSE
+    {
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_Response { private TWAIN.TW_ELEMENT8 _element0; }
+        [FieldOffset(0)] public Array_Response Response;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 168, Pack = 8)]
+    public partial struct TW_IDENTITY
+    {
+        [FieldOffset(0)] public sbyte* Id;
+        [FieldOffset(8)] public TWAIN.TW_VERSION Version;
+        [FieldOffset(50)] public ushort ProtocolMajor;
+        [FieldOffset(52)] public ushort ProtocolMinor;
+        [FieldOffset(56)] public uint SupportedGroups;
+        [System.Runtime.CompilerServices.InlineArray(34)]
+        public struct Array_Manufacturer { private byte _element0; }
+        [FieldOffset(60)] public Array_Manufacturer Manufacturer;
+        [System.Runtime.CompilerServices.InlineArray(34)]
+        public struct Array_ProductFamily { private byte _element0; }
+        [FieldOffset(94)] public Array_ProductFamily ProductFamily;
+        [System.Runtime.CompilerServices.InlineArray(34)]
+        public struct Array_ProductName { private byte _element0; }
+        [FieldOffset(128)] public Array_ProductName ProductName;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 44, Pack = 4)]
+    public partial struct TW_IMAGEINFO
+    {
+        [FieldOffset(0)] public TWAIN.TW_FIX32 XResolution;
+        [FieldOffset(4)] public TWAIN.TW_FIX32 YResolution;
+        [FieldOffset(8)] public int ImageWidth;
+        [FieldOffset(12)] public int ImageLength;
+        [FieldOffset(16)] public short SamplesPerPixel;
+        [System.Runtime.CompilerServices.InlineArray(8)]
+        public struct Array_BitsPerSample { private short _element0; }
+        [FieldOffset(18)] public Array_BitsPerSample BitsPerSample;
+        [FieldOffset(34)] public short BitsPerPixel;
+        [FieldOffset(36)] public ushort Planar;
+        [FieldOffset(38)] public short PixelType;
+        [FieldOffset(40)] public ushort Compression;
+    }
     [StructLayout(LayoutKind.Explicit, Size = 28, Pack = 4)]
     public partial struct TW_IMAGELAYOUT
     {
@@ -102,6 +174,54 @@ public static unsafe partial class TWAIN
         [FieldOffset(20)] public uint YOffset;
         [FieldOffset(24)] public uint BytesWritten;
         [FieldOffset(32)] public TWAIN.TW_MEMORY Memory;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 160, Pack = 8)]
+    public partial struct TW_JPEGCOMPRESSION
+    {
+        [FieldOffset(0)] public ushort ColorSpace;
+        [FieldOffset(4)] public uint SubSampling;
+        [FieldOffset(8)] public ushort NumComponents;
+        [FieldOffset(10)] public ushort RestartFrequency;
+        [System.Runtime.CompilerServices.InlineArray(4)]
+        public struct Array_QuantMap { private ushort _element0; }
+        [FieldOffset(12)] public Array_QuantMap QuantMap;
+        [System.Runtime.CompilerServices.InlineArray(4)]
+        public struct Array_QuantTable { private TWAIN.TW_MEMORY _element0; }
+        [FieldOffset(24)] public Array_QuantTable QuantTable;
+        [System.Runtime.CompilerServices.InlineArray(4)]
+        public struct Array_HuffmanMap { private ushort _element0; }
+        [FieldOffset(88)] public Array_HuffmanMap HuffmanMap;
+        [System.Runtime.CompilerServices.InlineArray(2)]
+        public struct Array_HuffmanDC { private TWAIN.TW_MEMORY _element0; }
+        [FieldOffset(96)] public Array_HuffmanDC HuffmanDC;
+        [System.Runtime.CompilerServices.InlineArray(2)]
+        public struct Array_HuffmanAC { private TWAIN.TW_MEMORY _element0; }
+        [FieldOffset(128)] public Array_HuffmanAC HuffmanAC;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 1028, Pack = 2)]
+    public partial struct TW_PALETTE8
+    {
+        [FieldOffset(0)] public ushort NumColors;
+        [FieldOffset(2)] public ushort PaletteType;
+        [System.Runtime.CompilerServices.InlineArray(256)]
+        public struct Array_Colors { private TWAIN.TW_ELEMENT8 _element0; }
+        [FieldOffset(4)] public Array_Colors Colors;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 4, Pack = 1)]
+    public partial struct TW_RGBRESPONSE
+    {
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_Response { private TWAIN.TW_ELEMENT8 _element0; }
+        [FieldOffset(0)] public Array_Response Response;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 260, Pack = 2)]
+    public partial struct TW_SETUPFILEXFER
+    {
+        [System.Runtime.CompilerServices.InlineArray(256)]
+        public struct Array_FileName { private byte _element0; }
+        [FieldOffset(0)] public Array_FileName FileName;
+        [FieldOffset(256)] public ushort Format;
+        [FieldOffset(258)] public short VRefNum;
     }
     [StructLayout(LayoutKind.Explicit, Size = 24, Pack = 8)]
     public partial struct TW_SETUPFILEXFER2
@@ -132,6 +252,24 @@ public static unsafe partial class TWAIN
         [FieldOffset(2)] public ushort ModalUI;
         [FieldOffset(8)] public sbyte** hParent;
     }
+    [StructLayout(LayoutKind.Explicit, Size = 424, Pack = 8)]
+    public partial struct TW_TWUNKIDENTITY
+    {
+        [FieldOffset(0)] public TWAIN.TW_IDENTITY identity;
+        [System.Runtime.CompilerServices.InlineArray(256)]
+        public struct Array_dsPath { private byte _element0; }
+        [FieldOffset(168)] public Array_dsPath dsPath;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 192, Pack = 8)]
+    public partial struct TW_TWUNKDSENTRYPARAMS
+    {
+        [FieldOffset(0)] public sbyte destFlag;
+        [FieldOffset(8)] public TWAIN.TW_IDENTITY dest;
+        [FieldOffset(176)] public int dataGroup;
+        [FieldOffset(180)] public short dataArgType;
+        [FieldOffset(182)] public short message;
+        [FieldOffset(184)] public int pDataSize;
+    }
     [StructLayout(LayoutKind.Explicit, Size = 8, Pack = 4)]
     public partial struct TW_TWUNKDSENTRYRETURN
     {
@@ -160,6 +298,67 @@ public static unsafe partial class TWAIN
         [FieldOffset(6)] public ushort CondCode;
         [FieldOffset(8)] public uint Item;
     }
+    [StructLayout(LayoutKind.Explicit, Size = 16, Pack = 4)]
+    public partial struct TW_EXTIMAGEINFO
+    {
+        [FieldOffset(0)] public uint NumInfos;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_Info { private TWAIN.TW_INFO _element0; }
+        [FieldOffset(4)] public Array_Info Info;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 260, Pack = 4)]
+    public partial struct TW_AUDIOINFO
+    {
+        [System.Runtime.CompilerServices.InlineArray(256)]
+        public struct Array_Name { private byte _element0; }
+        [FieldOffset(0)] public Array_Name Name;
+        [FieldOffset(256)] public uint Reserved;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 296, Pack = 4)]
+    public partial struct TW_DEVICEEVENT
+    {
+        [FieldOffset(0)] public uint Event;
+        [System.Runtime.CompilerServices.InlineArray(256)]
+        public struct Array_DeviceName { private byte _element0; }
+        [FieldOffset(4)] public Array_DeviceName DeviceName;
+        [FieldOffset(260)] public uint BatteryMinutes;
+        [FieldOffset(264)] public short BatteryPercentage;
+        [FieldOffset(268)] public int PowerSupply;
+        [FieldOffset(272)] public TWAIN.TW_FIX32 XResolution;
+        [FieldOffset(276)] public TWAIN.TW_FIX32 YResolution;
+        [FieldOffset(280)] public uint FlashUsed2;
+        [FieldOffset(284)] public uint AutomaticCapture;
+        [FieldOffset(288)] public uint TimeBeforeFirstCapture;
+        [FieldOffset(292)] public uint TimeBetweenCaptures;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 1128, Pack = 8)]
+    public partial struct TW_FILESYSTEM
+    {
+        [System.Runtime.CompilerServices.InlineArray(256)]
+        public struct Array_InputName { private byte _element0; }
+        [FieldOffset(0)] public Array_InputName InputName;
+        [System.Runtime.CompilerServices.InlineArray(256)]
+        public struct Array_OutputName { private byte _element0; }
+        [FieldOffset(256)] public Array_OutputName OutputName;
+        [FieldOffset(512)] public sbyte* Context;
+        [FieldOffset(520)] public int Recursive;
+        [FieldOffset(524)] public int FileType;
+        [FieldOffset(528)] public uint Size;
+        [System.Runtime.CompilerServices.InlineArray(34)]
+        public struct Array_CreateTimeDate { private byte _element0; }
+        [FieldOffset(532)] public Array_CreateTimeDate CreateTimeDate;
+        [System.Runtime.CompilerServices.InlineArray(34)]
+        public struct Array_ModifiedTimeDate { private byte _element0; }
+        [FieldOffset(566)] public Array_ModifiedTimeDate ModifiedTimeDate;
+        [FieldOffset(600)] public uint FreeSpace;
+        [FieldOffset(604)] public int NewImageSize;
+        [FieldOffset(608)] public uint NumberOfFiles;
+        [FieldOffset(612)] public uint NumberOfSnippets;
+        [FieldOffset(616)] public uint DeviceGroupMask;
+        [System.Runtime.CompilerServices.InlineArray(508)]
+        public struct Array_Reserved { private sbyte _element0; }
+        [FieldOffset(620)] public Array_Reserved Reserved;
+    }
     [StructLayout(LayoutKind.Explicit, Size = 32, Pack = 8)]
     public partial struct TW_PASSTHRU
     {
@@ -170,6 +369,15 @@ public static unsafe partial class TWAIN
         [FieldOffset(24)] public uint DataBytes;
         [FieldOffset(28)] public uint DataBytesXfered;
     }
+    [StructLayout(LayoutKind.Explicit, Size = 260, Pack = 2)]
+    public partial struct TW_SETUPAUDIOFILEXFER
+    {
+        [System.Runtime.CompilerServices.InlineArray(256)]
+        public struct Array_FileName { private byte _element0; }
+        [FieldOffset(0)] public Array_FileName FileName;
+        [FieldOffset(256)] public ushort Format;
+        [FieldOffset(258)] public short VRefNum;
+    }
     [StructLayout(LayoutKind.Explicit, Size = 24, Pack = 8)]
     public partial struct TW_CALLBACK
     {
@@ -178,9 +386,9 @@ public static unsafe partial class TWAIN
         [FieldOffset(16)] public short Message;
     }
     private static class Cache_DSM_Entry { internal static nint Value; }
-    public static ushort DSM_Entry(void* arg_pOrigin, void* arg_pDest, uint arg_DG, ushort arg_DAT, ushort arg_MSG, sbyte* arg_pData) =>
-        ((delegate* unmanaged<void*, void*, uint, ushort, ushort, sbyte*, ushort>) ObjCRuntime.Export(ref Cache_DSM_Entry.Value, Native.Library, "DSM_Entry"))(arg_pOrigin, arg_pDest, arg_DG, arg_DAT, arg_MSG, arg_pData);
+    public static ushort DSM_Entry(TWAIN.TW_IDENTITY* arg_pOrigin, TWAIN.TW_IDENTITY* arg_pDest, uint arg_DG, ushort arg_DAT, ushort arg_MSG, sbyte* arg_pData) =>
+        ((delegate* unmanaged<TWAIN.TW_IDENTITY*, TWAIN.TW_IDENTITY*, uint, ushort, ushort, sbyte*, ushort>) ObjCRuntime.Export(ref Cache_DSM_Entry.Value, Native.Library, "DSM_Entry"))(arg_pOrigin, arg_pDest, arg_DG, arg_DAT, arg_MSG, arg_pData);
     private static class Cache_DS_Entry { internal static nint Value; }
-    public static ushort DS_Entry(void* arg_pOrigin, uint arg_DG, ushort arg_DAT, ushort arg_MSG, sbyte* arg_pData) =>
-        ((delegate* unmanaged<void*, uint, ushort, ushort, sbyte*, ushort>) ObjCRuntime.Export(ref Cache_DS_Entry.Value, Native.Library, "DS_Entry"))(arg_pOrigin, arg_DG, arg_DAT, arg_MSG, arg_pData);
+    public static ushort DS_Entry(TWAIN.TW_IDENTITY* arg_pOrigin, uint arg_DG, ushort arg_DAT, ushort arg_MSG, sbyte* arg_pData) =>
+        ((delegate* unmanaged<TWAIN.TW_IDENTITY*, uint, ushort, ushort, sbyte*, ushort>) ObjCRuntime.Export(ref Cache_DS_Entry.Value, Native.Library, "DS_Entry"))(arg_pOrigin, arg_DG, arg_DAT, arg_MSG, arg_pData);
 }

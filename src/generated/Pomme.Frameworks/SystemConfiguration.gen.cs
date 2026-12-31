@@ -85,6 +85,38 @@ public static unsafe partial class SystemConfiguration
         kSCNetworkConnectionPPPSuspended = unchecked((int)12),
         kSCNetworkConnectionPPPWaitingForRedial = unchecked((int)13),
     }
+    public const uint kSCStatusOK = unchecked((uint)0);
+    public const uint kSCStatusFailed = unchecked((uint)1001);
+    public const uint kSCStatusInvalidArgument = unchecked((uint)1002);
+    public const uint kSCStatusAccessError = unchecked((uint)1003);
+    public const uint kSCStatusNoKey = unchecked((uint)1004);
+    public const uint kSCStatusKeyExists = unchecked((uint)1005);
+    public const uint kSCStatusLocked = unchecked((uint)1006);
+    public const uint kSCStatusNeedLock = unchecked((uint)1007);
+    public const uint kSCStatusNoStoreSession = unchecked((uint)2001);
+    public const uint kSCStatusNoStoreServer = unchecked((uint)2002);
+    public const uint kSCStatusNotifierActive = unchecked((uint)2003);
+    public const uint kSCStatusNoPrefsSession = unchecked((uint)3001);
+    public const uint kSCStatusPrefsBusy = unchecked((uint)3002);
+    public const uint kSCStatusNoConfigFile = unchecked((uint)3003);
+    public const uint kSCStatusNoLink = unchecked((uint)3004);
+    public const uint kSCStatusStale = unchecked((uint)3005);
+    public const uint kSCStatusMaxLink = unchecked((uint)3006);
+    public const uint kSCStatusReachabilityUnknown = unchecked((uint)4001);
+    public const uint kSCStatusConnectionNoService = unchecked((uint)5001);
+    public const uint kSCStatusConnectionIgnore = unchecked((uint)5002);
+    public const uint kSCBondStatusOK = unchecked((uint)0);
+    public const uint kSCBondStatusLinkInvalid = unchecked((uint)1);
+    public const uint kSCBondStatusNoPartner = unchecked((uint)2);
+    public const uint kSCBondStatusNotInActiveGroup = unchecked((uint)3);
+    public const uint kSCBondStatusUnknown = unchecked((uint)999);
+    public const uint kSCNetworkFlagsTransientConnection = unchecked((uint)1);
+    public const uint kSCNetworkFlagsReachable = unchecked((uint)2);
+    public const uint kSCNetworkFlagsConnectionRequired = unchecked((uint)4);
+    public const uint kSCNetworkFlagsConnectionAutomatic = unchecked((uint)8);
+    public const uint kSCNetworkFlagsInterventionRequired = unchecked((uint)16);
+    public const uint kSCNetworkFlagsIsLocalAddress = unchecked((uint)65536);
+    public const uint kSCNetworkFlagsIsDirect = unchecked((uint)131072);
     private static class Cache_SCDynamicStoreGetTypeID { internal static nint Value; }
     public static ulong SCDynamicStoreGetTypeID() =>
         ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_SCDynamicStoreGetTypeID.Value, Native.Library, "SCDynamicStoreGetTypeID"))();

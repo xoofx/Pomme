@@ -158,6 +158,258 @@ public static unsafe partial class CoreMedia
         kCMTaggedBufferGroupError_AllocationFailed = unchecked((int)-15781),
         kCMTaggedBufferGroupError_InternalError = unchecked((int)-15782),
     }
+    public const int kCMPersistentTrackID_Invalid = unchecked((int)0);
+    public const int kCMFormatDescriptionError_InvalidParameter = unchecked((int)-12710);
+    public const int kCMFormatDescriptionError_AllocationFailed = unchecked((int)-12711);
+    public const int kCMFormatDescriptionError_ValueNotAvailable = unchecked((int)-12718);
+    public const uint kCMMediaType_Video = unchecked((uint)1986618469);
+    public const uint kCMMediaType_Audio = unchecked((uint)1936684398);
+    public const uint kCMMediaType_Muxed = unchecked((uint)1836415096);
+    public const uint kCMMediaType_Text = unchecked((uint)1952807028);
+    public const uint kCMMediaType_ClosedCaption = unchecked((uint)1668047728);
+    public const uint kCMMediaType_Subtitle = unchecked((uint)1935832172);
+    public const uint kCMMediaType_TimeCode = unchecked((uint)1953325924);
+    public const uint kCMMediaType_Metadata = unchecked((uint)1835365473);
+    public const uint kCMMediaType_TaggedBufferGroup = unchecked((uint)1952606066);
+    public const uint kCMMediaType_AuxiliaryPicture = unchecked((uint)1635088502);
+    public const uint kCMAudioCodecType_AAC_LCProtected = unchecked((uint)1885430115);
+    public const uint kCMAudioCodecType_AAC_AudibleProtected = unchecked((uint)1633771875);
+    public const uint kCMAudioFormatDescriptionMask_StreamBasicDescription = unchecked((uint)1);
+    public const uint kCMAudioFormatDescriptionMask_MagicCookie = unchecked((uint)2);
+    public const uint kCMAudioFormatDescriptionMask_ChannelLayout = unchecked((uint)4);
+    public const uint kCMAudioFormatDescriptionMask_Extensions = unchecked((uint)8);
+    public const uint kCMAudioFormatDescriptionMask_All = unchecked((uint)15);
+    public const uint kCMPixelFormat_32ARGB = unchecked((uint)32);
+    public const uint kCMPixelFormat_32BGRA = unchecked((uint)1111970369);
+    public const uint kCMPixelFormat_24RGB = unchecked((uint)24);
+    public const uint kCMPixelFormat_16BE555 = unchecked((uint)16);
+    public const uint kCMPixelFormat_16BE565 = unchecked((uint)1110783541);
+    public const uint kCMPixelFormat_16LE555 = unchecked((uint)1278555445);
+    public const uint kCMPixelFormat_16LE565 = unchecked((uint)1278555701);
+    public const uint kCMPixelFormat_16LE5551 = unchecked((uint)892679473);
+    public const uint kCMPixelFormat_422YpCbCr8 = unchecked((uint)846624121);
+    public const uint kCMPixelFormat_422YpCbCr8_yuvs = unchecked((uint)2037741171);
+    public const uint kCMPixelFormat_444YpCbCr8 = unchecked((uint)1983066168);
+    public const uint kCMPixelFormat_4444YpCbCrA8 = unchecked((uint)1983131704);
+    public const uint kCMPixelFormat_422YpCbCr16 = unchecked((uint)1983000886);
+    public const uint kCMPixelFormat_422YpCbCr10 = unchecked((uint)1983000880);
+    public const uint kCMPixelFormat_444YpCbCr10 = unchecked((uint)1983131952);
+    public const uint kCMPixelFormat_8IndexedGray_WhiteIsZero = unchecked((uint)40);
+    public const uint kCMVideoCodecType_422YpCbCr8 = unchecked((uint)846624121);
+    public const uint kCMVideoCodecType_Animation = unchecked((uint)1919706400);
+    public const uint kCMVideoCodecType_Cinepak = unchecked((uint)1668704612);
+    public const uint kCMVideoCodecType_JPEG = unchecked((uint)1785750887);
+    public const uint kCMVideoCodecType_JPEG_OpenDML = unchecked((uint)1684890161);
+    public const uint kCMVideoCodecType_JPEG_XL = unchecked((uint)1786276963);
+    public const uint kCMVideoCodecType_SorensonVideo = unchecked((uint)1398165809);
+    public const uint kCMVideoCodecType_SorensonVideo3 = unchecked((uint)1398165811);
+    public const uint kCMVideoCodecType_H263 = unchecked((uint)1748121139);
+    public const uint kCMVideoCodecType_H264 = unchecked((uint)1635148593);
+    public const uint kCMVideoCodecType_HEVC = unchecked((uint)1752589105);
+    public const uint kCMVideoCodecType_HEVCWithAlpha = unchecked((uint)1836415073);
+    public const uint kCMVideoCodecType_DolbyVisionHEVC = unchecked((uint)1685481521);
+    public const uint kCMVideoCodecType_MPEG4Video = unchecked((uint)1836070006);
+    public const uint kCMVideoCodecType_MPEG2Video = unchecked((uint)1836069494);
+    public const uint kCMVideoCodecType_MPEG1Video = unchecked((uint)1836069238);
+    public const uint kCMVideoCodecType_VP9 = unchecked((uint)1987063865);
+    public const uint kCMVideoCodecType_DVCNTSC = unchecked((uint)1685480224);
+    public const uint kCMVideoCodecType_DVCPAL = unchecked((uint)1685480304);
+    public const uint kCMVideoCodecType_DVCProPAL = unchecked((uint)1685483632);
+    public const uint kCMVideoCodecType_DVCPro50NTSC = unchecked((uint)1685468526);
+    public const uint kCMVideoCodecType_DVCPro50PAL = unchecked((uint)1685468528);
+    public const uint kCMVideoCodecType_DVCPROHD720p60 = unchecked((uint)1685481584);
+    public const uint kCMVideoCodecType_DVCPROHD720p50 = unchecked((uint)1685481585);
+    public const uint kCMVideoCodecType_DVCPROHD1080i60 = unchecked((uint)1685481526);
+    public const uint kCMVideoCodecType_DVCPROHD1080i50 = unchecked((uint)1685481525);
+    public const uint kCMVideoCodecType_DVCPROHD1080p30 = unchecked((uint)1685481523);
+    public const uint kCMVideoCodecType_DVCPROHD1080p25 = unchecked((uint)1685481522);
+    public const uint kCMVideoCodecType_AppleProRes4444XQ = unchecked((uint)1634743416);
+    public const uint kCMVideoCodecType_AppleProRes4444 = unchecked((uint)1634743400);
+    public const uint kCMVideoCodecType_AppleProRes422HQ = unchecked((uint)1634755432);
+    public const uint kCMVideoCodecType_AppleProRes422 = unchecked((uint)1634755438);
+    public const uint kCMVideoCodecType_AppleProRes422LT = unchecked((uint)1634755443);
+    public const uint kCMVideoCodecType_AppleProRes422Proxy = unchecked((uint)1634755439);
+    public const uint kCMVideoCodecType_AppleProResRAW = unchecked((uint)1634759278);
+    public const uint kCMVideoCodecType_AppleProResRAWHQ = unchecked((uint)1634759272);
+    public const uint kCMVideoCodecType_DisparityHEVC = unchecked((uint)1684632424);
+    public const uint kCMVideoCodecType_DepthHEVC = unchecked((uint)1684369512);
+    public const uint kCMVideoCodecType_AV1 = unchecked((uint)1635135537);
+    public const int kCMMPEG2VideoProfile_HDV_720p30 = unchecked((int)1751414321);
+    public const int kCMMPEG2VideoProfile_HDV_1080i60 = unchecked((int)1751414322);
+    public const int kCMMPEG2VideoProfile_HDV_1080i50 = unchecked((int)1751414323);
+    public const int kCMMPEG2VideoProfile_HDV_720p24 = unchecked((int)1751414324);
+    public const int kCMMPEG2VideoProfile_HDV_720p25 = unchecked((int)1751414325);
+    public const int kCMMPEG2VideoProfile_HDV_1080p24 = unchecked((int)1751414326);
+    public const int kCMMPEG2VideoProfile_HDV_1080p25 = unchecked((int)1751414327);
+    public const int kCMMPEG2VideoProfile_HDV_1080p30 = unchecked((int)1751414328);
+    public const int kCMMPEG2VideoProfile_HDV_720p60 = unchecked((int)1751414329);
+    public const int kCMMPEG2VideoProfile_HDV_720p50 = unchecked((int)1751414369);
+    public const int kCMMPEG2VideoProfile_XDCAM_HD_1080i60_VBR35 = unchecked((int)2019849778);
+    public const int kCMMPEG2VideoProfile_XDCAM_HD_1080i50_VBR35 = unchecked((int)2019849779);
+    public const int kCMMPEG2VideoProfile_XDCAM_HD_1080p24_VBR35 = unchecked((int)2019849782);
+    public const int kCMMPEG2VideoProfile_XDCAM_HD_1080p25_VBR35 = unchecked((int)2019849783);
+    public const int kCMMPEG2VideoProfile_XDCAM_HD_1080p30_VBR35 = unchecked((int)2019849784);
+    public const int kCMMPEG2VideoProfile_XDCAM_EX_720p24_VBR35 = unchecked((int)2019849780);
+    public const int kCMMPEG2VideoProfile_XDCAM_EX_720p25_VBR35 = unchecked((int)2019849781);
+    public const int kCMMPEG2VideoProfile_XDCAM_EX_720p30_VBR35 = unchecked((int)2019849777);
+    public const int kCMMPEG2VideoProfile_XDCAM_EX_720p50_VBR35 = unchecked((int)2019849825);
+    public const int kCMMPEG2VideoProfile_XDCAM_EX_720p60_VBR35 = unchecked((int)2019849785);
+    public const int kCMMPEG2VideoProfile_XDCAM_EX_1080i60_VBR35 = unchecked((int)2019849826);
+    public const int kCMMPEG2VideoProfile_XDCAM_EX_1080i50_VBR35 = unchecked((int)2019849827);
+    public const int kCMMPEG2VideoProfile_XDCAM_EX_1080p24_VBR35 = unchecked((int)2019849828);
+    public const int kCMMPEG2VideoProfile_XDCAM_EX_1080p25_VBR35 = unchecked((int)2019849829);
+    public const int kCMMPEG2VideoProfile_XDCAM_EX_1080p30_VBR35 = unchecked((int)2019849830);
+    public const int kCMMPEG2VideoProfile_XDCAM_HD422_720p50_CBR50 = unchecked((int)2019833185);
+    public const int kCMMPEG2VideoProfile_XDCAM_HD422_720p60_CBR50 = unchecked((int)2019833145);
+    public const int kCMMPEG2VideoProfile_XDCAM_HD422_1080i60_CBR50 = unchecked((int)2019833186);
+    public const int kCMMPEG2VideoProfile_XDCAM_HD422_1080i50_CBR50 = unchecked((int)2019833187);
+    public const int kCMMPEG2VideoProfile_XDCAM_HD422_1080p24_CBR50 = unchecked((int)2019833188);
+    public const int kCMMPEG2VideoProfile_XDCAM_HD422_1080p25_CBR50 = unchecked((int)2019833189);
+    public const int kCMMPEG2VideoProfile_XDCAM_HD422_1080p30_CBR50 = unchecked((int)2019833190);
+    public const int kCMMPEG2VideoProfile_XDCAM_HD_540p = unchecked((int)2019846244);
+    public const int kCMMPEG2VideoProfile_XDCAM_HD422_540p = unchecked((int)2019846194);
+    public const int kCMMPEG2VideoProfile_XDCAM_HD422_720p24_CBR50 = unchecked((int)2019833140);
+    public const int kCMMPEG2VideoProfile_XDCAM_HD422_720p25_CBR50 = unchecked((int)2019833141);
+    public const int kCMMPEG2VideoProfile_XDCAM_HD422_720p30_CBR50 = unchecked((int)2019833137);
+    public const int kCMMPEG2VideoProfile_XF = unchecked((int)2019981873);
+    public const uint kCMTaggedBufferGroupFormatType_TaggedBufferGroup = unchecked((uint)1952606066);
+    public const uint kCMMuxedStreamType_MPEG1System = unchecked((uint)1836069235);
+    public const uint kCMMuxedStreamType_MPEG2Transport = unchecked((uint)1836069492);
+    public const uint kCMMuxedStreamType_MPEG2Program = unchecked((uint)1836069488);
+    public const uint kCMMuxedStreamType_DV = unchecked((uint)1685463072);
+    public const uint kCMMuxedStreamType_EmbeddedDeviceScreenRecording = unchecked((uint)1769173536);
+    public const uint kCMClosedCaptionFormatType_CEA608 = unchecked((uint)1664495672);
+    public const uint kCMClosedCaptionFormatType_CEA708 = unchecked((uint)1664561208);
+    public const uint kCMClosedCaptionFormatType_ATSC = unchecked((uint)1635017571);
+    public const uint kCMTextFormatType_QTText = unchecked((uint)1952807028);
+    public const uint kCMTextFormatType_3GText = unchecked((uint)1954034535);
+    public const uint kCMTextDisplayFlag_scrollIn = unchecked((uint)32);
+    public const uint kCMTextDisplayFlag_scrollOut = unchecked((uint)64);
+    public const uint kCMTextDisplayFlag_scrollDirectionMask = unchecked((uint)384);
+    public const uint kCMTextDisplayFlag_scrollDirection_bottomToTop = unchecked((uint)0);
+    public const uint kCMTextDisplayFlag_scrollDirection_rightToLeft = unchecked((uint)128);
+    public const uint kCMTextDisplayFlag_scrollDirection_topToBottom = unchecked((uint)256);
+    public const uint kCMTextDisplayFlag_scrollDirection_leftToRight = unchecked((uint)384);
+    public const uint kCMTextDisplayFlag_continuousKaraoke = unchecked((uint)2048);
+    public const uint kCMTextDisplayFlag_writeTextVertically = unchecked((uint)131072);
+    public const uint kCMTextDisplayFlag_fillTextRegion = unchecked((uint)262144);
+    public const uint kCMTextDisplayFlag_obeySubtitleFormatting = unchecked((uint)536870912);
+    public const uint kCMTextDisplayFlag_forcedSubtitlesPresent = unchecked((uint)1073741824);
+    public const uint kCMTextDisplayFlag_allSubtitlesForced = unchecked((uint)-2147483648);
+    public const sbyte kCMTextJustification_left_top = unchecked((sbyte)0);
+    public const sbyte kCMTextJustification_centered = unchecked((sbyte)1);
+    public const sbyte kCMTextJustification_bottom_right = unchecked((sbyte)-1);
+    public const uint kCMSubtitleFormatType_3GText = unchecked((uint)1954034535);
+    public const uint kCMSubtitleFormatType_WebVTT = unchecked((uint)2004251764);
+    public const uint kCMTimeCodeFormatType_TimeCode32 = unchecked((uint)1953325924);
+    public const uint kCMTimeCodeFormatType_TimeCode64 = unchecked((uint)1952658996);
+    public const uint kCMTimeCodeFormatType_Counter32 = unchecked((uint)1668166450);
+    public const uint kCMTimeCodeFormatType_Counter64 = unchecked((uint)1668167220);
+    public const uint kCMTimeCodeFlag_DropFrame = unchecked((uint)1);
+    public const uint kCMTimeCodeFlag_24HourMax = unchecked((uint)2);
+    public const uint kCMTimeCodeFlag_NegTimesOK = unchecked((uint)4);
+    public const uint kCMMetadataFormatType_ICY = unchecked((uint)1768126752);
+    public const uint kCMMetadataFormatType_ID3 = unchecked((uint)1768174368);
+    public const uint kCMMetadataFormatType_Boxed = unchecked((uint)1835360888);
+    public const uint kCMMetadataFormatType_EMSG = unchecked((uint)1701671783);
+    public const uint kCMAttachmentMode_ShouldNotPropagate = unchecked((uint)0);
+    public const uint kCMAttachmentMode_ShouldPropagate = unchecked((uint)1);
+    public const int kCMBlockBufferNoErr = unchecked((int)0);
+    public const int kCMBlockBufferStructureAllocationFailedErr = unchecked((int)-12700);
+    public const int kCMBlockBufferBlockAllocationFailedErr = unchecked((int)-12701);
+    public const int kCMBlockBufferBadCustomBlockSourceErr = unchecked((int)-12702);
+    public const int kCMBlockBufferBadOffsetParameterErr = unchecked((int)-12703);
+    public const int kCMBlockBufferBadLengthParameterErr = unchecked((int)-12704);
+    public const int kCMBlockBufferBadPointerParameterErr = unchecked((int)-12705);
+    public const int kCMBlockBufferEmptyBBufErr = unchecked((int)-12706);
+    public const int kCMBlockBufferUnallocatedBlockErr = unchecked((int)-12707);
+    public const int kCMBlockBufferInsufficientSpaceErr = unchecked((int)-12708);
+    public const uint kCMBlockBufferAssureMemoryNowFlag = unchecked((uint)1);
+    public const uint kCMBlockBufferAlwaysCopyDataFlag = unchecked((uint)2);
+    public const uint kCMBlockBufferDontOptimizeDepthFlag = unchecked((uint)4);
+    public const uint kCMBlockBufferPermitEmptyReferenceFlag = unchecked((uint)8);
+    public const uint kCMBlockBufferCustomBlockSourceVersion = unchecked((uint)0);
+    public const int kCMSampleBufferError_AllocationFailed = unchecked((int)-12730);
+    public const int kCMSampleBufferError_RequiredParameterMissing = unchecked((int)-12731);
+    public const int kCMSampleBufferError_AlreadyHasDataBuffer = unchecked((int)-12732);
+    public const int kCMSampleBufferError_BufferNotReady = unchecked((int)-12733);
+    public const int kCMSampleBufferError_SampleIndexOutOfRange = unchecked((int)-12734);
+    public const int kCMSampleBufferError_BufferHasNoSampleSizes = unchecked((int)-12735);
+    public const int kCMSampleBufferError_BufferHasNoSampleTimingInfo = unchecked((int)-12736);
+    public const int kCMSampleBufferError_ArrayTooSmall = unchecked((int)-12737);
+    public const int kCMSampleBufferError_InvalidEntryCount = unchecked((int)-12738);
+    public const int kCMSampleBufferError_CannotSubdivide = unchecked((int)-12739);
+    public const int kCMSampleBufferError_SampleTimingInfoInvalid = unchecked((int)-12740);
+    public const int kCMSampleBufferError_InvalidMediaTypeForOperation = unchecked((int)-12741);
+    public const int kCMSampleBufferError_InvalidSampleData = unchecked((int)-12742);
+    public const int kCMSampleBufferError_InvalidMediaFormat = unchecked((int)-12743);
+    public const int kCMSampleBufferError_Invalidated = unchecked((int)-12744);
+    public const int kCMSampleBufferError_DataFailed = unchecked((int)-16750);
+    public const int kCMSampleBufferError_DataCanceled = unchecked((int)-16751);
+    public const uint kCMSampleBufferFlag_AudioBufferList_Assure16ByteAlignment = unchecked((uint)1);
+    public const int kCMClockError_MissingRequiredParameter = unchecked((int)-12745);
+    public const int kCMClockError_InvalidParameter = unchecked((int)-12746);
+    public const int kCMClockError_AllocationFailed = unchecked((int)-12747);
+    public const int kCMClockError_UnsupportedOperation = unchecked((int)-12756);
+    public const int kCMTimebaseError_MissingRequiredParameter = unchecked((int)-12748);
+    public const int kCMTimebaseError_InvalidParameter = unchecked((int)-12749);
+    public const int kCMTimebaseError_AllocationFailed = unchecked((int)-12750);
+    public const int kCMTimebaseError_TimerIntervalTooShort = unchecked((int)-12751);
+    public const int kCMTimebaseError_ReadOnly = unchecked((int)-12757);
+    public const int kCMSyncError_MissingRequiredParameter = unchecked((int)-12752);
+    public const int kCMSyncError_InvalidParameter = unchecked((int)-12753);
+    public const int kCMSyncError_AllocationFailed = unchecked((int)-12754);
+    public const int kCMSyncError_RateMustBeNonZero = unchecked((int)-12755);
+    public const int kCMFormatDescriptionBridgeError_InvalidParameter = unchecked((int)-12712);
+    public const int kCMFormatDescriptionBridgeError_AllocationFailed = unchecked((int)-12713);
+    public const int kCMFormatDescriptionBridgeError_InvalidSerializedSampleDescription = unchecked((int)-12714);
+    public const int kCMFormatDescriptionBridgeError_InvalidFormatDescription = unchecked((int)-12715);
+    public const int kCMFormatDescriptionBridgeError_IncompatibleFormatDescription = unchecked((int)-12716);
+    public const int kCMFormatDescriptionBridgeError_UnsupportedSampleDescriptionFlavor = unchecked((int)-12717);
+    public const int kCMFormatDescriptionBridgeError_InvalidSlice = unchecked((int)-12719);
+    public const int kCMBufferQueueError_AllocationFailed = unchecked((int)-12760);
+    public const int kCMBufferQueueError_RequiredParameterMissing = unchecked((int)-12761);
+    public const int kCMBufferQueueError_InvalidCMBufferCallbacksStruct = unchecked((int)-12762);
+    public const int kCMBufferQueueError_EnqueueAfterEndOfData = unchecked((int)-12763);
+    public const int kCMBufferQueueError_QueueIsFull = unchecked((int)-12764);
+    public const int kCMBufferQueueError_BadTriggerDuration = unchecked((int)-12765);
+    public const int kCMBufferQueueError_CannotModifyQueueFromTriggerCallback = unchecked((int)-12766);
+    public const int kCMBufferQueueError_InvalidTriggerCondition = unchecked((int)-12767);
+    public const int kCMBufferQueueError_InvalidTriggerToken = unchecked((int)-12768);
+    public const int kCMBufferQueueError_InvalidBuffer = unchecked((int)-12769);
+    public const int kCMBufferQueueTrigger_WhenDurationBecomesLessThan = unchecked((int)1);
+    public const int kCMBufferQueueTrigger_WhenDurationBecomesLessThanOrEqualTo = unchecked((int)2);
+    public const int kCMBufferQueueTrigger_WhenDurationBecomesGreaterThan = unchecked((int)3);
+    public const int kCMBufferQueueTrigger_WhenDurationBecomesGreaterThanOrEqualTo = unchecked((int)4);
+    public const int kCMBufferQueueTrigger_WhenMinPresentationTimeStampChanges = unchecked((int)5);
+    public const int kCMBufferQueueTrigger_WhenMaxPresentationTimeStampChanges = unchecked((int)6);
+    public const int kCMBufferQueueTrigger_WhenDataBecomesReady = unchecked((int)7);
+    public const int kCMBufferQueueTrigger_WhenEndOfDataReached = unchecked((int)8);
+    public const int kCMBufferQueueTrigger_WhenReset = unchecked((int)9);
+    public const int kCMBufferQueueTrigger_WhenBufferCountBecomesLessThan = unchecked((int)10);
+    public const int kCMBufferQueueTrigger_WhenBufferCountBecomesGreaterThan = unchecked((int)11);
+    public const int kCMBufferQueueTrigger_WhenDurationBecomesGreaterThanOrEqualToAndBufferCountBecomesGreaterThan = unchecked((int)12);
+    public const int kCMSimpleQueueError_AllocationFailed = unchecked((int)-12770);
+    public const int kCMSimpleQueueError_RequiredParameterMissing = unchecked((int)-12771);
+    public const int kCMSimpleQueueError_ParameterOutOfRange = unchecked((int)-12772);
+    public const int kCMSimpleQueueError_QueueIsFull = unchecked((int)-12773);
+    public const int kCMMemoryPoolError_AllocationFailed = unchecked((int)-15490);
+    public const int kCMMemoryPoolError_InvalidParameter = unchecked((int)-15491);
+    public const int kCMMetadataIdentifierError_AllocationFailed = unchecked((int)-16300);
+    public const int kCMMetadataIdentifierError_RequiredParameterMissing = unchecked((int)-16301);
+    public const int kCMMetadataIdentifierError_BadKey = unchecked((int)-16302);
+    public const int kCMMetadataIdentifierError_BadKeyLength = unchecked((int)-16303);
+    public const int kCMMetadataIdentifierError_BadKeyType = unchecked((int)-16304);
+    public const int kCMMetadataIdentifierError_BadNumberKey = unchecked((int)-16305);
+    public const int kCMMetadataIdentifierError_BadKeySpace = unchecked((int)-16306);
+    public const int kCMMetadataIdentifierError_BadIdentifier = unchecked((int)-16307);
+    public const int kCMMetadataIdentifierError_NoKeyValueAvailable = unchecked((int)-16308);
+    public const int kCMMetadataDataTypeRegistryError_AllocationFailed = unchecked((int)-16310);
+    public const int kCMMetadataDataTypeRegistryError_RequiredParameterMissing = unchecked((int)-16311);
+    public const int kCMMetadataDataTypeRegistryError_BadDataTypeIdentifier = unchecked((int)-16312);
+    public const int kCMMetadataDataTypeRegistryError_DataTypeAlreadyRegistered = unchecked((int)-16313);
+    public const int kCMMetadataDataTypeRegistryError_RequiresConformingBaseType = unchecked((int)-16314);
+    public const int kCMMetadataDataTypeRegistryError_MultipleConformingBaseTypes = unchecked((int)-16315);
     private static class Cache_CMTimeMake { internal static nint Value; }
     public static CoreMedia.CMTime CMTimeMake(long arg_value, int arg_timescale) =>
         ((delegate* unmanaged<long, int, CoreMedia.CMTime>) ObjCRuntime.Export(ref Cache_CMTimeMake.Value, Native.Library, "CMTimeMake"))(arg_value, arg_timescale);
@@ -237,8 +489,8 @@ public static unsafe partial class CoreMedia
     public static void* CMFormatDescriptionGetExtension(void* arg_desc, void* arg_extensionKey) =>
         ((delegate* unmanaged<void*, void*, void*>) ObjCRuntime.Export(ref Cache_CMFormatDescriptionGetExtension.Value, Native.Library, "CMFormatDescriptionGetExtension"))(arg_desc, arg_extensionKey);
     private static class Cache_CMAudioFormatDescriptionCreate { internal static nint Value; }
-    public static int CMAudioFormatDescriptionCreate(void* arg_allocator, CoreAudioTypes.AudioStreamBasicDescription* arg_asbd, nuint arg_layoutSize, void* arg_layout, nuint arg_magicCookieSize, void* arg_magicCookie, void* arg_extensions, void** arg_formatDescriptionOut) =>
-        ((delegate* unmanaged<void*, CoreAudioTypes.AudioStreamBasicDescription*, nuint, void*, nuint, void*, void*, void**, int>) ObjCRuntime.Export(ref Cache_CMAudioFormatDescriptionCreate.Value, Native.Library, "CMAudioFormatDescriptionCreate"))(arg_allocator, arg_asbd, arg_layoutSize, arg_layout, arg_magicCookieSize, arg_magicCookie, arg_extensions, arg_formatDescriptionOut);
+    public static int CMAudioFormatDescriptionCreate(void* arg_allocator, CoreAudioTypes.AudioStreamBasicDescription* arg_asbd, nuint arg_layoutSize, CoreAudioTypes.AudioChannelLayout* arg_layout, nuint arg_magicCookieSize, void* arg_magicCookie, void* arg_extensions, void** arg_formatDescriptionOut) =>
+        ((delegate* unmanaged<void*, CoreAudioTypes.AudioStreamBasicDescription*, nuint, CoreAudioTypes.AudioChannelLayout*, nuint, void*, void*, void**, int>) ObjCRuntime.Export(ref Cache_CMAudioFormatDescriptionCreate.Value, Native.Library, "CMAudioFormatDescriptionCreate"))(arg_allocator, arg_asbd, arg_layoutSize, arg_layout, arg_magicCookieSize, arg_magicCookie, arg_extensions, arg_formatDescriptionOut);
     private static class Cache_CMAudioFormatDescriptionGetStreamBasicDescription { internal static nint Value; }
     public static CoreAudioTypes.AudioStreamBasicDescription* CMAudioFormatDescriptionGetStreamBasicDescription(void* arg_desc) =>
         ((delegate* unmanaged<void*, CoreAudioTypes.AudioStreamBasicDescription*>) ObjCRuntime.Export(ref Cache_CMAudioFormatDescriptionGetStreamBasicDescription.Value, Native.Library, "CMAudioFormatDescriptionGetStreamBasicDescription"))(arg_desc);
@@ -246,8 +498,8 @@ public static unsafe partial class CoreMedia
     public static void* CMAudioFormatDescriptionGetMagicCookie(void* arg_desc, nuint* arg_sizeOut) =>
         ((delegate* unmanaged<void*, nuint*, void*>) ObjCRuntime.Export(ref Cache_CMAudioFormatDescriptionGetMagicCookie.Value, Native.Library, "CMAudioFormatDescriptionGetMagicCookie"))(arg_desc, arg_sizeOut);
     private static class Cache_CMAudioFormatDescriptionGetChannelLayout { internal static nint Value; }
-    public static void* CMAudioFormatDescriptionGetChannelLayout(void* arg_desc, nuint* arg_sizeOut) =>
-        ((delegate* unmanaged<void*, nuint*, void*>) ObjCRuntime.Export(ref Cache_CMAudioFormatDescriptionGetChannelLayout.Value, Native.Library, "CMAudioFormatDescriptionGetChannelLayout"))(arg_desc, arg_sizeOut);
+    public static CoreAudioTypes.AudioChannelLayout* CMAudioFormatDescriptionGetChannelLayout(void* arg_desc, nuint* arg_sizeOut) =>
+        ((delegate* unmanaged<void*, nuint*, CoreAudioTypes.AudioChannelLayout*>) ObjCRuntime.Export(ref Cache_CMAudioFormatDescriptionGetChannelLayout.Value, Native.Library, "CMAudioFormatDescriptionGetChannelLayout"))(arg_desc, arg_sizeOut);
     private static class Cache_CMAudioFormatDescriptionGetFormatList { internal static nint Value; }
     public static CoreAudioTypes.AudioFormatListItem* CMAudioFormatDescriptionGetFormatList(void* arg_desc, nuint* arg_sizeOut) =>
         ((delegate* unmanaged<void*, nuint*, CoreAudioTypes.AudioFormatListItem*>) ObjCRuntime.Export(ref Cache_CMAudioFormatDescriptionGetFormatList.Value, Native.Library, "CMAudioFormatDescriptionGetFormatList"))(arg_desc, arg_sizeOut);
@@ -465,11 +717,11 @@ public static unsafe partial class CoreMedia
     public static void* CMSampleBufferGetImageBuffer(void* arg_sbuf) =>
         ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CMSampleBufferGetImageBuffer.Value, Native.Library, "CMSampleBufferGetImageBuffer"))(arg_sbuf);
     private static class Cache_CMSampleBufferSetDataBufferFromAudioBufferList { internal static nint Value; }
-    public static int CMSampleBufferSetDataBufferFromAudioBufferList(void* arg_sbuf, void* arg_blockBufferStructureAllocator, void* arg_blockBufferBlockAllocator, uint arg_flags, void* arg_bufferList) =>
-        ((delegate* unmanaged<void*, void*, void*, uint, void*, int>) ObjCRuntime.Export(ref Cache_CMSampleBufferSetDataBufferFromAudioBufferList.Value, Native.Library, "CMSampleBufferSetDataBufferFromAudioBufferList"))(arg_sbuf, arg_blockBufferStructureAllocator, arg_blockBufferBlockAllocator, arg_flags, arg_bufferList);
+    public static int CMSampleBufferSetDataBufferFromAudioBufferList(void* arg_sbuf, void* arg_blockBufferStructureAllocator, void* arg_blockBufferBlockAllocator, uint arg_flags, CoreAudioTypes.AudioBufferList* arg_bufferList) =>
+        ((delegate* unmanaged<void*, void*, void*, uint, CoreAudioTypes.AudioBufferList*, int>) ObjCRuntime.Export(ref Cache_CMSampleBufferSetDataBufferFromAudioBufferList.Value, Native.Library, "CMSampleBufferSetDataBufferFromAudioBufferList"))(arg_sbuf, arg_blockBufferStructureAllocator, arg_blockBufferBlockAllocator, arg_flags, arg_bufferList);
     private static class Cache_CMSampleBufferGetAudioBufferListWithRetainedBlockBuffer { internal static nint Value; }
-    public static int CMSampleBufferGetAudioBufferListWithRetainedBlockBuffer(void* arg_sbuf, nuint* arg_bufferListSizeNeededOut, void* arg_bufferListOut, nuint arg_bufferListSize, void* arg_blockBufferStructureAllocator, void* arg_blockBufferBlockAllocator, uint arg_flags, void** arg_blockBufferOut) =>
-        ((delegate* unmanaged<void*, nuint*, void*, nuint, void*, void*, uint, void**, int>) ObjCRuntime.Export(ref Cache_CMSampleBufferGetAudioBufferListWithRetainedBlockBuffer.Value, Native.Library, "CMSampleBufferGetAudioBufferListWithRetainedBlockBuffer"))(arg_sbuf, arg_bufferListSizeNeededOut, arg_bufferListOut, arg_bufferListSize, arg_blockBufferStructureAllocator, arg_blockBufferBlockAllocator, arg_flags, arg_blockBufferOut);
+    public static int CMSampleBufferGetAudioBufferListWithRetainedBlockBuffer(void* arg_sbuf, nuint* arg_bufferListSizeNeededOut, CoreAudioTypes.AudioBufferList* arg_bufferListOut, nuint arg_bufferListSize, void* arg_blockBufferStructureAllocator, void* arg_blockBufferBlockAllocator, uint arg_flags, void** arg_blockBufferOut) =>
+        ((delegate* unmanaged<void*, nuint*, CoreAudioTypes.AudioBufferList*, nuint, void*, void*, uint, void**, int>) ObjCRuntime.Export(ref Cache_CMSampleBufferGetAudioBufferListWithRetainedBlockBuffer.Value, Native.Library, "CMSampleBufferGetAudioBufferListWithRetainedBlockBuffer"))(arg_sbuf, arg_bufferListSizeNeededOut, arg_bufferListOut, arg_bufferListSize, arg_blockBufferStructureAllocator, arg_blockBufferBlockAllocator, arg_flags, arg_blockBufferOut);
     private static class Cache_CMSampleBufferGetAudioStreamPacketDescriptions { internal static nint Value; }
     public static int CMSampleBufferGetAudioStreamPacketDescriptions(void* arg_sbuf, nuint arg_packetDescriptionsSize, CoreAudioTypes.AudioStreamPacketDescription* arg_packetDescriptionsOut, nuint* arg_packetDescriptionsSizeNeededOut) =>
         ((delegate* unmanaged<void*, nuint, CoreAudioTypes.AudioStreamPacketDescription*, nuint*, int>) ObjCRuntime.Export(ref Cache_CMSampleBufferGetAudioStreamPacketDescriptions.Value, Native.Library, "CMSampleBufferGetAudioStreamPacketDescriptions"))(arg_sbuf, arg_packetDescriptionsSize, arg_packetDescriptionsOut, arg_packetDescriptionsSizeNeededOut);
@@ -477,8 +729,8 @@ public static unsafe partial class CoreMedia
     public static int CMSampleBufferGetAudioStreamPacketDescriptionsPtr(void* arg_sbuf, CoreAudioTypes.AudioStreamPacketDescription** arg_packetDescriptionsPointerOut, nuint* arg_packetDescriptionsSizeOut) =>
         ((delegate* unmanaged<void*, CoreAudioTypes.AudioStreamPacketDescription**, nuint*, int>) ObjCRuntime.Export(ref Cache_CMSampleBufferGetAudioStreamPacketDescriptionsPtr.Value, Native.Library, "CMSampleBufferGetAudioStreamPacketDescriptionsPtr"))(arg_sbuf, arg_packetDescriptionsPointerOut, arg_packetDescriptionsSizeOut);
     private static class Cache_CMSampleBufferCopyPCMDataIntoAudioBufferList { internal static nint Value; }
-    public static int CMSampleBufferCopyPCMDataIntoAudioBufferList(void* arg_sbuf, int arg_frameOffset, int arg_numFrames, void* arg_bufferList) =>
-        ((delegate* unmanaged<void*, int, int, void*, int>) ObjCRuntime.Export(ref Cache_CMSampleBufferCopyPCMDataIntoAudioBufferList.Value, Native.Library, "CMSampleBufferCopyPCMDataIntoAudioBufferList"))(arg_sbuf, arg_frameOffset, arg_numFrames, arg_bufferList);
+    public static int CMSampleBufferCopyPCMDataIntoAudioBufferList(void* arg_sbuf, int arg_frameOffset, int arg_numFrames, CoreAudioTypes.AudioBufferList* arg_bufferList) =>
+        ((delegate* unmanaged<void*, int, int, CoreAudioTypes.AudioBufferList*, int>) ObjCRuntime.Export(ref Cache_CMSampleBufferCopyPCMDataIntoAudioBufferList.Value, Native.Library, "CMSampleBufferCopyPCMDataIntoAudioBufferList"))(arg_sbuf, arg_frameOffset, arg_numFrames, arg_bufferList);
     private static class Cache_CMSampleBufferSetDataReady { internal static nint Value; }
     public static int CMSampleBufferSetDataReady(void* arg_sbuf) =>
         ((delegate* unmanaged<void*, int>) ObjCRuntime.Export(ref Cache_CMSampleBufferSetDataReady.Value, Native.Library, "CMSampleBufferSetDataReady"))(arg_sbuf);

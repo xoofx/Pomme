@@ -45,6 +45,13 @@ public static unsafe partial class CoreVideo
         [FieldOffset(0)] public int offset;
         [FieldOffset(4)] public uint rowBytes;
     }
+    [StructLayout(LayoutKind.Explicit, Size = 8, Pack = 4)]
+    public partial struct CVPlanarPixelBufferInfo
+    {
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_componentInfo { private CoreVideo.CVPlanarComponentInfo _element0; }
+        [FieldOffset(0)] public Array_componentInfo componentInfo;
+    }
     [StructLayout(LayoutKind.Explicit, Size = 24, Pack = 4)]
     public partial struct CVPlanarPixelBufferInfo_YCbCrPlanar
     {
@@ -110,6 +117,129 @@ public static unsafe partial class CoreVideo
     {
         kCVPixelBufferPoolFlushExcessBuffers = unchecked((ulong)1),
     }
+    public const int kCVReturnSuccess = unchecked((int)0);
+    public const int kCVReturnFirst = unchecked((int)-6660);
+    public const int kCVReturnError = unchecked((int)-6660);
+    public const int kCVReturnInvalidArgument = unchecked((int)-6661);
+    public const int kCVReturnAllocationFailed = unchecked((int)-6662);
+    public const int kCVReturnUnsupported = unchecked((int)-6663);
+    public const int kCVReturnInvalidDisplay = unchecked((int)-6670);
+    public const int kCVReturnDisplayLinkAlreadyRunning = unchecked((int)-6671);
+    public const int kCVReturnDisplayLinkNotRunning = unchecked((int)-6672);
+    public const int kCVReturnDisplayLinkCallbacksNotSet = unchecked((int)-6673);
+    public const int kCVReturnInvalidPixelFormat = unchecked((int)-6680);
+    public const int kCVReturnInvalidSize = unchecked((int)-6681);
+    public const int kCVReturnInvalidPixelBufferAttributes = unchecked((int)-6682);
+    public const int kCVReturnPixelBufferNotOpenGLCompatible = unchecked((int)-6683);
+    public const int kCVReturnPixelBufferNotMetalCompatible = unchecked((int)-6684);
+    public const int kCVReturnWouldExceedAllocationThreshold = unchecked((int)-6689);
+    public const int kCVReturnPoolAllocationFailed = unchecked((int)-6690);
+    public const int kCVReturnInvalidPoolAttributes = unchecked((int)-6691);
+    public const int kCVReturnRetry = unchecked((int)-6692);
+    public const int kCVReturnLast = unchecked((int)-6699);
+    public const uint kCVPixelFormatType_1Monochrome = unchecked((uint)1);
+    public const uint kCVPixelFormatType_2Indexed = unchecked((uint)2);
+    public const uint kCVPixelFormatType_4Indexed = unchecked((uint)4);
+    public const uint kCVPixelFormatType_8Indexed = unchecked((uint)8);
+    public const uint kCVPixelFormatType_1IndexedGray_WhiteIsZero = unchecked((uint)33);
+    public const uint kCVPixelFormatType_2IndexedGray_WhiteIsZero = unchecked((uint)34);
+    public const uint kCVPixelFormatType_4IndexedGray_WhiteIsZero = unchecked((uint)36);
+    public const uint kCVPixelFormatType_8IndexedGray_WhiteIsZero = unchecked((uint)40);
+    public const uint kCVPixelFormatType_16BE555 = unchecked((uint)16);
+    public const uint kCVPixelFormatType_16LE555 = unchecked((uint)1278555445);
+    public const uint kCVPixelFormatType_16LE5551 = unchecked((uint)892679473);
+    public const uint kCVPixelFormatType_16BE565 = unchecked((uint)1110783541);
+    public const uint kCVPixelFormatType_16LE565 = unchecked((uint)1278555701);
+    public const uint kCVPixelFormatType_24RGB = unchecked((uint)24);
+    public const uint kCVPixelFormatType_24BGR = unchecked((uint)842285639);
+    public const uint kCVPixelFormatType_32ARGB = unchecked((uint)32);
+    public const uint kCVPixelFormatType_32BGRA = unchecked((uint)1111970369);
+    public const uint kCVPixelFormatType_32ABGR = unchecked((uint)1094862674);
+    public const uint kCVPixelFormatType_32RGBA = unchecked((uint)1380401729);
+    public const uint kCVPixelFormatType_64ARGB = unchecked((uint)1647719521);
+    public const uint kCVPixelFormatType_64RGBALE = unchecked((uint)1815491698);
+    public const uint kCVPixelFormatType_48RGB = unchecked((uint)1647589490);
+    public const uint kCVPixelFormatType_32AlphaGray = unchecked((uint)1647522401);
+    public const uint kCVPixelFormatType_16Gray = unchecked((uint)1647392359);
+    public const uint kCVPixelFormatType_30RGB = unchecked((uint)1378955371);
+    public const uint kCVPixelFormatType_30RGB_r210 = unchecked((uint)1915892016);
+    public const uint kCVPixelFormatType_422YpCbCr8 = unchecked((uint)846624121);
+    public const uint kCVPixelFormatType_4444YpCbCrA8 = unchecked((uint)1983131704);
+    public const uint kCVPixelFormatType_4444YpCbCrA8R = unchecked((uint)1916022840);
+    public const uint kCVPixelFormatType_4444AYpCbCr8 = unchecked((uint)2033463352);
+    public const uint kCVPixelFormatType_4444AYpCbCr16 = unchecked((uint)2033463606);
+    public const uint kCVPixelFormatType_4444AYpCbCrFloat = unchecked((uint)1916036716);
+    public const uint kCVPixelFormatType_444YpCbCr8 = unchecked((uint)1983066168);
+    public const uint kCVPixelFormatType_422YpCbCr16 = unchecked((uint)1983000886);
+    public const uint kCVPixelFormatType_422YpCbCr10 = unchecked((uint)1983000880);
+    public const uint kCVPixelFormatType_444YpCbCr10 = unchecked((uint)1983131952);
+    public const uint kCVPixelFormatType_420YpCbCr8Planar = unchecked((uint)2033463856);
+    public const uint kCVPixelFormatType_420YpCbCr8PlanarFullRange = unchecked((uint)1714696752);
+    public const uint kCVPixelFormatType_422YpCbCr_4A_8BiPlanar = unchecked((uint)1630697081);
+    public const uint kCVPixelFormatType_420YpCbCr8BiPlanarVideoRange = unchecked((uint)875704438);
+    public const uint kCVPixelFormatType_420YpCbCr8BiPlanarFullRange = unchecked((uint)875704422);
+    public const uint kCVPixelFormatType_422YpCbCr8BiPlanarVideoRange = unchecked((uint)875704950);
+    public const uint kCVPixelFormatType_422YpCbCr8BiPlanarFullRange = unchecked((uint)875704934);
+    public const uint kCVPixelFormatType_444YpCbCr8BiPlanarVideoRange = unchecked((uint)875836534);
+    public const uint kCVPixelFormatType_444YpCbCr8BiPlanarFullRange = unchecked((uint)875836518);
+    public const uint kCVPixelFormatType_422YpCbCr8_yuvs = unchecked((uint)2037741171);
+    public const uint kCVPixelFormatType_422YpCbCr8FullRange = unchecked((uint)2037741158);
+    public const uint kCVPixelFormatType_OneComponent8 = unchecked((uint)1278226488);
+    public const uint kCVPixelFormatType_TwoComponent8 = unchecked((uint)843264056);
+    public const uint kCVPixelFormatType_30RGBLEPackedWideGamut = unchecked((uint)1999843442);
+    public const uint kCVPixelFormatType_ARGB2101010LEPacked = unchecked((uint)1815162994);
+    public const uint kCVPixelFormatType_40ARGBLEWideGamut = unchecked((uint)1999908961);
+    public const uint kCVPixelFormatType_40ARGBLEWideGamutPremultiplied = unchecked((uint)1999908973);
+    public const uint kCVPixelFormatType_OneComponent10 = unchecked((uint)1278226736);
+    public const uint kCVPixelFormatType_OneComponent12 = unchecked((uint)1278226738);
+    public const uint kCVPixelFormatType_OneComponent16 = unchecked((uint)1278226742);
+    public const uint kCVPixelFormatType_TwoComponent16 = unchecked((uint)843264310);
+    public const uint kCVPixelFormatType_OneComponent16Half = unchecked((uint)1278226536);
+    public const uint kCVPixelFormatType_OneComponent32Float = unchecked((uint)1278226534);
+    public const uint kCVPixelFormatType_TwoComponent16Half = unchecked((uint)843264104);
+    public const uint kCVPixelFormatType_TwoComponent32Float = unchecked((uint)843264102);
+    public const uint kCVPixelFormatType_64RGBAHalf = unchecked((uint)1380411457);
+    public const uint kCVPixelFormatType_128RGBAFloat = unchecked((uint)1380410945);
+    public const uint kCVPixelFormatType_14Bayer_GRBG = unchecked((uint)1735549492);
+    public const uint kCVPixelFormatType_14Bayer_RGGB = unchecked((uint)1919379252);
+    public const uint kCVPixelFormatType_14Bayer_BGGR = unchecked((uint)1650943796);
+    public const uint kCVPixelFormatType_14Bayer_GBRG = unchecked((uint)1734505012);
+    public const uint kCVPixelFormatType_DisparityFloat16 = unchecked((uint)1751411059);
+    public const uint kCVPixelFormatType_DisparityFloat32 = unchecked((uint)1717856627);
+    public const uint kCVPixelFormatType_DepthFloat16 = unchecked((uint)1751410032);
+    public const uint kCVPixelFormatType_DepthFloat32 = unchecked((uint)1717855600);
+    public const uint kCVPixelFormatType_420YpCbCr10BiPlanarVideoRange = unchecked((uint)2016686640);
+    public const uint kCVPixelFormatType_422YpCbCr10BiPlanarVideoRange = unchecked((uint)2016686642);
+    public const uint kCVPixelFormatType_444YpCbCr10BiPlanarVideoRange = unchecked((uint)2016687156);
+    public const uint kCVPixelFormatType_420YpCbCr10BiPlanarFullRange = unchecked((uint)2019963440);
+    public const uint kCVPixelFormatType_422YpCbCr10BiPlanarFullRange = unchecked((uint)2019963442);
+    public const uint kCVPixelFormatType_444YpCbCr10BiPlanarFullRange = unchecked((uint)2019963956);
+    public const uint kCVPixelFormatType_420YpCbCr8VideoRange_8A_TriPlanar = unchecked((uint)1982882104);
+    public const uint kCVPixelFormatType_16VersatileBayer = unchecked((uint)1651519798);
+    public const uint kCVPixelFormatType_96VersatileBayerPacked12 = unchecked((uint)1651798066);
+    public const uint kCVPixelFormatType_64RGBA_DownscaledProResRAW = unchecked((uint)1651521076);
+    public const uint kCVPixelFormatType_422YpCbCr16BiPlanarVideoRange = unchecked((uint)1937125938);
+    public const uint kCVPixelFormatType_444YpCbCr16BiPlanarVideoRange = unchecked((uint)1937126452);
+    public const uint kCVPixelFormatType_444YpCbCr16VideoRange_16A_TriPlanar = unchecked((uint)1932812659);
+    public const uint kCVPixelFormatType_30RGBLE_8A_BiPlanar = unchecked((uint)1647534392);
+    public const uint kCVPixelFormatType_Lossless_32BGRA = unchecked((uint)641877825);
+    public const uint kCVPixelFormatType_Lossless_64RGBAHalf = unchecked((uint)642934849);
+    public const uint kCVPixelFormatType_Lossless_420YpCbCr8BiPlanarVideoRange = unchecked((uint)641234480);
+    public const uint kCVPixelFormatType_Lossless_420YpCbCr8BiPlanarFullRange = unchecked((uint)641230384);
+    public const uint kCVPixelFormatType_Lossless_420YpCbCr10PackedBiPlanarVideoRange = unchecked((uint)645428784);
+    public const uint kCVPixelFormatType_Lossless_422YpCbCr10PackedBiPlanarVideoRange = unchecked((uint)645428786);
+    public const uint kCVPixelFormatType_Lossless_420YpCbCr10PackedBiPlanarFullRange = unchecked((uint)645424688);
+    public const uint kCVPixelFormatType_Lossless_30RGBLE_8A_BiPlanar = unchecked((uint)643969848);
+    public const uint kCVPixelFormatType_Lossless_30RGBLEPackedWideGamut = unchecked((uint)645346162);
+    public const uint kCVPixelFormatType_Lossy_32BGRA = unchecked((uint)759318337);
+    public const uint kCVPixelFormatType_Lossy_420YpCbCr8BiPlanarVideoRange = unchecked((uint)758674992);
+    public const uint kCVPixelFormatType_Lossy_420YpCbCr8BiPlanarFullRange = unchecked((uint)758670896);
+    public const uint kCVPixelFormatType_Lossy_420YpCbCr10PackedBiPlanarVideoRange = unchecked((uint)762869296);
+    public const uint kCVPixelFormatType_Lossy_422YpCbCr10PackedBiPlanarVideoRange = unchecked((uint)762869298);
+    public const uint kCVVersatileBayer_BayerPattern_RGGB = unchecked((uint)0);
+    public const uint kCVVersatileBayer_BayerPattern_GRBG = unchecked((uint)1);
+    public const uint kCVVersatileBayer_BayerPattern_GBRG = unchecked((uint)2);
+    public const uint kCVVersatileBayer_BayerPattern_BGGR = unchecked((uint)3);
     private static class Cache_CVBufferRetain { internal static nint Value; }
     public static void* CVBufferRetain(void* arg_buffer) =>
         ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_CVBufferRetain.Value, Native.Library, "CVBufferRetain"))(arg_buffer);

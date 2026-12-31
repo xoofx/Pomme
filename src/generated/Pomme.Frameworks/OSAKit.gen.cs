@@ -29,14 +29,14 @@ public static unsafe partial class OSAKit
         public static void SetDefaultLanguage(OSAKit.OSALanguage arg_defaultLanguage) =>
             ((delegate* unmanaged<nint, nint, OSAKit.OSALanguage, void>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SetDefaultLanguage.Value, Native.Library, "setDefaultLanguage:"u8), arg_defaultLanguage);
         private static class Cache_InitWithComponent { internal static nint Value; }
-        public OSALanguage InitWithComponent(void* arg_component) =>
-            ((delegate* unmanaged<nint, nint, void*, OSALanguage>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithComponent.Value, Native.Library, "initWithComponent:"u8), arg_component);
+        public OSALanguage InitWithComponent(CoreServices.ComponentRecord* arg_component) =>
+            ((delegate* unmanaged<nint, nint, CoreServices.ComponentRecord*, OSALanguage>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithComponent.Value, Native.Library, "initWithComponent:"u8), arg_component);
         private static class Cache_SharedLanguageInstance { internal static nint Value; }
         public OSAKit.OSALanguageInstance SharedLanguageInstance() =>
             ((delegate* unmanaged<nint, nint, OSAKit.OSALanguageInstance>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SharedLanguageInstance.Value, Native.Library, "sharedLanguageInstance"u8));
         private static class Cache_ComponentInstance { internal static nint Value; }
-        public void* ComponentInstance() =>
-            ((delegate* unmanaged<nint, nint, void*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ComponentInstance.Value, Native.Library, "componentInstance"u8));
+        public CoreServices.ComponentInstanceRecord* ComponentInstance() =>
+            ((delegate* unmanaged<nint, nint, CoreServices.ComponentInstanceRecord*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ComponentInstance.Value, Native.Library, "componentInstance"u8));
         private static class Cache_Name { internal static nint Value; }
         public Foundation.NSString Name() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSString>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Name.Value, Native.Library, "name"u8));
@@ -82,8 +82,8 @@ public static unsafe partial class OSAKit
         public OSAKit.OSALanguage Language() =>
             ((delegate* unmanaged<nint, nint, OSAKit.OSALanguage>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Language.Value, Native.Library, "language"u8));
         private static class Cache_ComponentInstance { internal static nint Value; }
-        public void* ComponentInstance() =>
-            ((delegate* unmanaged<nint, nint, void*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ComponentInstance.Value, Native.Library, "componentInstance"u8));
+        public CoreServices.ComponentInstanceRecord* ComponentInstance() =>
+            ((delegate* unmanaged<nint, nint, CoreServices.ComponentInstanceRecord*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ComponentInstance.Value, Native.Library, "componentInstance"u8));
         private static class Cache_DefaultTarget { internal static nint Value; }
         public Foundation.NSAppleEventDescriptor DefaultTarget() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSAppleEventDescriptor>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DefaultTarget.Value, Native.Library, "defaultTarget"u8));

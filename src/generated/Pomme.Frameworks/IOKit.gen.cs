@@ -24,6 +24,65 @@ public static unsafe partial class IOKit
         [FieldOffset(0)] public int value;
         [FieldOffset(8)] public sbyte* name;
     }
+    [StructLayout(LayoutKind.Explicit, Size = 12, Pack = 4)]
+    public partial struct IOServiceInterestContent64
+    {
+        [FieldOffset(0)] public uint messageType;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_messageArgument { private ulong _element0; }
+        [FieldOffset(4)] public Array_messageArgument messageArgument;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 172, Pack = 4)]
+    public partial struct IOPixelInformation
+    {
+        [FieldOffset(0)] public uint bytesPerRow;
+        [FieldOffset(4)] public uint bytesPerPlane;
+        [FieldOffset(8)] public uint bitsPerPixel;
+        [FieldOffset(12)] public uint pixelType;
+        [FieldOffset(16)] public uint componentCount;
+        [FieldOffset(20)] public uint bitsPerComponent;
+        [System.Runtime.CompilerServices.InlineArray(16)]
+        public struct Array_componentMasks { private uint _element0; }
+        [FieldOffset(24)] public Array_componentMasks componentMasks;
+        [System.Runtime.CompilerServices.InlineArray(64)]
+        public struct Array_pixelFormat { private sbyte _element0; }
+        [FieldOffset(88)] public Array_pixelFormat pixelFormat;
+        [FieldOffset(152)] public uint flags;
+        [FieldOffset(156)] public uint activeWidth;
+        [FieldOffset(160)] public uint activeHeight;
+        [System.Runtime.CompilerServices.InlineArray(2)]
+        public struct Array_reserved { private uint _element0; }
+        [FieldOffset(164)] public Array_reserved reserved;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 36, Pack = 4)]
+    public partial struct IODisplayModeInformation
+    {
+        [FieldOffset(0)] public uint nominalWidth;
+        [FieldOffset(4)] public uint nominalHeight;
+        [FieldOffset(8)] public uint refreshRate;
+        [FieldOffset(12)] public int maxDepthIndex;
+        [FieldOffset(16)] public uint flags;
+        [FieldOffset(20)] public ushort imageWidth;
+        [FieldOffset(22)] public ushort imageHeight;
+        [System.Runtime.CompilerServices.InlineArray(3)]
+        public struct Array_reserved { private uint _element0; }
+        [FieldOffset(24)] public Array_reserved reserved;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 64, Pack = 8)]
+    public partial struct IOFramebufferInformation
+    {
+        [FieldOffset(0)] public ulong baseAddress;
+        [FieldOffset(8)] public uint activeWidth;
+        [FieldOffset(12)] public uint activeHeight;
+        [FieldOffset(16)] public ulong bytesPerRow;
+        [FieldOffset(24)] public ulong bytesPerPlane;
+        [FieldOffset(32)] public uint bitsPerPixel;
+        [FieldOffset(36)] public uint pixelType;
+        [FieldOffset(40)] public uint flags;
+        [System.Runtime.CompilerServices.InlineArray(4)]
+        public struct Array_reserved { private uint _element0; }
+        [FieldOffset(44)] public Array_reserved reserved;
+    }
     [StructLayout(LayoutKind.Explicit, Size = 8, Pack = 2)]
     public partial struct IOColorEntry
     {
@@ -31,6 +90,25 @@ public static unsafe partial class IOKit
         [FieldOffset(2)] public ushort red;
         [FieldOffset(4)] public ushort green;
         [FieldOffset(6)] public ushort blue;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 64, Pack = 8)]
+    public partial struct IOFBHDRMetaDataV1
+    {
+        [FieldOffset(0)] public ushort displayPrimary_X0;
+        [FieldOffset(2)] public ushort displayPrimary_Y0;
+        [FieldOffset(4)] public ushort displayPrimary_X1;
+        [FieldOffset(6)] public ushort displayPrimary_Y1;
+        [FieldOffset(8)] public ushort displayPrimary_X2;
+        [FieldOffset(10)] public ushort displayPrimary_Y2;
+        [FieldOffset(12)] public ushort displayPrimary_X;
+        [FieldOffset(14)] public ushort displayPrimary_Y;
+        [FieldOffset(16)] public ushort desiredLuminance_Max;
+        [FieldOffset(18)] public ushort desiredLuminance_Min;
+        [FieldOffset(20)] public ushort desiredLightLevel_Avg;
+        [FieldOffset(22)] public ushort desiredLightLevel_Max;
+        [System.Runtime.CompilerServices.InlineArray(5)]
+        public struct Array___reservedA { private ulong _element0; }
+        [FieldOffset(24)] public Array___reservedA __reservedA;
     }
     [StructLayout(LayoutKind.Explicit, Size = 44, Pack = 4)]
     public partial struct IODetailedTimingInformationV1
@@ -46,6 +124,240 @@ public static unsafe partial class IOKit
         [FieldOffset(32)] public uint verticalBorder;
         [FieldOffset(36)] public uint verticalSyncOffset;
         [FieldOffset(40)] public uint verticalSyncWidth;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 160, Pack = 8)]
+    public partial struct IODetailedTimingInformationV2
+    {
+        [System.Runtime.CompilerServices.InlineArray(3)]
+        public struct Array___reservedA { private uint _element0; }
+        [FieldOffset(0)] public Array___reservedA __reservedA;
+        [FieldOffset(12)] public uint horizontalScaledInset;
+        [FieldOffset(16)] public uint verticalScaledInset;
+        [FieldOffset(20)] public uint scalerFlags;
+        [FieldOffset(24)] public uint horizontalScaled;
+        [FieldOffset(28)] public uint verticalScaled;
+        [FieldOffset(32)] public uint signalConfig;
+        [FieldOffset(36)] public uint signalLevels;
+        [FieldOffset(40)] public ulong pixelClock;
+        [FieldOffset(48)] public ulong minPixelClock;
+        [FieldOffset(56)] public ulong maxPixelClock;
+        [FieldOffset(64)] public uint horizontalActive;
+        [FieldOffset(68)] public uint horizontalBlanking;
+        [FieldOffset(72)] public uint horizontalSyncOffset;
+        [FieldOffset(76)] public uint horizontalSyncPulseWidth;
+        [FieldOffset(80)] public uint verticalActive;
+        [FieldOffset(84)] public uint verticalBlanking;
+        [FieldOffset(88)] public uint verticalSyncOffset;
+        [FieldOffset(92)] public uint verticalSyncPulseWidth;
+        [FieldOffset(96)] public uint horizontalBorderLeft;
+        [FieldOffset(100)] public uint horizontalBorderRight;
+        [FieldOffset(104)] public uint verticalBorderTop;
+        [FieldOffset(108)] public uint verticalBorderBottom;
+        [FieldOffset(112)] public uint horizontalSyncConfig;
+        [FieldOffset(116)] public uint horizontalSyncLevel;
+        [FieldOffset(120)] public uint verticalSyncConfig;
+        [FieldOffset(124)] public uint verticalSyncLevel;
+        [FieldOffset(128)] public uint numLinks;
+        [FieldOffset(132)] public uint verticalBlankingExtension;
+        [FieldOffset(136)] public ushort pixelEncoding;
+        [FieldOffset(138)] public ushort bitsPerColorComponent;
+        [FieldOffset(140)] public ushort colorimetry;
+        [FieldOffset(142)] public ushort dynamicRange;
+        [FieldOffset(144)] public ushort dscCompressedBitsPerPixel;
+        [FieldOffset(146)] public ushort dscSliceHeight;
+        [FieldOffset(148)] public ushort dscSliceWidth;
+        [FieldOffset(150)] public ushort verticalBlankingMaxStretchPerFrame;
+        [FieldOffset(152)] public ushort verticalBlankingMaxShrinkPerFrame;
+        [System.Runtime.CompilerServices.InlineArray(3)]
+        public struct Array___reservedB { private ushort _element0; }
+        [FieldOffset(154)] public Array___reservedB __reservedB;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 240, Pack = 8)]
+    public partial struct IODisplayTimingRangeV1
+    {
+        [System.Runtime.CompilerServices.InlineArray(2)]
+        public struct Array___reservedA { private uint _element0; }
+        [FieldOffset(0)] public Array___reservedA __reservedA;
+        [FieldOffset(8)] public uint version;
+        [System.Runtime.CompilerServices.InlineArray(5)]
+        public struct Array___reservedB { private uint _element0; }
+        [FieldOffset(12)] public Array___reservedB __reservedB;
+        [FieldOffset(32)] public ulong minPixelClock;
+        [FieldOffset(40)] public ulong maxPixelClock;
+        [FieldOffset(48)] public uint maxPixelError;
+        [FieldOffset(52)] public uint supportedSyncFlags;
+        [FieldOffset(56)] public uint supportedSignalLevels;
+        [FieldOffset(60)] public uint supportedSignalConfigs;
+        [FieldOffset(64)] public uint minFrameRate;
+        [FieldOffset(68)] public uint maxFrameRate;
+        [FieldOffset(72)] public uint minLineRate;
+        [FieldOffset(76)] public uint maxLineRate;
+        [FieldOffset(80)] public uint maxHorizontalTotal;
+        [FieldOffset(84)] public uint maxVerticalTotal;
+        [System.Runtime.CompilerServices.InlineArray(2)]
+        public struct Array___reservedD { private uint _element0; }
+        [FieldOffset(88)] public Array___reservedD __reservedD;
+        [FieldOffset(96)] public byte charSizeHorizontalActive;
+        [FieldOffset(97)] public byte charSizeHorizontalBlanking;
+        [FieldOffset(98)] public byte charSizeHorizontalSyncOffset;
+        [FieldOffset(99)] public byte charSizeHorizontalSyncPulse;
+        [FieldOffset(100)] public byte charSizeVerticalActive;
+        [FieldOffset(101)] public byte charSizeVerticalBlanking;
+        [FieldOffset(102)] public byte charSizeVerticalSyncOffset;
+        [FieldOffset(103)] public byte charSizeVerticalSyncPulse;
+        [FieldOffset(104)] public byte charSizeHorizontalBorderLeft;
+        [FieldOffset(105)] public byte charSizeHorizontalBorderRight;
+        [FieldOffset(106)] public byte charSizeVerticalBorderTop;
+        [FieldOffset(107)] public byte charSizeVerticalBorderBottom;
+        [FieldOffset(108)] public byte charSizeHorizontalTotal;
+        [FieldOffset(109)] public byte charSizeVerticalTotal;
+        [FieldOffset(110)] public ushort __reservedE;
+        [FieldOffset(112)] public uint minHorizontalActiveClocks;
+        [FieldOffset(116)] public uint maxHorizontalActiveClocks;
+        [FieldOffset(120)] public uint minHorizontalBlankingClocks;
+        [FieldOffset(124)] public uint maxHorizontalBlankingClocks;
+        [FieldOffset(128)] public uint minHorizontalSyncOffsetClocks;
+        [FieldOffset(132)] public uint maxHorizontalSyncOffsetClocks;
+        [FieldOffset(136)] public uint minHorizontalPulseWidthClocks;
+        [FieldOffset(140)] public uint maxHorizontalPulseWidthClocks;
+        [FieldOffset(144)] public uint minVerticalActiveClocks;
+        [FieldOffset(148)] public uint maxVerticalActiveClocks;
+        [FieldOffset(152)] public uint minVerticalBlankingClocks;
+        [FieldOffset(156)] public uint maxVerticalBlankingClocks;
+        [FieldOffset(160)] public uint minVerticalSyncOffsetClocks;
+        [FieldOffset(164)] public uint maxVerticalSyncOffsetClocks;
+        [FieldOffset(168)] public uint minVerticalPulseWidthClocks;
+        [FieldOffset(172)] public uint maxVerticalPulseWidthClocks;
+        [FieldOffset(176)] public uint minHorizontalBorderLeft;
+        [FieldOffset(180)] public uint maxHorizontalBorderLeft;
+        [FieldOffset(184)] public uint minHorizontalBorderRight;
+        [FieldOffset(188)] public uint maxHorizontalBorderRight;
+        [FieldOffset(192)] public uint minVerticalBorderTop;
+        [FieldOffset(196)] public uint maxVerticalBorderTop;
+        [FieldOffset(200)] public uint minVerticalBorderBottom;
+        [FieldOffset(204)] public uint maxVerticalBorderBottom;
+        [FieldOffset(208)] public uint maxNumLinks;
+        [FieldOffset(212)] public uint minLink0PixelClock;
+        [FieldOffset(216)] public uint maxLink0PixelClock;
+        [FieldOffset(220)] public uint minLink1PixelClock;
+        [FieldOffset(224)] public uint maxLink1PixelClock;
+        [FieldOffset(228)] public ushort supportedPixelEncoding;
+        [FieldOffset(230)] public ushort supportedBitsPerColorComponent;
+        [FieldOffset(232)] public ushort supportedColorimetryModes;
+        [FieldOffset(234)] public ushort supportedDynamicRangeModes;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array___reservedF { private uint _element0; }
+        [FieldOffset(236)] public Array___reservedF __reservedF;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 312, Pack = 8)]
+    public partial struct IODisplayTimingRangeV2
+    {
+        [System.Runtime.CompilerServices.InlineArray(2)]
+        public struct Array___reservedA { private uint _element0; }
+        [FieldOffset(0)] public Array___reservedA __reservedA;
+        [FieldOffset(8)] public uint version;
+        [System.Runtime.CompilerServices.InlineArray(5)]
+        public struct Array___reservedB { private uint _element0; }
+        [FieldOffset(12)] public Array___reservedB __reservedB;
+        [FieldOffset(32)] public ulong minPixelClock;
+        [FieldOffset(40)] public ulong maxPixelClock;
+        [FieldOffset(48)] public uint maxPixelError;
+        [FieldOffset(52)] public uint supportedSyncFlags;
+        [FieldOffset(56)] public uint supportedSignalLevels;
+        [FieldOffset(60)] public uint supportedSignalConfigs;
+        [FieldOffset(64)] public uint minFrameRate;
+        [FieldOffset(68)] public uint maxFrameRate;
+        [FieldOffset(72)] public uint minLineRate;
+        [FieldOffset(76)] public uint maxLineRate;
+        [FieldOffset(80)] public uint maxHorizontalTotal;
+        [FieldOffset(84)] public uint maxVerticalTotal;
+        [System.Runtime.CompilerServices.InlineArray(2)]
+        public struct Array___reservedD { private uint _element0; }
+        [FieldOffset(88)] public Array___reservedD __reservedD;
+        [FieldOffset(96)] public byte charSizeHorizontalActive;
+        [FieldOffset(97)] public byte charSizeHorizontalBlanking;
+        [FieldOffset(98)] public byte charSizeHorizontalSyncOffset;
+        [FieldOffset(99)] public byte charSizeHorizontalSyncPulse;
+        [FieldOffset(100)] public byte charSizeVerticalActive;
+        [FieldOffset(101)] public byte charSizeVerticalBlanking;
+        [FieldOffset(102)] public byte charSizeVerticalSyncOffset;
+        [FieldOffset(103)] public byte charSizeVerticalSyncPulse;
+        [FieldOffset(104)] public byte charSizeHorizontalBorderLeft;
+        [FieldOffset(105)] public byte charSizeHorizontalBorderRight;
+        [FieldOffset(106)] public byte charSizeVerticalBorderTop;
+        [FieldOffset(107)] public byte charSizeVerticalBorderBottom;
+        [FieldOffset(108)] public byte charSizeHorizontalTotal;
+        [FieldOffset(109)] public byte charSizeVerticalTotal;
+        [FieldOffset(110)] public ushort __reservedE;
+        [FieldOffset(112)] public uint minHorizontalActiveClocks;
+        [FieldOffset(116)] public uint maxHorizontalActiveClocks;
+        [FieldOffset(120)] public uint minHorizontalBlankingClocks;
+        [FieldOffset(124)] public uint maxHorizontalBlankingClocks;
+        [FieldOffset(128)] public uint minHorizontalSyncOffsetClocks;
+        [FieldOffset(132)] public uint maxHorizontalSyncOffsetClocks;
+        [FieldOffset(136)] public uint minHorizontalPulseWidthClocks;
+        [FieldOffset(140)] public uint maxHorizontalPulseWidthClocks;
+        [FieldOffset(144)] public uint minVerticalActiveClocks;
+        [FieldOffset(148)] public uint maxVerticalActiveClocks;
+        [FieldOffset(152)] public uint minVerticalBlankingClocks;
+        [FieldOffset(156)] public uint maxVerticalBlankingClocks;
+        [FieldOffset(160)] public uint minVerticalSyncOffsetClocks;
+        [FieldOffset(164)] public uint maxVerticalSyncOffsetClocks;
+        [FieldOffset(168)] public uint minVerticalPulseWidthClocks;
+        [FieldOffset(172)] public uint maxVerticalPulseWidthClocks;
+        [FieldOffset(176)] public uint minHorizontalBorderLeft;
+        [FieldOffset(180)] public uint maxHorizontalBorderLeft;
+        [FieldOffset(184)] public uint minHorizontalBorderRight;
+        [FieldOffset(188)] public uint maxHorizontalBorderRight;
+        [FieldOffset(192)] public uint minVerticalBorderTop;
+        [FieldOffset(196)] public uint maxVerticalBorderTop;
+        [FieldOffset(200)] public uint minVerticalBorderBottom;
+        [FieldOffset(204)] public uint maxVerticalBorderBottom;
+        [FieldOffset(208)] public uint maxNumLinks;
+        [FieldOffset(212)] public uint minLink0PixelClock;
+        [FieldOffset(216)] public uint maxLink0PixelClock;
+        [FieldOffset(220)] public uint minLink1PixelClock;
+        [FieldOffset(224)] public uint maxLink1PixelClock;
+        [FieldOffset(228)] public ushort supportedPixelEncoding;
+        [FieldOffset(230)] public ushort supportedBitsPerColorComponent;
+        [FieldOffset(232)] public ushort supportedColorimetryModes;
+        [FieldOffset(234)] public ushort supportedDynamicRangeModes;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array___reservedF { private uint _element0; }
+        [FieldOffset(236)] public Array___reservedF __reservedF;
+        [FieldOffset(240)] public ulong maxBandwidth;
+        [FieldOffset(248)] public uint dscMinSliceHeight;
+        [FieldOffset(252)] public uint dscMaxSliceHeight;
+        [FieldOffset(256)] public uint dscMinSliceWidth;
+        [FieldOffset(260)] public uint dscMaxSliceWidth;
+        [FieldOffset(264)] public uint dscMinSlicePerLine;
+        [FieldOffset(268)] public uint dscMaxSlicePerLine;
+        [FieldOffset(272)] public ushort dscMinBPC;
+        [FieldOffset(274)] public ushort dscMaxBPC;
+        [FieldOffset(276)] public ushort dscMinBPP;
+        [FieldOffset(278)] public ushort dscMaxBPP;
+        [FieldOffset(280)] public byte dscVBR;
+        [FieldOffset(281)] public byte dscBlockPredEnable;
+        [System.Runtime.CompilerServices.InlineArray(6)]
+        public struct Array___reservedC { private uint _element0; }
+        [FieldOffset(284)] public Array___reservedC __reservedC;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 48, Pack = 4)]
+    public partial struct IODisplayScalerInformation
+    {
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array___reservedA { private uint _element0; }
+        [FieldOffset(0)] public Array___reservedA __reservedA;
+        [FieldOffset(4)] public uint version;
+        [System.Runtime.CompilerServices.InlineArray(2)]
+        public struct Array___reservedB { private uint _element0; }
+        [FieldOffset(8)] public Array___reservedB __reservedB;
+        [FieldOffset(16)] public uint scalerFeatures;
+        [FieldOffset(20)] public uint maxHorizontalPixels;
+        [FieldOffset(24)] public uint maxVerticalPixels;
+        [System.Runtime.CompilerServices.InlineArray(5)]
+        public struct Array___reservedC { private uint _element0; }
+        [FieldOffset(28)] public Array___reservedC __reservedC;
     }
     [StructLayout(LayoutKind.Explicit, Size = 4, Pack = 2)]
     public partial struct IOGPoint
@@ -67,11 +379,78 @@ public static unsafe partial class IOKit
         [FieldOffset(4)] public short miny;
         [FieldOffset(6)] public short maxy;
     }
+    [StructLayout(LayoutKind.Explicit, Size = 104, Pack = 8)]
+    public partial struct IOHardwareCursorDescriptor
+    {
+        [FieldOffset(0)] public ushort majorVersion;
+        [FieldOffset(2)] public ushort minorVersion;
+        [FieldOffset(4)] public uint height;
+        [FieldOffset(8)] public uint width;
+        [FieldOffset(12)] public uint bitDepth;
+        [FieldOffset(16)] public uint maskBitDepth;
+        [FieldOffset(20)] public uint numColors;
+        [FieldOffset(24)] public uint* colorEncodings;
+        [FieldOffset(32)] public uint flags;
+        [FieldOffset(36)] public uint supportedSpecialEncodings;
+        [System.Runtime.CompilerServices.InlineArray(16)]
+        public struct Array_specialEncodings { private uint _element0; }
+        [FieldOffset(40)] public Array_specialEncodings specialEncodings;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 56, Pack = 8)]
+    public partial struct IOHardwareCursorInfo
+    {
+        [FieldOffset(0)] public ushort majorVersion;
+        [FieldOffset(2)] public ushort minorVersion;
+        [FieldOffset(4)] public uint cursorHeight;
+        [FieldOffset(8)] public uint cursorWidth;
+        [FieldOffset(16)] public IOKit.IOColorEntry* colorMap;
+        [FieldOffset(24)] public byte* hardwareCursorData;
+        [FieldOffset(32)] public ushort cursorHotSpotX;
+        [FieldOffset(34)] public ushort cursorHotSpotY;
+        [System.Runtime.CompilerServices.InlineArray(5)]
+        public struct Array_reserved { private uint _element0; }
+        [FieldOffset(36)] public Array_reserved reserved;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 28, Pack = 2)]
+    public partial struct IOFBDPLinkConfig
+    {
+        [FieldOffset(0)] public ushort version;
+        [FieldOffset(2)] public byte bitRate;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array___reservedA { private byte _element0; }
+        [FieldOffset(3)] public Array___reservedA __reservedA;
+        [FieldOffset(4)] public ushort t1Time;
+        [FieldOffset(6)] public ushort t2Time;
+        [FieldOffset(8)] public ushort t3Time;
+        [FieldOffset(10)] public byte idlePatterns;
+        [FieldOffset(11)] public byte laneCount;
+        [FieldOffset(12)] public byte voltage;
+        [FieldOffset(13)] public byte preEmphasis;
+        [FieldOffset(14)] public byte downspread;
+        [FieldOffset(15)] public byte scrambler;
+        [FieldOffset(16)] public byte maxBitRate;
+        [FieldOffset(17)] public byte maxLaneCount;
+        [FieldOffset(18)] public byte maxDownspread;
+        [System.Runtime.CompilerServices.InlineArray(9)]
+        public struct Array___reservedB { private byte _element0; }
+        [FieldOffset(19)] public Array___reservedB __reservedB;
+    }
     [StructLayout(LayoutKind.Explicit, Size = 16, Pack = 8)]
     public partial struct evsioKeymapping
     {
         [FieldOffset(0)] public int size;
         [FieldOffset(8)] public sbyte* mapping;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 84, Pack = 4)]
+    public partial struct evsioMouseScaling
+    {
+        [FieldOffset(0)] public int numScaleLevels;
+        [System.Runtime.CompilerServices.InlineArray(20)]
+        public struct Array_scaleThresholds { private short _element0; }
+        [FieldOffset(4)] public Array_scaleThresholds scaleThresholds;
+        [System.Runtime.CompilerServices.InlineArray(20)]
+        public struct Array_scaleFactors { private short _element0; }
+        [FieldOffset(44)] public Array_scaleFactors scaleFactors;
     }
     [StructLayout(LayoutKind.Explicit, Size = 8, Pack = 4)]
     public partial struct __IOFixedPoint32
@@ -86,6 +465,13 @@ public static unsafe partial class IOKit
         [FieldOffset(4)] public int interface_addr;
         [FieldOffset(8)] public int dev_type;
         [FieldOffset(12)] public int id;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 256, Pack = 4)]
+    public partial struct NXEventSystemDeviceList
+    {
+        [System.Runtime.CompilerServices.InlineArray(16)]
+        public struct Array_dev { private IOKit.NXEventSystemDevice _element0; }
+        [FieldOffset(0)] public Array_dev dev;
     }
     [StructLayout(LayoutKind.Explicit, Size = 8, Pack = 4)]
     public partial struct _NXPoint
@@ -121,6 +507,24 @@ public static unsafe partial class IOKit
         [FieldOffset(0)] public void* target;
         [FieldOffset(8)] public void* action;
         [FieldOffset(16)] public void* parameter;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 8, Pack = 4)]
+    public partial struct _IODataQueueEntry
+    {
+        [FieldOffset(0)] public uint size;
+        [System.Runtime.CompilerServices.InlineArray(4)]
+        public struct Array_data { private byte _element0; }
+        [FieldOffset(4)] public Array_data data;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 20, Pack = 4)]
+    public partial struct _IODataQueueMemory
+    {
+        [FieldOffset(0)] public uint queueSize;
+        [FieldOffset(4)] public uint head;
+        [FieldOffset(8)] public uint tail;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_queue { private IOKit._IODataQueueEntry _element0; }
+        [FieldOffset(12)] public Array_queue queue;
     }
     [StructLayout(LayoutKind.Explicit, Size = 2, Pack = 1)]
     public partial struct IOUSBDescriptorHeader
@@ -201,6 +605,15 @@ public static unsafe partial class IOKit
         [FieldOffset(4)] public ushort wMaxPacketSize;
         [FieldOffset(6)] public byte bInterval;
     }
+    [StructLayout(LayoutKind.Explicit, Size = 3, Pack = 1)]
+    public partial struct IOUSBStringDescriptor
+    {
+        [FieldOffset(0)] public byte bLength;
+        [FieldOffset(1)] public byte bDescriptorType;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_bString { private byte _element0; }
+        [FieldOffset(2)] public Array_bString bString;
+    }
     [StructLayout(LayoutKind.Explicit, Size = 5, Pack = 1)]
     public partial struct IOUSBBOSDescriptor
     {
@@ -235,6 +648,28 @@ public static unsafe partial class IOKit
         [FieldOffset(6)] public byte bFunctionalitySupport;
         [FieldOffset(7)] public byte bU1DevExitLat;
         [FieldOffset(8)] public ushort wU2DevExitLat;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 20, Pack = 1)]
+    public partial struct IOUSBDeviceCapabilityContainerID
+    {
+        [FieldOffset(0)] public byte bLength;
+        [FieldOffset(1)] public byte bDescriptorType;
+        [FieldOffset(2)] public byte bDevCapabilityType;
+        [FieldOffset(3)] public byte bReservedID;
+        [System.Runtime.CompilerServices.InlineArray(16)]
+        public struct Array_containerID { private byte _element0; }
+        [FieldOffset(4)] public Array_containerID containerID;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 20, Pack = 1)]
+    public partial struct IOUSBPlatformCapabilityDescriptor
+    {
+        [FieldOffset(0)] public byte bLength;
+        [FieldOffset(1)] public byte bDescriptorType;
+        [FieldOffset(2)] public byte bDevCapabilityType;
+        [FieldOffset(3)] public byte bReserved;
+        [System.Runtime.CompilerServices.InlineArray(16)]
+        public struct Array_PlatformCapabilityUUID { private byte _element0; }
+        [FieldOffset(4)] public Array_PlatformCapabilityUUID PlatformCapabilityUUID;
     }
     [StructLayout(LayoutKind.Explicit, Size = 7, Pack = 1)]
     public partial struct IOUSBDeviceCapabilityBillboardAltConfigCompatibility
@@ -287,6 +722,22 @@ public static unsafe partial class IOKit
         [FieldOffset(1)] public byte bDescriptorType;
         [FieldOffset(2)] public ushort wReserved;
         [FieldOffset(4)] public uint dwBytesPerInterval;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 11, Pack = 1)]
+    public partial struct IOUSB20HubDescriptor
+    {
+        [FieldOffset(0)] public byte bLength;
+        [FieldOffset(1)] public byte bDescriptorType;
+        [FieldOffset(2)] public byte bNumberPorts;
+        [FieldOffset(3)] public ushort wHubCharacteristics;
+        [FieldOffset(5)] public byte bPowerOnToPowerGood;
+        [FieldOffset(6)] public byte bHubControllerCurrent;
+        [System.Runtime.CompilerServices.InlineArray(2)]
+        public struct Array_deviceRemovable { private byte _element0; }
+        [FieldOffset(7)] public Array_deviceRemovable deviceRemovable;
+        [System.Runtime.CompilerServices.InlineArray(2)]
+        public struct Array_reserved { private byte _element0; }
+        [FieldOffset(9)] public Array_reserved reserved;
     }
     [StructLayout(LayoutKind.Explicit, Size = 12, Pack = 1)]
     public partial struct IOUSBSuperSpeedHubDescriptor
@@ -712,6 +1163,723 @@ public static unsafe partial class IOKit
         kIOUSBHostPortStatusOvercurrent = unchecked((uint)16384),
         kIOUSBHostPortStatusTestMode = unchecked((uint)32768),
     }
+    public const uint kIODefaultMemoryType = unchecked((uint)0);
+    public const uint kIODefaultCache = unchecked((uint)0);
+    public const uint kIOInhibitCache = unchecked((uint)1);
+    public const uint kIOWriteThruCache = unchecked((uint)2);
+    public const uint kIOCopybackCache = unchecked((uint)3);
+    public const uint kIOWriteCombineCache = unchecked((uint)4);
+    public const uint kIOCopybackInnerCache = unchecked((uint)5);
+    public const uint kIOPostedWrite = unchecked((uint)6);
+    public const uint kIORealTimeCache = unchecked((uint)7);
+    public const uint kIOPostedReordered = unchecked((uint)8);
+    public const uint kIOPostedCombinedReordered = unchecked((uint)9);
+    public const uint kIOMapAnywhere = unchecked((uint)1);
+    public const uint kIOMapCacheMask = unchecked((uint)3840);
+    public const uint kIOMapCacheShift = unchecked((uint)8);
+    public const uint kIOMapDefaultCache = unchecked((uint)0);
+    public const uint kIOMapInhibitCache = unchecked((uint)256);
+    public const uint kIOMapWriteThruCache = unchecked((uint)512);
+    public const uint kIOMapCopybackCache = unchecked((uint)768);
+    public const uint kIOMapWriteCombineCache = unchecked((uint)1024);
+    public const uint kIOMapCopybackInnerCache = unchecked((uint)1280);
+    public const uint kIOMapPostedWrite = unchecked((uint)1536);
+    public const uint kIOMapRealTimeCache = unchecked((uint)1792);
+    public const uint kIOMapPostedReordered = unchecked((uint)2048);
+    public const uint kIOMapPostedCombinedReordered = unchecked((uint)2304);
+    public const uint kIOMapUserOptionsMask = unchecked((uint)4095);
+    public const uint kIOMapReadOnly = unchecked((uint)4096);
+    public const uint kIOMapStatic = unchecked((uint)16777216);
+    public const uint kIOMapReference = unchecked((uint)33554432);
+    public const uint kIOMapUnique = unchecked((uint)67108864);
+    public const uint kIOMapPrefault = unchecked((uint)268435456);
+    public const uint kIOMapOverwrite = unchecked((uint)536870912);
+    public const uint kIOMapGuardedMask = unchecked((uint)-1073741824);
+    public const uint kIOMapGuardedSmall = unchecked((uint)1073741824);
+    public const uint kIOMapGuardedLarge = unchecked((uint)-2147483648);
+    public const uint kNanosecondScale = unchecked((uint)1);
+    public const uint kMicrosecondScale = unchecked((uint)1000);
+    public const uint kMillisecondScale = unchecked((uint)1000000);
+    public const uint kSecondScale = unchecked((uint)1000000000);
+    public const uint kTickScale = unchecked((uint)10000000);
+    public const int kIOConnectMethodVarOutputSize = unchecked((int)-3);
+    public const uint kIOMaxBusStall40usec = unchecked((uint)40000);
+    public const uint kIOMaxBusStall30usec = unchecked((uint)30000);
+    public const uint kIOMaxBusStall25usec = unchecked((uint)25000);
+    public const uint kIOMaxBusStall20usec = unchecked((uint)20000);
+    public const uint kIOMaxBusStall10usec = unchecked((uint)10000);
+    public const uint kIOMaxBusStall5usec = unchecked((uint)5000);
+    public const uint kIOMaxBusStallNone = unchecked((uint)0);
+    public const uint kIOSystemStateSleepDescriptionHibernateStateInactive = unchecked((uint)0);
+    public const uint kIOSystemStateSleepDescriptionHibernateStateHibernating = unchecked((uint)1);
+    public const uint kIOSystemStateSleepDescriptionHibernateStateWakingFromHibernate = unchecked((uint)2);
+    public const uint kFirstIOKitNotificationType = unchecked((uint)100);
+    public const uint kIOServicePublishNotificationType = unchecked((uint)100);
+    public const uint kIOServiceMatchedNotificationType = unchecked((uint)101);
+    public const uint kIOServiceTerminatedNotificationType = unchecked((uint)102);
+    public const uint kIOAsyncCompletionNotificationType = unchecked((uint)150);
+    public const uint kIOServiceMessageNotificationType = unchecked((uint)160);
+    public const uint kLastIOKitNotificationType = unchecked((uint)199);
+    public const uint kIOKitNoticationTypeMask = unchecked((uint)4095);
+    public const uint kIOKitNoticationTypeSizeAdjShift = unchecked((uint)30);
+    public const uint kIOKitNoticationMsgSizeMask = unchecked((uint)3);
+    public const uint kOSNotificationMessageID = unchecked((uint)53);
+    public const uint kOSAsyncCompleteMessageID = unchecked((uint)57);
+    public const uint kMaxAsyncArgs = unchecked((uint)16);
+    public const uint kIOAsyncReservedIndex = unchecked((uint)0);
+    public const uint kIOAsyncReservedCount = unchecked((uint)1);
+    public const uint kIOAsyncCalloutFuncIndex = unchecked((uint)1);
+    public const uint kIOAsyncCalloutRefconIndex = unchecked((uint)2);
+    public const uint kIOAsyncCalloutCount = unchecked((uint)3);
+    public const uint kIOMatchingCalloutFuncIndex = unchecked((uint)1);
+    public const uint kIOMatchingCalloutRefconIndex = unchecked((uint)2);
+    public const uint kIOMatchingCalloutCount = unchecked((uint)3);
+    public const uint kIOInterestCalloutFuncIndex = unchecked((uint)1);
+    public const uint kIOInterestCalloutRefconIndex = unchecked((uint)2);
+    public const uint kIOInterestCalloutServiceIndex = unchecked((uint)3);
+    public const uint kIOInterestCalloutCount = unchecked((uint)4);
+    public const uint kOSAsyncRef64Count = unchecked((uint)8);
+    public const uint kOSAsyncRef64Size = unchecked((uint)64);
+    public const uint kOSAsyncRefCount = unchecked((uint)8);
+    public const uint kOSAsyncRefSize = unchecked((uint)32);
+    public const uint kIOServiceInteractionAllowed = unchecked((uint)1);
+    public const uint kIORegistryIterateRecursively = unchecked((uint)1);
+    public const uint kIORegistryIterateParents = unchecked((uint)2);
+    public const int kIODisplayModeIDBootProgrammable = unchecked((int)-5);
+    public const int kIODisplayModeIDReservedBase = unchecked((int)-2147483648);
+    public const uint kIOMaxPixelBits = unchecked((uint)64);
+    public const uint kIOCLUTPixels = unchecked((uint)0);
+    public const uint kIOFixedCLUTPixels = unchecked((uint)1);
+    public const uint kIORGBDirectPixels = unchecked((uint)2);
+    public const uint kIOMonoDirectPixels = unchecked((uint)3);
+    public const uint kIOMonoInverseDirectPixels = unchecked((uint)4);
+    public const uint kIORGBSignedDirectPixels = unchecked((uint)5);
+    public const uint kIORGBSignedFloatingPointPixels = unchecked((uint)6);
+    public const uint kDisplayModeSafetyFlags = unchecked((uint)7);
+    public const uint kDisplayModeAlwaysShowFlag = unchecked((uint)8);
+    public const uint kDisplayModeNeverShowFlag = unchecked((uint)128);
+    public const uint kDisplayModeNotResizeFlag = unchecked((uint)16);
+    public const uint kDisplayModeRequiresPanFlag = unchecked((uint)32);
+    public const uint kDisplayModeInterlacedFlag = unchecked((uint)64);
+    public const uint kDisplayModeSimulscanFlag = unchecked((uint)256);
+    public const uint kDisplayModeBuiltInFlag = unchecked((uint)1024);
+    public const uint kDisplayModeNotPresetFlag = unchecked((uint)512);
+    public const uint kDisplayModeStretchedFlag = unchecked((uint)2048);
+    public const uint kDisplayModeNotGraphicsQualityFlag = unchecked((uint)4096);
+    public const uint kDisplayModeValidateAgainstDisplay = unchecked((uint)8192);
+    public const uint kDisplayModeTelevisionFlag = unchecked((uint)1048576);
+    public const uint kDisplayModeValidForMirroringFlag = unchecked((uint)2097152);
+    public const uint kDisplayModeAcceleratorBackedFlag = unchecked((uint)4194304);
+    public const uint kDisplayModeValidForHiResFlag = unchecked((uint)8388608);
+    public const uint kDisplayModeValidForAirPlayFlag = unchecked((uint)16777216);
+    public const uint kDisplayModeNativeFlag = unchecked((uint)33554432);
+    public const uint kDisplayModeValidFlag = unchecked((uint)1);
+    public const uint kDisplayModeSafeFlag = unchecked((uint)2);
+    public const uint kDisplayModeDefaultFlag = unchecked((uint)4);
+    public const uint kFramebufferSupportsCopybackCache = unchecked((uint)65536);
+    public const uint kFramebufferSupportsWritethruCache = unchecked((uint)131072);
+    public const uint kFramebufferSupportsGammaCorrection = unchecked((uint)262144);
+    public const uint kFramebufferDisableAltivecAccess = unchecked((uint)524288);
+    public const uint kIOFBSystemAperture = unchecked((uint)0);
+    public const uint kSetCLUTByValue = unchecked((uint)1);
+    public const uint kSetCLUTImmediately = unchecked((uint)2);
+    public const uint kSetCLUTWithLuminance = unchecked((uint)4);
+    public const uint kIOPowerStateAttribute = unchecked((uint)1886876275);
+    public const uint kIOPowerAttribute = unchecked((uint)1886353266);
+    public const uint kIODriverPowerAttribute = unchecked((uint)1685090167);
+    public const uint kIOHardwareCursorAttribute = unchecked((uint)1668445042);
+    public const uint kIOMirrorAttribute = unchecked((uint)1835627122);
+    public const uint kIOMirrorDefaultAttribute = unchecked((uint)1836213350);
+    public const uint kIOCapturedAttribute = unchecked((uint)1667330148);
+    public const uint kIOCursorControlAttribute = unchecked((uint)1668445027);
+    public const uint kIOSystemPowerAttribute = unchecked((uint)1936750450);
+    public const uint kIOWindowServerActiveAttribute = unchecked((uint)2004054646);
+    public const uint kIOVRAMSaveAttribute = unchecked((uint)1987212150);
+    public const uint kIODeferCLUTSetAttribute = unchecked((uint)1986227316);
+    public const uint kIOClamshellStateAttribute = unchecked((uint)1668047213);
+    public const uint kIOFBDisplayPortTrainingAttribute = unchecked((uint)1685091425);
+    public const uint kIOFBDisplayState = unchecked((uint)1685288052);
+    public const uint kIOFBVariableRefreshRate = unchecked((uint)1987211839);
+    public const uint kIOFBLimitHDCPAttribute = unchecked((uint)1751409520);
+    public const uint kIOFBLimitHDCPStateAttribute = unchecked((uint)1934115907);
+    public const uint kIOFBStop = unchecked((uint)1937010544);
+    public const uint kIOFBRedGammaScaleAttribute = unchecked((uint)1735617650);
+    public const uint kIOFBGreenGammaScaleAttribute = unchecked((uint)1735617639);
+    public const uint kIOFBBlueGammaScaleAttribute = unchecked((uint)1735617634);
+    public const uint kIOFBHDRMetaDataAttribute = unchecked((uint)1751413357);
+    public const uint kIOBuiltinPanelPowerAttribute = unchecked((uint)1886284912);
+    public const uint kIOFBHDCPLimit_AllowAll = unchecked((uint)0);
+    public const uint kIOFBHDCPLimit_NoHDCP1x = unchecked((uint)1);
+    public const uint kIOFBHDCPLimit_NoHDCP20Type0 = unchecked((uint)2);
+    public const uint kIOFBHDCPLimit_NoHDCP20Type1 = unchecked((uint)4);
+    public const uint kIOFBDisplayState_AlreadyActive = unchecked((uint)1);
+    public const uint kIOFBDisplayState_RestoredProfile = unchecked((uint)2);
+    public const uint kIOFBDisplayState_PipelineBlack = unchecked((uint)4);
+    public const uint kIOFBDisplayState_Mask = unchecked((uint)7);
+    public const uint kIOWSAA_Unaccelerated = unchecked((uint)0);
+    public const uint kIOWSAA_Accelerated = unchecked((uint)1);
+    public const uint kIOWSAA_From_Accelerated = unchecked((uint)2);
+    public const uint kIOWSAA_To_Accelerated = unchecked((uint)3);
+    public const uint kIOWSAA_Sleep = unchecked((uint)4);
+    public const uint kIOWSAA_Hibernate = unchecked((uint)4);
+    public const uint kIOWSAA_DriverOpen = unchecked((uint)5);
+    public const uint kIOWSAA_StateMask = unchecked((uint)15);
+    public const uint kIOWSAA_Transactional = unchecked((uint)16);
+    public const uint kIOWSAA_DeferStart = unchecked((uint)256);
+    public const uint kIOWSAA_DeferEnd = unchecked((uint)512);
+    public const uint kIOWSAA_NonConsoleDevice = unchecked((uint)1024);
+    public const uint kIOWSAA_Reserved = unchecked((uint)-268435456);
+    public const uint kIOFBNS_Rendezvous = unchecked((uint)-2023406815);
+    public const uint kIOFBNS_MessageMask = unchecked((uint)15);
+    public const uint kIOFBNS_Sleep = unchecked((uint)0);
+    public const uint kIOFBNS_Wake = unchecked((uint)1);
+    public const uint kIOFBNS_Doze = unchecked((uint)2);
+    public const uint kIOFBNS_Dim = unchecked((uint)3);
+    public const uint kIOFBNS_UnDim = unchecked((uint)4);
+    public const uint kIOFBNS_DisplayStateMask = unchecked((uint)3840);
+    public const uint kIOFBNS_DisplayStateShift = unchecked((uint)8);
+    public const uint kIOFBNS_GenerationMask = unchecked((uint)2147418112);
+    public const uint kIOFBNS_GenerationShift = unchecked((uint)16);
+    public const uint kIOMirrorIsPrimary = unchecked((uint)-2147483648);
+    public const uint kIOMirrorHWClipped = unchecked((uint)1073741824);
+    public const uint kIOMirrorIsMirrored = unchecked((uint)536870912);
+    public const uint kIOMirrorDefault = unchecked((uint)1);
+    public const uint kIOMirrorForced = unchecked((uint)2);
+    public const uint kIODetailedTimingValid = unchecked((uint)-2147483648);
+    public const uint kIOScalingInfoValid = unchecked((uint)1073741824);
+    public const uint kIOScaleStretchToFit = unchecked((uint)1);
+    public const uint kIOScaleRotateFlags = unchecked((uint)240);
+    public const uint kIOScaleSwapAxes = unchecked((uint)16);
+    public const uint kIOScaleInvertX = unchecked((uint)32);
+    public const uint kIOScaleInvertY = unchecked((uint)64);
+    public const uint kIOScaleRotate0 = unchecked((uint)0);
+    public const uint kIOScaleRotate90 = unchecked((uint)48);
+    public const uint kIOScaleRotate180 = unchecked((uint)96);
+    public const uint kIOScaleRotate270 = unchecked((uint)80);
+    public const uint kIOPixelEncodingNotSupported = unchecked((uint)0);
+    public const uint kIOPixelEncodingRGB444 = unchecked((uint)1);
+    public const uint kIOPixelEncodingYCbCr444 = unchecked((uint)2);
+    public const uint kIOPixelEncodingYCbCr422 = unchecked((uint)4);
+    public const uint kIOPixelEncodingYCbCr420 = unchecked((uint)8);
+    public const uint kIOBitsPerColorComponentNotSupported = unchecked((uint)0);
+    public const uint kIOBitsPerColorComponent6 = unchecked((uint)1);
+    public const uint kIOBitsPerColorComponent8 = unchecked((uint)2);
+    public const uint kIOBitsPerColorComponent10 = unchecked((uint)4);
+    public const uint kIOBitsPerColorComponent12 = unchecked((uint)8);
+    public const uint kIOBitsPerColorComponent16 = unchecked((uint)16);
+    public const uint kIOColorimetryNotSupported = unchecked((uint)0);
+    public const uint kIOColorimetryNativeRGB = unchecked((uint)1);
+    public const uint kIOColorimetrysRGB = unchecked((uint)2);
+    public const uint kIOColorimetryDCIP3 = unchecked((uint)4);
+    public const uint kIOColorimetryAdobeRGB = unchecked((uint)8);
+    public const uint kIOColorimetryxvYCC = unchecked((uint)16);
+    public const uint kIOColorimetryWGRGB = unchecked((uint)32);
+    public const uint kIOColorimetryBT601 = unchecked((uint)64);
+    public const uint kIOColorimetryBT709 = unchecked((uint)128);
+    public const uint kIOColorimetryBT2020 = unchecked((uint)256);
+    public const uint kIOColorimetryBT2100 = unchecked((uint)512);
+    public const uint kIODynamicRangeNotSupported = unchecked((uint)0);
+    public const uint kIODynamicRangeSDR = unchecked((uint)1);
+    public const uint kIODynamicRangeHDR10 = unchecked((uint)2);
+    public const uint kIODynamicRangeDolbyNormalMode = unchecked((uint)4);
+    public const uint kIODynamicRangeDolbyTunnelMode = unchecked((uint)8);
+    public const uint kIODynamicRangeTraditionalGammaHDR = unchecked((uint)16);
+    public const uint kIODynamicRangeTraditionalGammaSDR = unchecked((uint)32);
+    public const uint kIOTimingRangeV2 = unchecked((uint)2);
+    public const uint kIOTimingRangeV1 = unchecked((uint)0);
+    public const uint kIORangePixelEncodingNotSupported = unchecked((uint)0);
+    public const uint kIORangePixelEncodingRGB444 = unchecked((uint)1);
+    public const uint kIORangePixelEncodingYCbCr444 = unchecked((uint)2);
+    public const uint kIORangePixelEncodingYCbCr422 = unchecked((uint)4);
+    public const uint kIORangePixelEncodingYCbCr420 = unchecked((uint)8);
+    public const uint kIORangeBitsPerColorComponentNotSupported = unchecked((uint)0);
+    public const uint kIORangeBitsPerColorComponent6 = unchecked((uint)1);
+    public const uint kIORangeBitsPerColorComponent8 = unchecked((uint)2);
+    public const uint kIORangeBitsPerColorComponent10 = unchecked((uint)4);
+    public const uint kIORangeBitsPerColorComponent12 = unchecked((uint)8);
+    public const uint kIORangeBitsPerColorComponent16 = unchecked((uint)16);
+    public const uint kIORangeColorimetryNotSupported = unchecked((uint)0);
+    public const uint kIORangeColorimetryNativeRGB = unchecked((uint)1);
+    public const uint kIORangeColorimetrysRGB = unchecked((uint)2);
+    public const uint kIORangeColorimetryDCIP3 = unchecked((uint)4);
+    public const uint kIORangeColorimetryAdobeRGB = unchecked((uint)8);
+    public const uint kIORangeColorimetryxvYCC = unchecked((uint)16);
+    public const uint kIORangeColorimetryWGRGB = unchecked((uint)32);
+    public const uint kIORangeColorimetryBT601 = unchecked((uint)64);
+    public const uint kIORangeColorimetryBT709 = unchecked((uint)128);
+    public const uint kIORangeColorimetryBT2020 = unchecked((uint)256);
+    public const uint kIORangeColorimetryBT2100 = unchecked((uint)512);
+    public const uint kIORangeDynamicRangeNotSupported = unchecked((uint)0);
+    public const uint kIORangeDynamicRangeSDR = unchecked((uint)1);
+    public const uint kIORangeDynamicRangeHDR10 = unchecked((uint)2);
+    public const uint kIORangeDynamicRangeDolbyNormalMode = unchecked((uint)4);
+    public const uint kIORangeDynamicRangeDolbyTunnelMode = unchecked((uint)8);
+    public const uint kIORangeDynamicRangeTraditionalGammaHDR = unchecked((uint)16);
+    public const uint kIORangeDynamicRangeTraditionalGammaSDR = unchecked((uint)32);
+    public const uint kIORangeSupportsSignal_0700_0300 = unchecked((uint)1);
+    public const uint kIORangeSupportsSignal_0714_0286 = unchecked((uint)2);
+    public const uint kIORangeSupportsSignal_1000_0400 = unchecked((uint)4);
+    public const uint kIORangeSupportsSignal_0700_0000 = unchecked((uint)8);
+    public const uint kIORangeSupportsSeparateSyncs = unchecked((uint)1);
+    public const uint kIORangeSupportsSyncOnGreen = unchecked((uint)2);
+    public const uint kIORangeSupportsCompositeSync = unchecked((uint)4);
+    public const uint kIORangeSupportsVSyncSerration = unchecked((uint)8);
+    public const uint kIORangeSupportsVRR = unchecked((uint)16);
+    public const uint kIORangeSupportsInterlacedCEATiming = unchecked((uint)4);
+    public const uint kIORangeSupportsInterlacedCEATimingWithConfirm = unchecked((uint)8);
+    public const uint kIORangeSupportsMultiAlignedTiming = unchecked((uint)64);
+    public const uint kIODigitalSignal = unchecked((uint)1);
+    public const uint kIOAnalogSetupExpected = unchecked((uint)2);
+    public const uint kIOInterlacedCEATiming = unchecked((uint)4);
+    public const uint kIONTSCTiming = unchecked((uint)8);
+    public const uint kIOPALTiming = unchecked((uint)16);
+    public const uint kIODSCBlockPredEnable = unchecked((uint)32);
+    public const uint kIOMultiAlignedTiming = unchecked((uint)64);
+    public const uint kIOAnalogSignalLevel_0700_0300 = unchecked((uint)0);
+    public const uint kIOAnalogSignalLevel_0714_0286 = unchecked((uint)1);
+    public const uint kIOAnalogSignalLevel_1000_0400 = unchecked((uint)2);
+    public const uint kIOAnalogSignalLevel_0700_0000 = unchecked((uint)3);
+    public const uint kIOSyncPositivePolarity = unchecked((uint)1);
+    public const uint kIOScaleStretchOnly = unchecked((uint)1);
+    public const uint kIOScaleCanUpSamplePixels = unchecked((uint)2);
+    public const uint kIOScaleCanDownSamplePixels = unchecked((uint)4);
+    public const uint kIOScaleCanScaleInterlaced = unchecked((uint)8);
+    public const uint kIOScaleCanSupportInset = unchecked((uint)16);
+    public const uint kIOScaleCanRotate = unchecked((uint)32);
+    public const uint kIOScaleCanBorderInsetOnly = unchecked((uint)64);
+    public const uint kOrConnections = unchecked((uint)268435454);
+    public const uint kAndConnections = unchecked((uint)268435453);
+    public const uint kConnectionFlags = unchecked((uint)1718380403);
+    public const uint kConnectionSyncEnable = unchecked((uint)1937337955);
+    public const uint kConnectionSyncFlags = unchecked((uint)1937335142);
+    public const uint kConnectionSupportsAppleSense = unchecked((uint)1634954867);
+    public const uint kConnectionSupportsLLDDCSense = unchecked((uint)1818518627);
+    public const uint kConnectionSupportsHLDDCSense = unchecked((uint)1751409763);
+    public const uint kConnectionEnable = unchecked((uint)1701732706);
+    public const uint kConnectionCheckEnable = unchecked((uint)1667591777);
+    public const uint kConnectionProbe = unchecked((uint)1886547810);
+    public const uint kConnectionIgnore = unchecked((uint)6907762);
+    public const uint kConnectionChanged = unchecked((uint)1667788391);
+    public const uint kConnectionPower = unchecked((uint)1886353266);
+    public const uint kConnectionPostWake = unchecked((uint)1886871915);
+    public const uint kConnectionDisplayParameterCount = unchecked((uint)1885564532);
+    public const uint kConnectionDisplayParameters = unchecked((uint)1885434477);
+    public const uint kConnectionOverscan = unchecked((uint)1869833070);
+    public const uint kConnectionVideoBest = unchecked((uint)1986163572);
+    public const uint kConnectionRedGammaScale = unchecked((uint)1919382371);
+    public const uint kConnectionGreenGammaScale = unchecked((uint)1734832995);
+    public const uint kConnectionBlueGammaScale = unchecked((uint)1650946915);
+    public const uint kConnectionGammaScale = unchecked((uint)1735615264);
+    public const uint kConnectionFlushParameters = unchecked((uint)1718383987);
+    public const uint kConnectionVBLMultiplier = unchecked((uint)1986161773);
+    public const uint kConnectionHandleDisplayPortEvent = unchecked((uint)1685088626);
+    public const uint kConnectionPanelTimingDisable = unchecked((uint)1886284916);
+    public const uint kConnectionColorMode = unchecked((uint)1668904310);
+    public const uint kConnectionColorModesSupported = unchecked((uint)1668246642);
+    public const uint kConnectionColorDepthsSupported = unchecked((uint)543322211);
+    public const uint kConnectionControllerDepthsSupported = unchecked((uint)6779492);
+    public const uint kConnectionControllerColorDepth = unchecked((uint)6582372);
+    public const uint kConnectionControllerDitherControl = unchecked((uint)6775907);
+    public const uint kConnectionDisplayFlags = unchecked((uint)1684434023);
+    public const uint kConnectionEnableAudio = unchecked((uint)1635083296);
+    public const uint kConnectionAudioStreaming = unchecked((uint)1635083379);
+    public const uint kConnectionStartOfFrameTime = unchecked((uint)1936680564);
+    public const uint kIOConnectionBuiltIn = unchecked((uint)2048);
+    public const uint kIOConnectionStereoSync = unchecked((uint)32768);
+    public const uint kIOHSyncDisable = unchecked((uint)1);
+    public const uint kIOVSyncDisable = unchecked((uint)2);
+    public const uint kIOCSyncDisable = unchecked((uint)4);
+    public const uint kIONoSeparateSyncControl = unchecked((uint)64);
+    public const uint kIOTriStateSyncs = unchecked((uint)128);
+    public const uint kIOSyncOnBlue = unchecked((uint)8);
+    public const uint kIOSyncOnGreen = unchecked((uint)16);
+    public const uint kIOSyncOnRed = unchecked((uint)32);
+    public const uint kIODPEventStart = unchecked((uint)1);
+    public const uint kIODPEventIdle = unchecked((uint)2);
+    public const uint kIODPEventForceRetrain = unchecked((uint)3);
+    public const uint kIODPEventRemoteControlCommandPending = unchecked((uint)256);
+    public const uint kIODPEventAutomatedTestRequest = unchecked((uint)257);
+    public const uint kIODPEventContentProtection = unchecked((uint)258);
+    public const uint kIODPEventMCCS = unchecked((uint)259);
+    public const uint kIODPEventSinkSpecific = unchecked((uint)260);
+    public const uint kIODisplayColorMode = unchecked((uint)1668904310);
+    public const uint kIODisplayRGBColorComponentBitsUnknown = unchecked((uint)0);
+    public const uint kIODisplayRGBColorComponentBits6 = unchecked((uint)1);
+    public const uint kIODisplayRGBColorComponentBits8 = unchecked((uint)2);
+    public const uint kIODisplayRGBColorComponentBits10 = unchecked((uint)4);
+    public const uint kIODisplayRGBColorComponentBits12 = unchecked((uint)8);
+    public const uint kIODisplayRGBColorComponentBits14 = unchecked((uint)16);
+    public const uint kIODisplayRGBColorComponentBits16 = unchecked((uint)32);
+    public const uint kIODisplayYCbCr444ColorComponentBitsUnknown = unchecked((uint)0);
+    public const uint kIODisplayYCbCr444ColorComponentBits6 = unchecked((uint)256);
+    public const uint kIODisplayYCbCr444ColorComponentBits8 = unchecked((uint)512);
+    public const uint kIODisplayYCbCr444ColorComponentBits10 = unchecked((uint)1024);
+    public const uint kIODisplayYCbCr444ColorComponentBits12 = unchecked((uint)2048);
+    public const uint kIODisplayYCbCr444ColorComponentBits14 = unchecked((uint)4096);
+    public const uint kIODisplayYCbCr444ColorComponentBits16 = unchecked((uint)8192);
+    public const uint kIODisplayYCbCr422ColorComponentBitsUnknown = unchecked((uint)0);
+    public const uint kIODisplayYCbCr422ColorComponentBits6 = unchecked((uint)65536);
+    public const uint kIODisplayYCbCr422ColorComponentBits8 = unchecked((uint)131072);
+    public const uint kIODisplayYCbCr422ColorComponentBits10 = unchecked((uint)262144);
+    public const uint kIODisplayYCbCr422ColorComponentBits12 = unchecked((uint)524288);
+    public const uint kIODisplayYCbCr422ColorComponentBits14 = unchecked((uint)1048576);
+    public const uint kIODisplayYCbCr422ColorComponentBits16 = unchecked((uint)2097152);
+    public const uint kIODisplayDitherDisable = unchecked((uint)0);
+    public const uint kIODisplayDitherSpatial = unchecked((uint)1);
+    public const uint kIODisplayDitherTemporal = unchecked((uint)2);
+    public const uint kIODisplayDitherFrameRateControl = unchecked((uint)4);
+    public const uint kIODisplayDitherDefault = unchecked((uint)128);
+    public const uint kIODisplayDitherAll = unchecked((uint)255);
+    public const uint kIODisplayDitherRGBShift = unchecked((uint)0);
+    public const uint kIODisplayDitherYCbCr444Shift = unchecked((uint)8);
+    public const uint kIODisplayDitherYCbCr422Shift = unchecked((uint)16);
+    public const uint kIODisplayNeedsCEAUnderscan = unchecked((uint)1);
+    public const uint kIODisplayPowerStateOff = unchecked((uint)0);
+    public const uint kIODisplayPowerStateMinUsable = unchecked((uint)1);
+    public const uint kIODisplayPowerStateOn = unchecked((uint)2);
+    public const uint kIOFBServerConnectType = unchecked((uint)0);
+    public const uint kIOFBSharedConnectType = unchecked((uint)1);
+    public const uint kIOGDiagnoseGTraceType = unchecked((uint)11452);
+    public const uint kIOGDiagnoseConnectType = unchecked((uint)38744);
+    public const uint kIODisplayAssertionConnectType = unchecked((uint)61074);
+    public const uint kIOFBUserRequestProbe = unchecked((uint)1);
+    public const uint kTransparentEncoding = unchecked((uint)0);
+    public const uint kInvertingEncoding = unchecked((uint)1);
+    public const uint kTransparentEncodingShift = unchecked((uint)0);
+    public const uint kTransparentEncodedPixel = unchecked((uint)1);
+    public const uint kInvertingEncodingShift = unchecked((uint)2);
+    public const uint kInvertingEncodedPixel = unchecked((uint)4);
+    public const uint kHardwareCursorDescriptorMajorVersion = unchecked((uint)1);
+    public const uint kHardwareCursorDescriptorMinorVersion = unchecked((uint)0);
+    public const uint kHardwareCursorInfoMajorVersion = unchecked((uint)1);
+    public const uint kHardwareCursorInfoMinorVersion = unchecked((uint)0);
+    public const uint kIOFBVBLInterruptType = unchecked((uint)1986161696);
+    public const uint kIOFBHBLInterruptType = unchecked((uint)1751280672);
+    public const uint kIOFBFrameInterruptType = unchecked((uint)1718772077);
+    public const uint kIOFBConnectInterruptType = unchecked((uint)1684236576);
+    public const uint kIOFBChangedInterruptType = unchecked((uint)1667788391);
+    public const uint kIOFBOfflineInterruptType = unchecked((uint)1919249782);
+    public const uint kIOFBOnlineInterruptType = unchecked((uint)1633969184);
+    public const uint kIOFBDisplayPortInterruptType = unchecked((uint)1685088626);
+    public const uint kIOFBDisplayPortLinkChangeInterruptType = unchecked((uint)1685089387);
+    public const uint kIOFBMCCSInterruptType = unchecked((uint)1835230067);
+    public const uint kIOFBWakeInterruptType = unchecked((uint)1987535211);
+    public const uint kIOTimingIDInvalid = unchecked((uint)0);
+    public const uint kIOTimingIDApple_FixedRateLCD = unchecked((uint)42);
+    public const uint kIOTimingIDApple_512x384_60hz = unchecked((uint)130);
+    public const uint kIOTimingIDApple_560x384_60hz = unchecked((uint)135);
+    public const uint kIOTimingIDApple_640x480_67hz = unchecked((uint)140);
+    public const uint kIOTimingIDApple_640x400_67hz = unchecked((uint)145);
+    public const uint kIOTimingIDVESA_640x480_60hz = unchecked((uint)150);
+    public const uint kIOTimingIDVESA_640x480_72hz = unchecked((uint)152);
+    public const uint kIOTimingIDVESA_640x480_75hz = unchecked((uint)154);
+    public const uint kIOTimingIDVESA_640x480_85hz = unchecked((uint)158);
+    public const uint kIOTimingIDGTF_640x480_120hz = unchecked((uint)159);
+    public const uint kIOTimingIDApple_640x870_75hz = unchecked((uint)160);
+    public const uint kIOTimingIDApple_640x818_75hz = unchecked((uint)165);
+    public const uint kIOTimingIDApple_832x624_75hz = unchecked((uint)170);
+    public const uint kIOTimingIDVESA_800x600_56hz = unchecked((uint)180);
+    public const uint kIOTimingIDVESA_800x600_60hz = unchecked((uint)182);
+    public const uint kIOTimingIDVESA_800x600_72hz = unchecked((uint)184);
+    public const uint kIOTimingIDVESA_800x600_75hz = unchecked((uint)186);
+    public const uint kIOTimingIDVESA_800x600_85hz = unchecked((uint)188);
+    public const uint kIOTimingIDVESA_1024x768_60hz = unchecked((uint)190);
+    public const uint kIOTimingIDVESA_1024x768_70hz = unchecked((uint)200);
+    public const uint kIOTimingIDVESA_1024x768_75hz = unchecked((uint)204);
+    public const uint kIOTimingIDVESA_1024x768_85hz = unchecked((uint)208);
+    public const uint kIOTimingIDApple_1024x768_75hz = unchecked((uint)210);
+    public const uint kIOTimingIDVESA_1152x864_75hz = unchecked((uint)215);
+    public const uint kIOTimingIDApple_1152x870_75hz = unchecked((uint)220);
+    public const uint kIOTimingIDAppleNTSC_ST = unchecked((uint)230);
+    public const uint kIOTimingIDAppleNTSC_FF = unchecked((uint)232);
+    public const uint kIOTimingIDAppleNTSC_STconv = unchecked((uint)234);
+    public const uint kIOTimingIDAppleNTSC_FFconv = unchecked((uint)236);
+    public const uint kIOTimingIDApplePAL_ST = unchecked((uint)238);
+    public const uint kIOTimingIDApplePAL_FF = unchecked((uint)240);
+    public const uint kIOTimingIDApplePAL_STconv = unchecked((uint)242);
+    public const uint kIOTimingIDApplePAL_FFconv = unchecked((uint)244);
+    public const uint kIOTimingIDVESA_1280x960_75hz = unchecked((uint)250);
+    public const uint kIOTimingIDVESA_1280x960_60hz = unchecked((uint)252);
+    public const uint kIOTimingIDVESA_1280x960_85hz = unchecked((uint)254);
+    public const uint kIOTimingIDVESA_1280x1024_60hz = unchecked((uint)260);
+    public const uint kIOTimingIDVESA_1280x1024_75hz = unchecked((uint)262);
+    public const uint kIOTimingIDVESA_1280x1024_85hz = unchecked((uint)268);
+    public const uint kIOTimingIDVESA_1600x1200_60hz = unchecked((uint)280);
+    public const uint kIOTimingIDVESA_1600x1200_65hz = unchecked((uint)282);
+    public const uint kIOTimingIDVESA_1600x1200_70hz = unchecked((uint)284);
+    public const uint kIOTimingIDVESA_1600x1200_75hz = unchecked((uint)286);
+    public const uint kIOTimingIDVESA_1600x1200_80hz = unchecked((uint)288);
+    public const uint kIOTimingIDVESA_1600x1200_85hz = unchecked((uint)289);
+    public const uint kIOTimingIDVESA_1792x1344_60hz = unchecked((uint)296);
+    public const uint kIOTimingIDVESA_1792x1344_75hz = unchecked((uint)298);
+    public const uint kIOTimingIDVESA_1856x1392_60hz = unchecked((uint)300);
+    public const uint kIOTimingIDVESA_1856x1392_75hz = unchecked((uint)302);
+    public const uint kIOTimingIDVESA_1920x1440_60hz = unchecked((uint)304);
+    public const uint kIOTimingIDVESA_1920x1440_75hz = unchecked((uint)306);
+    public const uint kIOTimingIDSMPTE240M_60hz = unchecked((uint)400);
+    public const uint kIOTimingIDFilmRate_48hz = unchecked((uint)410);
+    public const uint kIOTimingIDSony_1600x1024_76hz = unchecked((uint)500);
+    public const uint kIOTimingIDSony_1920x1080_60hz = unchecked((uint)510);
+    public const uint kIOTimingIDSony_1920x1080_72hz = unchecked((uint)520);
+    public const uint kIOTimingIDSony_1920x1200_76hz = unchecked((uint)540);
+    public const uint kIOTimingIDApple_0x0_0hz_Offline = unchecked((uint)550);
+    public const uint kIOTimingIDVESA_848x480_60hz = unchecked((uint)570);
+    public const uint kIOTimingIDVESA_1360x768_60hz = unchecked((uint)590);
+    public const uint kIOHibernatePreviewActive = unchecked((uint)1);
+    public const uint kIOHibernatePreviewUpdates = unchecked((uint)2);
+    public const uint kIOFBAVSignalTypeUnknown = unchecked((uint)0);
+    public const uint kIOFBAVSignalTypeVGA = unchecked((uint)1);
+    public const uint kIOFBAVSignalTypeDVI = unchecked((uint)2);
+    public const uint kIOFBAVSignalTypeHDMI = unchecked((uint)8);
+    public const uint kIOFBAVSignalTypeDP = unchecked((uint)16);
+    public const uint kIOFBBitRateRBR = unchecked((uint)6);
+    public const uint kIOFBBitRateHBR = unchecked((uint)10);
+    public const uint kIOFBBitRateHBR2 = unchecked((uint)20);
+    public const uint kIOFBLinkVoltageLevel0 = unchecked((uint)0);
+    public const uint kIOFBLinkVoltageLevel1 = unchecked((uint)1);
+    public const uint kIOFBLinkVoltageLevel2 = unchecked((uint)2);
+    public const uint kIOFBLinkVoltageLevel3 = unchecked((uint)3);
+    public const uint kIOFBLinkPreEmphasisLevel0 = unchecked((uint)0);
+    public const uint kIOFBLinkPreEmphasisLevel1 = unchecked((uint)1);
+    public const uint kIOFBLinkPreEmphasisLevel2 = unchecked((uint)2);
+    public const uint kIOFBLinkPreEmphasisLevel3 = unchecked((uint)3);
+    public const uint kIOFBLinkDownspreadNone = unchecked((uint)0);
+    public const uint kIOFBLinkDownspreadMax = unchecked((uint)1);
+    public const uint kIOFBLinkScramblerNormal = unchecked((uint)0);
+    public const uint kIOFBLinkScramblerAlternate = unchecked((uint)1);
+    public const uint kDisplayVendorIDUnknown = unchecked((uint)1970170734);
+    public const uint kDisplayProductIDGeneric = unchecked((uint)1815);
+    public const uint kDisplaySubPixelLayoutUndefined = unchecked((uint)0);
+    public const uint kDisplaySubPixelLayoutRGB = unchecked((uint)1);
+    public const uint kDisplaySubPixelLayoutBGR = unchecked((uint)2);
+    public const uint kDisplaySubPixelLayoutQuadGBL = unchecked((uint)3);
+    public const uint kDisplaySubPixelLayoutQuadGBR = unchecked((uint)4);
+    public const uint kDisplaySubPixelConfigurationUndefined = unchecked((uint)0);
+    public const uint kDisplaySubPixelConfigurationDelta = unchecked((uint)1);
+    public const uint kDisplaySubPixelConfigurationStripe = unchecked((uint)2);
+    public const uint kDisplaySubPixelConfigurationStripeOffset = unchecked((uint)3);
+    public const uint kDisplaySubPixelConfigurationQuad = unchecked((uint)4);
+    public const uint kDisplaySubPixelShapeUndefined = unchecked((uint)0);
+    public const uint kDisplaySubPixelShapeRound = unchecked((uint)1);
+    public const uint kDisplaySubPixelShapeSquare = unchecked((uint)2);
+    public const uint kDisplaySubPixelShapeRectangular = unchecked((uint)3);
+    public const uint kDisplaySubPixelShapeOval = unchecked((uint)4);
+    public const uint kDisplaySubPixelShapeElliptical = unchecked((uint)5);
+    public const uint kIOPacketFilterUnicast = unchecked((uint)1);
+    public const uint kIOPacketFilterBroadcast = unchecked((uint)2);
+    public const uint kIOPacketFilterMulticast = unchecked((uint)16);
+    public const uint kIOPacketFilterMulticastAll = unchecked((uint)32);
+    public const uint kIOPacketFilterPromiscuous = unchecked((uint)256);
+    public const uint kIOPacketFilterPromiscuousAll = unchecked((uint)512);
+    public const uint kIONetworkFeatureNoBSDWait = unchecked((uint)1);
+    public const uint kIONetworkFeatureHardwareVlan = unchecked((uint)2);
+    public const uint kIONetworkFeatureSoftwareVlan = unchecked((uint)4);
+    public const uint kIONetworkFeatureMultiPages = unchecked((uint)8);
+    public const uint kIONetworkFeatureTSOIPv4 = unchecked((uint)16);
+    public const uint kIONetworkFeatureTSOIPv6 = unchecked((uint)32);
+    public const uint kIONetworkFeatureTransmitCompletionStatus = unchecked((uint)64);
+    public const uint kIONetworkFeatureHWTimeStamp = unchecked((uint)128);
+    public const uint kIONetworkFeatureSWTimeStamp = unchecked((uint)256);
+    public const uint kIONetworkFeatureLRO = unchecked((uint)512);
+    public const uint kIOEthernetWakeOnMagicPacket = unchecked((uint)1);
+    public const uint kIOEthernetWakeOnPacketAddressMatch = unchecked((uint)2);
+    public const uint kIOHIDCapsLockState = unchecked((uint)1);
+    public const uint kIOHIDNumLockState = unchecked((uint)2);
+    public const uint kIOHIDActivityUserIdle = unchecked((uint)3);
+    public const uint kIOHIDActivityDisplayOn = unchecked((uint)4);
+    public const uint kIOHIDElementFlagsConstantMask = unchecked((uint)1);
+    public const uint kIOHIDElementFlagsVariableMask = unchecked((uint)2);
+    public const uint kIOHIDElementFlagsRelativeMask = unchecked((uint)4);
+    public const uint kIOHIDElementFlagsWrapMask = unchecked((uint)8);
+    public const uint kIOHIDElementFlagsNonLinearMask = unchecked((uint)16);
+    public const uint kIOHIDElementFlagsNoPreferredMask = unchecked((uint)32);
+    public const uint kIOHIDElementFlagsNullStateMask = unchecked((uint)64);
+    public const uint kIOHIDElementFlagsVolativeMask = unchecked((uint)128);
+    public const uint kIOHIDElementFlagsBufferedByteMask = unchecked((uint)256);
+    public const uint kIOHIDValueScaleTypeCalibrated = unchecked((uint)0);
+    public const uint kIOHIDValueScaleTypePhysical = unchecked((uint)1);
+    public const uint kIOHIDValueScaleTypeExponent = unchecked((uint)2);
+    public const uint kIOHIDValueOptionsFlagRelativeSimple = unchecked((uint)1);
+    public const uint kIOHIDValueOptionsFlagPrevious = unchecked((uint)2);
+    public const uint kIOHIDValueOptionsUpdateElementValues = unchecked((uint)4);
+    public const uint kIOHIDReportOptionNotInterrupt = unchecked((uint)256);
+    public const uint kIOHIDReportOptionVariableSize = unchecked((uint)512);
+    public const uint kIOHIDOptionsTypeNone = unchecked((uint)0);
+    public const uint kIOHIDOptionsTypeSeizeDevice = unchecked((uint)1);
+    public const uint kIOHIDOptionsTypeMaskPrivate = unchecked((uint)16711680);
+    public const uint kIOHIDQueueOptionsTypeNone = unchecked((uint)0);
+    public const uint kIOHIDQueueOptionsTypeEnqueueAll = unchecked((uint)1);
+    public const uint kIOHIDStandardTypeANSI = unchecked((uint)0);
+    public const uint kIOHIDStandardTypeISO = unchecked((uint)1);
+    public const uint kIOHIDStandardTypeJIS = unchecked((uint)2);
+    public const uint kIOHIDStandardTypeUnspecified = unchecked((uint)-1);
+    public const uint kIOHIDKeyboardPhysicalLayoutTypeUnknown = unchecked((uint)0);
+    public const uint kIOHIDKeyboardPhysicalLayoutType101 = unchecked((uint)1);
+    public const uint kIOHIDKeyboardPhysicalLayoutType103 = unchecked((uint)2);
+    public const uint kIOHIDKeyboardPhysicalLayoutType102 = unchecked((uint)3);
+    public const uint kIOHIDKeyboardPhysicalLayoutType104 = unchecked((uint)4);
+    public const uint kIOHIDKeyboardPhysicalLayoutType106 = unchecked((uint)5);
+    public const uint kIOHIDKeyboardPhysicalLayoutTypeVendor = unchecked((uint)6);
+    public const uint kIOHIDAccelerationAlgorithmTypeTable = unchecked((uint)0);
+    public const uint kIOHIDAccelerationAlgorithmTypeParametric = unchecked((uint)1);
+    public const uint kIOHIDAccelerationAlgorithmTypeDefault = unchecked((uint)2);
+    public const ulong kIOUSBLinkSpeedLow = unchecked((ulong)1500000);
+    public const ulong kIOUSBLinkSpeedFull = unchecked((ulong)12000000);
+    public const ulong kIOUSBLinkSpeedHigh = unchecked((ulong)480000000);
+    public const ulong kIOUSBLinkSpeed5Gbps = unchecked((ulong)5000000000);
+    public const ulong kIOUSBLinkSpeed10Gbps = unchecked((ulong)10000000000);
+    public const ulong kIOUSBLinkSpeed20Gbps = unchecked((ulong)20000000000);
+    public const ulong kIOUSBLinkSpeed40Gbps = unchecked((ulong)40000000000);
+    public const ulong kIOUSBLinkSpeed80Gbps = unchecked((ulong)80000000000);
+    public const uint kIOUSBAppleVendorID = unchecked((uint)1452);
+    public const uint kIOUSBConfigurationDescriptorAttributeRemoteWakeCapable = unchecked((uint)32);
+    public const uint kIOUSBConfigurationDescriptorAttributeSelfPowered = unchecked((uint)64);
+    public const uint kIOUSBEndpointDescriptorNumber = unchecked((uint)15);
+    public const uint kIOUSBEndpointDescriptorNumberPhase = unchecked((uint)0);
+    public const uint kIOUSBEndpointDescriptorEndpointAddressReserved = unchecked((uint)112);
+    public const uint kIOUSBEndpointDescriptorDirection = unchecked((uint)128);
+    public const uint kIOUSBEndpointDescriptorDirectionPhase = unchecked((uint)7);
+    public const uint kIOUSBEndpointDescriptorDirectionOut = unchecked((uint)0);
+    public const uint kIOUSBEndpointDescriptorDirectionIn = unchecked((uint)128);
+    public const uint kIOUSBEndpointDescriptorTransferType = unchecked((uint)3);
+    public const uint kIOUSBEndpointDescriptorTransferTypePhase = unchecked((uint)0);
+    public const uint kIOUSBEndpointDescriptorTransferTypeControl = unchecked((uint)0);
+    public const uint kIOUSBEndpointDescriptorTransferTypeIsochronous = unchecked((uint)1);
+    public const uint kIOUSBEndpointDescriptorTransferTypeBulk = unchecked((uint)2);
+    public const uint kIOUSBEndpointDescriptorTransferTypeInterrupt = unchecked((uint)3);
+    public const uint kIOUSBEndpointDescriptorSynchronizationType = unchecked((uint)12);
+    public const uint kIOUSBEndpointDescriptorSynchronizationTypePhase = unchecked((uint)2);
+    public const uint kIOUSBEndpointDescriptorSynchronizationTypeNone = unchecked((uint)0);
+    public const uint kIOUSBEndpointDescriptorSynchronizationTypeAsynchronous = unchecked((uint)4);
+    public const uint kIOUSBEndpointDescriptorSynchronizationTypeAdaptive = unchecked((uint)8);
+    public const uint kIOUSBEndpointDescriptorSynchronizationTypeSynchronous = unchecked((uint)12);
+    public const uint kIOUSBEndpointDescriptorUsageType = unchecked((uint)48);
+    public const uint kIOUSBEndpointDescriptorUsageTypePhase = unchecked((uint)4);
+    public const uint kIOUSBEndpointDescriptorUsageTypeInterruptPeriodic = unchecked((uint)0);
+    public const uint kIOUSBEndpointDescriptorUsageTypeInterruptNotification = unchecked((uint)16);
+    public const uint kIOUSBEndpointDescriptorUsageTypeInterruptReserved1 = unchecked((uint)32);
+    public const uint kIOUSBEndpointDescriptorUsageTypeInterruptReserved2 = unchecked((uint)48);
+    public const uint kIOUSBEndpointDescriptorUsageTypeIsocData = unchecked((uint)0);
+    public const uint kIOUSBEndpointDescriptorUsageTypeIsocFeedback = unchecked((uint)16);
+    public const uint kIOUSBEndpointDescriptorUsageTypeIsocImplicit = unchecked((uint)32);
+    public const uint kIOUSBEndpointDescriptorUsageTypeIsocReserved = unchecked((uint)48);
+    public const uint kIOUSBEndpointDescriptorPacketSize = unchecked((uint)2047);
+    public const uint kIOUSBEndpointDescriptorPacketSizePhase = unchecked((uint)0);
+    public const uint kIOUSBEndpointDescriptorPacketSizeMult = unchecked((uint)6144);
+    public const uint kIOUSBEndpointDescriptorPacketSizeMultPhase = unchecked((uint)11);
+    public const uint kIOUSBEndpointDescriptorReserved = unchecked((uint)57344);
+    public const uint kIOUSBEndpointDescriptorReservedPhase = unchecked((uint)13);
+    public const uint kIOUSBUSB20ExtensionCapabilityLPM = unchecked((uint)2);
+    public const uint kIOUSBUSB20ExtensionCapabilityBESLSupport = unchecked((uint)4);
+    public const uint kIOUSBUSB20ExtensionCapabilityBESLValid = unchecked((uint)8);
+    public const uint kIOUSBUSB20ExtensionCapabilityBESLDValid = unchecked((uint)16);
+    public const uint kIOUSBUSB20ExtensionCapabilityBESL = unchecked((uint)3840);
+    public const uint kIOUSBUSB20ExtensionCapabilityBESLPhase = unchecked((uint)8);
+    public const uint kIOUSBUSB20ExtensionCapabilityBESLD = unchecked((uint)61440);
+    public const uint kIOUSBUSB20ExtensionCapabilityBESLDPhase = unchecked((uint)12);
+    public const uint kIOUSBSuperSpeedDeviceCapabilityLTM = unchecked((uint)2);
+    public const uint kIOUSBSuperSpeedDeviceCapabilityLowSpeed = unchecked((uint)1);
+    public const uint kIOUSBSuperSpeedDeviceCapabilityFullSpeed = unchecked((uint)2);
+    public const uint kIOUSBSuperSpeedDeviceCapabilityHighSpeed = unchecked((uint)4);
+    public const uint kIOUSBSuperSpeedDeviceCapability5Gb = unchecked((uint)8);
+    public const uint kIOUSBSuperSpeedDeviceCapabilitySupportLowSpeed = unchecked((uint)0);
+    public const uint kIOUSBSuperSpeedDeviceCapabilitySupportFullSpeed = unchecked((uint)1);
+    public const uint kIOUSBSuperSpeedDeviceCapabilitySupportHighSpeed = unchecked((uint)2);
+    public const uint kIOUSBSuperSpeedDeviceCapabilitySupport5Gb = unchecked((uint)3);
+    public const uint kIOUSBSuperSpeedDeviceCapabilityU1DevExitLatMax = unchecked((uint)10);
+    public const uint kIOUSBSuperSpeedDeviceCapabilityU2DevExitLatMax = unchecked((uint)2047);
+    public const uint kIOUSBSuperSpeedPlusDeviceCapabilitySublinkSpeedAttrCount = unchecked((uint)31);
+    public const uint kIOUSBSuperSpeedPlusDeviceCapabilitySublinkSpeedAttrCountPhase = unchecked((uint)0);
+    public const uint kIOUSBSuperSpeedPlusDeviceCapabilitySublinkSpeedIdCount = unchecked((uint)480);
+    public const uint kIOUSBSuperSpeedPlusDeviceCapabilitySublinkSpeedIdCountPhase = unchecked((uint)5);
+    public const uint kIOUSBSuperSpeedPlusDeviceCapabilitySublinkMinSpeedId = unchecked((uint)15);
+    public const uint kIOUSBSuperSpeedPlusDeviceCapabilitySublinkMinSpeedIdPhase = unchecked((uint)0);
+    public const uint kIOUSBSuperSpeedPlusDeviceCapabilityReserved = unchecked((uint)240);
+    public const uint kIOUSBSuperSpeedPlusDeviceCapabilityReservedPhase = unchecked((uint)4);
+    public const uint kIOUSBSuperSpeedPlusDeviceCapabilityMinRxLaneCount = unchecked((uint)3840);
+    public const uint kIOUSBSuperSpeedPlusDeviceCapabilityMinRxLaneCountPhase = unchecked((uint)8);
+    public const uint kIOUSBSuperSpeedPlusDeviceCapabilityMinTxLaneCount = unchecked((uint)61440);
+    public const uint kIOUSBSuperSpeedPlusDeviceCapabilityMinTxLaneCountPhase = unchecked((uint)12);
+    public const uint kIOUSBSuperSpeedPlusDeviceCapabilitySublinkSpeedId = unchecked((uint)15);
+    public const uint kIOUSBSuperSpeedPlusDeviceCapabilitySublinkSpeedIdPhase = unchecked((uint)0);
+    public const uint kIOUSBSuperSpeedPlusDeviceCapabilitySublinkLSE = unchecked((uint)48);
+    public const uint kIOUSBSuperSpeedPlusDeviceCapabilitySublinkLSEPhase = unchecked((uint)4);
+    public const uint kIOUSBSuperSpeedPlusDeviceCapabilitySublinkLSEBits = unchecked((uint)0);
+    public const uint kIOUSBSuperSpeedPlusDeviceCapabilitySublinkLSEKbits = unchecked((uint)16);
+    public const uint kIOUSBSuperSpeedPlusDeviceCapabilitySublinkLSEMbits = unchecked((uint)32);
+    public const uint kIOUSBSuperSpeedPlusDeviceCapabilitySublinkLSEGbits = unchecked((uint)48);
+    public const uint kIOUSBSuperSpeedPlusDeviceCapabilitySublinkType = unchecked((uint)192);
+    public const uint kIOUSBSuperSpeedPlusDeviceCapabilitySublinkTypePhase = unchecked((uint)6);
+    public const uint kIOUSBSuperSpeedPlusDeviceCapabilitySublinkSymmetry = unchecked((uint)64);
+    public const uint kIOUSBSuperSpeedPlusDeviceCapabilitySublinkSymmetryPhase = unchecked((uint)6);
+    public const uint kIOUSBSuperSpeedPlusDeviceCapabilitySublinkSymmetric = unchecked((uint)0);
+    public const uint kIOUSBSuperSpeedPlusDeviceCapabilitySublinkAsymmetric = unchecked((uint)64);
+    public const uint kIOUSBSuperSpeedPlusDeviceCapabilitySublinkDirection = unchecked((uint)128);
+    public const uint kIOUSBSuperSpeedPlusDeviceCapabilitySublinkDirectionPhase = unchecked((uint)7);
+    public const uint kIOUSBSuperSpeedPlusDeviceCapabilitySublinkDirectionRx = unchecked((uint)0);
+    public const uint kIOUSBSuperSpeedPlusDeviceCapabilitySublinkDirectionTx = unchecked((uint)128);
+    public const uint kIOUSBSuperSpeedPlusDeviceCapabilitySublinkReserved = unchecked((uint)16128);
+    public const uint kIOUSBSuperSpeedPlusDeviceCapabilitySublinkReservedPhase = unchecked((uint)8);
+    public const uint kIOUSBSuperSpeedPlusDeviceCapabilitySublinkProtocol = unchecked((uint)49152);
+    public const uint kIOUSBSuperSpeedPlusDeviceCapabilitySublinkProtocolPhase = unchecked((uint)14);
+    public const uint kIOUSBSuperSpeedPlusDeviceCapabilitySublinkSpeedMantissa = unchecked((uint)-65536);
+    public const uint kIOUSBSuperSpeedPlusDeviceCapabilitySublinkSpeedMantissaPhase = unchecked((uint)16);
+    public const uint kIOUSBSuperSpeedEndpointCompanionDescriptorMaxBurst = unchecked((uint)255);
+    public const uint kIOUSBSuperSpeedEndpointCompanionDescriptorMaxBurstPhase = unchecked((uint)0);
+    public const uint kIOUSBSuperSpeedEndpointCompanionDescriptorBulkMaxStreams = unchecked((uint)31);
+    public const uint kIOUSBSuperSpeedEndpointCompanionDescriptorBulkMaxStreamsPhase = unchecked((uint)0);
+    public const uint kIOUSBSuperSpeedEndpointCompanionDescriptorBulkReserved = unchecked((uint)224);
+    public const uint kIOUSBSuperSpeedEndpointCompanionDescriptorBulkReservedPhase = unchecked((uint)5);
+    public const uint kIOUSBSuperSpeedEndpointCompanionDescriptorIsocMult = unchecked((uint)3);
+    public const uint kIOUSBSuperSpeedEndpointCompanionDescriptorIsocMultPhase = unchecked((uint)0);
+    public const uint kIOUSBSuperSpeedEndpointCompanionDescriptorIsocReserved = unchecked((uint)124);
+    public const uint kIOUSBSuperSpeedEndpointCompanionDescriptorIsocReservedPhase = unchecked((uint)2);
+    public const uint kIOUSBSuperSpeedEndpointCompanionDescriptorSSPIsocCompanion = unchecked((uint)128);
+    public const uint kIOUSBSuperSpeedHubCharacteristicsPowerSwitchingMask = unchecked((uint)3);
+    public const uint kIOUSBSuperSpeedHubCharacteristicsPowerSwitchingGanged = unchecked((uint)0);
+    public const uint kIOUSBSuperSpeedHubCharacteristicsPowerSwitchingIndividual = unchecked((uint)1);
+    public const uint kIOUSBSuperSpeedHubCharacteristicsCompoundDevice = unchecked((uint)4);
+    public const uint kIOUSBSuperSpeedHubCharacteristicsOverCurrentMask = unchecked((uint)24);
+    public const uint kIOUSBSuperSpeedHubCharacteristicsOverCurrentGlobal = unchecked((uint)0);
+    public const uint kIOUSBSuperSpeedHubCharacteristicsOverCurrentIndividual = unchecked((uint)8);
+    public const uint kIOUSBSuperSpeedHubCharacteristicsReserved = unchecked((uint)65504);
+    public const uint kIOUSBSuperSpeedHubDecodeLatencyMax = unchecked((uint)10);
+    public const uint kIOUSBSuperSpeedHubDelayMax = unchecked((uint)400);
+    public const uint kIOUSBDeviceRequestGetStatus = unchecked((uint)0);
+    public const uint kIOUSBDeviceRequestClearFeature = unchecked((uint)1);
+    public const uint kIOUSBDeviceRequestGetState = unchecked((uint)2);
+    public const uint kIOUSBDeviceRequestSetFeature = unchecked((uint)3);
+    public const uint kIOUSBDeviceRequestSetAddress = unchecked((uint)5);
+    public const uint kIOUSBDeviceRequestGetDescriptor = unchecked((uint)6);
+    public const uint kIOUSBDeviceRequestSetDescriptor = unchecked((uint)7);
+    public const uint kIOUSBDeviceRequestGetConfiguration = unchecked((uint)8);
+    public const uint kIOUSBDeviceRequestSetConfiguration = unchecked((uint)9);
+    public const uint kIOUSBDeviceRequestGetInterface = unchecked((uint)10);
+    public const uint kIOUSBDeviceRequestSetInterface = unchecked((uint)11);
+    public const uint kIOUSBDeviceRequestSynchFrame = unchecked((uint)12);
+    public const uint kIOUSBDeviceRequestSetSel = unchecked((uint)48);
+    public const uint kIOUSBDeviceRequestSetIsochronousDelay = unchecked((uint)49);
+    public const uint kIOUSBDeviceStatusSelfPowered = unchecked((uint)1);
+    public const uint kIOUSBDeviceStatusRemoteWakeEnable = unchecked((uint)2);
+    public const uint kIOUSBDeviceStatusU1Enable = unchecked((uint)4);
+    public const uint kIOUSBDeviceStatusU2Enable = unchecked((uint)8);
+    public const uint kIOUSBDeviceStatusLTMEnable = unchecked((uint)16);
+    public const uint kIOUSBInterfaceStatusRemoteWakeCapable = unchecked((uint)1);
+    public const uint kIOUSBInterfaceStatusRemoteWakeEnable = unchecked((uint)2);
+    public const uint IOUSBEndpointStatusHalt = unchecked((uint)1);
+    public const uint kIOUSBDeviceFeatureSelectorRemoteWakeup = unchecked((uint)1);
+    public const uint kIOUSBDeviceFeatureSelectorTestMode = unchecked((uint)2);
+    public const uint kIOUSBDeviceFeatureSelectorU1Enable = unchecked((uint)48);
+    public const uint kIOUSBDeviceFeatureSelectorU2Enable = unchecked((uint)49);
+    public const uint kIOUSBDeviceFeatureSelectorLTMEnable = unchecked((uint)50);
+    public const uint kIOUSBInterfaceFeatureSelectorSuspend = unchecked((uint)0);
+    public const uint IOUSBEndpointFeatureSelectorStall = unchecked((uint)0);
+    public const uint kIOUSBInterfaceSuspendLowPower = unchecked((uint)1);
+    public const uint kIOUSBInterfaceSuspendRemoteWakeEnable = unchecked((uint)2);
+    public const uint kIOUSBHubPort2PortExitLatencyNs = unchecked((uint)1000);
+    public const uint kIOUSBHubDelayNs = unchecked((uint)400);
+    public const uint kIOUSBPingResponseTimeNs = unchecked((uint)400);
+    public const uint kIOUSB30RetimerDepthLimit = unchecked((uint)4);
     private static class Cache_IOMainPort { internal static nint Value; }
     public static int IOMainPort(uint arg_bootstrapPort, uint* arg_mainPort) =>
         ((delegate* unmanaged<uint, uint*, int>) ObjCRuntime.Export(ref Cache_IOMainPort.Value, Native.Library, "IOMainPort"))(arg_bootstrapPort, arg_mainPort);

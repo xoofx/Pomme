@@ -50,6 +50,19 @@ public static unsafe partial class Tcl
         [FieldOffset(24)] public void* updateStringProc;
         [FieldOffset(32)] public void* setFromAnyProc;
     }
+    [StructLayout(LayoutKind.Explicit, Size = 248, Pack = 8)]
+    public partial struct Tcl_SavedResult
+    {
+        [FieldOffset(0)] public sbyte* result;
+        [FieldOffset(8)] public void* freeProc;
+        [FieldOffset(16)] public void* objResultPtr;
+        [FieldOffset(24)] public sbyte* appendResult;
+        [FieldOffset(32)] public int appendAvl;
+        [FieldOffset(36)] public int appendUsed;
+        [System.Runtime.CompilerServices.InlineArray(201)]
+        public struct Array_resultSpace { private sbyte _element0; }
+        [FieldOffset(40)] public Array_resultSpace resultSpace;
+    }
     [StructLayout(LayoutKind.Explicit, Size = 40, Pack = 8)]
     public partial struct Tcl_Namespace
     {
@@ -88,6 +101,16 @@ public static unsafe partial class Tcl
         [FieldOffset(40)] public void* deleteProc;
         [FieldOffset(48)] public void* deleteData;
         [FieldOffset(56)] public Tcl.Tcl_Namespace* namespacePtr;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 216, Pack = 8)]
+    public partial struct Tcl_DString
+    {
+        [FieldOffset(0)] public sbyte* @string;
+        [FieldOffset(8)] public int length;
+        [FieldOffset(12)] public int spaceAvl;
+        [System.Runtime.CompilerServices.InlineArray(200)]
+        public struct Array_staticSpace { private sbyte _element0; }
+        [FieldOffset(16)] public Array_staticSpace staticSpace;
     }
     [StructLayout(LayoutKind.Explicit, Size = 40, Pack = 8)]
     public partial struct Tcl_HashKeyType
@@ -212,6 +235,27 @@ public static unsafe partial class Tcl
         [FieldOffset(8)] public sbyte* start;
         [FieldOffset(16)] public int size;
         [FieldOffset(20)] public int numComponents;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 576, Pack = 8)]
+    public partial struct Tcl_Parse
+    {
+        [FieldOffset(0)] public sbyte* commentStart;
+        [FieldOffset(8)] public int commentSize;
+        [FieldOffset(16)] public sbyte* commandStart;
+        [FieldOffset(24)] public int commandSize;
+        [FieldOffset(28)] public int numWords;
+        [FieldOffset(32)] public Tcl.Tcl_Token* tokenPtr;
+        [FieldOffset(40)] public int numTokens;
+        [FieldOffset(44)] public int tokensAvailable;
+        [FieldOffset(48)] public int errorType;
+        [FieldOffset(56)] public sbyte* @string;
+        [FieldOffset(64)] public sbyte* end;
+        [FieldOffset(72)] public Tcl.Tcl_Interp* interp;
+        [FieldOffset(80)] public sbyte* term;
+        [FieldOffset(88)] public int incomplete;
+        [System.Runtime.CompilerServices.InlineArray(20)]
+        public struct Array_staticTokens { private Tcl.Tcl_Token _element0; }
+        [FieldOffset(96)] public Array_staticTokens staticTokens;
     }
     [StructLayout(LayoutKind.Explicit, Size = 16, Pack = 8)]
     public partial struct Tcl_Config
@@ -861,8 +905,8 @@ public static unsafe partial class Tcl
     public static sbyte* Tcl_PkgInitStubsCheck(Tcl.Tcl_Interp* arg_interp, sbyte* arg_version, int arg_exact) =>
         ((delegate* unmanaged<Tcl.Tcl_Interp*, sbyte*, int, sbyte*>) ObjCRuntime.Export(ref Cache_Tcl_PkgInitStubsCheck.Value, Native.Library, "Tcl_PkgInitStubsCheck"))(arg_interp, arg_version, arg_exact);
     private static class Cache_Tcl_GetMemoryInfo { internal static nint Value; }
-    public static void Tcl_GetMemoryInfo(void* arg_dsPtr) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_Tcl_GetMemoryInfo.Value, Native.Library, "Tcl_GetMemoryInfo"))(arg_dsPtr);
+    public static void Tcl_GetMemoryInfo(Tcl.Tcl_DString* arg_dsPtr) =>
+        ((delegate* unmanaged<Tcl.Tcl_DString*, void>) ObjCRuntime.Export(ref Cache_Tcl_GetMemoryInfo.Value, Native.Library, "Tcl_GetMemoryInfo"))(arg_dsPtr);
     private static class Cache_Tcl_PkgProvideEx { internal static nint Value; }
     public static int Tcl_PkgProvideEx(Tcl.Tcl_Interp* arg_interp, sbyte* arg_name, sbyte* arg_version, void* arg_clientData) =>
         ((delegate* unmanaged<Tcl.Tcl_Interp*, sbyte*, sbyte*, void*, int>) ObjCRuntime.Export(ref Cache_Tcl_PkgProvideEx.Value, Native.Library, "Tcl_PkgProvideEx"))(arg_interp, arg_name, arg_version, arg_clientData);
@@ -1206,32 +1250,32 @@ public static unsafe partial class Tcl
     public static void Tcl_DoWhenIdle(void* arg_proc, void* arg_clientData) =>
         ((delegate* unmanaged<void*, void*, void>) ObjCRuntime.Export(ref Cache_Tcl_DoWhenIdle.Value, Native.Library, "Tcl_DoWhenIdle"))(arg_proc, arg_clientData);
     private static class Cache_Tcl_DStringAppend { internal static nint Value; }
-    public static sbyte* Tcl_DStringAppend(void* arg_dsPtr, sbyte* arg_bytes, int arg_length) =>
-        ((delegate* unmanaged<void*, sbyte*, int, sbyte*>) ObjCRuntime.Export(ref Cache_Tcl_DStringAppend.Value, Native.Library, "Tcl_DStringAppend"))(arg_dsPtr, arg_bytes, arg_length);
+    public static sbyte* Tcl_DStringAppend(Tcl.Tcl_DString* arg_dsPtr, sbyte* arg_bytes, int arg_length) =>
+        ((delegate* unmanaged<Tcl.Tcl_DString*, sbyte*, int, sbyte*>) ObjCRuntime.Export(ref Cache_Tcl_DStringAppend.Value, Native.Library, "Tcl_DStringAppend"))(arg_dsPtr, arg_bytes, arg_length);
     private static class Cache_Tcl_DStringAppendElement { internal static nint Value; }
-    public static sbyte* Tcl_DStringAppendElement(void* arg_dsPtr, sbyte* arg_element) =>
-        ((delegate* unmanaged<void*, sbyte*, sbyte*>) ObjCRuntime.Export(ref Cache_Tcl_DStringAppendElement.Value, Native.Library, "Tcl_DStringAppendElement"))(arg_dsPtr, arg_element);
+    public static sbyte* Tcl_DStringAppendElement(Tcl.Tcl_DString* arg_dsPtr, sbyte* arg_element) =>
+        ((delegate* unmanaged<Tcl.Tcl_DString*, sbyte*, sbyte*>) ObjCRuntime.Export(ref Cache_Tcl_DStringAppendElement.Value, Native.Library, "Tcl_DStringAppendElement"))(arg_dsPtr, arg_element);
     private static class Cache_Tcl_DStringEndSublist { internal static nint Value; }
-    public static void Tcl_DStringEndSublist(void* arg_dsPtr) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_Tcl_DStringEndSublist.Value, Native.Library, "Tcl_DStringEndSublist"))(arg_dsPtr);
+    public static void Tcl_DStringEndSublist(Tcl.Tcl_DString* arg_dsPtr) =>
+        ((delegate* unmanaged<Tcl.Tcl_DString*, void>) ObjCRuntime.Export(ref Cache_Tcl_DStringEndSublist.Value, Native.Library, "Tcl_DStringEndSublist"))(arg_dsPtr);
     private static class Cache_Tcl_DStringFree { internal static nint Value; }
-    public static void Tcl_DStringFree(void* arg_dsPtr) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_Tcl_DStringFree.Value, Native.Library, "Tcl_DStringFree"))(arg_dsPtr);
+    public static void Tcl_DStringFree(Tcl.Tcl_DString* arg_dsPtr) =>
+        ((delegate* unmanaged<Tcl.Tcl_DString*, void>) ObjCRuntime.Export(ref Cache_Tcl_DStringFree.Value, Native.Library, "Tcl_DStringFree"))(arg_dsPtr);
     private static class Cache_Tcl_DStringGetResult { internal static nint Value; }
-    public static void Tcl_DStringGetResult(Tcl.Tcl_Interp* arg_interp, void* arg_dsPtr) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, void*, void>) ObjCRuntime.Export(ref Cache_Tcl_DStringGetResult.Value, Native.Library, "Tcl_DStringGetResult"))(arg_interp, arg_dsPtr);
+    public static void Tcl_DStringGetResult(Tcl.Tcl_Interp* arg_interp, Tcl.Tcl_DString* arg_dsPtr) =>
+        ((delegate* unmanaged<Tcl.Tcl_Interp*, Tcl.Tcl_DString*, void>) ObjCRuntime.Export(ref Cache_Tcl_DStringGetResult.Value, Native.Library, "Tcl_DStringGetResult"))(arg_interp, arg_dsPtr);
     private static class Cache_Tcl_DStringInit { internal static nint Value; }
-    public static void Tcl_DStringInit(void* arg_dsPtr) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_Tcl_DStringInit.Value, Native.Library, "Tcl_DStringInit"))(arg_dsPtr);
+    public static void Tcl_DStringInit(Tcl.Tcl_DString* arg_dsPtr) =>
+        ((delegate* unmanaged<Tcl.Tcl_DString*, void>) ObjCRuntime.Export(ref Cache_Tcl_DStringInit.Value, Native.Library, "Tcl_DStringInit"))(arg_dsPtr);
     private static class Cache_Tcl_DStringResult { internal static nint Value; }
-    public static void Tcl_DStringResult(Tcl.Tcl_Interp* arg_interp, void* arg_dsPtr) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, void*, void>) ObjCRuntime.Export(ref Cache_Tcl_DStringResult.Value, Native.Library, "Tcl_DStringResult"))(arg_interp, arg_dsPtr);
+    public static void Tcl_DStringResult(Tcl.Tcl_Interp* arg_interp, Tcl.Tcl_DString* arg_dsPtr) =>
+        ((delegate* unmanaged<Tcl.Tcl_Interp*, Tcl.Tcl_DString*, void>) ObjCRuntime.Export(ref Cache_Tcl_DStringResult.Value, Native.Library, "Tcl_DStringResult"))(arg_interp, arg_dsPtr);
     private static class Cache_Tcl_DStringSetLength { internal static nint Value; }
-    public static void Tcl_DStringSetLength(void* arg_dsPtr, int arg_length) =>
-        ((delegate* unmanaged<void*, int, void>) ObjCRuntime.Export(ref Cache_Tcl_DStringSetLength.Value, Native.Library, "Tcl_DStringSetLength"))(arg_dsPtr, arg_length);
+    public static void Tcl_DStringSetLength(Tcl.Tcl_DString* arg_dsPtr, int arg_length) =>
+        ((delegate* unmanaged<Tcl.Tcl_DString*, int, void>) ObjCRuntime.Export(ref Cache_Tcl_DStringSetLength.Value, Native.Library, "Tcl_DStringSetLength"))(arg_dsPtr, arg_length);
     private static class Cache_Tcl_DStringStartSublist { internal static nint Value; }
-    public static void Tcl_DStringStartSublist(void* arg_dsPtr) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_Tcl_DStringStartSublist.Value, Native.Library, "Tcl_DStringStartSublist"))(arg_dsPtr);
+    public static void Tcl_DStringStartSublist(Tcl.Tcl_DString* arg_dsPtr) =>
+        ((delegate* unmanaged<Tcl.Tcl_DString*, void>) ObjCRuntime.Export(ref Cache_Tcl_DStringStartSublist.Value, Native.Library, "Tcl_DStringStartSublist"))(arg_dsPtr);
     private static class Cache_Tcl_Eof { internal static nint Value; }
     public static int Tcl_Eof(void* arg_chan) =>
         ((delegate* unmanaged<void*, int>) ObjCRuntime.Export(ref Cache_Tcl_Eof.Value, Native.Library, "Tcl_Eof"))(arg_chan);
@@ -1326,8 +1370,8 @@ public static unsafe partial class Tcl
     public static sbyte* Tcl_GetChannelName(void* arg_chan) =>
         ((delegate* unmanaged<void*, sbyte*>) ObjCRuntime.Export(ref Cache_Tcl_GetChannelName.Value, Native.Library, "Tcl_GetChannelName"))(arg_chan);
     private static class Cache_Tcl_GetChannelOption { internal static nint Value; }
-    public static int Tcl_GetChannelOption(Tcl.Tcl_Interp* arg_interp, void* arg_chan, sbyte* arg_optionName, void* arg_dsPtr) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, void*, sbyte*, void*, int>) ObjCRuntime.Export(ref Cache_Tcl_GetChannelOption.Value, Native.Library, "Tcl_GetChannelOption"))(arg_interp, arg_chan, arg_optionName, arg_dsPtr);
+    public static int Tcl_GetChannelOption(Tcl.Tcl_Interp* arg_interp, void* arg_chan, sbyte* arg_optionName, Tcl.Tcl_DString* arg_dsPtr) =>
+        ((delegate* unmanaged<Tcl.Tcl_Interp*, void*, sbyte*, Tcl.Tcl_DString*, int>) ObjCRuntime.Export(ref Cache_Tcl_GetChannelOption.Value, Native.Library, "Tcl_GetChannelOption"))(arg_interp, arg_chan, arg_optionName, arg_dsPtr);
     private static class Cache_Tcl_GetChannelType { internal static nint Value; }
     public static Tcl.Tcl_ChannelType* Tcl_GetChannelType(void* arg_chan) =>
         ((delegate* unmanaged<void*, Tcl.Tcl_ChannelType*>) ObjCRuntime.Export(ref Cache_Tcl_GetChannelType.Value, Native.Library, "Tcl_GetChannelType"))(arg_chan);
@@ -1362,8 +1406,8 @@ public static unsafe partial class Tcl
     public static Tcl.Tcl_PathType Tcl_GetPathType(sbyte* arg_path) =>
         ((delegate* unmanaged<sbyte*, Tcl.Tcl_PathType>) ObjCRuntime.Export(ref Cache_Tcl_GetPathType.Value, Native.Library, "Tcl_GetPathType"))(arg_path);
     private static class Cache_Tcl_Gets { internal static nint Value; }
-    public static int Tcl_Gets(void* arg_chan, void* arg_dsPtr) =>
-        ((delegate* unmanaged<void*, void*, int>) ObjCRuntime.Export(ref Cache_Tcl_Gets.Value, Native.Library, "Tcl_Gets"))(arg_chan, arg_dsPtr);
+    public static int Tcl_Gets(void* arg_chan, Tcl.Tcl_DString* arg_dsPtr) =>
+        ((delegate* unmanaged<void*, Tcl.Tcl_DString*, int>) ObjCRuntime.Export(ref Cache_Tcl_Gets.Value, Native.Library, "Tcl_Gets"))(arg_chan, arg_dsPtr);
     private static class Cache_Tcl_GetsObj { internal static nint Value; }
     public static int Tcl_GetsObj(void* arg_chan, void* arg_objPtr) =>
         ((delegate* unmanaged<void*, void*, int>) ObjCRuntime.Export(ref Cache_Tcl_GetsObj.Value, Native.Library, "Tcl_GetsObj"))(arg_chan, arg_objPtr);
@@ -1413,8 +1457,8 @@ public static unsafe partial class Tcl
     public static int Tcl_IsSafe(Tcl.Tcl_Interp* arg_interp) =>
         ((delegate* unmanaged<Tcl.Tcl_Interp*, int>) ObjCRuntime.Export(ref Cache_Tcl_IsSafe.Value, Native.Library, "Tcl_IsSafe"))(arg_interp);
     private static class Cache_Tcl_JoinPath { internal static nint Value; }
-    public static sbyte* Tcl_JoinPath(int arg_argc, sbyte** arg_argv, void* arg_resultPtr) =>
-        ((delegate* unmanaged<int, sbyte**, void*, sbyte*>) ObjCRuntime.Export(ref Cache_Tcl_JoinPath.Value, Native.Library, "Tcl_JoinPath"))(arg_argc, arg_argv, arg_resultPtr);
+    public static sbyte* Tcl_JoinPath(int arg_argc, sbyte** arg_argv, Tcl.Tcl_DString* arg_resultPtr) =>
+        ((delegate* unmanaged<int, sbyte**, Tcl.Tcl_DString*, sbyte*>) ObjCRuntime.Export(ref Cache_Tcl_JoinPath.Value, Native.Library, "Tcl_JoinPath"))(arg_argc, arg_argv, arg_resultPtr);
     private static class Cache_Tcl_LinkVar { internal static nint Value; }
     public static int Tcl_LinkVar(Tcl.Tcl_Interp* arg_interp, sbyte* arg_varName, sbyte* arg_addr, int arg_type) =>
         ((delegate* unmanaged<Tcl.Tcl_Interp*, sbyte*, sbyte*, int, int>) ObjCRuntime.Export(ref Cache_Tcl_LinkVar.Value, Native.Library, "Tcl_LinkVar"))(arg_interp, arg_varName, arg_addr, arg_type);
@@ -1596,8 +1640,8 @@ public static unsafe partial class Tcl
     public static int Tcl_TraceVar2(Tcl.Tcl_Interp* arg_interp, sbyte* arg_part1, sbyte* arg_part2, int arg_flags, void* arg_proc, void* arg_clientData) =>
         ((delegate* unmanaged<Tcl.Tcl_Interp*, sbyte*, sbyte*, int, void*, void*, int>) ObjCRuntime.Export(ref Cache_Tcl_TraceVar2.Value, Native.Library, "Tcl_TraceVar2"))(arg_interp, arg_part1, arg_part2, arg_flags, arg_proc, arg_clientData);
     private static class Cache_Tcl_TranslateFileName { internal static nint Value; }
-    public static sbyte* Tcl_TranslateFileName(Tcl.Tcl_Interp* arg_interp, sbyte* arg_name, void* arg_bufferPtr) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, sbyte*, void*, sbyte*>) ObjCRuntime.Export(ref Cache_Tcl_TranslateFileName.Value, Native.Library, "Tcl_TranslateFileName"))(arg_interp, arg_name, arg_bufferPtr);
+    public static sbyte* Tcl_TranslateFileName(Tcl.Tcl_Interp* arg_interp, sbyte* arg_name, Tcl.Tcl_DString* arg_bufferPtr) =>
+        ((delegate* unmanaged<Tcl.Tcl_Interp*, sbyte*, Tcl.Tcl_DString*, sbyte*>) ObjCRuntime.Export(ref Cache_Tcl_TranslateFileName.Value, Native.Library, "Tcl_TranslateFileName"))(arg_interp, arg_name, arg_bufferPtr);
     private static class Cache_Tcl_Ungets { internal static nint Value; }
     public static int Tcl_Ungets(void* arg_chan, sbyte* arg_str, int arg_len, int arg_atHead) =>
         ((delegate* unmanaged<void*, sbyte*, int, int, int>) ObjCRuntime.Export(ref Cache_Tcl_Ungets.Value, Native.Library, "Tcl_Ungets"))(arg_chan, arg_str, arg_len, arg_atHead);
@@ -1713,8 +1757,8 @@ public static unsafe partial class Tcl
     public static void Tcl_DeleteThreadExitHandler(void* arg_proc, void* arg_clientData) =>
         ((delegate* unmanaged<void*, void*, void>) ObjCRuntime.Export(ref Cache_Tcl_DeleteThreadExitHandler.Value, Native.Library, "Tcl_DeleteThreadExitHandler"))(arg_proc, arg_clientData);
     private static class Cache_Tcl_DiscardResult { internal static nint Value; }
-    public static void Tcl_DiscardResult(void* arg_statePtr) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_Tcl_DiscardResult.Value, Native.Library, "Tcl_DiscardResult"))(arg_statePtr);
+    public static void Tcl_DiscardResult(Tcl.Tcl_SavedResult* arg_statePtr) =>
+        ((delegate* unmanaged<Tcl.Tcl_SavedResult*, void>) ObjCRuntime.Export(ref Cache_Tcl_DiscardResult.Value, Native.Library, "Tcl_DiscardResult"))(arg_statePtr);
     private static class Cache_Tcl_EvalEx { internal static nint Value; }
     public static int Tcl_EvalEx(Tcl.Tcl_Interp* arg_interp, sbyte* arg_script, int arg_numBytes, int arg_flags) =>
         ((delegate* unmanaged<Tcl.Tcl_Interp*, sbyte*, int, int, int>) ObjCRuntime.Export(ref Cache_Tcl_EvalEx.Value, Native.Library, "Tcl_EvalEx"))(arg_interp, arg_script, arg_numBytes, arg_flags);
@@ -1731,8 +1775,8 @@ public static unsafe partial class Tcl
     public static int Tcl_ExternalToUtf(Tcl.Tcl_Interp* arg_interp, void* arg_encoding, sbyte* arg_src, int arg_srcLen, int arg_flags, void** arg_statePtr, sbyte* arg_dst, int arg_dstLen, int* arg_srcReadPtr, int* arg_dstWrotePtr, int* arg_dstCharsPtr) =>
         ((delegate* unmanaged<Tcl.Tcl_Interp*, void*, sbyte*, int, int, void**, sbyte*, int, int*, int*, int*, int>) ObjCRuntime.Export(ref Cache_Tcl_ExternalToUtf.Value, Native.Library, "Tcl_ExternalToUtf"))(arg_interp, arg_encoding, arg_src, arg_srcLen, arg_flags, arg_statePtr, arg_dst, arg_dstLen, arg_srcReadPtr, arg_dstWrotePtr, arg_dstCharsPtr);
     private static class Cache_Tcl_ExternalToUtfDString { internal static nint Value; }
-    public static sbyte* Tcl_ExternalToUtfDString(void* arg_encoding, sbyte* arg_src, int arg_srcLen, void* arg_dsPtr) =>
-        ((delegate* unmanaged<void*, sbyte*, int, void*, sbyte*>) ObjCRuntime.Export(ref Cache_Tcl_ExternalToUtfDString.Value, Native.Library, "Tcl_ExternalToUtfDString"))(arg_encoding, arg_src, arg_srcLen, arg_dsPtr);
+    public static sbyte* Tcl_ExternalToUtfDString(void* arg_encoding, sbyte* arg_src, int arg_srcLen, Tcl.Tcl_DString* arg_dsPtr) =>
+        ((delegate* unmanaged<void*, sbyte*, int, Tcl.Tcl_DString*, sbyte*>) ObjCRuntime.Export(ref Cache_Tcl_ExternalToUtfDString.Value, Native.Library, "Tcl_ExternalToUtfDString"))(arg_encoding, arg_src, arg_srcLen, arg_dsPtr);
     private static class Cache_Tcl_FinalizeThread { internal static nint Value; }
     public static void Tcl_FinalizeThread() =>
         ((delegate* unmanaged<void>) ObjCRuntime.Export(ref Cache_Tcl_FinalizeThread.Value, Native.Library, "Tcl_FinalizeThread"))();
@@ -1785,11 +1829,11 @@ public static unsafe partial class Tcl
     public static int Tcl_ReadChars(void* arg_channel, void* arg_objPtr, int arg_charsToRead, int arg_appendFlag) =>
         ((delegate* unmanaged<void*, void*, int, int, int>) ObjCRuntime.Export(ref Cache_Tcl_ReadChars.Value, Native.Library, "Tcl_ReadChars"))(arg_channel, arg_objPtr, arg_charsToRead, arg_appendFlag);
     private static class Cache_Tcl_RestoreResult { internal static nint Value; }
-    public static void Tcl_RestoreResult(Tcl.Tcl_Interp* arg_interp, void* arg_statePtr) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, void*, void>) ObjCRuntime.Export(ref Cache_Tcl_RestoreResult.Value, Native.Library, "Tcl_RestoreResult"))(arg_interp, arg_statePtr);
+    public static void Tcl_RestoreResult(Tcl.Tcl_Interp* arg_interp, Tcl.Tcl_SavedResult* arg_statePtr) =>
+        ((delegate* unmanaged<Tcl.Tcl_Interp*, Tcl.Tcl_SavedResult*, void>) ObjCRuntime.Export(ref Cache_Tcl_RestoreResult.Value, Native.Library, "Tcl_RestoreResult"))(arg_interp, arg_statePtr);
     private static class Cache_Tcl_SaveResult { internal static nint Value; }
-    public static void Tcl_SaveResult(Tcl.Tcl_Interp* arg_interp, void* arg_statePtr) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, void*, void>) ObjCRuntime.Export(ref Cache_Tcl_SaveResult.Value, Native.Library, "Tcl_SaveResult"))(arg_interp, arg_statePtr);
+    public static void Tcl_SaveResult(Tcl.Tcl_Interp* arg_interp, Tcl.Tcl_SavedResult* arg_statePtr) =>
+        ((delegate* unmanaged<Tcl.Tcl_Interp*, Tcl.Tcl_SavedResult*, void>) ObjCRuntime.Export(ref Cache_Tcl_SaveResult.Value, Native.Library, "Tcl_SaveResult"))(arg_interp, arg_statePtr);
     private static class Cache_Tcl_SetSystemEncoding { internal static nint Value; }
     public static int Tcl_SetSystemEncoding(Tcl.Tcl_Interp* arg_interp, sbyte* arg_name) =>
         ((delegate* unmanaged<Tcl.Tcl_Interp*, sbyte*, int>) ObjCRuntime.Export(ref Cache_Tcl_SetSystemEncoding.Value, Native.Library, "Tcl_SetSystemEncoding"))(arg_interp, arg_name);
@@ -1842,8 +1886,8 @@ public static unsafe partial class Tcl
     public static int Tcl_UtfToExternal(Tcl.Tcl_Interp* arg_interp, void* arg_encoding, sbyte* arg_src, int arg_srcLen, int arg_flags, void** arg_statePtr, sbyte* arg_dst, int arg_dstLen, int* arg_srcReadPtr, int* arg_dstWrotePtr, int* arg_dstCharsPtr) =>
         ((delegate* unmanaged<Tcl.Tcl_Interp*, void*, sbyte*, int, int, void**, sbyte*, int, int*, int*, int*, int>) ObjCRuntime.Export(ref Cache_Tcl_UtfToExternal.Value, Native.Library, "Tcl_UtfToExternal"))(arg_interp, arg_encoding, arg_src, arg_srcLen, arg_flags, arg_statePtr, arg_dst, arg_dstLen, arg_srcReadPtr, arg_dstWrotePtr, arg_dstCharsPtr);
     private static class Cache_Tcl_UtfToExternalDString { internal static nint Value; }
-    public static sbyte* Tcl_UtfToExternalDString(void* arg_encoding, sbyte* arg_src, int arg_srcLen, void* arg_dsPtr) =>
-        ((delegate* unmanaged<void*, sbyte*, int, void*, sbyte*>) ObjCRuntime.Export(ref Cache_Tcl_UtfToExternalDString.Value, Native.Library, "Tcl_UtfToExternalDString"))(arg_encoding, arg_src, arg_srcLen, arg_dsPtr);
+    public static sbyte* Tcl_UtfToExternalDString(void* arg_encoding, sbyte* arg_src, int arg_srcLen, Tcl.Tcl_DString* arg_dsPtr) =>
+        ((delegate* unmanaged<void*, sbyte*, int, Tcl.Tcl_DString*, sbyte*>) ObjCRuntime.Export(ref Cache_Tcl_UtfToExternalDString.Value, Native.Library, "Tcl_UtfToExternalDString"))(arg_encoding, arg_src, arg_srcLen, arg_dsPtr);
     private static class Cache_Tcl_UtfToLower { internal static nint Value; }
     public static int Tcl_UtfToLower(sbyte* arg_src) =>
         ((delegate* unmanaged<sbyte*, int>) ObjCRuntime.Export(ref Cache_Tcl_UtfToLower.Value, Native.Library, "Tcl_UtfToLower"))(arg_src);
@@ -1905,11 +1949,11 @@ public static unsafe partial class Tcl
     public static int Tcl_UniCharNcmp(ushort* arg_ucs, ushort* arg_uct, ulong arg_numChars) =>
         ((delegate* unmanaged<ushort*, ushort*, ulong, int>) ObjCRuntime.Export(ref Cache_Tcl_UniCharNcmp.Value, Native.Library, "Tcl_UniCharNcmp"))(arg_ucs, arg_uct, arg_numChars);
     private static class Cache_Tcl_UniCharToUtfDString { internal static nint Value; }
-    public static sbyte* Tcl_UniCharToUtfDString(ushort* arg_uniStr, int arg_uniLength, void* arg_dsPtr) =>
-        ((delegate* unmanaged<ushort*, int, void*, sbyte*>) ObjCRuntime.Export(ref Cache_Tcl_UniCharToUtfDString.Value, Native.Library, "Tcl_UniCharToUtfDString"))(arg_uniStr, arg_uniLength, arg_dsPtr);
+    public static sbyte* Tcl_UniCharToUtfDString(ushort* arg_uniStr, int arg_uniLength, Tcl.Tcl_DString* arg_dsPtr) =>
+        ((delegate* unmanaged<ushort*, int, Tcl.Tcl_DString*, sbyte*>) ObjCRuntime.Export(ref Cache_Tcl_UniCharToUtfDString.Value, Native.Library, "Tcl_UniCharToUtfDString"))(arg_uniStr, arg_uniLength, arg_dsPtr);
     private static class Cache_Tcl_UtfToUniCharDString { internal static nint Value; }
-    public static ushort* Tcl_UtfToUniCharDString(sbyte* arg_src, int arg_length, void* arg_dsPtr) =>
-        ((delegate* unmanaged<sbyte*, int, void*, ushort*>) ObjCRuntime.Export(ref Cache_Tcl_UtfToUniCharDString.Value, Native.Library, "Tcl_UtfToUniCharDString"))(arg_src, arg_length, arg_dsPtr);
+    public static ushort* Tcl_UtfToUniCharDString(sbyte* arg_src, int arg_length, Tcl.Tcl_DString* arg_dsPtr) =>
+        ((delegate* unmanaged<sbyte*, int, Tcl.Tcl_DString*, ushort*>) ObjCRuntime.Export(ref Cache_Tcl_UtfToUniCharDString.Value, Native.Library, "Tcl_UtfToUniCharDString"))(arg_src, arg_length, arg_dsPtr);
     private static class Cache_Tcl_GetRegExpFromObj { internal static nint Value; }
     public static void* Tcl_GetRegExpFromObj(Tcl.Tcl_Interp* arg_interp, void* arg_patObj, int arg_flags) =>
         ((delegate* unmanaged<Tcl.Tcl_Interp*, void*, int, void*>) ObjCRuntime.Export(ref Cache_Tcl_GetRegExpFromObj.Value, Native.Library, "Tcl_GetRegExpFromObj"))(arg_interp, arg_patObj, arg_flags);
@@ -1917,29 +1961,29 @@ public static unsafe partial class Tcl
     public static void* Tcl_EvalTokens(Tcl.Tcl_Interp* arg_interp, Tcl.Tcl_Token* arg_tokenPtr, int arg_count) =>
         ((delegate* unmanaged<Tcl.Tcl_Interp*, Tcl.Tcl_Token*, int, void*>) ObjCRuntime.Export(ref Cache_Tcl_EvalTokens.Value, Native.Library, "Tcl_EvalTokens"))(arg_interp, arg_tokenPtr, arg_count);
     private static class Cache_Tcl_FreeParse { internal static nint Value; }
-    public static void Tcl_FreeParse(void* arg_parsePtr) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_Tcl_FreeParse.Value, Native.Library, "Tcl_FreeParse"))(arg_parsePtr);
+    public static void Tcl_FreeParse(Tcl.Tcl_Parse* arg_parsePtr) =>
+        ((delegate* unmanaged<Tcl.Tcl_Parse*, void>) ObjCRuntime.Export(ref Cache_Tcl_FreeParse.Value, Native.Library, "Tcl_FreeParse"))(arg_parsePtr);
     private static class Cache_Tcl_LogCommandInfo { internal static nint Value; }
     public static void Tcl_LogCommandInfo(Tcl.Tcl_Interp* arg_interp, sbyte* arg_script, sbyte* arg_command, int arg_length) =>
         ((delegate* unmanaged<Tcl.Tcl_Interp*, sbyte*, sbyte*, int, void>) ObjCRuntime.Export(ref Cache_Tcl_LogCommandInfo.Value, Native.Library, "Tcl_LogCommandInfo"))(arg_interp, arg_script, arg_command, arg_length);
     private static class Cache_Tcl_ParseBraces { internal static nint Value; }
-    public static int Tcl_ParseBraces(Tcl.Tcl_Interp* arg_interp, sbyte* arg_start, int arg_numBytes, void* arg_parsePtr, int arg_append, sbyte** arg_termPtr) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, sbyte*, int, void*, int, sbyte**, int>) ObjCRuntime.Export(ref Cache_Tcl_ParseBraces.Value, Native.Library, "Tcl_ParseBraces"))(arg_interp, arg_start, arg_numBytes, arg_parsePtr, arg_append, arg_termPtr);
+    public static int Tcl_ParseBraces(Tcl.Tcl_Interp* arg_interp, sbyte* arg_start, int arg_numBytes, Tcl.Tcl_Parse* arg_parsePtr, int arg_append, sbyte** arg_termPtr) =>
+        ((delegate* unmanaged<Tcl.Tcl_Interp*, sbyte*, int, Tcl.Tcl_Parse*, int, sbyte**, int>) ObjCRuntime.Export(ref Cache_Tcl_ParseBraces.Value, Native.Library, "Tcl_ParseBraces"))(arg_interp, arg_start, arg_numBytes, arg_parsePtr, arg_append, arg_termPtr);
     private static class Cache_Tcl_ParseCommand { internal static nint Value; }
-    public static int Tcl_ParseCommand(Tcl.Tcl_Interp* arg_interp, sbyte* arg_start, int arg_numBytes, int arg_nested, void* arg_parsePtr) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, sbyte*, int, int, void*, int>) ObjCRuntime.Export(ref Cache_Tcl_ParseCommand.Value, Native.Library, "Tcl_ParseCommand"))(arg_interp, arg_start, arg_numBytes, arg_nested, arg_parsePtr);
+    public static int Tcl_ParseCommand(Tcl.Tcl_Interp* arg_interp, sbyte* arg_start, int arg_numBytes, int arg_nested, Tcl.Tcl_Parse* arg_parsePtr) =>
+        ((delegate* unmanaged<Tcl.Tcl_Interp*, sbyte*, int, int, Tcl.Tcl_Parse*, int>) ObjCRuntime.Export(ref Cache_Tcl_ParseCommand.Value, Native.Library, "Tcl_ParseCommand"))(arg_interp, arg_start, arg_numBytes, arg_nested, arg_parsePtr);
     private static class Cache_Tcl_ParseExpr { internal static nint Value; }
-    public static int Tcl_ParseExpr(Tcl.Tcl_Interp* arg_interp, sbyte* arg_start, int arg_numBytes, void* arg_parsePtr) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, sbyte*, int, void*, int>) ObjCRuntime.Export(ref Cache_Tcl_ParseExpr.Value, Native.Library, "Tcl_ParseExpr"))(arg_interp, arg_start, arg_numBytes, arg_parsePtr);
+    public static int Tcl_ParseExpr(Tcl.Tcl_Interp* arg_interp, sbyte* arg_start, int arg_numBytes, Tcl.Tcl_Parse* arg_parsePtr) =>
+        ((delegate* unmanaged<Tcl.Tcl_Interp*, sbyte*, int, Tcl.Tcl_Parse*, int>) ObjCRuntime.Export(ref Cache_Tcl_ParseExpr.Value, Native.Library, "Tcl_ParseExpr"))(arg_interp, arg_start, arg_numBytes, arg_parsePtr);
     private static class Cache_Tcl_ParseQuotedString { internal static nint Value; }
-    public static int Tcl_ParseQuotedString(Tcl.Tcl_Interp* arg_interp, sbyte* arg_start, int arg_numBytes, void* arg_parsePtr, int arg_append, sbyte** arg_termPtr) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, sbyte*, int, void*, int, sbyte**, int>) ObjCRuntime.Export(ref Cache_Tcl_ParseQuotedString.Value, Native.Library, "Tcl_ParseQuotedString"))(arg_interp, arg_start, arg_numBytes, arg_parsePtr, arg_append, arg_termPtr);
+    public static int Tcl_ParseQuotedString(Tcl.Tcl_Interp* arg_interp, sbyte* arg_start, int arg_numBytes, Tcl.Tcl_Parse* arg_parsePtr, int arg_append, sbyte** arg_termPtr) =>
+        ((delegate* unmanaged<Tcl.Tcl_Interp*, sbyte*, int, Tcl.Tcl_Parse*, int, sbyte**, int>) ObjCRuntime.Export(ref Cache_Tcl_ParseQuotedString.Value, Native.Library, "Tcl_ParseQuotedString"))(arg_interp, arg_start, arg_numBytes, arg_parsePtr, arg_append, arg_termPtr);
     private static class Cache_Tcl_ParseVarName { internal static nint Value; }
-    public static int Tcl_ParseVarName(Tcl.Tcl_Interp* arg_interp, sbyte* arg_start, int arg_numBytes, void* arg_parsePtr, int arg_append) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, sbyte*, int, void*, int, int>) ObjCRuntime.Export(ref Cache_Tcl_ParseVarName.Value, Native.Library, "Tcl_ParseVarName"))(arg_interp, arg_start, arg_numBytes, arg_parsePtr, arg_append);
+    public static int Tcl_ParseVarName(Tcl.Tcl_Interp* arg_interp, sbyte* arg_start, int arg_numBytes, Tcl.Tcl_Parse* arg_parsePtr, int arg_append) =>
+        ((delegate* unmanaged<Tcl.Tcl_Interp*, sbyte*, int, Tcl.Tcl_Parse*, int, int>) ObjCRuntime.Export(ref Cache_Tcl_ParseVarName.Value, Native.Library, "Tcl_ParseVarName"))(arg_interp, arg_start, arg_numBytes, arg_parsePtr, arg_append);
     private static class Cache_Tcl_GetCwd { internal static nint Value; }
-    public static sbyte* Tcl_GetCwd(Tcl.Tcl_Interp* arg_interp, void* arg_cwdPtr) =>
-        ((delegate* unmanaged<Tcl.Tcl_Interp*, void*, sbyte*>) ObjCRuntime.Export(ref Cache_Tcl_GetCwd.Value, Native.Library, "Tcl_GetCwd"))(arg_interp, arg_cwdPtr);
+    public static sbyte* Tcl_GetCwd(Tcl.Tcl_Interp* arg_interp, Tcl.Tcl_DString* arg_cwdPtr) =>
+        ((delegate* unmanaged<Tcl.Tcl_Interp*, Tcl.Tcl_DString*, sbyte*>) ObjCRuntime.Export(ref Cache_Tcl_GetCwd.Value, Native.Library, "Tcl_GetCwd"))(arg_interp, arg_cwdPtr);
     private static class Cache_Tcl_Chdir { internal static nint Value; }
     public static int Tcl_Chdir(sbyte* arg_dirName) =>
         ((delegate* unmanaged<sbyte*, int>) ObjCRuntime.Export(ref Cache_Tcl_Chdir.Value, Native.Library, "Tcl_Chdir"))(arg_dirName);
@@ -2556,8 +2600,8 @@ public static unsafe partial class Tcl
     public static int Tcl_SetEncodingSearchPath(void* arg_searchPath) =>
         ((delegate* unmanaged<void*, int>) ObjCRuntime.Export(ref Cache_Tcl_SetEncodingSearchPath.Value, Native.Library, "Tcl_SetEncodingSearchPath"))(arg_searchPath);
     private static class Cache_Tcl_GetEncodingNameFromEnvironment { internal static nint Value; }
-    public static sbyte* Tcl_GetEncodingNameFromEnvironment(void* arg_bufPtr) =>
-        ((delegate* unmanaged<void*, sbyte*>) ObjCRuntime.Export(ref Cache_Tcl_GetEncodingNameFromEnvironment.Value, Native.Library, "Tcl_GetEncodingNameFromEnvironment"))(arg_bufPtr);
+    public static sbyte* Tcl_GetEncodingNameFromEnvironment(Tcl.Tcl_DString* arg_bufPtr) =>
+        ((delegate* unmanaged<Tcl.Tcl_DString*, sbyte*>) ObjCRuntime.Export(ref Cache_Tcl_GetEncodingNameFromEnvironment.Value, Native.Library, "Tcl_GetEncodingNameFromEnvironment"))(arg_bufPtr);
     private static class Cache_Tcl_PkgRequireProc { internal static nint Value; }
     public static int Tcl_PkgRequireProc(Tcl.Tcl_Interp* arg_interp, sbyte* arg_name, int arg_objc, void** arg_objv, void** arg_clientDataPtr) =>
         ((delegate* unmanaged<Tcl.Tcl_Interp*, sbyte*, int, void**, void**, int>) ObjCRuntime.Export(ref Cache_Tcl_PkgRequireProc.Value, Native.Library, "Tcl_PkgRequireProc"))(arg_interp, arg_name, arg_objc, arg_objv, arg_clientDataPtr);

@@ -188,6 +188,7 @@ public static unsafe partial class ExternalAccessory
         EAWiFiUnconfiguredAccessoryPropertySupportsAirPrint = unchecked((ulong)2),
         EAWiFiUnconfiguredAccessoryPropertySupportsHomeKit = unchecked((ulong)4),
     }
+    public const uint EAConnectionIDNone = unchecked((uint)0);
     private static class Cache_EABluetoothAccessoryPickerErrorDomain { internal static nint Value; }
     public static Foundation.NSString EABluetoothAccessoryPickerErrorDomain => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_EABluetoothAccessoryPickerErrorDomain.Value, Native.Library, "EABluetoothAccessoryPickerErrorDomain");
     private static class Cache_EAAccessoryDidConnectNotification { internal static nint Value; }

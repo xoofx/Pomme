@@ -1421,20 +1421,8 @@ ApplicationServices	ATSFont.h	ATSFontSetEnabled	unavailable on target
 ApplicationServices	ATSFont.h	ATSFontSetGlobalAutoActivationSetting	unavailable on target
 ApplicationServices	ATSFont.h	ATSGetGeneration	unavailable on target
 ApplicationServices	ATSLayoutTypes.h	ATSTrapezoid	unsupported record layout
-ApplicationServices	ATSTypes.h	ATSUCurvePath	unsupported record layout
-ApplicationServices	ATSTypes.h	ATSUCurvePaths	unsupported record layout
-ApplicationServices	ATSTypes.h	FMFontFamilyInstanceIterator	unsupported record layout
-ApplicationServices	ATSTypes.h	FMFontFamilyIterator	unsupported record layout
-ApplicationServices	ATSTypes.h	FMFontIterator	unsupported record layout
 ApplicationServices	ATSUnicodeDirectAccess.h	LLCStyleInfo	unsupported record layout
-ApplicationServices	ATSUnicodeFlattening.h	ATSFlatDataFontSpecRawNameDataHeader	unsupported record layout
-ApplicationServices	ATSUnicodeFlattening.h	ATSFlatDataLayoutControlsDataHeader	unsupported record layout
-ApplicationServices	ATSUnicodeFlattening.h	ATSFlatDataLineInfoHeader	unsupported record layout
-ApplicationServices	ATSUnicodeFlattening.h	ATSFlatDataStyleListHeader	unsupported record layout
-ApplicationServices	ATSUnicodeFlattening.h	ATSFlatDataStyleRunDataHeader	unsupported record layout
-ApplicationServices	ATSUnicodeFlattening.h	ATSFlatDataTextLayoutHeader	unsupported record layout
 ApplicationServices	ATSUnicodeTypes.h	ATSUBackgroundData	unsupported record layout
-ApplicationServices	ATSUnicodeTypes.h	ATSUGlyphInfoArray	unsupported record layout
 ApplicationServices	ATSUnicodeTypes.h	ATSUUnhighlightData	unsupported record layout
 ApplicationServices	ATSUnicodeTypes.h	OpaqueATSUFontFallbacks	unsupported record layout
 ApplicationServices	ATSUnicodeTypes.h	OpaqueATSUStyle	unsupported record layout
@@ -1444,73 +1432,24 @@ ApplicationServices	AXUIElement.h	__AXTextMarker	unsupported record layout
 ApplicationServices	AXUIElement.h	__AXTextMarkerRange	unsupported record layout
 ApplicationServices	AXUIElement.h	__AXUIElement	unsupported record layout
 ApplicationServices	AXValue.h	__AXValue	unsupported record layout
-ApplicationServices	ColorSyncDeprecated.h	CM2Header	unsupported record layout
-ApplicationServices	ColorSyncDeprecated.h	CM2Profile	unsupported record layout
-ApplicationServices	ColorSyncDeprecated.h	CM4Header	unsupported record layout
-ApplicationServices	ColorSyncDeprecated.h	CMAdaptationMatrixType	unsupported record layout
 ApplicationServices	ColorSyncDeprecated.h	CMAppleProfileHeader	unsupported record layout
 ApplicationServices	ColorSyncDeprecated.h	CMColor	unsupported record layout
 ApplicationServices	ColorSyncDeprecated.h	CMConcatProfileSet	unsupported record layout
-ApplicationServices	ColorSyncDeprecated.h	CMCurveType	unsupported record layout
-ApplicationServices	ColorSyncDeprecated.h	CMDataType	unsupported record layout
 ApplicationServices	ColorSyncDeprecated.h	CMDeviceProfileArray	unsupported record layout
 ApplicationServices	ColorSyncDeprecated.h	CMDeviceProfileInfo	unsupported record layout
 ApplicationServices	ColorSyncDeprecated.h	CMFloatBitmap	unsupported record layout
 ApplicationServices	ColorSyncDeprecated.h	CMLut16Type	unsupported record layout
 ApplicationServices	ColorSyncDeprecated.h	CMLut8Type	unsupported record layout
-ApplicationServices	ColorSyncDeprecated.h	CMMInfo	unsupported record layout
-ApplicationServices	ColorSyncDeprecated.h	CMMultiFunctCLUTType	unsupported record layout
-ApplicationServices	ColorSyncDeprecated.h	CMMultiFunctLutType	unsupported record layout
-ApplicationServices	ColorSyncDeprecated.h	CMMultiLocalizedUniCodeEntryRec	unsupported record layout
-ApplicationServices	ColorSyncDeprecated.h	CMMultichannel5Color	unsupported record layout
-ApplicationServices	ColorSyncDeprecated.h	CMMultichannel6Color	unsupported record layout
-ApplicationServices	ColorSyncDeprecated.h	CMMultichannel7Color	unsupported record layout
-ApplicationServices	ColorSyncDeprecated.h	CMMultichannel8Color	unsupported record layout
-ApplicationServices	ColorSyncDeprecated.h	CMNamedColor2EntryType	unsupported record layout
-ApplicationServices	ColorSyncDeprecated.h	CMNamedColor2Type	unsupported record layout
-ApplicationServices	ColorSyncDeprecated.h	CMNamedColorType	unsupported record layout
-ApplicationServices	ColorSyncDeprecated.h	CMNativeDisplayInfo	unsupported record layout
-ApplicationServices	ColorSyncDeprecated.h	CMNativeDisplayInfoType	unsupported record layout
-ApplicationServices	ColorSyncDeprecated.h	CMPS2CRDVMSizeType	unsupported record layout
-ApplicationServices	ColorSyncDeprecated.h	CMParametricCurveType	unsupported record layout
-ApplicationServices	ColorSyncDeprecated.h	CMPathLocation	unsupported record layout
 ApplicationServices	ColorSyncDeprecated.h	CMProfLoc	unsupported record layout
 ApplicationServices	ColorSyncDeprecated.h	CMProfileIterateData	unsupported record layout
 ApplicationServices	ColorSyncDeprecated.h	CMProfileLocation	unsupported record layout
-ApplicationServices	ColorSyncDeprecated.h	CMProfileSequenceDescType	unsupported record layout
-ApplicationServices	ColorSyncDeprecated.h	CMS15Fixed16ArrayType	unsupported record layout
-ApplicationServices	ColorSyncDeprecated.h	CMScreeningType	unsupported record layout
-ApplicationServices	ColorSyncDeprecated.h	CMTagElemTable	unsupported record layout
-ApplicationServices	ColorSyncDeprecated.h	CMTextDescriptionType	unsupported record layout
-ApplicationServices	ColorSyncDeprecated.h	CMTextType	unsupported record layout
-ApplicationServices	ColorSyncDeprecated.h	CMU16Fixed16ArrayType	unsupported record layout
-ApplicationServices	ColorSyncDeprecated.h	CMUInt16ArrayType	unsupported record layout
-ApplicationServices	ColorSyncDeprecated.h	CMUInt32ArrayType	unsupported record layout
-ApplicationServices	ColorSyncDeprecated.h	CMUInt64ArrayType	unsupported record layout
-ApplicationServices	ColorSyncDeprecated.h	CMUInt8ArrayType	unsupported record layout
-ApplicationServices	ColorSyncDeprecated.h	CMUcrBgType	unsupported record layout
-ApplicationServices	ColorSyncDeprecated.h	CMUnicodeTextType	unsupported record layout
 ApplicationServices	ColorSyncDeprecated.h	CMVideoCardGamma	unsupported record layout
-ApplicationServices	ColorSyncDeprecated.h	CMVideoCardGammaTable	unsupported record layout
 ApplicationServices	ColorSyncDeprecated.h	CMVideoCardGammaType	unsupported record layout
-ApplicationServices	ColorSyncDeprecated.h	CMXYZType	unsupported record layout
-ApplicationServices	ColorSyncDeprecated.h	NCMConcatProfileSet	unsupported record layout
 ApplicationServices	ColorSyncDeprecated.h	NCMDeviceProfileInfo	unsupported record layout
 ApplicationServices	ColorSyncDeprecated.h	OpaqueCMProfileRef	unsupported record layout
 ApplicationServices	ColorSyncDeprecated.h	OpaqueCMWorldRef	unsupported record layout
 ApplicationServices	Fonts.h	FMInput	unsupported record layout
-ApplicationServices	Fonts.h	FamRec	unsupported record layout
-ApplicationServices	Fonts.h	NameTable	unsupported record layout
-ApplicationServices	Fonts.h	StyleTable	unsupported record layout
 ApplicationServices	HIShape.h	__HIShape	unsupported record layout
-ApplicationServices	InternetConfig.h	ICAppSpec	unsupported record layout
-ApplicationServices	InternetConfig.h	ICAppSpecList	unsupported record layout
-ApplicationServices	InternetConfig.h	ICCharTable	unsupported record layout
-ApplicationServices	InternetConfig.h	ICFileSpec	unsupported record layout
-ApplicationServices	InternetConfig.h	ICFontRecord	unsupported record layout
-ApplicationServices	InternetConfig.h	ICMapEntry	unsupported record layout
-ApplicationServices	InternetConfig.h	ICServiceEntry	unsupported record layout
-ApplicationServices	InternetConfig.h	ICServices	unsupported record layout
 ApplicationServices	InternetConfig.h	OpaqueICInstance	unsupported record layout
 ApplicationServices	PMDefinitions.h	OpaquePMPageFormat	unsupported record layout
 ApplicationServices	PMDefinitions.h	OpaquePMPaper	unsupported record layout
@@ -1519,41 +1458,26 @@ ApplicationServices	PMDefinitions.h	OpaquePMPrintSession	unsupported record layo
 ApplicationServices	PMDefinitions.h	OpaquePMPrintSettings	unsupported record layout
 ApplicationServices	PMDefinitions.h	OpaquePMPrinter	unsupported record layout
 ApplicationServices	PMDefinitions.h	OpaquePMServer	unsupported record layout
-ApplicationServices	PMDefinitions.h	PMLanguageInfo	unsupported record layout
 ApplicationServices	Pasteboard.h	OpaquePasteboardRef	unsupported record layout
 ApplicationServices	Processes.h	AppParameters	unsupported record layout
 ApplicationServices	Processes.h	LaunchParamBlockRec	unsupported record layout
 ApplicationServices	Processes.h	ProcessInfoExtendedRec	unsupported record layout
 ApplicationServices	Processes.h	ProcessInfoRec	unsupported record layout
 ApplicationServices	Quickdraw.h	BitMap	unsupported record layout
-ApplicationServices	Quickdraw.h	ColorTable	unsupported record layout
 ApplicationServices	Quickdraw.h	GDevice	unsupported record layout
-ApplicationServices	Quickdraw.h	GrafPort	unsupported record layout
 ApplicationServices	Quickdraw.h	MacPolygon	unsupported record layout
 ApplicationServices	Quickdraw.h	OpaqueDialogPtr	unsupported record layout
 ApplicationServices	Quickdraw.h	OpaqueGrafPtr	unsupported record layout
 ApplicationServices	Quickdraw.h	OpaqueRgnHandle	unsupported record layout
 ApplicationServices	Quickdraw.h	OpaqueWindowPtr	unsupported record layout
 ApplicationServices	Quickdraw.h	OpenCPicParams	unsupported record layout
-ApplicationServices	Quickdraw.h	Pattern	unsupported record layout
 ApplicationServices	Quickdraw.h	Picture	unsupported record layout
 ApplicationServices	Quickdraw.h	PixMap	unsupported record layout
-ApplicationServices	Quickdraw.h	PixPat	unsupported record layout
-ApplicationServices	SpeechSynthesis.h	DelimiterInfo	unsupported record layout
-ApplicationServices	SpeechSynthesis.h	PhonemeDescriptor	unsupported record layout
-ApplicationServices	SpeechSynthesis.h	PhonemeInfo	unsupported record layout
-ApplicationServices	SpeechSynthesis.h	SpeechChannelRecord	unsupported record layout
 ApplicationServices	SpeechSynthesis.h	SpeechManagerVersion	unsupported signature
 ApplicationServices	SpeechSynthesis.h	SpeechVersionInfo	unsupported record layout
-ApplicationServices	SpeechSynthesis.h	SpeechXtndData	unsupported record layout
-ApplicationServices	SpeechSynthesis.h	VoiceDescription	unsupported record layout
-ApplicationServices	SpeechSynthesis.h	VoiceFileInfo	unsupported record layout
 ApplicationServices	TranslationServices.h	OpaqueTranslationRef	unsupported record layout
 AudioToolbox	AUAudioUnit.h	AUAudioUnit.init	unavailable on target
 AudioToolbox	AUAudioUnit.h	AUAudioUnitBusArray.init	unavailable on target
-AudioToolbox	AUAudioUnitImplementation.h	AUMIDIEvent	unsupported record layout
-AudioToolbox	AUAudioUnitImplementation.h	AUMIDIEventList	unsupported record layout
-AudioToolbox	AUAudioUnitImplementation.h	AUParameterEvent	unsupported record layout
 AudioToolbox	AUAudioUnitImplementation.h	AURenderEvent	unsupported record layout
 AudioToolbox	AUComponent.h	AudioComponentGetLastActiveTime	unavailable on target
 AudioToolbox	AUComponent.h	AudioOutputUnitPublish	unavailable on target
@@ -1562,14 +1486,10 @@ AudioToolbox	AUGraph.h	AUNodeInteraction	unsupported record layout
 AudioToolbox	AUGraph.h	OpaqueAUGraph	unsupported record layout
 AudioToolbox	AudioComponent.h	OpaqueAudioComponent	unsupported record layout
 AudioToolbox	AudioConverter.h	OpaqueAudioConverter	unsupported record layout
-AudioToolbox	AudioFile.h	AudioFileMarkerList	unsupported record layout
-AudioToolbox	AudioFile.h	AudioFileRegion	unsupported record layout
-AudioToolbox	AudioFile.h	AudioFileRegionList	unsupported record layout
 AudioToolbox	AudioFile.h	NextAudioFileRegion	no external entry point
 AudioToolbox	AudioFile.h	NumAudioFileMarkersToNumBytes	no external entry point
 AudioToolbox	AudioFile.h	NumBytesToNumAudioFileMarkers	no external entry point
 AudioToolbox	AudioFileStream.h	OpaqueAudioFileStreamID	unsupported record layout
-AudioToolbox	AudioFormat.h	AudioPanningInfo	unsupported record layout
 AudioToolbox	AudioQueue.h	OpaqueAudioQueue	unsupported record layout
 AudioToolbox	AudioQueue.h	OpaqueAudioQueueProcessingTap	unsupported record layout
 AudioToolbox	AudioQueue.h	OpaqueAudioQueueTimeline	unsupported record layout
@@ -1611,34 +1531,15 @@ AudioToolbox	AudioSession.h	kAudioSession_OutputDestinationKey_ID	unavailable on
 AudioToolbox	AudioSession.h	kAudioSession_RouteChangeKey_Reason	unavailable on target
 AudioToolbox	AudioUnitProperties.h	AUDistanceAttenuationData	unsupported record layout
 AudioToolbox	AudioUnitProperties.h	AudioUnitCocoaViewInfo	unsupported record layout
-AudioToolbox	AudioUnitProperties.h	AudioUnitParameterInfo	unsupported record layout
-AudioToolbox	AudioUnitProperties.h	AudioUnitPresetMAS_SettingData	unsupported record layout
-AudioToolbox	AudioUnitProperties.h	AudioUnitPresetMAS_Settings	unsupported record layout
-AudioToolbox	AudioUnitProperties.h	AudioUnitRenderContext	unsupported record layout
 AudioToolbox	AudioUnitProperties.h	GetAudioUnitParameterDisplayType	no external entry point
 AudioToolbox	AudioUnitProperties.h	OpaqueAudioFileID	unsupported record layout
 AudioToolbox	AudioUnitProperties.h	SetAudioUnitParameterDisplayType	no external entry point
 AudioToolbox	AudioUnitUtilities.h	AUListenerBase	unsupported record layout
 AudioToolbox	AudioUnitUtilities.h	AudioUnitEvent	unsupported record layout
 AudioToolbox	AudioWorkInterval.h	AudioWorkIntervalCreate	unsupported signature
-AudioToolbox	CAFFile.h	CAFDataChunk	unsupported record layout
-AudioToolbox	CAFFile.h	CAFMarkerChunk	unsupported record layout
-AudioToolbox	CAFFile.h	CAFOverviewChunk	unsupported record layout
-AudioToolbox	CAFFile.h	CAFPacketTableHeader	unsupported record layout
-AudioToolbox	CAFFile.h	CAFPeakChunk	unsupported record layout
-AudioToolbox	CAFFile.h	CAFRegion	unsupported record layout
-AudioToolbox	CAFFile.h	CAFRegionChunk	unsupported record layout
-AudioToolbox	CAFFile.h	CAFStrings	unsupported record layout
-AudioToolbox	CAFFile.h	CAFUMIDChunk	unsupported record layout
-AudioToolbox	CAFFile.h	CAF_UUID_ChunkHeader	unsupported record layout
 AudioToolbox	CoreAudioClock.h	CAClockTime	unsupported record layout
 AudioToolbox	CoreAudioClock.h	OpaqueCAClock	unsupported record layout
 AudioToolbox	ExtendedAudioFile.h	OpaqueExtAudioFile	unsupported record layout
-AudioToolbox	MusicDevice.h	MusicDeviceNoteParams	unsupported record layout
-AudioToolbox	MusicPlayer.h	ExtendedNoteOnEvent	unsupported record layout
-AudioToolbox	MusicPlayer.h	MIDIMetaEvent	unsupported record layout
-AudioToolbox	MusicPlayer.h	MIDIRawData	unsupported record layout
-AudioToolbox	MusicPlayer.h	MusicEventUserData	unsupported record layout
 AudioToolbox	MusicPlayer.h	MusicSequenceGetSMPTEResolution	no external entry point
 AudioToolbox	MusicPlayer.h	MusicSequenceSetSMPTEResolution	no external entry point
 AudioToolbox	MusicPlayer.h	OpaqueMusicEventIterator	unsupported record layout
@@ -1867,11 +1768,9 @@ Carbon	ColorPicker.h	NPMColor	unsupported record layout
 Carbon	ColorPicker.h	OpaquePicker	unsupported record layout
 Carbon	Controls.h	ControlImageContentInfo	unsupported record layout
 Carbon	Controls.h	ControlTemplate	unsupported record layout
-Carbon	Controls.h	CtlCTab	unsupported record layout
 Carbon	Controls.h	IndicatorDragConstraint	unsupported record layout
 Carbon	Dialogs.h	AlertTemplate	unsupported record layout
 Carbon	Dialogs.h	DialogTemplate	unsupported record layout
-Carbon	Drag.h	HFSFlavor	unsupported record layout
 Carbon	Drag.h	InvokeDragDrawingUPP	unsupported signature
 Carbon	Drag.h	OpaqueDragRef	unsupported record layout
 Carbon	Events.h	EvQEl	unsupported record layout
@@ -1889,7 +1788,6 @@ Carbon	HIDataBrowser.h	InvokeDataBrowserTrackingUPP	unsupported signature
 Carbon	HIObject.h	OpaqueControlRef	unsupported record layout
 Carbon	HIObject.h	OpaqueHIObjectClassRef	unsupported record layout
 Carbon	HIObject.h	OpaqueHIObjectRef	unsupported record layout
-Carbon	HITabbedView.h	ControlTabInfoRec	unsupported record layout
 Carbon	HITheme.h	HIThemeButtonDrawInfo	unsupported record layout
 Carbon	HITheme.h	HIThemeTrackDrawInfo	unsupported record layout
 Carbon	HIView.h	HIViewContentInfo	unsupported record layout
@@ -1899,7 +1797,6 @@ Carbon	Keyboards.h	OpaqueKeyboardLayoutRef	unsupported record layout
 Carbon	Lists.h	InvokeListDefUPP	unsupported signature
 Carbon	Lists.h	ListDefSpec	unsupported record layout
 Carbon	Lists.h	ListRec	unsupported record layout
-Carbon	Lists.h	StandardIconListCellDataRec	unsupported record layout
 Carbon	MacHelp.h	HMHelpContent	unsupported record layout
 Carbon	MacHelp.h	HMHelpContentRec	unsupported record layout
 Carbon	MacHelp.h	InvokeHMControlContentUPP	unsupported signature
@@ -1912,26 +1809,17 @@ Carbon	MacWindows.h	BasicWindowDescription	unsupported record layout
 Carbon	MacWindows.h	GetGrowImageRegionRec	unsupported record layout
 Carbon	MacWindows.h	OpaqueWindowGroupRef	unsupported record layout
 Carbon	MacWindows.h	WStateData	unsupported record layout
-Carbon	MacWindows.h	WinCTab	unsupported record layout
 Carbon	MacWindows.h	WindowDefSpec	unsupported record layout
 Carbon	Menus.h	MDEFDrawData	unsupported record layout
 Carbon	Menus.h	MDEFFindItemData	unsupported record layout
-Carbon	Menus.h	MenuCRsrc	unsupported record layout
 Carbon	Menus.h	MenuDefSpec	unsupported record layout
 Carbon	Menus.h	MenuTrackingData	unsupported record layout
 Carbon	Menus.h	OpaqueMenuRef	unsupported record layout
 Carbon	Scrap.h	OpaqueScrapRef	unsupported record layout
 Carbon	SpeechRecognition.h	OpaqueSRSpeechObject	unsupported record layout
-Carbon	TextEdit.h	StScrpRec	unsupported record layout
 Carbon	TextEdit.h	TERec	unsupported record layout
-Carbon	TextEdit.h	TEStyleRec	unsupported record layout
 Carbon	TextInputSources.h	__TISInputSource	unsupported record layout
 Carbon	TextServices.h	OpaqueTSMDocumentID	unsupported record layout
-Carbon	TextServices.h	ScriptLanguageSupport	unsupported record layout
-Carbon	TextServices.h	TSMGlyphInfoArray	unsupported record layout
-Carbon	TextServices.h	TextServiceInfo	unsupported record layout
-Carbon	TextServices.h	TextServiceList	unsupported record layout
-Carbon	TypeSelect.h	TypeSelectRecord	unsupported record layout
 Carbon	URLAccess.h	OpaqueURLReference	unsupported record layout
 Cinematic	CNAssetInfo.h	CNAssetInfo.init	unavailable on target
 Cinematic	CNAssetInfo.h	CNAssetInfo.new	unavailable on target
@@ -2044,9 +1932,7 @@ CloudKit	CKUserIdentity.h	CKUserIdentity.new	unavailable on target
 CloudKit	CKUserIdentityLookupInfo.h	CKUserIdentityLookupInfo.init	unavailable on target
 CloudKit	CKUserIdentityLookupInfo.h	CKUserIdentityLookupInfo.new	unavailable on target
 ColorSync	ColorSyncCMM.h	ColorSyncCMM	unsupported record layout
-ColorSync	ColorSyncProfile.h	ColorSyncMD5	unsupported record layout
 ColorSync	ColorSyncProfile.h	ColorSyncProfile	unsupported record layout
-ColorSync	ColorSyncProfile.h	ColorSyncProfileGetMD5	unsupported signature
 ColorSync	ColorSyncTransform.h	ColorSyncTransform	unsupported record layout
 CompositorServices	drawable.h	cp_drawable	unsupported record layout
 CompositorServices	drawable.h	cp_drawable_array	unsupported record layout
@@ -2085,10 +1971,6 @@ Contacts	CNContactFetchRequest.h	CNContactFetchRequest.init	unavailable on targe
 Contacts	CNContactFetchRequest.h	CNContactFetchRequest.new	unavailable on target
 Contacts	CNFetchResult.h	CNFetchResult.init	unavailable on target
 Contacts	CNFetchResult.h	CNFetchResult.new	unavailable on target
-CoreAudio	AudioHardware.h	AudioHardwareIOProcStreamUsage	unsupported record layout
-CoreAudioTypes	CoreAudioBaseTypes.h	AudioBufferList	unsupported record layout
-CoreAudioTypes	CoreAudioBaseTypes.h	AudioChannelDescription	unsupported record layout
-CoreAudioTypes	CoreAudioBaseTypes.h	AudioChannelLayout	unsupported record layout
 CoreAudioTypes	CoreAudioBaseTypes.h	AudioChannelLayoutTag_GetNumberOfChannels	no external entry point
 CoreBluetooth	CBATTRequest.h	CBATTRequest.init	unavailable on target
 CoreBluetooth	CBAttribute.h	CBAttribute.init	unavailable on target
@@ -2191,7 +2073,6 @@ CoreFoundation	CFString.h	CFStringGetCharacterFromInlineBuffer	no external entry
 CoreFoundation	CFString.h	CFStringGetLongCharacterForSurrogatePair	no external entry point
 CoreFoundation	CFString.h	CFStringGetSurrogatePairForLongCharacter	no external entry point
 CoreFoundation	CFString.h	CFStringInitInlineBuffer	no external entry point
-CoreFoundation	CFString.h	CFStringInlineBuffer	unsupported record layout
 CoreFoundation	CFString.h	CFStringIsSurrogateHighCharacter	no external entry point
 CoreFoundation	CFString.h	CFStringIsSurrogateLowCharacter	no external entry point
 CoreFoundation	CFStringTokenizer.h	__CFStringTokenizer	unsupported record layout
@@ -2214,7 +2095,6 @@ CoreFoundation	CFUserNotification.h	kCFUserNotificationAlternateButtonAccessibil
 CoreFoundation	CFUserNotification.h	kCFUserNotificationDefaultButtonAccessibilityIdentifierKey	unavailable on target
 CoreFoundation	CFUserNotification.h	kCFUserNotificationOtherButtonAccessibilityIdentifierKey	unavailable on target
 CoreFoundation	CFUtilities.h	CFCopyHomeDirectoryURL	unavailable on target
-CoreFoundation	CFXMLNode.h	CFXMLElementInfo	unsupported record layout
 CoreFoundation	CFXMLNode.h	__CFXMLNode	unsupported record layout
 CoreFoundation	CFXMLParser.h	__CFXMLParser	unsupported record layout
 CoreGraphics	CGAffineTransform.h	__CGAffineTransformMake	no external entry point
@@ -2332,7 +2212,6 @@ CoreLocation	CLServiceSession.h	CLServiceSession.sessionRequiringAuthorization:f
 CoreLocation	CLServiceSession.h	CLServiceSession.sessionRequiringAuthorization:fullAccuracyPurposeKey:queue:handler:	unavailable on target
 CoreLocation	CLServiceSession.h	CLServiceSession.sessionRequiringAuthorization:queue:handler:	unavailable on target
 CoreMIDI	MIDICIDevice.h	MIDICIDevice.init	unavailable on target
-CoreMIDI	MIDICapabilityInquiry.h	MIDICIDeviceIdentification	unsupported record layout
 CoreMIDI	MIDICapabilityInquiry.h	MIDICIDeviceInfo.init	unavailable on target
 CoreMIDI	MIDICapabilityInquiry.h	MIDICIDiscoveredNode.init	unavailable on target
 CoreMIDI	MIDICapabilityInquiry.h	MIDICIProfile.init	unavailable on target
@@ -2388,26 +2267,14 @@ CoreMIDI	MIDIMessages.h	MIDIMessageTypeForUPWord	no external entry point
 CoreMIDI	MIDIMessages.h	MIDINoOpMessage	no external entry point
 CoreMIDI	MIDIMessages.h	MIDITicksSinceLastEventMessage	no external entry point
 CoreMIDI	MIDIMessages.h	MIDIUniversalMessage	unsupported record layout
-CoreMIDI	MIDIServices.h	MIDIEventList	unsupported record layout
-CoreMIDI	MIDIServices.h	MIDIEventPacket	unsupported record layout
 CoreMIDI	MIDIServices.h	MIDIEventPacketNext	no external entry point
-CoreMIDI	MIDIServices.h	MIDIPacket	unsupported record layout
-CoreMIDI	MIDIServices.h	MIDIPacketList	unsupported record layout
 CoreMIDI	MIDIServices.h	MIDIPacketNext	no external entry point
-CoreMIDI	MIDIServices.h	MIDISysexSendRequest	unsupported record layout
 CoreMIDI	MIDIServices.h	kMIDIPropertyUMPEnabled	unavailable on target
-CoreMIDI	MIDIThruConnection.h	MIDIThruConnectionParams	unsupported record layout
 CoreMIDI	MIDIThruConnection.h	MIDIThruConnectionParamsSize	no external entry point
-CoreMIDI	MIDIThruConnection.h	MIDIValueMap	unsupported record layout
-CoreMIDI	MIDIUMPCI.h	MIDI2DeviceManufacturer	unsupported record layout
-CoreMIDI	MIDIUMPCI.h	MIDI2DeviceRevisionLevel	unsupported record layout
 CoreMIDI	MIDIUMPCI.h	MIDICIProfileID	unsupported record layout
 CoreMIDI	MIDIUMPCIProfile.h	MIDIUMPCIProfile.init	unavailable on target
 CoreMIDI	MIDIUMPCIProfile.h	MIDIUMPCIProfile.profileID	unsupported signature
 CoreMIDI	MIDIUMPEndpoint.h	MIDI2DeviceInfo.init	unavailable on target
-CoreMIDI	MIDIUMPEndpoint.h	MIDI2DeviceInfo.initWithManufacturerID:family:modelNumber:revisionLevel:	unsupported signature
-CoreMIDI	MIDIUMPEndpoint.h	MIDI2DeviceInfo.manufacturerID	unsupported signature
-CoreMIDI	MIDIUMPEndpoint.h	MIDI2DeviceInfo.revisionLevel	unsupported signature
 CoreMIDI	MIDIUMPEndpoint.h	MIDIUMPEndpoint.init	unavailable on target
 CoreMIDI	MIDIUMPFunctionBlock.h	MIDIUMPFunctionBlock.init	unavailable on target
 CoreMIDI	MIDIUMPMutableFunctionBlock.h	MIDIUMPMutableFunctionBlock.init	unavailable on target
@@ -2571,36 +2438,15 @@ CoreServices	AEHelpers.h	AEBuildAppleEvent	variadic or unsupported name
 CoreServices	AEHelpers.h	AEBuildDesc	variadic or unsupported name
 CoreServices	AEHelpers.h	AEBuildParameters	variadic or unsupported name
 CoreServices	AEHelpers.h	OpaqueAEStreamRef	unsupported record layout
-CoreServices	AERegistry.h	IntlText	unsupported record layout
-CoreServices	AERegistry.h	OffsetArray	unsupported record layout
-CoreServices	AERegistry.h	TextRangeArray	unsupported record layout
-CoreServices	AIFF.h	ApplicationSpecificChunk	unsupported record layout
-CoreServices	AIFF.h	AudioRecordingChunk	unsupported record layout
-CoreServices	AIFF.h	Comment	unsupported record layout
-CoreServices	AIFF.h	CommentsChunk	unsupported record layout
 CoreServices	AIFF.h	CommonChunk	unsupported record layout
 CoreServices	AIFF.h	ExtCommonChunk	unsupported record layout
-CoreServices	AIFF.h	MIDIDataChunk	unsupported record layout
-CoreServices	AIFF.h	Marker	unsupported record layout
-CoreServices	AIFF.h	MarkerChunk	unsupported record layout
-CoreServices	AIFF.h	TextChunk	unsupported record layout
-CoreServices	Aliases.h	AliasRecord	unsupported record layout
 CoreServices	AppleEvents.h	AERemoteProcessResolver	unsupported record layout
 CoreServices	CSIdentity.h	__CSIdentity	unsupported record layout
 CoreServices	CSIdentity.h	__CSIdentityQuery	unsupported record layout
 CoreServices	CSIdentityAuthority.h	__CSIdentityAuthority	unsupported record layout
 CoreServices	Collections.h	OpaqueCollection	unsupported record layout
-CoreServices	Components.h	ComponentInstanceRecord	unsupported record layout
-CoreServices	Components.h	ComponentParameters	unsupported record layout
-CoreServices	Components.h	ComponentPlatformInfoArray	unsupported record layout
-CoreServices	Components.h	ComponentRecord	unsupported record layout
-CoreServices	Components.h	ExtComponentResource	unsupported record layout
-CoreServices	Components.h	RegisteredComponentInstanceRecord	unsupported record layout
-CoreServices	Components.h	RegisteredComponentRecord	unsupported record layout
-CoreServices	DateTimeUtils.h	DateCacheRecord	unsupported record layout
 CoreServices	DateTimeUtils.h	LongDateCvt	unsupported record layout
 CoreServices	DateTimeUtils.h	LongDateRec	unsupported record layout
-CoreServices	DateTimeUtils.h	TogglePB	unsupported record layout
 CoreServices	DictionaryServices.h	__DCSDictionary	unsupported record layout
 CoreServices	DriverServices.h	AbsoluteDeltaToDuration	unsupported signature
 CoreServices	DriverServices.h	AbsoluteDeltaToNanoseconds	unsupported signature
@@ -2618,16 +2464,6 @@ CoreServices	DriverServices.h	SubDurationFromAbsolute	unsupported signature
 CoreServices	DriverServices.h	SubNanosecondsFromAbsolute	unsupported signature
 CoreServices	DriverServices.h	UpTime	unsupported signature
 CoreServices	FSEvents.h	__FSEventStream	unsupported record layout
-CoreServices	Files.h	AFPAlternateAddress	unsupported record layout
-CoreServices	Files.h	AFPTagData	unsupported record layout
-CoreServices	Files.h	AFPVolMountInfo	unsupported record layout
-CoreServices	Files.h	AFPXVolMountInfo	unsupported record layout
-CoreServices	Files.h	CatPositionRec	unsupported record layout
-CoreServices	Files.h	FSCatalogInfo	unsupported record layout
-CoreServices	Files.h	FSForkIOParam	unsupported record layout
-CoreServices	Files.h	FSRef	unsupported record layout
-CoreServices	Files.h	FSSpec	unsupported record layout
-CoreServices	Files.h	FSVolumeInfo	unsupported record layout
 CoreServices	Files.h	OpaqueFNSubscriptionRef	unsupported record layout
 CoreServices	Files.h	OpaqueFSIterator	unsupported record layout
 CoreServices	Files.h	OpaqueFSVolumeOperation	unsupported record layout
@@ -2636,26 +2472,16 @@ CoreServices	Files.h	__FSFileOperation	unsupported record layout
 CoreServices	Files.h	__FSFileSecurity	unsupported record layout
 CoreServices	Finder.h	DInfo	unsupported record layout
 CoreServices	Finder.h	DXInfo	unsupported record layout
-CoreServices	Finder.h	ExtendedFileInfo	unsupported record layout
 CoreServices	Finder.h	ExtendedFolderInfo	unsupported record layout
 CoreServices	Finder.h	FInfo	unsupported record layout
-CoreServices	Finder.h	FXInfo	unsupported record layout
 CoreServices	Finder.h	FileInfo	unsupported record layout
 CoreServices	Finder.h	FolderInfo	unsupported record layout
-CoreServices	Folders.h	FolderDesc	unsupported record layout
-CoreServices	IconStorage.h	IconFamilyElement	unsupported record layout
-CoreServices	IconStorage.h	IconFamilyResource	unsupported record layout
 CoreServices	IconsCore.h	OpaqueIconRef	unsupported record layout
-CoreServices	IntlResources.h	Intl0Rec	unsupported record layout
 CoreServices	IntlResources.h	Intl1Rec	unsupported record layout
 CoreServices	IntlResources.h	Itl1ExtRec	unsupported record layout
-CoreServices	IntlResources.h	Itl5Record	unsupported record layout
-CoreServices	IntlResources.h	ItlcRecord	unsupported record layout
 CoreServices	IntlResources.h	NumberParts	unsupported record layout
-CoreServices	IntlResources.h	UntokenTable	unsupported record layout
 CoreServices	IntlResources.h	WideChar	unsupported record layout
 CoreServices	IntlResources.h	WideCharArr	unsupported record layout
-CoreServices	KeychainCore.h	KCCallbackInfo	unsupported record layout
 CoreServices	LSSharedFileList.h	OpaqueLSSharedFileListItemRef	unsupported record layout
 CoreServices	LSSharedFileList.h	OpaqueLSSharedFileListRef	unsupported record layout
 CoreServices	MDItem.h	MDItemCopyAttributeList	variadic or unsupported name
@@ -2725,7 +2551,6 @@ CoreServices	Math64.h	UInt64ToSInt64	no external entry point
 CoreServices	Math64.h	UInt64ToUnsignedWide	no external entry point
 CoreServices	Math64.h	UnsignedWideToUInt64	no external entry point
 CoreServices	Math64.h	WideToSInt64	no external entry point
-CoreServices	MixedMode.h	RoutineDescriptor	unsupported record layout
 CoreServices	Multiprocessing.h	MPTaskInfo	unsupported record layout
 CoreServices	Multiprocessing.h	MPTaskInfoVersion2	unsupported record layout
 CoreServices	Multiprocessing.h	OpaqueMPAddressSpaceID	unsupported record layout
@@ -2742,10 +2567,7 @@ CoreServices	Multiprocessing.h	OpaqueMPQueueID	unsupported record layout
 CoreServices	Multiprocessing.h	OpaqueMPSemaphoreID	unsupported record layout
 CoreServices	Multiprocessing.h	OpaqueMPTaskID	unsupported record layout
 CoreServices	Multiprocessing.h	OpaqueMPTimerID	unsupported record layout
-CoreServices	MultiprocessingInfo.h	MPAddressSpaceInfo	unsupported record layout
-CoreServices	NumberFormatting.h	NumFormatString	unsupported record layout
 CoreServices	OSUtils.h	MachineLocation	unsupported record layout
-CoreServices	OSUtils.h	QElem	unsupported record layout
 CoreServices	PEFBinaryFormat.h	PEFExportedSymbolKey	unsupported record layout
 CoreServices	SKIndex.h	__SKIndex	unsupported record layout
 CoreServices	SKIndex.h	__SKIndexDocumentIterator	unsupported record layout
@@ -2753,28 +2575,17 @@ CoreServices	SKSearch.h	__SKSearch	unsupported record layout
 CoreServices	SKSearch.h	__SKSearchGroup	unsupported record layout
 CoreServices	SKSearch.h	__SKSearchResults	unsupported record layout
 CoreServices	SKSummary.h	__SKSummary	unsupported record layout
-CoreServices	Script.h	TokenBlock	unsupported record layout
-CoreServices	TextCommon.h	TECInfo	unsupported record layout
 CoreServices	TextCommon.h	UCGetUnicodeScalarValueForSurrogatePair	no external entry point
 CoreServices	TextCommon.h	UCIsSurrogateHighCharacter	no external entry point
 CoreServices	TextCommon.h	UCIsSurrogateLowCharacter	no external entry point
 CoreServices	TextEncodingConverter.h	OpaqueTECObjectRef	unsupported record layout
 CoreServices	TextEncodingConverter.h	OpaqueTECSnifferObjectRef	unsupported record layout
-CoreServices	TextEncodingPlugin.h	TECInternetNameRec	unsupported record layout
-CoreServices	TextEncodingPlugin.h	TECInternetNamesRec	unsupported record layout
 CoreServices	UnicodeConverter.h	OpaqueTextToUnicodeInfo	unsupported record layout
 CoreServices	UnicodeConverter.h	OpaqueUnicodeToTextInfo	unsupported record layout
 CoreServices	UnicodeConverter.h	OpaqueUnicodeToTextRunInfo	unsupported record layout
 CoreServices	UnicodeUtilities.h	OpaqueCollatorRef	unsupported record layout
 CoreServices	UnicodeUtilities.h	OpaqueTextBreakLocatorRef	unsupported record layout
 CoreServices	UnicodeUtilities.h	OpaqueUCTypeSelectRef	unsupported record layout
-CoreServices	UnicodeUtilities.h	UCKeyModifiersToTableNum	unsupported record layout
-CoreServices	UnicodeUtilities.h	UCKeySequenceDataIndex	unsupported record layout
-CoreServices	UnicodeUtilities.h	UCKeyStateRecord	unsupported record layout
-CoreServices	UnicodeUtilities.h	UCKeyStateRecordsIndex	unsupported record layout
-CoreServices	UnicodeUtilities.h	UCKeyStateTerminators	unsupported record layout
-CoreServices	UnicodeUtilities.h	UCKeyToCharTableIndex	unsupported record layout
-CoreServices	UnicodeUtilities.h	UCKeyboardLayout	unsupported record layout
 CoreServices	WSMethodInvocation.h	OpaqueWSMethodInvocationRef	unsupported record layout
 CoreServices	WSProtocolHandler.h	OpaqueWSProtocolHandlerRef	unsupported record layout
 CoreServices	fp.h	dec2numl	unsupported signature
@@ -2809,75 +2620,34 @@ CoreText	CTRunDelegate.h	__CTRunDelegate	unsupported record layout
 CoreText	CTTextTab.h	__CTTextTab	unsupported record layout
 CoreText	CTTypesetter.h	__CTTypesetter	unsupported record layout
 CoreText	SFNTLayoutTypes.h	ALMXHeader	unsupported record layout
-CoreText	SFNTLayoutTypes.h	AnchorPointTable	unsupported record layout
-CoreText	SFNTLayoutTypes.h	BslnFormat0Part	unsupported record layout
 CoreText	SFNTLayoutTypes.h	BslnFormat1Part	unsupported record layout
-CoreText	SFNTLayoutTypes.h	BslnFormat2Part	unsupported record layout
 CoreText	SFNTLayoutTypes.h	BslnFormat3Part	unsupported record layout
 CoreText	SFNTLayoutTypes.h	BslnFormatUnion	unsupported record layout
 CoreText	SFNTLayoutTypes.h	BslnTable	unsupported record layout
 CoreText	SFNTLayoutTypes.h	JustDirectionTable	unsupported record layout
-CoreText	SFNTLayoutTypes.h	JustPCAction	unsupported record layout
-CoreText	SFNTLayoutTypes.h	JustPCDecompositionAction	unsupported record layout
 CoreText	SFNTLayoutTypes.h	JustPostcompTable	unsupported record layout
-CoreText	SFNTLayoutTypes.h	JustWidthDeltaGroup	unsupported record layout
 CoreText	SFNTLayoutTypes.h	KernFormatSpecificHeader	unsupported record layout
-CoreText	SFNTLayoutTypes.h	KernIndexArrayHeader	unsupported record layout
-CoreText	SFNTLayoutTypes.h	KernOffsetTable	unsupported record layout
-CoreText	SFNTLayoutTypes.h	KernOrderedListHeader	unsupported record layout
-CoreText	SFNTLayoutTypes.h	KernSimpleArrayHeader	unsupported record layout
-CoreText	SFNTLayoutTypes.h	KernStateHeader	unsupported record layout
 CoreText	SFNTLayoutTypes.h	KernSubtableHeader	unsupported record layout
-CoreText	SFNTLayoutTypes.h	KernTableHeader	unsupported record layout
-CoreText	SFNTLayoutTypes.h	KernVersion0Header	unsupported record layout
 CoreText	SFNTLayoutTypes.h	KernVersion0SubtableHeader	unsupported record layout
-CoreText	SFNTLayoutTypes.h	KerxControlPointHeader	unsupported record layout
 CoreText	SFNTLayoutTypes.h	KerxFormatSpecificHeader	unsupported record layout
-CoreText	SFNTLayoutTypes.h	KerxOrderedListHeader	unsupported record layout
-CoreText	SFNTLayoutTypes.h	KerxSimpleArrayHeader	unsupported record layout
-CoreText	SFNTLayoutTypes.h	KerxStateHeader	unsupported record layout
 CoreText	SFNTLayoutTypes.h	KerxSubtableHeader	unsupported record layout
-CoreText	SFNTLayoutTypes.h	KerxTableHeader	unsupported record layout
-CoreText	SFNTLayoutTypes.h	LcarCaretClassEntry	unsupported record layout
 CoreText	SFNTLayoutTypes.h	LcarCaretTable	unsupported record layout
-CoreText	SFNTLayoutTypes.h	LtagTable	unsupported record layout
-CoreText	SFNTLayoutTypes.h	MortChain	unsupported record layout
 CoreText	SFNTLayoutTypes.h	MortSpecificSubtable	unsupported record layout
 CoreText	SFNTLayoutTypes.h	MortSubtable	unsupported record layout
 CoreText	SFNTLayoutTypes.h	MortSwashSubtable	unsupported record layout
-CoreText	SFNTLayoutTypes.h	MortTable	unsupported record layout
-CoreText	SFNTLayoutTypes.h	MorxChain	unsupported record layout
 CoreText	SFNTLayoutTypes.h	MorxSpecificSubtable	unsupported record layout
 CoreText	SFNTLayoutTypes.h	MorxSubtable	unsupported record layout
-CoreText	SFNTLayoutTypes.h	MorxTable	unsupported record layout
 CoreText	SFNTLayoutTypes.h	OpbdTable	unsupported record layout
 CoreText	SFNTLayoutTypes.h	PropTable	unsupported record layout
 CoreText	SFNTLayoutTypes.h	ROTAHeader	unsupported record layout
-CoreText	SFNTLayoutTypes.h	SFNTLookupArrayHeader	unsupported record layout
 CoreText	SFNTLayoutTypes.h	SFNTLookupFormatSpecificHeader	unsupported record layout
-CoreText	SFNTLayoutTypes.h	SFNTLookupSegment	unsupported record layout
-CoreText	SFNTLayoutTypes.h	SFNTLookupSegmentHeader	unsupported record layout
-CoreText	SFNTLayoutTypes.h	SFNTLookupSingle	unsupported record layout
-CoreText	SFNTLayoutTypes.h	SFNTLookupSingleHeader	unsupported record layout
 CoreText	SFNTLayoutTypes.h	SFNTLookupTable	unsupported record layout
-CoreText	SFNTLayoutTypes.h	SFNTLookupTrimmedArrayHeader	unsupported record layout
-CoreText	SFNTLayoutTypes.h	SFNTLookupVectorHeader	unsupported record layout
-CoreText	SFNTLayoutTypes.h	STClassTable	unsupported record layout
-CoreText	SFNTLayoutTypes.h	TrakTableData	unsupported record layout
-CoreText	SFNTTypes.h	sfntCMapHeader	unsupported record layout
-CoreText	SFNTTypes.h	sfntDescriptorHeader	unsupported record layout
-CoreText	SFNTTypes.h	sfntDirectory	unsupported record layout
-CoreText	SFNTTypes.h	sfntFeatureHeader	unsupported record layout
-CoreText	SFNTTypes.h	sfntInstance	unsupported record layout
-CoreText	SFNTTypes.h	sfntNameHeader	unsupported record layout
-CoreText	SFNTTypes.h	sfntVariationHeader	unsupported record layout
 CoreVideo	CVBuffer.h	__CVBuffer	unsupported record layout
 CoreVideo	CVDisplayLink.h	__CVDisplayLink	unsupported record layout
 CoreVideo	CVMetalBufferCache.h	__CVMetalBufferCache	unsupported record layout
 CoreVideo	CVMetalTextureCache.h	__CVMetalTextureCache	unsupported record layout
 CoreVideo	CVOpenGLBufferPool.h	__CVOpenGLBufferPool	unsupported record layout
 CoreVideo	CVOpenGLTextureCache.h	__CVOpenGLTextureCache	unsupported record layout
-CoreVideo	CVPixelBuffer.h	CVPlanarPixelBufferInfo	unsupported record layout
 CoreVideo	CVPixelBuffer.h	kCVPixelBufferOpenGLESCompatibilityKey	unavailable on target
 CoreVideo	CVPixelBuffer.h	kCVPixelBufferOpenGLESTextureCacheCompatibilityKey	unavailable on target
 CoreVideo	CVPixelBufferIOSurface.h	kCVPixelBufferIOSurfaceOpenGLESFBOCompatibilityKey	unavailable on target
@@ -2905,10 +2675,6 @@ CryptoTokenKit	TKTokenWatcher.h	TKTokenWatcherTokenInfo.init	unavailable on targ
 CryptoTokenKit	TKTokenWatcher.h	TKTokenWatcherTokenInfo.new	unavailable on target
 DataDetection	DDMatch.h	DDMatch.init	unavailable on target
 DeviceDiscoveryExtension	DDDevice.h	DDDevice.init	unavailable on target
-DirectoryService	DirServicesTypes.h	tAttributeEntry	unsupported record layout
-DirectoryService	DirServicesTypes.h	tAttributeValueEntry	unsupported record layout
-DirectoryService	DirServicesTypes.h	tDataBuffer	unsupported record layout
-DirectoryService	DirServicesTypes.h	tRecordEntry	unsupported record layout
 DirectoryService	DirServicesUtils.h	dsAppendAuthBuffer	variadic or unsupported name
 DirectoryService	DirServicesUtils.h	dsBuildListFromNodes	variadic or unsupported name
 DirectoryService	DirServicesUtils.h	dsBuildListFromNodesAlloc	variadic or unsupported name
@@ -3068,7 +2834,6 @@ Foundation	NSDecimalNumber.h	NSNumber.decimalValue	unsupported signature
 Foundation	NSDictionary.h	NSDictionary.dictionaryWithObjectsAndKeys:	variadic or unsupported name
 Foundation	NSDictionary.h	NSDictionary.initWithObjectsAndKeys:	variadic or unsupported name
 Foundation	NSDistributedLock.h	NSDistributedLock.init	unavailable on target
-Foundation	NSEnumerator.h	NSFastEnumerationState	unsupported record layout
 Foundation	NSException.h	NSAssertionHandler.handleFailureInFunction:file:lineNumber:description:	variadic or unsupported name
 Foundation	NSException.h	NSAssertionHandler.handleFailureInMethod:object:file:lineNumber:description:	variadic or unsupported name
 Foundation	NSException.h	NSException.raise:format:	variadic or unsupported name
@@ -3595,10 +3360,6 @@ GameController	GCColor.h	GCColor.init	unavailable on target
 GameController	GCDeviceBattery.h	GCDeviceBattery.init	unavailable on target
 GameController	GCDeviceHaptics.h	GCDeviceHaptics.init	unavailable on target
 GameController	GCDeviceLight.h	GCDeviceLight.init	unavailable on target
-GameController	GCDualSenseAdaptiveTrigger.h	GCDualSenseAdaptiveTrigger.setModeFeedbackWithResistiveStrengths:	unsupported signature
-GameController	GCDualSenseAdaptiveTrigger.h	GCDualSenseAdaptiveTrigger.setModeVibrationWithAmplitudes:frequency:	unsupported signature
-GameController	GCDualSenseAdaptiveTrigger.h	GCDualSenseAdaptiveTriggerPositionalAmplitudes	unsupported record layout
-GameController	GCDualSenseAdaptiveTrigger.h	GCDualSenseAdaptiveTriggerPositionalResistiveStrengths	unsupported record layout
 GameController	GCInputNames.h	GCInputStylusPrimaryButton	unavailable on target
 GameController	GCInputNames.h	GCInputStylusSecondaryButton	unavailable on target
 GameController	GCInputNames.h	GCInputStylusTip	unavailable on target
@@ -3784,95 +3545,23 @@ HealthKit	HKWorkoutSession.h	HKWorkoutSession.sendDataToRemoteWorkoutSession:com
 HealthKit	HKWorkoutSession.h	HKWorkoutSession.startMirroringToCompanionDeviceWithCompletion:	unavailable on target
 HealthKit	HKWorkoutSession.h	HKWorkoutSession.stopMirroringToCompanionDeviceWithCompletion:	unavailable on target
 Hypervisor	hv_vcpu.h	hv_vcpu_set_simd_fp_reg	unsupported signature
-ICADevices	ICAApplication.h	ICAPTPEventDataset	unsupported record layout
-ICADevices	ICAApplication.h	ICAPTPPassThroughPB	unsupported record layout
-ICADevices	ICADevices.h	ICARawFileHeader	unsupported record layout
-ICADevices	ICD_CameraCalls.h	ObjectInfo	unsupported record layout
-ICADevices	ICD_ScannerCalls.h	ScannerObjectInfo	unsupported record layout
-IOBluetooth	Bluetooth.h	BluetoothAFHHostChannelClassification	unsupported record layout
-IOBluetooth	Bluetooth.h	BluetoothAFHResults	unsupported record layout
-IOBluetooth	Bluetooth.h	BluetoothDeviceAddress	unsupported record layout
-IOBluetooth	Bluetooth.h	BluetoothEventFilterCondition	unsupported record layout
-IOBluetooth	Bluetooth.h	BluetoothHCICurrentInquiryAccessCodesForWrite	unsupported record layout
-IOBluetooth	Bluetooth.h	BluetoothHCIEventConnectionCompleteResults	unsupported record layout
-IOBluetooth	Bluetooth.h	BluetoothHCIEventConnectionRequestResults	unsupported record layout
-IOBluetooth	Bluetooth.h	BluetoothHCIEventLEConnectionCompleteResults	unsupported record layout
-IOBluetooth	Bluetooth.h	BluetoothHCIEventLEEnhancedConnectionCompleteResults	unsupported record layout
-IOBluetooth	Bluetooth.h	BluetoothHCIEventLELongTermKeyRequestResults	unsupported record layout
-IOBluetooth	Bluetooth.h	BluetoothHCIEventLEMetaResults	unsupported record layout
-IOBluetooth	Bluetooth.h	BluetoothHCIEventLEReadRemoteUsedFeaturesCompleteResults	unsupported record layout
-IOBluetooth	Bluetooth.h	BluetoothHCIEventLinkKeyNotificationResults	unsupported record layout
-IOBluetooth	Bluetooth.h	BluetoothHCIEventPageScanModeChangeResults	unsupported record layout
-IOBluetooth	Bluetooth.h	BluetoothHCIEventPageScanRepetitionModeChangeResults	unsupported record layout
-IOBluetooth	Bluetooth.h	BluetoothHCIEventReadExtendedFeaturesResults	unsupported record layout
-IOBluetooth	Bluetooth.h	BluetoothHCIEventReadRemoteExtendedFeaturesResults	unsupported record layout
-IOBluetooth	Bluetooth.h	BluetoothHCIEventReadRemoteSupportedFeaturesResults	unsupported record layout
-IOBluetooth	Bluetooth.h	BluetoothHCIEventReadSupportedFeaturesResults	unsupported record layout
-IOBluetooth	Bluetooth.h	BluetoothHCIEventRemoteNameRequestResults	unsupported record layout
 IOBluetooth	Bluetooth.h	BluetoothHCIEventReturnLinkKeysResults	unsupported record layout
-IOBluetooth	Bluetooth.h	BluetoothHCIEventRoleChangeResults	unsupported record layout
-IOBluetooth	Bluetooth.h	BluetoothHCIEventSimplePairingCompleteResults	unsupported record layout
-IOBluetooth	Bluetooth.h	BluetoothHCIEventSynchronousConnectionCompleteResults	unsupported record layout
-IOBluetooth	Bluetooth.h	BluetoothHCIEventVendorSpecificResults	unsupported record layout
-IOBluetooth	Bluetooth.h	BluetoothHCIExtendedFeaturesInfo	unsupported record layout
-IOBluetooth	Bluetooth.h	BluetoothHCIExtendedInquiryResponse	unsupported record layout
-IOBluetooth	Bluetooth.h	BluetoothHCIExtendedInquiryResult	unsupported record layout
-IOBluetooth	Bluetooth.h	BluetoothHCIInquiryAccessCode	unsupported record layout
-IOBluetooth	Bluetooth.h	BluetoothHCIInquiryResult	unsupported record layout
-IOBluetooth	Bluetooth.h	BluetoothHCIInquiryResults	unsupported record layout
-IOBluetooth	Bluetooth.h	BluetoothHCIInquiryWithRSSIResult	unsupported record layout
-IOBluetooth	Bluetooth.h	BluetoothHCIInquiryWithRSSIResults	unsupported record layout
-IOBluetooth	Bluetooth.h	BluetoothHCIReadExtendedInquiryResponseResults	unsupported record layout
-IOBluetooth	Bluetooth.h	BluetoothHCIReadLocalOOBDataResults	unsupported record layout
-IOBluetooth	Bluetooth.h	BluetoothHCISimplePairingOOBData	unsupported record layout
-IOBluetooth	Bluetooth.h	BluetoothHCISupportedCommands	unsupported record layout
-IOBluetooth	Bluetooth.h	BluetoothHCISupportedFeatures	unsupported record layout
-IOBluetooth	Bluetooth.h	BluetoothIOCapabilityResponse	unsupported record layout
-IOBluetooth	Bluetooth.h	BluetoothIRK	unsupported record layout
-IOBluetooth	Bluetooth.h	BluetoothKey	unsupported record layout
-IOBluetooth	Bluetooth.h	BluetoothKeypressNotification	unsupported record layout
-IOBluetooth	Bluetooth.h	BluetoothPINCode	unsupported record layout
-IOBluetooth	Bluetooth.h	BluetoothRemoteHostSupportedFeaturesNotification	unsupported record layout
-IOBluetooth	Bluetooth.h	BluetoothSetEventMask	unsupported record layout
-IOBluetooth	Bluetooth.h	BluetoothTransportInfo	unsupported record layout
-IOBluetooth	Bluetooth.h	BluetoothUserConfirmationRequest	unsupported record layout
-IOBluetooth	Bluetooth.h	BluetoothUserPasskeyNotification	unsupported record layout
 IOBluetooth	IOBluetoothL2CAPChannel.h	IOBluetoothL2CAPChannelEvent	unsupported record layout
-IOBluetooth	IOBluetoothUserLib.h	IOBluetoothDeviceSearchDeviceAttributes	unsupported record layout
 IOBluetooth	IOBluetoothUserLib.h	OpaqueIOBluetoothObjectRef	unsupported record layout
 IOBluetooth	IOBluetoothUtilities.h	IOBluetoothPackData	variadic or unsupported name
 IOBluetooth	IOBluetoothUtilities.h	IOBluetoothUnpackData	variadic or unsupported name
 IOBluetooth	OBEX.h	OBEXSessionEvent	unsupported record layout
 IOBluetooth	OBEX.h	OpaqueOBEXSessionRef	unsupported record layout
 IOBluetooth	OBEXSession.h	OpaquePrivOBEXSessionData	unsupported record layout
-IOKit	AppleUSBDefinitions.h	IOUSB20HubDescriptor	unsupported record layout
 IOKit	AppleUSBDefinitions.h	IOUSBDeviceCapabilityBillboard	unsupported record layout
-IOKit	AppleUSBDefinitions.h	IOUSBDeviceCapabilityContainerID	unsupported record layout
 IOKit	AppleUSBDefinitions.h	IOUSBDeviceCapabilitySuperSpeedPlusUSB	unsupported record layout
-IOKit	AppleUSBDefinitions.h	IOUSBPlatformCapabilityDescriptor	unsupported record layout
-IOKit	AppleUSBDefinitions.h	IOUSBStringDescriptor	unsupported record layout
 IOKit	IODataQueueShared.h	_IODataQueueAppendix	unsupported record layout
-IOKit	IODataQueueShared.h	_IODataQueueEntry	unsupported record layout
-IOKit	IODataQueueShared.h	_IODataQueueMemory	unsupported record layout
-IOKit	IOGraphicsTypes.h	IODetailedTimingInformationV2	unsupported record layout
-IOKit	IOGraphicsTypes.h	IODisplayModeInformation	unsupported record layout
-IOKit	IOGraphicsTypes.h	IODisplayScalerInformation	unsupported record layout
-IOKit	IOGraphicsTypes.h	IODisplayTimingRangeV1	unsupported record layout
-IOKit	IOGraphicsTypes.h	IODisplayTimingRangeV2	unsupported record layout
-IOKit	IOGraphicsTypes.h	IOFBDPLinkConfig	unsupported record layout
 IOKit	IOGraphicsTypes.h	IOFBDisplayModeDescription	unsupported record layout
 IOKit	IOGraphicsTypes.h	IOFBHDRMetaData	unsupported record layout
-IOKit	IOGraphicsTypes.h	IOFBHDRMetaDataV1	unsupported record layout
-IOKit	IOGraphicsTypes.h	IOFramebufferInformation	unsupported record layout
-IOKit	IOGraphicsTypes.h	IOHardwareCursorDescriptor	unsupported record layout
-IOKit	IOGraphicsTypes.h	IOHardwareCursorInfo	unsupported record layout
-IOKit	IOGraphicsTypes.h	IOPixelInformation	unsupported record layout
 IOKit	IOGraphicsTypes.h	IOTimingInformation	unsupported record layout
 IOKit	IOHIDBase.h	__IOHIDDevice	unsupported record layout
 IOKit	IOHIDBase.h	__IOHIDElement	unsupported record layout
 IOKit	IOHIDBase.h	__IOHIDValue	unsupported record layout
-IOKit	IOHIDTypes.h	NXEventSystemDeviceList	unsupported record layout
-IOKit	IOHIDTypes.h	evsioMouseScaling	unsupported record layout
 IOKit	IOKitLib.h	IOKitWaitQuietWithOptions	unavailable on target
 IOKit	IOKitLib.h	IONotificationPort	unsupported record layout
 IOKit	IOLLEvent.h	NXEventData	unsupported record layout
@@ -3882,7 +3571,6 @@ IOKit	IOLLEvent.h	_NXEventExtension	unsupported record layout
 IOKit	IOLLEvent.h	_NXTabletPointData	unsupported record layout
 IOKit	OSMessageNotification.h	IOAsyncCompletionContent	unsupported record layout
 IOKit	OSMessageNotification.h	IOServiceInterestContent	unsupported record layout
-IOKit	OSMessageNotification.h	IOServiceInterestContent64	unsupported record layout
 IOKit	OSMessageNotification.h	OSNotificationHeader	unsupported record layout
 IOKit	OSMessageNotification.h	OSNotificationHeader64	unsupported record layout
 IOSurface	IOSurfaceObjC.h	_IOSurfaceObjToRef	no external entry point
@@ -8774,36 +8462,10 @@ MediaPlayer	MPVolumeSettings.h	MPVolumeSettingsAlertShow	unavailable on target
 MediaPlayer	NSUserActivity+MediaPlayerAdditions.h	Foundation.NSUserActivity.externalMediaContentIdentifier	unavailable on target
 MediaPlayer	NSUserActivity+MediaPlayerAdditions.h	Foundation.NSUserActivity.setExternalMediaContentIdentifier:	unavailable on target
 MediaToolbox	MTAudioProcessingTap.h	opaqueMTAudioProcessingTap	unsupported record layout
-Metal	MTL4BufferRange.h	MTL4BufferRangeMake	no external entry point
-Metal	MTLAccelerationStructure.h	MTLAccelerationStructureInstanceDescriptor	unsupported record layout
-Metal	MTLAccelerationStructure.h	MTLAccelerationStructureUserIDInstanceDescriptor	unsupported record layout
-Metal	MTLAccelerationStructure.h	MTLIndirectAccelerationStructureInstanceDescriptor	unsupported record layout
-Metal	MTLAccelerationStructureTypes.h	MTLComponentTransform	unsupported record layout
-Metal	MTLAccelerationStructureTypes.h	MTLPackedFloat3Make	no external entry point
-Metal	MTLAccelerationStructureTypes.h	MTLPackedFloatQuaternionMake	no external entry point
-Metal	MTLAccelerationStructureTypes.h	_MTLAxisAlignedBoundingBox	unsupported record layout
-Metal	MTLAccelerationStructureTypes.h	_MTLPackedFloat3	unsupported record layout
-Metal	MTLAccelerationStructureTypes.h	_MTLPackedFloat4x3	unsupported record layout
 Metal	MTLCaptureManager.h	MTLCaptureManager.init	unavailable on target
-Metal	MTLComputeCommandEncoder.h	MTLDispatchThreadgroupsIndirectArguments	unsupported record layout
-Metal	MTLComputeCommandEncoder.h	MTLDispatchThreadsIndirectArguments	unsupported record layout
-Metal	MTLComputeCommandEncoder.h	MTLStageInRegionIndirectArguments	unsupported record layout
 Metal	MTLEvent.h	MTLSharedEventHandlePrivate	unsupported record layout
-Metal	MTLIndirectCommandBuffer.h	MTLIndirectCommandBufferExecutionRangeMake	no external entry point
 Metal	MTLRasterizationRate.h	MTLRasterizationRateLayerDescriptor.init	unavailable on target
-Metal	MTLRenderCommandEncoder.h	MTLQuadTessellationFactorsHalf	unsupported record layout
-Metal	MTLRenderCommandEncoder.h	MTLTriangleTessellationFactorsHalf	unsupported record layout
-Metal	MTLRenderPass.h	MTLClearColorMake	no external entry point
-Metal	MTLRenderPass.h	MTLClearColorMake	no external entry point
 Metal	MTLTexture.h	MTLSharedTextureHandlePrivate	unsupported record layout
-Metal	MTLTexture.h	MTLTextureSwizzleChannelsMake	no external entry point
-Metal	MTLTypes.h	MTLCoordinate2DMake	no external entry point
-Metal	MTLTypes.h	MTLOriginMake	no external entry point
-Metal	MTLTypes.h	MTLRegionMake1D	no external entry point
-Metal	MTLTypes.h	MTLRegionMake2D	no external entry point
-Metal	MTLTypes.h	MTLRegionMake3D	no external entry point
-Metal	MTLTypes.h	MTLSamplePositionMake	no external entry point
-Metal	MTLTypes.h	MTLSizeMake	no external entry point
 MetalFX	MTLFXTemporalDenoisedScaler.h	MTLFXTemporalDenoisedScalerBaseProtocol.setViewToClipMatrix:	unsupported signature
 MetalFX	MTLFXTemporalDenoisedScaler.h	MTLFXTemporalDenoisedScalerBaseProtocol.setWorldToViewMatrix:	unsupported signature
 MetalFX	MTLFXTemporalDenoisedScaler.h	MTLFXTemporalDenoisedScalerBaseProtocol.viewToClipMatrix	unsupported signature
@@ -8957,37 +8619,17 @@ MetalPerformanceShaders	MPSNDArray.h	MPSNDArrayDescriptor.dimensionOrder	unsuppo
 MetalPerformanceShaders	MPSNDArray.h	MPSNDArrayDescriptor.init	unavailable on target
 MetalPerformanceShaders	MPSNDArray.h	MPSTemporaryNDArray.initWithDevice:descriptor:	unavailable on target
 MetalPerformanceShaders	MPSNDArrayKernel.h	MPSNDArrayBinaryKernel.initWithDevice:sourceCount:	unavailable on target
-MetalPerformanceShaders	MPSNDArrayKernel.h	MPSNDArrayBinaryKernel.primaryDilationRates	unsupported signature
-MetalPerformanceShaders	MPSNDArrayKernel.h	MPSNDArrayBinaryKernel.primaryKernelSizes	unsupported signature
-MetalPerformanceShaders	MPSNDArrayKernel.h	MPSNDArrayBinaryKernel.primaryOffsets	unsupported signature
-MetalPerformanceShaders	MPSNDArrayKernel.h	MPSNDArrayBinaryKernel.primaryStrides	unsupported signature
-MetalPerformanceShaders	MPSNDArrayKernel.h	MPSNDArrayBinaryKernel.secondaryDilationRates	unsupported signature
-MetalPerformanceShaders	MPSNDArrayKernel.h	MPSNDArrayBinaryKernel.secondaryKernelSizes	unsupported signature
-MetalPerformanceShaders	MPSNDArrayKernel.h	MPSNDArrayBinaryKernel.secondaryOffsets	unsupported signature
-MetalPerformanceShaders	MPSNDArrayKernel.h	MPSNDArrayBinaryKernel.secondaryStrides	unsupported signature
 MetalPerformanceShaders	MPSNDArrayKernel.h	MPSNDArrayBinaryPrimaryGradientKernel.initWithDevice:sourceCount:sourceGradientIndex:	unavailable on target
 MetalPerformanceShaders	MPSNDArrayKernel.h	MPSNDArrayBinarySecondaryGradientKernel.initWithDevice:sourceCount:sourceGradientIndex:	unavailable on target
-MetalPerformanceShaders	MPSNDArrayKernel.h	MPSNDArrayMultiaryBase.dilationRatesForSourceIndex:	unsupported signature
 MetalPerformanceShaders	MPSNDArrayKernel.h	MPSNDArrayMultiaryBase.initWithDevice:	unavailable on target
-MetalPerformanceShaders	MPSNDArrayKernel.h	MPSNDArrayMultiaryBase.kernelSizesForSourceIndex:	unsupported signature
-MetalPerformanceShaders	MPSNDArrayKernel.h	MPSNDArrayMultiaryBase.offsetsAtSourceIndex:	unsupported signature
-MetalPerformanceShaders	MPSNDArrayKernel.h	MPSNDArrayMultiaryBase.stridesForSourceIndex:	unsupported signature
 MetalPerformanceShaders	MPSNDArrayKernel.h	MPSNDArrayMultiaryGradientKernel.initWithDevice:sourceCount:	unavailable on target
 MetalPerformanceShaders	MPSNDArrayKernel.h	MPSNDArrayUnaryGradientKernel.initWithDevice:sourceCount:sourceGradientIndex:	unavailable on target
-MetalPerformanceShaders	MPSNDArrayKernel.h	MPSNDArrayUnaryKernel.dilationRates	unsupported signature
 MetalPerformanceShaders	MPSNDArrayKernel.h	MPSNDArrayUnaryKernel.initWithDevice:sourceCount:	unavailable on target
-MetalPerformanceShaders	MPSNDArrayKernel.h	MPSNDArrayUnaryKernel.kernelSizes	unsupported signature
-MetalPerformanceShaders	MPSNDArrayKernel.h	MPSNDArrayUnaryKernel.offsets	unsupported signature
-MetalPerformanceShaders	MPSNDArrayKernel.h	MPSNDArrayUnaryKernel.strides	unsupported signature
 MetalPerformanceShaders	MPSNDArrayQuantizedMatrixMultiplication.h	MPSNDArrayAffineInt4Dequantize.initWithDevice:	unavailable on target
 MetalPerformanceShaders	MPSNDArrayQuantizedMatrixMultiplication.h	MPSNDArrayAffineInt4Dequantize.initWithDevice:sourceCount:	unavailable on target
 MetalPerformanceShaders	MPSNDArrayQuantizedMatrixMultiplication.h	MPSNDArrayLUTDequantize.initWithDevice:sourceCount:	unavailable on target
 MetalPerformanceShaders	MPSNDArrayQuantizedMatrixMultiplication.h	MPSNDArrayQuantizedMatrixMultiplication.initWithDevice:sourceCount:	unavailable on target
 MetalPerformanceShaders	MPSNDArrayQuantizedMatrixMultiplication.h	MPSNDArrayVectorLUTDequantize.initWithDevice:sourceCount:	unavailable on target
-MetalPerformanceShaders	MPSNDArrayStridedSlice.h	MPSNDArrayStridedSlice.setStrides:	unsupported signature
-MetalPerformanceShaders	MPSNDArrayStridedSlice.h	MPSNDArrayStridedSlice.strides	unsupported signature
-MetalPerformanceShaders	MPSNDArrayTypes.h	MPSNDArrayOffsets	unsupported record layout
-MetalPerformanceShaders	MPSNDArrayTypes.h	MPSNDArraySizes	unsupported record layout
 MetalPerformanceShaders	MPSNNGraph.h	MPSNNGraph.initWithDevice:	unavailable on target
 MetalPerformanceShaders	MPSNNGraphNodes.h	MPSCNNBinaryConvolutionNode.convolutionGradientState	unavailable on target
 MetalPerformanceShaders	MPSNNGraphNodes.h	MPSCNNConvolutionTransposeNode.convolutionGradientState	unavailable on target
@@ -9031,10 +8673,8 @@ MetalPerformanceShaders	MPSRayIntersectorTypes.h	MPSRayPackedOriginDirection	uns
 MetalPerformanceShaders	MPSRayIntersectorTypes.h	_MPSAxisAlignedBoundingBox	unsupported record layout
 MetalPerformanceShaders	MPSRayIntersectorTypes.h	_MPSPackedFloat3	unsupported record layout
 MetalPerformanceShaders	MPSState.h	MPSState.init	unavailable on target
-MetalPerformanceShaders	MPSState.h	MPSState.textureInfoAtIndex:	unsupported signature
 MetalPerformanceShaders	MPSState.h	MPSStateResourceList.resourceListWithBufferSizes:	variadic or unsupported name
 MetalPerformanceShaders	MPSState.h	MPSStateResourceList.resourceListWithTextureDescriptors:	variadic or unsupported name
-MetalPerformanceShaders	MPSState.h	MPSStateTextureInfo	unsupported record layout
 MetalPerformanceShadersGraph	MPSGraphOperation.h	MPSGraphOperation.init	unavailable on target
 MetalPerformanceShadersGraph	MPSGraphTensor.h	MPSGraphTensor.init	unavailable on target
 MetricKit	MXDiagnosticPayload.h	MXDiagnosticPayload.appLaunchDiagnostics	unavailable on target
@@ -9442,7 +9082,6 @@ OpenCL	cl_platform.h	cl_ushort16	unsupported record layout
 OpenCL	cl_platform.h	cl_ushort2	unsupported record layout
 OpenCL	cl_platform.h	cl_ushort4	unsupported record layout
 OpenCL	cl_platform.h	cl_ushort8	unsupported record layout
-OpenCL	gcl.h	_cl_ndrange	unsupported record layout
 OpenDirectory	CFOpenDirectory.h	__ODContext	unsupported record layout
 OpenDirectory	CFOpenDirectory.h	__ODNode	unsupported record layout
 OpenDirectory	CFOpenDirectory.h	__ODQuery	unsupported record layout
@@ -9458,11 +9097,6 @@ OpenGL	gltypes.h	__GLsync	unsupported record layout
 OpenGL	glu.h	GLUnurbs	unsupported record layout
 OpenGL	glu.h	GLUquadric	unsupported record layout
 OpenGL	glu.h	GLUtesselator	unsupported record layout
-PCSC	mscdefines.h	MSCTokenConnection	unsupported record layout
-PCSC	mscdefines.h	MSCTokenInfo	unsupported record layout
-PCSC	musclecard.h	MSCInitTokenParams	unsupported record layout
-PCSC	musclecard.h	MSCObjectInfo	unsupported record layout
-PCSC	pcsclite.h	SCARD_READERSTATE_A	unsupported record layout
 PHASE	PHASEAssetRegistry.h	PHASEAsset.init	unavailable on target
 PHASE	PHASEAssetRegistry.h	PHASEAsset.new	unavailable on target
 PHASE	PHASEAssetRegistry.h	PHASEAssetRegistry.init	unavailable on target
@@ -9888,7 +9522,6 @@ ScreenTime	STScreenTimeConfiguration.h	STScreenTimeConfigurationObserver.new	una
 ScreenTime	STWebpageController.h	STWebpageController.initWithCoder:	unavailable on target
 ScreenTime	STWebpageController.h	STWebpageController.initWithNibName:bundle:	unavailable on target
 ScriptingBridge	SBObject.h	SBObject.sendEvent:id:parameters:	variadic or unsupported name
-Security	Authorization.h	AuthorizationExternalForm	unsupported record layout
 Security	Authorization.h	AuthorizationOpaqueRef	unsupported record layout
 Security	AuthorizationPlugin.h	__OpaqueAuthorizationEngine	unsupported record layout
 Security	CMSDecoder.h	_CMSDecoder	unsupported record layout
@@ -9925,44 +9558,20 @@ Security	SecureTransport.h	SSLContext	unsupported record layout
 Security	certextensions.h	CE_Data	unsupported record layout
 Security	certextensions.h	__CE_DataAndType	unsupported record layout
 Security	certextensions.h	__CE_DistributionPointName	unsupported record layout
-Security	cssmapple.h	gGuidAppleCSP	unsupported global
-Security	cssmapple.h	gGuidAppleCSPDL	unsupported global
-Security	cssmapple.h	gGuidAppleDotMacDL	unsupported global
-Security	cssmapple.h	gGuidAppleDotMacTP	unsupported global
-Security	cssmapple.h	gGuidAppleFileDL	unsupported global
-Security	cssmapple.h	gGuidAppleLDAPDL	unsupported global
-Security	cssmapple.h	gGuidAppleSdCSPDL	unsupported global
-Security	cssmapple.h	gGuidAppleX509CL	unsupported global
-Security	cssmapple.h	gGuidAppleX509TP	unsupported global
-Security	cssmapple.h	gGuidCssm	unsupported global
-Security	cssmkrapi.h	cssm_kr_wrappedproductinfo	unsupported record layout
-Security	cssmkrapi.h	cssm_krsubservice	unsupported record layout
 Security	cssmkrapi.h	kr_policy_list_item	unsupported record layout
 Security	cssmtype.h	cssm_access_credentials	unsupported record layout
-Security	cssmtype.h	cssm_acl_entry_info	unsupported record layout
-Security	cssmtype.h	cssm_acl_entry_input	unsupported record layout
-Security	cssmtype.h	cssm_acl_entry_prototype	unsupported record layout
 Security	cssmtype.h	cssm_base_certs	unsupported record layout
 Security	cssmtype.h	cssm_certgroup	unsupported record layout
 Security	cssmtype.h	cssm_context_attribute	unsupported record layout
 Security	cssmtype.h	cssm_context_attribute_value	unsupported record layout
 Security	cssmtype.h	cssm_crlgroup	unsupported record layout
-Security	cssmtype.h	cssm_date	unsupported record layout
 Security	cssmtype.h	cssm_db_attribute_data	unsupported record layout
 Security	cssmtype.h	cssm_db_attribute_info	unsupported record layout
 Security	cssmtype.h	cssm_db_attribute_label	unsupported record layout
 Security	cssmtype.h	cssm_db_index_info	unsupported record layout
-Security	cssmtype.h	cssm_db_parsing_module_info	unsupported record layout
 Security	cssmtype.h	cssm_db_unique_record	unsupported record layout
-Security	cssmtype.h	cssm_func_name_addr	unsupported record layout
-Security	cssmtype.h	cssm_guid	unsupported record layout
-Security	cssmtype.h	cssm_key	unsupported record layout
-Security	cssmtype.h	cssm_keyheader	unsupported record layout
 Security	cssmtype.h	cssm_list_element	unsupported record layout
-Security	cssmtype.h	cssm_resource_control_context	unsupported record layout
 Security	cssmtype.h	cssm_selection_predicate	unsupported record layout
-Security	cssmtype.h	cssm_subservice_uid	unsupported record layout
-Security	cssmtype.h	cssm_tp_certissue_input	unsupported record layout
 Security	cssmtype.h	cssm_tp_verify_context	unsupported record layout
 Security	oids.h	oidAdCAIssuer	unsupported global
 Security	oids.h	oidAdOCSP	unsupported global
@@ -10371,32 +9980,14 @@ SystemConfiguration	SCPreferences.h	__SCPreferences	unsupported record layout
 SystemExtensions	SystemExtensions.h	OSSystemExtensionManager.init	unavailable on target
 SystemExtensions	SystemExtensions.h	OSSystemExtensionManager.new	unavailable on target
 SystemExtensions	SystemExtensions.h	OSSystemExtensionsWorkspace.systemExtensionsForApplicationWithBundleID:error:	unavailable on target
-TWAIN	TWAIN.h	TW_ARRAY	unsupported record layout
-TWAIN	TWAIN.h	TW_AUDIOINFO	unsupported record layout
 TWAIN	TWAIN.h	TW_CIECOLOR	unsupported record layout
-TWAIN	TWAIN.h	TW_DEVICEEVENT	unsupported record layout
-TWAIN	TWAIN.h	TW_ENUMERATION	unsupported record layout
-TWAIN	TWAIN.h	TW_EXTIMAGEINFO	unsupported record layout
-TWAIN	TWAIN.h	TW_FILESYSTEM	unsupported record layout
-TWAIN	TWAIN.h	TW_GRAYRESPONSE	unsupported record layout
-TWAIN	TWAIN.h	TW_IDENTITY	unsupported record layout
-TWAIN	TWAIN.h	TW_IMAGEINFO	unsupported record layout
-TWAIN	TWAIN.h	TW_JPEGCOMPRESSION	unsupported record layout
-TWAIN	TWAIN.h	TW_PALETTE8	unsupported record layout
 TWAIN	TWAIN.h	TW_PENDINGXFERS	unsupported record layout
-TWAIN	TWAIN.h	TW_RGBRESPONSE	unsupported record layout
-TWAIN	TWAIN.h	TW_SETUPAUDIOFILEXFER	unsupported record layout
-TWAIN	TWAIN.h	TW_SETUPFILEXFER	unsupported record layout
 TWAIN	TWAIN.h	TW_TRANSFORMSTAGE	unsupported record layout
-TWAIN	TWAIN.h	TW_TWUNKDSENTRYPARAMS	unsupported record layout
-TWAIN	TWAIN.h	TW_TWUNKIDENTITY	unsupported record layout
-TWAIN	TWAIN.h	TW_VERSION	unsupported record layout
 Tcl	Tcl.h	Tcl_AsyncHandler_	unsupported record layout
 Tcl	Tcl.h	Tcl_ChannelTypeVersion_	unsupported record layout
 Tcl	Tcl.h	Tcl_Channel_	unsupported record layout
 Tcl	Tcl.h	Tcl_Command_	unsupported record layout
 Tcl	Tcl.h	Tcl_Condition_	unsupported record layout
-Tcl	Tcl.h	Tcl_DString	unsupported record layout
 Tcl	Tcl.h	Tcl_Dict_	unsupported record layout
 Tcl	Tcl.h	Tcl_EncodingState_	unsupported record layout
 Tcl	Tcl.h	Tcl_Encoding_	unsupported record layout
@@ -10407,10 +9998,8 @@ Tcl	Tcl.h	Tcl_InterpState_	unsupported record layout
 Tcl	Tcl.h	Tcl_LoadHandle_	unsupported record layout
 Tcl	Tcl.h	Tcl_Mutex_	unsupported record layout
 Tcl	Tcl.h	Tcl_Obj	unsupported record layout
-Tcl	Tcl.h	Tcl_Parse	unsupported record layout
 Tcl	Tcl.h	Tcl_Pid_	unsupported record layout
 Tcl	Tcl.h	Tcl_RegExp_	unsupported record layout
-Tcl	Tcl.h	Tcl_SavedResult	unsupported record layout
 Tcl	Tcl.h	Tcl_ThreadDataKey_	unsupported record layout
 Tcl	Tcl.h	Tcl_ThreadId_	unsupported record layout
 Tcl	Tcl.h	Tcl_TimerToken_	unsupported record layout
@@ -11355,39 +10944,8 @@ vecLib	Types.h	sparse_m_double	unsupported record layout
 vecLib	Types.h	sparse_m_double_complex	unsupported record layout
 vecLib	Types.h	sparse_m_float	unsupported record layout
 vecLib	Types.h	sparse_m_float_complex	unsupported record layout
-vecLib	bnns.h	BNNSGetPointer	unsupported signature
 vecLib	bnns_graph.h	bnns_graph_argument_t	unsupported record layout
-vecLib	bnns_structures.h	BNNSArithmeticBinary	unsupported record layout
-vecLib	bnns_structures.h	BNNSArithmeticTernary	unsupported record layout
-vecLib	bnns_structures.h	BNNSArithmeticUnary	unsupported record layout
-vecLib	bnns_structures.h	BNNSLSTMDataDescriptor	unsupported record layout
-vecLib	bnns_structures.h	BNNSLSTMGateDescriptor	unsupported record layout
-vecLib	bnns_structures.h	BNNSLayerParametersActivation	unsupported record layout
-vecLib	bnns_structures.h	BNNSLayerParametersBroadcastMatMul	unsupported record layout
-vecLib	bnns_structures.h	BNNSLayerParametersConvolution	unsupported record layout
-vecLib	bnns_structures.h	BNNSLayerParametersDropout	unsupported record layout
-vecLib	bnns_structures.h	BNNSLayerParametersEmbedding	unsupported record layout
-vecLib	bnns_structures.h	BNNSLayerParametersFullyConnected	unsupported record layout
-vecLib	bnns_structures.h	BNNSLayerParametersGram	unsupported record layout
-vecLib	bnns_structures.h	BNNSLayerParametersLSTM	unsupported record layout
-vecLib	bnns_structures.h	BNNSLayerParametersLossBase	unsupported record layout
-vecLib	bnns_structures.h	BNNSLayerParametersLossHuber	unsupported record layout
-vecLib	bnns_structures.h	BNNSLayerParametersLossSigmoidCrossEntropy	unsupported record layout
-vecLib	bnns_structures.h	BNNSLayerParametersLossSoftmaxCrossEntropy	unsupported record layout
-vecLib	bnns_structures.h	BNNSLayerParametersLossYolo	unsupported record layout
-vecLib	bnns_structures.h	BNNSLayerParametersMultiheadAttention	unsupported record layout
-vecLib	bnns_structures.h	BNNSLayerParametersNormalization	unsupported record layout
 vecLib	bnns_structures.h	BNNSLayerParametersPadding	unsupported record layout
-vecLib	bnns_structures.h	BNNSLayerParametersPermute	unsupported record layout
-vecLib	bnns_structures.h	BNNSLayerParametersPooling	unsupported record layout
-vecLib	bnns_structures.h	BNNSLayerParametersQuantization	unsupported record layout
-vecLib	bnns_structures.h	BNNSLayerParametersReduction	unsupported record layout
-vecLib	bnns_structures.h	BNNSLayerParametersResize	unsupported record layout
-vecLib	bnns_structures.h	BNNSLayerParametersTensorContraction	unsupported record layout
-vecLib	bnns_structures.h	BNNSMHAProjectionParameters	unsupported record layout
-vecLib	bnns_structures.h	BNNSNDArrayDescriptor	unsupported record layout
-vecLib	bnns_structures.h	BNNSSparsityParameters	unsupported record layout
-vecLib	bnns_structures.h	BNNSTensor	unsupported record layout
 vecLib	cblas.h	cblas_errprn	variadic or unsupported name
 vecLib	cblas.h	cblas_xerbla	variadic or unsupported name
 vecLib	vBasicOps.h	vA128Shift	unsupported signature
@@ -11473,8 +11031,6 @@ vecLib	vDSP.h	vDSP_biquad_SetupStruct	unsupported record layout
 vecLib	vDSP.h	vDSP_biquad_SetupStructD	unsupported record layout
 vecLib	vDSP.h	vDSP_biquadm_SetupStruct	unsupported record layout
 vecLib	vDSP.h	vDSP_biquadm_SetupStructD	unsupported record layout
-vecLib	vDSP.h	vDSP_int24	unsupported record layout
-vecLib	vDSP.h	vDSP_uint24	unsupported record layout
 vecLib	vfp.h	vacosf	unsupported signature
 vecLib	vfp.h	vacoshf	unsupported signature
 vecLib	vfp.h	vasinf	unsupported signature

@@ -173,6 +173,30 @@ public static unsafe partial class OpenGL
         kCGLBadAlloc = unchecked((uint)10016),
         kCGLBadConnection = unchecked((uint)10017),
     }
+    public const uint kCGLRendererGenericID = unchecked((uint)131584);
+    public const uint kCGLRendererGenericFloatID = unchecked((uint)132096);
+    public const uint kCGLRendererAppleSWID = unchecked((uint)132608);
+    public const uint kCGLRendererATIRage128ID = unchecked((uint)135168);
+    public const uint kCGLRendererATIRadeonID = unchecked((uint)135680);
+    public const uint kCGLRendererATIRageProID = unchecked((uint)136192);
+    public const uint kCGLRendererATIRadeon8500ID = unchecked((uint)136704);
+    public const uint kCGLRendererATIRadeon9700ID = unchecked((uint)137216);
+    public const uint kCGLRendererATIRadeonX1000ID = unchecked((uint)137472);
+    public const uint kCGLRendererATIRadeonX2000ID = unchecked((uint)137728);
+    public const uint kCGLRendererATIRadeonX3000ID = unchecked((uint)137984);
+    public const uint kCGLRendererATIRadeonX4000ID = unchecked((uint)138240);
+    public const uint kCGLRendererGeForce2MXID = unchecked((uint)139264);
+    public const uint kCGLRendererGeForce3ID = unchecked((uint)139776);
+    public const uint kCGLRendererGeForceFXID = unchecked((uint)140288);
+    public const uint kCGLRendererGeForce8xxxID = unchecked((uint)140800);
+    public const uint kCGLRendererGeForceID = unchecked((uint)141056);
+    public const uint kCGLRendererVTBladeXP2ID = unchecked((uint)143360);
+    public const uint kCGLRendererIntel900ID = unchecked((uint)147456);
+    public const uint kCGLRendererIntelX3100ID = unchecked((uint)147968);
+    public const uint kCGLRendererIntelHDID = unchecked((uint)148224);
+    public const uint kCGLRendererIntelHD4000ID = unchecked((uint)148480);
+    public const uint kCGLRendererIntelHD5000ID = unchecked((uint)148736);
+    public const uint kCGLRendererMesa3DFXID = unchecked((uint)262144);
     private static class Cache_CGLSetCurrentContext { internal static nint Value; }
     public static OpenGL._CGLError CGLSetCurrentContext(void* arg_ctx) =>
         ((delegate* unmanaged<void*, OpenGL._CGLError>) ObjCRuntime.Export(ref Cache_CGLSetCurrentContext.Value, Native.Library, "CGLSetCurrentContext"))(arg_ctx);

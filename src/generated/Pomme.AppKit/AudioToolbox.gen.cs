@@ -682,7 +682,7 @@ public static unsafe partial class AudioToolbox
     [StructLayout(LayoutKind.Explicit, Size = 24, Pack = 8)]
     public partial struct AudioUnitParameter
     {
-        [FieldOffset(0)] public void* mAudioUnit;
+        [FieldOffset(0)] public CoreServices.ComponentInstanceRecord* mAudioUnit;
         [FieldOffset(8)] public uint mParameterID;
         [FieldOffset(12)] public uint mScope;
         [FieldOffset(16)] public uint mElement;
@@ -690,7 +690,7 @@ public static unsafe partial class AudioToolbox
     [StructLayout(LayoutKind.Explicit, Size = 24, Pack = 8)]
     public partial struct AudioUnitProperty
     {
-        [FieldOffset(0)] public void* mAudioUnit;
+        [FieldOffset(0)] public CoreServices.ComponentInstanceRecord* mAudioUnit;
         [FieldOffset(8)] public uint mPropertyID;
         [FieldOffset(12)] public uint mScope;
         [FieldOffset(16)] public uint mElement;
@@ -698,7 +698,7 @@ public static unsafe partial class AudioToolbox
     [StructLayout(LayoutKind.Explicit, Size = 16, Pack = 8)]
     public partial struct AudioUnitConnection
     {
-        [FieldOffset(0)] public void* sourceAudioUnit;
+        [FieldOffset(0)] public CoreServices.ComponentInstanceRecord* sourceAudioUnit;
         [FieldOffset(8)] public uint sourceOutputNumber;
         [FieldOffset(12)] public uint destInputNumber;
     }
@@ -771,6 +771,29 @@ public static unsafe partial class AudioToolbox
         [FieldOffset(0)] public float updatesPerSecond;
         [FieldOffset(4)] public float historyDurationInSeconds;
     }
+    [StructLayout(LayoutKind.Explicit, Size = 32, Pack = 8)]
+    public partial struct AudioUnitRenderContext
+    {
+        [FieldOffset(0)] public ObjCRuntime.ObjCObject workgroup;
+        [System.Runtime.CompilerServices.InlineArray(6)]
+        public struct Array_reserved { private uint _element0; }
+        [FieldOffset(8)] public Array_reserved reserved;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 104, Pack = 8)]
+    public partial struct AudioUnitParameterInfo
+    {
+        [System.Runtime.CompilerServices.InlineArray(52)]
+        public struct Array_name { private sbyte _element0; }
+        [FieldOffset(0)] public Array_name name;
+        [FieldOffset(56)] public void* unitName;
+        [FieldOffset(64)] public uint clumpID;
+        [FieldOffset(72)] public void* cfNameString;
+        [FieldOffset(80)] public AudioToolbox.AudioUnitParameterUnit unit;
+        [FieldOffset(84)] public float minValue;
+        [FieldOffset(88)] public float maxValue;
+        [FieldOffset(92)] public float defaultValue;
+        [FieldOffset(96)] public AudioToolbox.AudioUnitParameterOptions flags;
+    }
     [StructLayout(LayoutKind.Explicit, Size = 16, Pack = 8)]
     public partial struct AudioUnitParameterNameInfo
     {
@@ -822,6 +845,28 @@ public static unsafe partial class AudioToolbox
         [FieldOffset(24)] public uint auParamID;
         [FieldOffset(28)] public float auValue;
     }
+    [StructLayout(LayoutKind.Explicit, Size = 16, Pack = 4)]
+    public partial struct AudioUnitPresetMAS_SettingData
+    {
+        [FieldOffset(0)] public uint isStockSetting;
+        [FieldOffset(4)] public uint settingID;
+        [FieldOffset(8)] public uint dataLen;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_data { private byte _element0; }
+        [FieldOffset(12)] public Array_data data;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 36, Pack = 4)]
+    public partial struct AudioUnitPresetMAS_Settings
+    {
+        [FieldOffset(0)] public uint manufacturerID;
+        [FieldOffset(4)] public uint effectID;
+        [FieldOffset(8)] public uint variantID;
+        [FieldOffset(12)] public uint settingsVersion;
+        [FieldOffset(16)] public uint numberOfSettings;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_settings { private AudioToolbox.AudioUnitPresetMAS_SettingData _element0; }
+        [FieldOffset(20)] public Array_settings settings;
+    }
     [StructLayout(LayoutKind.Explicit, Size = 24, Pack = 8)]
     public partial struct AudioOutputUnitMIDICallbacks
     {
@@ -865,7 +910,7 @@ public static unsafe partial class AudioToolbox
         [FieldOffset(84)] public uint mReserved;
         [FieldOffset(88)] public void* mReserved2;
         [FieldOffset(96)] public uint mNumberFrames;
-        [FieldOffset(104)] public void* mBufferList;
+        [FieldOffset(104)] public CoreAudioTypes.AudioBufferList* mBufferList;
     }
     [StructLayout(LayoutKind.Explicit, Size = 112, Pack = 8)]
     public partial struct ScheduledAudioFileRegion
@@ -940,12 +985,58 @@ public static unsafe partial class AudioToolbox
         [FieldOffset(4)] public float mValue;
     }
     [StructLayout(LayoutKind.Explicit, Size = 20, Pack = 4)]
+    public partial struct MusicDeviceNoteParams
+    {
+        [FieldOffset(0)] public uint argCount;
+        [FieldOffset(4)] public float mPitch;
+        [FieldOffset(8)] public float mVelocity;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_mControls { private AudioToolbox.NoteParamsControlValue _element0; }
+        [FieldOffset(12)] public Array_mControls mControls;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 20, Pack = 4)]
     public partial struct AURenderEventHeader
     {
         [FieldOffset(0)] public void* next;
         [FieldOffset(8)] public long eventSampleTime;
         [FieldOffset(16)] public AudioToolbox.AURenderEventType eventType;
         [FieldOffset(17)] public byte reserved;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 36, Pack = 4)]
+    public partial struct AUParameterEvent
+    {
+        [FieldOffset(0)] public void* next;
+        [FieldOffset(8)] public long eventSampleTime;
+        [FieldOffset(16)] public AudioToolbox.AURenderEventType eventType;
+        [System.Runtime.CompilerServices.InlineArray(3)]
+        public struct Array_reserved { private byte _element0; }
+        [FieldOffset(17)] public Array_reserved reserved;
+        [FieldOffset(20)] public uint rampDurationSampleFrames;
+        [FieldOffset(24)] public ulong parameterAddress;
+        [FieldOffset(32)] public float value;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 24, Pack = 4)]
+    public partial struct AUMIDIEvent
+    {
+        [FieldOffset(0)] public void* next;
+        [FieldOffset(8)] public long eventSampleTime;
+        [FieldOffset(16)] public AudioToolbox.AURenderEventType eventType;
+        [FieldOffset(17)] public byte reserved;
+        [FieldOffset(18)] public ushort length;
+        [FieldOffset(20)] public byte cable;
+        [System.Runtime.CompilerServices.InlineArray(3)]
+        public struct Array_data { private byte _element0; }
+        [FieldOffset(21)] public Array_data data;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 296, Pack = 4)]
+    public partial struct AUMIDIEventList
+    {
+        [FieldOffset(0)] public void* next;
+        [FieldOffset(8)] public long eventSampleTime;
+        [FieldOffset(16)] public AudioToolbox.AURenderEventType eventType;
+        [FieldOffset(17)] public byte reserved;
+        [FieldOffset(18)] public byte cable;
+        [FieldOffset(20)] public CoreMIDI.MIDIEventList eventList;
     }
     public readonly partial struct AUAudioUnitV2Bridge(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -955,8 +1046,8 @@ public static unsafe partial class AudioToolbox
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "AUAudioUnitV2Bridge"u8);
         public AudioToolbox.AUAudioUnit AsAUAudioUnit => new(Handle);
         private static class Cache_AudioUnit { internal static nint Value; }
-        public void* AudioUnit() =>
-            ((delegate* unmanaged<nint, nint, void*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AudioUnit.Value, Native.Library, "audioUnit"u8));
+        public CoreServices.ComponentInstanceRecord* AudioUnit() =>
+            ((delegate* unmanaged<nint, nint, CoreServices.ComponentInstanceRecord*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AudioUnit.Value, Native.Library, "audioUnit"u8));
     }
     public readonly partial struct AUAudioUnitFactoryProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -1011,6 +1102,42 @@ public static unsafe partial class AudioToolbox
         [FieldOffset(1)] public byte data1;
         [FieldOffset(2)] public byte data2;
         [FieldOffset(3)] public byte reserved;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 8, Pack = 4)]
+    public partial struct MIDIRawData
+    {
+        [FieldOffset(0)] public uint length;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_data { private byte _element0; }
+        [FieldOffset(4)] public Array_data data;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 12, Pack = 4)]
+    public partial struct MIDIMetaEvent
+    {
+        [FieldOffset(0)] public byte metaEventType;
+        [FieldOffset(1)] public byte unused1;
+        [FieldOffset(2)] public byte unused2;
+        [FieldOffset(3)] public byte unused3;
+        [FieldOffset(4)] public uint dataLength;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_data { private byte _element0; }
+        [FieldOffset(8)] public Array_data data;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 8, Pack = 4)]
+    public partial struct MusicEventUserData
+    {
+        [FieldOffset(0)] public uint length;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_data { private byte _element0; }
+        [FieldOffset(4)] public Array_data data;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 32, Pack = 4)]
+    public partial struct ExtendedNoteOnEvent
+    {
+        [FieldOffset(0)] public uint instrumentID;
+        [FieldOffset(4)] public uint groupID;
+        [FieldOffset(8)] public float duration;
+        [FieldOffset(12)] public AudioToolbox.MusicDeviceNoteParams extendedParams;
     }
     [StructLayout(LayoutKind.Explicit, Size = 16, Pack = 4)]
     public partial struct ParameterEvent
@@ -1080,6 +1207,35 @@ public static unsafe partial class AudioToolbox
         [FieldOffset(32)] public ushort mReserved;
         [FieldOffset(34)] public ushort mChannel;
     }
+    [StructLayout(LayoutKind.Explicit, Size = 48, Pack = 8)]
+    public partial struct AudioFileMarkerList
+    {
+        [FieldOffset(0)] public uint mSMPTE_TimeType;
+        [FieldOffset(4)] public uint mNumberMarkers;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_mMarkers { private AudioToolbox.AudioFileMarker _element0; }
+        [FieldOffset(8)] public Array_mMarkers mMarkers;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 64, Pack = 8)]
+    public partial struct AudioFileRegion
+    {
+        [FieldOffset(0)] public uint mRegionID;
+        [FieldOffset(8)] public void* mName;
+        [FieldOffset(16)] public AudioToolbox.AudioFileRegionFlags mFlags;
+        [FieldOffset(20)] public uint mNumberMarkers;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_mMarkers { private AudioToolbox.AudioFileMarker _element0; }
+        [FieldOffset(24)] public Array_mMarkers mMarkers;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 72, Pack = 8)]
+    public partial struct AudioFileRegionList
+    {
+        [FieldOffset(0)] public uint mSMPTE_TimeType;
+        [FieldOffset(4)] public uint mNumberRegions;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_mRegions { private AudioToolbox.AudioFileRegion _element0; }
+        [FieldOffset(8)] public Array_mRegions mRegions;
+    }
     [StructLayout(LayoutKind.Explicit, Size = 24, Pack = 8)]
     public partial struct AudioFramePacketTranslation
     {
@@ -1134,13 +1290,24 @@ public static unsafe partial class AudioToolbox
         [FieldOffset(0)] public uint mFileType;
         [FieldOffset(4)] public uint mFormatID;
     }
+    [StructLayout(LayoutKind.Explicit, Size = 32, Pack = 8)]
+    public partial struct AudioPanningInfo
+    {
+        [FieldOffset(0)] public AudioToolbox.AudioPanningMode mPanningMode;
+        [FieldOffset(4)] public uint mCoordinateFlags;
+        [System.Runtime.CompilerServices.InlineArray(3)]
+        public struct Array_mCoordinates { private float _element0; }
+        [FieldOffset(8)] public Array_mCoordinates mCoordinates;
+        [FieldOffset(20)] public float mGainScale;
+        [FieldOffset(24)] public CoreAudioTypes.AudioChannelLayout* mOutputChannelMap;
+    }
     [StructLayout(LayoutKind.Explicit, Size = 24, Pack = 8)]
     public partial struct AudioBalanceFade
     {
         [FieldOffset(0)] public float mLeftRightBalance;
         [FieldOffset(4)] public float mBackFrontFade;
         [FieldOffset(8)] public AudioToolbox.AudioBalanceFadeType mType;
-        [FieldOffset(16)] public void* mChannelLayout;
+        [FieldOffset(16)] public CoreAudioTypes.AudioChannelLayout* mChannelLayout;
     }
     [StructLayout(LayoutKind.Explicit, Size = 56, Pack = 8)]
     public partial struct AudioFormatInfo
@@ -1199,6 +1366,14 @@ public static unsafe partial class AudioToolbox
         [FieldOffset(0)] public uint mChunkType;
         [FieldOffset(4)] public long mChunkSize;
     }
+    [StructLayout(LayoutKind.Explicit, Size = 28, Pack = 1)]
+    public partial struct CAF_UUID_ChunkHeader
+    {
+        [FieldOffset(0)] public AudioToolbox.CAFChunkHeader mHeader;
+        [System.Runtime.CompilerServices.InlineArray(16)]
+        public struct Array_mUUID { private byte _element0; }
+        [FieldOffset(12)] public Array_mUUID mUUID;
+    }
     [StructLayout(LayoutKind.Explicit, Size = 32, Pack = 1)]
     public partial struct CAFAudioDescription
     {
@@ -1215,6 +1390,25 @@ public static unsafe partial class AudioToolbox
     {
         [FieldOffset(0)] public AudioToolbox.CAFAudioDescription mFormat;
         [FieldOffset(32)] public uint mChannelLayoutTag;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 25, Pack = 1)]
+    public partial struct CAFPacketTableHeader
+    {
+        [FieldOffset(0)] public long mNumberPackets;
+        [FieldOffset(8)] public long mNumberValidFrames;
+        [FieldOffset(16)] public int mPrimingFrames;
+        [FieldOffset(20)] public int mRemainderFrames;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_mPacketDescriptions { private byte _element0; }
+        [FieldOffset(24)] public Array_mPacketDescriptions mPacketDescriptions;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 5, Pack = 1)]
+    public partial struct CAFDataChunk
+    {
+        [FieldOffset(0)] public uint mEditCount;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_mData { private byte _element0; }
+        [FieldOffset(4)] public Array_mData mData;
     }
     [StructLayout(LayoutKind.Explicit, Size = 8, Pack = 1)]
     public partial struct CAF_SMPTE_Time
@@ -1233,6 +1427,34 @@ public static unsafe partial class AudioToolbox
         [FieldOffset(12)] public uint mMarkerID;
         [FieldOffset(16)] public AudioToolbox.CAF_SMPTE_Time mSMPTETime;
         [FieldOffset(24)] public uint mChannel;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 36, Pack = 1)]
+    public partial struct CAFMarkerChunk
+    {
+        [FieldOffset(0)] public uint mSMPTE_TimeType;
+        [FieldOffset(4)] public uint mNumberMarkers;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_mMarkers { private AudioToolbox.CAFMarker _element0; }
+        [FieldOffset(8)] public Array_mMarkers mMarkers;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 40, Pack = 1)]
+    public partial struct CAFRegion
+    {
+        [FieldOffset(0)] public uint mRegionID;
+        [FieldOffset(4)] public AudioToolbox.CAFRegionFlags mFlags;
+        [FieldOffset(8)] public uint mNumberMarkers;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_mMarkers { private AudioToolbox.CAFMarker _element0; }
+        [FieldOffset(12)] public Array_mMarkers mMarkers;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 48, Pack = 1)]
+    public partial struct CAFRegionChunk
+    {
+        [FieldOffset(0)] public uint mSMPTE_TimeType;
+        [FieldOffset(4)] public uint mNumberRegions;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_mRegions { private AudioToolbox.CAFRegion _element0; }
+        [FieldOffset(8)] public Array_mRegions mRegions;
     }
     [StructLayout(LayoutKind.Explicit, Size = 28, Pack = 1)]
     public partial struct CAFInstrumentChunk
@@ -1254,6 +1476,14 @@ public static unsafe partial class AudioToolbox
         [FieldOffset(0)] public uint mStringID;
         [FieldOffset(4)] public long mStringStartByteOffset;
     }
+    [StructLayout(LayoutKind.Explicit, Size = 16, Pack = 1)]
+    public partial struct CAFStrings
+    {
+        [FieldOffset(0)] public uint mNumEntries;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_mStringsIDs { private AudioToolbox.CAFStringID _element0; }
+        [FieldOffset(4)] public Array_mStringsIDs mStringsIDs;
+    }
     [StructLayout(LayoutKind.Explicit, Size = 4, Pack = 1)]
     public partial struct CAFInfoStrings
     {
@@ -1265,11 +1495,35 @@ public static unsafe partial class AudioToolbox
         [FieldOffset(0)] public float mValue;
         [FieldOffset(4)] public ulong mFrameNumber;
     }
+    [StructLayout(LayoutKind.Explicit, Size = 16, Pack = 1)]
+    public partial struct CAFPeakChunk
+    {
+        [FieldOffset(0)] public uint mEditCount;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_mPeaks { private AudioToolbox.CAFPositionPeak _element0; }
+        [FieldOffset(4)] public Array_mPeaks mPeaks;
+    }
     [StructLayout(LayoutKind.Explicit, Size = 4, Pack = 1)]
     public partial struct CAFOverviewSample
     {
         [FieldOffset(0)] public short mMinValue;
         [FieldOffset(2)] public short mMaxValue;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 12, Pack = 1)]
+    public partial struct CAFOverviewChunk
+    {
+        [FieldOffset(0)] public uint mEditCount;
+        [FieldOffset(4)] public uint mNumFramesPerOVWSample;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_mData { private AudioToolbox.CAFOverviewSample _element0; }
+        [FieldOffset(8)] public Array_mData mData;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 64, Pack = 1)]
+    public partial struct CAFUMIDChunk
+    {
+        [System.Runtime.CompilerServices.InlineArray(64)]
+        public struct Array_mBytes { private byte _element0; }
+        [FieldOffset(0)] public Array_mBytes mBytes;
     }
     [StructLayout(LayoutKind.Explicit, Size = 96, Pack = 8)]
     public partial struct AudioFileFDFTable
@@ -1718,6 +1972,1371 @@ public static unsafe partial class AudioToolbox
         kCAClockTimeFormat_SMPTETime = unchecked((uint)1936552052),
         kCAClockTimeFormat_AbsoluteSeconds = unchecked((uint)1634952547),
     }
+    public const uint kAudioUnitType_Output = unchecked((uint)1635086197);
+    public const uint kAudioUnitType_MusicDevice = unchecked((uint)1635085685);
+    public const uint kAudioUnitType_MusicEffect = unchecked((uint)1635085670);
+    public const uint kAudioUnitType_FormatConverter = unchecked((uint)1635083875);
+    public const uint kAudioUnitType_Effect = unchecked((uint)1635083896);
+    public const uint kAudioUnitType_Mixer = unchecked((uint)1635085688);
+    public const uint kAudioUnitType_Panner = unchecked((uint)1635086446);
+    public const uint kAudioUnitType_Generator = unchecked((uint)1635084142);
+    public const uint kAudioUnitType_OfflineEffect = unchecked((uint)1635086188);
+    public const uint kAudioUnitType_MIDIProcessor = unchecked((uint)1635085673);
+    public const uint kAudioUnitType_SpeechSynthesizer = unchecked((uint)1635087216);
+    public const uint kAudioUnitType_RemoteEffect = unchecked((uint)1635086968);
+    public const uint kAudioUnitType_RemoteGenerator = unchecked((uint)1635086951);
+    public const uint kAudioUnitType_RemoteInstrument = unchecked((uint)1635086953);
+    public const uint kAudioUnitType_RemoteMusicEffect = unchecked((uint)1635086957);
+    public const uint kAudioUnitManufacturer_Apple = unchecked((uint)1634758764);
+    public const uint kAudioUnitSubType_GenericOutput = unchecked((uint)1734700658);
+    public const uint kAudioUnitSubType_VoiceProcessingIO = unchecked((uint)1987078511);
+    public const uint kAudioUnitSubType_HALOutput = unchecked((uint)1634230636);
+    public const uint kAudioUnitSubType_DefaultOutput = unchecked((uint)1684366880);
+    public const uint kAudioUnitSubType_SystemOutput = unchecked((uint)1937339168);
+    public const uint kAudioUnitSubType_DLSSynth = unchecked((uint)1684828960);
+    public const uint kAudioUnitSubType_Sampler = unchecked((uint)1935764848);
+    public const uint kAudioUnitSubType_MIDISynth = unchecked((uint)1836284270);
+    public const uint kAudioUnitSubType_AUConverter = unchecked((uint)1668247158);
+    public const uint kAudioUnitSubType_Varispeed = unchecked((uint)1986097769);
+    public const uint kAudioUnitSubType_DeferredRenderer = unchecked((uint)1684366962);
+    public const uint kAudioUnitSubType_Splitter = unchecked((uint)1936747636);
+    public const uint kAudioUnitSubType_MultiSplitter = unchecked((uint)1836281964);
+    public const uint kAudioUnitSubType_Merger = unchecked((uint)1835364967);
+    public const uint kAudioUnitSubType_NewTimePitch = unchecked((uint)1853191280);
+    public const uint kAudioUnitSubType_AUiPodTimeOther = unchecked((uint)1768977519);
+    public const uint kAudioUnitSubType_RoundTripAAC = unchecked((uint)1918984547);
+    public const uint kAudioUnitSubType_AUAudioMix = unchecked((uint)1634560376);
+    public const uint kAudioUnitSubType_TimePitch = unchecked((uint)1953329268);
+    public const uint kAudioUnitSubType_PeakLimiter = unchecked((uint)1819112562);
+    public const uint kAudioUnitSubType_DynamicsProcessor = unchecked((uint)1684237680);
+    public const uint kAudioUnitSubType_LowPassFilter = unchecked((uint)1819304307);
+    public const uint kAudioUnitSubType_HighPassFilter = unchecked((uint)1752195443);
+    public const uint kAudioUnitSubType_BandPassFilter = unchecked((uint)1651532147);
+    public const uint kAudioUnitSubType_HighShelfFilter = unchecked((uint)1752393830);
+    public const uint kAudioUnitSubType_LowShelfFilter = unchecked((uint)1819502694);
+    public const uint kAudioUnitSubType_ParametricEQ = unchecked((uint)1886217585);
+    public const uint kAudioUnitSubType_Distortion = unchecked((uint)1684632436);
+    public const uint kAudioUnitSubType_Delay = unchecked((uint)1684368505);
+    public const uint kAudioUnitSubType_SampleDelay = unchecked((uint)1935961209);
+    public const uint kAudioUnitSubType_NBandEQ = unchecked((uint)1851942257);
+    public const uint kAudioUnitSubType_Reverb2 = unchecked((uint)1920361010);
+    public const uint kAudioUnitSubType_AUSoundIsolation = unchecked((uint)1987012979);
+    public const uint kAudioUnitSubType_GraphicEQ = unchecked((uint)1735550321);
+    public const uint kAudioUnitSubType_MultiBandCompressor = unchecked((uint)1835232624);
+    public const uint kAudioUnitSubType_MatrixReverb = unchecked((uint)1836213622);
+    public const uint kAudioUnitSubType_Pitch = unchecked((uint)1953329268);
+    public const uint kAudioUnitSubType_AUFilter = unchecked((uint)1718185076);
+    public const uint kAudioUnitSubType_NetSend = unchecked((uint)1853058660);
+    public const uint kAudioUnitSubType_RogerBeep = unchecked((uint)1919903602);
+    public const uint kAudioUnitSubType_MultiChannelMixer = unchecked((uint)1835232632);
+    public const uint kAudioUnitSubType_MatrixMixer = unchecked((uint)1836608888);
+    public const uint kAudioUnitSubType_SpatialMixer = unchecked((uint)862217581);
+    public const uint kAudioUnitSubType_StereoMixer = unchecked((uint)1936554098);
+    public const uint kAudioUnitSubType_3DMixer = unchecked((uint)862219640);
+    public const uint kAudioUnitSubType_SphericalHeadPanner = unchecked((uint)1936746610);
+    public const uint kAudioUnitSubType_VectorPanner = unchecked((uint)1986158963);
+    public const uint kAudioUnitSubType_SoundFieldPanner = unchecked((uint)1634558569);
+    public const uint kAudioUnitSubType_HRTFPanner = unchecked((uint)1752331366);
+    public const uint kAudioUnitSubType_NetReceive = unchecked((uint)1852990326);
+    public const uint kAudioUnitSubType_ScheduledSoundPlayer = unchecked((uint)1936945260);
+    public const uint kAudioUnitSubType_AudioFilePlayer = unchecked((uint)1634103404);
+    public const int kAudioUnitErr_InvalidProperty = unchecked((int)-10879);
+    public const int kAudioUnitErr_InvalidParameter = unchecked((int)-10878);
+    public const int kAudioUnitErr_InvalidElement = unchecked((int)-10877);
+    public const int kAudioUnitErr_NoConnection = unchecked((int)-10876);
+    public const int kAudioUnitErr_FailedInitialization = unchecked((int)-10875);
+    public const int kAudioUnitErr_TooManyFramesToProcess = unchecked((int)-10874);
+    public const int kAudioUnitErr_InvalidFile = unchecked((int)-10871);
+    public const int kAudioUnitErr_UnknownFileType = unchecked((int)-10870);
+    public const int kAudioUnitErr_FileNotSpecified = unchecked((int)-10869);
+    public const int kAudioUnitErr_FormatNotSupported = unchecked((int)-10868);
+    public const int kAudioUnitErr_Uninitialized = unchecked((int)-10867);
+    public const int kAudioUnitErr_InvalidScope = unchecked((int)-10866);
+    public const int kAudioUnitErr_PropertyNotWritable = unchecked((int)-10865);
+    public const int kAudioUnitErr_CannotDoInCurrentContext = unchecked((int)-10863);
+    public const int kAudioUnitErr_InvalidPropertyValue = unchecked((int)-10851);
+    public const int kAudioUnitErr_PropertyNotInUse = unchecked((int)-10850);
+    public const int kAudioUnitErr_Initialized = unchecked((int)-10849);
+    public const int kAudioUnitErr_InvalidOfflineRender = unchecked((int)-10848);
+    public const int kAudioUnitErr_Unauthorized = unchecked((int)-10847);
+    public const int kAudioUnitErr_MIDIOutputBufferFull = unchecked((int)-66753);
+    public const int kAudioComponentErr_InstanceTimedOut = unchecked((int)-66754);
+    public const int kAudioComponentErr_InstanceInvalidated = unchecked((int)-66749);
+    public const int kAudioUnitErr_RenderTimeout = unchecked((int)-66745);
+    public const int kAudioUnitErr_ExtensionNotFound = unchecked((int)-66744);
+    public const int kAudioUnitErr_InvalidParameterValue = unchecked((int)-66743);
+    public const int kAudioUnitErr_InvalidFilePath = unchecked((int)-66742);
+    public const int kAudioUnitErr_MissingKey = unchecked((int)-66741);
+    public const int kAudioUnitErr_ComponentManagerNotSupported = unchecked((int)-66740);
+    public const int kAudioUnitErr_MultipleVoiceProcessors = unchecked((int)-66635);
+    public const int kAudioComponentErr_DuplicateDescription = unchecked((int)-66752);
+    public const int kAudioComponentErr_UnsupportedType = unchecked((int)-66751);
+    public const int kAudioComponentErr_TooManyInstances = unchecked((int)-66750);
+    public const int kAudioComponentErr_NotPermitted = unchecked((int)-66748);
+    public const int kAudioComponentErr_InitializationTimedOut = unchecked((int)-66747);
+    public const int kAudioComponentErr_InvalidFormat = unchecked((int)-66746);
+    public const uint kAudioUnitRange = unchecked((uint)0);
+    public const uint kAudioUnitInitializeSelect = unchecked((uint)1);
+    public const uint kAudioUnitUninitializeSelect = unchecked((uint)2);
+    public const uint kAudioUnitGetPropertyInfoSelect = unchecked((uint)3);
+    public const uint kAudioUnitGetPropertySelect = unchecked((uint)4);
+    public const uint kAudioUnitSetPropertySelect = unchecked((uint)5);
+    public const uint kAudioUnitAddPropertyListenerSelect = unchecked((uint)10);
+    public const uint kAudioUnitRemovePropertyListenerSelect = unchecked((uint)11);
+    public const uint kAudioUnitRemovePropertyListenerWithUserDataSelect = unchecked((uint)18);
+    public const uint kAudioUnitAddRenderNotifySelect = unchecked((uint)15);
+    public const uint kAudioUnitRemoveRenderNotifySelect = unchecked((uint)16);
+    public const uint kAudioUnitGetParameterSelect = unchecked((uint)6);
+    public const uint kAudioUnitSetParameterSelect = unchecked((uint)7);
+    public const uint kAudioUnitScheduleParametersSelect = unchecked((uint)17);
+    public const uint kAudioUnitRenderSelect = unchecked((uint)14);
+    public const uint kAudioUnitResetSelect = unchecked((uint)9);
+    public const uint kAudioUnitComplexRenderSelect = unchecked((uint)19);
+    public const uint kAudioUnitProcessSelect = unchecked((uint)20);
+    public const uint kAudioUnitProcessMultipleSelect = unchecked((uint)21);
+    public const int kAudioUnitErr_IllegalInstrument = unchecked((int)-10873);
+    public const int kAudioUnitErr_InstrumentTypeNotFound = unchecked((int)-10872);
+    public const uint kAudioOutputUnitRange = unchecked((uint)512);
+    public const uint kAudioOutputUnitStartSelect = unchecked((uint)513);
+    public const uint kAudioOutputUnitStopSelect = unchecked((uint)514);
+    public const uint kAudioUnitScope_Global = unchecked((uint)0);
+    public const uint kAudioUnitScope_Input = unchecked((uint)1);
+    public const uint kAudioUnitScope_Output = unchecked((uint)2);
+    public const uint kAudioUnitScope_Group = unchecked((uint)3);
+    public const uint kAudioUnitScope_Part = unchecked((uint)4);
+    public const uint kAudioUnitScope_Note = unchecked((uint)5);
+    public const uint kAudioUnitScope_Layer = unchecked((uint)6);
+    public const uint kAudioUnitScope_LayerItem = unchecked((uint)7);
+    public const uint kAudioUnitProperty_ClassInfo = unchecked((uint)0);
+    public const uint kAudioUnitProperty_MakeConnection = unchecked((uint)1);
+    public const uint kAudioUnitProperty_SampleRate = unchecked((uint)2);
+    public const uint kAudioUnitProperty_ParameterList = unchecked((uint)3);
+    public const uint kAudioUnitProperty_ParameterInfo = unchecked((uint)4);
+    public const uint kAudioUnitProperty_CPULoad = unchecked((uint)6);
+    public const uint kAudioUnitProperty_StreamFormat = unchecked((uint)8);
+    public const uint kAudioUnitProperty_ElementCount = unchecked((uint)11);
+    public const uint kAudioUnitProperty_Latency = unchecked((uint)12);
+    public const uint kAudioUnitProperty_SupportedNumChannels = unchecked((uint)13);
+    public const uint kAudioUnitProperty_MaximumFramesPerSlice = unchecked((uint)14);
+    public const uint kAudioUnitProperty_ParameterValueStrings = unchecked((uint)16);
+    public const uint kAudioUnitProperty_AudioChannelLayout = unchecked((uint)19);
+    public const uint kAudioUnitProperty_TailTime = unchecked((uint)20);
+    public const uint kAudioUnitProperty_BypassEffect = unchecked((uint)21);
+    public const uint kAudioUnitProperty_LastRenderError = unchecked((uint)22);
+    public const uint kAudioUnitProperty_SetRenderCallback = unchecked((uint)23);
+    public const uint kAudioUnitProperty_FactoryPresets = unchecked((uint)24);
+    public const uint kAudioUnitProperty_RenderQuality = unchecked((uint)26);
+    public const uint kAudioUnitProperty_HostCallbacks = unchecked((uint)27);
+    public const uint kAudioUnitProperty_InPlaceProcessing = unchecked((uint)29);
+    public const uint kAudioUnitProperty_ElementName = unchecked((uint)30);
+    public const uint kAudioUnitProperty_SupportedChannelLayoutTags = unchecked((uint)32);
+    public const uint kAudioUnitProperty_PresentPreset = unchecked((uint)36);
+    public const uint kAudioUnitProperty_DependentParameters = unchecked((uint)45);
+    public const uint kAudioUnitProperty_InputSamplesInOutput = unchecked((uint)49);
+    public const uint kAudioUnitProperty_ShouldAllocateBuffer = unchecked((uint)51);
+    public const uint kAudioUnitProperty_FrequencyResponse = unchecked((uint)52);
+    public const uint kAudioUnitProperty_ParameterHistoryInfo = unchecked((uint)53);
+    public const uint kAudioUnitProperty_NickName = unchecked((uint)54);
+    public const uint kAudioUnitProperty_OfflineRender = unchecked((uint)37);
+    public const uint kAudioUnitProperty_ParameterIDName = unchecked((uint)34);
+    public const uint kAudioUnitProperty_ParameterStringFromValue = unchecked((uint)33);
+    public const uint kAudioUnitProperty_ParameterClumpName = unchecked((uint)35);
+    public const uint kAudioUnitProperty_ParameterValueFromString = unchecked((uint)38);
+    public const uint kAudioUnitProperty_ContextName = unchecked((uint)25);
+    public const uint kAudioUnitProperty_PresentationLatency = unchecked((uint)40);
+    public const uint kAudioUnitProperty_ClassInfoFromDocument = unchecked((uint)50);
+    public const uint kAudioUnitProperty_RequestViewController = unchecked((uint)56);
+    public const uint kAudioUnitProperty_ParametersForOverview = unchecked((uint)57);
+    public const uint kAudioUnitProperty_SupportsMPE = unchecked((uint)58);
+    public const uint kAudioUnitProperty_RenderContextObserver = unchecked((uint)60);
+    public const uint kAudioUnitProperty_LastRenderSampleTime = unchecked((uint)61);
+    public const uint kAudioUnitProperty_LoadedOutOfProcess = unchecked((uint)62);
+    public const uint kAudioUnitProperty_FastDispatch = unchecked((uint)5);
+    public const uint kAudioUnitProperty_SetExternalBuffer = unchecked((uint)15);
+    public const uint kAudioUnitProperty_GetUIComponentList = unchecked((uint)18);
+    public const uint kAudioUnitProperty_CocoaUI = unchecked((uint)31);
+    public const uint kAudioUnitProperty_IconLocation = unchecked((uint)39);
+    public const uint kAudioUnitProperty_AUHostIdentifier = unchecked((uint)46);
+    public const uint kAudioUnitProperty_MIDIOutputCallbackInfo = unchecked((uint)47);
+    public const uint kAudioUnitProperty_MIDIOutputCallback = unchecked((uint)48);
+    public const uint kAudioUnitProperty_MIDIOutputEventListCallback = unchecked((uint)63);
+    public const uint kAudioUnitProperty_AudioUnitMIDIProtocol = unchecked((uint)64);
+    public const uint kAudioUnitProperty_HostMIDIProtocol = unchecked((uint)65);
+    public const uint kAudioUnitProperty_MIDIOutputBufferSizeHint = unchecked((uint)66);
+    public const uint kAudioUnitProperty_RemoteControlEventListener = unchecked((uint)100);
+    public const uint kAudioUnitProperty_IsInterAppConnected = unchecked((uint)101);
+    public const uint kAudioUnitProperty_PeerURL = unchecked((uint)102);
+    public const uint kRenderQuality_Max = unchecked((uint)127);
+    public const uint kRenderQuality_High = unchecked((uint)96);
+    public const uint kRenderQuality_Medium = unchecked((uint)64);
+    public const uint kRenderQuality_Low = unchecked((uint)32);
+    public const uint kRenderQuality_Min = unchecked((uint)0);
+    public const uint kNumberOfResponseFrequencies = unchecked((uint)1024);
+    public const uint kAudioUnitClumpID_System = unchecked((uint)0);
+    public const int kAudioUnitParameterName_Full = unchecked((int)-1);
+    public const uint kAudioUnitProperty_AllParameterMIDIMappings = unchecked((uint)41);
+    public const uint kAudioUnitProperty_AddParameterMIDIMapping = unchecked((uint)42);
+    public const uint kAudioUnitProperty_RemoveParameterMIDIMapping = unchecked((uint)43);
+    public const uint kAudioUnitProperty_HotMapParameterMIDIMapping = unchecked((uint)44);
+    public const uint kMusicDeviceProperty_MIDIXMLNames = unchecked((uint)1006);
+    public const uint kMusicDeviceProperty_PartGroup = unchecked((uint)1010);
+    public const uint kMusicDeviceProperty_DualSchedulingMode = unchecked((uint)1013);
+    public const uint kMusicDeviceProperty_SupportsStartStopNote = unchecked((uint)1014);
+    public const uint kMusicDeviceSampleFrameMask_SampleOffset = unchecked((uint)16777215);
+    public const uint kMusicDeviceSampleFrameMask_IsScheduled = unchecked((uint)16777216);
+    public const uint kAudioUnitOfflineProperty_InputSize = unchecked((uint)3020);
+    public const uint kAudioUnitOfflineProperty_OutputSize = unchecked((uint)3021);
+    public const uint kAudioUnitOfflineProperty_StartOffset = unchecked((uint)3022);
+    public const uint kAudioUnitOfflineProperty_PreflightRequirements = unchecked((uint)3023);
+    public const uint kAudioUnitOfflineProperty_PreflightName = unchecked((uint)3024);
+    public const uint kOfflinePreflight_NotRequired = unchecked((uint)0);
+    public const uint kOfflinePreflight_Optional = unchecked((uint)1);
+    public const uint kOfflinePreflight_Required = unchecked((uint)2);
+    public const uint kAudioUnitProperty_DistanceAttenuationData = unchecked((uint)3600);
+    public const uint kAudioUnitMigrateProperty_FromPlugin = unchecked((uint)4000);
+    public const uint kAudioUnitMigrateProperty_OldAutomation = unchecked((uint)4001);
+    public const uint kOtherPluginFormat_Undefined = unchecked((uint)0);
+    public const uint kOtherPluginFormat_kMAS = unchecked((uint)1);
+    public const uint kOtherPluginFormat_kVST = unchecked((uint)2);
+    public const uint kOtherPluginFormat_AU = unchecked((uint)3);
+    public const uint kAudioUnitProperty_SampleRateConverterComplexity = unchecked((uint)3014);
+    public const uint kAudioUnitSampleRateConverterComplexity_Linear = unchecked((uint)1818848869);
+    public const uint kAudioUnitSampleRateConverterComplexity_Normal = unchecked((uint)1852797549);
+    public const uint kAudioUnitSampleRateConverterComplexity_Mastering = unchecked((uint)1650553971);
+    public const uint kAudioOutputUnitProperty_CurrentDevice = unchecked((uint)2000);
+    public const uint kAudioOutputUnitProperty_IsRunning = unchecked((uint)2001);
+    public const uint kAudioOutputUnitProperty_ChannelMap = unchecked((uint)2002);
+    public const uint kAudioOutputUnitProperty_EnableIO = unchecked((uint)2003);
+    public const uint kAudioOutputUnitProperty_StartTime = unchecked((uint)2004);
+    public const uint kAudioOutputUnitProperty_SetInputCallback = unchecked((uint)2005);
+    public const uint kAudioOutputUnitProperty_HasIO = unchecked((uint)2006);
+    public const uint kAudioOutputUnitProperty_StartTimestampsAtZero = unchecked((uint)2007);
+    public const uint kAudioOutputUnitProperty_OSWorkgroup = unchecked((uint)2015);
+    public const uint kAudioOutputUnitProperty_MIDICallbacks = unchecked((uint)2010);
+    public const uint kAudioOutputUnitProperty_HostReceivesRemoteControlEvents = unchecked((uint)2011);
+    public const uint kAudioOutputUnitProperty_RemoteControlToHost = unchecked((uint)2012);
+    public const uint kAudioOutputUnitProperty_HostTransportState = unchecked((uint)2013);
+    public const uint kAudioOutputUnitProperty_NodeComponentDescription = unchecked((uint)2014);
+    public const uint kAUVoiceIOProperty_BypassVoiceProcessing = unchecked((uint)2100);
+    public const uint kAUVoiceIOProperty_VoiceProcessingEnableAGC = unchecked((uint)2101);
+    public const uint kAUVoiceIOProperty_MuteOutput = unchecked((uint)2104);
+    public const uint kAUVoiceIOProperty_MutedSpeechActivityEventListener = unchecked((uint)2106);
+    public const uint kAUVoiceIOProperty_OtherAudioDuckingConfiguration = unchecked((uint)2108);
+    public const uint kAUVoiceIOProperty_VoiceProcessingQuality = unchecked((uint)2103);
+    public const uint kAUNBandEQProperty_NumberOfBands = unchecked((uint)2200);
+    public const uint kAUNBandEQProperty_MaxNumberOfBands = unchecked((uint)2201);
+    public const uint kAUNBandEQProperty_BiquadCoefficients = unchecked((uint)2203);
+    public const int kAUVoiceIOErr_UnexpectedNumberOfInputChannels = unchecked((int)-66784);
+    public const uint kAudioUnitProperty_MeteringMode = unchecked((uint)3007);
+    public const uint kAudioUnitProperty_MatrixLevels = unchecked((uint)3006);
+    public const uint kAudioUnitProperty_MatrixDimensions = unchecked((uint)3009);
+    public const uint kAudioUnitProperty_MeterClipping = unchecked((uint)3011);
+    public const uint kAudioUnitProperty_InputAnchorTimeStamp = unchecked((uint)3016);
+    public const uint kAudioUnitProperty_ReverbRoomType = unchecked((uint)10);
+    public const uint kAudioUnitProperty_UsesInternalReverb = unchecked((uint)1005);
+    public const uint kAudioUnitProperty_SpatializationAlgorithm = unchecked((uint)3000);
+    public const uint kAudioUnitProperty_SpatialMixerRenderingFlags = unchecked((uint)3003);
+    public const uint kAudioUnitProperty_SpatialMixerSourceMode = unchecked((uint)3005);
+    public const uint kAudioUnitProperty_SpatialMixerDistanceParams = unchecked((uint)3010);
+    public const uint kAudioUnitProperty_SpatialMixerAttenuationCurve = unchecked((uint)3013);
+    public const uint kAudioUnitProperty_SpatialMixerOutputType = unchecked((uint)3100);
+    public const uint kAudioUnitProperty_SpatialMixerPointSourceInHeadMode = unchecked((uint)3103);
+    public const uint kAudioUnitProperty_SpatialMixerEnableHeadTracking = unchecked((uint)3111);
+    public const uint kAudioUnitProperty_SpatialMixerPersonalizedHRTFMode = unchecked((uint)3113);
+    public const uint kAudioUnitProperty_SpatialMixerAnyInputIsUsingPersonalizedHRTF = unchecked((uint)3116);
+    public const uint kAUAudioMixProperty_SpatialAudioMixMetadata = unchecked((uint)5000);
+    public const uint kAUAudioMixProperty_EnableSpatialization = unchecked((uint)5001);
+    public const uint kAudioUnitProperty_3DMixerDistanceParams = unchecked((uint)3010);
+    public const uint kAudioUnitProperty_3DMixerAttenuationCurve = unchecked((uint)3013);
+    public const uint kAudioUnitProperty_DopplerShift = unchecked((uint)3002);
+    public const uint kAudioUnitProperty_3DMixerRenderingFlags = unchecked((uint)3003);
+    public const uint kAudioUnitProperty_3DMixerDistanceAtten = unchecked((uint)3004);
+    public const uint kAudioUnitProperty_ReverbPreset = unchecked((uint)3012);
+    public const uint kAudioUnitProperty_ScheduleAudioSlice = unchecked((uint)3300);
+    public const uint kAudioUnitProperty_ScheduleStartTimeStamp = unchecked((uint)3301);
+    public const uint kAudioUnitProperty_CurrentPlayTime = unchecked((uint)3302);
+    public const uint kAudioUnitProperty_ScheduledFileIDs = unchecked((uint)3310);
+    public const uint kAudioUnitProperty_ScheduledFileRegion = unchecked((uint)3311);
+    public const uint kAudioUnitProperty_ScheduledFilePrime = unchecked((uint)3312);
+    public const uint kAudioUnitProperty_ScheduledFileBufferSizeFrames = unchecked((uint)3313);
+    public const uint kAudioUnitProperty_ScheduledFileNumberBuffers = unchecked((uint)3314);
+    public const uint kMusicDeviceProperty_UsesInternalReverb = unchecked((uint)1005);
+    public const uint kMusicDeviceProperty_SoundBankData = unchecked((uint)1008);
+    public const uint kMusicDeviceProperty_StreamFromDisk = unchecked((uint)1011);
+    public const uint kMusicDeviceProperty_SoundBankFSRef = unchecked((uint)1012);
+    public const uint kMusicDeviceProperty_InstrumentName = unchecked((uint)1001);
+    public const uint kMusicDeviceProperty_InstrumentNumber = unchecked((uint)1004);
+    public const uint kMusicDeviceProperty_InstrumentCount = unchecked((uint)1000);
+    public const uint kMusicDeviceProperty_BankName = unchecked((uint)1007);
+    public const uint kMusicDeviceProperty_SoundBankURL = unchecked((uint)1100);
+    public const uint kAUMIDISynthProperty_EnablePreload = unchecked((uint)4119);
+    public const uint kAUSamplerProperty_LoadInstrument = unchecked((uint)4102);
+    public const uint kAUSamplerProperty_LoadAudioFiles = unchecked((uint)4101);
+    public const uint kInstrumentType_DLSPreset = unchecked((uint)1);
+    public const uint kInstrumentType_SF2Preset = unchecked((uint)1);
+    public const uint kInstrumentType_AUPreset = unchecked((uint)2);
+    public const uint kInstrumentType_Audiofile = unchecked((uint)3);
+    public const uint kInstrumentType_EXS24 = unchecked((uint)4);
+    public const uint kAUSampler_DefaultPercussionBankMSB = unchecked((uint)120);
+    public const uint kAUSampler_DefaultMelodicBankMSB = unchecked((uint)121);
+    public const uint kAUSampler_DefaultBankLSB = unchecked((uint)0);
+    public const uint kAudioUnitProperty_DeferredRendererPullSize = unchecked((uint)3320);
+    public const uint kAudioUnitProperty_DeferredRendererExtraLatency = unchecked((uint)3321);
+    public const uint kAudioUnitProperty_DeferredRendererWaitFrames = unchecked((uint)3322);
+    public const uint kAUNetReceiveProperty_Hostname = unchecked((uint)3511);
+    public const uint kAUNetReceiveProperty_Password = unchecked((uint)3512);
+    public const uint kAUNetSendProperty_PortNum = unchecked((uint)3513);
+    public const uint kAUNetSendProperty_TransmissionFormat = unchecked((uint)3514);
+    public const uint kAUNetSendProperty_TransmissionFormatIndex = unchecked((uint)3515);
+    public const uint kAUNetSendProperty_ServiceName = unchecked((uint)3516);
+    public const uint kAUNetSendProperty_Disconnect = unchecked((uint)3517);
+    public const uint kAUNetSendProperty_Password = unchecked((uint)3518);
+    public const uint kAUNetSendPresetFormat_PCMFloat32 = unchecked((uint)0);
+    public const uint kAUNetSendPresetFormat_PCMInt24 = unchecked((uint)1);
+    public const uint kAUNetSendPresetFormat_PCMInt16 = unchecked((uint)2);
+    public const uint kAUNetSendPresetFormat_Lossless24 = unchecked((uint)3);
+    public const uint kAUNetSendPresetFormat_Lossless16 = unchecked((uint)4);
+    public const uint kAUNetSendPresetFormat_ULaw = unchecked((uint)5);
+    public const uint kAUNetSendPresetFormat_IMA4 = unchecked((uint)6);
+    public const uint kAUNetSendPresetFormat_AAC_128kbpspc = unchecked((uint)7);
+    public const uint kAUNetSendPresetFormat_AAC_96kbpspc = unchecked((uint)8);
+    public const uint kAUNetSendPresetFormat_AAC_80kbpspc = unchecked((uint)9);
+    public const uint kAUNetSendPresetFormat_AAC_64kbpspc = unchecked((uint)10);
+    public const uint kAUNetSendPresetFormat_AAC_48kbpspc = unchecked((uint)11);
+    public const uint kAUNetSendPresetFormat_AAC_40kbpspc = unchecked((uint)12);
+    public const uint kAUNetSendPresetFormat_AAC_32kbpspc = unchecked((uint)13);
+    public const uint kAUNetSendPresetFormat_AAC_LD_64kbpspc = unchecked((uint)14);
+    public const uint kAUNetSendPresetFormat_AAC_LD_48kbpspc = unchecked((uint)15);
+    public const uint kAUNetSendPresetFormat_AAC_LD_40kbpspc = unchecked((uint)16);
+    public const uint kAUNetSendPresetFormat_AAC_LD_32kbpspc = unchecked((uint)17);
+    public const uint kAUNetSendNumPresetFormats = unchecked((uint)18);
+    public const uint kAudioUnitParameterFlag_Global = unchecked((uint)1);
+    public const uint kAudioUnitParameterFlag_Input = unchecked((uint)2);
+    public const uint kAudioUnitParameterFlag_Output = unchecked((uint)4);
+    public const uint kAudioUnitParameterFlag_Group = unchecked((uint)8);
+    public const uint kAudioUnitParameterFlag_HasName = unchecked((uint)2097152);
+    public const uint kAudioUnitProperty_SRCAlgorithm = unchecked((uint)9);
+    public const uint kAudioUnitProperty_MIDIControlMapping = unchecked((uint)17);
+    public const uint kAudioUnitProperty_CurrentPreset = unchecked((uint)28);
+    public const uint kAudioUnitProperty_ParameterValueName = unchecked((uint)33);
+    public const uint kAudioUnitProperty_BusCount = unchecked((uint)11);
+    public const uint kAudioOfflineUnitProperty_InputSize = unchecked((uint)3020);
+    public const uint kAudioOfflineUnitProperty_OutputSize = unchecked((uint)3021);
+    public const uint kAudioUnitSRCAlgorithm_Polyphase = unchecked((uint)1886350457);
+    public const uint kAudioUnitSRCAlgorithm_MediumQuality = unchecked((uint)1668510307);
+    public const uint kMusicDeviceProperty_GroupOutputBus = unchecked((uint)1002);
+    public const uint kMusicDeviceProperty_SoundBankFSSpec = unchecked((uint)1003);
+    public const uint kAudioUnitProperty_PannerMode = unchecked((uint)3008);
+    public const uint kAudioUnitProperty_SpeakerConfiguration = unchecked((uint)3001);
+    public const uint kSpeakerConfiguration_HeadPhones = unchecked((uint)0);
+    public const uint kSpeakerConfiguration_Stereo = unchecked((uint)1);
+    public const uint kSpeakerConfiguration_Quad = unchecked((uint)2);
+    public const uint kSpeakerConfiguration_5_0 = unchecked((uint)3);
+    public const uint kSpeakerConfiguration_5_1 = unchecked((uint)3);
+    public const uint kAUSamplerProperty_LoadPresetFromBank = unchecked((uint)4100);
+    public const uint kAUSamplerProperty_BankAndPreset = unchecked((uint)4100);
+    public const uint kAUGroupParameterID_Volume = unchecked((uint)7);
+    public const uint kAUGroupParameterID_Sustain = unchecked((uint)64);
+    public const uint kAUGroupParameterID_Sostenuto = unchecked((uint)66);
+    public const uint kAUGroupParameterID_AllNotesOff = unchecked((uint)123);
+    public const uint kAUGroupParameterID_ModWheel = unchecked((uint)1);
+    public const uint kAUGroupParameterID_PitchBend = unchecked((uint)224);
+    public const uint kAUGroupParameterID_AllSoundOff = unchecked((uint)120);
+    public const uint kAUGroupParameterID_ResetAllControllers = unchecked((uint)121);
+    public const uint kAUGroupParameterID_Pan = unchecked((uint)10);
+    public const uint kAUGroupParameterID_Foot = unchecked((uint)4);
+    public const uint kAUGroupParameterID_ChannelPressure = unchecked((uint)208);
+    public const uint kAUGroupParameterID_KeyPressure = unchecked((uint)160);
+    public const uint kAUGroupParameterID_Expression = unchecked((uint)11);
+    public const uint kAUGroupParameterID_DataEntry = unchecked((uint)6);
+    public const uint kAUGroupParameterID_Volume_LSB = unchecked((uint)39);
+    public const uint kAUGroupParameterID_ModWheel_LSB = unchecked((uint)33);
+    public const uint kAUGroupParameterID_Pan_LSB = unchecked((uint)42);
+    public const uint kAUGroupParameterID_Foot_LSB = unchecked((uint)36);
+    public const uint kAUGroupParameterID_Expression_LSB = unchecked((uint)43);
+    public const uint kAUGroupParameterID_DataEntry_LSB = unchecked((uint)38);
+    public const uint kAUGroupParameterID_KeyPressure_FirstKey = unchecked((uint)256);
+    public const uint kAUGroupParameterID_KeyPressure_LastKey = unchecked((uint)383);
+    public const uint kPannerParam_Gain = unchecked((uint)0);
+    public const uint kPannerParam_Azimuth = unchecked((uint)1);
+    public const uint kPannerParam_Elevation = unchecked((uint)2);
+    public const uint kPannerParam_Distance = unchecked((uint)3);
+    public const uint kPannerParam_CoordScale = unchecked((uint)4);
+    public const uint kPannerParam_RefDistance = unchecked((uint)5);
+    public const uint kSpatialMixerParam_Azimuth = unchecked((uint)0);
+    public const uint kSpatialMixerParam_Elevation = unchecked((uint)1);
+    public const uint kSpatialMixerParam_Distance = unchecked((uint)2);
+    public const uint kSpatialMixerParam_Gain = unchecked((uint)3);
+    public const uint kSpatialMixerParam_PlaybackRate = unchecked((uint)4);
+    public const uint kSpatialMixerParam_Enable = unchecked((uint)5);
+    public const uint kSpatialMixerParam_MinGain = unchecked((uint)6);
+    public const uint kSpatialMixerParam_MaxGain = unchecked((uint)7);
+    public const uint kSpatialMixerParam_ReverbBlend = unchecked((uint)8);
+    public const uint kSpatialMixerParam_GlobalReverbGain = unchecked((uint)9);
+    public const uint kSpatialMixerParam_OcclusionAttenuation = unchecked((uint)10);
+    public const uint kSpatialMixerParam_ObstructionAttenuation = unchecked((uint)11);
+    public const uint kSpatialMixerParam_HeadYaw = unchecked((uint)19);
+    public const uint kSpatialMixerParam_HeadPitch = unchecked((uint)20);
+    public const uint kSpatialMixerParam_HeadRoll = unchecked((uint)21);
+    public const uint kReverbParam_FilterFrequency = unchecked((uint)14);
+    public const uint kReverbParam_FilterBandwidth = unchecked((uint)15);
+    public const uint kReverbParam_FilterGain = unchecked((uint)16);
+    public const uint kReverbParam_FilterType = unchecked((uint)17);
+    public const uint kReverbParam_FilterEnable = unchecked((uint)18);
+    public const uint k3DMixerParam_Azimuth = unchecked((uint)0);
+    public const uint k3DMixerParam_Elevation = unchecked((uint)1);
+    public const uint k3DMixerParam_Distance = unchecked((uint)2);
+    public const uint k3DMixerParam_Gain = unchecked((uint)3);
+    public const uint k3DMixerParam_PlaybackRate = unchecked((uint)4);
+    public const uint k3DMixerParam_BusEnable = unchecked((uint)20);
+    public const uint k3DMixerParam_MinGainInDecibels = unchecked((uint)21);
+    public const uint k3DMixerParam_MaxGainInDecibels = unchecked((uint)22);
+    public const uint k3DMixerParam_DryWetReverbBlend = unchecked((uint)23);
+    public const uint k3DMixerParam_GlobalReverbGainInDecibels = unchecked((uint)24);
+    public const uint k3DMixerParam_OcclusionAttenuationInDecibels = unchecked((uint)25);
+    public const uint k3DMixerParam_ObstructionAttenuationInDecibels = unchecked((uint)26);
+    public const uint k3DMixerParam_ReverbBlend = unchecked((uint)5);
+    public const uint k3DMixerParam_GlobalReverbGain = unchecked((uint)6);
+    public const uint k3DMixerParam_OcclusionAttenuation = unchecked((uint)7);
+    public const uint k3DMixerParam_ObstructionAttenuation = unchecked((uint)8);
+    public const uint k3DMixerParam_MinGain = unchecked((uint)9);
+    public const uint k3DMixerParam_MaxGain = unchecked((uint)10);
+    public const uint k3DMixerParam_PreAveragePower = unchecked((uint)1000);
+    public const uint k3DMixerParam_PrePeakHoldLevel = unchecked((uint)2000);
+    public const uint k3DMixerParam_PostAveragePower = unchecked((uint)3000);
+    public const uint k3DMixerParam_PostPeakHoldLevel = unchecked((uint)4000);
+    public const uint kMultiChannelMixerParam_Volume = unchecked((uint)0);
+    public const uint kMultiChannelMixerParam_Enable = unchecked((uint)1);
+    public const uint kMultiChannelMixerParam_Pan = unchecked((uint)2);
+    public const uint kMultiChannelMixerParam_PreAveragePower = unchecked((uint)1000);
+    public const uint kMultiChannelMixerParam_PrePeakHoldLevel = unchecked((uint)2000);
+    public const uint kMultiChannelMixerParam_PostAveragePower = unchecked((uint)3000);
+    public const uint kMultiChannelMixerParam_PostPeakHoldLevel = unchecked((uint)4000);
+    public const uint kMatrixMixerParam_Volume = unchecked((uint)0);
+    public const uint kMatrixMixerParam_Enable = unchecked((uint)1);
+    public const uint kMatrixMixerParam_PreAveragePower = unchecked((uint)1000);
+    public const uint kMatrixMixerParam_PrePeakHoldLevel = unchecked((uint)2000);
+    public const uint kMatrixMixerParam_PostAveragePower = unchecked((uint)3000);
+    public const uint kMatrixMixerParam_PostPeakHoldLevel = unchecked((uint)4000);
+    public const uint kMatrixMixerParam_PreAveragePowerLinear = unchecked((uint)5000);
+    public const uint kMatrixMixerParam_PrePeakHoldLevelLinear = unchecked((uint)6000);
+    public const uint kMatrixMixerParam_PostAveragePowerLinear = unchecked((uint)7000);
+    public const uint kMatrixMixerParam_PostPeakHoldLevelLinear = unchecked((uint)8000);
+    public const uint kHALOutputParam_Volume = unchecked((uint)14);
+    public const uint kTimePitchParam_Rate = unchecked((uint)0);
+    public const uint kTimePitchParam_Pitch = unchecked((uint)1);
+    public const uint kTimePitchParam_EffectBlend = unchecked((uint)2);
+    public const uint kNewTimePitchParam_Rate = unchecked((uint)0);
+    public const uint kNewTimePitchParam_Pitch = unchecked((uint)1);
+    public const uint kNewTimePitchParam_Smoothness = unchecked((uint)4);
+    public const uint kNewTimePitchParam_Overlap = unchecked((uint)4);
+    public const uint kNewTimePitchParam_EnableSpectralCoherence = unchecked((uint)6);
+    public const uint kNewTimePitchParam_EnablePeakLocking = unchecked((uint)6);
+    public const uint kNewTimePitchParam_EnableTransientPreservation = unchecked((uint)7);
+    public const uint kAUSamplerParam_Gain = unchecked((uint)900);
+    public const uint kAUSamplerParam_CoarseTuning = unchecked((uint)901);
+    public const uint kAUSamplerParam_FineTuning = unchecked((uint)902);
+    public const uint kAUSamplerParam_Pan = unchecked((uint)903);
+    public const uint kBandpassParam_CenterFrequency = unchecked((uint)0);
+    public const uint kBandpassParam_Bandwidth = unchecked((uint)1);
+    public const uint kHipassParam_CutoffFrequency = unchecked((uint)0);
+    public const uint kHipassParam_Resonance = unchecked((uint)1);
+    public const uint kLowPassParam_CutoffFrequency = unchecked((uint)0);
+    public const uint kLowPassParam_Resonance = unchecked((uint)1);
+    public const uint kHighShelfParam_CutOffFrequency = unchecked((uint)0);
+    public const uint kHighShelfParam_Gain = unchecked((uint)1);
+    public const uint kAULowShelfParam_CutoffFrequency = unchecked((uint)0);
+    public const uint kAULowShelfParam_Gain = unchecked((uint)1);
+    public const uint kParametricEQParam_CenterFreq = unchecked((uint)0);
+    public const uint kParametricEQParam_Q = unchecked((uint)1);
+    public const uint kParametricEQParam_Gain = unchecked((uint)2);
+    public const uint kLimiterParam_AttackTime = unchecked((uint)0);
+    public const uint kLimiterParam_DecayTime = unchecked((uint)1);
+    public const uint kLimiterParam_PreGain = unchecked((uint)2);
+    public const uint kDynamicsProcessorParam_Threshold = unchecked((uint)0);
+    public const uint kDynamicsProcessorParam_HeadRoom = unchecked((uint)1);
+    public const uint kDynamicsProcessorParam_ExpansionRatio = unchecked((uint)2);
+    public const uint kDynamicsProcessorParam_ExpansionThreshold = unchecked((uint)3);
+    public const uint kDynamicsProcessorParam_AttackTime = unchecked((uint)4);
+    public const uint kDynamicsProcessorParam_ReleaseTime = unchecked((uint)5);
+    public const uint kDynamicsProcessorParam_OverallGain = unchecked((uint)6);
+    public const uint kDynamicsProcessorParam_MasterGain = unchecked((uint)6);
+    public const uint kDynamicsProcessorParam_CompressionAmount = unchecked((uint)1000);
+    public const uint kDynamicsProcessorParam_InputAmplitude = unchecked((uint)2000);
+    public const uint kDynamicsProcessorParam_OutputAmplitude = unchecked((uint)3000);
+    public const uint kVarispeedParam_PlaybackRate = unchecked((uint)0);
+    public const uint kVarispeedParam_PlaybackCents = unchecked((uint)1);
+    public const uint kDistortionParam_Delay = unchecked((uint)0);
+    public const uint kDistortionParam_Decay = unchecked((uint)1);
+    public const uint kDistortionParam_DelayMix = unchecked((uint)2);
+    public const uint kDistortionParam_Decimation = unchecked((uint)3);
+    public const uint kDistortionParam_Rounding = unchecked((uint)4);
+    public const uint kDistortionParam_DecimationMix = unchecked((uint)5);
+    public const uint kDistortionParam_LinearTerm = unchecked((uint)6);
+    public const uint kDistortionParam_SquaredTerm = unchecked((uint)7);
+    public const uint kDistortionParam_CubicTerm = unchecked((uint)8);
+    public const uint kDistortionParam_PolynomialMix = unchecked((uint)9);
+    public const uint kDistortionParam_RingModFreq1 = unchecked((uint)10);
+    public const uint kDistortionParam_RingModFreq2 = unchecked((uint)11);
+    public const uint kDistortionParam_RingModBalance = unchecked((uint)12);
+    public const uint kDistortionParam_RingModMix = unchecked((uint)13);
+    public const uint kDistortionParam_SoftClipGain = unchecked((uint)14);
+    public const uint kDistortionParam_FinalMix = unchecked((uint)15);
+    public const uint kDelayParam_WetDryMix = unchecked((uint)0);
+    public const uint kDelayParam_DelayTime = unchecked((uint)1);
+    public const uint kDelayParam_Feedback = unchecked((uint)2);
+    public const uint kDelayParam_LopassCutoff = unchecked((uint)3);
+    public const uint kSampleDelayParam_DelayFrames = unchecked((uint)0);
+    public const uint kAUNBandEQParam_GlobalGain = unchecked((uint)0);
+    public const uint kAUNBandEQParam_BypassBand = unchecked((uint)1000);
+    public const uint kAUNBandEQParam_FilterType = unchecked((uint)2000);
+    public const uint kAUNBandEQParam_Frequency = unchecked((uint)3000);
+    public const uint kAUNBandEQParam_Gain = unchecked((uint)4000);
+    public const uint kAUNBandEQParam_Bandwidth = unchecked((uint)5000);
+    public const long kAUNBandEQFilterType_Parametric = unchecked((long)0);
+    public const long kAUNBandEQFilterType_2ndOrderButterworthLowPass = unchecked((long)1);
+    public const long kAUNBandEQFilterType_2ndOrderButterworthHighPass = unchecked((long)2);
+    public const long kAUNBandEQFilterType_ResonantLowPass = unchecked((long)3);
+    public const long kAUNBandEQFilterType_ResonantHighPass = unchecked((long)4);
+    public const long kAUNBandEQFilterType_BandPass = unchecked((long)5);
+    public const long kAUNBandEQFilterType_BandStop = unchecked((long)6);
+    public const long kAUNBandEQFilterType_LowShelf = unchecked((long)7);
+    public const long kAUNBandEQFilterType_HighShelf = unchecked((long)8);
+    public const long kAUNBandEQFilterType_ResonantLowShelf = unchecked((long)9);
+    public const long kAUNBandEQFilterType_ResonantHighShelf = unchecked((long)10);
+    public const long kNumAUNBandEQFilterTypes = unchecked((long)11);
+    public const uint kRoundTripAACParam_Format = unchecked((uint)0);
+    public const uint kRoundTripAACParam_EncodingStrategy = unchecked((uint)1);
+    public const uint kRoundTripAACParam_RateOrQuality = unchecked((uint)2);
+    public const uint kRoundTripAACParam_BitRate = unchecked((uint)1);
+    public const uint kRoundTripAACParam_Quality = unchecked((uint)2);
+    public const uint kRoundTripAACParam_CompressedFormatSampleRate = unchecked((uint)3);
+    public const uint kAUSoundIsolationParam_WetDryMixPercent = unchecked((uint)0);
+    public const uint kAUSoundIsolationParam_SoundToIsolate = unchecked((uint)1);
+    public const long kAUSoundIsolationSoundType_HighQualityVoice = unchecked((long)0);
+    public const long kAUSoundIsolationSoundType_Voice = unchecked((long)1);
+    public const uint kAUAudioMixParameter_Style = unchecked((uint)0);
+    public const uint kAUAudioMixParameter_RemixAmount = unchecked((uint)1);
+    public const uint kGraphicEQParam_NumberOfBands = unchecked((uint)10000);
+    public const uint kReverbParam_DryWetMix = unchecked((uint)0);
+    public const uint kReverbParam_SmallLargeMix = unchecked((uint)1);
+    public const uint kReverbParam_SmallSize = unchecked((uint)2);
+    public const uint kReverbParam_LargeSize = unchecked((uint)3);
+    public const uint kReverbParam_PreDelay = unchecked((uint)4);
+    public const uint kReverbParam_LargeDelay = unchecked((uint)5);
+    public const uint kReverbParam_SmallDensity = unchecked((uint)6);
+    public const uint kReverbParam_LargeDensity = unchecked((uint)7);
+    public const uint kReverbParam_LargeDelayRange = unchecked((uint)8);
+    public const uint kReverbParam_SmallBrightness = unchecked((uint)9);
+    public const uint kReverbParam_LargeBrightness = unchecked((uint)10);
+    public const uint kReverbParam_SmallDelayRange = unchecked((uint)11);
+    public const uint kReverbParam_ModulationRate = unchecked((uint)12);
+    public const uint kReverbParam_ModulationDepth = unchecked((uint)13);
+    public const uint kMultibandCompressorParam_Pregain = unchecked((uint)0);
+    public const uint kMultibandCompressorParam_Postgain = unchecked((uint)1);
+    public const uint kMultibandCompressorParam_Crossover1 = unchecked((uint)2);
+    public const uint kMultibandCompressorParam_Crossover2 = unchecked((uint)3);
+    public const uint kMultibandCompressorParam_Crossover3 = unchecked((uint)4);
+    public const uint kMultibandCompressorParam_Threshold1 = unchecked((uint)5);
+    public const uint kMultibandCompressorParam_Threshold2 = unchecked((uint)6);
+    public const uint kMultibandCompressorParam_Threshold3 = unchecked((uint)7);
+    public const uint kMultibandCompressorParam_Threshold4 = unchecked((uint)8);
+    public const uint kMultibandCompressorParam_Headroom1 = unchecked((uint)9);
+    public const uint kMultibandCompressorParam_Headroom2 = unchecked((uint)10);
+    public const uint kMultibandCompressorParam_Headroom3 = unchecked((uint)11);
+    public const uint kMultibandCompressorParam_Headroom4 = unchecked((uint)12);
+    public const uint kMultibandCompressorParam_AttackTime = unchecked((uint)13);
+    public const uint kMultibandCompressorParam_ReleaseTime = unchecked((uint)14);
+    public const uint kMultibandCompressorParam_EQ1 = unchecked((uint)15);
+    public const uint kMultibandCompressorParam_EQ2 = unchecked((uint)16);
+    public const uint kMultibandCompressorParam_EQ3 = unchecked((uint)17);
+    public const uint kMultibandCompressorParam_EQ4 = unchecked((uint)18);
+    public const uint kMultibandCompressorParam_CompressionAmount1 = unchecked((uint)1000);
+    public const uint kMultibandCompressorParam_CompressionAmount2 = unchecked((uint)2000);
+    public const uint kMultibandCompressorParam_CompressionAmount3 = unchecked((uint)3000);
+    public const uint kMultibandCompressorParam_CompressionAmount4 = unchecked((uint)4000);
+    public const uint kMultibandCompressorParam_InputAmplitude1 = unchecked((uint)5000);
+    public const uint kMultibandCompressorParam_InputAmplitude2 = unchecked((uint)6000);
+    public const uint kMultibandCompressorParam_InputAmplitude3 = unchecked((uint)7000);
+    public const uint kMultibandCompressorParam_InputAmplitude4 = unchecked((uint)8000);
+    public const uint kMultibandCompressorParam_OutputAmplitude1 = unchecked((uint)9000);
+    public const uint kMultibandCompressorParam_OutputAmplitude2 = unchecked((uint)10000);
+    public const uint kMultibandCompressorParam_OutputAmplitude3 = unchecked((uint)11000);
+    public const uint kMultibandCompressorParam_OutputAmplitude4 = unchecked((uint)12000);
+    public const uint kMultibandFilter_LowFilterType = unchecked((uint)0);
+    public const uint kMultibandFilter_LowFrequency = unchecked((uint)1);
+    public const uint kMultibandFilter_LowGain = unchecked((uint)2);
+    public const uint kMultibandFilter_CenterFreq1 = unchecked((uint)3);
+    public const uint kMultibandFilter_CenterGain1 = unchecked((uint)4);
+    public const uint kMultibandFilter_Bandwidth1 = unchecked((uint)5);
+    public const uint kMultibandFilter_CenterFreq2 = unchecked((uint)6);
+    public const uint kMultibandFilter_CenterGain2 = unchecked((uint)7);
+    public const uint kMultibandFilter_Bandwidth2 = unchecked((uint)8);
+    public const uint kMultibandFilter_CenterFreq3 = unchecked((uint)9);
+    public const uint kMultibandFilter_CenterGain3 = unchecked((uint)10);
+    public const uint kMultibandFilter_Bandwidth3 = unchecked((uint)11);
+    public const uint kMultibandFilter_HighFilterType = unchecked((uint)12);
+    public const uint kMultibandFilter_HighFrequency = unchecked((uint)13);
+    public const uint kMultibandFilter_HighGain = unchecked((uint)14);
+    public const uint kRogerBeepParam_InGateThreshold = unchecked((uint)0);
+    public const uint kRogerBeepParam_InGateThresholdTime = unchecked((uint)1);
+    public const uint kRogerBeepParam_OutGateThreshold = unchecked((uint)2);
+    public const uint kRogerBeepParam_OutGateThresholdTime = unchecked((uint)3);
+    public const uint kRogerBeepParam_Sensitivity = unchecked((uint)4);
+    public const uint kRogerBeepParam_RogerType = unchecked((uint)5);
+    public const uint kRogerBeepParam_RogerGain = unchecked((uint)6);
+    public const uint kStereoMixerParam_Volume = unchecked((uint)0);
+    public const uint kStereoMixerParam_Pan = unchecked((uint)1);
+    public const uint kStereoMixerParam_PreAveragePower = unchecked((uint)1000);
+    public const uint kStereoMixerParam_PrePeakHoldLevel = unchecked((uint)2000);
+    public const uint kStereoMixerParam_PostAveragePower = unchecked((uint)3000);
+    public const uint kStereoMixerParam_PostPeakHoldLevel = unchecked((uint)4000);
+    public const uint kAUNetReceiveParam_Status = unchecked((uint)0);
+    public const uint kAUNetReceiveParam_NumParameters = unchecked((uint)1);
+    public const uint kAUNetSendParam_Status = unchecked((uint)0);
+    public const uint kAUNetSendParam_NumParameters = unchecked((uint)1);
+    public const uint kAUNetStatus_NotConnected = unchecked((uint)0);
+    public const uint kAUNetStatus_Connected = unchecked((uint)1);
+    public const uint kAUNetStatus_Overflow = unchecked((uint)2);
+    public const uint kAUNetStatus_Underflow = unchecked((uint)3);
+    public const uint kAUNetStatus_Connecting = unchecked((uint)4);
+    public const uint kAUNetStatus_Listening = unchecked((uint)5);
+    public const uint kMusicDeviceParam_Tuning = unchecked((uint)0);
+    public const uint kMusicDeviceParam_Volume = unchecked((uint)1);
+    public const uint kMusicDeviceParam_ReverbVolume = unchecked((uint)2);
+    public const uint kRandomParam_BoundA = unchecked((uint)0);
+    public const uint kRandomParam_BoundB = unchecked((uint)1);
+    public const uint kRandomParam_Curve = unchecked((uint)2);
+    public const uint kReverb2Param_DryWetMix = unchecked((uint)0);
+    public const uint kReverb2Param_Gain = unchecked((uint)1);
+    public const uint kReverb2Param_MinDelayTime = unchecked((uint)2);
+    public const uint kReverb2Param_MaxDelayTime = unchecked((uint)3);
+    public const uint kReverb2Param_DecayTimeAt0Hz = unchecked((uint)4);
+    public const uint kReverb2Param_DecayTimeAtNyquist = unchecked((uint)5);
+    public const uint kReverb2Param_RandomizeReflections = unchecked((uint)6);
+    public const uint kMusicNoteEvent_UseGroupInstrument = unchecked((uint)-1);
+    public const uint kMusicNoteEvent_Unused = unchecked((uint)-1);
+    public const uint kMusicDeviceRange = unchecked((uint)256);
+    public const uint kMusicDeviceMIDIEventSelect = unchecked((uint)257);
+    public const uint kMusicDeviceSysExSelect = unchecked((uint)258);
+    public const uint kMusicDevicePrepareInstrumentSelect = unchecked((uint)259);
+    public const uint kMusicDeviceReleaseInstrumentSelect = unchecked((uint)260);
+    public const uint kMusicDeviceStartNoteSelect = unchecked((uint)261);
+    public const uint kMusicDeviceStopNoteSelect = unchecked((uint)262);
+    public const uint kMusicDeviceMIDIEventListSelect = unchecked((uint)263);
+    public const long AUEventSampleTimeImmediate = unchecked((long)-4294967296);
+    public const uint kAudioDecoderComponentType = unchecked((uint)1633969507);
+    public const uint kAudioEncoderComponentType = unchecked((uint)1634037347);
+    public const uint kAudioUnityCodecComponentType = unchecked((uint)1633903715);
+    public const uint kAudioCodecPropertySupportedInputFormats = unchecked((uint)1768320291);
+    public const uint kAudioCodecPropertySupportedOutputFormats = unchecked((uint)1868983587);
+    public const uint kAudioCodecPropertyAvailableInputSampleRates = unchecked((uint)1634300786);
+    public const uint kAudioCodecPropertyAvailableOutputSampleRates = unchecked((uint)1634694002);
+    public const uint kAudioCodecPropertyAvailableBitRateRange = unchecked((uint)1633841780);
+    public const uint kAudioCodecPropertyMinimumNumberInputPackets = unchecked((uint)1835952496);
+    public const uint kAudioCodecPropertyMinimumNumberOutputPackets = unchecked((uint)1835954032);
+    public const uint kAudioCodecPropertyAvailableNumberChannels = unchecked((uint)1668116067);
+    public const uint kAudioCodecPropertyDoesSampleRateConversion = unchecked((uint)1819112035);
+    public const uint kAudioCodecPropertyAvailableInputChannelLayoutTags = unchecked((uint)1634296684);
+    public const uint kAudioCodecPropertyAvailableOutputChannelLayoutTags = unchecked((uint)1634689900);
+    public const uint kAudioCodecPropertyInputFormatsForOutputFormat = unchecked((uint)1768305775);
+    public const uint kAudioCodecPropertyOutputFormatsForInputFormat = unchecked((uint)1868969065);
+    public const uint kAudioCodecPropertyFormatInfo = unchecked((uint)1633904233);
+    public const uint kAudioCodecPropertyInputBufferSize = unchecked((uint)1952609638);
+    public const uint kAudioCodecPropertyPacketFrameSize = unchecked((uint)1885432678);
+    public const uint kAudioCodecPropertyHasVariablePacketByteSizes = unchecked((uint)1987078975);
+    public const uint kAudioCodecPropertyEmploysDependentPackets = unchecked((uint)1685089087);
+    public const uint kAudioCodecPropertyMaximumPacketByteSize = unchecked((uint)1885432674);
+    public const uint kAudioCodecPropertyPacketSizeLimitForVBR = unchecked((uint)1885432684);
+    public const uint kAudioCodecPropertyCurrentInputFormat = unchecked((uint)1768320372);
+    public const uint kAudioCodecPropertyCurrentOutputFormat = unchecked((uint)1868983668);
+    public const uint kAudioCodecPropertyMagicCookie = unchecked((uint)1802857321);
+    public const uint kAudioCodecPropertyUsedInputBufferSize = unchecked((uint)1969386854);
+    public const uint kAudioCodecPropertyIsInitialized = unchecked((uint)1768843636);
+    public const uint kAudioCodecPropertyCurrentTargetBitRate = unchecked((uint)1651663220);
+    public const uint kAudioCodecPropertyCurrentInputSampleRate = unchecked((uint)1667855218);
+    public const uint kAudioCodecPropertyCurrentOutputSampleRate = unchecked((uint)1668248434);
+    public const uint kAudioCodecPropertyQualitySetting = unchecked((uint)1936876401);
+    public const uint kAudioCodecPropertyApplicableBitRateRange = unchecked((uint)1651668065);
+    public const uint kAudioCodecPropertyRecommendedBitRateRange = unchecked((uint)1651668082);
+    public const uint kAudioCodecPropertyApplicableInputSampleRates = unchecked((uint)1769173601);
+    public const uint kAudioCodecPropertyApplicableOutputSampleRates = unchecked((uint)1869836897);
+    public const uint kAudioCodecPropertyPaddedZeros = unchecked((uint)1885430832);
+    public const uint kAudioCodecPropertyPrimeMethod = unchecked((uint)1886547309);
+    public const uint kAudioCodecPropertyPrimeInfo = unchecked((uint)1886546285);
+    public const uint kAudioCodecPropertyCurrentInputChannelLayout = unchecked((uint)1768123424);
+    public const uint kAudioCodecPropertyCurrentOutputChannelLayout = unchecked((uint)1868786720);
+    public const uint kAudioCodecPropertySettings = unchecked((uint)1633907488);
+    public const uint kAudioCodecPropertyFormatList = unchecked((uint)1633904236);
+    public const uint kAudioCodecPropertyBitRateControlMode = unchecked((uint)1633903206);
+    public const uint kAudioCodecPropertySoundQualityForVBR = unchecked((uint)1986163313);
+    public const uint kAudioCodecPropertyBitRateForVBR = unchecked((uint)1986163298);
+    public const uint kAudioCodecPropertyDelayMode = unchecked((uint)1684893540);
+    public const uint kAudioCodecPropertyAdjustLocalQuality = unchecked((uint)1584488812);
+    public const uint kAudioCodecPropertyDynamicRangeControlMode = unchecked((uint)1835299427);
+    public const uint kAudioCodecPropertyAdjustCompressionProfile = unchecked((uint)1584427631);
+    public const uint kAudioCodecPropertyProgramTargetLevelConstant = unchecked((uint)1886678115);
+    public const uint kAudioCodecPropertyAdjustTargetLevelConstant = unchecked((uint)1584688227);
+    public const uint kAudioCodecPropertyProgramTargetLevel = unchecked((uint)1886418028);
+    public const uint kAudioCodecPropertyAdjustTargetLevel = unchecked((uint)1584428140);
+    public const uint kAudioCodecPropertyDynamicRangeControlConfiguration = unchecked((uint)1667527267);
+    public const uint kAudioCodecPropertyContentSource = unchecked((uint)1668510307);
+    public const uint kAudioCodecPropertyASPFrequency = unchecked((uint)1634955366);
+    public const uint kAudioCodecQuality_Max = unchecked((uint)127);
+    public const uint kAudioCodecQuality_High = unchecked((uint)96);
+    public const uint kAudioCodecQuality_Medium = unchecked((uint)64);
+    public const uint kAudioCodecQuality_Low = unchecked((uint)32);
+    public const uint kAudioCodecQuality_Min = unchecked((uint)0);
+    public const uint kAudioCodecPrimeMethod_Pre = unchecked((uint)0);
+    public const uint kAudioCodecPrimeMethod_Normal = unchecked((uint)1);
+    public const uint kAudioCodecPrimeMethod_None = unchecked((uint)2);
+    public const uint kAudioCodecBitRateControlMode_Constant = unchecked((uint)0);
+    public const uint kAudioCodecBitRateControlMode_LongTermAverage = unchecked((uint)1);
+    public const uint kAudioCodecBitRateControlMode_VariableConstrained = unchecked((uint)2);
+    public const uint kAudioCodecBitRateControlMode_Variable = unchecked((uint)3);
+    public const uint kAudioCodecDelayMode_Compatibility = unchecked((uint)0);
+    public const uint kAudioCodecDelayMode_Minimum = unchecked((uint)1);
+    public const uint kAudioCodecDelayMode_Optimal = unchecked((uint)2);
+    public const uint kProgramTargetLevel_None = unchecked((uint)0);
+    public const uint kProgramTargetLevel_Minus31dB = unchecked((uint)1);
+    public const uint kProgramTargetLevel_Minus23dB = unchecked((uint)2);
+    public const uint kProgramTargetLevel_Minus20dB = unchecked((uint)3);
+    public const uint kDynamicRangeControlMode_None = unchecked((uint)0);
+    public const uint kDynamicRangeControlMode_Light = unchecked((uint)1);
+    public const uint kDynamicRangeControlMode_Heavy = unchecked((uint)2);
+    public const uint kDynamicRangeCompressionProfile_None = unchecked((uint)0);
+    public const uint kDynamicRangeCompressionProfile_LateNight = unchecked((uint)1);
+    public const uint kDynamicRangeCompressionProfile_NoisyEnvironment = unchecked((uint)2);
+    public const uint kDynamicRangeCompressionProfile_LimitedPlaybackRange = unchecked((uint)3);
+    public const uint kDynamicRangeCompressionProfile_GeneralCompression = unchecked((uint)6);
+    public const uint kAudioCodecDynamicRangeControlConfiguration_None = unchecked((uint)0);
+    public const uint kAudioCodecDynamicRangeControlConfiguration_Music = unchecked((uint)1);
+    public const uint kAudioCodecDynamicRangeControlConfiguration_Speech = unchecked((uint)2);
+    public const uint kAudioCodecDynamicRangeControlConfiguration_Movie = unchecked((uint)3);
+    public const uint kAudioCodecDynamicRangeControlConfiguration_Capture = unchecked((uint)4);
+    public const int kAudioCodecContentSource_Unspecified = unchecked((int)-1);
+    public const int kAudioCodecContentSource_Reserved = unchecked((int)0);
+    public const int kAudioCodecContentSource_AppleCapture_Traditional = unchecked((int)1);
+    public const int kAudioCodecContentSource_AppleCapture_Spatial = unchecked((int)2);
+    public const int kAudioCodecContentSource_AppleCapture_Spatial_Enhanced = unchecked((int)3);
+    public const int kAudioCodecContentSource_AppleMusic_Traditional = unchecked((int)4);
+    public const int kAudioCodecContentSource_AppleMusic_Spatial = unchecked((int)5);
+    public const int kAudioCodecContentSource_AppleAV_Traditional_Offline = unchecked((int)6);
+    public const int kAudioCodecContentSource_AppleAV_Spatial_Offline = unchecked((int)7);
+    public const int kAudioCodecContentSource_AppleAV_Traditional_Live = unchecked((int)8);
+    public const int kAudioCodecContentSource_AppleAV_Spatial_Live = unchecked((int)9);
+    public const int kAudioCodecContentSource_ApplePassthrough = unchecked((int)10);
+    public const int kAudioCodecContentSource_Capture_Traditional = unchecked((int)33);
+    public const int kAudioCodecContentSource_Capture_Spatial = unchecked((int)34);
+    public const int kAudioCodecContentSource_Capture_Spatial_Enhanced = unchecked((int)35);
+    public const int kAudioCodecContentSource_Music_Traditional = unchecked((int)36);
+    public const int kAudioCodecContentSource_Music_Spatial = unchecked((int)37);
+    public const int kAudioCodecContentSource_AV_Traditional_Offline = unchecked((int)38);
+    public const int kAudioCodecContentSource_AV_Spatial_Offline = unchecked((int)39);
+    public const int kAudioCodecContentSource_AV_Traditional_Live = unchecked((int)40);
+    public const int kAudioCodecContentSource_AV_Spatial_Live = unchecked((int)41);
+    public const int kAudioCodecContentSource_Passthrough = unchecked((int)42);
+    public const uint kAudioCodecProduceOutputPacketFailure = unchecked((uint)1);
+    public const uint kAudioCodecProduceOutputPacketSuccess = unchecked((uint)2);
+    public const uint kAudioCodecProduceOutputPacketSuccessHasMore = unchecked((uint)3);
+    public const uint kAudioCodecProduceOutputPacketNeedsMoreInputData = unchecked((uint)4);
+    public const uint kAudioCodecProduceOutputPacketAtEOF = unchecked((uint)5);
+    public const uint kAudioCodecProduceOutputPacketSuccessConcealed = unchecked((uint)6);
+    public const uint kAudioCodecGetPropertyInfoSelect = unchecked((uint)1);
+    public const uint kAudioCodecGetPropertySelect = unchecked((uint)2);
+    public const uint kAudioCodecSetPropertySelect = unchecked((uint)3);
+    public const uint kAudioCodecInitializeSelect = unchecked((uint)4);
+    public const uint kAudioCodecUninitializeSelect = unchecked((uint)5);
+    public const uint kAudioCodecAppendInputDataSelect = unchecked((uint)6);
+    public const uint kAudioCodecProduceOutputDataSelect = unchecked((uint)7);
+    public const uint kAudioCodecResetSelect = unchecked((uint)8);
+    public const uint kAudioCodecAppendInputBufferListSelect = unchecked((uint)9);
+    public const uint kAudioCodecProduceOutputBufferListSelect = unchecked((uint)10);
+    public const int kAudioCodecNoError = unchecked((int)0);
+    public const int kAudioCodecUnspecifiedError = unchecked((int)2003329396);
+    public const int kAudioCodecUnknownPropertyError = unchecked((int)2003332927);
+    public const int kAudioCodecBadPropertySizeError = unchecked((int)561211770);
+    public const int kAudioCodecIllegalOperationError = unchecked((int)1852797029);
+    public const int kAudioCodecUnsupportedFormatError = unchecked((int)560226676);
+    public const int kAudioCodecStateError = unchecked((int)561214580);
+    public const int kAudioCodecNotEnoughBufferSpaceError = unchecked((int)560100710);
+    public const int kAudioCodecBadDataError = unchecked((int)1650549857);
+    public const uint kAudioCodecPropertyMinimumDelayMode = unchecked((uint)1835296108);
+    public const uint kAudioCodecPropertyNameCFString = unchecked((uint)1819173229);
+    public const uint kAudioCodecPropertyManufacturerCFString = unchecked((uint)1819107691);
+    public const uint kAudioCodecPropertyFormatCFString = unchecked((uint)1818652530);
+    public const uint kAudioCodecPropertyRequiresPacketDescription = unchecked((uint)1885432676);
+    public const uint kAudioCodecPropertyAvailableBitRates = unchecked((uint)1651668003);
+    public const uint kAudioCodecExtendFrequencies = unchecked((uint)1633903974);
+    public const uint kAudioCodecUseRecommendedSampleRate = unchecked((uint)1970434930);
+    public const uint kAudioCodecOutputPrecedence = unchecked((uint)1869639794);
+    public const uint kAudioCodecBitRateFormat = unchecked((uint)1633903206);
+    public const uint kAudioCodecDoesSampleRateConversion = unchecked((uint)1819112035);
+    public const uint kAudioCodecInputFormatsForOutputFormat = unchecked((uint)1768305775);
+    public const uint kAudioCodecOutputFormatsForInputFormat = unchecked((uint)1868969065);
+    public const uint kAudioCodecPropertyInputChannelLayout = unchecked((uint)1768123424);
+    public const uint kAudioCodecPropertyOutputChannelLayout = unchecked((uint)1868786720);
+    public const uint kAudioCodecPropertyAvailableInputChannelLayouts = unchecked((uint)1634296684);
+    public const uint kAudioCodecPropertyAvailableOutputChannelLayouts = unchecked((uint)1634689900);
+    public const uint kAudioCodecPropertyZeroFramesPadded = unchecked((uint)1885430832);
+    public const uint kAudioCodecBitRateFormat_CBR = unchecked((uint)0);
+    public const uint kAudioCodecBitRateFormat_ABR = unchecked((uint)1);
+    public const uint kAudioCodecBitRateFormat_VBR = unchecked((uint)2);
+    public const uint kAudioCodecOutputPrecedenceNone = unchecked((uint)0);
+    public const uint kAudioCodecOutputPrecedenceBitRate = unchecked((uint)1);
+    public const uint kAudioCodecOutputPrecedenceSampleRate = unchecked((uint)2);
+    public const uint kHintBasic = unchecked((uint)0);
+    public const uint kHintAdvanced = unchecked((uint)1);
+    public const uint kHintHidden = unchecked((uint)2);
+    public const int kAUGraphErr_NodeNotFound = unchecked((int)-10860);
+    public const int kAUGraphErr_InvalidConnection = unchecked((int)-10861);
+    public const int kAUGraphErr_OutputNodeErr = unchecked((int)-10862);
+    public const int kAUGraphErr_CannotDoInCurrentContext = unchecked((int)-10863);
+    public const int kAUGraphErr_InvalidAudioUnit = unchecked((int)-10864);
+    public const uint kAUNodeInteraction_Connection = unchecked((uint)1);
+    public const uint kAUNodeInteraction_InputCallback = unchecked((uint)2);
+    public const uint kMusicEventType_NULL = unchecked((uint)0);
+    public const uint kMusicEventType_ExtendedNote = unchecked((uint)1);
+    public const uint kMusicEventType_ExtendedTempo = unchecked((uint)3);
+    public const uint kMusicEventType_User = unchecked((uint)4);
+    public const uint kMusicEventType_Meta = unchecked((uint)5);
+    public const uint kMusicEventType_MIDINoteMessage = unchecked((uint)6);
+    public const uint kMusicEventType_MIDIChannelMessage = unchecked((uint)7);
+    public const uint kMusicEventType_MIDIRawData = unchecked((uint)8);
+    public const uint kMusicEventType_Parameter = unchecked((uint)9);
+    public const uint kMusicEventType_AUPreset = unchecked((uint)10);
+    public const int kAudioToolboxErr_InvalidSequenceType = unchecked((int)-10846);
+    public const int kAudioToolboxErr_TrackIndexError = unchecked((int)-10859);
+    public const int kAudioToolboxErr_TrackNotFound = unchecked((int)-10858);
+    public const int kAudioToolboxErr_EndOfTrack = unchecked((int)-10857);
+    public const int kAudioToolboxErr_StartOfTrack = unchecked((int)-10856);
+    public const int kAudioToolboxErr_IllegalTrackDestination = unchecked((int)-10855);
+    public const int kAudioToolboxErr_NoSequence = unchecked((int)-10854);
+    public const int kAudioToolboxErr_InvalidEventType = unchecked((int)-10853);
+    public const int kAudioToolboxErr_InvalidPlayerState = unchecked((int)-10852);
+    public const int kAudioToolboxErr_CannotDoInCurrentContext = unchecked((int)-10863);
+    public const int kAudioToolboxError_NoTrackDestination = unchecked((int)-66720);
+    public const uint kSequenceTrackProperty_LoopInfo = unchecked((uint)0);
+    public const uint kSequenceTrackProperty_OffsetTime = unchecked((uint)1);
+    public const uint kSequenceTrackProperty_MuteStatus = unchecked((uint)2);
+    public const uint kSequenceTrackProperty_SoloStatus = unchecked((uint)3);
+    public const uint kSequenceTrackProperty_AutomatedParameters = unchecked((uint)4);
+    public const uint kSequenceTrackProperty_TrackLength = unchecked((uint)5);
+    public const uint kSequenceTrackProperty_TimeResolution = unchecked((uint)6);
+    public const uint kMusicEventType_ExtendedControl = unchecked((uint)2);
+    public const uint kAudioConverterPropertyMinimumInputBufferSize = unchecked((uint)1835623027);
+    public const uint kAudioConverterPropertyMinimumOutputBufferSize = unchecked((uint)1836016243);
+    public const uint kAudioConverterPropertyMaximumInputPacketSize = unchecked((uint)2020175987);
+    public const uint kAudioConverterPropertyMaximumOutputPacketSize = unchecked((uint)2020569203);
+    public const uint kAudioConverterPropertyCalculateInputBufferSize = unchecked((uint)1667850867);
+    public const uint kAudioConverterPropertyCalculateOutputBufferSize = unchecked((uint)1668244083);
+    public const uint kAudioConverterPropertyInputCodecParameters = unchecked((uint)1768121456);
+    public const uint kAudioConverterPropertyOutputCodecParameters = unchecked((uint)1868784752);
+    public const uint kAudioConverterSampleRateConverterComplexity = unchecked((uint)1936876385);
+    public const uint kAudioConverterSampleRateConverterQuality = unchecked((uint)1936876401);
+    public const uint kAudioConverterSampleRateConverterInitialPhase = unchecked((uint)1936876400);
+    public const uint kAudioConverterCodecQuality = unchecked((uint)1667527029);
+    public const uint kAudioConverterPrimeMethod = unchecked((uint)1886547309);
+    public const uint kAudioConverterPrimeInfo = unchecked((uint)1886546285);
+    public const uint kAudioConverterChannelMap = unchecked((uint)1667788144);
+    public const uint kAudioConverterDecompressionMagicCookie = unchecked((uint)1684891491);
+    public const uint kAudioConverterCompressionMagicCookie = unchecked((uint)1668114275);
+    public const uint kAudioConverterEncodeBitRate = unchecked((uint)1651663220);
+    public const uint kAudioConverterEncodeAdjustableSampleRate = unchecked((uint)1634366322);
+    public const uint kAudioConverterInputChannelLayout = unchecked((uint)1768123424);
+    public const uint kAudioConverterOutputChannelLayout = unchecked((uint)1868786720);
+    public const uint kAudioConverterApplicableEncodeBitRates = unchecked((uint)1634034290);
+    public const uint kAudioConverterAvailableEncodeBitRates = unchecked((uint)1986355826);
+    public const uint kAudioConverterApplicableEncodeSampleRates = unchecked((uint)1634038642);
+    public const uint kAudioConverterAvailableEncodeSampleRates = unchecked((uint)1986360178);
+    public const uint kAudioConverterAvailableEncodeChannelLayoutTags = unchecked((uint)1634034540);
+    public const uint kAudioConverterCurrentOutputStreamDescription = unchecked((uint)1633906532);
+    public const uint kAudioConverterCurrentInputStreamDescription = unchecked((uint)1633904996);
+    public const uint kAudioConverterPropertySettings = unchecked((uint)1633906803);
+    public const uint kAudioConverterPropertyBitDepthHint = unchecked((uint)1633903204);
+    public const uint kAudioConverterPropertyFormatList = unchecked((uint)1718383476);
+    public const uint kAudioConverterPropertyPerformDownmix = unchecked((uint)1684892024);
+    public const uint kAudioConverterPropertyChannelMixMap = unchecked((uint)1835884912);
+    public const uint kAudioConverterPropertyDithering = unchecked((uint)1684632680);
+    public const uint kAudioConverterPropertyDitherBitDepth = unchecked((uint)1684171124);
+    public const uint kDitherAlgorithm_TPDF = unchecked((uint)1);
+    public const uint kDitherAlgorithm_NoiseShaping = unchecked((uint)2);
+    public const uint kAudioConverterQuality_Max = unchecked((uint)127);
+    public const uint kAudioConverterQuality_High = unchecked((uint)96);
+    public const uint kAudioConverterQuality_Medium = unchecked((uint)64);
+    public const uint kAudioConverterQuality_Low = unchecked((uint)32);
+    public const uint kAudioConverterQuality_Min = unchecked((uint)0);
+    public const uint kAudioConverterSampleRateConverterComplexity_Linear = unchecked((uint)1818848869);
+    public const uint kAudioConverterSampleRateConverterComplexity_Normal = unchecked((uint)1852797549);
+    public const uint kAudioConverterSampleRateConverterComplexity_Mastering = unchecked((uint)1650553971);
+    public const uint kAudioConverterSampleRateConverterComplexity_MinimumPhase = unchecked((uint)1835626096);
+    public const uint kConverterPrimeMethod_Pre = unchecked((uint)0);
+    public const uint kConverterPrimeMethod_Normal = unchecked((uint)1);
+    public const uint kConverterPrimeMethod_None = unchecked((uint)2);
+    public const int kAudioConverterErr_FormatNotSupported = unchecked((int)1718449215);
+    public const int kAudioConverterErr_OperationNotSupported = unchecked((int)1869627199);
+    public const int kAudioConverterErr_PropertyNotSupported = unchecked((int)1886547824);
+    public const int kAudioConverterErr_InvalidInputSize = unchecked((int)1768846202);
+    public const int kAudioConverterErr_InvalidOutputSize = unchecked((int)1869902714);
+    public const int kAudioConverterErr_UnspecifiedError = unchecked((int)2003329396);
+    public const int kAudioConverterErr_BadPropertySizeError = unchecked((int)561211770);
+    public const int kAudioConverterErr_RequiresPacketDescriptionsError = unchecked((int)561015652);
+    public const int kAudioConverterErr_InputSampleRateOutOfRange = unchecked((int)560558962);
+    public const int kAudioConverterErr_OutputSampleRateOutOfRange = unchecked((int)560952178);
+    public const uint kAudioConverterPropertyMaximumInputBufferSize = unchecked((uint)2020172403);
+    public const uint kAudioConverterSampleRateConverterAlgorithm = unchecked((uint)1936876393);
+    public const uint kAudioFileAIFFType = unchecked((uint)1095321158);
+    public const uint kAudioFileAIFCType = unchecked((uint)1095321155);
+    public const uint kAudioFileWAVEType = unchecked((uint)1463899717);
+    public const uint kAudioFileRF64Type = unchecked((uint)1380333108);
+    public const uint kAudioFileBW64Type = unchecked((uint)1113011764);
+    public const uint kAudioFileWave64Type = unchecked((uint)1463170150);
+    public const uint kAudioFileSoundDesigner2Type = unchecked((uint)1399075430);
+    public const uint kAudioFileNextType = unchecked((uint)1315264596);
+    public const uint kAudioFileMP3Type = unchecked((uint)1297106739);
+    public const uint kAudioFileMP2Type = unchecked((uint)1297106738);
+    public const uint kAudioFileMP1Type = unchecked((uint)1297106737);
+    public const uint kAudioFileAC3Type = unchecked((uint)1633889587);
+    public const uint kAudioFileAAC_ADTSType = unchecked((uint)1633973363);
+    public const uint kAudioFileMPEG4Type = unchecked((uint)1836069990);
+    public const uint kAudioFileM4AType = unchecked((uint)1832149350);
+    public const uint kAudioFileM4BType = unchecked((uint)1832149606);
+    public const uint kAudioFileCAFType = unchecked((uint)1667327590);
+    public const uint kAudioFile3GPType = unchecked((uint)862417008);
+    public const uint kAudioFile3GP2Type = unchecked((uint)862416946);
+    public const uint kAudioFileAMRType = unchecked((uint)1634562662);
+    public const uint kAudioFileFLACType = unchecked((uint)1718378851);
+    public const uint kAudioFileLATMInLOASType = unchecked((uint)1819238771);
+    public const int kAudioFileUnspecifiedError = unchecked((int)2003334207);
+    public const int kAudioFileUnsupportedFileTypeError = unchecked((int)1954115647);
+    public const int kAudioFileUnsupportedDataFormatError = unchecked((int)1718449215);
+    public const int kAudioFileUnsupportedPropertyError = unchecked((int)1886681407);
+    public const int kAudioFileBadPropertySizeError = unchecked((int)561211770);
+    public const int kAudioFilePermissionsError = unchecked((int)1886547263);
+    public const int kAudioFileNotOptimizedError = unchecked((int)1869640813);
+    public const int kAudioFileInvalidChunkError = unchecked((int)1667787583);
+    public const int kAudioFileDoesNotAllow64BitDataSizeError = unchecked((int)1868981823);
+    public const int kAudioFileInvalidPacketOffsetError = unchecked((int)1885563711);
+    public const int kAudioFileInvalidPacketDependencyError = unchecked((int)1684369471);
+    public const int kAudioFileInvalidFileError = unchecked((int)1685348671);
+    public const int kAudioFileOperationNotSupportedError = unchecked((int)1869627199);
+    public const int kAudioFileNotOpenError = unchecked((int)-38);
+    public const int kAudioFileEndOfFileError = unchecked((int)-39);
+    public const int kAudioFilePositionError = unchecked((int)-40);
+    public const int kAudioFileFileNotFoundError = unchecked((int)-43);
+    public const uint kAudioFileLoopDirection_NoLooping = unchecked((uint)0);
+    public const uint kAudioFileLoopDirection_Forward = unchecked((uint)1);
+    public const uint kAudioFileLoopDirection_ForwardAndBackward = unchecked((uint)2);
+    public const uint kAudioFileLoopDirection_Backward = unchecked((uint)3);
+    public const uint kAudioFileMarkerType_Generic = unchecked((uint)0);
+    public const uint kAudioFilePropertyFileFormat = unchecked((uint)1717988724);
+    public const uint kAudioFilePropertyDataFormat = unchecked((uint)1684434292);
+    public const uint kAudioFilePropertyIsOptimized = unchecked((uint)1869640813);
+    public const uint kAudioFilePropertyMagicCookieData = unchecked((uint)1835493731);
+    public const uint kAudioFilePropertyAudioDataByteCount = unchecked((uint)1650683508);
+    public const uint kAudioFilePropertyAudioDataPacketCount = unchecked((uint)1885564532);
+    public const uint kAudioFilePropertyMaximumPacketSize = unchecked((uint)1886616165);
+    public const uint kAudioFilePropertyDataOffset = unchecked((uint)1685022310);
+    public const uint kAudioFilePropertyChannelLayout = unchecked((uint)1668112752);
+    public const uint kAudioFilePropertyDeferSizeUpdates = unchecked((uint)1685289589);
+    public const uint kAudioFilePropertyDataFormatName = unchecked((uint)1718512997);
+    public const uint kAudioFilePropertyMarkerList = unchecked((uint)1835756659);
+    public const uint kAudioFilePropertyRegionList = unchecked((uint)1919380595);
+    public const uint kAudioFilePropertyPacketToFrame = unchecked((uint)1886086770);
+    public const uint kAudioFilePropertyFrameToPacket = unchecked((uint)1718775915);
+    public const uint kAudioFilePropertyRestrictsRandomAccess = unchecked((uint)1920098672);
+    public const uint kAudioFilePropertyPacketToRollDistance = unchecked((uint)1886089836);
+    public const uint kAudioFilePropertyPreviousIndependentPacket = unchecked((uint)1885957732);
+    public const uint kAudioFilePropertyNextIndependentPacket = unchecked((uint)1852403300);
+    public const uint kAudioFilePropertyPacketToDependencyInfo = unchecked((uint)1886086256);
+    public const uint kAudioFilePropertyPacketToByte = unchecked((uint)1886085753);
+    public const uint kAudioFilePropertyByteToPacket = unchecked((uint)1652125803);
+    public const uint kAudioFilePropertyChunkIDs = unchecked((uint)1667787108);
+    public const uint kAudioFilePropertyInfoDictionary = unchecked((uint)1768842863);
+    public const uint kAudioFilePropertyPacketTableInfo = unchecked((uint)1886283375);
+    public const uint kAudioFilePropertyFormatList = unchecked((uint)1718383476);
+    public const uint kAudioFilePropertyPacketSizeUpperBound = unchecked((uint)1886090594);
+    public const uint kAudioFilePropertyPacketRangeByteCountUpperBound = unchecked((uint)1886549346);
+    public const uint kAudioFilePropertyReserveDuration = unchecked((uint)1920168566);
+    public const uint kAudioFilePropertyEstimatedDuration = unchecked((uint)1701082482);
+    public const uint kAudioFilePropertyBitRate = unchecked((uint)1651663220);
+    public const uint kAudioFilePropertyID3Tag = unchecked((uint)1768174452);
+    public const uint kAudioFilePropertyID3TagOffset = unchecked((uint)1768174447);
+    public const uint kAudioFilePropertySourceBitDepth = unchecked((uint)1935832164);
+    public const uint kAudioFilePropertyAlbumArtwork = unchecked((uint)1633776244);
+    public const uint kAudioFilePropertyAudioTrackCount = unchecked((uint)1635017588);
+    public const uint kAudioFilePropertyUseAudioTrack = unchecked((uint)1969321067);
+    public const uint kAudioFileGlobalInfo_ReadableTypes = unchecked((uint)1634103910);
+    public const uint kAudioFileGlobalInfo_WritableTypes = unchecked((uint)1634105190);
+    public const uint kAudioFileGlobalInfo_FileTypeName = unchecked((uint)1718906477);
+    public const uint kAudioFileGlobalInfo_AvailableStreamDescriptionsForFormat = unchecked((uint)1935960420);
+    public const uint kAudioFileGlobalInfo_AvailableFormatIDs = unchecked((uint)1718446436);
+    public const uint kAudioFileGlobalInfo_AllExtensions = unchecked((uint)1634498676);
+    public const uint kAudioFileGlobalInfo_AllHFSTypeCodes = unchecked((uint)1634231923);
+    public const uint kAudioFileGlobalInfo_AllUTIs = unchecked((uint)1635087465);
+    public const uint kAudioFileGlobalInfo_AllMIMETypes = unchecked((uint)1634560365);
+    public const uint kAudioFileGlobalInfo_ExtensionsForType = unchecked((uint)1717926004);
+    public const uint kAudioFileGlobalInfo_HFSTypeCodesForType = unchecked((uint)1718118003);
+    public const uint kAudioFileGlobalInfo_UTIsForType = unchecked((uint)1718973545);
+    public const uint kAudioFileGlobalInfo_MIMETypesForType = unchecked((uint)1718446445);
+    public const uint kAudioFileGlobalInfo_TypesForMIMEType = unchecked((uint)1953327469);
+    public const uint kAudioFileGlobalInfo_TypesForUTI = unchecked((uint)1953854569);
+    public const uint kAudioFileGlobalInfo_TypesForHFSTypeCode = unchecked((uint)1952999027);
+    public const uint kAudioFileGlobalInfo_TypesForExtension = unchecked((uint)1952807028);
+    public const int kAudioFileStreamError_UnsupportedFileType = unchecked((int)1954115647);
+    public const int kAudioFileStreamError_UnsupportedDataFormat = unchecked((int)1718449215);
+    public const int kAudioFileStreamError_UnsupportedProperty = unchecked((int)1886681407);
+    public const int kAudioFileStreamError_BadPropertySize = unchecked((int)561211770);
+    public const int kAudioFileStreamError_NotOptimized = unchecked((int)1869640813);
+    public const int kAudioFileStreamError_InvalidPacketOffset = unchecked((int)1885563711);
+    public const int kAudioFileStreamError_InvalidFile = unchecked((int)1685348671);
+    public const int kAudioFileStreamError_ValueUnknown = unchecked((int)1970170687);
+    public const int kAudioFileStreamError_DataUnavailable = unchecked((int)1836020325);
+    public const int kAudioFileStreamError_IllegalOperation = unchecked((int)1852797029);
+    public const int kAudioFileStreamError_UnspecifiedError = unchecked((int)2003334207);
+    public const int kAudioFileStreamError_DiscontinuityCantRecover = unchecked((int)1685283617);
+    public const uint kAudioFileStreamProperty_ReadyToProducePackets = unchecked((uint)1919247481);
+    public const uint kAudioFileStreamProperty_FileFormat = unchecked((uint)1717988724);
+    public const uint kAudioFileStreamProperty_DataFormat = unchecked((uint)1684434292);
+    public const uint kAudioFileStreamProperty_FormatList = unchecked((uint)1718383476);
+    public const uint kAudioFileStreamProperty_MagicCookieData = unchecked((uint)1835493731);
+    public const uint kAudioFileStreamProperty_AudioDataByteCount = unchecked((uint)1650683508);
+    public const uint kAudioFileStreamProperty_AudioDataPacketCount = unchecked((uint)1885564532);
+    public const uint kAudioFileStreamProperty_MaximumPacketSize = unchecked((uint)1886616165);
+    public const uint kAudioFileStreamProperty_DataOffset = unchecked((uint)1685022310);
+    public const uint kAudioFileStreamProperty_ChannelLayout = unchecked((uint)1668112752);
+    public const uint kAudioFileStreamProperty_PacketToFrame = unchecked((uint)1886086770);
+    public const uint kAudioFileStreamProperty_FrameToPacket = unchecked((uint)1718775915);
+    public const uint kAudioFileStreamProperty_RestrictsRandomAccess = unchecked((uint)1920098672);
+    public const uint kAudioFileStreamProperty_PacketToRollDistance = unchecked((uint)1886089836);
+    public const uint kAudioFileStreamProperty_PreviousIndependentPacket = unchecked((uint)1885957732);
+    public const uint kAudioFileStreamProperty_NextIndependentPacket = unchecked((uint)1852403300);
+    public const uint kAudioFileStreamProperty_PacketToDependencyInfo = unchecked((uint)1886086256);
+    public const uint kAudioFileStreamProperty_PacketToByte = unchecked((uint)1886085753);
+    public const uint kAudioFileStreamProperty_ByteToPacket = unchecked((uint)1652125803);
+    public const uint kAudioFileStreamProperty_PacketTableInfo = unchecked((uint)1886283375);
+    public const uint kAudioFileStreamProperty_PacketSizeUpperBound = unchecked((uint)1886090594);
+    public const uint kAudioFileStreamProperty_AverageBytesPerPacket = unchecked((uint)1633841264);
+    public const uint kAudioFileStreamProperty_BitRate = unchecked((uint)1651663220);
+    public const uint kAudioFileStreamProperty_InfoDictionary = unchecked((uint)1768842863);
+    public const uint kAudioFormatProperty_FormatInfo = unchecked((uint)1718449257);
+    public const uint kAudioFormatProperty_FormatName = unchecked((uint)1718509933);
+    public const uint kAudioFormatProperty_EncodeFormatIDs = unchecked((uint)1633906534);
+    public const uint kAudioFormatProperty_DecodeFormatIDs = unchecked((uint)1633904998);
+    public const uint kAudioFormatProperty_FormatList = unchecked((uint)1718383476);
+    public const uint kAudioFormatProperty_ASBDFromESDS = unchecked((uint)1702064996);
+    public const uint kAudioFormatProperty_ChannelLayoutFromESDS = unchecked((uint)1702060908);
+    public const uint kAudioFormatProperty_OutputFormatList = unchecked((uint)1868983411);
+    public const uint kAudioFormatProperty_FirstPlayableFormatFromList = unchecked((uint)1718642284);
+    public const uint kAudioFormatProperty_FormatIsVBR = unchecked((uint)1719034482);
+    public const uint kAudioFormatProperty_FormatIsExternallyFramed = unchecked((uint)1717925990);
+    public const uint kAudioFormatProperty_FormatEmploysDependentPackets = unchecked((uint)1717855600);
+    public const uint kAudioFormatProperty_FormatIsEncrypted = unchecked((uint)1668446576);
+    public const uint kAudioFormatProperty_Encoders = unchecked((uint)1635149166);
+    public const uint kAudioFormatProperty_Decoders = unchecked((uint)1635148901);
+    public const uint kAudioFormatProperty_AvailableEncodeBitRates = unchecked((uint)1634034290);
+    public const uint kAudioFormatProperty_AvailableEncodeSampleRates = unchecked((uint)1634038642);
+    public const uint kAudioFormatProperty_AvailableEncodeChannelLayoutTags = unchecked((uint)1634034540);
+    public const uint kAudioFormatProperty_AvailableEncodeNumberChannels = unchecked((uint)1635151459);
+    public const uint kAudioFormatProperty_AvailableDecodeNumberChannels = unchecked((uint)1633971811);
+    public const uint kAudioFormatProperty_ASBDFromMPEGPacket = unchecked((uint)1633971568);
+    public const uint kAudioFormatProperty_BitmapForLayoutTag = unchecked((uint)1651340391);
+    public const uint kAudioFormatProperty_MatrixMixMap = unchecked((uint)1835884912);
+    public const uint kAudioFormatProperty_ChannelMap = unchecked((uint)1667788144);
+    public const uint kAudioFormatProperty_NumberOfChannelsForLayout = unchecked((uint)1852008557);
+    public const uint kAudioFormatProperty_AreChannelLayoutsEquivalent = unchecked((uint)1667786097);
+    public const uint kAudioFormatProperty_ChannelLayoutHash = unchecked((uint)1667786849);
+    public const uint kAudioFormatProperty_ValidateChannelLayout = unchecked((uint)1986093932);
+    public const uint kAudioFormatProperty_ChannelLayoutForTag = unchecked((uint)1668116588);
+    public const uint kAudioFormatProperty_TagForChannelLayout = unchecked((uint)1668116596);
+    public const uint kAudioFormatProperty_ChannelLayoutName = unchecked((uint)1819242093);
+    public const uint kAudioFormatProperty_ChannelLayoutSimpleName = unchecked((uint)1819504237);
+    public const uint kAudioFormatProperty_ChannelLayoutForBitmap = unchecked((uint)1668116578);
+    public const uint kAudioFormatProperty_ChannelName = unchecked((uint)1668178285);
+    public const uint kAudioFormatProperty_ChannelShortName = unchecked((uint)1668509293);
+    public const uint kAudioFormatProperty_TagsForNumberOfChannels = unchecked((uint)1952540515);
+    public const uint kAudioFormatProperty_PanningMatrix = unchecked((uint)1885433453);
+    public const uint kAudioFormatProperty_BalanceFade = unchecked((uint)1650551910);
+    public const uint kAudioFormatProperty_ID3TagSize = unchecked((uint)1768174451);
+    public const uint kAudioFormatProperty_ID3TagToDictionary = unchecked((uint)1768174436);
+    public const int kAudioFormatUnspecifiedError = unchecked((int)2003329396);
+    public const int kAudioFormatUnsupportedPropertyError = unchecked((int)1886547824);
+    public const int kAudioFormatBadPropertySizeError = unchecked((int)561211770);
+    public const int kAudioFormatBadSpecifierSizeError = unchecked((int)561213539);
+    public const int kAudioFormatUnsupportedDataFormatError = unchecked((int)1718449215);
+    public const int kAudioFormatUnknownFormatError = unchecked((int)560360820);
+    public const int kAudioQueueErr_InvalidBuffer = unchecked((int)-66687);
+    public const int kAudioQueueErr_BufferEmpty = unchecked((int)-66686);
+    public const int kAudioQueueErr_DisposalPending = unchecked((int)-66685);
+    public const int kAudioQueueErr_InvalidProperty = unchecked((int)-66684);
+    public const int kAudioQueueErr_InvalidPropertySize = unchecked((int)-66683);
+    public const int kAudioQueueErr_InvalidParameter = unchecked((int)-66682);
+    public const int kAudioQueueErr_CannotStart = unchecked((int)-66681);
+    public const int kAudioQueueErr_InvalidDevice = unchecked((int)-66680);
+    public const int kAudioQueueErr_BufferInQueue = unchecked((int)-66679);
+    public const int kAudioQueueErr_InvalidRunState = unchecked((int)-66678);
+    public const int kAudioQueueErr_InvalidQueueType = unchecked((int)-66677);
+    public const int kAudioQueueErr_Permissions = unchecked((int)-66676);
+    public const int kAudioQueueErr_InvalidPropertyValue = unchecked((int)-66675);
+    public const int kAudioQueueErr_PrimeTimedOut = unchecked((int)-66674);
+    public const int kAudioQueueErr_CodecNotFound = unchecked((int)-66673);
+    public const int kAudioQueueErr_InvalidCodecAccess = unchecked((int)-66672);
+    public const int kAudioQueueErr_QueueInvalidated = unchecked((int)-66671);
+    public const int kAudioQueueErr_TooManyTaps = unchecked((int)-66670);
+    public const int kAudioQueueErr_InvalidTapContext = unchecked((int)-66669);
+    public const int kAudioQueueErr_RecordUnderrun = unchecked((int)-66668);
+    public const int kAudioQueueErr_InvalidTapType = unchecked((int)-66667);
+    public const int kAudioQueueErr_BufferEnqueuedTwice = unchecked((int)-66666);
+    public const int kAudioQueueErr_CannotStartYet = unchecked((int)-66665);
+    public const int kAudioQueueErr_EnqueueDuringReset = unchecked((int)-66632);
+    public const int kAudioQueueErr_InvalidOfflineMode = unchecked((int)-66626);
+    public const uint kAudioQueueProperty_IsRunning = unchecked((uint)1634824814);
+    public const uint kAudioQueueDeviceProperty_SampleRate = unchecked((uint)1634825074);
+    public const uint kAudioQueueDeviceProperty_NumberChannels = unchecked((uint)1634821219);
+    public const uint kAudioQueueProperty_CurrentDevice = unchecked((uint)1634820964);
+    public const uint kAudioQueueProperty_MagicCookie = unchecked((uint)1634823523);
+    public const uint kAudioQueueProperty_MaximumOutputPacketSize = unchecked((uint)2020569203);
+    public const uint kAudioQueueProperty_StreamDescription = unchecked((uint)1634821748);
+    public const uint kAudioQueueProperty_ChannelLayout = unchecked((uint)1634820972);
+    public const uint kAudioQueueProperty_EnableLevelMetering = unchecked((uint)1634823525);
+    public const uint kAudioQueueProperty_CurrentLevelMeter = unchecked((uint)1634823542);
+    public const uint kAudioQueueProperty_CurrentLevelMeterDB = unchecked((uint)1634823524);
+    public const uint kAudioQueueProperty_DecodeBufferSizeFrames = unchecked((uint)1684234854);
+    public const uint kAudioQueueProperty_ConverterError = unchecked((uint)1902343781);
+    public const uint kAudioQueueProperty_EnableTimePitch = unchecked((uint)1902081136);
+    public const uint kAudioQueueProperty_TimePitchAlgorithm = unchecked((uint)1903456353);
+    public const uint kAudioQueueProperty_TimePitchBypass = unchecked((uint)1903456354);
+    public const uint kAudioQueueTimePitchAlgorithm_Spectral = unchecked((uint)1936745827);
+    public const uint kAudioQueueTimePitchAlgorithm_TimeDomain = unchecked((uint)1953064047);
+    public const uint kAudioQueueTimePitchAlgorithm_Varispeed = unchecked((uint)1987276900);
+    public const uint kAudioQueueProperty_ChannelAssignments = unchecked((uint)1634820961);
+    public const uint kAudioQueueParam_Volume = unchecked((uint)1);
+    public const uint kAudioQueueParam_PlayRate = unchecked((uint)2);
+    public const uint kAudioQueueParam_Pitch = unchecked((uint)3);
+    public const uint kAudioQueueParam_VolumeRampTime = unchecked((uint)4);
+    public const uint kAudioQueueParam_Pan = unchecked((uint)13);
+    public const uint kAudioHardwareServiceProperty_ServiceRestarted = unchecked((uint)1936880500);
+    public const uint kAudioHardwareServiceDeviceProperty_VirtualMainVolume = unchecked((uint)1986885219);
+    public const uint kAudioHardwareServiceDeviceProperty_VirtualMasterVolume = unchecked((uint)1986885219);
+    public const uint kAudioHardwareServiceDeviceProperty_VirtualMainBalance = unchecked((uint)1986880099);
+    public const uint kAudioHardwareServiceDeviceProperty_VirtualMasterBalance = unchecked((uint)1986880099);
+    public const int kAudioServicesNoError = unchecked((int)0);
+    public const int kAudioServicesUnsupportedPropertyError = unchecked((int)1886681407);
+    public const int kAudioServicesBadPropertySizeError = unchecked((int)561211770);
+    public const int kAudioServicesBadSpecifierSizeError = unchecked((int)561213539);
+    public const int kAudioServicesSystemSoundUnspecifiedError = unchecked((int)-1500);
+    public const int kAudioServicesSystemSoundClientTimedOutError = unchecked((int)-1501);
+    public const int kAudioServicesSystemSoundExceededMaximumDurationError = unchecked((int)-1502);
+    public const uint kSystemSoundID_UserPreferredAlert = unchecked((uint)4096);
+    public const uint kSystemSoundID_FlashScreen = unchecked((uint)4094);
+    public const uint kUserPreferredAlert = unchecked((uint)4096);
+    public const uint kSystemSoundID_Vibrate = unchecked((uint)4095);
+    public const uint kAudioServicesPropertyIsUISound = unchecked((uint)1769174377);
+    public const uint kAudioServicesPropertyCompletePlaybackIfAppDies = unchecked((uint)1768318057);
+    public const uint kAUParameterListener_AnyParameter = unchecked((uint)-1);
+    public const uint kCAF_FileType = unchecked((uint)1667327590);
+    public const uint kCAF_FileVersion_Initial = unchecked((uint)1);
+    public const uint kCAF_StreamDescriptionChunkID = unchecked((uint)1684370275);
+    public const uint kCAF_AudioDataChunkID = unchecked((uint)1684108385);
+    public const uint kCAF_ChannelLayoutChunkID = unchecked((uint)1667785070);
+    public const uint kCAF_FillerChunkID = unchecked((uint)1718773093);
+    public const uint kCAF_MarkerChunkID = unchecked((uint)1835102827);
+    public const uint kCAF_RegionChunkID = unchecked((uint)1919248238);
+    public const uint kCAF_InstrumentChunkID = unchecked((uint)1768846196);
+    public const uint kCAF_MagicCookieID = unchecked((uint)1802857321);
+    public const uint kCAF_InfoStringsChunkID = unchecked((uint)1768842863);
+    public const uint kCAF_EditCommentsChunkID = unchecked((uint)1701077876);
+    public const uint kCAF_PacketTableChunkID = unchecked((uint)1885432692);
+    public const uint kCAF_StringsChunkID = unchecked((uint)1937011303);
+    public const uint kCAF_UUIDChunkID = unchecked((uint)1970628964);
+    public const uint kCAF_PeakChunkID = unchecked((uint)1885692267);
+    public const uint kCAF_OverviewChunkID = unchecked((uint)1870034551);
+    public const uint kCAF_MIDIChunkID = unchecked((uint)1835623529);
+    public const uint kCAF_UMIDChunkID = unchecked((uint)1970104676);
+    public const uint kCAF_FormatListID = unchecked((uint)1818522467);
+    public const uint kCAF_iXMLChunkID = unchecked((uint)1767394636);
+    public const uint kCAFMarkerType_Generic = unchecked((uint)0);
+    public const uint kCAFMarkerType_ProgramStart = unchecked((uint)1885496679);
+    public const uint kCAFMarkerType_ProgramEnd = unchecked((uint)1885695588);
+    public const uint kCAFMarkerType_TrackStart = unchecked((uint)1952605543);
+    public const uint kCAFMarkerType_TrackEnd = unchecked((uint)1952804452);
+    public const uint kCAFMarkerType_Index = unchecked((uint)1768842360);
+    public const uint kCAFMarkerType_RegionStart = unchecked((uint)1919051111);
+    public const uint kCAFMarkerType_RegionEnd = unchecked((uint)1919250020);
+    public const uint kCAFMarkerType_RegionSyncPoint = unchecked((uint)1920170339);
+    public const uint kCAFMarkerType_SelectionStart = unchecked((uint)1935828327);
+    public const uint kCAFMarkerType_SelectionEnd = unchecked((uint)1936027236);
+    public const uint kCAFMarkerType_EditSourceBegin = unchecked((uint)1667392871);
+    public const uint kCAFMarkerType_EditSourceEnd = unchecked((uint)1667591780);
+    public const uint kCAFMarkerType_EditDestinationBegin = unchecked((uint)1684170087);
+    public const uint kCAFMarkerType_EditDestinationEnd = unchecked((uint)1684368996);
+    public const uint kCAFMarkerType_SustainLoopStart = unchecked((uint)1936482919);
+    public const uint kCAFMarkerType_SustainLoopEnd = unchecked((uint)1936483694);
+    public const uint kCAFMarkerType_ReleaseLoopStart = unchecked((uint)1919705703);
+    public const uint kCAFMarkerType_ReleaseLoopEnd = unchecked((uint)1919706478);
+    public const uint kCAFMarkerType_SavedPlayPosition = unchecked((uint)1936747641);
+    public const uint kCAFMarkerType_Tempo = unchecked((uint)1953329263);
+    public const uint kCAFMarkerType_TimeSignature = unchecked((uint)1953720679);
+    public const uint kCAFMarkerType_KeySignature = unchecked((uint)1802725735);
+    public const uint kCAF_SMPTE_TimeTypeNone = unchecked((uint)0);
+    public const uint kCAF_SMPTE_TimeType24 = unchecked((uint)1);
+    public const uint kCAF_SMPTE_TimeType25 = unchecked((uint)2);
+    public const uint kCAF_SMPTE_TimeType30Drop = unchecked((uint)3);
+    public const uint kCAF_SMPTE_TimeType30 = unchecked((uint)4);
+    public const uint kCAF_SMPTE_TimeType2997 = unchecked((uint)5);
+    public const uint kCAF_SMPTE_TimeType2997Drop = unchecked((uint)6);
+    public const uint kCAF_SMPTE_TimeType60 = unchecked((uint)7);
+    public const uint kCAF_SMPTE_TimeType5994 = unchecked((uint)8);
+    public const uint kCAF_SMPTE_TimeType60Drop = unchecked((uint)9);
+    public const uint kCAF_SMPTE_TimeType5994Drop = unchecked((uint)10);
+    public const uint kCAF_SMPTE_TimeType50 = unchecked((uint)11);
+    public const uint kCAF_SMPTE_TimeType2398 = unchecked((uint)12);
+    public const int kExtAudioFilePacketTableInfoOverride_UseFileValue = unchecked((int)-1);
+    public const int kExtAudioFilePacketTableInfoOverride_UseFileValueIfValid = unchecked((int)-2);
+    public const uint kExtAudioFileProperty_FileDataFormat = unchecked((uint)1717988724);
+    public const uint kExtAudioFileProperty_FileChannelLayout = unchecked((uint)1717791855);
+    public const uint kExtAudioFileProperty_ClientDataFormat = unchecked((uint)1667657076);
+    public const uint kExtAudioFileProperty_ClientChannelLayout = unchecked((uint)1667460207);
+    public const uint kExtAudioFileProperty_CodecManufacturer = unchecked((uint)1668112750);
+    public const uint kExtAudioFileProperty_AudioConverter = unchecked((uint)1633906294);
+    public const uint kExtAudioFileProperty_AudioFile = unchecked((uint)1634101612);
+    public const uint kExtAudioFileProperty_FileMaxPacketSize = unchecked((uint)1718448243);
+    public const uint kExtAudioFileProperty_ClientMaxPacketSize = unchecked((uint)1668116595);
+    public const uint kExtAudioFileProperty_FileLengthFrames = unchecked((uint)593916525);
+    public const uint kExtAudioFileProperty_ConverterConfig = unchecked((uint)1633903462);
+    public const uint kExtAudioFileProperty_IOBufferSizeBytes = unchecked((uint)1768907379);
+    public const uint kExtAudioFileProperty_IOBuffer = unchecked((uint)1768907366);
+    public const uint kExtAudioFileProperty_PacketTable = unchecked((uint)2020635753);
+    public const int kExtAudioFileError_InvalidProperty = unchecked((int)-66561);
+    public const int kExtAudioFileError_InvalidPropertySize = unchecked((int)-66562);
+    public const int kExtAudioFileError_NonPCMClientFormat = unchecked((int)-66563);
+    public const int kExtAudioFileError_InvalidChannelMap = unchecked((int)-66564);
+    public const int kExtAudioFileError_InvalidOperationOrder = unchecked((int)-66565);
+    public const int kExtAudioFileError_InvalidDataFormat = unchecked((int)-66566);
+    public const int kExtAudioFileError_MaxPacketSizeUnknown = unchecked((int)-66567);
+    public const int kExtAudioFileError_InvalidSeek = unchecked((int)-66568);
+    public const int kExtAudioFileError_AsyncWriteTooLarge = unchecked((int)-66569);
+    public const int kExtAudioFileError_AsyncWriteBufferOverflow = unchecked((int)-66570);
+    public const uint kAudioFileComponent_CanRead = unchecked((uint)1668182628);
+    public const uint kAudioFileComponent_CanWrite = unchecked((uint)1668183922);
+    public const uint kAudioFileComponent_FileTypeName = unchecked((uint)1718906477);
+    public const uint kAudioFileComponent_UTIsForType = unchecked((uint)1718973545);
+    public const uint kAudioFileComponent_MIMETypesForType = unchecked((uint)1718446445);
+    public const uint kAudioFileComponent_ExtensionsForType = unchecked((uint)1717926004);
+    public const uint kAudioFileComponent_AvailableFormatIDs = unchecked((uint)1718446436);
+    public const uint kAudioFileComponent_AvailableStreamDescriptionsForFormat = unchecked((uint)1935960420);
+    public const uint kAudioFileComponent_FastDispatchTable = unchecked((uint)1717855860);
+    public const uint kAudioFileComponent_HFSTypeCodesForType = unchecked((uint)1718118003);
+    public const uint kAudioFileCreateSelect = unchecked((uint)1);
+    public const uint kAudioFileOpenSelect = unchecked((uint)2);
+    public const uint kAudioFileInitializeSelect = unchecked((uint)3);
+    public const uint kAudioFileOpenWithCallbacksSelect = unchecked((uint)4);
+    public const uint kAudioFileInitializeWithCallbacksSelect = unchecked((uint)5);
+    public const uint kAudioFileCloseSelect = unchecked((uint)6);
+    public const uint kAudioFileOptimizeSelect = unchecked((uint)7);
+    public const uint kAudioFileReadBytesSelect = unchecked((uint)8);
+    public const uint kAudioFileWriteBytesSelect = unchecked((uint)9);
+    public const uint kAudioFileReadPacketsSelect = unchecked((uint)10);
+    public const uint kAudioFileWritePacketsSelect = unchecked((uint)11);
+    public const uint kAudioFileGetPropertyInfoSelect = unchecked((uint)12);
+    public const uint kAudioFileGetPropertySelect = unchecked((uint)13);
+    public const uint kAudioFileSetPropertySelect = unchecked((uint)14);
+    public const uint kAudioFileExtensionIsThisFormatSelect = unchecked((uint)15);
+    public const uint kAudioFileFileIsThisFormatSelect = unchecked((uint)16);
+    public const uint kAudioFileDataIsThisFormatSelect = unchecked((uint)17);
+    public const uint kAudioFileGetGlobalInfoSizeSelect = unchecked((uint)18);
+    public const uint kAudioFileGetGlobalInfoSelect = unchecked((uint)19);
+    public const uint kAudioFileCountUserDataSelect = unchecked((uint)20);
+    public const uint kAudioFileGetUserDataSizeSelect = unchecked((uint)21);
+    public const uint kAudioFileGetUserDataSelect = unchecked((uint)22);
+    public const uint kAudioFileSetUserDataSelect = unchecked((uint)23);
+    public const uint kAudioFileRemoveUserDataSelect = unchecked((uint)24);
+    public const uint kAudioFileCreateURLSelect = unchecked((uint)25);
+    public const uint kAudioFileOpenURLSelect = unchecked((uint)26);
+    public const uint kAudioFileFileDataIsThisFormatSelect = unchecked((uint)27);
+    public const uint kAudioFileReadPacketDataSelect = unchecked((uint)28);
+    public const uint kAudioFileGetUserDataSize64Select = unchecked((uint)29);
+    public const uint kAudioFileGetUserDataAtOffsetSelect = unchecked((uint)30);
+    public const int kCAClock_UnknownPropertyError = unchecked((int)-66816);
+    public const int kCAClock_InvalidPropertySizeError = unchecked((int)-66815);
+    public const int kCAClock_InvalidTimeFormatError = unchecked((int)-66814);
+    public const int kCAClock_InvalidSyncModeError = unchecked((int)-66813);
+    public const int kCAClock_InvalidSyncSourceError = unchecked((int)-66812);
+    public const int kCAClock_InvalidTimebaseError = unchecked((int)-66811);
+    public const int kCAClock_InvalidTimebaseSourceError = unchecked((int)-66810);
+    public const int kCAClock_InvalidSMPTEFormatError = unchecked((int)-66809);
+    public const int kCAClock_InvalidSMPTEOffsetError = unchecked((int)-66808);
+    public const int kCAClock_InvalidUnitError = unchecked((int)-66807);
+    public const int kCAClock_InvalidPlayRateError = unchecked((int)-66806);
+    public const int kCAClock_CannotSetTimeError = unchecked((int)-66805);
+    public const uint kAudioSessionNoError = unchecked((uint)0);
+    public const uint kAudioSessionNotInitialized = unchecked((uint)560557673);
+    public const uint kAudioSessionAlreadyInitialized = unchecked((uint)1768843636);
+    public const uint kAudioSessionInitializationError = unchecked((uint)1768843583);
+    public const uint kAudioSessionUnsupportedPropertyError = unchecked((uint)1886681407);
+    public const uint kAudioSessionBadPropertySizeError = unchecked((uint)561211770);
+    public const uint kAudioSessionNotActiveError = unchecked((uint)560030580);
+    public const uint kAudioServicesNoHardwareError = unchecked((uint)1852794999);
+    public const uint kAudioSessionNoCategorySet = unchecked((uint)1063477620);
+    public const uint kAudioSessionIncompatibleCategory = unchecked((uint)560161140);
+    public const uint kAudioSessionUnspecifiedError = unchecked((uint)2003329396);
+    public const uint kAudioSessionBeginInterruption = unchecked((uint)1);
+    public const uint kAudioSessionEndInterruption = unchecked((uint)0);
+    public const uint kAudioSessionCategory_AmbientSound = unchecked((uint)1634558569);
+    public const uint kAudioSessionCategory_SoloAmbientSound = unchecked((uint)1936682095);
+    public const uint kAudioSessionCategory_MediaPlayback = unchecked((uint)1835361385);
+    public const uint kAudioSessionCategory_RecordAudio = unchecked((uint)1919247201);
+    public const uint kAudioSessionCategory_PlayAndRecord = unchecked((uint)1886151026);
+    public const uint kAudioSessionCategory_AudioProcessing = unchecked((uint)1886547811);
+    public const uint kAudioSessionOverrideAudioRoute_None = unchecked((uint)0);
+    public const uint kAudioSessionOverrideAudioRoute_Speaker = unchecked((uint)1936747378);
+    public const uint kAudioSessionRouteChangeReason_Unknown = unchecked((uint)0);
+    public const uint kAudioSessionRouteChangeReason_NewDeviceAvailable = unchecked((uint)1);
+    public const uint kAudioSessionRouteChangeReason_OldDeviceUnavailable = unchecked((uint)2);
+    public const uint kAudioSessionRouteChangeReason_CategoryChange = unchecked((uint)3);
+    public const uint kAudioSessionRouteChangeReason_Override = unchecked((uint)4);
+    public const uint kAudioSessionRouteChangeReason_WakeFromSleep = unchecked((uint)6);
+    public const uint kAudioSessionRouteChangeReason_NoSuitableRouteForCategory = unchecked((uint)7);
+    public const uint kAudioSessionRouteChangeReason_RouteConfigurationChange = unchecked((uint)8);
+    public const uint kAudioSessionInterruptionType_ShouldResume = unchecked((uint)1769108333);
+    public const uint kAudioSessionInterruptionType_ShouldNotResume = unchecked((uint)561148781);
+    public const uint kAudioSessionMode_Default = unchecked((uint)1684434036);
+    public const uint kAudioSessionMode_VoiceChat = unchecked((uint)1986225012);
+    public const uint kAudioSessionMode_VideoRecording = unchecked((uint)1987208036);
+    public const uint kAudioSessionMode_Measurement = unchecked((uint)1836281204);
+    public const uint kAudioSessionMode_GameChat = unchecked((uint)1735222132);
+    public const uint kAudioSessionProperty_PreferredHardwareSampleRate = unchecked((uint)1752658802);
+    public const uint kAudioSessionProperty_PreferredHardwareIOBufferDuration = unchecked((uint)1768907364);
+    public const uint kAudioSessionProperty_AudioCategory = unchecked((uint)1633902964);
+    public const uint kAudioSessionProperty_AudioRouteChange = unchecked((uint)1919902568);
+    public const uint kAudioSessionProperty_CurrentHardwareSampleRate = unchecked((uint)1667789682);
+    public const uint kAudioSessionProperty_CurrentHardwareInputNumberChannels = unchecked((uint)1667787107);
+    public const uint kAudioSessionProperty_CurrentHardwareOutputNumberChannels = unchecked((uint)1667788643);
+    public const uint kAudioSessionProperty_CurrentHardwareOutputVolume = unchecked((uint)1667788662);
+    public const uint kAudioSessionProperty_CurrentHardwareInputLatency = unchecked((uint)1667853428);
+    public const uint kAudioSessionProperty_CurrentHardwareOutputLatency = unchecked((uint)1668246644);
+    public const uint kAudioSessionProperty_CurrentHardwareIOBufferDuration = unchecked((uint)1667785316);
+    public const uint kAudioSessionProperty_OtherAudioIsPlaying = unchecked((uint)1869899890);
+    public const uint kAudioSessionProperty_OverrideAudioRoute = unchecked((uint)1870033508);
+    public const uint kAudioSessionProperty_AudioInputAvailable = unchecked((uint)1634296182);
+    public const uint kAudioSessionProperty_ServerDied = unchecked((uint)1684628836);
+    public const uint kAudioSessionProperty_OtherMixableAudioShouldDuck = unchecked((uint)1685414763);
+    public const uint kAudioSessionProperty_OverrideCategoryMixWithOthers = unchecked((uint)1668114808);
+    public const uint kAudioSessionProperty_OverrideCategoryDefaultToSpeaker = unchecked((uint)1668509803);
+    public const uint kAudioSessionProperty_OverrideCategoryEnableBluetoothInput = unchecked((uint)1667394677);
+    public const uint kAudioSessionProperty_InterruptionType = unchecked((uint)1954115685);
+    public const uint kAudioSessionProperty_Mode = unchecked((uint)1836016741);
+    public const uint kAudioSessionProperty_InputSources = unchecked((uint)1936876403);
+    public const uint kAudioSessionProperty_OutputDestinations = unchecked((uint)1685288051);
+    public const uint kAudioSessionProperty_InputSource = unchecked((uint)1769173603);
+    public const uint kAudioSessionProperty_OutputDestination = unchecked((uint)1868854132);
+    public const uint kAudioSessionProperty_InputGainAvailable = unchecked((uint)1768382838);
+    public const uint kAudioSessionProperty_InputGainScalar = unchecked((uint)1768387427);
+    public const uint kAudioSessionProperty_AudioRouteDescription = unchecked((uint)1668440434);
+    public const uint kAudioSessionSetActiveFlag_NotifyOthersOnDeactivation = unchecked((uint)1);
+    public const uint kAudioSessionCategory_UserInterfaceSoundEffects = unchecked((uint)1969841784);
+    public const uint kAudioSessionCategory_LiveAudio = unchecked((uint)1818850917);
+    public const uint kAudioSessionProperty_AudioRoute = unchecked((uint)1919907188);
     private static class Cache_AudioComponentFindNext { internal static nint Value; }
     public static void* AudioComponentFindNext(void* arg_inComponent, AudioToolbox.AudioComponentDescription* arg_inDesc) =>
         ((delegate* unmanaged<void*, AudioToolbox.AudioComponentDescription*, void*>) ObjCRuntime.Export(ref Cache_AudioComponentFindNext.Value, Native.Library, "AudioComponentFindNext"))(arg_inComponent, arg_inDesc);
@@ -1737,20 +3356,20 @@ public static unsafe partial class AudioToolbox
     public static AppKit.NSImage AudioComponentGetIcon(void* arg_comp) =>
         ((delegate* unmanaged<void*, AppKit.NSImage>) ObjCRuntime.Export(ref Cache_AudioComponentGetIcon.Value, Native.Library, "AudioComponentGetIcon"))(arg_comp);
     private static class Cache_AudioComponentInstanceNew { internal static nint Value; }
-    public static int AudioComponentInstanceNew(void* arg_inComponent, void** arg_outInstance) =>
-        ((delegate* unmanaged<void*, void**, int>) ObjCRuntime.Export(ref Cache_AudioComponentInstanceNew.Value, Native.Library, "AudioComponentInstanceNew"))(arg_inComponent, arg_outInstance);
+    public static int AudioComponentInstanceNew(void* arg_inComponent, CoreServices.ComponentInstanceRecord** arg_outInstance) =>
+        ((delegate* unmanaged<void*, CoreServices.ComponentInstanceRecord**, int>) ObjCRuntime.Export(ref Cache_AudioComponentInstanceNew.Value, Native.Library, "AudioComponentInstanceNew"))(arg_inComponent, arg_outInstance);
     private static class Cache_AudioComponentInstantiate { internal static nint Value; }
     public static void AudioComponentInstantiate(void* arg_inComponent, AudioToolbox.AudioComponentInstantiationOptions arg_inOptions, nint arg_inCompletionHandler) =>
         ((delegate* unmanaged<void*, AudioToolbox.AudioComponentInstantiationOptions, nint, void>) ObjCRuntime.Export(ref Cache_AudioComponentInstantiate.Value, Native.Library, "AudioComponentInstantiate"))(arg_inComponent, arg_inOptions, arg_inCompletionHandler);
     private static class Cache_AudioComponentInstanceDispose { internal static nint Value; }
-    public static int AudioComponentInstanceDispose(void* arg_inInstance) =>
-        ((delegate* unmanaged<void*, int>) ObjCRuntime.Export(ref Cache_AudioComponentInstanceDispose.Value, Native.Library, "AudioComponentInstanceDispose"))(arg_inInstance);
+    public static int AudioComponentInstanceDispose(CoreServices.ComponentInstanceRecord* arg_inInstance) =>
+        ((delegate* unmanaged<CoreServices.ComponentInstanceRecord*, int>) ObjCRuntime.Export(ref Cache_AudioComponentInstanceDispose.Value, Native.Library, "AudioComponentInstanceDispose"))(arg_inInstance);
     private static class Cache_AudioComponentInstanceGetComponent { internal static nint Value; }
-    public static void* AudioComponentInstanceGetComponent(void* arg_inInstance) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_AudioComponentInstanceGetComponent.Value, Native.Library, "AudioComponentInstanceGetComponent"))(arg_inInstance);
+    public static void* AudioComponentInstanceGetComponent(CoreServices.ComponentInstanceRecord* arg_inInstance) =>
+        ((delegate* unmanaged<CoreServices.ComponentInstanceRecord*, void*>) ObjCRuntime.Export(ref Cache_AudioComponentInstanceGetComponent.Value, Native.Library, "AudioComponentInstanceGetComponent"))(arg_inInstance);
     private static class Cache_AudioComponentInstanceCanDo { internal static nint Value; }
-    public static byte AudioComponentInstanceCanDo(void* arg_inInstance, short arg_inSelectorID) =>
-        ((delegate* unmanaged<void*, short, byte>) ObjCRuntime.Export(ref Cache_AudioComponentInstanceCanDo.Value, Native.Library, "AudioComponentInstanceCanDo"))(arg_inInstance, arg_inSelectorID);
+    public static byte AudioComponentInstanceCanDo(CoreServices.ComponentInstanceRecord* arg_inInstance, short arg_inSelectorID) =>
+        ((delegate* unmanaged<CoreServices.ComponentInstanceRecord*, short, byte>) ObjCRuntime.Export(ref Cache_AudioComponentInstanceCanDo.Value, Native.Library, "AudioComponentInstanceCanDo"))(arg_inInstance, arg_inSelectorID);
     private static class Cache_AudioComponentRegister { internal static nint Value; }
     public static void* AudioComponentRegister(AudioToolbox.AudioComponentDescription* arg_inDesc, void* arg_inName, uint arg_inVersion, void* arg_inFactory) =>
         ((delegate* unmanaged<AudioToolbox.AudioComponentDescription*, void*, uint, void*, void*>) ObjCRuntime.Export(ref Cache_AudioComponentRegister.Value, Native.Library, "AudioComponentRegister"))(arg_inDesc, arg_inName, arg_inVersion, arg_inFactory);
@@ -1764,53 +3383,53 @@ public static unsafe partial class AudioToolbox
     public static int AudioComponentValidateWithResults(void* arg_inComponent, void* arg_inValidationParameters, nint arg_inCompletionHandler) =>
         ((delegate* unmanaged<void*, void*, nint, int>) ObjCRuntime.Export(ref Cache_AudioComponentValidateWithResults.Value, Native.Library, "AudioComponentValidateWithResults"))(arg_inComponent, arg_inValidationParameters, arg_inCompletionHandler);
     private static class Cache_AudioUnitInitialize { internal static nint Value; }
-    public static int AudioUnitInitialize(void* arg_inUnit) =>
-        ((delegate* unmanaged<void*, int>) ObjCRuntime.Export(ref Cache_AudioUnitInitialize.Value, Native.Library, "AudioUnitInitialize"))(arg_inUnit);
+    public static int AudioUnitInitialize(CoreServices.ComponentInstanceRecord* arg_inUnit) =>
+        ((delegate* unmanaged<CoreServices.ComponentInstanceRecord*, int>) ObjCRuntime.Export(ref Cache_AudioUnitInitialize.Value, Native.Library, "AudioUnitInitialize"))(arg_inUnit);
     private static class Cache_AudioUnitUninitialize { internal static nint Value; }
-    public static int AudioUnitUninitialize(void* arg_inUnit) =>
-        ((delegate* unmanaged<void*, int>) ObjCRuntime.Export(ref Cache_AudioUnitUninitialize.Value, Native.Library, "AudioUnitUninitialize"))(arg_inUnit);
+    public static int AudioUnitUninitialize(CoreServices.ComponentInstanceRecord* arg_inUnit) =>
+        ((delegate* unmanaged<CoreServices.ComponentInstanceRecord*, int>) ObjCRuntime.Export(ref Cache_AudioUnitUninitialize.Value, Native.Library, "AudioUnitUninitialize"))(arg_inUnit);
     private static class Cache_AudioUnitGetPropertyInfo { internal static nint Value; }
-    public static int AudioUnitGetPropertyInfo(void* arg_inUnit, uint arg_inID, uint arg_inScope, uint arg_inElement, uint* arg_outDataSize, byte* arg_outWritable) =>
-        ((delegate* unmanaged<void*, uint, uint, uint, uint*, byte*, int>) ObjCRuntime.Export(ref Cache_AudioUnitGetPropertyInfo.Value, Native.Library, "AudioUnitGetPropertyInfo"))(arg_inUnit, arg_inID, arg_inScope, arg_inElement, arg_outDataSize, arg_outWritable);
+    public static int AudioUnitGetPropertyInfo(CoreServices.ComponentInstanceRecord* arg_inUnit, uint arg_inID, uint arg_inScope, uint arg_inElement, uint* arg_outDataSize, byte* arg_outWritable) =>
+        ((delegate* unmanaged<CoreServices.ComponentInstanceRecord*, uint, uint, uint, uint*, byte*, int>) ObjCRuntime.Export(ref Cache_AudioUnitGetPropertyInfo.Value, Native.Library, "AudioUnitGetPropertyInfo"))(arg_inUnit, arg_inID, arg_inScope, arg_inElement, arg_outDataSize, arg_outWritable);
     private static class Cache_AudioUnitGetProperty { internal static nint Value; }
-    public static int AudioUnitGetProperty(void* arg_inUnit, uint arg_inID, uint arg_inScope, uint arg_inElement, void* arg_outData, uint* arg_ioDataSize) =>
-        ((delegate* unmanaged<void*, uint, uint, uint, void*, uint*, int>) ObjCRuntime.Export(ref Cache_AudioUnitGetProperty.Value, Native.Library, "AudioUnitGetProperty"))(arg_inUnit, arg_inID, arg_inScope, arg_inElement, arg_outData, arg_ioDataSize);
+    public static int AudioUnitGetProperty(CoreServices.ComponentInstanceRecord* arg_inUnit, uint arg_inID, uint arg_inScope, uint arg_inElement, void* arg_outData, uint* arg_ioDataSize) =>
+        ((delegate* unmanaged<CoreServices.ComponentInstanceRecord*, uint, uint, uint, void*, uint*, int>) ObjCRuntime.Export(ref Cache_AudioUnitGetProperty.Value, Native.Library, "AudioUnitGetProperty"))(arg_inUnit, arg_inID, arg_inScope, arg_inElement, arg_outData, arg_ioDataSize);
     private static class Cache_AudioUnitSetProperty { internal static nint Value; }
-    public static int AudioUnitSetProperty(void* arg_inUnit, uint arg_inID, uint arg_inScope, uint arg_inElement, void* arg_inData, uint arg_inDataSize) =>
-        ((delegate* unmanaged<void*, uint, uint, uint, void*, uint, int>) ObjCRuntime.Export(ref Cache_AudioUnitSetProperty.Value, Native.Library, "AudioUnitSetProperty"))(arg_inUnit, arg_inID, arg_inScope, arg_inElement, arg_inData, arg_inDataSize);
+    public static int AudioUnitSetProperty(CoreServices.ComponentInstanceRecord* arg_inUnit, uint arg_inID, uint arg_inScope, uint arg_inElement, void* arg_inData, uint arg_inDataSize) =>
+        ((delegate* unmanaged<CoreServices.ComponentInstanceRecord*, uint, uint, uint, void*, uint, int>) ObjCRuntime.Export(ref Cache_AudioUnitSetProperty.Value, Native.Library, "AudioUnitSetProperty"))(arg_inUnit, arg_inID, arg_inScope, arg_inElement, arg_inData, arg_inDataSize);
     private static class Cache_AudioUnitAddPropertyListener { internal static nint Value; }
-    public static int AudioUnitAddPropertyListener(void* arg_inUnit, uint arg_inID, void* arg_inProc, void* arg_inProcUserData) =>
-        ((delegate* unmanaged<void*, uint, void*, void*, int>) ObjCRuntime.Export(ref Cache_AudioUnitAddPropertyListener.Value, Native.Library, "AudioUnitAddPropertyListener"))(arg_inUnit, arg_inID, arg_inProc, arg_inProcUserData);
+    public static int AudioUnitAddPropertyListener(CoreServices.ComponentInstanceRecord* arg_inUnit, uint arg_inID, void* arg_inProc, void* arg_inProcUserData) =>
+        ((delegate* unmanaged<CoreServices.ComponentInstanceRecord*, uint, void*, void*, int>) ObjCRuntime.Export(ref Cache_AudioUnitAddPropertyListener.Value, Native.Library, "AudioUnitAddPropertyListener"))(arg_inUnit, arg_inID, arg_inProc, arg_inProcUserData);
     private static class Cache_AudioUnitRemovePropertyListenerWithUserData { internal static nint Value; }
-    public static int AudioUnitRemovePropertyListenerWithUserData(void* arg_inUnit, uint arg_inID, void* arg_inProc, void* arg_inProcUserData) =>
-        ((delegate* unmanaged<void*, uint, void*, void*, int>) ObjCRuntime.Export(ref Cache_AudioUnitRemovePropertyListenerWithUserData.Value, Native.Library, "AudioUnitRemovePropertyListenerWithUserData"))(arg_inUnit, arg_inID, arg_inProc, arg_inProcUserData);
+    public static int AudioUnitRemovePropertyListenerWithUserData(CoreServices.ComponentInstanceRecord* arg_inUnit, uint arg_inID, void* arg_inProc, void* arg_inProcUserData) =>
+        ((delegate* unmanaged<CoreServices.ComponentInstanceRecord*, uint, void*, void*, int>) ObjCRuntime.Export(ref Cache_AudioUnitRemovePropertyListenerWithUserData.Value, Native.Library, "AudioUnitRemovePropertyListenerWithUserData"))(arg_inUnit, arg_inID, arg_inProc, arg_inProcUserData);
     private static class Cache_AudioUnitAddRenderNotify { internal static nint Value; }
-    public static int AudioUnitAddRenderNotify(void* arg_inUnit, void* arg_inProc, void* arg_inProcUserData) =>
-        ((delegate* unmanaged<void*, void*, void*, int>) ObjCRuntime.Export(ref Cache_AudioUnitAddRenderNotify.Value, Native.Library, "AudioUnitAddRenderNotify"))(arg_inUnit, arg_inProc, arg_inProcUserData);
+    public static int AudioUnitAddRenderNotify(CoreServices.ComponentInstanceRecord* arg_inUnit, void* arg_inProc, void* arg_inProcUserData) =>
+        ((delegate* unmanaged<CoreServices.ComponentInstanceRecord*, void*, void*, int>) ObjCRuntime.Export(ref Cache_AudioUnitAddRenderNotify.Value, Native.Library, "AudioUnitAddRenderNotify"))(arg_inUnit, arg_inProc, arg_inProcUserData);
     private static class Cache_AudioUnitRemoveRenderNotify { internal static nint Value; }
-    public static int AudioUnitRemoveRenderNotify(void* arg_inUnit, void* arg_inProc, void* arg_inProcUserData) =>
-        ((delegate* unmanaged<void*, void*, void*, int>) ObjCRuntime.Export(ref Cache_AudioUnitRemoveRenderNotify.Value, Native.Library, "AudioUnitRemoveRenderNotify"))(arg_inUnit, arg_inProc, arg_inProcUserData);
+    public static int AudioUnitRemoveRenderNotify(CoreServices.ComponentInstanceRecord* arg_inUnit, void* arg_inProc, void* arg_inProcUserData) =>
+        ((delegate* unmanaged<CoreServices.ComponentInstanceRecord*, void*, void*, int>) ObjCRuntime.Export(ref Cache_AudioUnitRemoveRenderNotify.Value, Native.Library, "AudioUnitRemoveRenderNotify"))(arg_inUnit, arg_inProc, arg_inProcUserData);
     private static class Cache_AudioUnitGetParameter { internal static nint Value; }
-    public static int AudioUnitGetParameter(void* arg_inUnit, uint arg_inID, uint arg_inScope, uint arg_inElement, float* arg_outValue) =>
-        ((delegate* unmanaged<void*, uint, uint, uint, float*, int>) ObjCRuntime.Export(ref Cache_AudioUnitGetParameter.Value, Native.Library, "AudioUnitGetParameter"))(arg_inUnit, arg_inID, arg_inScope, arg_inElement, arg_outValue);
+    public static int AudioUnitGetParameter(CoreServices.ComponentInstanceRecord* arg_inUnit, uint arg_inID, uint arg_inScope, uint arg_inElement, float* arg_outValue) =>
+        ((delegate* unmanaged<CoreServices.ComponentInstanceRecord*, uint, uint, uint, float*, int>) ObjCRuntime.Export(ref Cache_AudioUnitGetParameter.Value, Native.Library, "AudioUnitGetParameter"))(arg_inUnit, arg_inID, arg_inScope, arg_inElement, arg_outValue);
     private static class Cache_AudioUnitSetParameter { internal static nint Value; }
-    public static int AudioUnitSetParameter(void* arg_inUnit, uint arg_inID, uint arg_inScope, uint arg_inElement, float arg_inValue, uint arg_inBufferOffsetInFrames) =>
-        ((delegate* unmanaged<void*, uint, uint, uint, float, uint, int>) ObjCRuntime.Export(ref Cache_AudioUnitSetParameter.Value, Native.Library, "AudioUnitSetParameter"))(arg_inUnit, arg_inID, arg_inScope, arg_inElement, arg_inValue, arg_inBufferOffsetInFrames);
+    public static int AudioUnitSetParameter(CoreServices.ComponentInstanceRecord* arg_inUnit, uint arg_inID, uint arg_inScope, uint arg_inElement, float arg_inValue, uint arg_inBufferOffsetInFrames) =>
+        ((delegate* unmanaged<CoreServices.ComponentInstanceRecord*, uint, uint, uint, float, uint, int>) ObjCRuntime.Export(ref Cache_AudioUnitSetParameter.Value, Native.Library, "AudioUnitSetParameter"))(arg_inUnit, arg_inID, arg_inScope, arg_inElement, arg_inValue, arg_inBufferOffsetInFrames);
     private static class Cache_AudioUnitScheduleParameters { internal static nint Value; }
-    public static int AudioUnitScheduleParameters(void* arg_inUnit, void* arg_inParameterEvent, uint arg_inNumParamEvents) =>
-        ((delegate* unmanaged<void*, void*, uint, int>) ObjCRuntime.Export(ref Cache_AudioUnitScheduleParameters.Value, Native.Library, "AudioUnitScheduleParameters"))(arg_inUnit, arg_inParameterEvent, arg_inNumParamEvents);
+    public static int AudioUnitScheduleParameters(CoreServices.ComponentInstanceRecord* arg_inUnit, void* arg_inParameterEvent, uint arg_inNumParamEvents) =>
+        ((delegate* unmanaged<CoreServices.ComponentInstanceRecord*, void*, uint, int>) ObjCRuntime.Export(ref Cache_AudioUnitScheduleParameters.Value, Native.Library, "AudioUnitScheduleParameters"))(arg_inUnit, arg_inParameterEvent, arg_inNumParamEvents);
     private static class Cache_AudioUnitRender { internal static nint Value; }
-    public static int AudioUnitRender(void* arg_inUnit, AudioToolbox.AudioUnitRenderActionFlags* arg_ioActionFlags, CoreAudioTypes.AudioTimeStamp* arg_inTimeStamp, uint arg_inOutputBusNumber, uint arg_inNumberFrames, void* arg_ioData) =>
-        ((delegate* unmanaged<void*, AudioToolbox.AudioUnitRenderActionFlags*, CoreAudioTypes.AudioTimeStamp*, uint, uint, void*, int>) ObjCRuntime.Export(ref Cache_AudioUnitRender.Value, Native.Library, "AudioUnitRender"))(arg_inUnit, arg_ioActionFlags, arg_inTimeStamp, arg_inOutputBusNumber, arg_inNumberFrames, arg_ioData);
+    public static int AudioUnitRender(CoreServices.ComponentInstanceRecord* arg_inUnit, AudioToolbox.AudioUnitRenderActionFlags* arg_ioActionFlags, CoreAudioTypes.AudioTimeStamp* arg_inTimeStamp, uint arg_inOutputBusNumber, uint arg_inNumberFrames, CoreAudioTypes.AudioBufferList* arg_ioData) =>
+        ((delegate* unmanaged<CoreServices.ComponentInstanceRecord*, AudioToolbox.AudioUnitRenderActionFlags*, CoreAudioTypes.AudioTimeStamp*, uint, uint, CoreAudioTypes.AudioBufferList*, int>) ObjCRuntime.Export(ref Cache_AudioUnitRender.Value, Native.Library, "AudioUnitRender"))(arg_inUnit, arg_ioActionFlags, arg_inTimeStamp, arg_inOutputBusNumber, arg_inNumberFrames, arg_ioData);
     private static class Cache_AudioUnitProcess { internal static nint Value; }
-    public static int AudioUnitProcess(void* arg_inUnit, AudioToolbox.AudioUnitRenderActionFlags* arg_ioActionFlags, CoreAudioTypes.AudioTimeStamp* arg_inTimeStamp, uint arg_inNumberFrames, void* arg_ioData) =>
-        ((delegate* unmanaged<void*, AudioToolbox.AudioUnitRenderActionFlags*, CoreAudioTypes.AudioTimeStamp*, uint, void*, int>) ObjCRuntime.Export(ref Cache_AudioUnitProcess.Value, Native.Library, "AudioUnitProcess"))(arg_inUnit, arg_ioActionFlags, arg_inTimeStamp, arg_inNumberFrames, arg_ioData);
+    public static int AudioUnitProcess(CoreServices.ComponentInstanceRecord* arg_inUnit, AudioToolbox.AudioUnitRenderActionFlags* arg_ioActionFlags, CoreAudioTypes.AudioTimeStamp* arg_inTimeStamp, uint arg_inNumberFrames, CoreAudioTypes.AudioBufferList* arg_ioData) =>
+        ((delegate* unmanaged<CoreServices.ComponentInstanceRecord*, AudioToolbox.AudioUnitRenderActionFlags*, CoreAudioTypes.AudioTimeStamp*, uint, CoreAudioTypes.AudioBufferList*, int>) ObjCRuntime.Export(ref Cache_AudioUnitProcess.Value, Native.Library, "AudioUnitProcess"))(arg_inUnit, arg_ioActionFlags, arg_inTimeStamp, arg_inNumberFrames, arg_ioData);
     private static class Cache_AudioUnitProcessMultiple { internal static nint Value; }
-    public static int AudioUnitProcessMultiple(void* arg_inUnit, AudioToolbox.AudioUnitRenderActionFlags* arg_ioActionFlags, CoreAudioTypes.AudioTimeStamp* arg_inTimeStamp, uint arg_inNumberFrames, uint arg_inNumberInputBufferLists, void** arg_inInputBufferLists, uint arg_inNumberOutputBufferLists, void** arg_ioOutputBufferLists) =>
-        ((delegate* unmanaged<void*, AudioToolbox.AudioUnitRenderActionFlags*, CoreAudioTypes.AudioTimeStamp*, uint, uint, void**, uint, void**, int>) ObjCRuntime.Export(ref Cache_AudioUnitProcessMultiple.Value, Native.Library, "AudioUnitProcessMultiple"))(arg_inUnit, arg_ioActionFlags, arg_inTimeStamp, arg_inNumberFrames, arg_inNumberInputBufferLists, arg_inInputBufferLists, arg_inNumberOutputBufferLists, arg_ioOutputBufferLists);
+    public static int AudioUnitProcessMultiple(CoreServices.ComponentInstanceRecord* arg_inUnit, AudioToolbox.AudioUnitRenderActionFlags* arg_ioActionFlags, CoreAudioTypes.AudioTimeStamp* arg_inTimeStamp, uint arg_inNumberFrames, uint arg_inNumberInputBufferLists, CoreAudioTypes.AudioBufferList** arg_inInputBufferLists, uint arg_inNumberOutputBufferLists, CoreAudioTypes.AudioBufferList** arg_ioOutputBufferLists) =>
+        ((delegate* unmanaged<CoreServices.ComponentInstanceRecord*, AudioToolbox.AudioUnitRenderActionFlags*, CoreAudioTypes.AudioTimeStamp*, uint, uint, CoreAudioTypes.AudioBufferList**, uint, CoreAudioTypes.AudioBufferList**, int>) ObjCRuntime.Export(ref Cache_AudioUnitProcessMultiple.Value, Native.Library, "AudioUnitProcessMultiple"))(arg_inUnit, arg_ioActionFlags, arg_inTimeStamp, arg_inNumberFrames, arg_inNumberInputBufferLists, arg_inInputBufferLists, arg_inNumberOutputBufferLists, arg_ioOutputBufferLists);
     private static class Cache_AudioUnitReset { internal static nint Value; }
-    public static int AudioUnitReset(void* arg_inUnit, uint arg_inScope, uint arg_inElement) =>
-        ((delegate* unmanaged<void*, uint, uint, int>) ObjCRuntime.Export(ref Cache_AudioUnitReset.Value, Native.Library, "AudioUnitReset"))(arg_inUnit, arg_inScope, arg_inElement);
+    public static int AudioUnitReset(CoreServices.ComponentInstanceRecord* arg_inUnit, uint arg_inScope, uint arg_inElement) =>
+        ((delegate* unmanaged<CoreServices.ComponentInstanceRecord*, uint, uint, int>) ObjCRuntime.Export(ref Cache_AudioUnitReset.Value, Native.Library, "AudioUnitReset"))(arg_inUnit, arg_inScope, arg_inElement);
     private static class Cache_AudioComponentCopyIcon { internal static nint Value; }
     public static AppKit.NSImage AudioComponentCopyIcon(void* arg_comp) =>
         ((delegate* unmanaged<void*, AppKit.NSImage>) ObjCRuntime.Export(ref Cache_AudioComponentCopyIcon.Value, Native.Library, "AudioComponentCopyIcon"))(arg_comp);
@@ -1821,62 +3440,62 @@ public static unsafe partial class AudioToolbox
     public static void* AudioUnitExtensionCopyComponentList(void* arg_extensionIdentifier) =>
         ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_AudioUnitExtensionCopyComponentList.Value, Native.Library, "AudioUnitExtensionCopyComponentList"))(arg_extensionIdentifier);
     private static class Cache_AudioOutputUnitStart { internal static nint Value; }
-    public static int AudioOutputUnitStart(void* arg_ci) =>
-        ((delegate* unmanaged<void*, int>) ObjCRuntime.Export(ref Cache_AudioOutputUnitStart.Value, Native.Library, "AudioOutputUnitStart"))(arg_ci);
+    public static int AudioOutputUnitStart(CoreServices.ComponentInstanceRecord* arg_ci) =>
+        ((delegate* unmanaged<CoreServices.ComponentInstanceRecord*, int>) ObjCRuntime.Export(ref Cache_AudioOutputUnitStart.Value, Native.Library, "AudioOutputUnitStart"))(arg_ci);
     private static class Cache_AudioOutputUnitStop { internal static nint Value; }
-    public static int AudioOutputUnitStop(void* arg_ci) =>
-        ((delegate* unmanaged<void*, int>) ObjCRuntime.Export(ref Cache_AudioOutputUnitStop.Value, Native.Library, "AudioOutputUnitStop"))(arg_ci);
+    public static int AudioOutputUnitStop(CoreServices.ComponentInstanceRecord* arg_ci) =>
+        ((delegate* unmanaged<CoreServices.ComponentInstanceRecord*, int>) ObjCRuntime.Export(ref Cache_AudioOutputUnitStop.Value, Native.Library, "AudioOutputUnitStop"))(arg_ci);
     private static class Cache_MusicDeviceMIDIEvent { internal static nint Value; }
-    public static int MusicDeviceMIDIEvent(void* arg_inUnit, uint arg_inStatus, uint arg_inData1, uint arg_inData2, uint arg_inOffsetSampleFrame) =>
-        ((delegate* unmanaged<void*, uint, uint, uint, uint, int>) ObjCRuntime.Export(ref Cache_MusicDeviceMIDIEvent.Value, Native.Library, "MusicDeviceMIDIEvent"))(arg_inUnit, arg_inStatus, arg_inData1, arg_inData2, arg_inOffsetSampleFrame);
+    public static int MusicDeviceMIDIEvent(CoreServices.ComponentInstanceRecord* arg_inUnit, uint arg_inStatus, uint arg_inData1, uint arg_inData2, uint arg_inOffsetSampleFrame) =>
+        ((delegate* unmanaged<CoreServices.ComponentInstanceRecord*, uint, uint, uint, uint, int>) ObjCRuntime.Export(ref Cache_MusicDeviceMIDIEvent.Value, Native.Library, "MusicDeviceMIDIEvent"))(arg_inUnit, arg_inStatus, arg_inData1, arg_inData2, arg_inOffsetSampleFrame);
     private static class Cache_MusicDeviceSysEx { internal static nint Value; }
-    public static int MusicDeviceSysEx(void* arg_inUnit, byte* arg_inData, uint arg_inLength) =>
-        ((delegate* unmanaged<void*, byte*, uint, int>) ObjCRuntime.Export(ref Cache_MusicDeviceSysEx.Value, Native.Library, "MusicDeviceSysEx"))(arg_inUnit, arg_inData, arg_inLength);
+    public static int MusicDeviceSysEx(CoreServices.ComponentInstanceRecord* arg_inUnit, byte* arg_inData, uint arg_inLength) =>
+        ((delegate* unmanaged<CoreServices.ComponentInstanceRecord*, byte*, uint, int>) ObjCRuntime.Export(ref Cache_MusicDeviceSysEx.Value, Native.Library, "MusicDeviceSysEx"))(arg_inUnit, arg_inData, arg_inLength);
     private static class Cache_MusicDeviceMIDIEventList { internal static nint Value; }
-    public static int MusicDeviceMIDIEventList(void* arg_inUnit, uint arg_inOffsetSampleFrame, void* arg_evtList) =>
-        ((delegate* unmanaged<void*, uint, void*, int>) ObjCRuntime.Export(ref Cache_MusicDeviceMIDIEventList.Value, Native.Library, "MusicDeviceMIDIEventList"))(arg_inUnit, arg_inOffsetSampleFrame, arg_evtList);
+    public static int MusicDeviceMIDIEventList(CoreServices.ComponentInstanceRecord* arg_inUnit, uint arg_inOffsetSampleFrame, CoreMIDI.MIDIEventList* arg_evtList) =>
+        ((delegate* unmanaged<CoreServices.ComponentInstanceRecord*, uint, CoreMIDI.MIDIEventList*, int>) ObjCRuntime.Export(ref Cache_MusicDeviceMIDIEventList.Value, Native.Library, "MusicDeviceMIDIEventList"))(arg_inUnit, arg_inOffsetSampleFrame, arg_evtList);
     private static class Cache_MusicDeviceStartNote { internal static nint Value; }
-    public static int MusicDeviceStartNote(void* arg_inUnit, uint arg_inInstrument, uint arg_inGroupID, uint* arg_outNoteInstanceID, uint arg_inOffsetSampleFrame, void* arg_inParams) =>
-        ((delegate* unmanaged<void*, uint, uint, uint*, uint, void*, int>) ObjCRuntime.Export(ref Cache_MusicDeviceStartNote.Value, Native.Library, "MusicDeviceStartNote"))(arg_inUnit, arg_inInstrument, arg_inGroupID, arg_outNoteInstanceID, arg_inOffsetSampleFrame, arg_inParams);
+    public static int MusicDeviceStartNote(CoreServices.ComponentInstanceRecord* arg_inUnit, uint arg_inInstrument, uint arg_inGroupID, uint* arg_outNoteInstanceID, uint arg_inOffsetSampleFrame, AudioToolbox.MusicDeviceNoteParams* arg_inParams) =>
+        ((delegate* unmanaged<CoreServices.ComponentInstanceRecord*, uint, uint, uint*, uint, AudioToolbox.MusicDeviceNoteParams*, int>) ObjCRuntime.Export(ref Cache_MusicDeviceStartNote.Value, Native.Library, "MusicDeviceStartNote"))(arg_inUnit, arg_inInstrument, arg_inGroupID, arg_outNoteInstanceID, arg_inOffsetSampleFrame, arg_inParams);
     private static class Cache_MusicDeviceStopNote { internal static nint Value; }
-    public static int MusicDeviceStopNote(void* arg_inUnit, uint arg_inGroupID, uint arg_inNoteInstanceID, uint arg_inOffsetSampleFrame) =>
-        ((delegate* unmanaged<void*, uint, uint, uint, int>) ObjCRuntime.Export(ref Cache_MusicDeviceStopNote.Value, Native.Library, "MusicDeviceStopNote"))(arg_inUnit, arg_inGroupID, arg_inNoteInstanceID, arg_inOffsetSampleFrame);
+    public static int MusicDeviceStopNote(CoreServices.ComponentInstanceRecord* arg_inUnit, uint arg_inGroupID, uint arg_inNoteInstanceID, uint arg_inOffsetSampleFrame) =>
+        ((delegate* unmanaged<CoreServices.ComponentInstanceRecord*, uint, uint, uint, int>) ObjCRuntime.Export(ref Cache_MusicDeviceStopNote.Value, Native.Library, "MusicDeviceStopNote"))(arg_inUnit, arg_inGroupID, arg_inNoteInstanceID, arg_inOffsetSampleFrame);
     private static class Cache_MusicDevicePrepareInstrument { internal static nint Value; }
-    public static int MusicDevicePrepareInstrument(void* arg_inUnit, uint arg_inInstrument) =>
-        ((delegate* unmanaged<void*, uint, int>) ObjCRuntime.Export(ref Cache_MusicDevicePrepareInstrument.Value, Native.Library, "MusicDevicePrepareInstrument"))(arg_inUnit, arg_inInstrument);
+    public static int MusicDevicePrepareInstrument(CoreServices.ComponentInstanceRecord* arg_inUnit, uint arg_inInstrument) =>
+        ((delegate* unmanaged<CoreServices.ComponentInstanceRecord*, uint, int>) ObjCRuntime.Export(ref Cache_MusicDevicePrepareInstrument.Value, Native.Library, "MusicDevicePrepareInstrument"))(arg_inUnit, arg_inInstrument);
     private static class Cache_MusicDeviceReleaseInstrument { internal static nint Value; }
-    public static int MusicDeviceReleaseInstrument(void* arg_inUnit, uint arg_inInstrument) =>
-        ((delegate* unmanaged<void*, uint, int>) ObjCRuntime.Export(ref Cache_MusicDeviceReleaseInstrument.Value, Native.Library, "MusicDeviceReleaseInstrument"))(arg_inUnit, arg_inInstrument);
+    public static int MusicDeviceReleaseInstrument(CoreServices.ComponentInstanceRecord* arg_inUnit, uint arg_inInstrument) =>
+        ((delegate* unmanaged<CoreServices.ComponentInstanceRecord*, uint, int>) ObjCRuntime.Export(ref Cache_MusicDeviceReleaseInstrument.Value, Native.Library, "MusicDeviceReleaseInstrument"))(arg_inUnit, arg_inInstrument);
     private static class Cache_AudioCodecGetPropertyInfo { internal static nint Value; }
-    public static int AudioCodecGetPropertyInfo(void* arg_inCodec, uint arg_inPropertyID, uint* arg_outSize, byte* arg_outWritable) =>
-        ((delegate* unmanaged<void*, uint, uint*, byte*, int>) ObjCRuntime.Export(ref Cache_AudioCodecGetPropertyInfo.Value, Native.Library, "AudioCodecGetPropertyInfo"))(arg_inCodec, arg_inPropertyID, arg_outSize, arg_outWritable);
+    public static int AudioCodecGetPropertyInfo(CoreServices.ComponentInstanceRecord* arg_inCodec, uint arg_inPropertyID, uint* arg_outSize, byte* arg_outWritable) =>
+        ((delegate* unmanaged<CoreServices.ComponentInstanceRecord*, uint, uint*, byte*, int>) ObjCRuntime.Export(ref Cache_AudioCodecGetPropertyInfo.Value, Native.Library, "AudioCodecGetPropertyInfo"))(arg_inCodec, arg_inPropertyID, arg_outSize, arg_outWritable);
     private static class Cache_AudioCodecGetProperty { internal static nint Value; }
-    public static int AudioCodecGetProperty(void* arg_inCodec, uint arg_inPropertyID, uint* arg_ioPropertyDataSize, void* arg_outPropertyData) =>
-        ((delegate* unmanaged<void*, uint, uint*, void*, int>) ObjCRuntime.Export(ref Cache_AudioCodecGetProperty.Value, Native.Library, "AudioCodecGetProperty"))(arg_inCodec, arg_inPropertyID, arg_ioPropertyDataSize, arg_outPropertyData);
+    public static int AudioCodecGetProperty(CoreServices.ComponentInstanceRecord* arg_inCodec, uint arg_inPropertyID, uint* arg_ioPropertyDataSize, void* arg_outPropertyData) =>
+        ((delegate* unmanaged<CoreServices.ComponentInstanceRecord*, uint, uint*, void*, int>) ObjCRuntime.Export(ref Cache_AudioCodecGetProperty.Value, Native.Library, "AudioCodecGetProperty"))(arg_inCodec, arg_inPropertyID, arg_ioPropertyDataSize, arg_outPropertyData);
     private static class Cache_AudioCodecSetProperty { internal static nint Value; }
-    public static int AudioCodecSetProperty(void* arg_inCodec, uint arg_inPropertyID, uint arg_inPropertyDataSize, void* arg_inPropertyData) =>
-        ((delegate* unmanaged<void*, uint, uint, void*, int>) ObjCRuntime.Export(ref Cache_AudioCodecSetProperty.Value, Native.Library, "AudioCodecSetProperty"))(arg_inCodec, arg_inPropertyID, arg_inPropertyDataSize, arg_inPropertyData);
+    public static int AudioCodecSetProperty(CoreServices.ComponentInstanceRecord* arg_inCodec, uint arg_inPropertyID, uint arg_inPropertyDataSize, void* arg_inPropertyData) =>
+        ((delegate* unmanaged<CoreServices.ComponentInstanceRecord*, uint, uint, void*, int>) ObjCRuntime.Export(ref Cache_AudioCodecSetProperty.Value, Native.Library, "AudioCodecSetProperty"))(arg_inCodec, arg_inPropertyID, arg_inPropertyDataSize, arg_inPropertyData);
     private static class Cache_AudioCodecInitialize { internal static nint Value; }
-    public static int AudioCodecInitialize(void* arg_inCodec, CoreAudioTypes.AudioStreamBasicDescription* arg_inInputFormat, CoreAudioTypes.AudioStreamBasicDescription* arg_inOutputFormat, void* arg_inMagicCookie, uint arg_inMagicCookieByteSize) =>
-        ((delegate* unmanaged<void*, CoreAudioTypes.AudioStreamBasicDescription*, CoreAudioTypes.AudioStreamBasicDescription*, void*, uint, int>) ObjCRuntime.Export(ref Cache_AudioCodecInitialize.Value, Native.Library, "AudioCodecInitialize"))(arg_inCodec, arg_inInputFormat, arg_inOutputFormat, arg_inMagicCookie, arg_inMagicCookieByteSize);
+    public static int AudioCodecInitialize(CoreServices.ComponentInstanceRecord* arg_inCodec, CoreAudioTypes.AudioStreamBasicDescription* arg_inInputFormat, CoreAudioTypes.AudioStreamBasicDescription* arg_inOutputFormat, void* arg_inMagicCookie, uint arg_inMagicCookieByteSize) =>
+        ((delegate* unmanaged<CoreServices.ComponentInstanceRecord*, CoreAudioTypes.AudioStreamBasicDescription*, CoreAudioTypes.AudioStreamBasicDescription*, void*, uint, int>) ObjCRuntime.Export(ref Cache_AudioCodecInitialize.Value, Native.Library, "AudioCodecInitialize"))(arg_inCodec, arg_inInputFormat, arg_inOutputFormat, arg_inMagicCookie, arg_inMagicCookieByteSize);
     private static class Cache_AudioCodecUninitialize { internal static nint Value; }
-    public static int AudioCodecUninitialize(void* arg_inCodec) =>
-        ((delegate* unmanaged<void*, int>) ObjCRuntime.Export(ref Cache_AudioCodecUninitialize.Value, Native.Library, "AudioCodecUninitialize"))(arg_inCodec);
+    public static int AudioCodecUninitialize(CoreServices.ComponentInstanceRecord* arg_inCodec) =>
+        ((delegate* unmanaged<CoreServices.ComponentInstanceRecord*, int>) ObjCRuntime.Export(ref Cache_AudioCodecUninitialize.Value, Native.Library, "AudioCodecUninitialize"))(arg_inCodec);
     private static class Cache_AudioCodecAppendInputData { internal static nint Value; }
-    public static int AudioCodecAppendInputData(void* arg_inCodec, void* arg_inInputData, uint* arg_ioInputDataByteSize, uint* arg_ioNumberPackets, CoreAudioTypes.AudioStreamPacketDescription* arg_inPacketDescription) =>
-        ((delegate* unmanaged<void*, void*, uint*, uint*, CoreAudioTypes.AudioStreamPacketDescription*, int>) ObjCRuntime.Export(ref Cache_AudioCodecAppendInputData.Value, Native.Library, "AudioCodecAppendInputData"))(arg_inCodec, arg_inInputData, arg_ioInputDataByteSize, arg_ioNumberPackets, arg_inPacketDescription);
+    public static int AudioCodecAppendInputData(CoreServices.ComponentInstanceRecord* arg_inCodec, void* arg_inInputData, uint* arg_ioInputDataByteSize, uint* arg_ioNumberPackets, CoreAudioTypes.AudioStreamPacketDescription* arg_inPacketDescription) =>
+        ((delegate* unmanaged<CoreServices.ComponentInstanceRecord*, void*, uint*, uint*, CoreAudioTypes.AudioStreamPacketDescription*, int>) ObjCRuntime.Export(ref Cache_AudioCodecAppendInputData.Value, Native.Library, "AudioCodecAppendInputData"))(arg_inCodec, arg_inInputData, arg_ioInputDataByteSize, arg_ioNumberPackets, arg_inPacketDescription);
     private static class Cache_AudioCodecProduceOutputPackets { internal static nint Value; }
-    public static int AudioCodecProduceOutputPackets(void* arg_inCodec, void* arg_outOutputData, uint* arg_ioOutputDataByteSize, uint* arg_ioNumberPackets, CoreAudioTypes.AudioStreamPacketDescription* arg_outPacketDescription, uint* arg_outStatus) =>
-        ((delegate* unmanaged<void*, void*, uint*, uint*, CoreAudioTypes.AudioStreamPacketDescription*, uint*, int>) ObjCRuntime.Export(ref Cache_AudioCodecProduceOutputPackets.Value, Native.Library, "AudioCodecProduceOutputPackets"))(arg_inCodec, arg_outOutputData, arg_ioOutputDataByteSize, arg_ioNumberPackets, arg_outPacketDescription, arg_outStatus);
+    public static int AudioCodecProduceOutputPackets(CoreServices.ComponentInstanceRecord* arg_inCodec, void* arg_outOutputData, uint* arg_ioOutputDataByteSize, uint* arg_ioNumberPackets, CoreAudioTypes.AudioStreamPacketDescription* arg_outPacketDescription, uint* arg_outStatus) =>
+        ((delegate* unmanaged<CoreServices.ComponentInstanceRecord*, void*, uint*, uint*, CoreAudioTypes.AudioStreamPacketDescription*, uint*, int>) ObjCRuntime.Export(ref Cache_AudioCodecProduceOutputPackets.Value, Native.Library, "AudioCodecProduceOutputPackets"))(arg_inCodec, arg_outOutputData, arg_ioOutputDataByteSize, arg_ioNumberPackets, arg_outPacketDescription, arg_outStatus);
     private static class Cache_AudioCodecAppendInputBufferList { internal static nint Value; }
-    public static int AudioCodecAppendInputBufferList(void* arg_inCodec, void* arg_inBufferList, uint* arg_ioNumberPackets, CoreAudioTypes.AudioStreamPacketDescription* arg_inPacketDescription, uint* arg_outBytesConsumed) =>
-        ((delegate* unmanaged<void*, void*, uint*, CoreAudioTypes.AudioStreamPacketDescription*, uint*, int>) ObjCRuntime.Export(ref Cache_AudioCodecAppendInputBufferList.Value, Native.Library, "AudioCodecAppendInputBufferList"))(arg_inCodec, arg_inBufferList, arg_ioNumberPackets, arg_inPacketDescription, arg_outBytesConsumed);
+    public static int AudioCodecAppendInputBufferList(CoreServices.ComponentInstanceRecord* arg_inCodec, CoreAudioTypes.AudioBufferList* arg_inBufferList, uint* arg_ioNumberPackets, CoreAudioTypes.AudioStreamPacketDescription* arg_inPacketDescription, uint* arg_outBytesConsumed) =>
+        ((delegate* unmanaged<CoreServices.ComponentInstanceRecord*, CoreAudioTypes.AudioBufferList*, uint*, CoreAudioTypes.AudioStreamPacketDescription*, uint*, int>) ObjCRuntime.Export(ref Cache_AudioCodecAppendInputBufferList.Value, Native.Library, "AudioCodecAppendInputBufferList"))(arg_inCodec, arg_inBufferList, arg_ioNumberPackets, arg_inPacketDescription, arg_outBytesConsumed);
     private static class Cache_AudioCodecProduceOutputBufferList { internal static nint Value; }
-    public static int AudioCodecProduceOutputBufferList(void* arg_inCodec, void* arg_ioBufferList, uint* arg_ioNumberPackets, CoreAudioTypes.AudioStreamPacketDescription* arg_outPacketDescription, uint* arg_outStatus) =>
-        ((delegate* unmanaged<void*, void*, uint*, CoreAudioTypes.AudioStreamPacketDescription*, uint*, int>) ObjCRuntime.Export(ref Cache_AudioCodecProduceOutputBufferList.Value, Native.Library, "AudioCodecProduceOutputBufferList"))(arg_inCodec, arg_ioBufferList, arg_ioNumberPackets, arg_outPacketDescription, arg_outStatus);
+    public static int AudioCodecProduceOutputBufferList(CoreServices.ComponentInstanceRecord* arg_inCodec, CoreAudioTypes.AudioBufferList* arg_ioBufferList, uint* arg_ioNumberPackets, CoreAudioTypes.AudioStreamPacketDescription* arg_outPacketDescription, uint* arg_outStatus) =>
+        ((delegate* unmanaged<CoreServices.ComponentInstanceRecord*, CoreAudioTypes.AudioBufferList*, uint*, CoreAudioTypes.AudioStreamPacketDescription*, uint*, int>) ObjCRuntime.Export(ref Cache_AudioCodecProduceOutputBufferList.Value, Native.Library, "AudioCodecProduceOutputBufferList"))(arg_inCodec, arg_ioBufferList, arg_ioNumberPackets, arg_outPacketDescription, arg_outStatus);
     private static class Cache_AudioCodecReset { internal static nint Value; }
-    public static int AudioCodecReset(void* arg_inCodec) =>
-        ((delegate* unmanaged<void*, int>) ObjCRuntime.Export(ref Cache_AudioCodecReset.Value, Native.Library, "AudioCodecReset"))(arg_inCodec);
+    public static int AudioCodecReset(CoreServices.ComponentInstanceRecord* arg_inCodec) =>
+        ((delegate* unmanaged<CoreServices.ComponentInstanceRecord*, int>) ObjCRuntime.Export(ref Cache_AudioCodecReset.Value, Native.Library, "AudioCodecReset"))(arg_inCodec);
     private static class Cache_NewAUGraph { internal static nint Value; }
     public static int NewAUGraph(void** arg_outGraph) =>
         ((delegate* unmanaged<void**, int>) ObjCRuntime.Export(ref Cache_NewAUGraph.Value, Native.Library, "NewAUGraph"))(arg_outGraph);
@@ -1896,8 +3515,8 @@ public static unsafe partial class AudioToolbox
     public static int AUGraphGetIndNode(void* arg_inGraph, uint arg_inIndex, int* arg_outNode) =>
         ((delegate* unmanaged<void*, uint, int*, int>) ObjCRuntime.Export(ref Cache_AUGraphGetIndNode.Value, Native.Library, "AUGraphGetIndNode"))(arg_inGraph, arg_inIndex, arg_outNode);
     private static class Cache_AUGraphNodeInfo { internal static nint Value; }
-    public static int AUGraphNodeInfo(void* arg_inGraph, int arg_inNode, AudioToolbox.AudioComponentDescription* arg_outDescription, void** arg_outAudioUnit) =>
-        ((delegate* unmanaged<void*, int, AudioToolbox.AudioComponentDescription*, void**, int>) ObjCRuntime.Export(ref Cache_AUGraphNodeInfo.Value, Native.Library, "AUGraphNodeInfo"))(arg_inGraph, arg_inNode, arg_outDescription, arg_outAudioUnit);
+    public static int AUGraphNodeInfo(void* arg_inGraph, int arg_inNode, AudioToolbox.AudioComponentDescription* arg_outDescription, CoreServices.ComponentInstanceRecord** arg_outAudioUnit) =>
+        ((delegate* unmanaged<void*, int, AudioToolbox.AudioComponentDescription*, CoreServices.ComponentInstanceRecord**, int>) ObjCRuntime.Export(ref Cache_AUGraphNodeInfo.Value, Native.Library, "AUGraphNodeInfo"))(arg_inGraph, arg_inNode, arg_outDescription, arg_outAudioUnit);
     private static class Cache_AUGraphNewNodeSubGraph { internal static nint Value; }
     public static int AUGraphNewNodeSubGraph(void* arg_inGraph, int* arg_outNode) =>
         ((delegate* unmanaged<void*, int*, int>) ObjCRuntime.Export(ref Cache_AUGraphNewNodeSubGraph.Value, Native.Library, "AUGraphNewNodeSubGraph"))(arg_inGraph, arg_outNode);
@@ -1977,8 +3596,8 @@ public static unsafe partial class AudioToolbox
     public static int AUGraphNewNode(void* arg_inGraph, CoreServices.ComponentDescription* arg_inDescription, uint arg_inClassDataSize, void* arg_inClassData, int* arg_outNode) =>
         ((delegate* unmanaged<void*, CoreServices.ComponentDescription*, uint, void*, int*, int>) ObjCRuntime.Export(ref Cache_AUGraphNewNode.Value, Native.Library, "AUGraphNewNode"))(arg_inGraph, arg_inDescription, arg_inClassDataSize, arg_inClassData, arg_outNode);
     private static class Cache_AUGraphGetNodeInfo { internal static nint Value; }
-    public static int AUGraphGetNodeInfo(void* arg_inGraph, int arg_inNode, CoreServices.ComponentDescription* arg_outDescription, uint* arg_outClassDataSize, void** arg_outClassData, void** arg_outAudioUnit) =>
-        ((delegate* unmanaged<void*, int, CoreServices.ComponentDescription*, uint*, void**, void**, int>) ObjCRuntime.Export(ref Cache_AUGraphGetNodeInfo.Value, Native.Library, "AUGraphGetNodeInfo"))(arg_inGraph, arg_inNode, arg_outDescription, arg_outClassDataSize, arg_outClassData, arg_outAudioUnit);
+    public static int AUGraphGetNodeInfo(void* arg_inGraph, int arg_inNode, CoreServices.ComponentDescription* arg_outDescription, uint* arg_outClassDataSize, void** arg_outClassData, CoreServices.ComponentInstanceRecord** arg_outAudioUnit) =>
+        ((delegate* unmanaged<void*, int, CoreServices.ComponentDescription*, uint*, void**, CoreServices.ComponentInstanceRecord**, int>) ObjCRuntime.Export(ref Cache_AUGraphGetNodeInfo.Value, Native.Library, "AUGraphGetNodeInfo"))(arg_inGraph, arg_inNode, arg_outDescription, arg_outClassDataSize, arg_outClassData, arg_outAudioUnit);
     private static class Cache_AUGraphGetNumberOfConnections { internal static nint Value; }
     public static int AUGraphGetNumberOfConnections(void* arg_inGraph, uint* arg_outNumConnections) =>
         ((delegate* unmanaged<void*, uint*, int>) ObjCRuntime.Export(ref Cache_AUGraphGetNumberOfConnections.Value, Native.Library, "AUGraphGetNumberOfConnections"))(arg_inGraph, arg_outNumConnections);
@@ -2148,11 +3767,11 @@ public static unsafe partial class AudioToolbox
     public static int MusicTrackNewMIDIChannelEvent(void* arg_inTrack, double arg_inTimeStamp, AudioToolbox.MIDIChannelMessage* arg_inMessage) =>
         ((delegate* unmanaged<void*, double, AudioToolbox.MIDIChannelMessage*, int>) ObjCRuntime.Export(ref Cache_MusicTrackNewMIDIChannelEvent.Value, Native.Library, "MusicTrackNewMIDIChannelEvent"))(arg_inTrack, arg_inTimeStamp, arg_inMessage);
     private static class Cache_MusicTrackNewMIDIRawDataEvent { internal static nint Value; }
-    public static int MusicTrackNewMIDIRawDataEvent(void* arg_inTrack, double arg_inTimeStamp, void* arg_inRawData) =>
-        ((delegate* unmanaged<void*, double, void*, int>) ObjCRuntime.Export(ref Cache_MusicTrackNewMIDIRawDataEvent.Value, Native.Library, "MusicTrackNewMIDIRawDataEvent"))(arg_inTrack, arg_inTimeStamp, arg_inRawData);
+    public static int MusicTrackNewMIDIRawDataEvent(void* arg_inTrack, double arg_inTimeStamp, AudioToolbox.MIDIRawData* arg_inRawData) =>
+        ((delegate* unmanaged<void*, double, AudioToolbox.MIDIRawData*, int>) ObjCRuntime.Export(ref Cache_MusicTrackNewMIDIRawDataEvent.Value, Native.Library, "MusicTrackNewMIDIRawDataEvent"))(arg_inTrack, arg_inTimeStamp, arg_inRawData);
     private static class Cache_MusicTrackNewExtendedNoteEvent { internal static nint Value; }
-    public static int MusicTrackNewExtendedNoteEvent(void* arg_inTrack, double arg_inTimeStamp, void* arg_inInfo) =>
-        ((delegate* unmanaged<void*, double, void*, int>) ObjCRuntime.Export(ref Cache_MusicTrackNewExtendedNoteEvent.Value, Native.Library, "MusicTrackNewExtendedNoteEvent"))(arg_inTrack, arg_inTimeStamp, arg_inInfo);
+    public static int MusicTrackNewExtendedNoteEvent(void* arg_inTrack, double arg_inTimeStamp, AudioToolbox.ExtendedNoteOnEvent* arg_inInfo) =>
+        ((delegate* unmanaged<void*, double, AudioToolbox.ExtendedNoteOnEvent*, int>) ObjCRuntime.Export(ref Cache_MusicTrackNewExtendedNoteEvent.Value, Native.Library, "MusicTrackNewExtendedNoteEvent"))(arg_inTrack, arg_inTimeStamp, arg_inInfo);
     private static class Cache_MusicTrackNewParameterEvent { internal static nint Value; }
     public static int MusicTrackNewParameterEvent(void* arg_inTrack, double arg_inTimeStamp, AudioToolbox.ParameterEvent* arg_inInfo) =>
         ((delegate* unmanaged<void*, double, AudioToolbox.ParameterEvent*, int>) ObjCRuntime.Export(ref Cache_MusicTrackNewParameterEvent.Value, Native.Library, "MusicTrackNewParameterEvent"))(arg_inTrack, arg_inTimeStamp, arg_inInfo);
@@ -2160,11 +3779,11 @@ public static unsafe partial class AudioToolbox
     public static int MusicTrackNewExtendedTempoEvent(void* arg_inTrack, double arg_inTimeStamp, double arg_inBPM) =>
         ((delegate* unmanaged<void*, double, double, int>) ObjCRuntime.Export(ref Cache_MusicTrackNewExtendedTempoEvent.Value, Native.Library, "MusicTrackNewExtendedTempoEvent"))(arg_inTrack, arg_inTimeStamp, arg_inBPM);
     private static class Cache_MusicTrackNewMetaEvent { internal static nint Value; }
-    public static int MusicTrackNewMetaEvent(void* arg_inTrack, double arg_inTimeStamp, void* arg_inMetaEvent) =>
-        ((delegate* unmanaged<void*, double, void*, int>) ObjCRuntime.Export(ref Cache_MusicTrackNewMetaEvent.Value, Native.Library, "MusicTrackNewMetaEvent"))(arg_inTrack, arg_inTimeStamp, arg_inMetaEvent);
+    public static int MusicTrackNewMetaEvent(void* arg_inTrack, double arg_inTimeStamp, AudioToolbox.MIDIMetaEvent* arg_inMetaEvent) =>
+        ((delegate* unmanaged<void*, double, AudioToolbox.MIDIMetaEvent*, int>) ObjCRuntime.Export(ref Cache_MusicTrackNewMetaEvent.Value, Native.Library, "MusicTrackNewMetaEvent"))(arg_inTrack, arg_inTimeStamp, arg_inMetaEvent);
     private static class Cache_MusicTrackNewUserEvent { internal static nint Value; }
-    public static int MusicTrackNewUserEvent(void* arg_inTrack, double arg_inTimeStamp, void* arg_inUserData) =>
-        ((delegate* unmanaged<void*, double, void*, int>) ObjCRuntime.Export(ref Cache_MusicTrackNewUserEvent.Value, Native.Library, "MusicTrackNewUserEvent"))(arg_inTrack, arg_inTimeStamp, arg_inUserData);
+    public static int MusicTrackNewUserEvent(void* arg_inTrack, double arg_inTimeStamp, AudioToolbox.MusicEventUserData* arg_inUserData) =>
+        ((delegate* unmanaged<void*, double, AudioToolbox.MusicEventUserData*, int>) ObjCRuntime.Export(ref Cache_MusicTrackNewUserEvent.Value, Native.Library, "MusicTrackNewUserEvent"))(arg_inTrack, arg_inTimeStamp, arg_inUserData);
     private static class Cache_MusicTrackNewAUPresetEvent { internal static nint Value; }
     public static int MusicTrackNewAUPresetEvent(void* arg_inTrack, double arg_inTimeStamp, AudioToolbox.AUPresetEvent* arg_inPresetEvent) =>
         ((delegate* unmanaged<void*, double, AudioToolbox.AUPresetEvent*, int>) ObjCRuntime.Export(ref Cache_MusicTrackNewAUPresetEvent.Value, Native.Library, "MusicTrackNewAUPresetEvent"))(arg_inTrack, arg_inTimeStamp, arg_inPresetEvent);
@@ -2205,14 +3824,14 @@ public static unsafe partial class AudioToolbox
     public static int MusicEventIteratorHasCurrentEvent(void* arg_inIterator, byte* arg_outHasCurEvent) =>
         ((delegate* unmanaged<void*, byte*, int>) ObjCRuntime.Export(ref Cache_MusicEventIteratorHasCurrentEvent.Value, Native.Library, "MusicEventIteratorHasCurrentEvent"))(arg_inIterator, arg_outHasCurEvent);
     private static class Cache_MusicSequenceLoadSMFWithFlags { internal static nint Value; }
-    public static int MusicSequenceLoadSMFWithFlags(void* arg_inSequence, void* arg_inFileRef, AudioToolbox.MusicSequenceLoadFlags arg_inFlags) =>
-        ((delegate* unmanaged<void*, void*, AudioToolbox.MusicSequenceLoadFlags, int>) ObjCRuntime.Export(ref Cache_MusicSequenceLoadSMFWithFlags.Value, Native.Library, "MusicSequenceLoadSMFWithFlags"))(arg_inSequence, arg_inFileRef, arg_inFlags);
+    public static int MusicSequenceLoadSMFWithFlags(void* arg_inSequence, CoreServices.FSRef* arg_inFileRef, AudioToolbox.MusicSequenceLoadFlags arg_inFlags) =>
+        ((delegate* unmanaged<void*, CoreServices.FSRef*, AudioToolbox.MusicSequenceLoadFlags, int>) ObjCRuntime.Export(ref Cache_MusicSequenceLoadSMFWithFlags.Value, Native.Library, "MusicSequenceLoadSMFWithFlags"))(arg_inSequence, arg_inFileRef, arg_inFlags);
     private static class Cache_MusicSequenceLoadSMFDataWithFlags { internal static nint Value; }
     public static int MusicSequenceLoadSMFDataWithFlags(void* arg_inSequence, void* arg_inData, AudioToolbox.MusicSequenceLoadFlags arg_inFlags) =>
         ((delegate* unmanaged<void*, void*, AudioToolbox.MusicSequenceLoadFlags, int>) ObjCRuntime.Export(ref Cache_MusicSequenceLoadSMFDataWithFlags.Value, Native.Library, "MusicSequenceLoadSMFDataWithFlags"))(arg_inSequence, arg_inData, arg_inFlags);
     private static class Cache_MusicSequenceSaveMIDIFile { internal static nint Value; }
-    public static int MusicSequenceSaveMIDIFile(void* arg_inSequence, void* arg_inParentDirectory, void* arg_inFileName, ushort arg_inResolution, uint arg_inFlags) =>
-        ((delegate* unmanaged<void*, void*, void*, ushort, uint, int>) ObjCRuntime.Export(ref Cache_MusicSequenceSaveMIDIFile.Value, Native.Library, "MusicSequenceSaveMIDIFile"))(arg_inSequence, arg_inParentDirectory, arg_inFileName, arg_inResolution, arg_inFlags);
+    public static int MusicSequenceSaveMIDIFile(void* arg_inSequence, CoreServices.FSRef* arg_inParentDirectory, void* arg_inFileName, ushort arg_inResolution, uint arg_inFlags) =>
+        ((delegate* unmanaged<void*, CoreServices.FSRef*, void*, ushort, uint, int>) ObjCRuntime.Export(ref Cache_MusicSequenceSaveMIDIFile.Value, Native.Library, "MusicSequenceSaveMIDIFile"))(arg_inSequence, arg_inParentDirectory, arg_inFileName, arg_inResolution, arg_inFlags);
     private static class Cache_MusicSequenceSaveSMFData { internal static nint Value; }
     public static int MusicSequenceSaveSMFData(void* arg_inSequence, void** arg_outData, ushort arg_inResolution) =>
         ((delegate* unmanaged<void*, void**, ushort, int>) ObjCRuntime.Export(ref Cache_MusicSequenceSaveSMFData.Value, Native.Library, "MusicSequenceSaveSMFData"))(arg_inSequence, arg_outData, arg_inResolution);
@@ -2253,17 +3872,17 @@ public static unsafe partial class AudioToolbox
     public static int AudioConverterConvertBuffer(void* arg_inAudioConverter, uint arg_inInputDataSize, void* arg_inInputData, uint* arg_ioOutputDataSize, void* arg_outOutputData) =>
         ((delegate* unmanaged<void*, uint, void*, uint*, void*, int>) ObjCRuntime.Export(ref Cache_AudioConverterConvertBuffer.Value, Native.Library, "AudioConverterConvertBuffer"))(arg_inAudioConverter, arg_inInputDataSize, arg_inInputData, arg_ioOutputDataSize, arg_outOutputData);
     private static class Cache_AudioConverterFillComplexBuffer { internal static nint Value; }
-    public static int AudioConverterFillComplexBuffer(void* arg_inAudioConverter, void* arg_inInputDataProc, void* arg_inInputDataProcUserData, uint* arg_ioOutputDataPacketSize, void* arg_outOutputData, CoreAudioTypes.AudioStreamPacketDescription* arg_outPacketDescription) =>
-        ((delegate* unmanaged<void*, void*, void*, uint*, void*, CoreAudioTypes.AudioStreamPacketDescription*, int>) ObjCRuntime.Export(ref Cache_AudioConverterFillComplexBuffer.Value, Native.Library, "AudioConverterFillComplexBuffer"))(arg_inAudioConverter, arg_inInputDataProc, arg_inInputDataProcUserData, arg_ioOutputDataPacketSize, arg_outOutputData, arg_outPacketDescription);
+    public static int AudioConverterFillComplexBuffer(void* arg_inAudioConverter, void* arg_inInputDataProc, void* arg_inInputDataProcUserData, uint* arg_ioOutputDataPacketSize, CoreAudioTypes.AudioBufferList* arg_outOutputData, CoreAudioTypes.AudioStreamPacketDescription* arg_outPacketDescription) =>
+        ((delegate* unmanaged<void*, void*, void*, uint*, CoreAudioTypes.AudioBufferList*, CoreAudioTypes.AudioStreamPacketDescription*, int>) ObjCRuntime.Export(ref Cache_AudioConverterFillComplexBuffer.Value, Native.Library, "AudioConverterFillComplexBuffer"))(arg_inAudioConverter, arg_inInputDataProc, arg_inInputDataProcUserData, arg_ioOutputDataPacketSize, arg_outOutputData, arg_outPacketDescription);
     private static class Cache_AudioConverterFillComplexBufferRealtimeSafe { internal static nint Value; }
-    public static int AudioConverterFillComplexBufferRealtimeSafe(void* arg_inAudioConverter, void* arg_inInputDataProc, void* arg_inInputDataProcUserData, uint* arg_ioOutputDataPacketSize, void* arg_outOutputData, CoreAudioTypes.AudioStreamPacketDescription* arg_outPacketDescription) =>
-        ((delegate* unmanaged<void*, void*, void*, uint*, void*, CoreAudioTypes.AudioStreamPacketDescription*, int>) ObjCRuntime.Export(ref Cache_AudioConverterFillComplexBufferRealtimeSafe.Value, Native.Library, "AudioConverterFillComplexBufferRealtimeSafe"))(arg_inAudioConverter, arg_inInputDataProc, arg_inInputDataProcUserData, arg_ioOutputDataPacketSize, arg_outOutputData, arg_outPacketDescription);
+    public static int AudioConverterFillComplexBufferRealtimeSafe(void* arg_inAudioConverter, void* arg_inInputDataProc, void* arg_inInputDataProcUserData, uint* arg_ioOutputDataPacketSize, CoreAudioTypes.AudioBufferList* arg_outOutputData, CoreAudioTypes.AudioStreamPacketDescription* arg_outPacketDescription) =>
+        ((delegate* unmanaged<void*, void*, void*, uint*, CoreAudioTypes.AudioBufferList*, CoreAudioTypes.AudioStreamPacketDescription*, int>) ObjCRuntime.Export(ref Cache_AudioConverterFillComplexBufferRealtimeSafe.Value, Native.Library, "AudioConverterFillComplexBufferRealtimeSafe"))(arg_inAudioConverter, arg_inInputDataProc, arg_inInputDataProcUserData, arg_ioOutputDataPacketSize, arg_outOutputData, arg_outPacketDescription);
     private static class Cache_AudioConverterFillComplexBufferWithPacketDependencies { internal static nint Value; }
-    public static int AudioConverterFillComplexBufferWithPacketDependencies(void* arg_inAudioConverter, void* arg_inInputDataProc, void* arg_inInputDataProcUserData, uint* arg_ioOutputDataPacketSize, void* arg_outOutputData, CoreAudioTypes.AudioStreamPacketDescription* arg_outPacketDescriptions, CoreAudioTypes.AudioStreamPacketDependencyDescription* arg_outPacketDependencies) =>
-        ((delegate* unmanaged<void*, void*, void*, uint*, void*, CoreAudioTypes.AudioStreamPacketDescription*, CoreAudioTypes.AudioStreamPacketDependencyDescription*, int>) ObjCRuntime.Export(ref Cache_AudioConverterFillComplexBufferWithPacketDependencies.Value, Native.Library, "AudioConverterFillComplexBufferWithPacketDependencies"))(arg_inAudioConverter, arg_inInputDataProc, arg_inInputDataProcUserData, arg_ioOutputDataPacketSize, arg_outOutputData, arg_outPacketDescriptions, arg_outPacketDependencies);
+    public static int AudioConverterFillComplexBufferWithPacketDependencies(void* arg_inAudioConverter, void* arg_inInputDataProc, void* arg_inInputDataProcUserData, uint* arg_ioOutputDataPacketSize, CoreAudioTypes.AudioBufferList* arg_outOutputData, CoreAudioTypes.AudioStreamPacketDescription* arg_outPacketDescriptions, CoreAudioTypes.AudioStreamPacketDependencyDescription* arg_outPacketDependencies) =>
+        ((delegate* unmanaged<void*, void*, void*, uint*, CoreAudioTypes.AudioBufferList*, CoreAudioTypes.AudioStreamPacketDescription*, CoreAudioTypes.AudioStreamPacketDependencyDescription*, int>) ObjCRuntime.Export(ref Cache_AudioConverterFillComplexBufferWithPacketDependencies.Value, Native.Library, "AudioConverterFillComplexBufferWithPacketDependencies"))(arg_inAudioConverter, arg_inInputDataProc, arg_inInputDataProcUserData, arg_ioOutputDataPacketSize, arg_outOutputData, arg_outPacketDescriptions, arg_outPacketDependencies);
     private static class Cache_AudioConverterConvertComplexBuffer { internal static nint Value; }
-    public static int AudioConverterConvertComplexBuffer(void* arg_inAudioConverter, uint arg_inNumberPCMFrames, void* arg_inInputData, void* arg_outOutputData) =>
-        ((delegate* unmanaged<void*, uint, void*, void*, int>) ObjCRuntime.Export(ref Cache_AudioConverterConvertComplexBuffer.Value, Native.Library, "AudioConverterConvertComplexBuffer"))(arg_inAudioConverter, arg_inNumberPCMFrames, arg_inInputData, arg_outOutputData);
+    public static int AudioConverterConvertComplexBuffer(void* arg_inAudioConverter, uint arg_inNumberPCMFrames, CoreAudioTypes.AudioBufferList* arg_inInputData, CoreAudioTypes.AudioBufferList* arg_outOutputData) =>
+        ((delegate* unmanaged<void*, uint, CoreAudioTypes.AudioBufferList*, CoreAudioTypes.AudioBufferList*, int>) ObjCRuntime.Export(ref Cache_AudioConverterConvertComplexBuffer.Value, Native.Library, "AudioConverterConvertComplexBuffer"))(arg_inAudioConverter, arg_inNumberPCMFrames, arg_inInputData, arg_outOutputData);
     private static class Cache_AudioConverterFillBuffer { internal static nint Value; }
     public static int AudioConverterFillBuffer(void* arg_inAudioConverter, void* arg_inInputDataProc, void* arg_inInputDataProcUserData, uint* arg_ioOutputDataSize, void* arg_outOutputData) =>
         ((delegate* unmanaged<void*, void*, void*, uint*, void*, int>) ObjCRuntime.Export(ref Cache_AudioConverterFillBuffer.Value, Native.Library, "AudioConverterFillBuffer"))(arg_inAudioConverter, arg_inInputDataProc, arg_inInputDataProcUserData, arg_ioOutputDataSize, arg_outOutputData);
@@ -2340,14 +3959,14 @@ public static unsafe partial class AudioToolbox
     public static int AudioFileGetGlobalInfo(uint arg_inPropertyID, uint arg_inSpecifierSize, void* arg_inSpecifier, uint* arg_ioDataSize, void* arg_outPropertyData) =>
         ((delegate* unmanaged<uint, uint, void*, uint*, void*, int>) ObjCRuntime.Export(ref Cache_AudioFileGetGlobalInfo.Value, Native.Library, "AudioFileGetGlobalInfo"))(arg_inPropertyID, arg_inSpecifierSize, arg_inSpecifier, arg_ioDataSize, arg_outPropertyData);
     private static class Cache_AudioFileCreate { internal static nint Value; }
-    public static int AudioFileCreate(void* arg_inParentRef, void* arg_inFileName, uint arg_inFileType, CoreAudioTypes.AudioStreamBasicDescription* arg_inFormat, AudioToolbox.AudioFileFlags arg_inFlags, void* arg_outNewFileRef, void** arg_outAudioFile) =>
-        ((delegate* unmanaged<void*, void*, uint, CoreAudioTypes.AudioStreamBasicDescription*, AudioToolbox.AudioFileFlags, void*, void**, int>) ObjCRuntime.Export(ref Cache_AudioFileCreate.Value, Native.Library, "AudioFileCreate"))(arg_inParentRef, arg_inFileName, arg_inFileType, arg_inFormat, arg_inFlags, arg_outNewFileRef, arg_outAudioFile);
+    public static int AudioFileCreate(CoreServices.FSRef* arg_inParentRef, void* arg_inFileName, uint arg_inFileType, CoreAudioTypes.AudioStreamBasicDescription* arg_inFormat, AudioToolbox.AudioFileFlags arg_inFlags, CoreServices.FSRef* arg_outNewFileRef, void** arg_outAudioFile) =>
+        ((delegate* unmanaged<CoreServices.FSRef*, void*, uint, CoreAudioTypes.AudioStreamBasicDescription*, AudioToolbox.AudioFileFlags, CoreServices.FSRef*, void**, int>) ObjCRuntime.Export(ref Cache_AudioFileCreate.Value, Native.Library, "AudioFileCreate"))(arg_inParentRef, arg_inFileName, arg_inFileType, arg_inFormat, arg_inFlags, arg_outNewFileRef, arg_outAudioFile);
     private static class Cache_AudioFileInitialize { internal static nint Value; }
-    public static int AudioFileInitialize(void* arg_inFileRef, uint arg_inFileType, CoreAudioTypes.AudioStreamBasicDescription* arg_inFormat, AudioToolbox.AudioFileFlags arg_inFlags, void** arg_outAudioFile) =>
-        ((delegate* unmanaged<void*, uint, CoreAudioTypes.AudioStreamBasicDescription*, AudioToolbox.AudioFileFlags, void**, int>) ObjCRuntime.Export(ref Cache_AudioFileInitialize.Value, Native.Library, "AudioFileInitialize"))(arg_inFileRef, arg_inFileType, arg_inFormat, arg_inFlags, arg_outAudioFile);
+    public static int AudioFileInitialize(CoreServices.FSRef* arg_inFileRef, uint arg_inFileType, CoreAudioTypes.AudioStreamBasicDescription* arg_inFormat, AudioToolbox.AudioFileFlags arg_inFlags, void** arg_outAudioFile) =>
+        ((delegate* unmanaged<CoreServices.FSRef*, uint, CoreAudioTypes.AudioStreamBasicDescription*, AudioToolbox.AudioFileFlags, void**, int>) ObjCRuntime.Export(ref Cache_AudioFileInitialize.Value, Native.Library, "AudioFileInitialize"))(arg_inFileRef, arg_inFileType, arg_inFormat, arg_inFlags, arg_outAudioFile);
     private static class Cache_AudioFileOpen { internal static nint Value; }
-    public static int AudioFileOpen(void* arg_inFileRef, AudioToolbox.AudioFilePermissions arg_inPermissions, uint arg_inFileTypeHint, void** arg_outAudioFile) =>
-        ((delegate* unmanaged<void*, AudioToolbox.AudioFilePermissions, uint, void**, int>) ObjCRuntime.Export(ref Cache_AudioFileOpen.Value, Native.Library, "AudioFileOpen"))(arg_inFileRef, arg_inPermissions, arg_inFileTypeHint, arg_outAudioFile);
+    public static int AudioFileOpen(CoreServices.FSRef* arg_inFileRef, AudioToolbox.AudioFilePermissions arg_inPermissions, uint arg_inFileTypeHint, void** arg_outAudioFile) =>
+        ((delegate* unmanaged<CoreServices.FSRef*, AudioToolbox.AudioFilePermissions, uint, void**, int>) ObjCRuntime.Export(ref Cache_AudioFileOpen.Value, Native.Library, "AudioFileOpen"))(arg_inFileRef, arg_inPermissions, arg_inFileTypeHint, arg_outAudioFile);
     private static class Cache_AudioFileStreamOpen { internal static nint Value; }
     public static int AudioFileStreamOpen(void* arg_inClientData, void* arg_inPropertyListenerProc, void* arg_inPacketsProc, uint arg_inFileTypeHint, void** arg_outAudioFileStream) =>
         ((delegate* unmanaged<void*, void*, void*, uint, void**, int>) ObjCRuntime.Export(ref Cache_AudioFileStreamOpen.Value, Native.Library, "AudioFileStreamOpen"))(arg_inClientData, arg_inPropertyListenerProc, arg_inPacketsProc, arg_inFileTypeHint, arg_outAudioFileStream);
@@ -2463,8 +4082,8 @@ public static unsafe partial class AudioToolbox
     public static int AudioQueueDeviceGetNearestStartTime(void* arg_inAQ, CoreAudioTypes.AudioTimeStamp* arg_ioRequestedStartTime, uint arg_inFlags) =>
         ((delegate* unmanaged<void*, CoreAudioTypes.AudioTimeStamp*, uint, int>) ObjCRuntime.Export(ref Cache_AudioQueueDeviceGetNearestStartTime.Value, Native.Library, "AudioQueueDeviceGetNearestStartTime"))(arg_inAQ, arg_ioRequestedStartTime, arg_inFlags);
     private static class Cache_AudioQueueSetOfflineRenderFormat { internal static nint Value; }
-    public static int AudioQueueSetOfflineRenderFormat(void* arg_inAQ, CoreAudioTypes.AudioStreamBasicDescription* arg_inFormat, void* arg_inLayout) =>
-        ((delegate* unmanaged<void*, CoreAudioTypes.AudioStreamBasicDescription*, void*, int>) ObjCRuntime.Export(ref Cache_AudioQueueSetOfflineRenderFormat.Value, Native.Library, "AudioQueueSetOfflineRenderFormat"))(arg_inAQ, arg_inFormat, arg_inLayout);
+    public static int AudioQueueSetOfflineRenderFormat(void* arg_inAQ, CoreAudioTypes.AudioStreamBasicDescription* arg_inFormat, CoreAudioTypes.AudioChannelLayout* arg_inLayout) =>
+        ((delegate* unmanaged<void*, CoreAudioTypes.AudioStreamBasicDescription*, CoreAudioTypes.AudioChannelLayout*, int>) ObjCRuntime.Export(ref Cache_AudioQueueSetOfflineRenderFormat.Value, Native.Library, "AudioQueueSetOfflineRenderFormat"))(arg_inAQ, arg_inFormat, arg_inLayout);
     private static class Cache_AudioQueueOfflineRender { internal static nint Value; }
     public static int AudioQueueOfflineRender(void* arg_inAQ, CoreAudioTypes.AudioTimeStamp* arg_inTimestamp, AudioToolbox.AudioQueueBuffer* arg_ioBuffer, uint arg_inNumberFrames) =>
         ((delegate* unmanaged<void*, CoreAudioTypes.AudioTimeStamp*, AudioToolbox.AudioQueueBuffer*, uint, int>) ObjCRuntime.Export(ref Cache_AudioQueueOfflineRender.Value, Native.Library, "AudioQueueOfflineRender"))(arg_inAQ, arg_inTimestamp, arg_ioBuffer, arg_inNumberFrames);
@@ -2475,8 +4094,8 @@ public static unsafe partial class AudioToolbox
     public static int AudioQueueProcessingTapDispose(void* arg_inAQTap) =>
         ((delegate* unmanaged<void*, int>) ObjCRuntime.Export(ref Cache_AudioQueueProcessingTapDispose.Value, Native.Library, "AudioQueueProcessingTapDispose"))(arg_inAQTap);
     private static class Cache_AudioQueueProcessingTapGetSourceAudio { internal static nint Value; }
-    public static int AudioQueueProcessingTapGetSourceAudio(void* arg_inAQTap, uint arg_inNumberFrames, CoreAudioTypes.AudioTimeStamp* arg_ioTimeStamp, AudioToolbox.AudioQueueProcessingTapFlags* arg_outFlags, uint* arg_outNumberFrames, void* arg_ioData) =>
-        ((delegate* unmanaged<void*, uint, CoreAudioTypes.AudioTimeStamp*, AudioToolbox.AudioQueueProcessingTapFlags*, uint*, void*, int>) ObjCRuntime.Export(ref Cache_AudioQueueProcessingTapGetSourceAudio.Value, Native.Library, "AudioQueueProcessingTapGetSourceAudio"))(arg_inAQTap, arg_inNumberFrames, arg_ioTimeStamp, arg_outFlags, arg_outNumberFrames, arg_ioData);
+    public static int AudioQueueProcessingTapGetSourceAudio(void* arg_inAQTap, uint arg_inNumberFrames, CoreAudioTypes.AudioTimeStamp* arg_ioTimeStamp, AudioToolbox.AudioQueueProcessingTapFlags* arg_outFlags, uint* arg_outNumberFrames, CoreAudioTypes.AudioBufferList* arg_ioData) =>
+        ((delegate* unmanaged<void*, uint, CoreAudioTypes.AudioTimeStamp*, AudioToolbox.AudioQueueProcessingTapFlags*, uint*, CoreAudioTypes.AudioBufferList*, int>) ObjCRuntime.Export(ref Cache_AudioQueueProcessingTapGetSourceAudio.Value, Native.Library, "AudioQueueProcessingTapGetSourceAudio"))(arg_inAQTap, arg_inNumberFrames, arg_ioTimeStamp, arg_outFlags, arg_outNumberFrames, arg_ioData);
     private static class Cache_AudioQueueProcessingTapGetQueueTime { internal static nint Value; }
     public static int AudioQueueProcessingTapGetQueueTime(void* arg_inAQTap, double* arg_outQueueSampleTime, uint* arg_outQueueFrameCount) =>
         ((delegate* unmanaged<void*, double*, uint*, int>) ObjCRuntime.Export(ref Cache_AudioQueueProcessingTapGetQueueTime.Value, Native.Library, "AudioQueueProcessingTapGetQueueTime"))(arg_inAQTap, arg_outQueueSampleTime, arg_outQueueFrameCount);
@@ -2592,26 +4211,26 @@ public static unsafe partial class AudioToolbox
     public static int ExtAudioFileWrapAudioFileID(void* arg_inFileID, byte arg_inForWriting, void** arg_outExtAudioFile) =>
         ((delegate* unmanaged<void*, byte, void**, int>) ObjCRuntime.Export(ref Cache_ExtAudioFileWrapAudioFileID.Value, Native.Library, "ExtAudioFileWrapAudioFileID"))(arg_inFileID, arg_inForWriting, arg_outExtAudioFile);
     private static class Cache_ExtAudioFileCreateWithURL { internal static nint Value; }
-    public static int ExtAudioFileCreateWithURL(void* arg_inURL, uint arg_inFileType, CoreAudioTypes.AudioStreamBasicDescription* arg_inStreamDesc, void* arg_inChannelLayout, uint arg_inFlags, void** arg_outExtAudioFile) =>
-        ((delegate* unmanaged<void*, uint, CoreAudioTypes.AudioStreamBasicDescription*, void*, uint, void**, int>) ObjCRuntime.Export(ref Cache_ExtAudioFileCreateWithURL.Value, Native.Library, "ExtAudioFileCreateWithURL"))(arg_inURL, arg_inFileType, arg_inStreamDesc, arg_inChannelLayout, arg_inFlags, arg_outExtAudioFile);
+    public static int ExtAudioFileCreateWithURL(void* arg_inURL, uint arg_inFileType, CoreAudioTypes.AudioStreamBasicDescription* arg_inStreamDesc, CoreAudioTypes.AudioChannelLayout* arg_inChannelLayout, uint arg_inFlags, void** arg_outExtAudioFile) =>
+        ((delegate* unmanaged<void*, uint, CoreAudioTypes.AudioStreamBasicDescription*, CoreAudioTypes.AudioChannelLayout*, uint, void**, int>) ObjCRuntime.Export(ref Cache_ExtAudioFileCreateWithURL.Value, Native.Library, "ExtAudioFileCreateWithURL"))(arg_inURL, arg_inFileType, arg_inStreamDesc, arg_inChannelLayout, arg_inFlags, arg_outExtAudioFile);
     private static class Cache_ExtAudioFileOpen { internal static nint Value; }
-    public static int ExtAudioFileOpen(void* arg_inFSRef, void** arg_outExtAudioFile) =>
-        ((delegate* unmanaged<void*, void**, int>) ObjCRuntime.Export(ref Cache_ExtAudioFileOpen.Value, Native.Library, "ExtAudioFileOpen"))(arg_inFSRef, arg_outExtAudioFile);
+    public static int ExtAudioFileOpen(CoreServices.FSRef* arg_inFSRef, void** arg_outExtAudioFile) =>
+        ((delegate* unmanaged<CoreServices.FSRef*, void**, int>) ObjCRuntime.Export(ref Cache_ExtAudioFileOpen.Value, Native.Library, "ExtAudioFileOpen"))(arg_inFSRef, arg_outExtAudioFile);
     private static class Cache_ExtAudioFileCreateNew { internal static nint Value; }
-    public static int ExtAudioFileCreateNew(void* arg_inParentDir, void* arg_inFileName, uint arg_inFileType, CoreAudioTypes.AudioStreamBasicDescription* arg_inStreamDesc, void* arg_inChannelLayout, void** arg_outExtAudioFile) =>
-        ((delegate* unmanaged<void*, void*, uint, CoreAudioTypes.AudioStreamBasicDescription*, void*, void**, int>) ObjCRuntime.Export(ref Cache_ExtAudioFileCreateNew.Value, Native.Library, "ExtAudioFileCreateNew"))(arg_inParentDir, arg_inFileName, arg_inFileType, arg_inStreamDesc, arg_inChannelLayout, arg_outExtAudioFile);
+    public static int ExtAudioFileCreateNew(CoreServices.FSRef* arg_inParentDir, void* arg_inFileName, uint arg_inFileType, CoreAudioTypes.AudioStreamBasicDescription* arg_inStreamDesc, CoreAudioTypes.AudioChannelLayout* arg_inChannelLayout, void** arg_outExtAudioFile) =>
+        ((delegate* unmanaged<CoreServices.FSRef*, void*, uint, CoreAudioTypes.AudioStreamBasicDescription*, CoreAudioTypes.AudioChannelLayout*, void**, int>) ObjCRuntime.Export(ref Cache_ExtAudioFileCreateNew.Value, Native.Library, "ExtAudioFileCreateNew"))(arg_inParentDir, arg_inFileName, arg_inFileType, arg_inStreamDesc, arg_inChannelLayout, arg_outExtAudioFile);
     private static class Cache_ExtAudioFileDispose { internal static nint Value; }
     public static int ExtAudioFileDispose(void* arg_inExtAudioFile) =>
         ((delegate* unmanaged<void*, int>) ObjCRuntime.Export(ref Cache_ExtAudioFileDispose.Value, Native.Library, "ExtAudioFileDispose"))(arg_inExtAudioFile);
     private static class Cache_ExtAudioFileRead { internal static nint Value; }
-    public static int ExtAudioFileRead(void* arg_inExtAudioFile, uint* arg_ioNumberFrames, void* arg_ioData) =>
-        ((delegate* unmanaged<void*, uint*, void*, int>) ObjCRuntime.Export(ref Cache_ExtAudioFileRead.Value, Native.Library, "ExtAudioFileRead"))(arg_inExtAudioFile, arg_ioNumberFrames, arg_ioData);
+    public static int ExtAudioFileRead(void* arg_inExtAudioFile, uint* arg_ioNumberFrames, CoreAudioTypes.AudioBufferList* arg_ioData) =>
+        ((delegate* unmanaged<void*, uint*, CoreAudioTypes.AudioBufferList*, int>) ObjCRuntime.Export(ref Cache_ExtAudioFileRead.Value, Native.Library, "ExtAudioFileRead"))(arg_inExtAudioFile, arg_ioNumberFrames, arg_ioData);
     private static class Cache_ExtAudioFileWrite { internal static nint Value; }
-    public static int ExtAudioFileWrite(void* arg_inExtAudioFile, uint arg_inNumberFrames, void* arg_ioData) =>
-        ((delegate* unmanaged<void*, uint, void*, int>) ObjCRuntime.Export(ref Cache_ExtAudioFileWrite.Value, Native.Library, "ExtAudioFileWrite"))(arg_inExtAudioFile, arg_inNumberFrames, arg_ioData);
+    public static int ExtAudioFileWrite(void* arg_inExtAudioFile, uint arg_inNumberFrames, CoreAudioTypes.AudioBufferList* arg_ioData) =>
+        ((delegate* unmanaged<void*, uint, CoreAudioTypes.AudioBufferList*, int>) ObjCRuntime.Export(ref Cache_ExtAudioFileWrite.Value, Native.Library, "ExtAudioFileWrite"))(arg_inExtAudioFile, arg_inNumberFrames, arg_ioData);
     private static class Cache_ExtAudioFileWriteAsync { internal static nint Value; }
-    public static int ExtAudioFileWriteAsync(void* arg_inExtAudioFile, uint arg_inNumberFrames, void* arg_ioData) =>
-        ((delegate* unmanaged<void*, uint, void*, int>) ObjCRuntime.Export(ref Cache_ExtAudioFileWriteAsync.Value, Native.Library, "ExtAudioFileWriteAsync"))(arg_inExtAudioFile, arg_inNumberFrames, arg_ioData);
+    public static int ExtAudioFileWriteAsync(void* arg_inExtAudioFile, uint arg_inNumberFrames, CoreAudioTypes.AudioBufferList* arg_ioData) =>
+        ((delegate* unmanaged<void*, uint, CoreAudioTypes.AudioBufferList*, int>) ObjCRuntime.Export(ref Cache_ExtAudioFileWriteAsync.Value, Native.Library, "ExtAudioFileWriteAsync"))(arg_inExtAudioFile, arg_inNumberFrames, arg_ioData);
     private static class Cache_ExtAudioFileSeek { internal static nint Value; }
     public static int ExtAudioFileSeek(void* arg_inExtAudioFile, long arg_inFrameOffset) =>
         ((delegate* unmanaged<void*, long, int>) ObjCRuntime.Export(ref Cache_ExtAudioFileSeek.Value, Native.Library, "ExtAudioFileSeek"))(arg_inExtAudioFile, arg_inFrameOffset);
@@ -2628,95 +4247,95 @@ public static unsafe partial class AudioToolbox
     public static int ExtAudioFileSetProperty(void* arg_inExtAudioFile, uint arg_inPropertyID, uint arg_inPropertyDataSize, void* arg_inPropertyData) =>
         ((delegate* unmanaged<void*, uint, uint, void*, int>) ObjCRuntime.Export(ref Cache_ExtAudioFileSetProperty.Value, Native.Library, "ExtAudioFileSetProperty"))(arg_inExtAudioFile, arg_inPropertyID, arg_inPropertyDataSize, arg_inPropertyData);
     private static class Cache_AudioFileComponentCreateURL { internal static nint Value; }
-    public static int AudioFileComponentCreateURL(void* arg_inComponent, void* arg_inFileRef, CoreAudioTypes.AudioStreamBasicDescription* arg_inFormat, uint arg_inFlags) =>
-        ((delegate* unmanaged<void*, void*, CoreAudioTypes.AudioStreamBasicDescription*, uint, int>) ObjCRuntime.Export(ref Cache_AudioFileComponentCreateURL.Value, Native.Library, "AudioFileComponentCreateURL"))(arg_inComponent, arg_inFileRef, arg_inFormat, arg_inFlags);
+    public static int AudioFileComponentCreateURL(CoreServices.ComponentInstanceRecord* arg_inComponent, void* arg_inFileRef, CoreAudioTypes.AudioStreamBasicDescription* arg_inFormat, uint arg_inFlags) =>
+        ((delegate* unmanaged<CoreServices.ComponentInstanceRecord*, void*, CoreAudioTypes.AudioStreamBasicDescription*, uint, int>) ObjCRuntime.Export(ref Cache_AudioFileComponentCreateURL.Value, Native.Library, "AudioFileComponentCreateURL"))(arg_inComponent, arg_inFileRef, arg_inFormat, arg_inFlags);
     private static class Cache_AudioFileComponentOpenURL { internal static nint Value; }
-    public static int AudioFileComponentOpenURL(void* arg_inComponent, void* arg_inFileRef, sbyte arg_inPermissions, int arg_inFileDescriptor) =>
-        ((delegate* unmanaged<void*, void*, sbyte, int, int>) ObjCRuntime.Export(ref Cache_AudioFileComponentOpenURL.Value, Native.Library, "AudioFileComponentOpenURL"))(arg_inComponent, arg_inFileRef, arg_inPermissions, arg_inFileDescriptor);
+    public static int AudioFileComponentOpenURL(CoreServices.ComponentInstanceRecord* arg_inComponent, void* arg_inFileRef, sbyte arg_inPermissions, int arg_inFileDescriptor) =>
+        ((delegate* unmanaged<CoreServices.ComponentInstanceRecord*, void*, sbyte, int, int>) ObjCRuntime.Export(ref Cache_AudioFileComponentOpenURL.Value, Native.Library, "AudioFileComponentOpenURL"))(arg_inComponent, arg_inFileRef, arg_inPermissions, arg_inFileDescriptor);
     private static class Cache_AudioFileComponentOpenWithCallbacks { internal static nint Value; }
-    public static int AudioFileComponentOpenWithCallbacks(void* arg_inComponent, void* arg_inClientData, void* arg_inReadFunc, void* arg_inWriteFunc, void* arg_inGetSizeFunc, void* arg_inSetSizeFunc) =>
-        ((delegate* unmanaged<void*, void*, void*, void*, void*, void*, int>) ObjCRuntime.Export(ref Cache_AudioFileComponentOpenWithCallbacks.Value, Native.Library, "AudioFileComponentOpenWithCallbacks"))(arg_inComponent, arg_inClientData, arg_inReadFunc, arg_inWriteFunc, arg_inGetSizeFunc, arg_inSetSizeFunc);
+    public static int AudioFileComponentOpenWithCallbacks(CoreServices.ComponentInstanceRecord* arg_inComponent, void* arg_inClientData, void* arg_inReadFunc, void* arg_inWriteFunc, void* arg_inGetSizeFunc, void* arg_inSetSizeFunc) =>
+        ((delegate* unmanaged<CoreServices.ComponentInstanceRecord*, void*, void*, void*, void*, void*, int>) ObjCRuntime.Export(ref Cache_AudioFileComponentOpenWithCallbacks.Value, Native.Library, "AudioFileComponentOpenWithCallbacks"))(arg_inComponent, arg_inClientData, arg_inReadFunc, arg_inWriteFunc, arg_inGetSizeFunc, arg_inSetSizeFunc);
     private static class Cache_AudioFileComponentInitializeWithCallbacks { internal static nint Value; }
-    public static int AudioFileComponentInitializeWithCallbacks(void* arg_inComponent, void* arg_inClientData, void* arg_inReadFunc, void* arg_inWriteFunc, void* arg_inGetSizeFunc, void* arg_inSetSizeFunc, uint arg_inFileType, CoreAudioTypes.AudioStreamBasicDescription* arg_inFormat, uint arg_inFlags) =>
-        ((delegate* unmanaged<void*, void*, void*, void*, void*, void*, uint, CoreAudioTypes.AudioStreamBasicDescription*, uint, int>) ObjCRuntime.Export(ref Cache_AudioFileComponentInitializeWithCallbacks.Value, Native.Library, "AudioFileComponentInitializeWithCallbacks"))(arg_inComponent, arg_inClientData, arg_inReadFunc, arg_inWriteFunc, arg_inGetSizeFunc, arg_inSetSizeFunc, arg_inFileType, arg_inFormat, arg_inFlags);
+    public static int AudioFileComponentInitializeWithCallbacks(CoreServices.ComponentInstanceRecord* arg_inComponent, void* arg_inClientData, void* arg_inReadFunc, void* arg_inWriteFunc, void* arg_inGetSizeFunc, void* arg_inSetSizeFunc, uint arg_inFileType, CoreAudioTypes.AudioStreamBasicDescription* arg_inFormat, uint arg_inFlags) =>
+        ((delegate* unmanaged<CoreServices.ComponentInstanceRecord*, void*, void*, void*, void*, void*, uint, CoreAudioTypes.AudioStreamBasicDescription*, uint, int>) ObjCRuntime.Export(ref Cache_AudioFileComponentInitializeWithCallbacks.Value, Native.Library, "AudioFileComponentInitializeWithCallbacks"))(arg_inComponent, arg_inClientData, arg_inReadFunc, arg_inWriteFunc, arg_inGetSizeFunc, arg_inSetSizeFunc, arg_inFileType, arg_inFormat, arg_inFlags);
     private static class Cache_AudioFileComponentCloseFile { internal static nint Value; }
-    public static int AudioFileComponentCloseFile(void* arg_inComponent) =>
-        ((delegate* unmanaged<void*, int>) ObjCRuntime.Export(ref Cache_AudioFileComponentCloseFile.Value, Native.Library, "AudioFileComponentCloseFile"))(arg_inComponent);
+    public static int AudioFileComponentCloseFile(CoreServices.ComponentInstanceRecord* arg_inComponent) =>
+        ((delegate* unmanaged<CoreServices.ComponentInstanceRecord*, int>) ObjCRuntime.Export(ref Cache_AudioFileComponentCloseFile.Value, Native.Library, "AudioFileComponentCloseFile"))(arg_inComponent);
     private static class Cache_AudioFileComponentOptimize { internal static nint Value; }
-    public static int AudioFileComponentOptimize(void* arg_inComponent) =>
-        ((delegate* unmanaged<void*, int>) ObjCRuntime.Export(ref Cache_AudioFileComponentOptimize.Value, Native.Library, "AudioFileComponentOptimize"))(arg_inComponent);
+    public static int AudioFileComponentOptimize(CoreServices.ComponentInstanceRecord* arg_inComponent) =>
+        ((delegate* unmanaged<CoreServices.ComponentInstanceRecord*, int>) ObjCRuntime.Export(ref Cache_AudioFileComponentOptimize.Value, Native.Library, "AudioFileComponentOptimize"))(arg_inComponent);
     private static class Cache_AudioFileComponentReadBytes { internal static nint Value; }
-    public static int AudioFileComponentReadBytes(void* arg_inComponent, byte arg_inUseCache, long arg_inStartingByte, uint* arg_ioNumBytes, void* arg_outBuffer) =>
-        ((delegate* unmanaged<void*, byte, long, uint*, void*, int>) ObjCRuntime.Export(ref Cache_AudioFileComponentReadBytes.Value, Native.Library, "AudioFileComponentReadBytes"))(arg_inComponent, arg_inUseCache, arg_inStartingByte, arg_ioNumBytes, arg_outBuffer);
+    public static int AudioFileComponentReadBytes(CoreServices.ComponentInstanceRecord* arg_inComponent, byte arg_inUseCache, long arg_inStartingByte, uint* arg_ioNumBytes, void* arg_outBuffer) =>
+        ((delegate* unmanaged<CoreServices.ComponentInstanceRecord*, byte, long, uint*, void*, int>) ObjCRuntime.Export(ref Cache_AudioFileComponentReadBytes.Value, Native.Library, "AudioFileComponentReadBytes"))(arg_inComponent, arg_inUseCache, arg_inStartingByte, arg_ioNumBytes, arg_outBuffer);
     private static class Cache_AudioFileComponentWriteBytes { internal static nint Value; }
-    public static int AudioFileComponentWriteBytes(void* arg_inComponent, byte arg_inUseCache, long arg_inStartingByte, uint* arg_ioNumBytes, void* arg_inBuffer) =>
-        ((delegate* unmanaged<void*, byte, long, uint*, void*, int>) ObjCRuntime.Export(ref Cache_AudioFileComponentWriteBytes.Value, Native.Library, "AudioFileComponentWriteBytes"))(arg_inComponent, arg_inUseCache, arg_inStartingByte, arg_ioNumBytes, arg_inBuffer);
+    public static int AudioFileComponentWriteBytes(CoreServices.ComponentInstanceRecord* arg_inComponent, byte arg_inUseCache, long arg_inStartingByte, uint* arg_ioNumBytes, void* arg_inBuffer) =>
+        ((delegate* unmanaged<CoreServices.ComponentInstanceRecord*, byte, long, uint*, void*, int>) ObjCRuntime.Export(ref Cache_AudioFileComponentWriteBytes.Value, Native.Library, "AudioFileComponentWriteBytes"))(arg_inComponent, arg_inUseCache, arg_inStartingByte, arg_ioNumBytes, arg_inBuffer);
     private static class Cache_AudioFileComponentReadPackets { internal static nint Value; }
-    public static int AudioFileComponentReadPackets(void* arg_inComponent, byte arg_inUseCache, uint* arg_outNumBytes, CoreAudioTypes.AudioStreamPacketDescription* arg_outPacketDescriptions, long arg_inStartingPacket, uint* arg_ioNumPackets, void* arg_outBuffer) =>
-        ((delegate* unmanaged<void*, byte, uint*, CoreAudioTypes.AudioStreamPacketDescription*, long, uint*, void*, int>) ObjCRuntime.Export(ref Cache_AudioFileComponentReadPackets.Value, Native.Library, "AudioFileComponentReadPackets"))(arg_inComponent, arg_inUseCache, arg_outNumBytes, arg_outPacketDescriptions, arg_inStartingPacket, arg_ioNumPackets, arg_outBuffer);
+    public static int AudioFileComponentReadPackets(CoreServices.ComponentInstanceRecord* arg_inComponent, byte arg_inUseCache, uint* arg_outNumBytes, CoreAudioTypes.AudioStreamPacketDescription* arg_outPacketDescriptions, long arg_inStartingPacket, uint* arg_ioNumPackets, void* arg_outBuffer) =>
+        ((delegate* unmanaged<CoreServices.ComponentInstanceRecord*, byte, uint*, CoreAudioTypes.AudioStreamPacketDescription*, long, uint*, void*, int>) ObjCRuntime.Export(ref Cache_AudioFileComponentReadPackets.Value, Native.Library, "AudioFileComponentReadPackets"))(arg_inComponent, arg_inUseCache, arg_outNumBytes, arg_outPacketDescriptions, arg_inStartingPacket, arg_ioNumPackets, arg_outBuffer);
     private static class Cache_AudioFileComponentReadPacketData { internal static nint Value; }
-    public static int AudioFileComponentReadPacketData(void* arg_inComponent, byte arg_inUseCache, uint* arg_ioNumBytes, CoreAudioTypes.AudioStreamPacketDescription* arg_outPacketDescriptions, long arg_inStartingPacket, uint* arg_ioNumPackets, void* arg_outBuffer) =>
-        ((delegate* unmanaged<void*, byte, uint*, CoreAudioTypes.AudioStreamPacketDescription*, long, uint*, void*, int>) ObjCRuntime.Export(ref Cache_AudioFileComponentReadPacketData.Value, Native.Library, "AudioFileComponentReadPacketData"))(arg_inComponent, arg_inUseCache, arg_ioNumBytes, arg_outPacketDescriptions, arg_inStartingPacket, arg_ioNumPackets, arg_outBuffer);
+    public static int AudioFileComponentReadPacketData(CoreServices.ComponentInstanceRecord* arg_inComponent, byte arg_inUseCache, uint* arg_ioNumBytes, CoreAudioTypes.AudioStreamPacketDescription* arg_outPacketDescriptions, long arg_inStartingPacket, uint* arg_ioNumPackets, void* arg_outBuffer) =>
+        ((delegate* unmanaged<CoreServices.ComponentInstanceRecord*, byte, uint*, CoreAudioTypes.AudioStreamPacketDescription*, long, uint*, void*, int>) ObjCRuntime.Export(ref Cache_AudioFileComponentReadPacketData.Value, Native.Library, "AudioFileComponentReadPacketData"))(arg_inComponent, arg_inUseCache, arg_ioNumBytes, arg_outPacketDescriptions, arg_inStartingPacket, arg_ioNumPackets, arg_outBuffer);
     private static class Cache_AudioFileComponentWritePackets { internal static nint Value; }
-    public static int AudioFileComponentWritePackets(void* arg_inComponent, byte arg_inUseCache, uint arg_inNumBytes, CoreAudioTypes.AudioStreamPacketDescription* arg_inPacketDescriptions, long arg_inStartingPacket, uint* arg_ioNumPackets, void* arg_inBuffer) =>
-        ((delegate* unmanaged<void*, byte, uint, CoreAudioTypes.AudioStreamPacketDescription*, long, uint*, void*, int>) ObjCRuntime.Export(ref Cache_AudioFileComponentWritePackets.Value, Native.Library, "AudioFileComponentWritePackets"))(arg_inComponent, arg_inUseCache, arg_inNumBytes, arg_inPacketDescriptions, arg_inStartingPacket, arg_ioNumPackets, arg_inBuffer);
+    public static int AudioFileComponentWritePackets(CoreServices.ComponentInstanceRecord* arg_inComponent, byte arg_inUseCache, uint arg_inNumBytes, CoreAudioTypes.AudioStreamPacketDescription* arg_inPacketDescriptions, long arg_inStartingPacket, uint* arg_ioNumPackets, void* arg_inBuffer) =>
+        ((delegate* unmanaged<CoreServices.ComponentInstanceRecord*, byte, uint, CoreAudioTypes.AudioStreamPacketDescription*, long, uint*, void*, int>) ObjCRuntime.Export(ref Cache_AudioFileComponentWritePackets.Value, Native.Library, "AudioFileComponentWritePackets"))(arg_inComponent, arg_inUseCache, arg_inNumBytes, arg_inPacketDescriptions, arg_inStartingPacket, arg_ioNumPackets, arg_inBuffer);
     private static class Cache_AudioFileComponentGetPropertyInfo { internal static nint Value; }
-    public static int AudioFileComponentGetPropertyInfo(void* arg_inComponent, uint arg_inPropertyID, uint* arg_outPropertySize, uint* arg_outWritable) =>
-        ((delegate* unmanaged<void*, uint, uint*, uint*, int>) ObjCRuntime.Export(ref Cache_AudioFileComponentGetPropertyInfo.Value, Native.Library, "AudioFileComponentGetPropertyInfo"))(arg_inComponent, arg_inPropertyID, arg_outPropertySize, arg_outWritable);
+    public static int AudioFileComponentGetPropertyInfo(CoreServices.ComponentInstanceRecord* arg_inComponent, uint arg_inPropertyID, uint* arg_outPropertySize, uint* arg_outWritable) =>
+        ((delegate* unmanaged<CoreServices.ComponentInstanceRecord*, uint, uint*, uint*, int>) ObjCRuntime.Export(ref Cache_AudioFileComponentGetPropertyInfo.Value, Native.Library, "AudioFileComponentGetPropertyInfo"))(arg_inComponent, arg_inPropertyID, arg_outPropertySize, arg_outWritable);
     private static class Cache_AudioFileComponentGetProperty { internal static nint Value; }
-    public static int AudioFileComponentGetProperty(void* arg_inComponent, uint arg_inPropertyID, uint* arg_ioPropertyDataSize, void* arg_outPropertyData) =>
-        ((delegate* unmanaged<void*, uint, uint*, void*, int>) ObjCRuntime.Export(ref Cache_AudioFileComponentGetProperty.Value, Native.Library, "AudioFileComponentGetProperty"))(arg_inComponent, arg_inPropertyID, arg_ioPropertyDataSize, arg_outPropertyData);
+    public static int AudioFileComponentGetProperty(CoreServices.ComponentInstanceRecord* arg_inComponent, uint arg_inPropertyID, uint* arg_ioPropertyDataSize, void* arg_outPropertyData) =>
+        ((delegate* unmanaged<CoreServices.ComponentInstanceRecord*, uint, uint*, void*, int>) ObjCRuntime.Export(ref Cache_AudioFileComponentGetProperty.Value, Native.Library, "AudioFileComponentGetProperty"))(arg_inComponent, arg_inPropertyID, arg_ioPropertyDataSize, arg_outPropertyData);
     private static class Cache_AudioFileComponentSetProperty { internal static nint Value; }
-    public static int AudioFileComponentSetProperty(void* arg_inComponent, uint arg_inPropertyID, uint arg_inPropertyDataSize, void* arg_inPropertyData) =>
-        ((delegate* unmanaged<void*, uint, uint, void*, int>) ObjCRuntime.Export(ref Cache_AudioFileComponentSetProperty.Value, Native.Library, "AudioFileComponentSetProperty"))(arg_inComponent, arg_inPropertyID, arg_inPropertyDataSize, arg_inPropertyData);
+    public static int AudioFileComponentSetProperty(CoreServices.ComponentInstanceRecord* arg_inComponent, uint arg_inPropertyID, uint arg_inPropertyDataSize, void* arg_inPropertyData) =>
+        ((delegate* unmanaged<CoreServices.ComponentInstanceRecord*, uint, uint, void*, int>) ObjCRuntime.Export(ref Cache_AudioFileComponentSetProperty.Value, Native.Library, "AudioFileComponentSetProperty"))(arg_inComponent, arg_inPropertyID, arg_inPropertyDataSize, arg_inPropertyData);
     private static class Cache_AudioFileComponentCountUserData { internal static nint Value; }
-    public static int AudioFileComponentCountUserData(void* arg_inComponent, uint arg_inUserDataID, uint* arg_outNumberItems) =>
-        ((delegate* unmanaged<void*, uint, uint*, int>) ObjCRuntime.Export(ref Cache_AudioFileComponentCountUserData.Value, Native.Library, "AudioFileComponentCountUserData"))(arg_inComponent, arg_inUserDataID, arg_outNumberItems);
+    public static int AudioFileComponentCountUserData(CoreServices.ComponentInstanceRecord* arg_inComponent, uint arg_inUserDataID, uint* arg_outNumberItems) =>
+        ((delegate* unmanaged<CoreServices.ComponentInstanceRecord*, uint, uint*, int>) ObjCRuntime.Export(ref Cache_AudioFileComponentCountUserData.Value, Native.Library, "AudioFileComponentCountUserData"))(arg_inComponent, arg_inUserDataID, arg_outNumberItems);
     private static class Cache_AudioFileComponentGetUserDataSize { internal static nint Value; }
-    public static int AudioFileComponentGetUserDataSize(void* arg_inComponent, uint arg_inUserDataID, uint arg_inIndex, uint* arg_outUserDataSize) =>
-        ((delegate* unmanaged<void*, uint, uint, uint*, int>) ObjCRuntime.Export(ref Cache_AudioFileComponentGetUserDataSize.Value, Native.Library, "AudioFileComponentGetUserDataSize"))(arg_inComponent, arg_inUserDataID, arg_inIndex, arg_outUserDataSize);
+    public static int AudioFileComponentGetUserDataSize(CoreServices.ComponentInstanceRecord* arg_inComponent, uint arg_inUserDataID, uint arg_inIndex, uint* arg_outUserDataSize) =>
+        ((delegate* unmanaged<CoreServices.ComponentInstanceRecord*, uint, uint, uint*, int>) ObjCRuntime.Export(ref Cache_AudioFileComponentGetUserDataSize.Value, Native.Library, "AudioFileComponentGetUserDataSize"))(arg_inComponent, arg_inUserDataID, arg_inIndex, arg_outUserDataSize);
     private static class Cache_AudioFileComponentGetUserDataSize64 { internal static nint Value; }
-    public static int AudioFileComponentGetUserDataSize64(void* arg_inComponent, uint arg_inUserDataID, uint arg_inIndex, ulong* arg_outUserDataSize) =>
-        ((delegate* unmanaged<void*, uint, uint, ulong*, int>) ObjCRuntime.Export(ref Cache_AudioFileComponentGetUserDataSize64.Value, Native.Library, "AudioFileComponentGetUserDataSize64"))(arg_inComponent, arg_inUserDataID, arg_inIndex, arg_outUserDataSize);
+    public static int AudioFileComponentGetUserDataSize64(CoreServices.ComponentInstanceRecord* arg_inComponent, uint arg_inUserDataID, uint arg_inIndex, ulong* arg_outUserDataSize) =>
+        ((delegate* unmanaged<CoreServices.ComponentInstanceRecord*, uint, uint, ulong*, int>) ObjCRuntime.Export(ref Cache_AudioFileComponentGetUserDataSize64.Value, Native.Library, "AudioFileComponentGetUserDataSize64"))(arg_inComponent, arg_inUserDataID, arg_inIndex, arg_outUserDataSize);
     private static class Cache_AudioFileComponentGetUserData { internal static nint Value; }
-    public static int AudioFileComponentGetUserData(void* arg_inComponent, uint arg_inUserDataID, uint arg_inIndex, uint* arg_ioUserDataSize, void* arg_outUserData) =>
-        ((delegate* unmanaged<void*, uint, uint, uint*, void*, int>) ObjCRuntime.Export(ref Cache_AudioFileComponentGetUserData.Value, Native.Library, "AudioFileComponentGetUserData"))(arg_inComponent, arg_inUserDataID, arg_inIndex, arg_ioUserDataSize, arg_outUserData);
+    public static int AudioFileComponentGetUserData(CoreServices.ComponentInstanceRecord* arg_inComponent, uint arg_inUserDataID, uint arg_inIndex, uint* arg_ioUserDataSize, void* arg_outUserData) =>
+        ((delegate* unmanaged<CoreServices.ComponentInstanceRecord*, uint, uint, uint*, void*, int>) ObjCRuntime.Export(ref Cache_AudioFileComponentGetUserData.Value, Native.Library, "AudioFileComponentGetUserData"))(arg_inComponent, arg_inUserDataID, arg_inIndex, arg_ioUserDataSize, arg_outUserData);
     private static class Cache_AudioFileComponentGetUserDataAtOffset { internal static nint Value; }
-    public static int AudioFileComponentGetUserDataAtOffset(void* arg_inComponent, uint arg_inUserDataID, uint arg_inIndex, long arg_inOffset, uint* arg_ioUserDataSize, void* arg_outUserData) =>
-        ((delegate* unmanaged<void*, uint, uint, long, uint*, void*, int>) ObjCRuntime.Export(ref Cache_AudioFileComponentGetUserDataAtOffset.Value, Native.Library, "AudioFileComponentGetUserDataAtOffset"))(arg_inComponent, arg_inUserDataID, arg_inIndex, arg_inOffset, arg_ioUserDataSize, arg_outUserData);
+    public static int AudioFileComponentGetUserDataAtOffset(CoreServices.ComponentInstanceRecord* arg_inComponent, uint arg_inUserDataID, uint arg_inIndex, long arg_inOffset, uint* arg_ioUserDataSize, void* arg_outUserData) =>
+        ((delegate* unmanaged<CoreServices.ComponentInstanceRecord*, uint, uint, long, uint*, void*, int>) ObjCRuntime.Export(ref Cache_AudioFileComponentGetUserDataAtOffset.Value, Native.Library, "AudioFileComponentGetUserDataAtOffset"))(arg_inComponent, arg_inUserDataID, arg_inIndex, arg_inOffset, arg_ioUserDataSize, arg_outUserData);
     private static class Cache_AudioFileComponentSetUserData { internal static nint Value; }
-    public static int AudioFileComponentSetUserData(void* arg_inComponent, uint arg_inUserDataID, uint arg_inIndex, uint arg_inUserDataSize, void* arg_inUserData) =>
-        ((delegate* unmanaged<void*, uint, uint, uint, void*, int>) ObjCRuntime.Export(ref Cache_AudioFileComponentSetUserData.Value, Native.Library, "AudioFileComponentSetUserData"))(arg_inComponent, arg_inUserDataID, arg_inIndex, arg_inUserDataSize, arg_inUserData);
+    public static int AudioFileComponentSetUserData(CoreServices.ComponentInstanceRecord* arg_inComponent, uint arg_inUserDataID, uint arg_inIndex, uint arg_inUserDataSize, void* arg_inUserData) =>
+        ((delegate* unmanaged<CoreServices.ComponentInstanceRecord*, uint, uint, uint, void*, int>) ObjCRuntime.Export(ref Cache_AudioFileComponentSetUserData.Value, Native.Library, "AudioFileComponentSetUserData"))(arg_inComponent, arg_inUserDataID, arg_inIndex, arg_inUserDataSize, arg_inUserData);
     private static class Cache_AudioFileComponentRemoveUserData { internal static nint Value; }
-    public static int AudioFileComponentRemoveUserData(void* arg_inComponent, uint arg_inUserDataID, uint arg_inIndex) =>
-        ((delegate* unmanaged<void*, uint, uint, int>) ObjCRuntime.Export(ref Cache_AudioFileComponentRemoveUserData.Value, Native.Library, "AudioFileComponentRemoveUserData"))(arg_inComponent, arg_inUserDataID, arg_inIndex);
+    public static int AudioFileComponentRemoveUserData(CoreServices.ComponentInstanceRecord* arg_inComponent, uint arg_inUserDataID, uint arg_inIndex) =>
+        ((delegate* unmanaged<CoreServices.ComponentInstanceRecord*, uint, uint, int>) ObjCRuntime.Export(ref Cache_AudioFileComponentRemoveUserData.Value, Native.Library, "AudioFileComponentRemoveUserData"))(arg_inComponent, arg_inUserDataID, arg_inIndex);
     private static class Cache_AudioFileComponentExtensionIsThisFormat { internal static nint Value; }
-    public static int AudioFileComponentExtensionIsThisFormat(void* arg_inComponent, void* arg_inExtension, uint* arg_outResult) =>
-        ((delegate* unmanaged<void*, void*, uint*, int>) ObjCRuntime.Export(ref Cache_AudioFileComponentExtensionIsThisFormat.Value, Native.Library, "AudioFileComponentExtensionIsThisFormat"))(arg_inComponent, arg_inExtension, arg_outResult);
+    public static int AudioFileComponentExtensionIsThisFormat(CoreServices.ComponentInstanceRecord* arg_inComponent, void* arg_inExtension, uint* arg_outResult) =>
+        ((delegate* unmanaged<CoreServices.ComponentInstanceRecord*, void*, uint*, int>) ObjCRuntime.Export(ref Cache_AudioFileComponentExtensionIsThisFormat.Value, Native.Library, "AudioFileComponentExtensionIsThisFormat"))(arg_inComponent, arg_inExtension, arg_outResult);
     private static class Cache_AudioFileComponentFileDataIsThisFormat { internal static nint Value; }
-    public static int AudioFileComponentFileDataIsThisFormat(void* arg_inComponent, uint arg_inDataByteSize, void* arg_inData, uint* arg_outResult) =>
-        ((delegate* unmanaged<void*, uint, void*, uint*, int>) ObjCRuntime.Export(ref Cache_AudioFileComponentFileDataIsThisFormat.Value, Native.Library, "AudioFileComponentFileDataIsThisFormat"))(arg_inComponent, arg_inDataByteSize, arg_inData, arg_outResult);
+    public static int AudioFileComponentFileDataIsThisFormat(CoreServices.ComponentInstanceRecord* arg_inComponent, uint arg_inDataByteSize, void* arg_inData, uint* arg_outResult) =>
+        ((delegate* unmanaged<CoreServices.ComponentInstanceRecord*, uint, void*, uint*, int>) ObjCRuntime.Export(ref Cache_AudioFileComponentFileDataIsThisFormat.Value, Native.Library, "AudioFileComponentFileDataIsThisFormat"))(arg_inComponent, arg_inDataByteSize, arg_inData, arg_outResult);
     private static class Cache_AudioFileComponentFileIsThisFormat { internal static nint Value; }
-    public static int AudioFileComponentFileIsThisFormat(void* arg_inComponent, short arg_inFileRefNum, uint* arg_outResult) =>
-        ((delegate* unmanaged<void*, short, uint*, int>) ObjCRuntime.Export(ref Cache_AudioFileComponentFileIsThisFormat.Value, Native.Library, "AudioFileComponentFileIsThisFormat"))(arg_inComponent, arg_inFileRefNum, arg_outResult);
+    public static int AudioFileComponentFileIsThisFormat(CoreServices.ComponentInstanceRecord* arg_inComponent, short arg_inFileRefNum, uint* arg_outResult) =>
+        ((delegate* unmanaged<CoreServices.ComponentInstanceRecord*, short, uint*, int>) ObjCRuntime.Export(ref Cache_AudioFileComponentFileIsThisFormat.Value, Native.Library, "AudioFileComponentFileIsThisFormat"))(arg_inComponent, arg_inFileRefNum, arg_outResult);
     private static class Cache_AudioFileComponentDataIsThisFormat { internal static nint Value; }
-    public static int AudioFileComponentDataIsThisFormat(void* arg_inComponent, void* arg_inClientData, void* arg_inReadFunc, void* arg_inWriteFunc, void* arg_inGetSizeFunc, void* arg_inSetSizeFunc, uint* arg_outResult) =>
-        ((delegate* unmanaged<void*, void*, void*, void*, void*, void*, uint*, int>) ObjCRuntime.Export(ref Cache_AudioFileComponentDataIsThisFormat.Value, Native.Library, "AudioFileComponentDataIsThisFormat"))(arg_inComponent, arg_inClientData, arg_inReadFunc, arg_inWriteFunc, arg_inGetSizeFunc, arg_inSetSizeFunc, arg_outResult);
+    public static int AudioFileComponentDataIsThisFormat(CoreServices.ComponentInstanceRecord* arg_inComponent, void* arg_inClientData, void* arg_inReadFunc, void* arg_inWriteFunc, void* arg_inGetSizeFunc, void* arg_inSetSizeFunc, uint* arg_outResult) =>
+        ((delegate* unmanaged<CoreServices.ComponentInstanceRecord*, void*, void*, void*, void*, void*, uint*, int>) ObjCRuntime.Export(ref Cache_AudioFileComponentDataIsThisFormat.Value, Native.Library, "AudioFileComponentDataIsThisFormat"))(arg_inComponent, arg_inClientData, arg_inReadFunc, arg_inWriteFunc, arg_inGetSizeFunc, arg_inSetSizeFunc, arg_outResult);
     private static class Cache_AudioFileComponentGetGlobalInfoSize { internal static nint Value; }
-    public static int AudioFileComponentGetGlobalInfoSize(void* arg_inComponent, uint arg_inPropertyID, uint arg_inSpecifierSize, void* arg_inSpecifier, uint* arg_outPropertySize) =>
-        ((delegate* unmanaged<void*, uint, uint, void*, uint*, int>) ObjCRuntime.Export(ref Cache_AudioFileComponentGetGlobalInfoSize.Value, Native.Library, "AudioFileComponentGetGlobalInfoSize"))(arg_inComponent, arg_inPropertyID, arg_inSpecifierSize, arg_inSpecifier, arg_outPropertySize);
+    public static int AudioFileComponentGetGlobalInfoSize(CoreServices.ComponentInstanceRecord* arg_inComponent, uint arg_inPropertyID, uint arg_inSpecifierSize, void* arg_inSpecifier, uint* arg_outPropertySize) =>
+        ((delegate* unmanaged<CoreServices.ComponentInstanceRecord*, uint, uint, void*, uint*, int>) ObjCRuntime.Export(ref Cache_AudioFileComponentGetGlobalInfoSize.Value, Native.Library, "AudioFileComponentGetGlobalInfoSize"))(arg_inComponent, arg_inPropertyID, arg_inSpecifierSize, arg_inSpecifier, arg_outPropertySize);
     private static class Cache_AudioFileComponentGetGlobalInfo { internal static nint Value; }
-    public static int AudioFileComponentGetGlobalInfo(void* arg_inComponent, uint arg_inPropertyID, uint arg_inSpecifierSize, void* arg_inSpecifier, uint* arg_ioPropertyDataSize, void* arg_outPropertyData) =>
-        ((delegate* unmanaged<void*, uint, uint, void*, uint*, void*, int>) ObjCRuntime.Export(ref Cache_AudioFileComponentGetGlobalInfo.Value, Native.Library, "AudioFileComponentGetGlobalInfo"))(arg_inComponent, arg_inPropertyID, arg_inSpecifierSize, arg_inSpecifier, arg_ioPropertyDataSize, arg_outPropertyData);
+    public static int AudioFileComponentGetGlobalInfo(CoreServices.ComponentInstanceRecord* arg_inComponent, uint arg_inPropertyID, uint arg_inSpecifierSize, void* arg_inSpecifier, uint* arg_ioPropertyDataSize, void* arg_outPropertyData) =>
+        ((delegate* unmanaged<CoreServices.ComponentInstanceRecord*, uint, uint, void*, uint*, void*, int>) ObjCRuntime.Export(ref Cache_AudioFileComponentGetGlobalInfo.Value, Native.Library, "AudioFileComponentGetGlobalInfo"))(arg_inComponent, arg_inPropertyID, arg_inSpecifierSize, arg_inSpecifier, arg_ioPropertyDataSize, arg_outPropertyData);
     private static class Cache_AudioFileComponentCreate { internal static nint Value; }
-    public static int AudioFileComponentCreate(void* arg_inComponent, void* arg_inParentRef, void* arg_inFileName, CoreAudioTypes.AudioStreamBasicDescription* arg_inFormat, uint arg_inFlags, void* arg_outNewFileRef) =>
-        ((delegate* unmanaged<void*, void*, void*, CoreAudioTypes.AudioStreamBasicDescription*, uint, void*, int>) ObjCRuntime.Export(ref Cache_AudioFileComponentCreate.Value, Native.Library, "AudioFileComponentCreate"))(arg_inComponent, arg_inParentRef, arg_inFileName, arg_inFormat, arg_inFlags, arg_outNewFileRef);
+    public static int AudioFileComponentCreate(CoreServices.ComponentInstanceRecord* arg_inComponent, CoreServices.FSRef* arg_inParentRef, void* arg_inFileName, CoreAudioTypes.AudioStreamBasicDescription* arg_inFormat, uint arg_inFlags, CoreServices.FSRef* arg_outNewFileRef) =>
+        ((delegate* unmanaged<CoreServices.ComponentInstanceRecord*, CoreServices.FSRef*, void*, CoreAudioTypes.AudioStreamBasicDescription*, uint, CoreServices.FSRef*, int>) ObjCRuntime.Export(ref Cache_AudioFileComponentCreate.Value, Native.Library, "AudioFileComponentCreate"))(arg_inComponent, arg_inParentRef, arg_inFileName, arg_inFormat, arg_inFlags, arg_outNewFileRef);
     private static class Cache_AudioFileComponentInitialize { internal static nint Value; }
-    public static int AudioFileComponentInitialize(void* arg_inComponent, void* arg_inFileRef, CoreAudioTypes.AudioStreamBasicDescription* arg_inFormat, uint arg_inFlags) =>
-        ((delegate* unmanaged<void*, void*, CoreAudioTypes.AudioStreamBasicDescription*, uint, int>) ObjCRuntime.Export(ref Cache_AudioFileComponentInitialize.Value, Native.Library, "AudioFileComponentInitialize"))(arg_inComponent, arg_inFileRef, arg_inFormat, arg_inFlags);
+    public static int AudioFileComponentInitialize(CoreServices.ComponentInstanceRecord* arg_inComponent, CoreServices.FSRef* arg_inFileRef, CoreAudioTypes.AudioStreamBasicDescription* arg_inFormat, uint arg_inFlags) =>
+        ((delegate* unmanaged<CoreServices.ComponentInstanceRecord*, CoreServices.FSRef*, CoreAudioTypes.AudioStreamBasicDescription*, uint, int>) ObjCRuntime.Export(ref Cache_AudioFileComponentInitialize.Value, Native.Library, "AudioFileComponentInitialize"))(arg_inComponent, arg_inFileRef, arg_inFormat, arg_inFlags);
     private static class Cache_AudioFileComponentOpenFile { internal static nint Value; }
-    public static int AudioFileComponentOpenFile(void* arg_inComponent, void* arg_inFileRef, sbyte arg_inPermissions, short arg_inRefNum) =>
-        ((delegate* unmanaged<void*, void*, sbyte, short, int>) ObjCRuntime.Export(ref Cache_AudioFileComponentOpenFile.Value, Native.Library, "AudioFileComponentOpenFile"))(arg_inComponent, arg_inFileRef, arg_inPermissions, arg_inRefNum);
+    public static int AudioFileComponentOpenFile(CoreServices.ComponentInstanceRecord* arg_inComponent, CoreServices.FSRef* arg_inFileRef, sbyte arg_inPermissions, short arg_inRefNum) =>
+        ((delegate* unmanaged<CoreServices.ComponentInstanceRecord*, CoreServices.FSRef*, sbyte, short, int>) ObjCRuntime.Export(ref Cache_AudioFileComponentOpenFile.Value, Native.Library, "AudioFileComponentOpenFile"))(arg_inComponent, arg_inFileRef, arg_inPermissions, arg_inRefNum);
     private static class Cache_CAClockNew { internal static nint Value; }
     public static int CAClockNew(uint arg_inReservedFlags, void** arg_outCAClock) =>
         ((delegate* unmanaged<uint, void**, int>) ObjCRuntime.Export(ref Cache_CAClockNew.Value, Native.Library, "CAClockNew"))(arg_inReservedFlags, arg_outCAClock);
@@ -2787,11 +4406,11 @@ public static unsafe partial class AudioToolbox
     public static int CAClockBarBeatTimeToBeats(void* arg_inCAClock, AudioToolbox.CABarBeatTime* arg_inBarBeatTime, double* arg_outBeats) =>
         ((delegate* unmanaged<void*, AudioToolbox.CABarBeatTime*, double*, int>) ObjCRuntime.Export(ref Cache_CAClockBarBeatTimeToBeats.Value, Native.Library, "CAClockBarBeatTimeToBeats"))(arg_inCAClock, arg_inBarBeatTime, arg_outBeats);
     private static class Cache_CAClockParseMIDI { internal static nint Value; }
-    public static int CAClockParseMIDI(void* arg_inCAClock, void* arg_inMIDIPacketList) =>
-        ((delegate* unmanaged<void*, void*, int>) ObjCRuntime.Export(ref Cache_CAClockParseMIDI.Value, Native.Library, "CAClockParseMIDI"))(arg_inCAClock, arg_inMIDIPacketList);
+    public static int CAClockParseMIDI(void* arg_inCAClock, CoreMIDI.MIDIPacketList* arg_inMIDIPacketList) =>
+        ((delegate* unmanaged<void*, CoreMIDI.MIDIPacketList*, int>) ObjCRuntime.Export(ref Cache_CAClockParseMIDI.Value, Native.Library, "CAClockParseMIDI"))(arg_inCAClock, arg_inMIDIPacketList);
     private static class Cache_GetNameFromSoundBank { internal static nint Value; }
-    public static int GetNameFromSoundBank(void* arg_inSoundBankRef, void** arg_outName) =>
-        ((delegate* unmanaged<void*, void**, int>) ObjCRuntime.Export(ref Cache_GetNameFromSoundBank.Value, Native.Library, "GetNameFromSoundBank"))(arg_inSoundBankRef, arg_outName);
+    public static int GetNameFromSoundBank(CoreServices.FSRef* arg_inSoundBankRef, void** arg_outName) =>
+        ((delegate* unmanaged<CoreServices.FSRef*, void**, int>) ObjCRuntime.Export(ref Cache_GetNameFromSoundBank.Value, Native.Library, "GetNameFromSoundBank"))(arg_inSoundBankRef, arg_outName);
     private static class Cache_CopyNameFromSoundBank { internal static nint Value; }
     public static int CopyNameFromSoundBank(void* arg_inURL, void** arg_outName) =>
         ((delegate* unmanaged<void*, void**, int>) ObjCRuntime.Export(ref Cache_CopyNameFromSoundBank.Value, Native.Library, "CopyNameFromSoundBank"))(arg_inURL, arg_outName);

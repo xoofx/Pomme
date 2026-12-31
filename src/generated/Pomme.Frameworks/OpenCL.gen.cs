@@ -32,6 +32,20 @@ public static unsafe partial class OpenCL
         [FieldOffset(0)] public nuint origin;
         [FieldOffset(8)] public nuint size;
     }
+    [StructLayout(LayoutKind.Explicit, Size = 80, Pack = 8)]
+    public partial struct _cl_ndrange
+    {
+        [FieldOffset(0)] public nuint work_dim;
+        [System.Runtime.CompilerServices.InlineArray(3)]
+        public struct Array_global_work_offset { private nuint _element0; }
+        [FieldOffset(8)] public Array_global_work_offset global_work_offset;
+        [System.Runtime.CompilerServices.InlineArray(3)]
+        public struct Array_global_work_size { private nuint _element0; }
+        [FieldOffset(32)] public Array_global_work_size global_work_size;
+        [System.Runtime.CompilerServices.InlineArray(3)]
+        public struct Array_local_work_size { private nuint _element0; }
+        [FieldOffset(56)] public Array_local_work_size local_work_size;
+    }
     public enum clk_sampler_type : uint
     {
         __CLK_ADDRESS_BASE = unchecked((uint)0),

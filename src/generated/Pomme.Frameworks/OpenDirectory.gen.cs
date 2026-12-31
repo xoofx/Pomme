@@ -699,6 +699,31 @@ public static unsafe partial class OpenDirectory
         kODErrorDaemonError = unchecked((uint)10002),
         kODErrorPluginOperationTimeout = unchecked((uint)10003),
     }
+    public const uint kODNodeTypeAuthentication = unchecked((uint)8705);
+    public const uint kODNodeTypeContacts = unchecked((uint)8708);
+    public const uint kODNodeTypeNetwork = unchecked((uint)8709);
+    public const uint kODNodeTypeLocalNodes = unchecked((uint)8704);
+    public const uint kODNodeTypeConfigure = unchecked((uint)8706);
+    public const uint kODMatchAny = unchecked((uint)1);
+    public const uint kODMatchEqualTo = unchecked((uint)8193);
+    public const uint kODMatchBeginsWith = unchecked((uint)8194);
+    public const uint kODMatchContains = unchecked((uint)8196);
+    public const uint kODMatchEndsWith = unchecked((uint)8195);
+    public const uint kODMatchInsensitiveEqualTo = unchecked((uint)8449);
+    public const uint kODMatchInsensitiveBeginsWith = unchecked((uint)8450);
+    public const uint kODMatchInsensitiveContains = unchecked((uint)8452);
+    public const uint kODMatchInsensitiveEndsWith = unchecked((uint)8451);
+    public const uint kODMatchGreaterThan = unchecked((uint)8198);
+    public const uint kODMatchLessThan = unchecked((uint)8199);
+    public const int kODExpirationTimeExpired = unchecked((int)0);
+    public const int kODExpirationTimeNeverExpires = unchecked((int)-1);
+    public const uint ODPacketSigningDisabled = unchecked((uint)0);
+    public const uint ODPacketSigningAllow = unchecked((uint)1);
+    public const uint ODPacketSigningRequired = unchecked((uint)2);
+    public const uint ODPacketEncryptionDisabled = unchecked((uint)0);
+    public const uint ODPacketEncryptionAllow = unchecked((uint)1);
+    public const uint ODPacketEncryptionRequired = unchecked((uint)2);
+    public const uint ODPacketEncryptionSSL = unchecked((uint)3);
     private static class Cache_ODContextGetTypeID { internal static nint Value; }
     public static ulong ODContextGetTypeID() =>
         ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_ODContextGetTypeID.Value, Native.Library, "ODContextGetTypeID"))();

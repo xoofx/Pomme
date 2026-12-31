@@ -51,6 +51,17 @@ public static unsafe partial class ServiceManagement
         SMAppServiceStatusRequiresApproval = unchecked((long)2),
         SMAppServiceStatusNotFound = unchecked((long)3),
     }
+    public const uint kSMErrorInternalFailure = unchecked((uint)2);
+    public const uint kSMErrorInvalidSignature = unchecked((uint)3);
+    public const uint kSMErrorAuthorizationFailure = unchecked((uint)4);
+    public const uint kSMErrorToolNotValid = unchecked((uint)5);
+    public const uint kSMErrorJobNotFound = unchecked((uint)6);
+    public const uint kSMErrorServiceUnavailable = unchecked((uint)7);
+    public const uint kSMErrorJobPlistNotFound = unchecked((uint)8);
+    public const uint kSMErrorJobMustBeEnabled = unchecked((uint)9);
+    public const uint kSMErrorInvalidPlist = unchecked((uint)10);
+    public const uint kSMErrorLaunchDeniedByUser = unchecked((uint)11);
+    public const uint kSMErrorAlreadyRegistered = unchecked((uint)12);
     private static class Cache_SMLoginItemSetEnabled { internal static nint Value; }
     public static byte SMLoginItemSetEnabled(void* arg_identifier, byte arg_enabled) =>
         ((delegate* unmanaged<void*, byte, byte>) ObjCRuntime.Export(ref Cache_SMLoginItemSetEnabled.Value, Native.Library, "SMLoginItemSetEnabled"))(arg_identifier, arg_enabled);

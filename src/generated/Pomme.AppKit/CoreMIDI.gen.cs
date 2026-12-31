@@ -6,6 +6,15 @@ public static unsafe partial class CoreMIDI
 {
     internal const string CoreMIDILibraryName = "/System/Library/Frameworks/CoreMIDI.framework/CoreMIDI";
     internal static class Native { internal static readonly nint Library = ObjCRuntime.LoadLibrary(CoreMIDILibraryName); }
+    [StructLayout(LayoutKind.Explicit, Size = 276, Pack = 4)]
+    public partial struct MIDIEventList
+    {
+        [FieldOffset(0)] public CoreMIDI.MIDIProtocolID protocol;
+        [FieldOffset(4)] public uint numPackets;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_packet { private CoreMIDI.MIDIEventPacket _element0; }
+        [FieldOffset(8)] public Array_packet packet;
+    }
     public readonly partial struct MIDICIProfileState(nint handle) : ObjCRuntime.IObjCObject
     {
         public nint Handle { get; } = handle;
@@ -51,6 +60,27 @@ public static unsafe partial class CoreMIDI
         public Foundation.NSData ProfileID() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSData>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ProfileID.Value, Native.Library, "profileID"u8));
     }
+    [StructLayout(LayoutKind.Explicit, Size = 272, Pack = 4)]
+    public partial struct MIDIPacketList
+    {
+        [FieldOffset(0)] public uint numPackets;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_packet { private CoreMIDI.MIDIPacket _element0; }
+        [FieldOffset(4)] public Array_packet packet;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 40, Pack = 8)]
+    public partial struct MIDISysexSendRequest
+    {
+        [FieldOffset(0)] public uint destination;
+        [FieldOffset(8)] public byte* data;
+        [FieldOffset(16)] public uint bytesToSend;
+        [FieldOffset(20)] public byte complete;
+        [System.Runtime.CompilerServices.InlineArray(3)]
+        public struct Array_reserved { private byte _element0; }
+        [FieldOffset(21)] public Array_reserved reserved;
+        [FieldOffset(24)] public void* completionProc;
+        [FieldOffset(32)] public void* completionRefCon;
+    }
     [StructLayout(LayoutKind.Explicit, Size = 40, Pack = 8)]
     public partial struct MIDISysexSendRequestUMP
     {
@@ -66,6 +96,24 @@ public static unsafe partial class CoreMIDI
     {
         [FieldOffset(0)] public CoreMIDI.MIDINotificationMessageID messageID;
         [FieldOffset(4)] public uint messageSize;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 268, Pack = 4)]
+    public partial struct MIDIEventPacket
+    {
+        [FieldOffset(0)] public ulong timeStamp;
+        [FieldOffset(8)] public uint wordCount;
+        [System.Runtime.CompilerServices.InlineArray(64)]
+        public struct Array_words { private uint _element0; }
+        [FieldOffset(12)] public Array_words words;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 268, Pack = 4)]
+    public partial struct MIDIPacket
+    {
+        [FieldOffset(0)] public ulong timeStamp;
+        [FieldOffset(8)] public ushort length;
+        [System.Runtime.CompilerServices.InlineArray(256)]
+        public struct Array_data { private byte _element0; }
+        [FieldOffset(10)] public Array_data data;
     }
     [StructLayout(LayoutKind.Explicit, Size = 24, Pack = 4)]
     public partial struct MIDIObjectAddRemoveNotification
@@ -94,6 +142,13 @@ public static unsafe partial class CoreMIDI
         [FieldOffset(8)] public uint driverDevice;
         [FieldOffset(12)] public int errorCode;
     }
+    [StructLayout(LayoutKind.Explicit, Size = 128, Pack = 1)]
+    public partial struct MIDIValueMap
+    {
+        [System.Runtime.CompilerServices.InlineArray(128)]
+        public struct Array_value { private byte _element0; }
+        [FieldOffset(0)] public Array_value value;
+    }
     [StructLayout(LayoutKind.Explicit, Size = 4, Pack = 2)]
     public partial struct MIDITransform
     {
@@ -114,6 +169,45 @@ public static unsafe partial class CoreMIDI
     {
         [FieldOffset(0)] public uint endpointRef;
         [FieldOffset(4)] public int uniqueID;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 204, Pack = 4)]
+    public partial struct MIDIThruConnectionParams
+    {
+        [FieldOffset(0)] public uint version;
+        [FieldOffset(4)] public uint numSources;
+        [System.Runtime.CompilerServices.InlineArray(8)]
+        public struct Array_sources { private CoreMIDI.MIDIThruConnectionEndpoint _element0; }
+        [FieldOffset(8)] public Array_sources sources;
+        [FieldOffset(72)] public uint numDestinations;
+        [System.Runtime.CompilerServices.InlineArray(8)]
+        public struct Array_destinations { private CoreMIDI.MIDIThruConnectionEndpoint _element0; }
+        [FieldOffset(76)] public Array_destinations destinations;
+        [System.Runtime.CompilerServices.InlineArray(16)]
+        public struct Array_channelMap { private byte _element0; }
+        [FieldOffset(140)] public Array_channelMap channelMap;
+        [FieldOffset(156)] public byte lowVelocity;
+        [FieldOffset(157)] public byte highVelocity;
+        [FieldOffset(158)] public byte lowNote;
+        [FieldOffset(159)] public byte highNote;
+        [FieldOffset(160)] public CoreMIDI.MIDITransform noteNumber;
+        [FieldOffset(164)] public CoreMIDI.MIDITransform velocity;
+        [FieldOffset(168)] public CoreMIDI.MIDITransform keyPressure;
+        [FieldOffset(172)] public CoreMIDI.MIDITransform channelPressure;
+        [FieldOffset(176)] public CoreMIDI.MIDITransform programChange;
+        [FieldOffset(180)] public CoreMIDI.MIDITransform pitchBend;
+        [FieldOffset(184)] public byte filterOutSysEx;
+        [FieldOffset(185)] public byte filterOutMTC;
+        [FieldOffset(186)] public byte filterOutBeatClock;
+        [FieldOffset(187)] public byte filterOutTuneRequest;
+        [System.Runtime.CompilerServices.InlineArray(3)]
+        public struct Array_reserved2 { private byte _element0; }
+        [FieldOffset(188)] public Array_reserved2 reserved2;
+        [FieldOffset(191)] public byte filterOutAllControls;
+        [FieldOffset(192)] public ushort numControlTransforms;
+        [FieldOffset(194)] public ushort numMaps;
+        [System.Runtime.CompilerServices.InlineArray(4)]
+        public struct Array_reserved3 { private ushort _element0; }
+        [FieldOffset(196)] public Array_reserved3 reserved3;
     }
     [StructLayout(LayoutKind.Explicit, Size = 112, Pack = 8)]
     public partial struct MIDIDriverInterface
@@ -153,6 +247,20 @@ public static unsafe partial class CoreMIDI
         [FieldOffset(4)] public uint word1;
         [FieldOffset(8)] public uint word2;
         [FieldOffset(12)] public uint word3;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 3, Pack = 1)]
+    public partial struct MIDI2DeviceManufacturer
+    {
+        [System.Runtime.CompilerServices.InlineArray(3)]
+        public struct Array_sysExIDByte { private byte _element0; }
+        [FieldOffset(0)] public Array_sysExIDByte sysExIDByte;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 4, Pack = 1)]
+    public partial struct MIDI2DeviceRevisionLevel
+    {
+        [System.Runtime.CompilerServices.InlineArray(4)]
+        public struct Array_revisionLevel { private byte _element0; }
+        [FieldOffset(0)] public Array_revisionLevel revisionLevel;
     }
     [StructLayout(LayoutKind.Explicit, Size = 5, Pack = 1)]
     public partial struct MIDICIProfileIDStandard
@@ -284,12 +392,21 @@ public static unsafe partial class CoreMIDI
         private static nint s_class;
         public static ObjCRuntime.ObjCClass ClassStatic => ObjCRuntime.GetClass(ref s_class, Native.Library, "MIDI2DeviceInfo"u8);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
+        private static class Cache_InitWithManufacturerIDFamilyModelNumberRevisionLevel { internal static nint Value; }
+        public MIDI2DeviceInfo InitWithManufacturerIDFamilyModelNumberRevisionLevel(CoreMIDI.MIDI2DeviceManufacturer arg_manufacturerID, ushort arg_family, ushort arg_modelNumber, CoreMIDI.MIDI2DeviceRevisionLevel arg_revisionLevel) =>
+            ((delegate* unmanaged<nint, nint, CoreMIDI.MIDI2DeviceManufacturer, ushort, ushort, CoreMIDI.MIDI2DeviceRevisionLevel, MIDI2DeviceInfo>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithManufacturerIDFamilyModelNumberRevisionLevel.Value, Native.Library, "initWithManufacturerID:family:modelNumber:revisionLevel:"u8), arg_manufacturerID, arg_family, arg_modelNumber, arg_revisionLevel);
+        private static class Cache_ManufacturerID { internal static nint Value; }
+        public CoreMIDI.MIDI2DeviceManufacturer ManufacturerID() =>
+            ((delegate* unmanaged<nint, nint, CoreMIDI.MIDI2DeviceManufacturer>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ManufacturerID.Value, Native.Library, "manufacturerID"u8));
         private static class Cache_Family { internal static nint Value; }
         public ushort Family() =>
             ((delegate* unmanaged<nint, nint, ushort>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Family.Value, Native.Library, "family"u8));
         private static class Cache_ModelNumber { internal static nint Value; }
         public ushort ModelNumber() =>
             ((delegate* unmanaged<nint, nint, ushort>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ModelNumber.Value, Native.Library, "modelNumber"u8));
+        private static class Cache_RevisionLevel { internal static nint Value; }
+        public CoreMIDI.MIDI2DeviceRevisionLevel RevisionLevel() =>
+            ((delegate* unmanaged<nint, nint, CoreMIDI.MIDI2DeviceRevisionLevel>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RevisionLevel.Value, Native.Library, "revisionLevel"u8));
     }
     public readonly partial struct MIDIUMPEndpoint(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -528,6 +645,25 @@ public static unsafe partial class CoreMIDI
         private static class Cache_DiscoveredCIDevices { internal static nint Value; }
         public Foundation.NSArray DiscoveredCIDevices() =>
             ((delegate* unmanaged<nint, nint, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_DiscoveredCIDevices.Value, Native.Library, "discoveredCIDevices"u8));
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 16, Pack = 1)]
+    public partial struct MIDICIDeviceIdentification
+    {
+        [System.Runtime.CompilerServices.InlineArray(3)]
+        public struct Array_manufacturer { private byte _element0; }
+        [FieldOffset(0)] public Array_manufacturer manufacturer;
+        [System.Runtime.CompilerServices.InlineArray(2)]
+        public struct Array_family { private byte _element0; }
+        [FieldOffset(3)] public Array_family family;
+        [System.Runtime.CompilerServices.InlineArray(2)]
+        public struct Array_modelNumber { private byte _element0; }
+        [FieldOffset(5)] public Array_modelNumber modelNumber;
+        [System.Runtime.CompilerServices.InlineArray(4)]
+        public struct Array_revisionLevel { private byte _element0; }
+        [FieldOffset(7)] public Array_revisionLevel revisionLevel;
+        [System.Runtime.CompilerServices.InlineArray(5)]
+        public struct Array_reserved { private byte _element0; }
+        [FieldOffset(11)] public Array_reserved reserved;
     }
     public readonly partial struct MIDICIDeviceInfo(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -957,6 +1093,24 @@ public static unsafe partial class CoreMIDI
         kMIDIUMPProtocolOptionsMIDI1 = unchecked((byte)1),
         kMIDIUMPProtocolOptionsMIDI2 = unchecked((byte)2),
     }
+    public const int kMIDIInvalidClient = unchecked((int)-10830);
+    public const int kMIDIInvalidPort = unchecked((int)-10831);
+    public const int kMIDIWrongEndpointType = unchecked((int)-10832);
+    public const int kMIDINoConnection = unchecked((int)-10833);
+    public const int kMIDIUnknownEndpoint = unchecked((int)-10834);
+    public const int kMIDIUnknownProperty = unchecked((int)-10835);
+    public const int kMIDIWrongPropertyType = unchecked((int)-10836);
+    public const int kMIDINoCurrentSetup = unchecked((int)-10837);
+    public const int kMIDIMessageSendErr = unchecked((int)-10838);
+    public const int kMIDIServerStartErr = unchecked((int)-10839);
+    public const int kMIDISetupFormatErr = unchecked((int)-10840);
+    public const int kMIDIWrongThread = unchecked((int)-10841);
+    public const int kMIDIObjectNotFound = unchecked((int)-10842);
+    public const int kMIDIIDNotUnique = unchecked((int)-10843);
+    public const int kMIDINotPermitted = unchecked((int)-10844);
+    public const int kMIDIUnknownError = unchecked((int)-10845);
+    public const int kMIDIInvalidUniqueID = unchecked((int)0);
+    public const uint kMIDIThruConnection_MaxEndpoints = unchecked((uint)8);
     private static class Cache_MIDIClientCreate { internal static nint Value; }
     public static int MIDIClientCreate(void* arg_name, void* arg_notifyProc, void* arg_notifyRefCon, uint* arg_outClient) =>
         ((delegate* unmanaged<void*, void*, void*, uint*, int>) ObjCRuntime.Export(ref Cache_MIDIClientCreate.Value, Native.Library, "MIDIClientCreate"))(arg_name, arg_notifyProc, arg_notifyRefCon, arg_outClient);
@@ -1087,14 +1241,14 @@ public static unsafe partial class CoreMIDI
     public static int MIDIObjectFindByUniqueID(int arg_inUniqueID, uint* arg_outObject, CoreMIDI.MIDIObjectType* arg_outObjectType) =>
         ((delegate* unmanaged<int, uint*, CoreMIDI.MIDIObjectType*, int>) ObjCRuntime.Export(ref Cache_MIDIObjectFindByUniqueID.Value, Native.Library, "MIDIObjectFindByUniqueID"))(arg_inUniqueID, arg_outObject, arg_outObjectType);
     private static class Cache_MIDISendEventList { internal static nint Value; }
-    public static int MIDISendEventList(uint arg_port, uint arg_dest, void* arg_evtlist) =>
-        ((delegate* unmanaged<uint, uint, void*, int>) ObjCRuntime.Export(ref Cache_MIDISendEventList.Value, Native.Library, "MIDISendEventList"))(arg_port, arg_dest, arg_evtlist);
+    public static int MIDISendEventList(uint arg_port, uint arg_dest, CoreMIDI.MIDIEventList* arg_evtlist) =>
+        ((delegate* unmanaged<uint, uint, CoreMIDI.MIDIEventList*, int>) ObjCRuntime.Export(ref Cache_MIDISendEventList.Value, Native.Library, "MIDISendEventList"))(arg_port, arg_dest, arg_evtlist);
     private static class Cache_MIDISend { internal static nint Value; }
-    public static int MIDISend(uint arg_port, uint arg_dest, void* arg_pktlist) =>
-        ((delegate* unmanaged<uint, uint, void*, int>) ObjCRuntime.Export(ref Cache_MIDISend.Value, Native.Library, "MIDISend"))(arg_port, arg_dest, arg_pktlist);
+    public static int MIDISend(uint arg_port, uint arg_dest, CoreMIDI.MIDIPacketList* arg_pktlist) =>
+        ((delegate* unmanaged<uint, uint, CoreMIDI.MIDIPacketList*, int>) ObjCRuntime.Export(ref Cache_MIDISend.Value, Native.Library, "MIDISend"))(arg_port, arg_dest, arg_pktlist);
     private static class Cache_MIDISendSysex { internal static nint Value; }
-    public static int MIDISendSysex(void* arg_request) =>
-        ((delegate* unmanaged<void*, int>) ObjCRuntime.Export(ref Cache_MIDISendSysex.Value, Native.Library, "MIDISendSysex"))(arg_request);
+    public static int MIDISendSysex(CoreMIDI.MIDISysexSendRequest* arg_request) =>
+        ((delegate* unmanaged<CoreMIDI.MIDISysexSendRequest*, int>) ObjCRuntime.Export(ref Cache_MIDISendSysex.Value, Native.Library, "MIDISendSysex"))(arg_request);
     private static class Cache_MIDISendUMPSysex { internal static nint Value; }
     public static int MIDISendUMPSysex(CoreMIDI.MIDISysexSendRequestUMP* arg_umpRequest) =>
         ((delegate* unmanaged<CoreMIDI.MIDISysexSendRequestUMP*, int>) ObjCRuntime.Export(ref Cache_MIDISendUMPSysex.Value, Native.Library, "MIDISendUMPSysex"))(arg_umpRequest);
@@ -1102,14 +1256,14 @@ public static unsafe partial class CoreMIDI
     public static int MIDISendUMPSysex8(CoreMIDI.MIDISysexSendRequestUMP* arg_umpRequest) =>
         ((delegate* unmanaged<CoreMIDI.MIDISysexSendRequestUMP*, int>) ObjCRuntime.Export(ref Cache_MIDISendUMPSysex8.Value, Native.Library, "MIDISendUMPSysex8"))(arg_umpRequest);
     private static class Cache_MIDIEventPacketSysexBytesForGroup { internal static nint Value; }
-    public static int MIDIEventPacketSysexBytesForGroup(void* arg_pkt, byte arg_groupIndex, void** arg_outData) =>
-        ((delegate* unmanaged<void*, byte, void**, int>) ObjCRuntime.Export(ref Cache_MIDIEventPacketSysexBytesForGroup.Value, Native.Library, "MIDIEventPacketSysexBytesForGroup"))(arg_pkt, arg_groupIndex, arg_outData);
+    public static int MIDIEventPacketSysexBytesForGroup(CoreMIDI.MIDIEventPacket* arg_pkt, byte arg_groupIndex, void** arg_outData) =>
+        ((delegate* unmanaged<CoreMIDI.MIDIEventPacket*, byte, void**, int>) ObjCRuntime.Export(ref Cache_MIDIEventPacketSysexBytesForGroup.Value, Native.Library, "MIDIEventPacketSysexBytesForGroup"))(arg_pkt, arg_groupIndex, arg_outData);
     private static class Cache_MIDIReceivedEventList { internal static nint Value; }
-    public static int MIDIReceivedEventList(uint arg_src, void* arg_evtlist) =>
-        ((delegate* unmanaged<uint, void*, int>) ObjCRuntime.Export(ref Cache_MIDIReceivedEventList.Value, Native.Library, "MIDIReceivedEventList"))(arg_src, arg_evtlist);
+    public static int MIDIReceivedEventList(uint arg_src, CoreMIDI.MIDIEventList* arg_evtlist) =>
+        ((delegate* unmanaged<uint, CoreMIDI.MIDIEventList*, int>) ObjCRuntime.Export(ref Cache_MIDIReceivedEventList.Value, Native.Library, "MIDIReceivedEventList"))(arg_src, arg_evtlist);
     private static class Cache_MIDIReceived { internal static nint Value; }
-    public static int MIDIReceived(uint arg_src, void* arg_pktlist) =>
-        ((delegate* unmanaged<uint, void*, int>) ObjCRuntime.Export(ref Cache_MIDIReceived.Value, Native.Library, "MIDIReceived"))(arg_src, arg_pktlist);
+    public static int MIDIReceived(uint arg_src, CoreMIDI.MIDIPacketList* arg_pktlist) =>
+        ((delegate* unmanaged<uint, CoreMIDI.MIDIPacketList*, int>) ObjCRuntime.Export(ref Cache_MIDIReceived.Value, Native.Library, "MIDIReceived"))(arg_src, arg_pktlist);
     private static class Cache_MIDIFlushOutput { internal static nint Value; }
     public static int MIDIFlushOutput(uint arg_dest) =>
         ((delegate* unmanaged<uint, int>) ObjCRuntime.Export(ref Cache_MIDIFlushOutput.Value, Native.Library, "MIDIFlushOutput"))(arg_dest);
@@ -1117,17 +1271,17 @@ public static unsafe partial class CoreMIDI
     public static int MIDIRestart() =>
         ((delegate* unmanaged<int>) ObjCRuntime.Export(ref Cache_MIDIRestart.Value, Native.Library, "MIDIRestart"))();
     private static class Cache_MIDIEventListInit { internal static nint Value; }
-    public static void* MIDIEventListInit(void* arg_evtlist, CoreMIDI.MIDIProtocolID arg_protocol) =>
-        ((delegate* unmanaged<void*, CoreMIDI.MIDIProtocolID, void*>) ObjCRuntime.Export(ref Cache_MIDIEventListInit.Value, Native.Library, "MIDIEventListInit"))(arg_evtlist, arg_protocol);
+    public static CoreMIDI.MIDIEventPacket* MIDIEventListInit(CoreMIDI.MIDIEventList* arg_evtlist, CoreMIDI.MIDIProtocolID arg_protocol) =>
+        ((delegate* unmanaged<CoreMIDI.MIDIEventList*, CoreMIDI.MIDIProtocolID, CoreMIDI.MIDIEventPacket*>) ObjCRuntime.Export(ref Cache_MIDIEventListInit.Value, Native.Library, "MIDIEventListInit"))(arg_evtlist, arg_protocol);
     private static class Cache_MIDIEventListAdd { internal static nint Value; }
-    public static void* MIDIEventListAdd(void* arg_evtlist, ulong arg_listSize, void* arg_curPacket, ulong arg_time, ulong arg_wordCount, uint* arg_words) =>
-        ((delegate* unmanaged<void*, ulong, void*, ulong, ulong, uint*, void*>) ObjCRuntime.Export(ref Cache_MIDIEventListAdd.Value, Native.Library, "MIDIEventListAdd"))(arg_evtlist, arg_listSize, arg_curPacket, arg_time, arg_wordCount, arg_words);
+    public static CoreMIDI.MIDIEventPacket* MIDIEventListAdd(CoreMIDI.MIDIEventList* arg_evtlist, ulong arg_listSize, CoreMIDI.MIDIEventPacket* arg_curPacket, ulong arg_time, ulong arg_wordCount, uint* arg_words) =>
+        ((delegate* unmanaged<CoreMIDI.MIDIEventList*, ulong, CoreMIDI.MIDIEventPacket*, ulong, ulong, uint*, CoreMIDI.MIDIEventPacket*>) ObjCRuntime.Export(ref Cache_MIDIEventListAdd.Value, Native.Library, "MIDIEventListAdd"))(arg_evtlist, arg_listSize, arg_curPacket, arg_time, arg_wordCount, arg_words);
     private static class Cache_MIDIPacketListInit { internal static nint Value; }
-    public static void* MIDIPacketListInit(void* arg_pktlist) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_MIDIPacketListInit.Value, Native.Library, "MIDIPacketListInit"))(arg_pktlist);
+    public static CoreMIDI.MIDIPacket* MIDIPacketListInit(CoreMIDI.MIDIPacketList* arg_pktlist) =>
+        ((delegate* unmanaged<CoreMIDI.MIDIPacketList*, CoreMIDI.MIDIPacket*>) ObjCRuntime.Export(ref Cache_MIDIPacketListInit.Value, Native.Library, "MIDIPacketListInit"))(arg_pktlist);
     private static class Cache_MIDIPacketListAdd { internal static nint Value; }
-    public static void* MIDIPacketListAdd(void* arg_pktlist, ulong arg_listSize, void* arg_curPacket, ulong arg_time, ulong arg_nData, byte* arg_data) =>
-        ((delegate* unmanaged<void*, ulong, void*, ulong, ulong, byte*, void*>) ObjCRuntime.Export(ref Cache_MIDIPacketListAdd.Value, Native.Library, "MIDIPacketListAdd"))(arg_pktlist, arg_listSize, arg_curPacket, arg_time, arg_nData, arg_data);
+    public static CoreMIDI.MIDIPacket* MIDIPacketListAdd(CoreMIDI.MIDIPacketList* arg_pktlist, ulong arg_listSize, CoreMIDI.MIDIPacket* arg_curPacket, ulong arg_time, ulong arg_nData, byte* arg_data) =>
+        ((delegate* unmanaged<CoreMIDI.MIDIPacketList*, ulong, CoreMIDI.MIDIPacket*, ulong, ulong, byte*, CoreMIDI.MIDIPacket*>) ObjCRuntime.Export(ref Cache_MIDIPacketListAdd.Value, Native.Library, "MIDIPacketListAdd"))(arg_pktlist, arg_listSize, arg_curPacket, arg_time, arg_nData, arg_data);
     private static class Cache_MIDISetupCreate { internal static nint Value; }
     public static int MIDISetupCreate(uint* arg_outSetup) =>
         ((delegate* unmanaged<uint*, int>) ObjCRuntime.Export(ref Cache_MIDISetupCreate.Value, Native.Library, "MIDISetupCreate"))(arg_outSetup);
@@ -1183,8 +1337,8 @@ public static unsafe partial class CoreMIDI
     public static int MIDIExternalDeviceCreate(void* arg_name, void* arg_manufacturer, void* arg_model, uint* arg_outDevice) =>
         ((delegate* unmanaged<void*, void*, void*, uint*, int>) ObjCRuntime.Export(ref Cache_MIDIExternalDeviceCreate.Value, Native.Library, "MIDIExternalDeviceCreate"))(arg_name, arg_manufacturer, arg_model, arg_outDevice);
     private static class Cache_MIDIThruConnectionParamsInitialize { internal static nint Value; }
-    public static void MIDIThruConnectionParamsInitialize(void* arg_inConnectionParams) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_MIDIThruConnectionParamsInitialize.Value, Native.Library, "MIDIThruConnectionParamsInitialize"))(arg_inConnectionParams);
+    public static void MIDIThruConnectionParamsInitialize(CoreMIDI.MIDIThruConnectionParams* arg_inConnectionParams) =>
+        ((delegate* unmanaged<CoreMIDI.MIDIThruConnectionParams*, void>) ObjCRuntime.Export(ref Cache_MIDIThruConnectionParamsInitialize.Value, Native.Library, "MIDIThruConnectionParamsInitialize"))(arg_inConnectionParams);
     private static class Cache_MIDIThruConnectionCreate { internal static nint Value; }
     public static int MIDIThruConnectionCreate(void* arg_inPersistentOwnerID, void* arg_inConnectionParams, uint* arg_outConnection) =>
         ((delegate* unmanaged<void*, void*, uint*, int>) ObjCRuntime.Export(ref Cache_MIDIThruConnectionCreate.Value, Native.Library, "MIDIThruConnectionCreate"))(arg_inPersistentOwnerID, arg_inConnectionParams, arg_outConnection);
@@ -1234,8 +1388,8 @@ public static unsafe partial class CoreMIDI
     public static int MIDIDriverEnableMonitoring(CoreMIDI.MIDIDriverInterface** arg_driver, byte arg_enabled) =>
         ((delegate* unmanaged<CoreMIDI.MIDIDriverInterface**, byte, int>) ObjCRuntime.Export(ref Cache_MIDIDriverEnableMonitoring.Value, Native.Library, "MIDIDriverEnableMonitoring"))(arg_driver, arg_enabled);
     private static class Cache_MIDIEventListForEachEvent { internal static nint Value; }
-    public static void MIDIEventListForEachEvent(void* arg_evtlist, void* arg_visitor, void* arg_visitorContext) =>
-        ((delegate* unmanaged<void*, void*, void*, void>) ObjCRuntime.Export(ref Cache_MIDIEventListForEachEvent.Value, Native.Library, "MIDIEventListForEachEvent"))(arg_evtlist, arg_visitor, arg_visitorContext);
+    public static void MIDIEventListForEachEvent(CoreMIDI.MIDIEventList* arg_evtlist, void* arg_visitor, void* arg_visitorContext) =>
+        ((delegate* unmanaged<CoreMIDI.MIDIEventList*, void*, void*, void>) ObjCRuntime.Export(ref Cache_MIDIEventListForEachEvent.Value, Native.Library, "MIDIEventListForEachEvent"))(arg_evtlist, arg_visitor, arg_visitorContext);
     private static class Cache_MIDIBluetoothDriverActivateAllConnections { internal static nint Value; }
     public static int MIDIBluetoothDriverActivateAllConnections() =>
         ((delegate* unmanaged<int>) ObjCRuntime.Export(ref Cache_MIDIBluetoothDriverActivateAllConnections.Value, Native.Library, "MIDIBluetoothDriverActivateAllConnections"))();

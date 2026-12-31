@@ -39,11 +39,11 @@ public static unsafe partial class AVFAudio
         public AVFAudio.AVAudioFormat Format() =>
             ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioFormat>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Format.Value, Native.Library, "format"u8));
         private static class Cache_AudioBufferList { internal static nint Value; }
-        public void* AudioBufferList() =>
-            ((delegate* unmanaged<nint, nint, void*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AudioBufferList.Value, Native.Library, "audioBufferList"u8));
+        public CoreAudioTypes.AudioBufferList* AudioBufferList() =>
+            ((delegate* unmanaged<nint, nint, CoreAudioTypes.AudioBufferList*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AudioBufferList.Value, Native.Library, "audioBufferList"u8));
         private static class Cache_MutableAudioBufferList { internal static nint Value; }
-        public void* MutableAudioBufferList() =>
-            ((delegate* unmanaged<nint, nint, void*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MutableAudioBufferList.Value, Native.Library, "mutableAudioBufferList"u8));
+        public CoreAudioTypes.AudioBufferList* MutableAudioBufferList() =>
+            ((delegate* unmanaged<nint, nint, CoreAudioTypes.AudioBufferList*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_MutableAudioBufferList.Value, Native.Library, "mutableAudioBufferList"u8));
     }
     public readonly partial struct AVAudioFormat(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -126,8 +126,8 @@ public static unsafe partial class AVFAudio
         public AVAudioChannelLayout InitWithLayoutTag(uint arg_layoutTag) =>
             ((delegate* unmanaged<nint, nint, uint, AVAudioChannelLayout>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithLayoutTag.Value, Native.Library, "initWithLayoutTag:"u8), arg_layoutTag);
         private static class Cache_InitWithLayout { internal static nint Value; }
-        public AVAudioChannelLayout InitWithLayout(void* arg_layout) =>
-            ((delegate* unmanaged<nint, nint, void*, AVAudioChannelLayout>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithLayout.Value, Native.Library, "initWithLayout:"u8), arg_layout);
+        public AVAudioChannelLayout InitWithLayout(CoreAudioTypes.AudioChannelLayout* arg_layout) =>
+            ((delegate* unmanaged<nint, nint, CoreAudioTypes.AudioChannelLayout*, AVAudioChannelLayout>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithLayout.Value, Native.Library, "initWithLayout:"u8), arg_layout);
         private static class Cache_IsEqual { internal static nint Value; }
         public bool IsEqual(ObjCRuntime.ObjCObject arg_object) =>
             ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsEqual.Value, Native.Library, "isEqual:"u8), arg_object);
@@ -135,14 +135,14 @@ public static unsafe partial class AVFAudio
         public static AVAudioChannelLayout LayoutWithLayoutTag(uint arg_layoutTag) =>
             ((delegate* unmanaged<nint, nint, uint, AVAudioChannelLayout>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LayoutWithLayoutTag.Value, Native.Library, "layoutWithLayoutTag:"u8), arg_layoutTag);
         private static class Cache_LayoutWithLayout { internal static nint Value; }
-        public static AVAudioChannelLayout LayoutWithLayout(void* arg_layout) =>
-            ((delegate* unmanaged<nint, nint, void*, AVAudioChannelLayout>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LayoutWithLayout.Value, Native.Library, "layoutWithLayout:"u8), arg_layout);
+        public static AVAudioChannelLayout LayoutWithLayout(CoreAudioTypes.AudioChannelLayout* arg_layout) =>
+            ((delegate* unmanaged<nint, nint, CoreAudioTypes.AudioChannelLayout*, AVAudioChannelLayout>) ObjCRuntime.MessageSend)(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_LayoutWithLayout.Value, Native.Library, "layoutWithLayout:"u8), arg_layout);
         private static class Cache_LayoutTag { internal static nint Value; }
         public uint LayoutTag() =>
             ((delegate* unmanaged<nint, nint, uint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_LayoutTag.Value, Native.Library, "layoutTag"u8));
         private static class Cache_Layout { internal static nint Value; }
-        public void* Layout() =>
-            ((delegate* unmanaged<nint, nint, void*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Layout.Value, Native.Library, "layout"u8));
+        public CoreAudioTypes.AudioChannelLayout* Layout() =>
+            ((delegate* unmanaged<nint, nint, CoreAudioTypes.AudioChannelLayout*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Layout.Value, Native.Library, "layout"u8));
         private static class Cache_ChannelCount { internal static nint Value; }
         public uint ChannelCount() =>
             ((delegate* unmanaged<nint, nint, uint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ChannelCount.Value, Native.Library, "channelCount"u8));
@@ -158,8 +158,8 @@ public static unsafe partial class AVFAudio
         public AVAudioPCMBuffer InitWithPCMFormatFrameCapacity(AVFAudio.AVAudioFormat arg_format, uint arg_frameCapacity) =>
             ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioFormat, uint, AVAudioPCMBuffer>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithPCMFormatFrameCapacity.Value, Native.Library, "initWithPCMFormat:frameCapacity:"u8), arg_format, arg_frameCapacity);
         private static class Cache_InitWithPCMFormatBufferListNoCopyDeallocator { internal static nint Value; }
-        public AVAudioPCMBuffer InitWithPCMFormatBufferListNoCopyDeallocator(AVFAudio.AVAudioFormat arg_format, void* arg_bufferList, nint arg_deallocator) =>
-            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioFormat, void*, nint, AVAudioPCMBuffer>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithPCMFormatBufferListNoCopyDeallocator.Value, Native.Library, "initWithPCMFormat:bufferListNoCopy:deallocator:"u8), arg_format, arg_bufferList, arg_deallocator);
+        public AVAudioPCMBuffer InitWithPCMFormatBufferListNoCopyDeallocator(AVFAudio.AVAudioFormat arg_format, CoreAudioTypes.AudioBufferList* arg_bufferList, nint arg_deallocator) =>
+            ((delegate* unmanaged<nint, nint, AVFAudio.AVAudioFormat, CoreAudioTypes.AudioBufferList*, nint, AVAudioPCMBuffer>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_InitWithPCMFormatBufferListNoCopyDeallocator.Value, Native.Library, "initWithPCMFormat:bufferListNoCopy:deallocator:"u8), arg_format, arg_bufferList, arg_deallocator);
         private static class Cache_FrameCapacity { internal static nint Value; }
         public uint FrameCapacity() =>
             ((delegate* unmanaged<nint, nint, uint>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_FrameCapacity.Value, Native.Library, "frameCapacity"u8));
@@ -511,8 +511,8 @@ public static unsafe partial class AVFAudio
         public double PresentationLatency() =>
             ((delegate* unmanaged<nint, nint, double>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_PresentationLatency.Value, Native.Library, "presentationLatency"u8));
         private static class Cache_AudioUnit { internal static nint Value; }
-        public void* AudioUnit() =>
-            ((delegate* unmanaged<nint, nint, void*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AudioUnit.Value, Native.Library, "audioUnit"u8));
+        public CoreServices.ComponentInstanceRecord* AudioUnit() =>
+            ((delegate* unmanaged<nint, nint, CoreServices.ComponentInstanceRecord*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AudioUnit.Value, Native.Library, "audioUnit"u8));
         private static class Cache_IsVoiceProcessingEnabled { internal static nint Value; }
         public bool IsVoiceProcessingEnabled() =>
             ((delegate* unmanaged<nint, nint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_IsVoiceProcessingEnabled.Value, Native.Library, "isVoiceProcessingEnabled"u8));
@@ -825,8 +825,8 @@ public static unsafe partial class AVFAudio
         public AudioToolbox.AudioComponentDescription AudioComponentDescription() =>
             ((delegate* unmanaged<nint, nint, AudioToolbox.AudioComponentDescription>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AudioComponentDescription.Value, Native.Library, "audioComponentDescription"u8));
         private static class Cache_AudioUnit { internal static nint Value; }
-        public void* AudioUnit() =>
-            ((delegate* unmanaged<nint, nint, void*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AudioUnit.Value, Native.Library, "audioUnit"u8));
+        public CoreServices.ComponentInstanceRecord* AudioUnit() =>
+            ((delegate* unmanaged<nint, nint, CoreServices.ComponentInstanceRecord*>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AudioUnit.Value, Native.Library, "audioUnit"u8));
         private static class Cache_AUAudioUnit { internal static nint Value; }
         public AudioToolbox.AUAudioUnit AUAudioUnit() =>
             ((delegate* unmanaged<nint, nint, AudioToolbox.AUAudioUnit>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_AUAudioUnit.Value, Native.Library, "AUAudioUnit"u8));
@@ -1959,8 +1959,8 @@ public static unsafe partial class AVFAudio
         public void SendMIDISysExEvent(Foundation.NSData arg_midiData) =>
             ((delegate* unmanaged<nint, nint, Foundation.NSData, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SendMIDISysExEvent.Value, Native.Library, "sendMIDISysExEvent:"u8), arg_midiData);
         private static class Cache_SendMIDIEventList { internal static nint Value; }
-        public void SendMIDIEventList(void* arg_eventList) =>
-            ((delegate* unmanaged<nint, nint, void*, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SendMIDIEventList.Value, Native.Library, "sendMIDIEventList:"u8), arg_eventList);
+        public void SendMIDIEventList(CoreMIDI.MIDIEventList* arg_eventList) =>
+            ((delegate* unmanaged<nint, nint, CoreMIDI.MIDIEventList*, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SendMIDIEventList.Value, Native.Library, "sendMIDIEventList:"u8), arg_eventList);
     }
     public readonly partial struct AVAudioUnitSampler(nint handle) : ObjCRuntime.IObjCObject
     {

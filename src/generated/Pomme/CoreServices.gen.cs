@@ -6,6 +6,13 @@ public static unsafe partial class CoreServices
 {
     internal const string CoreServicesLibraryName = "/System/Library/Frameworks/CoreServices.framework/CoreServices";
     internal static class Native { internal static readonly nint Library = ObjCRuntime.LoadLibrary(CoreServicesLibraryName); }
+    [StructLayout(LayoutKind.Explicit, Size = 80, Pack = 1)]
+    public partial struct FSRef
+    {
+        [System.Runtime.CompilerServices.InlineArray(80)]
+        public struct Array_hidden { private byte _element0; }
+        [FieldOffset(0)] public Array_hidden hidden;
+    }
     [StructLayout(LayoutKind.Explicit, Size = 28, Pack = 2)]
     public partial struct CustomBadgeResource
     {
@@ -27,11 +34,75 @@ public static unsafe partial class CoreServices
         [FieldOffset(12)] public uint destinationFolder;
         [FieldOffset(16)] public uint reservedField;
     }
+    [StructLayout(LayoutKind.Explicit, Size = 16, Pack = 2)]
+    public partial struct ExtendedFileInfo
+    {
+        [System.Runtime.CompilerServices.InlineArray(4)]
+        public struct Array_reserved1 { private short _element0; }
+        [FieldOffset(0)] public Array_reserved1 reserved1;
+        [FieldOffset(8)] public ushort extendedFinderFlags;
+        [FieldOffset(10)] public short reserved2;
+        [FieldOffset(12)] public int putAwayFolderID;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 16, Pack = 2)]
+    public partial struct FXInfo
+    {
+        [FieldOffset(0)] public short fdIconID;
+        [System.Runtime.CompilerServices.InlineArray(3)]
+        public struct Array_fdReserved { private short _element0; }
+        [FieldOffset(2)] public Array_fdReserved fdReserved;
+        [FieldOffset(8)] public sbyte fdScript;
+        [FieldOffset(9)] public sbyte fdXFlags;
+        [FieldOffset(10)] public short fdComment;
+        [FieldOffset(12)] public int fdPutAway;
+    }
     [StructLayout(LayoutKind.Explicit, Size = 4, Pack = 2)]
     public partial struct OffPair
     {
         [FieldOffset(0)] public short offFirst;
         [FieldOffset(2)] public short offSecond;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 32, Pack = 2)]
+    public partial struct Intl0Rec
+    {
+        [FieldOffset(0)] public sbyte decimalPt;
+        [FieldOffset(1)] public sbyte thousSep;
+        [FieldOffset(2)] public sbyte listSep;
+        [FieldOffset(3)] public sbyte currSym1;
+        [FieldOffset(4)] public sbyte currSym2;
+        [FieldOffset(5)] public sbyte currSym3;
+        [FieldOffset(6)] public byte currFmt;
+        [FieldOffset(7)] public byte dateOrder;
+        [FieldOffset(8)] public byte shrtDateFmt;
+        [FieldOffset(9)] public sbyte dateSep;
+        [FieldOffset(10)] public byte timeCycle;
+        [FieldOffset(11)] public byte timeFmt;
+        [System.Runtime.CompilerServices.InlineArray(4)]
+        public struct Array_mornStr { private sbyte _element0; }
+        [FieldOffset(12)] public Array_mornStr mornStr;
+        [System.Runtime.CompilerServices.InlineArray(4)]
+        public struct Array_eveStr { private sbyte _element0; }
+        [FieldOffset(16)] public Array_eveStr eveStr;
+        [FieldOffset(20)] public sbyte timeSep;
+        [FieldOffset(21)] public sbyte time1Suff;
+        [FieldOffset(22)] public sbyte time2Suff;
+        [FieldOffset(23)] public sbyte time3Suff;
+        [FieldOffset(24)] public sbyte time4Suff;
+        [FieldOffset(25)] public sbyte time5Suff;
+        [FieldOffset(26)] public sbyte time6Suff;
+        [FieldOffset(27)] public sbyte time7Suff;
+        [FieldOffset(28)] public sbyte time8Suff;
+        [FieldOffset(29)] public byte metricSys;
+        [FieldOffset(30)] public short intl0Vers;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 516, Pack = 2)]
+    public partial struct UntokenTable
+    {
+        [FieldOffset(0)] public short len;
+        [FieldOffset(2)] public short lastToken;
+        [System.Runtime.CompilerServices.InlineArray(256)]
+        public struct Array_index { private short _element0; }
+        [FieldOffset(4)] public Array_index index;
     }
     [StructLayout(LayoutKind.Explicit, Size = 52, Pack = 2)]
     public partial struct Itl4Rec
@@ -88,6 +159,18 @@ public static unsafe partial class CoreServices
         [FieldOffset(8)] public uint tableStartOffset;
         [FieldOffset(12)] public uint tableSize;
     }
+    [StructLayout(LayoutKind.Explicit, Size = 28, Pack = 2)]
+    public partial struct Itl5Record
+    {
+        [FieldOffset(0)] public int versionNumber;
+        [FieldOffset(4)] public ushort numberOfTables;
+        [System.Runtime.CompilerServices.InlineArray(3)]
+        public struct Array_reserved { private ushort _element0; }
+        [FieldOffset(6)] public Array_reserved reserved;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_tableDirectory { private CoreServices.TableDirectoryRecord _element0; }
+        [FieldOffset(12)] public Array_tableDirectory tableDirectory;
+    }
     [StructLayout(LayoutKind.Explicit, Size = 10, Pack = 2)]
     public partial struct RuleBasedTrslRecord
     {
@@ -96,6 +179,24 @@ public static unsafe partial class CoreServices
         [FieldOffset(4)] public short formatNumber;
         [FieldOffset(6)] public short propertyFlag;
         [FieldOffset(8)] public short numberOfRules;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 48, Pack = 2)]
+    public partial struct ItlcRecord
+    {
+        [FieldOffset(0)] public short itlcSystem;
+        [FieldOffset(2)] public short itlcReserved;
+        [FieldOffset(4)] public sbyte itlcFontForce;
+        [FieldOffset(5)] public sbyte itlcIntlForce;
+        [FieldOffset(6)] public sbyte itlcOldKybd;
+        [FieldOffset(7)] public sbyte itlcFlags;
+        [FieldOffset(8)] public short itlcIconOffset;
+        [FieldOffset(10)] public sbyte itlcIconSide;
+        [FieldOffset(11)] public sbyte itlcIconRsvd;
+        [FieldOffset(12)] public short itlcRegionCode;
+        [FieldOffset(14)] public short itlcSysFlags;
+        [System.Runtime.CompilerServices.InlineArray(32)]
+        public struct Array_itlcReserved4 { private sbyte _element0; }
+        [FieldOffset(16)] public Array_itlcReserved4 itlcReserved4;
     }
     [StructLayout(LayoutKind.Explicit, Size = 20, Pack = 2)]
     public partial struct ItlbRecord
@@ -140,6 +241,40 @@ public static unsafe partial class CoreServices
         [FieldOffset(10)] public long length;
         [FieldOffset(18)] public byte* stringPosition;
     }
+    [StructLayout(LayoutKind.Explicit, Size = 168, Pack = 2)]
+    public partial struct TokenBlock
+    {
+        [FieldOffset(0)] public sbyte* source;
+        [FieldOffset(8)] public long sourceLength;
+        [FieldOffset(16)] public sbyte* tokenList;
+        [FieldOffset(24)] public long tokenLength;
+        [FieldOffset(32)] public long tokenCount;
+        [FieldOffset(40)] public sbyte* stringList;
+        [FieldOffset(48)] public long stringLength;
+        [FieldOffset(56)] public long stringCount;
+        [FieldOffset(64)] public byte doString;
+        [FieldOffset(65)] public byte doAppend;
+        [FieldOffset(66)] public byte doAlphanumeric;
+        [FieldOffset(67)] public byte doNest;
+        [System.Runtime.CompilerServices.InlineArray(2)]
+        public struct Array_leftDelims { private short _element0; }
+        [FieldOffset(68)] public Array_leftDelims leftDelims;
+        [System.Runtime.CompilerServices.InlineArray(2)]
+        public struct Array_rightDelims { private short _element0; }
+        [FieldOffset(72)] public Array_rightDelims rightDelims;
+        [System.Runtime.CompilerServices.InlineArray(4)]
+        public struct Array_leftComment { private short _element0; }
+        [FieldOffset(76)] public Array_leftComment leftComment;
+        [System.Runtime.CompilerServices.InlineArray(4)]
+        public struct Array_rightComment { private short _element0; }
+        [FieldOffset(84)] public Array_rightComment rightComment;
+        [FieldOffset(92)] public short escapeCode;
+        [FieldOffset(94)] public short decimalCode;
+        [FieldOffset(96)] public sbyte** itlResource;
+        [System.Runtime.CompilerServices.InlineArray(8)]
+        public struct Array_reserved { private long _element0; }
+        [FieldOffset(104)] public Array_reserved reserved;
+    }
     [StructLayout(LayoutKind.Explicit, Size = 8, Pack = 2)]
     public partial struct UTCDateTime
     {
@@ -166,6 +301,23 @@ public static unsafe partial class CoreServices
         [FieldOffset(0)] public ulong offset;
         [FieldOffset(8)] public short script;
     }
+    [StructLayout(LayoutKind.Explicit, Size = 84, Pack = 2)]
+    public partial struct TECInfo
+    {
+        [FieldOffset(0)] public ushort format;
+        [FieldOffset(2)] public ushort tecVersion;
+        [FieldOffset(4)] public uint tecTextConverterFeatures;
+        [FieldOffset(8)] public uint tecUnicodeConverterFeatures;
+        [FieldOffset(12)] public uint tecTextCommonFeatures;
+        [System.Runtime.CompilerServices.InlineArray(32)]
+        public struct Array_tecTextEncodingsFolderName { private byte _element0; }
+        [FieldOffset(16)] public Array_tecTextEncodingsFolderName tecTextEncodingsFolderName;
+        [System.Runtime.CompilerServices.InlineArray(32)]
+        public struct Array_tecExtensionFileName { private byte _element0; }
+        [FieldOffset(48)] public Array_tecExtensionFileName tecExtensionFileName;
+        [FieldOffset(80)] public ushort tecLowestTEFileVersion;
+        [FieldOffset(82)] public ushort tecHighestTEFileVersion;
+    }
     [StructLayout(LayoutKind.Explicit, Size = 28, Pack = 2)]
     public partial struct RoutineRecord
     {
@@ -176,6 +328,20 @@ public static unsafe partial class CoreServices
         [FieldOffset(12)] public void* procDescriptor;
         [FieldOffset(20)] public uint reserved2;
         [FieldOffset(24)] public uint selector;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 40, Pack = 2)]
+    public partial struct RoutineDescriptor
+    {
+        [FieldOffset(0)] public ushort goMixedModeTrap;
+        [FieldOffset(2)] public sbyte version;
+        [FieldOffset(3)] public byte routineDescriptorFlags;
+        [FieldOffset(4)] public uint reserved1;
+        [FieldOffset(8)] public byte reserved2;
+        [FieldOffset(9)] public byte selectorInfo;
+        [FieldOffset(10)] public ushort routineCount;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_routineRecords { private CoreServices.RoutineRecord _element0; }
+        [FieldOffset(12)] public Array_routineRecords routineRecords;
     }
     [StructLayout(LayoutKind.Explicit, Size = 16, Pack = 2)]
     public partial struct MixedModeStateRecord
@@ -225,6 +391,13 @@ public static unsafe partial class CoreServices
     {
         [FieldOffset(0)] public uint bigEndianValue;
     }
+    [StructLayout(LayoutKind.Explicit, Size = 512, Pack = 2)]
+    public partial struct DateCacheRecord
+    {
+        [System.Runtime.CompilerServices.InlineArray(256)]
+        public struct Array_hidden { private short _element0; }
+        [FieldOffset(0)] public Array_hidden hidden;
+    }
     [StructLayout(LayoutKind.Explicit, Size = 14, Pack = 2)]
     public partial struct DateTimeRec
     {
@@ -236,22 +409,56 @@ public static unsafe partial class CoreServices
         [FieldOffset(10)] public short second;
         [FieldOffset(12)] public short dayOfWeek;
     }
+    [StructLayout(LayoutKind.Explicit, Size = 48, Pack = 2)]
+    public partial struct TogglePB
+    {
+        [FieldOffset(0)] public long togFlags;
+        [FieldOffset(8)] public uint amChars;
+        [FieldOffset(12)] public uint pmChars;
+        [System.Runtime.CompilerServices.InlineArray(4)]
+        public struct Array_reserved { private long _element0; }
+        [FieldOffset(16)] public Array_reserved reserved;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 12, Pack = 2)]
+    public partial struct QElem
+    {
+        [FieldOffset(0)] public CoreServices.QElem* qLink;
+        [FieldOffset(8)] public short qType;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_qData { private short _element0; }
+        [FieldOffset(10)] public Array_qData qData;
+    }
     [StructLayout(LayoutKind.Explicit, Size = 18, Pack = 2)]
     public partial struct QHdr
     {
         [FieldOffset(0)] public short qFlags;
-        [FieldOffset(2)] public void* qHead;
-        [FieldOffset(10)] public void* qTail;
+        [FieldOffset(2)] public CoreServices.QElem* qHead;
+        [FieldOffset(10)] public CoreServices.QElem* qTail;
     }
     [StructLayout(LayoutKind.Explicit, Size = 36, Pack = 2)]
     public partial struct DeferredTask
     {
-        [FieldOffset(0)] public void* qLink;
+        [FieldOffset(0)] public CoreServices.QElem* qLink;
         [FieldOffset(8)] public short qType;
         [FieldOffset(10)] public short dtFlags;
         [FieldOffset(12)] public void* dtAddr;
         [FieldOffset(20)] public long dtParam;
         [FieldOffset(28)] public long dtReserved;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 16, Pack = 2)]
+    public partial struct CatPositionRec
+    {
+        [FieldOffset(0)] public int initialize;
+        [System.Runtime.CompilerServices.InlineArray(6)]
+        public struct Array_priv { private short _element0; }
+        [FieldOffset(4)] public Array_priv priv;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 70, Pack = 1)]
+    public partial struct FSSpec
+    {
+        [System.Runtime.CompilerServices.InlineArray(70)]
+        public struct Array_hidden { private byte _element0; }
+        [FieldOffset(0)] public Array_hidden hidden;
     }
     [StructLayout(LayoutKind.Explicit, Size = 20, Pack = 2)]
     public partial struct FSPermissionInfo
@@ -263,10 +470,40 @@ public static unsafe partial class CoreServices
         [FieldOffset(10)] public ushort mode;
         [FieldOffset(12)] public void* fileSec;
     }
+    [StructLayout(LayoutKind.Explicit, Size = 148, Pack = 2)]
+    public partial struct FSCatalogInfo
+    {
+        [FieldOffset(0)] public ushort nodeFlags;
+        [FieldOffset(2)] public short volume;
+        [FieldOffset(4)] public uint parentDirID;
+        [FieldOffset(8)] public uint nodeID;
+        [FieldOffset(12)] public byte sharingFlags;
+        [FieldOffset(13)] public byte userPrivileges;
+        [FieldOffset(14)] public byte reserved1;
+        [FieldOffset(15)] public byte reserved2;
+        [FieldOffset(16)] public CoreServices.UTCDateTime createDate;
+        [FieldOffset(24)] public CoreServices.UTCDateTime contentModDate;
+        [FieldOffset(32)] public CoreServices.UTCDateTime attributeModDate;
+        [FieldOffset(40)] public CoreServices.UTCDateTime accessDate;
+        [FieldOffset(48)] public CoreServices.UTCDateTime backupDate;
+        [FieldOffset(56)] public CoreServices.FSPermissionInfo permissions;
+        [System.Runtime.CompilerServices.InlineArray(16)]
+        public struct Array_finderInfo { private byte _element0; }
+        [FieldOffset(76)] public Array_finderInfo finderInfo;
+        [System.Runtime.CompilerServices.InlineArray(16)]
+        public struct Array_extFinderInfo { private byte _element0; }
+        [FieldOffset(92)] public Array_extFinderInfo extFinderInfo;
+        [FieldOffset(108)] public ulong dataLogicalSize;
+        [FieldOffset(116)] public ulong dataPhysicalSize;
+        [FieldOffset(124)] public ulong rsrcLogicalSize;
+        [FieldOffset(132)] public ulong rsrcPhysicalSize;
+        [FieldOffset(140)] public uint valence;
+        [FieldOffset(144)] public uint textEncodingHint;
+    }
     [StructLayout(LayoutKind.Explicit, Size = 120, Pack = 2)]
     public partial struct FSRefParam
     {
-        [FieldOffset(0)] public void* qLink;
+        [FieldOffset(0)] public CoreServices.QElem* qLink;
         [FieldOffset(8)] public short qType;
         [FieldOffset(10)] public short ioTrap;
         [FieldOffset(12)] public sbyte* ioCmdAddr;
@@ -277,38 +514,38 @@ public static unsafe partial class CoreServices
         [FieldOffset(40)] public short reserved1;
         [FieldOffset(42)] public byte reserved2;
         [FieldOffset(43)] public byte reserved3;
-        [FieldOffset(44)] public void* @ref;
+        [FieldOffset(44)] public CoreServices.FSRef* @ref;
         [FieldOffset(52)] public uint whichInfo;
-        [FieldOffset(56)] public void* catInfo;
+        [FieldOffset(56)] public CoreServices.FSCatalogInfo* catInfo;
         [FieldOffset(64)] public ulong nameLength;
         [FieldOffset(72)] public ushort* name;
         [FieldOffset(80)] public uint ioDirID;
-        [FieldOffset(84)] public void* spec;
-        [FieldOffset(92)] public void* parentRef;
-        [FieldOffset(100)] public void* newRef;
+        [FieldOffset(84)] public CoreServices.FSSpec* spec;
+        [FieldOffset(92)] public CoreServices.FSRef* parentRef;
+        [FieldOffset(100)] public CoreServices.FSRef* newRef;
         [FieldOffset(108)] public uint textEncodingHint;
         [FieldOffset(112)] public void* outName;
     }
     [StructLayout(LayoutKind.Explicit, Size = 96, Pack = 2)]
     public partial struct FSRefForkIOParam
     {
-        [FieldOffset(0)] public void* qLink;
+        [FieldOffset(0)] public CoreServices.QElem* qLink;
         [FieldOffset(8)] public short qType;
         [FieldOffset(10)] public short ioTrap;
         [FieldOffset(12)] public sbyte* ioCmdAddr;
         [FieldOffset(20)] public void* ioCompletion;
         [FieldOffset(28)] public short ioResult;
-        [FieldOffset(30)] public void* parentRef;
+        [FieldOffset(30)] public CoreServices.FSRef* parentRef;
         [FieldOffset(38)] public ulong nameLength;
         [FieldOffset(46)] public ushort* name;
         [FieldOffset(54)] public uint whichInfo;
-        [FieldOffset(58)] public void* catInfo;
+        [FieldOffset(58)] public CoreServices.FSCatalogInfo* catInfo;
         [FieldOffset(66)] public ulong forkNameLength;
         [FieldOffset(74)] public ushort* forkName;
         [FieldOffset(82)] public sbyte permissions;
         [FieldOffset(83)] public byte reserved1;
         [FieldOffset(84)] public int forkRefNum;
-        [FieldOffset(88)] public void* newRef;
+        [FieldOffset(88)] public CoreServices.FSRef* newRef;
     }
     [StructLayout(LayoutKind.Explicit, Size = 40, Pack = 2)]
     public partial struct FSSearchParams
@@ -317,13 +554,13 @@ public static unsafe partial class CoreServices
         [FieldOffset(4)] public uint searchBits;
         [FieldOffset(8)] public ulong searchNameLength;
         [FieldOffset(16)] public ushort* searchName;
-        [FieldOffset(24)] public void* searchInfo1;
-        [FieldOffset(32)] public void* searchInfo2;
+        [FieldOffset(24)] public CoreServices.FSCatalogInfo* searchInfo1;
+        [FieldOffset(32)] public CoreServices.FSCatalogInfo* searchInfo2;
     }
     [StructLayout(LayoutKind.Explicit, Size = 112, Pack = 2)]
     public partial struct FSCatalogBulkParam
     {
-        [FieldOffset(0)] public void* qLink;
+        [FieldOffset(0)] public CoreServices.QElem* qLink;
         [FieldOffset(8)] public short qType;
         [FieldOffset(10)] public short ioTrap;
         [FieldOffset(12)] public sbyte* ioCmdAddr;
@@ -333,15 +570,42 @@ public static unsafe partial class CoreServices
         [FieldOffset(31)] public byte reserved;
         [FieldOffset(32)] public uint iteratorFlags;
         [FieldOffset(36)] public void* iterator;
-        [FieldOffset(44)] public void* container;
+        [FieldOffset(44)] public CoreServices.FSRef* container;
         [FieldOffset(52)] public ulong maximumItems;
         [FieldOffset(60)] public ulong actualItems;
         [FieldOffset(68)] public uint whichInfo;
-        [FieldOffset(72)] public void* catalogInfo;
-        [FieldOffset(80)] public void* refs;
-        [FieldOffset(88)] public void* specs;
+        [FieldOffset(72)] public CoreServices.FSCatalogInfo* catalogInfo;
+        [FieldOffset(80)] public CoreServices.FSRef* refs;
+        [FieldOffset(88)] public CoreServices.FSSpec* specs;
         [FieldOffset(96)] public void* names;
         [FieldOffset(104)] public CoreServices.FSSearchParams* searchParams;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 130, Pack = 2)]
+    public partial struct FSForkIOParam
+    {
+        [FieldOffset(0)] public CoreServices.QElem* qLink;
+        [FieldOffset(8)] public short qType;
+        [FieldOffset(10)] public short ioTrap;
+        [FieldOffset(12)] public sbyte* ioCmdAddr;
+        [FieldOffset(20)] public void* ioCompletion;
+        [FieldOffset(28)] public short ioResult;
+        [FieldOffset(30)] public void* reserved1;
+        [FieldOffset(38)] public short reserved2;
+        [FieldOffset(40)] public int forkRefNum;
+        [FieldOffset(44)] public byte reserved3;
+        [FieldOffset(45)] public sbyte permissions;
+        [FieldOffset(46)] public CoreServices.FSRef* @ref;
+        [FieldOffset(54)] public sbyte* buffer;
+        [FieldOffset(62)] public uint requestCount;
+        [FieldOffset(66)] public uint actualCount;
+        [FieldOffset(70)] public ushort positionMode;
+        [FieldOffset(72)] public long positionOffset;
+        [FieldOffset(80)] public ushort allocationFlags;
+        [FieldOffset(82)] public ulong allocationAmount;
+        [FieldOffset(90)] public ulong forkNameLength;
+        [FieldOffset(98)] public ushort* forkName;
+        [FieldOffset(106)] public CoreServices.CatPositionRec forkIterator;
+        [FieldOffset(122)] public void* outForkName;
     }
     [StructLayout(LayoutKind.Explicit, Size = 48, Pack = 2)]
     public partial struct FSForkInfo
@@ -360,7 +624,7 @@ public static unsafe partial class CoreServices
     [StructLayout(LayoutKind.Explicit, Size = 66, Pack = 2)]
     public partial struct FSForkCBInfoParam
     {
-        [FieldOffset(0)] public void* qLink;
+        [FieldOffset(0)] public CoreServices.QElem* qLink;
         [FieldOffset(8)] public short qType;
         [FieldOffset(10)] public short ioTrap;
         [FieldOffset(12)] public sbyte* ioCmdAddr;
@@ -370,14 +634,14 @@ public static unsafe partial class CoreServices
         [FieldOffset(34)] public short volumeRefNum;
         [FieldOffset(36)] public int iterator;
         [FieldOffset(40)] public short actualRefNum;
-        [FieldOffset(42)] public void* @ref;
+        [FieldOffset(42)] public CoreServices.FSRef* @ref;
         [FieldOffset(50)] public CoreServices.FSForkInfo* forkInfo;
         [FieldOffset(58)] public void* forkName;
     }
     [StructLayout(LayoutKind.Explicit, Size = 60, Pack = 2)]
     public partial struct FSRangeLockParam
     {
-        [FieldOffset(0)] public void* qLink;
+        [FieldOffset(0)] public CoreServices.QElem* qLink;
         [FieldOffset(8)] public short qType;
         [FieldOffset(10)] public short ioTrap;
         [FieldOffset(12)] public sbyte* ioCmdAddr;
@@ -389,10 +653,37 @@ public static unsafe partial class CoreServices
         [FieldOffset(44)] public long positionOffset;
         [FieldOffset(52)] public ulong rangeStart;
     }
+    [StructLayout(LayoutKind.Explicit, Size = 128, Pack = 2)]
+    public partial struct FSVolumeInfo
+    {
+        [FieldOffset(0)] public CoreServices.UTCDateTime createDate;
+        [FieldOffset(8)] public CoreServices.UTCDateTime modifyDate;
+        [FieldOffset(16)] public CoreServices.UTCDateTime backupDate;
+        [FieldOffset(24)] public CoreServices.UTCDateTime checkedDate;
+        [FieldOffset(32)] public uint fileCount;
+        [FieldOffset(36)] public uint folderCount;
+        [FieldOffset(40)] public ulong totalBytes;
+        [FieldOffset(48)] public ulong freeBytes;
+        [FieldOffset(56)] public uint blockSize;
+        [FieldOffset(60)] public uint totalBlocks;
+        [FieldOffset(64)] public uint freeBlocks;
+        [FieldOffset(68)] public uint nextAllocation;
+        [FieldOffset(72)] public uint rsrcClumpSize;
+        [FieldOffset(76)] public uint dataClumpSize;
+        [FieldOffset(80)] public uint nextCatalogID;
+        [System.Runtime.CompilerServices.InlineArray(32)]
+        public struct Array_finderInfo { private byte _element0; }
+        [FieldOffset(84)] public Array_finderInfo finderInfo;
+        [FieldOffset(116)] public ushort flags;
+        [FieldOffset(118)] public ushort filesystemID;
+        [FieldOffset(120)] public ushort signature;
+        [FieldOffset(122)] public ushort driveNumber;
+        [FieldOffset(124)] public int driverRefNum;
+    }
     [StructLayout(LayoutKind.Explicit, Size = 72, Pack = 2)]
     public partial struct FSVolumeInfoParam
     {
-        [FieldOffset(0)] public void* qLink;
+        [FieldOffset(0)] public CoreServices.QElem* qLink;
         [FieldOffset(8)] public short qType;
         [FieldOffset(10)] public short ioTrap;
         [FieldOffset(12)] public sbyte* ioCmdAddr;
@@ -402,9 +693,9 @@ public static unsafe partial class CoreServices
         [FieldOffset(38)] public short ioVRefNum;
         [FieldOffset(40)] public uint volumeIndex;
         [FieldOffset(44)] public uint whichInfo;
-        [FieldOffset(48)] public void* volumeInfo;
+        [FieldOffset(48)] public CoreServices.FSVolumeInfo* volumeInfo;
         [FieldOffset(56)] public void* volumeName;
-        [FieldOffset(64)] public void* @ref;
+        [FieldOffset(64)] public CoreServices.FSRef* @ref;
     }
     [StructLayout(LayoutKind.Explicit, Size = 44, Pack = 2)]
     public partial struct GetVolParmsInfoBuffer
@@ -431,6 +722,65 @@ public static unsafe partial class CoreServices
         [FieldOffset(0)] public short length;
         [FieldOffset(2)] public uint media;
         [FieldOffset(6)] public short flags;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 168, Pack = 2)]
+    public partial struct AFPVolMountInfo
+    {
+        [FieldOffset(0)] public short length;
+        [FieldOffset(2)] public uint media;
+        [FieldOffset(6)] public short flags;
+        [FieldOffset(8)] public sbyte nbpInterval;
+        [FieldOffset(9)] public sbyte nbpCount;
+        [FieldOffset(10)] public short uamType;
+        [FieldOffset(12)] public short zoneNameOffset;
+        [FieldOffset(14)] public short serverNameOffset;
+        [FieldOffset(16)] public short volNameOffset;
+        [FieldOffset(18)] public short userNameOffset;
+        [FieldOffset(20)] public short userPasswordOffset;
+        [FieldOffset(22)] public short volPasswordOffset;
+        [System.Runtime.CompilerServices.InlineArray(144)]
+        public struct Array_AFPData { private sbyte _element0; }
+        [FieldOffset(24)] public Array_AFPData AFPData;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 206, Pack = 2)]
+    public partial struct AFPXVolMountInfo
+    {
+        [FieldOffset(0)] public short length;
+        [FieldOffset(2)] public uint media;
+        [FieldOffset(6)] public short flags;
+        [FieldOffset(8)] public sbyte nbpInterval;
+        [FieldOffset(9)] public sbyte nbpCount;
+        [FieldOffset(10)] public short uamType;
+        [FieldOffset(12)] public short zoneNameOffset;
+        [FieldOffset(14)] public short serverNameOffset;
+        [FieldOffset(16)] public short volNameOffset;
+        [FieldOffset(18)] public short userNameOffset;
+        [FieldOffset(20)] public short userPasswordOffset;
+        [FieldOffset(22)] public short volPasswordOffset;
+        [FieldOffset(24)] public short extendedFlags;
+        [FieldOffset(26)] public short uamNameOffset;
+        [FieldOffset(28)] public short alternateAddressOffset;
+        [System.Runtime.CompilerServices.InlineArray(176)]
+        public struct Array_AFPData { private sbyte _element0; }
+        [FieldOffset(30)] public Array_AFPData AFPData;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 3, Pack = 1)]
+    public partial struct AFPTagData
+    {
+        [FieldOffset(0)] public byte fLength;
+        [FieldOffset(1)] public byte fType;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_fData { private byte _element0; }
+        [FieldOffset(2)] public Array_fData fData;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 3, Pack = 1)]
+    public partial struct AFPAlternateAddress
+    {
+        [FieldOffset(0)] public byte fVersion;
+        [FieldOffset(1)] public byte fAddressCount;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_fAddressList { private byte _element0; }
+        [FieldOffset(2)] public Array_fAddressList fAddressList;
     }
     [StructLayout(LayoutKind.Explicit, Size = 40, Pack = 2)]
     public partial struct FSFileOperationClientContext
@@ -479,11 +829,74 @@ public static unsafe partial class CoreServices
         [FieldOffset(4)] public int componentRegisterFlags;
         [FieldOffset(8)] public short componentIconFamily;
     }
+    [StructLayout(LayoutKind.Explicit, Size = 16, Pack = 2)]
+    public partial struct ComponentPlatformInfoArray
+    {
+        [FieldOffset(0)] public int count;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_platformArray { private CoreServices.ComponentPlatformInfo _element0; }
+        [FieldOffset(4)] public Array_platformArray platformArray;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 70, Pack = 2)]
+    public partial struct ExtComponentResource
+    {
+        [FieldOffset(0)] public CoreServices.ComponentDescription cd;
+        [FieldOffset(20)] public CoreServices.ResourceSpec component;
+        [FieldOffset(26)] public CoreServices.ResourceSpec componentName;
+        [FieldOffset(32)] public CoreServices.ResourceSpec componentInfo;
+        [FieldOffset(38)] public CoreServices.ResourceSpec componentIcon;
+        [FieldOffset(44)] public int componentVersion;
+        [FieldOffset(48)] public int componentRegisterFlags;
+        [FieldOffset(52)] public short componentIconFamily;
+        [FieldOffset(54)] public int count;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_platformArray { private CoreServices.ComponentPlatformInfo _element0; }
+        [FieldOffset(58)] public Array_platformArray platformArray;
+    }
     [StructLayout(LayoutKind.Explicit, Size = 64, Pack = 2)]
     public partial struct ComponentAliasResource
     {
         [FieldOffset(0)] public CoreServices.ComponentResource cr;
         [FieldOffset(44)] public CoreServices.ComponentDescription aliasCD;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 16, Pack = 2)]
+    public partial struct ComponentParameters
+    {
+        [FieldOffset(0)] public byte flags;
+        [FieldOffset(1)] public byte paramSize;
+        [FieldOffset(2)] public short what;
+        [FieldOffset(4)] public uint padding;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_params { private long _element0; }
+        [FieldOffset(8)] public Array_params @params;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 8, Pack = 2)]
+    public partial struct ComponentRecord
+    {
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_data { private long _element0; }
+        [FieldOffset(0)] public Array_data data;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 8, Pack = 2)]
+    public partial struct ComponentInstanceRecord
+    {
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_data { private long _element0; }
+        [FieldOffset(0)] public Array_data data;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 8, Pack = 2)]
+    public partial struct RegisteredComponentRecord
+    {
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_data { private long _element0; }
+        [FieldOffset(0)] public Array_data data;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 8, Pack = 2)]
+    public partial struct RegisteredComponentInstanceRecord
+    {
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_data { private long _element0; }
+        [FieldOffset(0)] public Array_data data;
     }
     [StructLayout(LayoutKind.Explicit, Size = 16, Pack = 2)]
     public partial struct ComponentMPWorkFunctionHeaderRecord
@@ -494,6 +907,13 @@ public static unsafe partial class CoreServices
         [FieldOffset(12)] public ushort processorCount;
         [FieldOffset(14)] public byte unused;
         [FieldOffset(15)] public byte isRunning;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 6, Pack = 1)]
+    public partial struct AliasRecord
+    {
+        [System.Runtime.CompilerServices.InlineArray(6)]
+        public struct Array_hidden { private byte _element0; }
+        [FieldOffset(0)] public Array_hidden hidden;
     }
     [StructLayout(LayoutKind.Explicit, Size = 42, Pack = 2)]
     public partial struct FSAliasInfo
@@ -546,11 +966,31 @@ public static unsafe partial class CoreServices
     {
         [FieldOffset(0)] public void* __unusedVectorInformationField;
     }
+    [StructLayout(LayoutKind.Explicit, Size = 256, Pack = 1)]
+    public partial struct NumFormatString
+    {
+        [FieldOffset(0)] public byte fLength;
+        [FieldOffset(1)] public byte fVersion;
+        [System.Runtime.CompilerServices.InlineArray(254)]
+        public struct Array_data { private sbyte _element0; }
+        [FieldOffset(2)] public Array_data data;
+    }
     [StructLayout(LayoutKind.Explicit, Size = 4, Pack = 2)]
     public partial struct FVector
     {
         [FieldOffset(0)] public short start;
         [FieldOffset(2)] public short length;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 12, Pack = 2)]
+    public partial struct UCKeyStateRecord
+    {
+        [FieldOffset(0)] public ushort stateZeroCharData;
+        [FieldOffset(2)] public ushort stateZeroNextState;
+        [FieldOffset(4)] public ushort stateEntryCount;
+        [FieldOffset(6)] public ushort stateEntryFormat;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_stateEntryData { private uint _element0; }
+        [FieldOffset(8)] public Array_stateEntryData stateEntryData;
     }
     [StructLayout(LayoutKind.Explicit, Size = 4, Pack = 2)]
     public partial struct UCKeyStateEntryTerminal
@@ -578,12 +1018,70 @@ public static unsafe partial class CoreServices
         [FieldOffset(20)] public uint keyStateTerminatorsOffset;
         [FieldOffset(24)] public uint keySequenceDataIndexOffset;
     }
+    [StructLayout(LayoutKind.Explicit, Size = 40, Pack = 2)]
+    public partial struct UCKeyboardLayout
+    {
+        [FieldOffset(0)] public ushort keyLayoutHeaderFormat;
+        [FieldOffset(2)] public ushort keyLayoutDataVersion;
+        [FieldOffset(4)] public uint keyLayoutFeatureInfoOffset;
+        [FieldOffset(8)] public uint keyboardTypeCount;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_keyboardTypeList { private CoreServices.UCKeyboardTypeHeader _element0; }
+        [FieldOffset(12)] public Array_keyboardTypeList keyboardTypeList;
+    }
     [StructLayout(LayoutKind.Explicit, Size = 8, Pack = 2)]
     public partial struct UCKeyLayoutFeatureInfo
     {
         [FieldOffset(0)] public ushort keyLayoutFeatureInfoFormat;
         [FieldOffset(2)] public ushort reserved;
         [FieldOffset(4)] public uint maxOutputStringLength;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 10, Pack = 2)]
+    public partial struct UCKeyModifiersToTableNum
+    {
+        [FieldOffset(0)] public ushort keyModifiersToTableNumFormat;
+        [FieldOffset(2)] public ushort defaultTableNum;
+        [FieldOffset(4)] public uint modifiersCount;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_tableNum { private byte _element0; }
+        [FieldOffset(8)] public Array_tableNum tableNum;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 12, Pack = 2)]
+    public partial struct UCKeyToCharTableIndex
+    {
+        [FieldOffset(0)] public ushort keyToCharTableIndexFormat;
+        [FieldOffset(2)] public ushort keyToCharTableSize;
+        [FieldOffset(4)] public uint keyToCharTableCount;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_keyToCharTableOffsets { private uint _element0; }
+        [FieldOffset(8)] public Array_keyToCharTableOffsets keyToCharTableOffsets;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 8, Pack = 2)]
+    public partial struct UCKeyStateRecordsIndex
+    {
+        [FieldOffset(0)] public ushort keyStateRecordsIndexFormat;
+        [FieldOffset(2)] public ushort keyStateRecordCount;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_keyStateRecordOffsets { private uint _element0; }
+        [FieldOffset(4)] public Array_keyStateRecordOffsets keyStateRecordOffsets;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 6, Pack = 2)]
+    public partial struct UCKeyStateTerminators
+    {
+        [FieldOffset(0)] public ushort keyStateTerminatorsFormat;
+        [FieldOffset(2)] public ushort keyStateTerminatorCount;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_keyStateTerminators { private ushort _element0; }
+        [FieldOffset(4)] public Array_keyStateTerminators keyStateTerminators;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 6, Pack = 2)]
+    public partial struct UCKeySequenceDataIndex
+    {
+        [FieldOffset(0)] public ushort keySequenceDataIndexFormat;
+        [FieldOffset(2)] public ushort charSequenceCount;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_charSequenceOffsets { private ushort _element0; }
+        [FieldOffset(4)] public Array_charSequenceOffsets charSequenceOffsets;
     }
     [StructLayout(LayoutKind.Explicit, Size = 4, Pack = 2)]
     public partial struct decform
@@ -615,6 +1113,21 @@ public static unsafe partial class CoreServices
         [FieldOffset(12)] public ulong SuggestedThreadID;
         [FieldOffset(20)] public ulong InterruptedCoopThreadID;
     }
+    [StructLayout(LayoutKind.Explicit, Size = 100, Pack = 2)]
+    public partial struct FolderDesc
+    {
+        [FieldOffset(0)] public long descSize;
+        [FieldOffset(8)] public uint foldType;
+        [FieldOffset(12)] public uint flags;
+        [FieldOffset(16)] public uint foldClass;
+        [FieldOffset(20)] public uint foldLocation;
+        [FieldOffset(24)] public uint badgeSignature;
+        [FieldOffset(28)] public uint badgeType;
+        [FieldOffset(32)] public uint reserved;
+        [System.Runtime.CompilerServices.InlineArray(64)]
+        public struct Array_name { private byte _element0; }
+        [FieldOffset(36)] public Array_name name;
+    }
     [StructLayout(LayoutKind.Explicit, Size = 24, Pack = 2)]
     public partial struct FolderRouting
     {
@@ -627,7 +1140,7 @@ public static unsafe partial class CoreServices
     [StructLayout(LayoutKind.Explicit, Size = 42, Pack = 2)]
     public partial struct TMTask
     {
-        [FieldOffset(0)] public void* qLink;
+        [FieldOffset(0)] public CoreServices.QElem* qLink;
         [FieldOffset(8)] public short qType;
         [FieldOffset(10)] public void* tmAddr;
         [FieldOffset(18)] public long tmCount;
@@ -693,6 +1206,17 @@ public static unsafe partial class CoreServices
         [FieldOffset(56)] public void* eventID;
         [FieldOffset(64)] public uint events;
         [FieldOffset(72)] public void* semaphoreID;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 96, Pack = 8)]
+    public partial struct MPAddressSpaceInfo
+    {
+        [FieldOffset(0)] public uint version;
+        [FieldOffset(8)] public void* processID;
+        [FieldOffset(16)] public void* groupID;
+        [FieldOffset(24)] public ulong nTasks;
+        [System.Runtime.CompilerServices.InlineArray(16)]
+        public struct Array_vsid { private uint _element0; }
+        [FieldOffset(32)] public Array_vsid vsid;
     }
     [StructLayout(LayoutKind.Explicit, Size = 40, Pack = 2)]
     public partial struct PEFContainerHeader
@@ -842,6 +1366,25 @@ public static unsafe partial class CoreServices
         [FieldOffset(8)] public uint offset;
         [FieldOffset(12)] public uint blockSize;
     }
+    [StructLayout(LayoutKind.Explicit, Size = 262, Pack = 2)]
+    public partial struct Marker
+    {
+        [FieldOffset(0)] public short id;
+        [FieldOffset(2)] public uint position;
+        [System.Runtime.CompilerServices.InlineArray(256)]
+        public struct Array_markerName { private byte _element0; }
+        [FieldOffset(6)] public Array_markerName markerName;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 272, Pack = 2)]
+    public partial struct MarkerChunk
+    {
+        [FieldOffset(0)] public uint ckID;
+        [FieldOffset(4)] public int ckSize;
+        [FieldOffset(8)] public ushort numMarkers;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_Markers { private CoreServices.Marker _element0; }
+        [FieldOffset(10)] public Array_Markers Markers;
+    }
     [StructLayout(LayoutKind.Explicit, Size = 6, Pack = 2)]
     public partial struct AIFFLoop
     {
@@ -863,6 +1406,63 @@ public static unsafe partial class CoreServices
         [FieldOffset(14)] public short gain;
         [FieldOffset(16)] public CoreServices.AIFFLoop sustainLoop;
         [FieldOffset(22)] public CoreServices.AIFFLoop releaseLoop;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 10, Pack = 2)]
+    public partial struct MIDIDataChunk
+    {
+        [FieldOffset(0)] public uint ckID;
+        [FieldOffset(4)] public int ckSize;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_MIDIdata { private byte _element0; }
+        [FieldOffset(8)] public Array_MIDIdata MIDIdata;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 32, Pack = 2)]
+    public partial struct AudioRecordingChunk
+    {
+        [FieldOffset(0)] public uint ckID;
+        [FieldOffset(4)] public int ckSize;
+        [System.Runtime.CompilerServices.InlineArray(24)]
+        public struct Array_AESChannelStatus { private byte _element0; }
+        [FieldOffset(8)] public Array_AESChannelStatus AESChannelStatus;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 14, Pack = 2)]
+    public partial struct ApplicationSpecificChunk
+    {
+        [FieldOffset(0)] public uint ckID;
+        [FieldOffset(4)] public int ckSize;
+        [FieldOffset(8)] public uint applicationSignature;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_data { private byte _element0; }
+        [FieldOffset(12)] public Array_data data;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 10, Pack = 2)]
+    public partial struct Comment
+    {
+        [FieldOffset(0)] public uint timeStamp;
+        [FieldOffset(4)] public short marker;
+        [FieldOffset(6)] public ushort count;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_text { private sbyte _element0; }
+        [FieldOffset(8)] public Array_text text;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 20, Pack = 2)]
+    public partial struct CommentsChunk
+    {
+        [FieldOffset(0)] public uint ckID;
+        [FieldOffset(4)] public int ckSize;
+        [FieldOffset(8)] public ushort numComments;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_comments { private CoreServices.Comment _element0; }
+        [FieldOffset(10)] public Array_comments comments;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 10, Pack = 2)]
+    public partial struct TextChunk
+    {
+        [FieldOffset(0)] public uint ckID;
+        [FieldOffset(4)] public int ckSize;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_text { private sbyte _element0; }
+        [FieldOffset(8)] public Array_text text;
     }
     [StructLayout(LayoutKind.Explicit, Size = 12, Pack = 4)]
     public partial struct TextEncodingRec
@@ -922,6 +1522,22 @@ public static unsafe partial class CoreServices
     {
         [FieldOffset(0)] public uint count;
         [FieldOffset(4)] public CoreServices.TECLocaleListToEncodingListRec localeListToEncodingList;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 20, Pack = 4)]
+    public partial struct TECInternetNameRec
+    {
+        [FieldOffset(0)] public uint offset;
+        [FieldOffset(4)] public CoreServices.TextEncodingRec searchEncoding;
+        [FieldOffset(16)] public byte encodingNameLength;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_encodingName { private byte _element0; }
+        [FieldOffset(17)] public Array_encodingName encodingName;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 24, Pack = 4)]
+    public partial struct TECInternetNamesRec
+    {
+        [FieldOffset(0)] public uint count;
+        [FieldOffset(4)] public CoreServices.TECInternetNameRec InternetNames;
     }
     [StructLayout(LayoutKind.Explicit, Size = 64, Pack = 8)]
     public partial struct TECBufferContextRec
@@ -1039,11 +1655,36 @@ public static unsafe partial class CoreServices
         [FieldOffset(4)] public int fEnd;
         [FieldOffset(8)] public short fHiliteStyle;
     }
+    [StructLayout(LayoutKind.Explicit, Size = 12, Pack = 2)]
+    public partial struct TextRangeArray
+    {
+        [FieldOffset(0)] public short fNumOfRanges;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_fRange { private CoreServices.TextRange _element0; }
+        [FieldOffset(2)] public Array_fRange fRange;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 6, Pack = 2)]
+    public partial struct OffsetArray
+    {
+        [FieldOffset(0)] public short fNumOfOffsets;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_fOffset { private int _element0; }
+        [FieldOffset(2)] public Array_fOffset fOffset;
+    }
     [StructLayout(LayoutKind.Explicit, Size = 4, Pack = 2)]
     public partial struct WritingCode
     {
         [FieldOffset(0)] public short theScriptCode;
         [FieldOffset(2)] public short theLangCode;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 6, Pack = 2)]
+    public partial struct IntlText
+    {
+        [FieldOffset(0)] public short theScriptCode;
+        [FieldOffset(2)] public short theLangCode;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_theText { private sbyte _element0; }
+        [FieldOffset(4)] public Array_theText theText;
     }
     [StructLayout(LayoutKind.Explicit, Size = 26, Pack = 2)]
     public partial struct TScriptingSizeResource
@@ -1082,6 +1723,24 @@ public static unsafe partial class CoreServices
         [FieldOffset(32)] public void* copyInfoDescription;
         [FieldOffset(40)] public void* receiveEvent;
     }
+    [StructLayout(LayoutKind.Explicit, Size = 10, Pack = 2)]
+    public partial struct IconFamilyElement
+    {
+        [FieldOffset(0)] public uint elementType;
+        [FieldOffset(4)] public int elementSize;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_elementData { private byte _element0; }
+        [FieldOffset(8)] public Array_elementData elementData;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 18, Pack = 2)]
+    public partial struct IconFamilyResource
+    {
+        [FieldOffset(0)] public uint resourceType;
+        [FieldOffset(4)] public int resourceSize;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_elements { private CoreServices.IconFamilyElement _element0; }
+        [FieldOffset(8)] public Array_elements elements;
+    }
     [StructLayout(LayoutKind.Explicit, Size = 20, Pack = 2)]
     public partial struct SleepQRec
     {
@@ -1089,6 +1748,19 @@ public static unsafe partial class CoreServices
         [FieldOffset(8)] public short sleepQType;
         [FieldOffset(10)] public void* sleepQProc;
         [FieldOffset(18)] public short sleepQFlags;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 44, Pack = 2)]
+    public partial struct KCCallbackInfo
+    {
+        [FieldOffset(0)] public uint version;
+        [FieldOffset(4)] public void* item;
+        [System.Runtime.CompilerServices.InlineArray(2)]
+        public struct Array_processID { private int _element0; }
+        [FieldOffset(12)] public Array_processID processID;
+        [System.Runtime.CompilerServices.InlineArray(4)]
+        public struct Array_event { private int _element0; }
+        [FieldOffset(20)] public Array_event @event;
+        [FieldOffset(36)] public void* keychain;
     }
     [StructLayout(LayoutKind.Explicit, Size = 40, Pack = 2)]
     public partial struct WSClientContext
@@ -1119,9 +1791,9 @@ public static unsafe partial class CoreServices
     [StructLayout(LayoutKind.Explicit, Size = 44, Pack = 2)]
     public partial struct LSLaunchFSRefSpec
     {
-        [FieldOffset(0)] public void* appRef;
+        [FieldOffset(0)] public CoreServices.FSRef* appRef;
         [FieldOffset(8)] public ulong numDocs;
-        [FieldOffset(16)] public void* itemRefs;
+        [FieldOffset(16)] public CoreServices.FSRef* itemRefs;
         [FieldOffset(24)] public CoreServices.AEDesc* passThruParams;
         [FieldOffset(32)] public CoreServices.LSLaunchFlags launchFlags;
         [FieldOffset(36)] public void* asyncRefCon;
@@ -1131,7 +1803,7 @@ public static unsafe partial class CoreServices
     {
         [FieldOffset(0)] public long version;
         [FieldOffset(8)] public CoreServices.LSLaunchFlags flags;
-        [FieldOffset(12)] public void* application;
+        [FieldOffset(12)] public CoreServices.FSRef* application;
         [FieldOffset(20)] public void* asyncLaunchRefCon;
         [FieldOffset(28)] public void* environment;
         [FieldOffset(36)] public void* argv;
@@ -1263,6 +1935,7402 @@ public static unsafe partial class CoreServices
         kSKSearchRequiredRanked = unchecked((uint)2),
         kSKSearchPrefixRanked = unchecked((uint)3),
     }
+    public const uint kClippingCreator = unchecked((uint)1685217639);
+    public const uint kClippingPictureType = unchecked((uint)1668051056);
+    public const uint kClippingTextType = unchecked((uint)1668051060);
+    public const uint kClippingSoundType = unchecked((uint)1668051059);
+    public const uint kClippingUnknownType = unchecked((uint)1668051061);
+    public const uint kInternetLocationCreator = unchecked((uint)1685217639);
+    public const uint kInternetLocationHTTP = unchecked((uint)1768712308);
+    public const uint kInternetLocationFTP = unchecked((uint)1768711796);
+    public const uint kInternetLocationFile = unchecked((uint)1768711785);
+    public const uint kInternetLocationMail = unchecked((uint)1768713569);
+    public const uint kInternetLocationNNTP = unchecked((uint)1768713847);
+    public const uint kInternetLocationAFP = unchecked((uint)1768710502);
+    public const uint kInternetLocationAppleTalk = unchecked((uint)1768710516);
+    public const uint kInternetLocationNSL = unchecked((uint)1768713843);
+    public const uint kInternetLocationGeneric = unchecked((uint)1768712037);
+    public const int kCustomIconResource = unchecked((int)-16455);
+    public const int kCustomBadgeResourceType = unchecked((int)1650549863);
+    public const int kCustomBadgeResourceID = unchecked((int)-16455);
+    public const int kCustomBadgeResourceVersion = unchecked((int)0);
+    public const uint kRoutingResourceType = unchecked((uint)1919907188);
+    public const uint kRoutingResourceID = unchecked((uint)0);
+    public const uint kContainerFolderAliasType = unchecked((uint)1717858928);
+    public const uint kContainerTrashAliasType = unchecked((uint)1953657704);
+    public const uint kContainerHardDiskAliasType = unchecked((uint)1751413611);
+    public const uint kContainerFloppyAliasType = unchecked((uint)1718382713);
+    public const uint kContainerServerAliasType = unchecked((uint)1936881266);
+    public const uint kApplicationAliasType = unchecked((uint)1633972848);
+    public const uint kContainerAliasType = unchecked((uint)1685221232);
+    public const uint kDesktopPrinterAliasType = unchecked((uint)1685352545);
+    public const uint kContainerCDROMAliasType = unchecked((uint)1667523698);
+    public const uint kApplicationCPAliasType = unchecked((uint)1633903728);
+    public const uint kApplicationDAAliasType = unchecked((uint)1633969264);
+    public const uint kPackageAliasType = unchecked((uint)1718643553);
+    public const uint kAppPackageAliasType = unchecked((uint)1717661793);
+    public const uint kSystemFolderAliasType = unchecked((uint)1717662585);
+    public const uint kAppleMenuFolderAliasType = unchecked((uint)1717657965);
+    public const uint kStartupFolderAliasType = unchecked((uint)1717662580);
+    public const uint kPrintMonitorDocsFolderAliasType = unchecked((uint)1717661806);
+    public const uint kPreferencesFolderAliasType = unchecked((uint)1717661798);
+    public const uint kControlPanelFolderAliasType = unchecked((uint)1717658484);
+    public const uint kExtensionFolderAliasType = unchecked((uint)1717659000);
+    public const uint kExportedFolderAliasType = unchecked((uint)1717658996);
+    public const uint kDropFolderAliasType = unchecked((uint)1717658738);
+    public const uint kSharedFolderAliasType = unchecked((uint)1717662568);
+    public const uint kMountedFolderAliasType = unchecked((uint)1717661038);
+    public const uint kIsOnDesk = unchecked((uint)1);
+    public const uint kColor = unchecked((uint)14);
+    public const uint kIsShared = unchecked((uint)64);
+    public const uint kHasNoINITs = unchecked((uint)128);
+    public const uint kHasBeenInited = unchecked((uint)256);
+    public const uint kHasCustomIcon = unchecked((uint)1024);
+    public const uint kIsStationery = unchecked((uint)2048);
+    public const uint kNameLocked = unchecked((uint)4096);
+    public const uint kHasBundle = unchecked((uint)8192);
+    public const uint kIsInvisible = unchecked((uint)16384);
+    public const uint kIsAlias = unchecked((uint)32768);
+    public const uint fOnDesk = unchecked((uint)1);
+    public const uint fHasBundle = unchecked((uint)8192);
+    public const uint fInvisible = unchecked((uint)16384);
+    public const int fTrash = unchecked((int)-3);
+    public const int fDesktop = unchecked((int)-2);
+    public const int fDisk = unchecked((int)0);
+    public const uint kExtendedFlagsAreInvalid = unchecked((uint)32768);
+    public const uint kExtendedFlagHasCustomBadge = unchecked((uint)256);
+    public const uint kExtendedFlagObjectIsBusy = unchecked((uint)128);
+    public const uint kExtendedFlagHasRoutingInfo = unchecked((uint)4);
+    public const uint kFirstMagicBusyFiletype = unchecked((uint)1652193568);
+    public const uint kLastMagicBusyFiletype = unchecked((uint)1652193599);
+    public const uint kMagicBusyCreationDate = unchecked((uint)1329266096);
+    public const uint itlcShowIcon = unchecked((uint)7);
+    public const uint itlcDualCaret = unchecked((uint)6);
+    public const uint itlcSysDirection = unchecked((uint)15);
+    public const uint itlcDisableKeyScriptSync = unchecked((uint)3);
+    public const uint itlcDisableKeyScriptSyncMask = unchecked((uint)8);
+    public const uint tokLeftQuote = unchecked((uint)1);
+    public const uint tokRightQuote = unchecked((uint)2);
+    public const uint tokLeadPlacer = unchecked((uint)3);
+    public const uint tokLeader = unchecked((uint)4);
+    public const uint tokNonLeader = unchecked((uint)5);
+    public const uint tokZeroLead = unchecked((uint)6);
+    public const uint tokPercent = unchecked((uint)7);
+    public const uint tokPlusSign = unchecked((uint)8);
+    public const uint tokMinusSign = unchecked((uint)9);
+    public const uint tokThousands = unchecked((uint)10);
+    public const uint tokReserved = unchecked((uint)11);
+    public const uint tokSeparator = unchecked((uint)12);
+    public const uint tokEscape = unchecked((uint)13);
+    public const uint tokDecPoint = unchecked((uint)14);
+    public const uint tokEPlus = unchecked((uint)15);
+    public const uint tokEMinus = unchecked((uint)16);
+    public const uint tokMaxSymbols = unchecked((uint)31);
+    public const uint curNumberPartsVersion = unchecked((uint)1);
+    public const uint currSymLead = unchecked((uint)16);
+    public const uint currNegSym = unchecked((uint)32);
+    public const uint currTrailingZ = unchecked((uint)64);
+    public const uint currLeadingZ = unchecked((uint)128);
+    public const uint mdy = unchecked((uint)0);
+    public const uint dmy = unchecked((uint)1);
+    public const uint ymd = unchecked((uint)2);
+    public const uint myd = unchecked((uint)3);
+    public const uint dym = unchecked((uint)4);
+    public const uint ydm = unchecked((uint)5);
+    public const uint timeCycle24 = unchecked((uint)0);
+    public const uint timeCycleZero = unchecked((uint)1);
+    public const uint timeCycle12 = unchecked((uint)255);
+    public const uint zeroCycle = unchecked((uint)1);
+    public const uint longDay = unchecked((uint)0);
+    public const uint longWeek = unchecked((uint)1);
+    public const uint longMonth = unchecked((uint)2);
+    public const uint longYear = unchecked((uint)3);
+    public const uint supDay = unchecked((uint)1);
+    public const uint supWeek = unchecked((uint)2);
+    public const uint supMonth = unchecked((uint)4);
+    public const uint supYear = unchecked((uint)8);
+    public const uint dayLdingZ = unchecked((uint)32);
+    public const uint mntLdingZ = unchecked((uint)64);
+    public const uint century = unchecked((uint)128);
+    public const uint secLeadingZ = unchecked((uint)32);
+    public const uint minLeadingZ = unchecked((uint)64);
+    public const uint hrLeadingZ = unchecked((uint)128);
+    public const int smSystemScript = unchecked((int)-1);
+    public const int smCurrentScript = unchecked((int)-2);
+    public const int smAllScripts = unchecked((int)-3);
+    public const uint smRoman = unchecked((uint)0);
+    public const uint smJapanese = unchecked((uint)1);
+    public const uint smTradChinese = unchecked((uint)2);
+    public const uint smKorean = unchecked((uint)3);
+    public const uint smArabic = unchecked((uint)4);
+    public const uint smHebrew = unchecked((uint)5);
+    public const uint smGreek = unchecked((uint)6);
+    public const uint smCyrillic = unchecked((uint)7);
+    public const uint smRSymbol = unchecked((uint)8);
+    public const uint smDevanagari = unchecked((uint)9);
+    public const uint smGurmukhi = unchecked((uint)10);
+    public const uint smGujarati = unchecked((uint)11);
+    public const uint smOriya = unchecked((uint)12);
+    public const uint smBengali = unchecked((uint)13);
+    public const uint smTamil = unchecked((uint)14);
+    public const uint smTelugu = unchecked((uint)15);
+    public const uint smKannada = unchecked((uint)16);
+    public const uint smMalayalam = unchecked((uint)17);
+    public const uint smSinhalese = unchecked((uint)18);
+    public const uint smBurmese = unchecked((uint)19);
+    public const uint smKhmer = unchecked((uint)20);
+    public const uint smThai = unchecked((uint)21);
+    public const uint smLao = unchecked((uint)22);
+    public const uint smGeorgian = unchecked((uint)23);
+    public const uint smArmenian = unchecked((uint)24);
+    public const uint smSimpChinese = unchecked((uint)25);
+    public const uint smTibetan = unchecked((uint)26);
+    public const uint smMongolian = unchecked((uint)27);
+    public const uint smEthiopic = unchecked((uint)28);
+    public const uint smGeez = unchecked((uint)28);
+    public const uint smCentralEuroRoman = unchecked((uint)29);
+    public const uint smVietnamese = unchecked((uint)30);
+    public const uint smExtArabic = unchecked((uint)31);
+    public const uint smUninterp = unchecked((uint)32);
+    public const uint smUnicodeScript = unchecked((uint)126);
+    public const uint smChinese = unchecked((uint)2);
+    public const uint smRussian = unchecked((uint)7);
+    public const uint smLaotian = unchecked((uint)22);
+    public const uint smAmharic = unchecked((uint)28);
+    public const uint smSlavic = unchecked((uint)29);
+    public const uint smEastEurRoman = unchecked((uint)29);
+    public const uint smSindhi = unchecked((uint)31);
+    public const uint smKlingon = unchecked((uint)32);
+    public const uint langEnglish = unchecked((uint)0);
+    public const uint langFrench = unchecked((uint)1);
+    public const uint langGerman = unchecked((uint)2);
+    public const uint langItalian = unchecked((uint)3);
+    public const uint langDutch = unchecked((uint)4);
+    public const uint langSwedish = unchecked((uint)5);
+    public const uint langSpanish = unchecked((uint)6);
+    public const uint langDanish = unchecked((uint)7);
+    public const uint langPortuguese = unchecked((uint)8);
+    public const uint langNorwegian = unchecked((uint)9);
+    public const uint langHebrew = unchecked((uint)10);
+    public const uint langJapanese = unchecked((uint)11);
+    public const uint langArabic = unchecked((uint)12);
+    public const uint langFinnish = unchecked((uint)13);
+    public const uint langGreek = unchecked((uint)14);
+    public const uint langIcelandic = unchecked((uint)15);
+    public const uint langMaltese = unchecked((uint)16);
+    public const uint langTurkish = unchecked((uint)17);
+    public const uint langCroatian = unchecked((uint)18);
+    public const uint langTradChinese = unchecked((uint)19);
+    public const uint langUrdu = unchecked((uint)20);
+    public const uint langHindi = unchecked((uint)21);
+    public const uint langThai = unchecked((uint)22);
+    public const uint langKorean = unchecked((uint)23);
+    public const uint langLithuanian = unchecked((uint)24);
+    public const uint langPolish = unchecked((uint)25);
+    public const uint langHungarian = unchecked((uint)26);
+    public const uint langEstonian = unchecked((uint)27);
+    public const uint langLatvian = unchecked((uint)28);
+    public const uint langSami = unchecked((uint)29);
+    public const uint langFaroese = unchecked((uint)30);
+    public const uint langFarsi = unchecked((uint)31);
+    public const uint langPersian = unchecked((uint)31);
+    public const uint langRussian = unchecked((uint)32);
+    public const uint langSimpChinese = unchecked((uint)33);
+    public const uint langFlemish = unchecked((uint)34);
+    public const uint langIrishGaelic = unchecked((uint)35);
+    public const uint langAlbanian = unchecked((uint)36);
+    public const uint langRomanian = unchecked((uint)37);
+    public const uint langCzech = unchecked((uint)38);
+    public const uint langSlovak = unchecked((uint)39);
+    public const uint langSlovenian = unchecked((uint)40);
+    public const uint langYiddish = unchecked((uint)41);
+    public const uint langSerbian = unchecked((uint)42);
+    public const uint langMacedonian = unchecked((uint)43);
+    public const uint langBulgarian = unchecked((uint)44);
+    public const uint langUkrainian = unchecked((uint)45);
+    public const uint langByelorussian = unchecked((uint)46);
+    public const uint langBelorussian = unchecked((uint)46);
+    public const uint langUzbek = unchecked((uint)47);
+    public const uint langKazakh = unchecked((uint)48);
+    public const uint langAzerbaijani = unchecked((uint)49);
+    public const uint langAzerbaijanAr = unchecked((uint)50);
+    public const uint langArmenian = unchecked((uint)51);
+    public const uint langGeorgian = unchecked((uint)52);
+    public const uint langMoldavian = unchecked((uint)53);
+    public const uint langKirghiz = unchecked((uint)54);
+    public const uint langTajiki = unchecked((uint)55);
+    public const uint langTurkmen = unchecked((uint)56);
+    public const uint langMongolian = unchecked((uint)57);
+    public const uint langMongolianCyr = unchecked((uint)58);
+    public const uint langPashto = unchecked((uint)59);
+    public const uint langKurdish = unchecked((uint)60);
+    public const uint langKashmiri = unchecked((uint)61);
+    public const uint langSindhi = unchecked((uint)62);
+    public const uint langTibetan = unchecked((uint)63);
+    public const uint langNepali = unchecked((uint)64);
+    public const uint langSanskrit = unchecked((uint)65);
+    public const uint langMarathi = unchecked((uint)66);
+    public const uint langBengali = unchecked((uint)67);
+    public const uint langAssamese = unchecked((uint)68);
+    public const uint langGujarati = unchecked((uint)69);
+    public const uint langPunjabi = unchecked((uint)70);
+    public const uint langOriya = unchecked((uint)71);
+    public const uint langMalayalam = unchecked((uint)72);
+    public const uint langKannada = unchecked((uint)73);
+    public const uint langTamil = unchecked((uint)74);
+    public const uint langTelugu = unchecked((uint)75);
+    public const uint langSinhalese = unchecked((uint)76);
+    public const uint langBurmese = unchecked((uint)77);
+    public const uint langKhmer = unchecked((uint)78);
+    public const uint langLao = unchecked((uint)79);
+    public const uint langVietnamese = unchecked((uint)80);
+    public const uint langIndonesian = unchecked((uint)81);
+    public const uint langTagalog = unchecked((uint)82);
+    public const uint langMalayRoman = unchecked((uint)83);
+    public const uint langMalayArabic = unchecked((uint)84);
+    public const uint langAmharic = unchecked((uint)85);
+    public const uint langTigrinya = unchecked((uint)86);
+    public const uint langOromo = unchecked((uint)87);
+    public const uint langSomali = unchecked((uint)88);
+    public const uint langSwahili = unchecked((uint)89);
+    public const uint langKinyarwanda = unchecked((uint)90);
+    public const uint langRuanda = unchecked((uint)90);
+    public const uint langRundi = unchecked((uint)91);
+    public const uint langNyanja = unchecked((uint)92);
+    public const uint langChewa = unchecked((uint)92);
+    public const uint langMalagasy = unchecked((uint)93);
+    public const uint langEsperanto = unchecked((uint)94);
+    public const uint langWelsh = unchecked((uint)128);
+    public const uint langBasque = unchecked((uint)129);
+    public const uint langCatalan = unchecked((uint)130);
+    public const uint langLatin = unchecked((uint)131);
+    public const uint langQuechua = unchecked((uint)132);
+    public const uint langGuarani = unchecked((uint)133);
+    public const uint langAymara = unchecked((uint)134);
+    public const uint langTatar = unchecked((uint)135);
+    public const uint langUighur = unchecked((uint)136);
+    public const uint langDzongkha = unchecked((uint)137);
+    public const uint langJavaneseRom = unchecked((uint)138);
+    public const uint langSundaneseRom = unchecked((uint)139);
+    public const uint langGalician = unchecked((uint)140);
+    public const uint langAfrikaans = unchecked((uint)141);
+    public const uint langBreton = unchecked((uint)142);
+    public const uint langInuktitut = unchecked((uint)143);
+    public const uint langScottishGaelic = unchecked((uint)144);
+    public const uint langManxGaelic = unchecked((uint)145);
+    public const uint langIrishGaelicScript = unchecked((uint)146);
+    public const uint langTongan = unchecked((uint)147);
+    public const uint langGreekAncient = unchecked((uint)148);
+    public const uint langGreenlandic = unchecked((uint)149);
+    public const uint langAzerbaijanRoman = unchecked((uint)150);
+    public const uint langNynorsk = unchecked((uint)151);
+    public const uint langUnspecified = unchecked((uint)32767);
+    public const uint langPortugese = unchecked((uint)8);
+    public const uint langMalta = unchecked((uint)16);
+    public const uint langYugoslavian = unchecked((uint)18);
+    public const uint langChinese = unchecked((uint)19);
+    public const uint langLettish = unchecked((uint)28);
+    public const uint langLapponian = unchecked((uint)29);
+    public const uint langLappish = unchecked((uint)29);
+    public const uint langSaamisk = unchecked((uint)29);
+    public const uint langFaeroese = unchecked((uint)30);
+    public const uint langIrish = unchecked((uint)35);
+    public const uint langGalla = unchecked((uint)87);
+    public const uint langAfricaans = unchecked((uint)141);
+    public const uint langGreekPoly = unchecked((uint)148);
+    public const uint verUS = unchecked((uint)0);
+    public const uint verFrance = unchecked((uint)1);
+    public const uint verBritain = unchecked((uint)2);
+    public const uint verGermany = unchecked((uint)3);
+    public const uint verItaly = unchecked((uint)4);
+    public const uint verNetherlands = unchecked((uint)5);
+    public const uint verFlemish = unchecked((uint)6);
+    public const uint verSweden = unchecked((uint)7);
+    public const uint verSpain = unchecked((uint)8);
+    public const uint verDenmark = unchecked((uint)9);
+    public const uint verPortugal = unchecked((uint)10);
+    public const uint verFrCanada = unchecked((uint)11);
+    public const uint verNorway = unchecked((uint)12);
+    public const uint verIsrael = unchecked((uint)13);
+    public const uint verJapan = unchecked((uint)14);
+    public const uint verAustralia = unchecked((uint)15);
+    public const uint verArabic = unchecked((uint)16);
+    public const uint verFinland = unchecked((uint)17);
+    public const uint verFrSwiss = unchecked((uint)18);
+    public const uint verGrSwiss = unchecked((uint)19);
+    public const uint verGreece = unchecked((uint)20);
+    public const uint verIceland = unchecked((uint)21);
+    public const uint verMalta = unchecked((uint)22);
+    public const uint verCyprus = unchecked((uint)23);
+    public const uint verTurkey = unchecked((uint)24);
+    public const uint verYugoCroatian = unchecked((uint)25);
+    public const uint verNetherlandsComma = unchecked((uint)26);
+    public const uint verFlemishPoint = unchecked((uint)27);
+    public const uint verCanadaComma = unchecked((uint)28);
+    public const uint verCanadaPoint = unchecked((uint)29);
+    public const uint vervariantPortugal = unchecked((uint)30);
+    public const uint vervariantNorway = unchecked((uint)31);
+    public const uint vervariantDenmark = unchecked((uint)32);
+    public const uint verIndiaHindi = unchecked((uint)33);
+    public const uint verPakistanUrdu = unchecked((uint)34);
+    public const uint verTurkishModified = unchecked((uint)35);
+    public const uint verItalianSwiss = unchecked((uint)36);
+    public const uint verInternational = unchecked((uint)37);
+    public const uint verRomania = unchecked((uint)39);
+    public const uint verGreekAncient = unchecked((uint)40);
+    public const uint verLithuania = unchecked((uint)41);
+    public const uint verPoland = unchecked((uint)42);
+    public const uint verHungary = unchecked((uint)43);
+    public const uint verEstonia = unchecked((uint)44);
+    public const uint verLatvia = unchecked((uint)45);
+    public const uint verSami = unchecked((uint)46);
+    public const uint verFaroeIsl = unchecked((uint)47);
+    public const uint verIran = unchecked((uint)48);
+    public const uint verRussia = unchecked((uint)49);
+    public const uint verIreland = unchecked((uint)50);
+    public const uint verKorea = unchecked((uint)51);
+    public const uint verChina = unchecked((uint)52);
+    public const uint verTaiwan = unchecked((uint)53);
+    public const uint verThailand = unchecked((uint)54);
+    public const uint verScriptGeneric = unchecked((uint)55);
+    public const uint verCzech = unchecked((uint)56);
+    public const uint verSlovak = unchecked((uint)57);
+    public const uint verEastAsiaGeneric = unchecked((uint)58);
+    public const uint verMagyar = unchecked((uint)59);
+    public const uint verBengali = unchecked((uint)60);
+    public const uint verBelarus = unchecked((uint)61);
+    public const uint verUkraine = unchecked((uint)62);
+    public const uint verGreeceAlt = unchecked((uint)64);
+    public const uint verSerbian = unchecked((uint)65);
+    public const uint verSlovenian = unchecked((uint)66);
+    public const uint verMacedonian = unchecked((uint)67);
+    public const uint verCroatia = unchecked((uint)68);
+    public const uint verGermanReformed = unchecked((uint)70);
+    public const uint verBrazil = unchecked((uint)71);
+    public const uint verBulgaria = unchecked((uint)72);
+    public const uint verCatalonia = unchecked((uint)73);
+    public const uint verMultilingual = unchecked((uint)74);
+    public const uint verScottishGaelic = unchecked((uint)75);
+    public const uint verManxGaelic = unchecked((uint)76);
+    public const uint verBreton = unchecked((uint)77);
+    public const uint verNunavut = unchecked((uint)78);
+    public const uint verWelsh = unchecked((uint)79);
+    public const uint verIrishGaelicScript = unchecked((uint)81);
+    public const uint verEngCanada = unchecked((uint)82);
+    public const uint verBhutan = unchecked((uint)83);
+    public const uint verArmenian = unchecked((uint)84);
+    public const uint verGeorgian = unchecked((uint)85);
+    public const uint verSpLatinAmerica = unchecked((uint)86);
+    public const uint verTonga = unchecked((uint)88);
+    public const uint verFrenchUniversal = unchecked((uint)91);
+    public const uint verAustria = unchecked((uint)92);
+    public const uint verGujarati = unchecked((uint)94);
+    public const uint verPunjabi = unchecked((uint)95);
+    public const uint verIndiaUrdu = unchecked((uint)96);
+    public const uint verVietnam = unchecked((uint)97);
+    public const uint verFrBelgium = unchecked((uint)98);
+    public const uint verUzbek = unchecked((uint)99);
+    public const uint verSingapore = unchecked((uint)100);
+    public const uint verNynorsk = unchecked((uint)101);
+    public const uint verAfrikaans = unchecked((uint)102);
+    public const uint verEsperanto = unchecked((uint)103);
+    public const uint verMarathi = unchecked((uint)104);
+    public const uint verTibetan = unchecked((uint)105);
+    public const uint verNepal = unchecked((uint)106);
+    public const uint verGreenland = unchecked((uint)107);
+    public const uint verIrelandEnglish = unchecked((uint)108);
+    public const uint verFrBelgiumLux = unchecked((uint)6);
+    public const uint verBelgiumLux = unchecked((uint)6);
+    public const uint verArabia = unchecked((uint)16);
+    public const uint verYugoslavia = unchecked((uint)25);
+    public const uint verBelgiumLuxPoint = unchecked((uint)27);
+    public const uint verIndia = unchecked((uint)33);
+    public const uint verPakistan = unchecked((uint)34);
+    public const uint verRumania = unchecked((uint)39);
+    public const uint verGreecePoly = unchecked((uint)40);
+    public const uint verLapland = unchecked((uint)46);
+    public const uint verFaeroeIsl = unchecked((uint)47);
+    public const uint verGenericFE = unchecked((uint)58);
+    public const uint verFarEastGeneric = unchecked((uint)58);
+    public const uint verByeloRussian = unchecked((uint)61);
+    public const uint verUkrania = unchecked((uint)62);
+    public const uint verAlternateGr = unchecked((uint)64);
+    public const uint verSerbia = unchecked((uint)65);
+    public const uint verSlovenia = unchecked((uint)66);
+    public const uint verMacedonia = unchecked((uint)67);
+    public const uint verBrittany = unchecked((uint)77);
+    public const uint verWales = unchecked((uint)79);
+    public const uint verArmenia = unchecked((uint)84);
+    public const uint verGeorgia = unchecked((uint)85);
+    public const uint verAustriaGerman = unchecked((uint)92);
+    public const uint verTibet = unchecked((uint)105);
+    public const uint minCountry = unchecked((uint)0);
+    public const uint maxCountry = unchecked((uint)108);
+    public const uint calGregorian = unchecked((uint)0);
+    public const uint calArabicCivil = unchecked((uint)1);
+    public const uint calArabicLunar = unchecked((uint)2);
+    public const uint calJapanese = unchecked((uint)3);
+    public const uint calJewish = unchecked((uint)4);
+    public const uint calCoptic = unchecked((uint)5);
+    public const uint calPersian = unchecked((uint)6);
+    public const uint intWestern = unchecked((uint)0);
+    public const uint intArabic = unchecked((uint)1);
+    public const uint intRoman = unchecked((uint)2);
+    public const uint intJapanese = unchecked((uint)3);
+    public const uint intEuropean = unchecked((uint)4);
+    public const uint intOutputMask = unchecked((uint)32768);
+    public const int smSingleByte = unchecked((int)0);
+    public const int smFirstByte = unchecked((int)-1);
+    public const int smLastByte = unchecked((int)1);
+    public const int smMiddleByte = unchecked((int)2);
+    public const uint smcTypeMask = unchecked((uint)15);
+    public const uint smcReserved = unchecked((uint)240);
+    public const uint smcClassMask = unchecked((uint)3840);
+    public const uint smcOrientationMask = unchecked((uint)4096);
+    public const uint smcRightMask = unchecked((uint)8192);
+    public const uint smcUpperMask = unchecked((uint)16384);
+    public const uint smcDoubleMask = unchecked((uint)32768);
+    public const uint smCharPunct = unchecked((uint)0);
+    public const uint smCharAscii = unchecked((uint)1);
+    public const uint smCharEuro = unchecked((uint)7);
+    public const uint smCharExtAscii = unchecked((uint)7);
+    public const uint smCharKatakana = unchecked((uint)2);
+    public const uint smCharHiragana = unchecked((uint)3);
+    public const uint smCharIdeographic = unchecked((uint)4);
+    public const uint smCharTwoByteGreek = unchecked((uint)5);
+    public const uint smCharTwoByteRussian = unchecked((uint)6);
+    public const uint smCharBidirect = unchecked((uint)8);
+    public const uint smCharContextualLR = unchecked((uint)9);
+    public const uint smCharNonContextualLR = unchecked((uint)10);
+    public const uint smCharHangul = unchecked((uint)12);
+    public const uint smCharJamo = unchecked((uint)13);
+    public const uint smCharBopomofo = unchecked((uint)14);
+    public const uint smCharGanaKana = unchecked((uint)15);
+    public const uint smCharFISKana = unchecked((uint)2);
+    public const uint smCharFISGana = unchecked((uint)3);
+    public const uint smCharFISIdeo = unchecked((uint)4);
+    public const uint smCharFISGreek = unchecked((uint)5);
+    public const uint smCharFISRussian = unchecked((uint)6);
+    public const uint smPunctNormal = unchecked((uint)0);
+    public const uint smPunctNumber = unchecked((uint)256);
+    public const uint smPunctSymbol = unchecked((uint)512);
+    public const uint smPunctBlank = unchecked((uint)768);
+    public const uint smPunctRepeat = unchecked((uint)1024);
+    public const uint smPunctGraphic = unchecked((uint)1280);
+    public const uint smKanaSmall = unchecked((uint)256);
+    public const uint smKanaHardOK = unchecked((uint)512);
+    public const uint smKanaSoftOK = unchecked((uint)768);
+    public const uint smIdeographicLevel1 = unchecked((uint)0);
+    public const uint smIdeographicLevel2 = unchecked((uint)256);
+    public const uint smIdeographicUser = unchecked((uint)512);
+    public const uint smFISClassLvl1 = unchecked((uint)0);
+    public const uint smFISClassLvl2 = unchecked((uint)256);
+    public const uint smFISClassUser = unchecked((uint)512);
+    public const uint smJamoJaeum = unchecked((uint)0);
+    public const uint smJamoBogJaeum = unchecked((uint)256);
+    public const uint smJamoMoeum = unchecked((uint)512);
+    public const uint smJamoBogMoeum = unchecked((uint)768);
+    public const uint smCharHorizontal = unchecked((uint)0);
+    public const uint smCharVertical = unchecked((uint)4096);
+    public const uint smCharLeft = unchecked((uint)0);
+    public const uint smCharRight = unchecked((uint)8192);
+    public const uint smCharLower = unchecked((uint)0);
+    public const uint smCharUpper = unchecked((uint)16384);
+    public const uint smChar1byte = unchecked((uint)0);
+    public const uint smChar2byte = unchecked((uint)32768);
+    public const uint smTransAscii = unchecked((uint)0);
+    public const uint smTransNative = unchecked((uint)1);
+    public const uint smTransCase = unchecked((uint)254);
+    public const uint smTransSystem = unchecked((uint)255);
+    public const uint smTransAscii1 = unchecked((uint)2);
+    public const uint smTransAscii2 = unchecked((uint)3);
+    public const uint smTransKana1 = unchecked((uint)4);
+    public const uint smTransKana2 = unchecked((uint)5);
+    public const uint smTransGana2 = unchecked((uint)7);
+    public const uint smTransHangul2 = unchecked((uint)8);
+    public const uint smTransJamo2 = unchecked((uint)9);
+    public const uint smTransBopomofo2 = unchecked((uint)10);
+    public const uint smTransLower = unchecked((uint)16384);
+    public const uint smTransUpper = unchecked((uint)32768);
+    public const uint smTransRuleBaseFormat = unchecked((uint)1);
+    public const uint smTransHangulFormat = unchecked((uint)2);
+    public const uint smTransPreDoubleByting = unchecked((uint)1);
+    public const uint smTransPreLowerCasing = unchecked((uint)2);
+    public const int smMaskAll = unchecked((int)-1);
+    public const int smMaskAscii = unchecked((int)1);
+    public const int smMaskNative = unchecked((int)2);
+    public const int smMaskAscii1 = unchecked((int)4);
+    public const int smMaskAscii2 = unchecked((int)8);
+    public const int smMaskKana1 = unchecked((int)16);
+    public const int smMaskKana2 = unchecked((int)32);
+    public const int smMaskGana2 = unchecked((int)128);
+    public const int smMaskHangul2 = unchecked((int)256);
+    public const int smMaskJamo2 = unchecked((int)512);
+    public const int smMaskBopomofo2 = unchecked((int)1024);
+    public const int iuSystemScript = unchecked((int)-1);
+    public const int iuCurrentScript = unchecked((int)-2);
+    public const int smKeyNextScript = unchecked((int)-1);
+    public const int smKeySysScript = unchecked((int)-2);
+    public const int smKeySwapScript = unchecked((int)-3);
+    public const int smKeyNextKybd = unchecked((int)-4);
+    public const int smKeySwapKybd = unchecked((int)-5);
+    public const int smKeyDisableKybds = unchecked((int)-6);
+    public const int smKeyEnableKybds = unchecked((int)-7);
+    public const int smKeyToggleInline = unchecked((int)-8);
+    public const int smKeyToggleDirection = unchecked((int)-9);
+    public const int smKeyNextInputMethod = unchecked((int)-10);
+    public const int smKeySwapInputMethod = unchecked((int)-11);
+    public const int smKeyDisableKybdSwitch = unchecked((int)-12);
+    public const int smKeySetDirLeftRight = unchecked((int)-15);
+    public const int smKeySetDirRightLeft = unchecked((int)-16);
+    public const int smKeyRoman = unchecked((int)-17);
+    public const uint smKeyForceKeyScriptBit = unchecked((uint)7);
+    public const uint smKeyForceKeyScriptMask = unchecked((uint)128);
+    public const uint romanSysFond = unchecked((uint)16383);
+    public const uint romanAppFond = unchecked((uint)3);
+    public const uint romanFlags = unchecked((uint)7);
+    public const uint smFondStart = unchecked((uint)16384);
+    public const uint smFondEnd = unchecked((uint)49152);
+    public const uint smUprHalfCharSet = unchecked((uint)128);
+    public const uint diaeresisUprY = unchecked((uint)217);
+    public const uint fraction = unchecked((uint)218);
+    public const uint intlCurrency = unchecked((uint)219);
+    public const uint leftSingGuillemet = unchecked((uint)220);
+    public const uint rightSingGuillemet = unchecked((uint)221);
+    public const uint fiLigature = unchecked((uint)222);
+    public const uint flLigature = unchecked((uint)223);
+    public const uint dblDagger = unchecked((uint)224);
+    public const uint centeredDot = unchecked((uint)225);
+    public const uint baseSingQuote = unchecked((uint)226);
+    public const uint baseDblQuote = unchecked((uint)227);
+    public const uint perThousand = unchecked((uint)228);
+    public const uint circumflexUprA = unchecked((uint)229);
+    public const uint circumflexUprE = unchecked((uint)230);
+    public const uint acuteUprA = unchecked((uint)231);
+    public const uint diaeresisUprE = unchecked((uint)232);
+    public const uint graveUprE = unchecked((uint)233);
+    public const uint acuteUprI = unchecked((uint)234);
+    public const uint circumflexUprI = unchecked((uint)235);
+    public const uint diaeresisUprI = unchecked((uint)236);
+    public const uint graveUprI = unchecked((uint)237);
+    public const uint acuteUprO = unchecked((uint)238);
+    public const uint circumflexUprO = unchecked((uint)239);
+    public const uint appleLogo = unchecked((uint)240);
+    public const uint graveUprO = unchecked((uint)241);
+    public const uint acuteUprU = unchecked((uint)242);
+    public const uint circumflexUprU = unchecked((uint)243);
+    public const uint graveUprU = unchecked((uint)244);
+    public const uint dotlessLwrI = unchecked((uint)245);
+    public const uint circumflex = unchecked((uint)246);
+    public const uint tilde = unchecked((uint)247);
+    public const uint macron = unchecked((uint)248);
+    public const uint breveMark = unchecked((uint)249);
+    public const uint overDot = unchecked((uint)250);
+    public const uint ringMark = unchecked((uint)251);
+    public const uint cedilla = unchecked((uint)252);
+    public const uint doubleAcute = unchecked((uint)253);
+    public const uint ogonek = unchecked((uint)254);
+    public const uint hachek = unchecked((uint)255);
+    public const int tokenIntl = unchecked((int)4);
+    public const int tokenEmpty = unchecked((int)-1);
+    public const uint tokenUnknown = unchecked((uint)0);
+    public const uint tokenWhite = unchecked((uint)1);
+    public const uint tokenLeftLit = unchecked((uint)2);
+    public const uint tokenRightLit = unchecked((uint)3);
+    public const uint tokenAlpha = unchecked((uint)4);
+    public const uint tokenNumeric = unchecked((uint)5);
+    public const uint tokenNewLine = unchecked((uint)6);
+    public const uint tokenLeftComment = unchecked((uint)7);
+    public const uint tokenRightComment = unchecked((uint)8);
+    public const uint tokenLiteral = unchecked((uint)9);
+    public const uint tokenEscape = unchecked((uint)10);
+    public const uint tokenAltNum = unchecked((uint)11);
+    public const uint tokenRealNum = unchecked((uint)12);
+    public const uint tokenAltReal = unchecked((uint)13);
+    public const uint tokenReserve1 = unchecked((uint)14);
+    public const uint tokenReserve2 = unchecked((uint)15);
+    public const uint tokenLeftParen = unchecked((uint)16);
+    public const uint tokenRightParen = unchecked((uint)17);
+    public const uint tokenLeftBracket = unchecked((uint)18);
+    public const uint tokenRightBracket = unchecked((uint)19);
+    public const uint tokenLeftCurly = unchecked((uint)20);
+    public const uint tokenRightCurly = unchecked((uint)21);
+    public const uint tokenLeftEnclose = unchecked((uint)22);
+    public const uint tokenRightEnclose = unchecked((uint)23);
+    public const uint tokenPlus = unchecked((uint)24);
+    public const uint tokenMinus = unchecked((uint)25);
+    public const uint tokenAsterisk = unchecked((uint)26);
+    public const uint tokenDivide = unchecked((uint)27);
+    public const uint tokenPlusMinus = unchecked((uint)28);
+    public const uint tokenSlash = unchecked((uint)29);
+    public const uint tokenBackSlash = unchecked((uint)30);
+    public const uint tokenLess = unchecked((uint)31);
+    public const uint tokenGreat = unchecked((uint)32);
+    public const uint tokenEqual = unchecked((uint)33);
+    public const uint tokenLessEqual2 = unchecked((uint)34);
+    public const uint tokenLessEqual1 = unchecked((uint)35);
+    public const uint tokenGreatEqual2 = unchecked((uint)36);
+    public const uint tokenGreatEqual1 = unchecked((uint)37);
+    public const uint token2Equal = unchecked((uint)38);
+    public const uint tokenColonEqual = unchecked((uint)39);
+    public const uint tokenNotEqual = unchecked((uint)40);
+    public const uint tokenLessGreat = unchecked((uint)41);
+    public const uint tokenExclamEqual = unchecked((uint)42);
+    public const uint tokenExclam = unchecked((uint)43);
+    public const uint tokenTilde = unchecked((uint)44);
+    public const uint tokenComma = unchecked((uint)45);
+    public const uint tokenPeriod = unchecked((uint)46);
+    public const uint tokenLeft2Quote = unchecked((uint)47);
+    public const uint tokenRight2Quote = unchecked((uint)48);
+    public const uint tokenLeft1Quote = unchecked((uint)49);
+    public const uint tokenRight1Quote = unchecked((uint)50);
+    public const uint token2Quote = unchecked((uint)51);
+    public const uint token1Quote = unchecked((uint)52);
+    public const uint tokenSemicolon = unchecked((uint)53);
+    public const uint tokenPercent = unchecked((uint)54);
+    public const uint tokenCaret = unchecked((uint)55);
+    public const uint tokenUnderline = unchecked((uint)56);
+    public const uint tokenAmpersand = unchecked((uint)57);
+    public const uint tokenAtSign = unchecked((uint)58);
+    public const uint tokenBar = unchecked((uint)59);
+    public const uint tokenQuestion = unchecked((uint)60);
+    public const uint tokenPi = unchecked((uint)61);
+    public const uint tokenRoot = unchecked((uint)62);
+    public const uint tokenSigma = unchecked((uint)63);
+    public const uint tokenIntegral = unchecked((uint)64);
+    public const uint tokenMicro = unchecked((uint)65);
+    public const uint tokenCapPi = unchecked((uint)66);
+    public const uint tokenInfinity = unchecked((uint)67);
+    public const uint tokenColon = unchecked((uint)68);
+    public const uint tokenHash = unchecked((uint)69);
+    public const uint tokenDollar = unchecked((uint)70);
+    public const uint tokenNoBreakSpace = unchecked((uint)71);
+    public const uint tokenFraction = unchecked((uint)72);
+    public const uint tokenIntlCurrency = unchecked((uint)73);
+    public const uint tokenLeftSingGuillemet = unchecked((uint)74);
+    public const uint tokenRightSingGuillemet = unchecked((uint)75);
+    public const uint tokenPerThousand = unchecked((uint)76);
+    public const uint tokenEllipsis = unchecked((uint)77);
+    public const uint tokenCenterDot = unchecked((uint)78);
+    public const uint tokenNil = unchecked((uint)127);
+    public const int delimPad = unchecked((int)-2);
+    public const int tokenTilda = unchecked((int)44);
+    public const int tokenCarat = unchecked((int)55);
+    public const uint smWordSelectTable = unchecked((uint)0);
+    public const uint smWordWrapTable = unchecked((uint)1);
+    public const uint smNumberPartsTable = unchecked((uint)2);
+    public const uint smUnTokenTable = unchecked((uint)3);
+    public const uint smWhiteSpaceList = unchecked((uint)4);
+    public const uint iuWordSelectTable = unchecked((uint)0);
+    public const uint iuWordWrapTable = unchecked((uint)1);
+    public const uint iuNumberPartsTable = unchecked((uint)2);
+    public const uint iuUnTokenTable = unchecked((uint)3);
+    public const uint iuWhiteSpaceList = unchecked((uint)4);
+    public const uint tokenOK = unchecked((uint)0);
+    public const uint tokenOverflow = unchecked((uint)1);
+    public const uint stringOverflow = unchecked((uint)2);
+    public const uint badDelim = unchecked((uint)3);
+    public const uint badEnding = unchecked((uint)4);
+    public const uint crash = unchecked((uint)5);
+    public const int smNotInstalled = unchecked((int)0);
+    public const int smBadVerb = unchecked((int)-1);
+    public const int smBadScript = unchecked((int)-2);
+    public const uint smfShowIcon = unchecked((uint)31);
+    public const uint smfDualCaret = unchecked((uint)30);
+    public const uint smfNameTagEnab = unchecked((uint)29);
+    public const uint smfUseAssocFontInfo = unchecked((uint)28);
+    public const uint smfDisableKeyScriptSync = unchecked((uint)27);
+    public const uint smfDisableKeyScriptSyncMask = unchecked((uint)134217728);
+    public const uint smSysScript = unchecked((uint)18);
+    public const uint smKeyScript = unchecked((uint)22);
+    public const uint smKCHRCache = unchecked((uint)38);
+    public const uint smRegionCode = unchecked((uint)40);
+    public const uint smsfIntellCP = unchecked((uint)0);
+    public const uint smsfSingByte = unchecked((uint)1);
+    public const uint smsfNatCase = unchecked((uint)2);
+    public const uint smsfContext = unchecked((uint)3);
+    public const uint smsfNoForceFont = unchecked((uint)4);
+    public const uint smsfB0Digits = unchecked((uint)5);
+    public const uint smsfAutoInit = unchecked((uint)6);
+    public const uint smsfUnivExt = unchecked((uint)7);
+    public const uint smsfSynchUnstyledTE = unchecked((uint)8);
+    public const uint smsfForms = unchecked((uint)13);
+    public const uint smsfLigatures = unchecked((uint)14);
+    public const uint smsfReverse = unchecked((uint)15);
+    public const int paramErr = unchecked((int)-50);
+    public const int noHardwareErr = unchecked((int)-200);
+    public const int notEnoughHardwareErr = unchecked((int)-201);
+    public const int userCanceledErr = unchecked((int)-128);
+    public const int qErr = unchecked((int)-1);
+    public const int vTypErr = unchecked((int)-2);
+    public const int corErr = unchecked((int)-3);
+    public const int unimpErr = unchecked((int)-4);
+    public const int SlpTypeErr = unchecked((int)-5);
+    public const int seNoDB = unchecked((int)-8);
+    public const int controlErr = unchecked((int)-17);
+    public const int statusErr = unchecked((int)-18);
+    public const int readErr = unchecked((int)-19);
+    public const int writErr = unchecked((int)-20);
+    public const int badUnitErr = unchecked((int)-21);
+    public const int unitEmptyErr = unchecked((int)-22);
+    public const int openErr = unchecked((int)-23);
+    public const int closErr = unchecked((int)-24);
+    public const int dRemovErr = unchecked((int)-25);
+    public const int dInstErr = unchecked((int)-26);
+    public const int abortErr = unchecked((int)-27);
+    public const int iIOAbortErr = unchecked((int)-27);
+    public const int notOpenErr = unchecked((int)-28);
+    public const int unitTblFullErr = unchecked((int)-29);
+    public const int dceExtErr = unchecked((int)-30);
+    public const int slotNumErr = unchecked((int)-360);
+    public const int gcrOnMFMErr = unchecked((int)-400);
+    public const int dirFulErr = unchecked((int)-33);
+    public const int dskFulErr = unchecked((int)-34);
+    public const int nsvErr = unchecked((int)-35);
+    public const int ioErr = unchecked((int)-36);
+    public const int bdNamErr = unchecked((int)-37);
+    public const int fnOpnErr = unchecked((int)-38);
+    public const int eofErr = unchecked((int)-39);
+    public const int posErr = unchecked((int)-40);
+    public const int mFulErr = unchecked((int)-41);
+    public const int tmfoErr = unchecked((int)-42);
+    public const int fnfErr = unchecked((int)-43);
+    public const int wPrErr = unchecked((int)-44);
+    public const int fLckdErr = unchecked((int)-45);
+    public const int vLckdErr = unchecked((int)-46);
+    public const int fBsyErr = unchecked((int)-47);
+    public const int dupFNErr = unchecked((int)-48);
+    public const int opWrErr = unchecked((int)-49);
+    public const int rfNumErr = unchecked((int)-51);
+    public const int gfpErr = unchecked((int)-52);
+    public const int volOffLinErr = unchecked((int)-53);
+    public const int permErr = unchecked((int)-54);
+    public const int volOnLinErr = unchecked((int)-55);
+    public const int nsDrvErr = unchecked((int)-56);
+    public const int noMacDskErr = unchecked((int)-57);
+    public const int extFSErr = unchecked((int)-58);
+    public const int fsRnErr = unchecked((int)-59);
+    public const int badMDBErr = unchecked((int)-60);
+    public const int wrPermErr = unchecked((int)-61);
+    public const int dirNFErr = unchecked((int)-120);
+    public const int tmwdoErr = unchecked((int)-121);
+    public const int badMovErr = unchecked((int)-122);
+    public const int wrgVolTypErr = unchecked((int)-123);
+    public const int volGoneErr = unchecked((int)-124);
+    public const int fidNotFound = unchecked((int)-1300);
+    public const int fidExists = unchecked((int)-1301);
+    public const int notAFileErr = unchecked((int)-1302);
+    public const int diffVolErr = unchecked((int)-1303);
+    public const int catChangedErr = unchecked((int)-1304);
+    public const int desktopDamagedErr = unchecked((int)-1305);
+    public const int sameFileErr = unchecked((int)-1306);
+    public const int badFidErr = unchecked((int)-1307);
+    public const int notARemountErr = unchecked((int)-1308);
+    public const int fileBoundsErr = unchecked((int)-1309);
+    public const int fsDataTooBigErr = unchecked((int)-1310);
+    public const int volVMBusyErr = unchecked((int)-1311);
+    public const int badFCBErr = unchecked((int)-1327);
+    public const int errFSUnknownCall = unchecked((int)-1400);
+    public const int errFSBadFSRef = unchecked((int)-1401);
+    public const int errFSBadForkName = unchecked((int)-1402);
+    public const int errFSBadBuffer = unchecked((int)-1403);
+    public const int errFSBadForkRef = unchecked((int)-1404);
+    public const int errFSBadInfoBitmap = unchecked((int)-1405);
+    public const int errFSMissingCatInfo = unchecked((int)-1406);
+    public const int errFSNotAFolder = unchecked((int)-1407);
+    public const int errFSForkNotFound = unchecked((int)-1409);
+    public const int errFSNameTooLong = unchecked((int)-1410);
+    public const int errFSMissingName = unchecked((int)-1411);
+    public const int errFSBadPosMode = unchecked((int)-1412);
+    public const int errFSBadAllocFlags = unchecked((int)-1413);
+    public const int errFSNoMoreItems = unchecked((int)-1417);
+    public const int errFSBadItemCount = unchecked((int)-1418);
+    public const int errFSBadSearchParams = unchecked((int)-1419);
+    public const int errFSRefsDifferent = unchecked((int)-1420);
+    public const int errFSForkExists = unchecked((int)-1421);
+    public const int errFSBadIteratorFlags = unchecked((int)-1422);
+    public const int errFSIteratorNotFound = unchecked((int)-1423);
+    public const int errFSIteratorNotSupported = unchecked((int)-1424);
+    public const int errFSQuotaExceeded = unchecked((int)-1425);
+    public const int errFSOperationNotSupported = unchecked((int)-1426);
+    public const int errFSAttributeNotFound = unchecked((int)-1427);
+    public const int errFSPropertyNotValid = unchecked((int)-1428);
+    public const int errFSNotEnoughSpaceForOperation = unchecked((int)-1429);
+    public const int envNotPresent = unchecked((int)-5500);
+    public const int envBadVers = unchecked((int)-5501);
+    public const int envVersTooBig = unchecked((int)-5502);
+    public const int fontDecError = unchecked((int)-64);
+    public const int fontNotDeclared = unchecked((int)-65);
+    public const int fontSubErr = unchecked((int)-66);
+    public const int fontNotOutlineErr = unchecked((int)-32615);
+    public const int firstDskErr = unchecked((int)-84);
+    public const int lastDskErr = unchecked((int)-64);
+    public const int noDriveErr = unchecked((int)-64);
+    public const int offLinErr = unchecked((int)-65);
+    public const int noNybErr = unchecked((int)-66);
+    public const int noAdrMkErr = unchecked((int)-67);
+    public const int dataVerErr = unchecked((int)-68);
+    public const int badCksmErr = unchecked((int)-69);
+    public const int badBtSlpErr = unchecked((int)-70);
+    public const int noDtaMkErr = unchecked((int)-71);
+    public const int badDCksum = unchecked((int)-72);
+    public const int badDBtSlp = unchecked((int)-73);
+    public const int wrUnderrun = unchecked((int)-74);
+    public const int cantStepErr = unchecked((int)-75);
+    public const int tk0BadErr = unchecked((int)-76);
+    public const int initIWMErr = unchecked((int)-77);
+    public const int twoSideErr = unchecked((int)-78);
+    public const int spdAdjErr = unchecked((int)-79);
+    public const int seekErr = unchecked((int)-80);
+    public const int sectNFErr = unchecked((int)-81);
+    public const int fmt1Err = unchecked((int)-82);
+    public const int fmt2Err = unchecked((int)-83);
+    public const int verErr = unchecked((int)-84);
+    public const int clkRdErr = unchecked((int)-85);
+    public const int clkWrErr = unchecked((int)-86);
+    public const int prWrErr = unchecked((int)-87);
+    public const int prInitErr = unchecked((int)-88);
+    public const int rcvrErr = unchecked((int)-89);
+    public const int breakRecd = unchecked((int)-90);
+    public const int noScrapErr = unchecked((int)-100);
+    public const int noTypeErr = unchecked((int)-102);
+    public const int eLenErr = unchecked((int)-92);
+    public const int eMultiErr = unchecked((int)-91);
+    public const int ddpSktErr = unchecked((int)-91);
+    public const int ddpLenErr = unchecked((int)-92);
+    public const int noBridgeErr = unchecked((int)-93);
+    public const int lapProtErr = unchecked((int)-94);
+    public const int excessCollsns = unchecked((int)-95);
+    public const int portNotPwr = unchecked((int)-96);
+    public const int portInUse = unchecked((int)-97);
+    public const int portNotCf = unchecked((int)-98);
+    public const int memROZWarn = unchecked((int)-99);
+    public const int memROZError = unchecked((int)-99);
+    public const int memROZErr = unchecked((int)-99);
+    public const int memFullErr = unchecked((int)-108);
+    public const int nilHandleErr = unchecked((int)-109);
+    public const int memWZErr = unchecked((int)-111);
+    public const int memPurErr = unchecked((int)-112);
+    public const int memAdrErr = unchecked((int)-110);
+    public const int memAZErr = unchecked((int)-113);
+    public const int memPCErr = unchecked((int)-114);
+    public const int memBCErr = unchecked((int)-115);
+    public const int memSCErr = unchecked((int)-116);
+    public const int memLockedErr = unchecked((int)-117);
+    public const int iMemFullErr = unchecked((int)-108);
+    public const int iIOAbort = unchecked((int)-27);
+    public const int resourceInMemory = unchecked((int)-188);
+    public const int writingPastEnd = unchecked((int)-189);
+    public const int inputOutOfBounds = unchecked((int)-190);
+    public const int resNotFound = unchecked((int)-192);
+    public const int resFNotFound = unchecked((int)-193);
+    public const int addResFailed = unchecked((int)-194);
+    public const int addRefFailed = unchecked((int)-195);
+    public const int rmvResFailed = unchecked((int)-196);
+    public const int rmvRefFailed = unchecked((int)-197);
+    public const int resAttrErr = unchecked((int)-198);
+    public const int mapReadErr = unchecked((int)-199);
+    public const int CantDecompress = unchecked((int)-186);
+    public const int badExtResource = unchecked((int)-185);
+    public const int noMemForPictPlaybackErr = unchecked((int)-145);
+    public const int rgnOverflowErr = unchecked((int)-147);
+    public const int rgnTooBigError = unchecked((int)-147);
+    public const int pixMapTooDeepErr = unchecked((int)-148);
+    public const int insufficientStackErr = unchecked((int)-149);
+    public const int nsStackErr = unchecked((int)-149);
+    public const uint evtNotEnb = unchecked((uint)1);
+    public const int cMatchErr = unchecked((int)-150);
+    public const int cTempMemErr = unchecked((int)-151);
+    public const int cNoMemErr = unchecked((int)-152);
+    public const int cRangeErr = unchecked((int)-153);
+    public const int cProtectErr = unchecked((int)-154);
+    public const int cDevErr = unchecked((int)-155);
+    public const int cResErr = unchecked((int)-156);
+    public const int cDepthErr = unchecked((int)-157);
+    public const int rgnTooBigErr = unchecked((int)-500);
+    public const int updPixMemErr = unchecked((int)-125);
+    public const int pictInfoVersionErr = unchecked((int)-11000);
+    public const int pictInfoIDErr = unchecked((int)-11001);
+    public const int pictInfoVerbErr = unchecked((int)-11002);
+    public const int cantLoadPickMethodErr = unchecked((int)-11003);
+    public const int colorsRequestedErr = unchecked((int)-11004);
+    public const int pictureDataErr = unchecked((int)-11005);
+    public const int cmProfileError = unchecked((int)-170);
+    public const int cmMethodError = unchecked((int)-171);
+    public const int cmMethodNotFound = unchecked((int)-175);
+    public const int cmProfileNotFound = unchecked((int)-176);
+    public const int cmProfilesIdentical = unchecked((int)-177);
+    public const int cmCantConcatenateError = unchecked((int)-178);
+    public const int cmCantXYZ = unchecked((int)-179);
+    public const int cmCantDeleteProfile = unchecked((int)-180);
+    public const int cmUnsupportedDataType = unchecked((int)-181);
+    public const int cmNoCurrentProfile = unchecked((int)-182);
+    public const int noHardware = unchecked((int)-200);
+    public const int notEnoughHardware = unchecked((int)-201);
+    public const int queueFull = unchecked((int)-203);
+    public const int resProblem = unchecked((int)-204);
+    public const int badChannel = unchecked((int)-205);
+    public const int badFormat = unchecked((int)-206);
+    public const int notEnoughBufferSpace = unchecked((int)-207);
+    public const int badFileFormat = unchecked((int)-208);
+    public const int channelBusy = unchecked((int)-209);
+    public const int buffersTooSmall = unchecked((int)-210);
+    public const int channelNotBusy = unchecked((int)-211);
+    public const int noMoreRealTime = unchecked((int)-212);
+    public const int siVBRCompressionNotSupported = unchecked((int)-213);
+    public const int siNoSoundInHardware = unchecked((int)-220);
+    public const int siBadSoundInDevice = unchecked((int)-221);
+    public const int siNoBufferSpecified = unchecked((int)-222);
+    public const int siInvalidCompression = unchecked((int)-223);
+    public const int siHardDriveTooSlow = unchecked((int)-224);
+    public const int siInvalidSampleRate = unchecked((int)-225);
+    public const int siInvalidSampleSize = unchecked((int)-226);
+    public const int siDeviceBusyErr = unchecked((int)-227);
+    public const int siBadDeviceName = unchecked((int)-228);
+    public const int siBadRefNum = unchecked((int)-229);
+    public const int siInputDeviceErr = unchecked((int)-230);
+    public const int siUnknownInfoType = unchecked((int)-231);
+    public const int siUnknownQuality = unchecked((int)-232);
+    public const int noSynthFound = unchecked((int)-240);
+    public const int synthOpenFailed = unchecked((int)-241);
+    public const int synthNotReady = unchecked((int)-242);
+    public const int bufTooSmall = unchecked((int)-243);
+    public const int voiceNotFound = unchecked((int)-244);
+    public const int incompatibleVoice = unchecked((int)-245);
+    public const int badDictFormat = unchecked((int)-246);
+    public const int badInputText = unchecked((int)-247);
+    public const int midiNoClientErr = unchecked((int)-250);
+    public const int midiNoPortErr = unchecked((int)-251);
+    public const int midiTooManyPortsErr = unchecked((int)-252);
+    public const int midiTooManyConsErr = unchecked((int)-253);
+    public const int midiVConnectErr = unchecked((int)-254);
+    public const int midiVConnectMade = unchecked((int)-255);
+    public const int midiVConnectRmvd = unchecked((int)-256);
+    public const int midiNoConErr = unchecked((int)-257);
+    public const int midiWriteErr = unchecked((int)-258);
+    public const int midiNameLenErr = unchecked((int)-259);
+    public const int midiDupIDErr = unchecked((int)-260);
+    public const int midiInvalidCmdErr = unchecked((int)-261);
+    public const int nmTypErr = unchecked((int)-299);
+    public const uint siInitSDTblErr = unchecked((uint)1);
+    public const uint siInitVBLQsErr = unchecked((uint)2);
+    public const uint siInitSPTblErr = unchecked((uint)3);
+    public const uint sdmJTInitErr = unchecked((uint)10);
+    public const uint sdmInitErr = unchecked((uint)11);
+    public const uint sdmSRTInitErr = unchecked((uint)12);
+    public const uint sdmPRAMInitErr = unchecked((uint)13);
+    public const uint sdmPriInitErr = unchecked((uint)14);
+    public const int smSDMInitErr = unchecked((int)-290);
+    public const int smSRTInitErr = unchecked((int)-291);
+    public const int smPRAMInitErr = unchecked((int)-292);
+    public const int smPriInitErr = unchecked((int)-293);
+    public const int smEmptySlot = unchecked((int)-300);
+    public const int smCRCFail = unchecked((int)-301);
+    public const int smFormatErr = unchecked((int)-302);
+    public const int smRevisionErr = unchecked((int)-303);
+    public const int smNoDir = unchecked((int)-304);
+    public const int smDisabledSlot = unchecked((int)-305);
+    public const int smNosInfoArray = unchecked((int)-306);
+    public const int smResrvErr = unchecked((int)-307);
+    public const int smUnExBusErr = unchecked((int)-308);
+    public const int smBLFieldBad = unchecked((int)-309);
+    public const int smFHBlockRdErr = unchecked((int)-310);
+    public const int smFHBlkDispErr = unchecked((int)-311);
+    public const int smDisposePErr = unchecked((int)-312);
+    public const int smNoBoardSRsrc = unchecked((int)-313);
+    public const int smGetPRErr = unchecked((int)-314);
+    public const int smNoBoardId = unchecked((int)-315);
+    public const int smInitStatVErr = unchecked((int)-316);
+    public const int smInitTblVErr = unchecked((int)-317);
+    public const int smNoJmpTbl = unchecked((int)-318);
+    public const int smReservedSlot = unchecked((int)-318);
+    public const int smBadBoardId = unchecked((int)-319);
+    public const int smBusErrTO = unchecked((int)-320);
+    public const int svTempDisable = unchecked((int)-32768);
+    public const int svDisabled = unchecked((int)-32640);
+    public const int smBadRefId = unchecked((int)-330);
+    public const int smBadsList = unchecked((int)-331);
+    public const int smReservedErr = unchecked((int)-332);
+    public const int smCodeRevErr = unchecked((int)-333);
+    public const int smCPUErr = unchecked((int)-334);
+    public const int smsPointerNil = unchecked((int)-335);
+    public const int smNilsBlockErr = unchecked((int)-336);
+    public const int smSlotOOBErr = unchecked((int)-337);
+    public const int smSelOOBErr = unchecked((int)-338);
+    public const int smNewPErr = unchecked((int)-339);
+    public const int smBlkMoveErr = unchecked((int)-340);
+    public const int smCkStatusErr = unchecked((int)-341);
+    public const int smGetDrvrNamErr = unchecked((int)-342);
+    public const int smDisDrvrNamErr = unchecked((int)-343);
+    public const int smNoMoresRsrcs = unchecked((int)-344);
+    public const int smsGetDrvrErr = unchecked((int)-345);
+    public const int smBadsPtrErr = unchecked((int)-346);
+    public const int smByteLanesErr = unchecked((int)-347);
+    public const int smOffsetErr = unchecked((int)-348);
+    public const int smNoGoodOpens = unchecked((int)-349);
+    public const int smSRTOvrFlErr = unchecked((int)-350);
+    public const int smRecNotFnd = unchecked((int)-351);
+    public const int notBTree = unchecked((int)-410);
+    public const int btNoSpace = unchecked((int)-413);
+    public const int btDupRecErr = unchecked((int)-414);
+    public const int btRecNotFnd = unchecked((int)-415);
+    public const int btKeyLenErr = unchecked((int)-416);
+    public const int btKeyAttrErr = unchecked((int)-417);
+    public const int unknownInsertModeErr = unchecked((int)-20000);
+    public const int recordDataTooBigErr = unchecked((int)-20001);
+    public const int invalidIndexErr = unchecked((int)-20002);
+    public const int fsmFFSNotFoundErr = unchecked((int)-431);
+    public const int fsmBusyFFSErr = unchecked((int)-432);
+    public const int fsmBadFFSNameErr = unchecked((int)-433);
+    public const int fsmBadFSDLenErr = unchecked((int)-434);
+    public const int fsmDuplicateFSIDErr = unchecked((int)-435);
+    public const int fsmBadFSDVersionErr = unchecked((int)-436);
+    public const int fsmNoAlternateStackErr = unchecked((int)-437);
+    public const int fsmUnknownFSMMessageErr = unchecked((int)-438);
+    public const int editionMgrInitErr = unchecked((int)-450);
+    public const int badSectionErr = unchecked((int)-451);
+    public const int notRegisteredSectionErr = unchecked((int)-452);
+    public const int badEditionFileErr = unchecked((int)-453);
+    public const int badSubPartErr = unchecked((int)-454);
+    public const int multiplePublisherWrn = unchecked((int)-460);
+    public const int containerNotFoundWrn = unchecked((int)-461);
+    public const int containerAlreadyOpenWrn = unchecked((int)-462);
+    public const int notThePublisherWrn = unchecked((int)-463);
+    public const int teScrapSizeErr = unchecked((int)-501);
+    public const int hwParamErr = unchecked((int)-502);
+    public const int driverHardwareGoneErr = unchecked((int)-503);
+    public const int procNotFound = unchecked((int)-600);
+    public const int memFragErr = unchecked((int)-601);
+    public const int appModeErr = unchecked((int)-602);
+    public const int protocolErr = unchecked((int)-603);
+    public const int hardwareConfigErr = unchecked((int)-604);
+    public const int appMemFullErr = unchecked((int)-605);
+    public const int appIsDaemon = unchecked((int)-606);
+    public const int bufferIsSmall = unchecked((int)-607);
+    public const int noOutstandingHLE = unchecked((int)-608);
+    public const int connectionInvalid = unchecked((int)-609);
+    public const int noUserInteractionAllowed = unchecked((int)-610);
+    public const int wrongApplicationPlatform = unchecked((int)-875);
+    public const int appVersionTooOld = unchecked((int)-876);
+    public const int notAppropriateForClassic = unchecked((int)-877);
+    public const int threadTooManyReqsErr = unchecked((int)-617);
+    public const int threadNotFoundErr = unchecked((int)-618);
+    public const int threadProtocolErr = unchecked((int)-619);
+    public const int threadBadAppContextErr = unchecked((int)-616);
+    public const int notEnoughMemoryErr = unchecked((int)-620);
+    public const int notHeldErr = unchecked((int)-621);
+    public const int cannotMakeContiguousErr = unchecked((int)-622);
+    public const int notLockedErr = unchecked((int)-623);
+    public const int interruptsMaskedErr = unchecked((int)-624);
+    public const int cannotDeferErr = unchecked((int)-625);
+    public const int noMMUErr = unchecked((int)-626);
+    public const int vmMorePhysicalThanVirtualErr = unchecked((int)-628);
+    public const int vmKernelMMUInitErr = unchecked((int)-629);
+    public const int vmOffErr = unchecked((int)-630);
+    public const int vmMemLckdErr = unchecked((int)-631);
+    public const int vmBadDriver = unchecked((int)-632);
+    public const int vmNoVectorErr = unchecked((int)-633);
+    public const int vmInvalidBackingFileIDErr = unchecked((int)-640);
+    public const int vmMappingPrivilegesErr = unchecked((int)-641);
+    public const int vmBusyBackingFileErr = unchecked((int)-642);
+    public const int vmNoMoreBackingFilesErr = unchecked((int)-643);
+    public const int vmInvalidFileViewIDErr = unchecked((int)-644);
+    public const int vmFileViewAccessErr = unchecked((int)-645);
+    public const int vmNoMoreFileViewsErr = unchecked((int)-646);
+    public const int vmAddressNotInFileViewErr = unchecked((int)-647);
+    public const int vmInvalidOwningProcessErr = unchecked((int)-648);
+    public const int rcDBNull = unchecked((int)-800);
+    public const int rcDBValue = unchecked((int)-801);
+    public const int rcDBError = unchecked((int)-802);
+    public const int rcDBBadType = unchecked((int)-803);
+    public const int rcDBBreak = unchecked((int)-804);
+    public const int rcDBExec = unchecked((int)-805);
+    public const int rcDBBadSessID = unchecked((int)-806);
+    public const int rcDBBadSessNum = unchecked((int)-807);
+    public const int rcDBBadDDEV = unchecked((int)-808);
+    public const int rcDBAsyncNotSupp = unchecked((int)-809);
+    public const int rcDBBadAsyncPB = unchecked((int)-810);
+    public const int rcDBNoHandler = unchecked((int)-811);
+    public const int rcDBWrongVersion = unchecked((int)-812);
+    public const int rcDBPackNotInited = unchecked((int)-813);
+    public const int hmHelpDisabled = unchecked((int)-850);
+    public const int hmBalloonAborted = unchecked((int)-853);
+    public const int hmSameAsLastBalloon = unchecked((int)-854);
+    public const int hmHelpManagerNotInited = unchecked((int)-855);
+    public const int hmSkippedBalloon = unchecked((int)-857);
+    public const int hmWrongVersion = unchecked((int)-858);
+    public const int hmUnknownHelpType = unchecked((int)-859);
+    public const int hmOperationUnsupported = unchecked((int)-861);
+    public const int hmNoBalloonUp = unchecked((int)-862);
+    public const int hmCloseViewActive = unchecked((int)-863);
+    public const int notInitErr = unchecked((int)-900);
+    public const int nameTypeErr = unchecked((int)-902);
+    public const int noPortErr = unchecked((int)-903);
+    public const int noGlobalsErr = unchecked((int)-904);
+    public const int localOnlyErr = unchecked((int)-905);
+    public const int destPortErr = unchecked((int)-906);
+    public const int sessTableErr = unchecked((int)-907);
+    public const int noSessionErr = unchecked((int)-908);
+    public const int badReqErr = unchecked((int)-909);
+    public const int portNameExistsErr = unchecked((int)-910);
+    public const int noUserNameErr = unchecked((int)-911);
+    public const int userRejectErr = unchecked((int)-912);
+    public const int noMachineNameErr = unchecked((int)-913);
+    public const int noToolboxNameErr = unchecked((int)-914);
+    public const int noResponseErr = unchecked((int)-915);
+    public const int portClosedErr = unchecked((int)-916);
+    public const int sessClosedErr = unchecked((int)-917);
+    public const int badPortNameErr = unchecked((int)-919);
+    public const int noDefaultUserErr = unchecked((int)-922);
+    public const int notLoggedInErr = unchecked((int)-923);
+    public const int noUserRefErr = unchecked((int)-924);
+    public const int networkErr = unchecked((int)-925);
+    public const int noInformErr = unchecked((int)-926);
+    public const int authFailErr = unchecked((int)-927);
+    public const int noUserRecErr = unchecked((int)-928);
+    public const int badServiceMethodErr = unchecked((int)-930);
+    public const int badLocNameErr = unchecked((int)-931);
+    public const int guestNotAllowedErr = unchecked((int)-932);
+    public const int kFMIterationCompleted = unchecked((int)-980);
+    public const int kFMInvalidFontFamilyErr = unchecked((int)-981);
+    public const int kFMInvalidFontErr = unchecked((int)-982);
+    public const int kFMIterationScopeModifiedErr = unchecked((int)-983);
+    public const int kFMFontTableAccessErr = unchecked((int)-984);
+    public const int kFMFontContainerAccessErr = unchecked((int)-985);
+    public const int noMaskFoundErr = unchecked((int)-1000);
+    public const int nbpBuffOvr = unchecked((int)-1024);
+    public const int nbpNoConfirm = unchecked((int)-1025);
+    public const int nbpConfDiff = unchecked((int)-1026);
+    public const int nbpDuplicate = unchecked((int)-1027);
+    public const int nbpNotFound = unchecked((int)-1028);
+    public const int nbpNISErr = unchecked((int)-1029);
+    public const int aspBadVersNum = unchecked((int)-1066);
+    public const int aspBufTooSmall = unchecked((int)-1067);
+    public const int aspNoMoreSess = unchecked((int)-1068);
+    public const int aspNoServers = unchecked((int)-1069);
+    public const int aspParamErr = unchecked((int)-1070);
+    public const int aspServerBusy = unchecked((int)-1071);
+    public const int aspSessClosed = unchecked((int)-1072);
+    public const int aspSizeErr = unchecked((int)-1073);
+    public const int aspTooMany = unchecked((int)-1074);
+    public const int aspNoAck = unchecked((int)-1075);
+    public const int reqFailed = unchecked((int)-1096);
+    public const int tooManyReqs = unchecked((int)-1097);
+    public const int tooManySkts = unchecked((int)-1098);
+    public const int badATPSkt = unchecked((int)-1099);
+    public const int badBuffNum = unchecked((int)-1100);
+    public const int noRelErr = unchecked((int)-1101);
+    public const int cbNotFound = unchecked((int)-1102);
+    public const int noSendResp = unchecked((int)-1103);
+    public const int noDataArea = unchecked((int)-1104);
+    public const int reqAborted = unchecked((int)-1105);
+    public const int errRefNum = unchecked((int)-1280);
+    public const int errAborted = unchecked((int)-1279);
+    public const int errState = unchecked((int)-1278);
+    public const int errOpening = unchecked((int)-1277);
+    public const int errAttention = unchecked((int)-1276);
+    public const int errFwdReset = unchecked((int)-1275);
+    public const int errDSPQueueSize = unchecked((int)-1274);
+    public const int errOpenDenied = unchecked((int)-1273);
+    public const int errAECoercionFail = unchecked((int)-1700);
+    public const int errAEDescNotFound = unchecked((int)-1701);
+    public const int errAECorruptData = unchecked((int)-1702);
+    public const int errAEWrongDataType = unchecked((int)-1703);
+    public const int errAENotAEDesc = unchecked((int)-1704);
+    public const int errAEBadListItem = unchecked((int)-1705);
+    public const int errAENewerVersion = unchecked((int)-1706);
+    public const int errAENotAppleEvent = unchecked((int)-1707);
+    public const int errAEEventNotHandled = unchecked((int)-1708);
+    public const int errAEReplyNotValid = unchecked((int)-1709);
+    public const int errAEUnknownSendMode = unchecked((int)-1710);
+    public const int errAEWaitCanceled = unchecked((int)-1711);
+    public const int errAETimeout = unchecked((int)-1712);
+    public const int errAENoUserInteraction = unchecked((int)-1713);
+    public const int errAENotASpecialFunction = unchecked((int)-1714);
+    public const int errAEParamMissed = unchecked((int)-1715);
+    public const int errAEUnknownAddressType = unchecked((int)-1716);
+    public const int errAEHandlerNotFound = unchecked((int)-1717);
+    public const int errAEReplyNotArrived = unchecked((int)-1718);
+    public const int errAEIllegalIndex = unchecked((int)-1719);
+    public const int errAEImpossibleRange = unchecked((int)-1720);
+    public const int errAEWrongNumberArgs = unchecked((int)-1721);
+    public const int errAEAccessorNotFound = unchecked((int)-1723);
+    public const int errAENoSuchLogical = unchecked((int)-1725);
+    public const int errAEBadTestKey = unchecked((int)-1726);
+    public const int errAENotAnObjSpec = unchecked((int)-1727);
+    public const int errAENoSuchObject = unchecked((int)-1728);
+    public const int errAENegativeCount = unchecked((int)-1729);
+    public const int errAEEmptyListContainer = unchecked((int)-1730);
+    public const int errAEUnknownObjectType = unchecked((int)-1731);
+    public const int errAERecordingIsAlreadyOn = unchecked((int)-1732);
+    public const int errAEReceiveTerminate = unchecked((int)-1733);
+    public const int errAEReceiveEscapeCurrent = unchecked((int)-1734);
+    public const int errAEEventFiltered = unchecked((int)-1735);
+    public const int errAEDuplicateHandler = unchecked((int)-1736);
+    public const int errAEStreamBadNesting = unchecked((int)-1737);
+    public const int errAEStreamAlreadyConverted = unchecked((int)-1738);
+    public const int errAEDescIsNull = unchecked((int)-1739);
+    public const int errAEBuildSyntaxError = unchecked((int)-1740);
+    public const int errAEBufferTooSmall = unchecked((int)-1741);
+    public const int errOSASystemError = unchecked((int)-1750);
+    public const int errOSAInvalidID = unchecked((int)-1751);
+    public const int errOSABadStorageType = unchecked((int)-1752);
+    public const int errOSAScriptError = unchecked((int)-1753);
+    public const int errOSABadSelector = unchecked((int)-1754);
+    public const int errOSASourceNotAvailable = unchecked((int)-1756);
+    public const int errOSANoSuchDialect = unchecked((int)-1757);
+    public const int errOSADataFormatObsolete = unchecked((int)-1758);
+    public const int errOSADataFormatTooNew = unchecked((int)-1759);
+    public const int errOSACorruptData = unchecked((int)-1702);
+    public const int errOSARecordingIsAlreadyOn = unchecked((int)-1732);
+    public const int errOSAComponentMismatch = unchecked((int)-1761);
+    public const int errOSACantOpenComponent = unchecked((int)-1762);
+    public const int errOSACantStorePointers = unchecked((int)-1763);
+    public const int errOffsetInvalid = unchecked((int)-1800);
+    public const int errOffsetIsOutsideOfView = unchecked((int)-1801);
+    public const int errTopOfDocument = unchecked((int)-1810);
+    public const int errTopOfBody = unchecked((int)-1811);
+    public const int errEndOfDocument = unchecked((int)-1812);
+    public const int errEndOfBody = unchecked((int)-1813);
+    public const int badDragRefErr = unchecked((int)-1850);
+    public const int badDragItemErr = unchecked((int)-1851);
+    public const int badDragFlavorErr = unchecked((int)-1852);
+    public const int duplicateFlavorErr = unchecked((int)-1853);
+    public const int cantGetFlavorErr = unchecked((int)-1854);
+    public const int duplicateHandlerErr = unchecked((int)-1855);
+    public const int handlerNotFoundErr = unchecked((int)-1856);
+    public const int dragNotAcceptedErr = unchecked((int)-1857);
+    public const int unsupportedForPlatformErr = unchecked((int)-1858);
+    public const int noSuitableDisplaysErr = unchecked((int)-1859);
+    public const int badImageRgnErr = unchecked((int)-1860);
+    public const int badImageErr = unchecked((int)-1861);
+    public const int nonDragOriginatorErr = unchecked((int)-1862);
+    public const int couldNotResolveDataRef = unchecked((int)-2000);
+    public const int badImageDescription = unchecked((int)-2001);
+    public const int badPublicMovieAtom = unchecked((int)-2002);
+    public const int cantFindHandler = unchecked((int)-2003);
+    public const int cantOpenHandler = unchecked((int)-2004);
+    public const int badComponentType = unchecked((int)-2005);
+    public const int noMediaHandler = unchecked((int)-2006);
+    public const int noDataHandler = unchecked((int)-2007);
+    public const int invalidMedia = unchecked((int)-2008);
+    public const int invalidTrack = unchecked((int)-2009);
+    public const int invalidMovie = unchecked((int)-2010);
+    public const int invalidSampleTable = unchecked((int)-2011);
+    public const int invalidDataRef = unchecked((int)-2012);
+    public const int invalidHandler = unchecked((int)-2013);
+    public const int invalidDuration = unchecked((int)-2014);
+    public const int invalidTime = unchecked((int)-2015);
+    public const int cantPutPublicMovieAtom = unchecked((int)-2016);
+    public const int badEditList = unchecked((int)-2017);
+    public const int mediaTypesDontMatch = unchecked((int)-2018);
+    public const int progressProcAborted = unchecked((int)-2019);
+    public const int movieToolboxUninitialized = unchecked((int)-2020);
+    public const int noRecordOfApp = unchecked((int)-2020);
+    public const int wfFileNotFound = unchecked((int)-2021);
+    public const int cantCreateSingleForkFile = unchecked((int)-2022);
+    public const int invalidEditState = unchecked((int)-2023);
+    public const int nonMatchingEditState = unchecked((int)-2024);
+    public const int staleEditState = unchecked((int)-2025);
+    public const int userDataItemNotFound = unchecked((int)-2026);
+    public const int maxSizeToGrowTooSmall = unchecked((int)-2027);
+    public const int badTrackIndex = unchecked((int)-2028);
+    public const int trackIDNotFound = unchecked((int)-2029);
+    public const int trackNotInMovie = unchecked((int)-2030);
+    public const int timeNotInTrack = unchecked((int)-2031);
+    public const int timeNotInMedia = unchecked((int)-2032);
+    public const int badEditIndex = unchecked((int)-2033);
+    public const int internalQuickTimeError = unchecked((int)-2034);
+    public const int cantEnableTrack = unchecked((int)-2035);
+    public const int invalidRect = unchecked((int)-2036);
+    public const int invalidSampleNum = unchecked((int)-2037);
+    public const int invalidChunkNum = unchecked((int)-2038);
+    public const int invalidSampleDescIndex = unchecked((int)-2039);
+    public const int invalidChunkCache = unchecked((int)-2040);
+    public const int invalidSampleDescription = unchecked((int)-2041);
+    public const int dataNotOpenForRead = unchecked((int)-2042);
+    public const int dataNotOpenForWrite = unchecked((int)-2043);
+    public const int dataAlreadyOpenForWrite = unchecked((int)-2044);
+    public const int dataAlreadyClosed = unchecked((int)-2045);
+    public const int endOfDataReached = unchecked((int)-2046);
+    public const int dataNoDataRef = unchecked((int)-2047);
+    public const int noMovieFound = unchecked((int)-2048);
+    public const int invalidDataRefContainer = unchecked((int)-2049);
+    public const int badDataRefIndex = unchecked((int)-2050);
+    public const int noDefaultDataRef = unchecked((int)-2051);
+    public const int couldNotUseAnExistingSample = unchecked((int)-2052);
+    public const int featureUnsupported = unchecked((int)-2053);
+    public const int noVideoTrackInMovieErr = unchecked((int)-2054);
+    public const int noSoundTrackInMovieErr = unchecked((int)-2055);
+    public const int soundSupportNotAvailableErr = unchecked((int)-2056);
+    public const int unsupportedAuxiliaryImportData = unchecked((int)-2057);
+    public const int auxiliaryExportDataUnavailable = unchecked((int)-2058);
+    public const int samplesAlreadyInMediaErr = unchecked((int)-2059);
+    public const int noSourceTreeFoundErr = unchecked((int)-2060);
+    public const int sourceNotFoundErr = unchecked((int)-2061);
+    public const int movieTextNotFoundErr = unchecked((int)-2062);
+    public const int missingRequiredParameterErr = unchecked((int)-2063);
+    public const int invalidSpriteWorldPropertyErr = unchecked((int)-2064);
+    public const int invalidSpritePropertyErr = unchecked((int)-2065);
+    public const int gWorldsNotSameDepthAndSizeErr = unchecked((int)-2066);
+    public const int invalidSpriteIndexErr = unchecked((int)-2067);
+    public const int invalidImageIndexErr = unchecked((int)-2068);
+    public const int invalidSpriteIDErr = unchecked((int)-2069);
+    public const int internalComponentErr = unchecked((int)-2070);
+    public const int notImplementedMusicOSErr = unchecked((int)-2071);
+    public const int cantSendToSynthesizerOSErr = unchecked((int)-2072);
+    public const int cantReceiveFromSynthesizerOSErr = unchecked((int)-2073);
+    public const int illegalVoiceAllocationOSErr = unchecked((int)-2074);
+    public const int illegalPartOSErr = unchecked((int)-2075);
+    public const int illegalChannelOSErr = unchecked((int)-2076);
+    public const int illegalKnobOSErr = unchecked((int)-2077);
+    public const int illegalKnobValueOSErr = unchecked((int)-2078);
+    public const int illegalInstrumentOSErr = unchecked((int)-2079);
+    public const int illegalControllerOSErr = unchecked((int)-2080);
+    public const int midiManagerAbsentOSErr = unchecked((int)-2081);
+    public const int synthesizerNotRespondingOSErr = unchecked((int)-2082);
+    public const int synthesizerOSErr = unchecked((int)-2083);
+    public const int illegalNoteChannelOSErr = unchecked((int)-2084);
+    public const int noteChannelNotAllocatedOSErr = unchecked((int)-2085);
+    public const int tunePlayerFullOSErr = unchecked((int)-2086);
+    public const int tuneParseOSErr = unchecked((int)-2087);
+    public const int noExportProcAvailableErr = unchecked((int)-2089);
+    public const int videoOutputInUseErr = unchecked((int)-2090);
+    public const int componentDllLoadErr = unchecked((int)-2091);
+    public const int componentDllEntryNotFoundErr = unchecked((int)-2092);
+    public const int qtmlDllLoadErr = unchecked((int)-2093);
+    public const int qtmlDllEntryNotFoundErr = unchecked((int)-2094);
+    public const int qtmlUninitialized = unchecked((int)-2095);
+    public const int unsupportedOSErr = unchecked((int)-2096);
+    public const int unsupportedProcessorErr = unchecked((int)-2097);
+    public const int componentNotThreadSafeErr = unchecked((int)-2098);
+    public const int cannotFindAtomErr = unchecked((int)-2101);
+    public const int notLeafAtomErr = unchecked((int)-2102);
+    public const int atomsNotOfSameTypeErr = unchecked((int)-2103);
+    public const int atomIndexInvalidErr = unchecked((int)-2104);
+    public const int duplicateAtomTypeAndIDErr = unchecked((int)-2105);
+    public const int invalidAtomErr = unchecked((int)-2106);
+    public const int invalidAtomContainerErr = unchecked((int)-2107);
+    public const int invalidAtomTypeErr = unchecked((int)-2108);
+    public const int cannotBeLeafAtomErr = unchecked((int)-2109);
+    public const int pathTooLongErr = unchecked((int)-2110);
+    public const int emptyPathErr = unchecked((int)-2111);
+    public const int noPathMappingErr = unchecked((int)-2112);
+    public const int pathNotVerifiedErr = unchecked((int)-2113);
+    public const int unknownFormatErr = unchecked((int)-2114);
+    public const int wackBadFileErr = unchecked((int)-2115);
+    public const int wackForkNotFoundErr = unchecked((int)-2116);
+    public const int wackBadMetaDataErr = unchecked((int)-2117);
+    public const int qfcbNotFoundErr = unchecked((int)-2118);
+    public const int qfcbNotCreatedErr = unchecked((int)-2119);
+    public const int AAPNotCreatedErr = unchecked((int)-2120);
+    public const int AAPNotFoundErr = unchecked((int)-2121);
+    public const int ASDBadHeaderErr = unchecked((int)-2122);
+    public const int ASDBadForkErr = unchecked((int)-2123);
+    public const int ASDEntryNotFoundErr = unchecked((int)-2124);
+    public const int fileOffsetTooBigErr = unchecked((int)-2125);
+    public const int notAllowedToSaveMovieErr = unchecked((int)-2126);
+    public const int qtNetworkAlreadyAllocatedErr = unchecked((int)-2127);
+    public const int urlDataHHTTPProtocolErr = unchecked((int)-2129);
+    public const int urlDataHHTTPNoNetDriverErr = unchecked((int)-2130);
+    public const int urlDataHHTTPURLErr = unchecked((int)-2131);
+    public const int urlDataHHTTPRedirectErr = unchecked((int)-2132);
+    public const int urlDataHFTPProtocolErr = unchecked((int)-2133);
+    public const int urlDataHFTPShutdownErr = unchecked((int)-2134);
+    public const int urlDataHFTPBadUserErr = unchecked((int)-2135);
+    public const int urlDataHFTPBadPasswordErr = unchecked((int)-2136);
+    public const int urlDataHFTPServerErr = unchecked((int)-2137);
+    public const int urlDataHFTPDataConnectionErr = unchecked((int)-2138);
+    public const int urlDataHFTPNoDirectoryErr = unchecked((int)-2139);
+    public const int urlDataHFTPQuotaErr = unchecked((int)-2140);
+    public const int urlDataHFTPPermissionsErr = unchecked((int)-2141);
+    public const int urlDataHFTPFilenameErr = unchecked((int)-2142);
+    public const int urlDataHFTPNoNetDriverErr = unchecked((int)-2143);
+    public const int urlDataHFTPBadNameListErr = unchecked((int)-2144);
+    public const int urlDataHFTPNeedPasswordErr = unchecked((int)-2145);
+    public const int urlDataHFTPNoPasswordErr = unchecked((int)-2146);
+    public const int urlDataHFTPServerDisconnectedErr = unchecked((int)-2147);
+    public const int urlDataHFTPURLErr = unchecked((int)-2148);
+    public const int notEnoughDataErr = unchecked((int)-2149);
+    public const int qtActionNotHandledErr = unchecked((int)-2157);
+    public const int qtXMLParseErr = unchecked((int)-2158);
+    public const int qtXMLApplicationErr = unchecked((int)-2159);
+    public const int digiUnimpErr = unchecked((int)-2201);
+    public const int qtParamErr = unchecked((int)-2202);
+    public const int matrixErr = unchecked((int)-2203);
+    public const int notExactMatrixErr = unchecked((int)-2204);
+    public const int noMoreKeyColorsErr = unchecked((int)-2205);
+    public const int notExactSizeErr = unchecked((int)-2206);
+    public const int badDepthErr = unchecked((int)-2207);
+    public const int noDMAErr = unchecked((int)-2208);
+    public const int badCallOrderErr = unchecked((int)-2209);
+    public const int kernelIncompleteErr = unchecked((int)-2401);
+    public const int kernelCanceledErr = unchecked((int)-2402);
+    public const int kernelOptionsErr = unchecked((int)-2403);
+    public const int kernelPrivilegeErr = unchecked((int)-2404);
+    public const int kernelUnsupportedErr = unchecked((int)-2405);
+    public const int kernelObjectExistsErr = unchecked((int)-2406);
+    public const int kernelWritePermissionErr = unchecked((int)-2407);
+    public const int kernelReadPermissionErr = unchecked((int)-2408);
+    public const int kernelExecutePermissionErr = unchecked((int)-2409);
+    public const int kernelDeletePermissionErr = unchecked((int)-2410);
+    public const int kernelExecutionLevelErr = unchecked((int)-2411);
+    public const int kernelAttributeErr = unchecked((int)-2412);
+    public const int kernelAsyncSendLimitErr = unchecked((int)-2413);
+    public const int kernelAsyncReceiveLimitErr = unchecked((int)-2414);
+    public const int kernelTimeoutErr = unchecked((int)-2415);
+    public const int kernelInUseErr = unchecked((int)-2416);
+    public const int kernelTerminatedErr = unchecked((int)-2417);
+    public const int kernelExceptionErr = unchecked((int)-2418);
+    public const int kernelIDErr = unchecked((int)-2419);
+    public const int kernelAlreadyFreeErr = unchecked((int)-2421);
+    public const int kernelReturnValueErr = unchecked((int)-2422);
+    public const int kernelUnrecoverableErr = unchecked((int)-2499);
+    public const int tsmComponentNoErr = unchecked((int)0);
+    public const int tsmUnsupScriptLanguageErr = unchecked((int)-2500);
+    public const int tsmInputMethodNotFoundErr = unchecked((int)-2501);
+    public const int tsmNotAnAppErr = unchecked((int)-2502);
+    public const int tsmAlreadyRegisteredErr = unchecked((int)-2503);
+    public const int tsmNeverRegisteredErr = unchecked((int)-2504);
+    public const int tsmInvalidDocIDErr = unchecked((int)-2505);
+    public const int tsmTSMDocBusyErr = unchecked((int)-2506);
+    public const int tsmDocNotActiveErr = unchecked((int)-2507);
+    public const int tsmNoOpenTSErr = unchecked((int)-2508);
+    public const int tsmCantOpenComponentErr = unchecked((int)-2509);
+    public const int tsmTextServiceNotFoundErr = unchecked((int)-2510);
+    public const int tsmDocumentOpenErr = unchecked((int)-2511);
+    public const int tsmUseInputWindowErr = unchecked((int)-2512);
+    public const int tsmTSHasNoMenuErr = unchecked((int)-2513);
+    public const int tsmTSNotOpenErr = unchecked((int)-2514);
+    public const int tsmComponentAlreadyOpenErr = unchecked((int)-2515);
+    public const int tsmInputMethodIsOldErr = unchecked((int)-2516);
+    public const int tsmScriptHasNoIMErr = unchecked((int)-2517);
+    public const int tsmUnsupportedTypeErr = unchecked((int)-2518);
+    public const int tsmUnknownErr = unchecked((int)-2519);
+    public const int tsmInvalidContext = unchecked((int)-2520);
+    public const int tsmNoHandler = unchecked((int)-2521);
+    public const int tsmNoMoreTokens = unchecked((int)-2522);
+    public const int tsmNoStem = unchecked((int)-2523);
+    public const int tsmDefaultIsNotInputMethodErr = unchecked((int)-2524);
+    public const int tsmDocPropertyNotFoundErr = unchecked((int)-2528);
+    public const int tsmDocPropertyBufferTooSmallErr = unchecked((int)-2529);
+    public const int tsmCantChangeForcedClassStateErr = unchecked((int)-2530);
+    public const int tsmComponentPropertyUnsupportedErr = unchecked((int)-2531);
+    public const int tsmComponentPropertyNotFoundErr = unchecked((int)-2532);
+    public const int tsmInputModeChangeFailedErr = unchecked((int)-2533);
+    public const int mmInternalError = unchecked((int)-2526);
+    public const int nrLockedErr = unchecked((int)-2536);
+    public const int nrNotEnoughMemoryErr = unchecked((int)-2537);
+    public const int nrInvalidNodeErr = unchecked((int)-2538);
+    public const int nrNotFoundErr = unchecked((int)-2539);
+    public const int nrNotCreatedErr = unchecked((int)-2540);
+    public const int nrNameErr = unchecked((int)-2541);
+    public const int nrNotSlotDeviceErr = unchecked((int)-2542);
+    public const int nrDataTruncatedErr = unchecked((int)-2543);
+    public const int nrPowerErr = unchecked((int)-2544);
+    public const int nrPowerSwitchAbortErr = unchecked((int)-2545);
+    public const int nrTypeMismatchErr = unchecked((int)-2546);
+    public const int nrNotModifiedErr = unchecked((int)-2547);
+    public const int nrOverrunErr = unchecked((int)-2548);
+    public const int nrResultCodeBase = unchecked((int)-2549);
+    public const int nrPathNotFound = unchecked((int)-2550);
+    public const int nrPathBufferTooSmall = unchecked((int)-2551);
+    public const int nrInvalidEntryIterationOp = unchecked((int)-2552);
+    public const int nrPropertyAlreadyExists = unchecked((int)-2553);
+    public const int nrIterationDone = unchecked((int)-2554);
+    public const int nrExitedIteratorScope = unchecked((int)-2555);
+    public const int nrTransactionAborted = unchecked((int)-2556);
+    public const int nrCallNotSupported = unchecked((int)-2557);
+    public const int invalidIconRefErr = unchecked((int)-2580);
+    public const int noSuchIconErr = unchecked((int)-2581);
+    public const int noIconDataAvailableErr = unchecked((int)-2582);
+    public const int errOSACantCoerce = unchecked((int)-1700);
+    public const int errOSACantAccess = unchecked((int)-1728);
+    public const int errOSACantAssign = unchecked((int)-10006);
+    public const int errOSAGeneralError = unchecked((int)-2700);
+    public const int errOSADivideByZero = unchecked((int)-2701);
+    public const int errOSANumericOverflow = unchecked((int)-2702);
+    public const int errOSACantLaunch = unchecked((int)-2703);
+    public const int errOSAAppNotHighLevelEventAware = unchecked((int)-2704);
+    public const int errOSACorruptTerminology = unchecked((int)-2705);
+    public const int errOSAStackOverflow = unchecked((int)-2706);
+    public const int errOSAInternalTableOverflow = unchecked((int)-2707);
+    public const int errOSADataBlockTooLarge = unchecked((int)-2708);
+    public const int errOSACantGetTerminology = unchecked((int)-2709);
+    public const int errOSACantCreate = unchecked((int)-2710);
+    public const int errOSATypeError = unchecked((int)-1703);
+    public const int OSAMessageNotUnderstood = unchecked((int)-1708);
+    public const int OSAUndefinedHandler = unchecked((int)-1717);
+    public const int OSAIllegalAccess = unchecked((int)-1723);
+    public const int OSAIllegalIndex = unchecked((int)-1719);
+    public const int OSAIllegalRange = unchecked((int)-1720);
+    public const int OSAIllegalAssign = unchecked((int)-10003);
+    public const int OSASyntaxError = unchecked((int)-2740);
+    public const int OSASyntaxTypeError = unchecked((int)-2741);
+    public const int OSATokenTooLong = unchecked((int)-2742);
+    public const int OSAMissingParameter = unchecked((int)-1701);
+    public const int OSAParameterMismatch = unchecked((int)-1721);
+    public const int OSADuplicateParameter = unchecked((int)-2750);
+    public const int OSADuplicateProperty = unchecked((int)-2751);
+    public const int OSADuplicateHandler = unchecked((int)-2752);
+    public const int OSAUndefinedVariable = unchecked((int)-2753);
+    public const int OSAInconsistentDeclarations = unchecked((int)-2754);
+    public const int OSAControlFlowError = unchecked((int)-2755);
+    public const int errASCantConsiderAndIgnore = unchecked((int)-2720);
+    public const int errASCantCompareMoreThan32k = unchecked((int)-2721);
+    public const int errASTerminologyNestingTooDeep = unchecked((int)-2760);
+    public const int errASIllegalFormalParameter = unchecked((int)-2761);
+    public const int errASParameterNotForEvent = unchecked((int)-2762);
+    public const int errASNoResultReturned = unchecked((int)-2763);
+    public const int errASInconsistentNames = unchecked((int)-2780);
+    public const int cfragFirstErrCode = unchecked((int)-2800);
+    public const int cfragContextIDErr = unchecked((int)-2800);
+    public const int cfragConnectionIDErr = unchecked((int)-2801);
+    public const int cfragNoSymbolErr = unchecked((int)-2802);
+    public const int cfragNoSectionErr = unchecked((int)-2803);
+    public const int cfragNoLibraryErr = unchecked((int)-2804);
+    public const int cfragDupRegistrationErr = unchecked((int)-2805);
+    public const int cfragFragmentFormatErr = unchecked((int)-2806);
+    public const int cfragUnresolvedErr = unchecked((int)-2807);
+    public const int cfragNoPositionErr = unchecked((int)-2808);
+    public const int cfragNoPrivateMemErr = unchecked((int)-2809);
+    public const int cfragNoClientMemErr = unchecked((int)-2810);
+    public const int cfragNoIDsErr = unchecked((int)-2811);
+    public const int cfragInitOrderErr = unchecked((int)-2812);
+    public const int cfragImportTooOldErr = unchecked((int)-2813);
+    public const int cfragImportTooNewErr = unchecked((int)-2814);
+    public const int cfragInitLoopErr = unchecked((int)-2815);
+    public const int cfragInitAtBootErr = unchecked((int)-2816);
+    public const int cfragLibConnErr = unchecked((int)-2817);
+    public const int cfragCFMStartupErr = unchecked((int)-2818);
+    public const int cfragCFMInternalErr = unchecked((int)-2819);
+    public const int cfragFragmentCorruptErr = unchecked((int)-2820);
+    public const int cfragInitFunctionErr = unchecked((int)-2821);
+    public const int cfragNoApplicationErr = unchecked((int)-2822);
+    public const int cfragArchitectureErr = unchecked((int)-2823);
+    public const int cfragFragmentUsageErr = unchecked((int)-2824);
+    public const int cfragFileSizeErr = unchecked((int)-2825);
+    public const int cfragNotClosureErr = unchecked((int)-2826);
+    public const int cfragNoRegistrationErr = unchecked((int)-2827);
+    public const int cfragContainerIDErr = unchecked((int)-2828);
+    public const int cfragClosureIDErr = unchecked((int)-2829);
+    public const int cfragAbortClosureErr = unchecked((int)-2830);
+    public const int cfragOutputLengthErr = unchecked((int)-2831);
+    public const int cfragMapFileErr = unchecked((int)-2851);
+    public const int cfragExecFileRefErr = unchecked((int)-2854);
+    public const int cfragStdFolderErr = unchecked((int)-2855);
+    public const int cfragRsrcForkErr = unchecked((int)-2856);
+    public const int cfragCFragRsrcErr = unchecked((int)-2857);
+    public const int cfragLastErrCode = unchecked((int)-2899);
+    public const int cfragFirstReservedCode = unchecked((int)-2897);
+    public const int cfragReservedCode_3 = unchecked((int)-2897);
+    public const int cfragReservedCode_2 = unchecked((int)-2898);
+    public const int cfragReservedCode_1 = unchecked((int)-2899);
+    public const int invalidComponentID = unchecked((int)-3000);
+    public const int validInstancesExist = unchecked((int)-3001);
+    public const int componentNotCaptured = unchecked((int)-3002);
+    public const int componentDontRegister = unchecked((int)-3003);
+    public const int unresolvedComponentDLLErr = unchecked((int)-3004);
+    public const int retryComponentRegistrationErr = unchecked((int)-3005);
+    public const int invalidTranslationPathErr = unchecked((int)-3025);
+    public const int couldNotParseSourceFileErr = unchecked((int)-3026);
+    public const int noTranslationPathErr = unchecked((int)-3030);
+    public const int badTranslationSpecErr = unchecked((int)-3031);
+    public const int noPrefAppErr = unchecked((int)-3032);
+    public const int buf2SmallErr = unchecked((int)-3101);
+    public const int noMPPErr = unchecked((int)-3102);
+    public const int ckSumErr = unchecked((int)-3103);
+    public const int extractErr = unchecked((int)-3104);
+    public const int readQErr = unchecked((int)-3105);
+    public const int atpLenErr = unchecked((int)-3106);
+    public const int atpBadRsp = unchecked((int)-3107);
+    public const int recNotFnd = unchecked((int)-3108);
+    public const int sktClosedErr = unchecked((int)-3109);
+    public const int kOTNoError = unchecked((int)0);
+    public const int kOTOutOfMemoryErr = unchecked((int)-3211);
+    public const int kOTNotFoundErr = unchecked((int)-3201);
+    public const int kOTDuplicateFoundErr = unchecked((int)-3216);
+    public const int kOTBadAddressErr = unchecked((int)-3150);
+    public const int kOTBadOptionErr = unchecked((int)-3151);
+    public const int kOTAccessErr = unchecked((int)-3152);
+    public const int kOTBadReferenceErr = unchecked((int)-3153);
+    public const int kOTNoAddressErr = unchecked((int)-3154);
+    public const int kOTOutStateErr = unchecked((int)-3155);
+    public const int kOTBadSequenceErr = unchecked((int)-3156);
+    public const int kOTSysErrorErr = unchecked((int)-3157);
+    public const int kOTLookErr = unchecked((int)-3158);
+    public const int kOTBadDataErr = unchecked((int)-3159);
+    public const int kOTBufferOverflowErr = unchecked((int)-3160);
+    public const int kOTFlowErr = unchecked((int)-3161);
+    public const int kOTNoDataErr = unchecked((int)-3162);
+    public const int kOTNoDisconnectErr = unchecked((int)-3163);
+    public const int kOTNoUDErrErr = unchecked((int)-3164);
+    public const int kOTBadFlagErr = unchecked((int)-3165);
+    public const int kOTNoReleaseErr = unchecked((int)-3166);
+    public const int kOTNotSupportedErr = unchecked((int)-3167);
+    public const int kOTStateChangeErr = unchecked((int)-3168);
+    public const int kOTNoStructureTypeErr = unchecked((int)-3169);
+    public const int kOTBadNameErr = unchecked((int)-3170);
+    public const int kOTBadQLenErr = unchecked((int)-3171);
+    public const int kOTAddressBusyErr = unchecked((int)-3172);
+    public const int kOTIndOutErr = unchecked((int)-3173);
+    public const int kOTProviderMismatchErr = unchecked((int)-3174);
+    public const int kOTResQLenErr = unchecked((int)-3175);
+    public const int kOTResAddressErr = unchecked((int)-3176);
+    public const int kOTQFullErr = unchecked((int)-3177);
+    public const int kOTProtocolErr = unchecked((int)-3178);
+    public const int kOTBadSyncErr = unchecked((int)-3179);
+    public const int kOTCanceledErr = unchecked((int)-3180);
+    public const int kEPERMErr = unchecked((int)-3200);
+    public const int kENOENTErr = unchecked((int)-3201);
+    public const int kENORSRCErr = unchecked((int)-3202);
+    public const int kEINTRErr = unchecked((int)-3203);
+    public const int kEIOErr = unchecked((int)-3204);
+    public const int kENXIOErr = unchecked((int)-3205);
+    public const int kEBADFErr = unchecked((int)-3208);
+    public const int kEAGAINErr = unchecked((int)-3210);
+    public const int kENOMEMErr = unchecked((int)-3211);
+    public const int kEACCESErr = unchecked((int)-3212);
+    public const int kEFAULTErr = unchecked((int)-3213);
+    public const int kEBUSYErr = unchecked((int)-3215);
+    public const int kEEXISTErr = unchecked((int)-3216);
+    public const int kENODEVErr = unchecked((int)-3218);
+    public const int kEINVALErr = unchecked((int)-3221);
+    public const int kENOTTYErr = unchecked((int)-3224);
+    public const int kEPIPEErr = unchecked((int)-3231);
+    public const int kERANGEErr = unchecked((int)-3233);
+    public const int kEWOULDBLOCKErr = unchecked((int)-3234);
+    public const int kEDEADLKErr = unchecked((int)-3234);
+    public const int kEALREADYErr = unchecked((int)-3236);
+    public const int kENOTSOCKErr = unchecked((int)-3237);
+    public const int kEDESTADDRREQErr = unchecked((int)-3238);
+    public const int kEMSGSIZEErr = unchecked((int)-3239);
+    public const int kEPROTOTYPEErr = unchecked((int)-3240);
+    public const int kENOPROTOOPTErr = unchecked((int)-3241);
+    public const int kEPROTONOSUPPORTErr = unchecked((int)-3242);
+    public const int kESOCKTNOSUPPORTErr = unchecked((int)-3243);
+    public const int kEOPNOTSUPPErr = unchecked((int)-3244);
+    public const int kEADDRINUSEErr = unchecked((int)-3247);
+    public const int kEADDRNOTAVAILErr = unchecked((int)-3248);
+    public const int kENETDOWNErr = unchecked((int)-3249);
+    public const int kENETUNREACHErr = unchecked((int)-3250);
+    public const int kENETRESETErr = unchecked((int)-3251);
+    public const int kECONNABORTEDErr = unchecked((int)-3252);
+    public const int kECONNRESETErr = unchecked((int)-3253);
+    public const int kENOBUFSErr = unchecked((int)-3254);
+    public const int kEISCONNErr = unchecked((int)-3255);
+    public const int kENOTCONNErr = unchecked((int)-3256);
+    public const int kESHUTDOWNErr = unchecked((int)-3257);
+    public const int kETOOMANYREFSErr = unchecked((int)-3258);
+    public const int kETIMEDOUTErr = unchecked((int)-3259);
+    public const int kECONNREFUSEDErr = unchecked((int)-3260);
+    public const int kEHOSTDOWNErr = unchecked((int)-3263);
+    public const int kEHOSTUNREACHErr = unchecked((int)-3264);
+    public const int kEPROTOErr = unchecked((int)-3269);
+    public const int kETIMEErr = unchecked((int)-3270);
+    public const int kENOSRErr = unchecked((int)-3271);
+    public const int kEBADMSGErr = unchecked((int)-3272);
+    public const int kECANCELErr = unchecked((int)-3273);
+    public const int kENOSTRErr = unchecked((int)-3274);
+    public const int kENODATAErr = unchecked((int)-3275);
+    public const int kEINPROGRESSErr = unchecked((int)-3276);
+    public const int kESRCHErr = unchecked((int)-3277);
+    public const int kENOMSGErr = unchecked((int)-3278);
+    public const int kOTClientNotInittedErr = unchecked((int)-3279);
+    public const int kOTPortHasDiedErr = unchecked((int)-3280);
+    public const int kOTPortWasEjectedErr = unchecked((int)-3281);
+    public const int kOTBadConfigurationErr = unchecked((int)-3282);
+    public const int kOTConfigurationChangedErr = unchecked((int)-3283);
+    public const int kOTUserRequestedErr = unchecked((int)-3284);
+    public const int kOTPortLostConnection = unchecked((int)-3285);
+    public const int kQDNoPalette = unchecked((int)-3950);
+    public const int kQDNoColorHWCursorSupport = unchecked((int)-3951);
+    public const int kQDCursorAlreadyRegistered = unchecked((int)-3952);
+    public const int kQDCursorNotRegistered = unchecked((int)-3953);
+    public const int kQDCorruptPICTDataErr = unchecked((int)-3954);
+    public const int firstPickerError = unchecked((int)-4000);
+    public const int invalidPickerType = unchecked((int)-4000);
+    public const int requiredFlagsDontMatch = unchecked((int)-4001);
+    public const int pickerResourceError = unchecked((int)-4002);
+    public const int cantLoadPicker = unchecked((int)-4003);
+    public const int cantCreatePickerWindow = unchecked((int)-4004);
+    public const int cantLoadPackage = unchecked((int)-4005);
+    public const int pickerCantLive = unchecked((int)-4006);
+    public const int colorSyncNotInstalled = unchecked((int)-4007);
+    public const int badProfileError = unchecked((int)-4008);
+    public const int noHelpForItem = unchecked((int)-4009);
+    public const int kNSL68kContextNotSupported = unchecked((int)-4170);
+    public const int kNSLSchedulerError = unchecked((int)-4171);
+    public const int kNSLBadURLSyntax = unchecked((int)-4172);
+    public const int kNSLNoCarbonLib = unchecked((int)-4173);
+    public const int kNSLUILibraryNotAvailable = unchecked((int)-4174);
+    public const int kNSLNotImplementedYet = unchecked((int)-4175);
+    public const int kNSLErrNullPtrError = unchecked((int)-4176);
+    public const int kNSLSomePluginsFailedToLoad = unchecked((int)-4177);
+    public const int kNSLNullNeighborhoodPtr = unchecked((int)-4178);
+    public const int kNSLNoPluginsForSearch = unchecked((int)-4179);
+    public const int kNSLSearchAlreadyInProgress = unchecked((int)-4180);
+    public const int kNSLNoPluginsFound = unchecked((int)-4181);
+    public const int kNSLPluginLoadFailed = unchecked((int)-4182);
+    public const int kNSLBadProtocolTypeErr = unchecked((int)-4183);
+    public const int kNSLNullListPtr = unchecked((int)-4184);
+    public const int kNSLBadClientInfoPtr = unchecked((int)-4185);
+    public const int kNSLCannotContinueLookup = unchecked((int)-4186);
+    public const int kNSLBufferTooSmallForData = unchecked((int)-4187);
+    public const int kNSLNoContextAvailable = unchecked((int)-4188);
+    public const int kNSLRequestBufferAlreadyInList = unchecked((int)-4189);
+    public const int kNSLInvalidPluginSpec = unchecked((int)-4190);
+    public const int kNSLNoSupportForService = unchecked((int)-4191);
+    public const int kNSLBadNetConnection = unchecked((int)-4192);
+    public const int kNSLBadDataTypeErr = unchecked((int)-4193);
+    public const int kNSLBadServiceTypeErr = unchecked((int)-4194);
+    public const int kNSLBadReferenceErr = unchecked((int)-4195);
+    public const int kNSLNoElementsInList = unchecked((int)-4196);
+    public const int kNSLInsufficientOTVer = unchecked((int)-4197);
+    public const int kNSLInsufficientSysVer = unchecked((int)-4198);
+    public const int kNSLNotInitialized = unchecked((int)-4199);
+    public const int kNSLInitializationFailed = unchecked((int)-4200);
+    public const int kDTPHoldJobErr = unchecked((int)-4200);
+    public const int kDTPStopQueueErr = unchecked((int)-4201);
+    public const int kDTPTryAgainErr = unchecked((int)-4202);
+    public const int kDTPAbortJobErr = unchecked((int)128);
+    public const int cmElementTagNotFound = unchecked((int)-4200);
+    public const int cmIndexRangeErr = unchecked((int)-4201);
+    public const int cmCantDeleteElement = unchecked((int)-4202);
+    public const int cmFatalProfileErr = unchecked((int)-4203);
+    public const int cmInvalidProfile = unchecked((int)-4204);
+    public const int cmInvalidProfileLocation = unchecked((int)-4205);
+    public const int cmCantCopyModifiedV1Profile = unchecked((int)-4215);
+    public const int cmInvalidSearch = unchecked((int)-4206);
+    public const int cmSearchError = unchecked((int)-4207);
+    public const int cmErrIncompatibleProfile = unchecked((int)-4208);
+    public const int cmInvalidColorSpace = unchecked((int)-4209);
+    public const int cmInvalidSrcMap = unchecked((int)-4210);
+    public const int cmInvalidDstMap = unchecked((int)-4211);
+    public const int cmNoGDevicesError = unchecked((int)-4212);
+    public const int cmInvalidProfileComment = unchecked((int)-4213);
+    public const int cmRangeOverFlow = unchecked((int)-4214);
+    public const int cmNamedColorNotFound = unchecked((int)-4216);
+    public const int cmCantGamutCheckError = unchecked((int)-4217);
+    public const int badFolderDescErr = unchecked((int)-4270);
+    public const int duplicateFolderDescErr = unchecked((int)-4271);
+    public const int noMoreFolderDescErr = unchecked((int)-4272);
+    public const int invalidFolderTypeErr = unchecked((int)-4273);
+    public const int duplicateRoutingErr = unchecked((int)-4274);
+    public const int routingNotFoundErr = unchecked((int)-4275);
+    public const int badRoutingSizeErr = unchecked((int)-4276);
+    public const int coreFoundationUnknownErr = unchecked((int)-4960);
+    public const int errCoreEndianDataTooShortForFormat = unchecked((int)-4940);
+    public const int errCoreEndianDataTooLongForFormat = unchecked((int)-4941);
+    public const int errCoreEndianDataDoesNotMatchFormat = unchecked((int)-4942);
+    public const int internalScrapErr = unchecked((int)-4988);
+    public const int duplicateScrapFlavorErr = unchecked((int)-4989);
+    public const int badScrapRefErr = unchecked((int)-4990);
+    public const int processStateIncorrectErr = unchecked((int)-4991);
+    public const int scrapPromiseNotKeptErr = unchecked((int)-4992);
+    public const int noScrapPromiseKeeperErr = unchecked((int)-4993);
+    public const int nilScrapFlavorDataErr = unchecked((int)-4994);
+    public const int scrapFlavorFlagsMismatchErr = unchecked((int)-4995);
+    public const int scrapFlavorSizeMismatchErr = unchecked((int)-4996);
+    public const int illegalScrapFlavorFlagsErr = unchecked((int)-4997);
+    public const int illegalScrapFlavorTypeErr = unchecked((int)-4998);
+    public const int illegalScrapFlavorSizeErr = unchecked((int)-4999);
+    public const int scrapFlavorNotFoundErr = unchecked((int)-102);
+    public const int needClearScrapErr = unchecked((int)-100);
+    public const int afpAccessDenied = unchecked((int)-5000);
+    public const int afpAuthContinue = unchecked((int)-5001);
+    public const int afpBadUAM = unchecked((int)-5002);
+    public const int afpBadVersNum = unchecked((int)-5003);
+    public const int afpBitmapErr = unchecked((int)-5004);
+    public const int afpCantMove = unchecked((int)-5005);
+    public const int afpDenyConflict = unchecked((int)-5006);
+    public const int afpDirNotEmpty = unchecked((int)-5007);
+    public const int afpDiskFull = unchecked((int)-5008);
+    public const int afpEofError = unchecked((int)-5009);
+    public const int afpFileBusy = unchecked((int)-5010);
+    public const int afpFlatVol = unchecked((int)-5011);
+    public const int afpItemNotFound = unchecked((int)-5012);
+    public const int afpLockErr = unchecked((int)-5013);
+    public const int afpMiscErr = unchecked((int)-5014);
+    public const int afpNoMoreLocks = unchecked((int)-5015);
+    public const int afpNoServer = unchecked((int)-5016);
+    public const int afpObjectExists = unchecked((int)-5017);
+    public const int afpObjectNotFound = unchecked((int)-5018);
+    public const int afpParmErr = unchecked((int)-5019);
+    public const int afpRangeNotLocked = unchecked((int)-5020);
+    public const int afpRangeOverlap = unchecked((int)-5021);
+    public const int afpSessClosed = unchecked((int)-5022);
+    public const int afpUserNotAuth = unchecked((int)-5023);
+    public const int afpCallNotSupported = unchecked((int)-5024);
+    public const int afpObjectTypeErr = unchecked((int)-5025);
+    public const int afpTooManyFilesOpen = unchecked((int)-5026);
+    public const int afpServerGoingDown = unchecked((int)-5027);
+    public const int afpCantRename = unchecked((int)-5028);
+    public const int afpDirNotFound = unchecked((int)-5029);
+    public const int afpIconTypeError = unchecked((int)-5030);
+    public const int afpVolLocked = unchecked((int)-5031);
+    public const int afpObjectLocked = unchecked((int)-5032);
+    public const int afpContainsSharedErr = unchecked((int)-5033);
+    public const int afpIDNotFound = unchecked((int)-5034);
+    public const int afpIDExists = unchecked((int)-5035);
+    public const int afpDiffVolErr = unchecked((int)-5036);
+    public const int afpCatalogChanged = unchecked((int)-5037);
+    public const int afpSameObjectErr = unchecked((int)-5038);
+    public const int afpBadIDErr = unchecked((int)-5039);
+    public const int afpPwdSameErr = unchecked((int)-5040);
+    public const int afpPwdTooShortErr = unchecked((int)-5041);
+    public const int afpPwdExpiredErr = unchecked((int)-5042);
+    public const int afpInsideSharedErr = unchecked((int)-5043);
+    public const int afpInsideTrashErr = unchecked((int)-5044);
+    public const int afpPwdNeedsChangeErr = unchecked((int)-5045);
+    public const int afpPwdPolicyErr = unchecked((int)-5046);
+    public const int afpAlreadyLoggedInErr = unchecked((int)-5047);
+    public const int afpCallNotAllowed = unchecked((int)-5048);
+    public const int afpBadDirIDType = unchecked((int)-5060);
+    public const int afpCantMountMoreSrvre = unchecked((int)-5061);
+    public const int afpAlreadyMounted = unchecked((int)-5062);
+    public const int afpSameNodeErr = unchecked((int)-5063);
+    public const int numberFormattingNotANumberErr = unchecked((int)-5200);
+    public const int numberFormattingOverflowInDestinationErr = unchecked((int)-5201);
+    public const int numberFormattingBadNumberFormattingObjectErr = unchecked((int)-5202);
+    public const int numberFormattingSpuriousCharErr = unchecked((int)-5203);
+    public const int numberFormattingLiteralMissingErr = unchecked((int)-5204);
+    public const int numberFormattingDelimiterMissingErr = unchecked((int)-5205);
+    public const int numberFormattingEmptyFormatErr = unchecked((int)-5206);
+    public const int numberFormattingBadFormatErr = unchecked((int)-5207);
+    public const int numberFormattingBadOptionsErr = unchecked((int)-5208);
+    public const int numberFormattingBadTokenErr = unchecked((int)-5209);
+    public const int numberFormattingUnOrderedCurrencyRangeErr = unchecked((int)-5210);
+    public const int numberFormattingBadCurrencyPositionErr = unchecked((int)-5211);
+    public const int numberFormattingNotADigitErr = unchecked((int)-5212);
+    public const int numberFormattingUnOrdredCurrencyRangeErr = unchecked((int)-5210);
+    public const int numberFortmattingNotADigitErr = unchecked((int)-5212);
+    public const int textParserBadParamErr = unchecked((int)-5220);
+    public const int textParserObjectNotFoundErr = unchecked((int)-5221);
+    public const int textParserBadTokenValueErr = unchecked((int)-5222);
+    public const int textParserBadParserObjectErr = unchecked((int)-5223);
+    public const int textParserParamErr = unchecked((int)-5224);
+    public const int textParserNoMoreTextErr = unchecked((int)-5225);
+    public const int textParserBadTextLanguageErr = unchecked((int)-5226);
+    public const int textParserBadTextEncodingErr = unchecked((int)-5227);
+    public const int textParserNoSuchTokenFoundErr = unchecked((int)-5228);
+    public const int textParserNoMoreTokensErr = unchecked((int)-5229);
+    public const int errUnknownAttributeTag = unchecked((int)-5240);
+    public const int errMarginWilllNotFit = unchecked((int)-5241);
+    public const int errNotInImagingMode = unchecked((int)-5242);
+    public const int errAlreadyInImagingMode = unchecked((int)-5243);
+    public const int errEngineNotFound = unchecked((int)-5244);
+    public const int errIteratorReachedEnd = unchecked((int)-5245);
+    public const int errInvalidRange = unchecked((int)-5246);
+    public const int errOffsetNotOnElementBounday = unchecked((int)-5247);
+    public const int errNoHiliteText = unchecked((int)-5248);
+    public const int errEmptyScrap = unchecked((int)-5249);
+    public const int errReadOnlyText = unchecked((int)-5250);
+    public const int errUnknownElement = unchecked((int)-5251);
+    public const int errNonContiuousAttribute = unchecked((int)-5252);
+    public const int errCannotUndo = unchecked((int)-5253);
+    public const int hrHTMLRenderingLibNotInstalledErr = unchecked((int)-5360);
+    public const int hrMiscellaneousExceptionErr = unchecked((int)-5361);
+    public const int hrUnableToResizeHandleErr = unchecked((int)-5362);
+    public const int hrURLNotHandledErr = unchecked((int)-5363);
+    public const int errIANoErr = unchecked((int)0);
+    public const int errIAUnknownErr = unchecked((int)-5380);
+    public const int errIAAllocationErr = unchecked((int)-5381);
+    public const int errIAParamErr = unchecked((int)-5382);
+    public const int errIANoMoreItems = unchecked((int)-5383);
+    public const int errIABufferTooSmall = unchecked((int)-5384);
+    public const int errIACanceled = unchecked((int)-5385);
+    public const int errIAInvalidDocument = unchecked((int)-5386);
+    public const int errIATextExtractionErr = unchecked((int)-5387);
+    public const int errIAEndOfTextRun = unchecked((int)-5388);
+    public const int qtsBadSelectorErr = unchecked((int)-5400);
+    public const int qtsBadStateErr = unchecked((int)-5401);
+    public const int qtsBadDataErr = unchecked((int)-5402);
+    public const int qtsUnsupportedDataTypeErr = unchecked((int)-5403);
+    public const int qtsUnsupportedRateErr = unchecked((int)-5404);
+    public const int qtsUnsupportedFeatureErr = unchecked((int)-5405);
+    public const int qtsTooMuchDataErr = unchecked((int)-5406);
+    public const int qtsUnknownValueErr = unchecked((int)-5407);
+    public const int qtsTimeoutErr = unchecked((int)-5408);
+    public const int qtsConnectionFailedErr = unchecked((int)-5420);
+    public const int qtsAddressBusyErr = unchecked((int)-5421);
+    public const int gestaltUnknownErr = unchecked((int)-5550);
+    public const int gestaltUndefSelectorErr = unchecked((int)-5551);
+    public const int gestaltDupSelectorErr = unchecked((int)-5552);
+    public const int gestaltLocationErr = unchecked((int)-5553);
+    public const int menuPropertyInvalidErr = unchecked((int)-5603);
+    public const int menuPropertyInvalid = unchecked((int)-5603);
+    public const int menuPropertyNotFoundErr = unchecked((int)-5604);
+    public const int menuNotFoundErr = unchecked((int)-5620);
+    public const int menuUsesSystemDefErr = unchecked((int)-5621);
+    public const int menuItemNotFoundErr = unchecked((int)-5622);
+    public const int menuInvalidErr = unchecked((int)-5623);
+    public const int errInvalidWindowPtr = unchecked((int)-5600);
+    public const int errInvalidWindowRef = unchecked((int)-5600);
+    public const int errUnsupportedWindowAttributesForClass = unchecked((int)-5601);
+    public const int errWindowDoesNotHaveProxy = unchecked((int)-5602);
+    public const int errInvalidWindowProperty = unchecked((int)-5603);
+    public const int errWindowPropertyNotFound = unchecked((int)-5604);
+    public const int errUnrecognizedWindowClass = unchecked((int)-5605);
+    public const int errCorruptWindowDescription = unchecked((int)-5606);
+    public const int errUserWantsToDragWindow = unchecked((int)-5607);
+    public const int errWindowsAlreadyInitialized = unchecked((int)-5608);
+    public const int errFloatingWindowsNotInitialized = unchecked((int)-5609);
+    public const int errWindowNotFound = unchecked((int)-5610);
+    public const int errWindowDoesNotFitOnscreen = unchecked((int)-5611);
+    public const int windowAttributeImmutableErr = unchecked((int)-5612);
+    public const int windowAttributesConflictErr = unchecked((int)-5613);
+    public const int windowManagerInternalErr = unchecked((int)-5614);
+    public const int windowWrongStateErr = unchecked((int)-5615);
+    public const int windowGroupInvalidErr = unchecked((int)-5616);
+    public const int windowAppModalStateAlreadyExistsErr = unchecked((int)-5617);
+    public const int windowNoAppModalStateErr = unchecked((int)-5618);
+    public const int errWindowDoesntSupportFocus = unchecked((int)-30583);
+    public const int errWindowRegionCodeInvalid = unchecked((int)-30593);
+    public const int dialogNoTimeoutErr = unchecked((int)-5640);
+    public const int kNavWrongDialogStateErr = unchecked((int)-5694);
+    public const int kNavWrongDialogClassErr = unchecked((int)-5695);
+    public const int kNavInvalidSystemConfigErr = unchecked((int)-5696);
+    public const int kNavCustomControlMessageFailedErr = unchecked((int)-5697);
+    public const int kNavInvalidCustomControlMessageErr = unchecked((int)-5698);
+    public const int kNavMissingKindStringErr = unchecked((int)-5699);
+    public const int collectionItemLockedErr = unchecked((int)-5750);
+    public const int collectionItemNotFoundErr = unchecked((int)-5751);
+    public const int collectionIndexRangeErr = unchecked((int)-5752);
+    public const int collectionVersionErr = unchecked((int)-5753);
+    public const int kQTSSUnknownErr = unchecked((int)-6150);
+    public const int kDMGenErr = unchecked((int)-6220);
+    public const int kDMMirroringOnAlready = unchecked((int)-6221);
+    public const int kDMWrongNumberOfDisplays = unchecked((int)-6222);
+    public const int kDMMirroringBlocked = unchecked((int)-6223);
+    public const int kDMCantBlock = unchecked((int)-6224);
+    public const int kDMMirroringNotOn = unchecked((int)-6225);
+    public const int kSysSWTooOld = unchecked((int)-6226);
+    public const int kDMSWNotInitializedErr = unchecked((int)-6227);
+    public const int kDMDriverNotDisplayMgrAwareErr = unchecked((int)-6228);
+    public const int kDMDisplayNotFoundErr = unchecked((int)-6229);
+    public const int kDMNotFoundErr = unchecked((int)-6229);
+    public const int kDMDisplayAlreadyInstalledErr = unchecked((int)-6230);
+    public const int kDMMainDisplayCannotMoveErr = unchecked((int)-6231);
+    public const int kDMNoDeviceTableclothErr = unchecked((int)-6231);
+    public const int kDMFoundErr = unchecked((int)-6232);
+    public const int laTooSmallBufferErr = unchecked((int)-6984);
+    public const int laEnvironmentBusyErr = unchecked((int)-6985);
+    public const int laEnvironmentNotFoundErr = unchecked((int)-6986);
+    public const int laEnvironmentExistErr = unchecked((int)-6987);
+    public const int laInvalidPathErr = unchecked((int)-6988);
+    public const int laNoMoreMorphemeErr = unchecked((int)-6989);
+    public const int laFailAnalysisErr = unchecked((int)-6990);
+    public const int laTextOverFlowErr = unchecked((int)-6991);
+    public const int laDictionaryNotOpenedErr = unchecked((int)-6992);
+    public const int laDictionaryUnknownErr = unchecked((int)-6993);
+    public const int laDictionaryTooManyErr = unchecked((int)-6994);
+    public const int laPropertyValueErr = unchecked((int)-6995);
+    public const int laPropertyUnknownErr = unchecked((int)-6996);
+    public const int laPropertyIsReadOnlyErr = unchecked((int)-6997);
+    public const int laPropertyNotFoundErr = unchecked((int)-6998);
+    public const int laPropertyErr = unchecked((int)-6999);
+    public const int laEngineNotFoundErr = unchecked((int)-7000);
+    public const uint kUSBNoErr = unchecked((uint)0);
+    public const uint kUSBNoTran = unchecked((uint)0);
+    public const uint kUSBNoDelay = unchecked((uint)0);
+    public const uint kUSBPending = unchecked((uint)1);
+    public const int kUSBNotSent2Err = unchecked((int)-6901);
+    public const int kUSBNotSent1Err = unchecked((int)-6902);
+    public const int kUSBBufUnderRunErr = unchecked((int)-6903);
+    public const int kUSBBufOvrRunErr = unchecked((int)-6904);
+    public const int kUSBRes2Err = unchecked((int)-6905);
+    public const int kUSBRes1Err = unchecked((int)-6906);
+    public const int kUSBUnderRunErr = unchecked((int)-6907);
+    public const int kUSBOverRunErr = unchecked((int)-6908);
+    public const int kUSBWrongPIDErr = unchecked((int)-6909);
+    public const int kUSBPIDCheckErr = unchecked((int)-6910);
+    public const int kUSBNotRespondingErr = unchecked((int)-6911);
+    public const int kUSBEndpointStallErr = unchecked((int)-6912);
+    public const int kUSBDataToggleErr = unchecked((int)-6913);
+    public const int kUSBBitstufErr = unchecked((int)-6914);
+    public const int kUSBCRCErr = unchecked((int)-6915);
+    public const int kUSBLinkErr = unchecked((int)-6916);
+    public const int kUSBQueueFull = unchecked((int)-6948);
+    public const int kUSBNotHandled = unchecked((int)-6987);
+    public const int kUSBUnknownNotification = unchecked((int)-6949);
+    public const int kUSBBadDispatchTable = unchecked((int)-6950);
+    public const int kUSBInternalReserved10 = unchecked((int)-6951);
+    public const int kUSBInternalReserved9 = unchecked((int)-6952);
+    public const int kUSBInternalReserved8 = unchecked((int)-6953);
+    public const int kUSBInternalReserved7 = unchecked((int)-6954);
+    public const int kUSBInternalReserved6 = unchecked((int)-6955);
+    public const int kUSBInternalReserved5 = unchecked((int)-6956);
+    public const int kUSBInternalReserved4 = unchecked((int)-6957);
+    public const int kUSBInternalReserved3 = unchecked((int)-6958);
+    public const int kUSBInternalReserved2 = unchecked((int)-6959);
+    public const int kUSBInternalReserved1 = unchecked((int)-6960);
+    public const int kUSBPortDisabled = unchecked((int)-6969);
+    public const int kUSBQueueAborted = unchecked((int)-6970);
+    public const int kUSBTimedOut = unchecked((int)-6971);
+    public const int kUSBDeviceDisconnected = unchecked((int)-6972);
+    public const int kUSBDeviceNotSuspended = unchecked((int)-6973);
+    public const int kUSBDeviceSuspended = unchecked((int)-6974);
+    public const int kUSBInvalidBuffer = unchecked((int)-6975);
+    public const int kUSBDevicePowerProblem = unchecked((int)-6976);
+    public const int kUSBDeviceBusy = unchecked((int)-6977);
+    public const int kUSBUnknownInterfaceErr = unchecked((int)-6978);
+    public const int kUSBPipeStalledError = unchecked((int)-6979);
+    public const int kUSBPipeIdleError = unchecked((int)-6980);
+    public const int kUSBNoBandwidthError = unchecked((int)-6981);
+    public const int kUSBAbortedError = unchecked((int)-6982);
+    public const int kUSBFlagsError = unchecked((int)-6983);
+    public const int kUSBCompletionError = unchecked((int)-6984);
+    public const int kUSBPBLengthError = unchecked((int)-6985);
+    public const int kUSBPBVersionError = unchecked((int)-6986);
+    public const int kUSBNotFound = unchecked((int)-6987);
+    public const int kUSBOutOfMemoryErr = unchecked((int)-6988);
+    public const int kUSBDeviceErr = unchecked((int)-6989);
+    public const int kUSBNoDeviceErr = unchecked((int)-6990);
+    public const int kUSBAlreadyOpenErr = unchecked((int)-6991);
+    public const int kUSBTooManyTransactionsErr = unchecked((int)-6992);
+    public const int kUSBUnknownRequestErr = unchecked((int)-6993);
+    public const int kUSBRqErr = unchecked((int)-6994);
+    public const int kUSBIncorrectTypeErr = unchecked((int)-6995);
+    public const int kUSBTooManyPipesErr = unchecked((int)-6996);
+    public const int kUSBUnknownPipeErr = unchecked((int)-6997);
+    public const int kUSBUnknownDeviceErr = unchecked((int)-6998);
+    public const int kUSBInternalErr = unchecked((int)-6999);
+    public const int dcmParamErr = unchecked((int)-7100);
+    public const int dcmNotDictionaryErr = unchecked((int)-7101);
+    public const int dcmBadDictionaryErr = unchecked((int)-7102);
+    public const int dcmPermissionErr = unchecked((int)-7103);
+    public const int dcmDictionaryNotOpenErr = unchecked((int)-7104);
+    public const int dcmDictionaryBusyErr = unchecked((int)-7105);
+    public const int dcmBlockFullErr = unchecked((int)-7107);
+    public const int dcmNoRecordErr = unchecked((int)-7108);
+    public const int dcmDupRecordErr = unchecked((int)-7109);
+    public const int dcmNecessaryFieldErr = unchecked((int)-7110);
+    public const int dcmBadFieldInfoErr = unchecked((int)-7111);
+    public const int dcmBadFieldTypeErr = unchecked((int)-7112);
+    public const int dcmNoFieldErr = unchecked((int)-7113);
+    public const int dcmBadKeyErr = unchecked((int)-7115);
+    public const int dcmTooManyKeyErr = unchecked((int)-7116);
+    public const int dcmBadDataSizeErr = unchecked((int)-7117);
+    public const int dcmBadFindMethodErr = unchecked((int)-7118);
+    public const int dcmBadPropertyErr = unchecked((int)-7119);
+    public const int dcmProtectedErr = unchecked((int)-7121);
+    public const int dcmNoAccessMethodErr = unchecked((int)-7122);
+    public const int dcmBadFeatureErr = unchecked((int)-7124);
+    public const int dcmIterationCompleteErr = unchecked((int)-7126);
+    public const int dcmBufferOverflowErr = unchecked((int)-7127);
+    public const int kRAInvalidParameter = unchecked((int)-7100);
+    public const int kRAInvalidPort = unchecked((int)-7101);
+    public const int kRAStartupFailed = unchecked((int)-7102);
+    public const int kRAPortSetupFailed = unchecked((int)-7103);
+    public const int kRAOutOfMemory = unchecked((int)-7104);
+    public const int kRANotSupported = unchecked((int)-7105);
+    public const int kRAMissingResources = unchecked((int)-7106);
+    public const int kRAIncompatiblePrefs = unchecked((int)-7107);
+    public const int kRANotConnected = unchecked((int)-7108);
+    public const int kRAConnectionCanceled = unchecked((int)-7109);
+    public const int kRAUnknownUser = unchecked((int)-7110);
+    public const int kRAInvalidPassword = unchecked((int)-7111);
+    public const int kRAInternalError = unchecked((int)-7112);
+    public const int kRAInstallationDamaged = unchecked((int)-7113);
+    public const int kRAPortBusy = unchecked((int)-7114);
+    public const int kRAUnknownPortState = unchecked((int)-7115);
+    public const int kRAInvalidPortState = unchecked((int)-7116);
+    public const int kRAInvalidSerialProtocol = unchecked((int)-7117);
+    public const int kRAUserLoginDisabled = unchecked((int)-7118);
+    public const int kRAUserPwdChangeRequired = unchecked((int)-7119);
+    public const int kRAUserPwdEntryRequired = unchecked((int)-7120);
+    public const int kRAUserInteractionRequired = unchecked((int)-7121);
+    public const int kRAInitOpenTransportFailed = unchecked((int)-7122);
+    public const int kRARemoteAccessNotReady = unchecked((int)-7123);
+    public const int kRATCPIPInactive = unchecked((int)-7124);
+    public const int kRATCPIPNotConfigured = unchecked((int)-7125);
+    public const int kRANotPrimaryInterface = unchecked((int)-7126);
+    public const int kRAConfigurationDBInitErr = unchecked((int)-7127);
+    public const int kRAPPPProtocolRejected = unchecked((int)-7128);
+    public const int kRAPPPAuthenticationFailed = unchecked((int)-7129);
+    public const int kRAPPPNegotiationFailed = unchecked((int)-7130);
+    public const int kRAPPPUserDisconnected = unchecked((int)-7131);
+    public const int kRAPPPPeerDisconnected = unchecked((int)-7132);
+    public const int kRAPeerNotResponding = unchecked((int)-7133);
+    public const int kRAATalkInactive = unchecked((int)-7134);
+    public const int kRAExtAuthenticationFailed = unchecked((int)-7135);
+    public const int kRANCPRejectedbyPeer = unchecked((int)-7136);
+    public const int kRADuplicateIPAddr = unchecked((int)-7137);
+    public const int kRACallBackFailed = unchecked((int)-7138);
+    public const int kRANotEnabled = unchecked((int)-7139);
+    public const int kATSUInvalidTextLayoutErr = unchecked((int)-8790);
+    public const int kATSUInvalidStyleErr = unchecked((int)-8791);
+    public const int kATSUInvalidTextRangeErr = unchecked((int)-8792);
+    public const int kATSUFontsMatched = unchecked((int)-8793);
+    public const int kATSUFontsNotMatched = unchecked((int)-8794);
+    public const int kATSUNoCorrespondingFontErr = unchecked((int)-8795);
+    public const int kATSUInvalidFontErr = unchecked((int)-8796);
+    public const int kATSUInvalidAttributeValueErr = unchecked((int)-8797);
+    public const int kATSUInvalidAttributeSizeErr = unchecked((int)-8798);
+    public const int kATSUInvalidAttributeTagErr = unchecked((int)-8799);
+    public const int kATSUInvalidCacheErr = unchecked((int)-8800);
+    public const int kATSUNotSetErr = unchecked((int)-8801);
+    public const int kATSUNoStyleRunsAssignedErr = unchecked((int)-8802);
+    public const int kATSUQuickDrawTextErr = unchecked((int)-8803);
+    public const int kATSULowLevelErr = unchecked((int)-8804);
+    public const int kATSUNoFontCmapAvailableErr = unchecked((int)-8805);
+    public const int kATSUNoFontScalerAvailableErr = unchecked((int)-8806);
+    public const int kATSUCoordinateOverflowErr = unchecked((int)-8807);
+    public const int kATSULineBreakInWord = unchecked((int)-8808);
+    public const int kATSUBusyObjectErr = unchecked((int)-8809);
+    public const int kTextUnsupportedEncodingErr = unchecked((int)-8738);
+    public const int kTextMalformedInputErr = unchecked((int)-8739);
+    public const int kTextUndefinedElementErr = unchecked((int)-8740);
+    public const int kTECMissingTableErr = unchecked((int)-8745);
+    public const int kTECTableChecksumErr = unchecked((int)-8746);
+    public const int kTECTableFormatErr = unchecked((int)-8747);
+    public const int kTECCorruptConverterErr = unchecked((int)-8748);
+    public const int kTECNoConversionPathErr = unchecked((int)-8749);
+    public const int kTECBufferBelowMinimumSizeErr = unchecked((int)-8750);
+    public const int kTECArrayFullErr = unchecked((int)-8751);
+    public const int kTECBadTextRunErr = unchecked((int)-8752);
+    public const int kTECPartialCharErr = unchecked((int)-8753);
+    public const int kTECUnmappableElementErr = unchecked((int)-8754);
+    public const int kTECIncompleteElementErr = unchecked((int)-8755);
+    public const int kTECDirectionErr = unchecked((int)-8756);
+    public const int kTECGlobalsUnavailableErr = unchecked((int)-8770);
+    public const int kTECItemUnavailableErr = unchecked((int)-8771);
+    public const int kTECUsedFallbacksStatus = unchecked((int)-8783);
+    public const int kTECNeedFlushStatus = unchecked((int)-8784);
+    public const int kTECOutputBufferFullStatus = unchecked((int)-8785);
+    public const int unicodeChecksumErr = unchecked((int)-8769);
+    public const int unicodeNoTableErr = unchecked((int)-8768);
+    public const int unicodeVariantErr = unchecked((int)-8767);
+    public const int unicodeFallbacksErr = unchecked((int)-8766);
+    public const int unicodePartConvertErr = unchecked((int)-8765);
+    public const int unicodeBufErr = unchecked((int)-8764);
+    public const int unicodeCharErr = unchecked((int)-8763);
+    public const int unicodeElementErr = unchecked((int)-8762);
+    public const int unicodeNotFoundErr = unchecked((int)-8761);
+    public const int unicodeTableFormatErr = unchecked((int)-8760);
+    public const int unicodeDirectionErr = unchecked((int)-8759);
+    public const int unicodeContextualErr = unchecked((int)-8758);
+    public const int unicodeTextEncodingDataErr = unchecked((int)-8757);
+    public const int kUTCUnderflowErr = unchecked((int)-8850);
+    public const int kUTCOverflowErr = unchecked((int)-8851);
+    public const int kIllegalClockValueErr = unchecked((int)-8852);
+    public const int kATSUInvalidFontFallbacksErr = unchecked((int)-8900);
+    public const int kATSUUnsupportedStreamFormatErr = unchecked((int)-8901);
+    public const int kATSUBadStreamErr = unchecked((int)-8902);
+    public const int kATSUOutputBufferTooSmallErr = unchecked((int)-8903);
+    public const int kATSUInvalidCallInsideCallbackErr = unchecked((int)-8904);
+    public const int kATSUNoFontNameErr = unchecked((int)-8905);
+    public const int kATSULastErr = unchecked((int)-8959);
+    public const int codecErr = unchecked((int)-8960);
+    public const int noCodecErr = unchecked((int)-8961);
+    public const int codecUnimpErr = unchecked((int)-8962);
+    public const int codecSizeErr = unchecked((int)-8963);
+    public const int codecScreenBufErr = unchecked((int)-8964);
+    public const int codecImageBufErr = unchecked((int)-8965);
+    public const int codecSpoolErr = unchecked((int)-8966);
+    public const int codecAbortErr = unchecked((int)-8967);
+    public const int codecWouldOffscreenErr = unchecked((int)-8968);
+    public const int codecBadDataErr = unchecked((int)-8969);
+    public const int codecDataVersErr = unchecked((int)-8970);
+    public const int codecExtensionNotFoundErr = unchecked((int)-8971);
+    public const int scTypeNotFoundErr = unchecked((int)-8971);
+    public const int codecConditionErr = unchecked((int)-8972);
+    public const int codecOpenErr = unchecked((int)-8973);
+    public const int codecCantWhenErr = unchecked((int)-8974);
+    public const int codecCantQueueErr = unchecked((int)-8975);
+    public const int codecNothingToBlitErr = unchecked((int)-8976);
+    public const int codecNoMemoryPleaseWaitErr = unchecked((int)-8977);
+    public const int codecDisabledErr = unchecked((int)-8978);
+    public const int codecNeedToFlushChainErr = unchecked((int)-8979);
+    public const int lockPortBitsBadSurfaceErr = unchecked((int)-8980);
+    public const int lockPortBitsWindowMovedErr = unchecked((int)-8981);
+    public const int lockPortBitsWindowResizedErr = unchecked((int)-8982);
+    public const int lockPortBitsWindowClippedErr = unchecked((int)-8983);
+    public const int lockPortBitsBadPortErr = unchecked((int)-8984);
+    public const int lockPortBitsSurfaceLostErr = unchecked((int)-8985);
+    public const int codecParameterDialogConfirm = unchecked((int)-8986);
+    public const int codecNeedAccessKeyErr = unchecked((int)-8987);
+    public const int codecOffscreenFailedErr = unchecked((int)-8988);
+    public const int codecDroppedFrameErr = unchecked((int)-8989);
+    public const int directXObjectAlreadyExists = unchecked((int)-8990);
+    public const int lockPortBitsWrongGDeviceErr = unchecked((int)-8991);
+    public const int codecOffscreenFailedPleaseRetryErr = unchecked((int)-8992);
+    public const int badCodecCharacterizationErr = unchecked((int)-8993);
+    public const int noThumbnailFoundErr = unchecked((int)-8994);
+    public const int kBadAdapterErr = unchecked((int)-9050);
+    public const int kBadAttributeErr = unchecked((int)-9051);
+    public const int kBadBaseErr = unchecked((int)-9052);
+    public const int kBadEDCErr = unchecked((int)-9053);
+    public const int kBadIRQErr = unchecked((int)-9054);
+    public const int kBadOffsetErr = unchecked((int)-9055);
+    public const int kBadPageErr = unchecked((int)-9056);
+    public const int kBadSizeErr = unchecked((int)-9057);
+    public const int kBadSocketErr = unchecked((int)-9058);
+    public const int kBadTypeErr = unchecked((int)-9059);
+    public const int kBadVccErr = unchecked((int)-9060);
+    public const int kBadVppErr = unchecked((int)-9061);
+    public const int kBadWindowErr = unchecked((int)-9062);
+    public const int kBadArgLengthErr = unchecked((int)-9063);
+    public const int kBadArgsErr = unchecked((int)-9064);
+    public const int kBadHandleErr = unchecked((int)-9065);
+    public const int kBadCISErr = unchecked((int)-9066);
+    public const int kBadSpeedErr = unchecked((int)-9067);
+    public const int kReadFailureErr = unchecked((int)-9068);
+    public const int kWriteFailureErr = unchecked((int)-9069);
+    public const int kGeneralFailureErr = unchecked((int)-9070);
+    public const int kNoCardErr = unchecked((int)-9071);
+    public const int kUnsupportedFunctionErr = unchecked((int)-9072);
+    public const int kUnsupportedModeErr = unchecked((int)-9073);
+    public const int kBusyErr = unchecked((int)-9074);
+    public const int kWriteProtectedErr = unchecked((int)-9075);
+    public const int kConfigurationLockedErr = unchecked((int)-9076);
+    public const int kInUseErr = unchecked((int)-9077);
+    public const int kNoMoreItemsErr = unchecked((int)-9078);
+    public const int kOutOfResourceErr = unchecked((int)-9079);
+    public const int kNoCardSevicesSocketsErr = unchecked((int)-9080);
+    public const int kInvalidRegEntryErr = unchecked((int)-9081);
+    public const int kBadLinkErr = unchecked((int)-9082);
+    public const int kBadDeviceErr = unchecked((int)-9083);
+    public const int k16BitCardErr = unchecked((int)-9084);
+    public const int kCardBusCardErr = unchecked((int)-9085);
+    public const int kPassCallToChainErr = unchecked((int)-9086);
+    public const int kCantConfigureCardErr = unchecked((int)-9087);
+    public const int kPostCardEventErr = unchecked((int)-9088);
+    public const int kInvalidDeviceNumber = unchecked((int)-9089);
+    public const int kUnsupportedVsErr = unchecked((int)-9090);
+    public const int kInvalidCSClientErr = unchecked((int)-9091);
+    public const int kBadTupleDataErr = unchecked((int)-9092);
+    public const int kBadCustomIFIDErr = unchecked((int)-9093);
+    public const int kNoIOWindowRequestedErr = unchecked((int)-9094);
+    public const int kNoMoreTimerClientsErr = unchecked((int)-9095);
+    public const int kNoMoreInterruptSlotsErr = unchecked((int)-9096);
+    public const int kNoClientTableErr = unchecked((int)-9097);
+    public const int kUnsupportedCardErr = unchecked((int)-9098);
+    public const int kNoCardEnablersFoundErr = unchecked((int)-9099);
+    public const int kNoEnablerForCardErr = unchecked((int)-9100);
+    public const int kNoCompatibleNameErr = unchecked((int)-9101);
+    public const int kClientRequestDenied = unchecked((int)-9102);
+    public const int kNotReadyErr = unchecked((int)-9103);
+    public const int kTooManyIOWindowsErr = unchecked((int)-9104);
+    public const int kAlreadySavedStateErr = unchecked((int)-9105);
+    public const int kAttemptDupCardEntryErr = unchecked((int)-9106);
+    public const int kCardPowerOffErr = unchecked((int)-9107);
+    public const int kNotZVCapableErr = unchecked((int)-9108);
+    public const int kNoCardBusCISErr = unchecked((int)-9109);
+    public const int noDeviceForChannel = unchecked((int)-9400);
+    public const int grabTimeComplete = unchecked((int)-9401);
+    public const int cantDoThatInCurrentMode = unchecked((int)-9402);
+    public const int notEnoughMemoryToGrab = unchecked((int)-9403);
+    public const int notEnoughDiskSpaceToGrab = unchecked((int)-9404);
+    public const int couldntGetRequiredComponent = unchecked((int)-9405);
+    public const int badSGChannel = unchecked((int)-9406);
+    public const int seqGrabInfoNotAvailable = unchecked((int)-9407);
+    public const int deviceCantMeetRequest = unchecked((int)-9408);
+    public const int badControllerHeight = unchecked((int)-9994);
+    public const int editingNotAllowed = unchecked((int)-9995);
+    public const int controllerBoundsNotExact = unchecked((int)-9996);
+    public const int cannotSetWidthOfAttachedController = unchecked((int)-9997);
+    public const int controllerHasFixedHeight = unchecked((int)-9998);
+    public const int cannotMoveAttachedController = unchecked((int)-9999);
+    public const int errAEBadKeyForm = unchecked((int)-10002);
+    public const int errAECantHandleClass = unchecked((int)-10010);
+    public const int errAECantSupplyType = unchecked((int)-10009);
+    public const int errAECantUndo = unchecked((int)-10015);
+    public const int errAEEventFailed = unchecked((int)-10000);
+    public const int errAEIndexTooLarge = unchecked((int)-10007);
+    public const int errAEInTransaction = unchecked((int)-10011);
+    public const int errAELocalOnly = unchecked((int)-10016);
+    public const int errAENoSuchTransaction = unchecked((int)-10012);
+    public const int errAENotAnElement = unchecked((int)-10008);
+    public const int errAENotASingleObject = unchecked((int)-10014);
+    public const int errAENotModifiable = unchecked((int)-10003);
+    public const int errAENoUserSelection = unchecked((int)-10013);
+    public const int errAEPrivilegeError = unchecked((int)-10004);
+    public const int errAEReadDenied = unchecked((int)-10005);
+    public const int errAETypeError = unchecked((int)-10001);
+    public const int errAEWriteDenied = unchecked((int)-10006);
+    public const int errAENotAnEnumMember = unchecked((int)-10023);
+    public const int errAECantPutThatThere = unchecked((int)-10024);
+    public const int errAEPropertiesClash = unchecked((int)-10025);
+    public const int telGenericError = unchecked((int)-1);
+    public const int telNoErr = unchecked((int)0);
+    public const int telNoTools = unchecked((int)8);
+    public const int telBadTermErr = unchecked((int)-10001);
+    public const int telBadDNErr = unchecked((int)-10002);
+    public const int telBadCAErr = unchecked((int)-10003);
+    public const int telBadHandErr = unchecked((int)-10004);
+    public const int telBadProcErr = unchecked((int)-10005);
+    public const int telCAUnavail = unchecked((int)-10006);
+    public const int telNoMemErr = unchecked((int)-10007);
+    public const int telNoOpenErr = unchecked((int)-10008);
+    public const int telBadHTypeErr = unchecked((int)-10010);
+    public const int telHTypeNotSupp = unchecked((int)-10011);
+    public const int telBadLevelErr = unchecked((int)-10012);
+    public const int telBadVTypeErr = unchecked((int)-10013);
+    public const int telVTypeNotSupp = unchecked((int)-10014);
+    public const int telBadAPattErr = unchecked((int)-10015);
+    public const int telAPattNotSupp = unchecked((int)-10016);
+    public const int telBadIndex = unchecked((int)-10017);
+    public const int telIndexNotSupp = unchecked((int)-10018);
+    public const int telBadStateErr = unchecked((int)-10019);
+    public const int telStateNotSupp = unchecked((int)-10020);
+    public const int telBadIntExt = unchecked((int)-10021);
+    public const int telIntExtNotSupp = unchecked((int)-10022);
+    public const int telBadDNDType = unchecked((int)-10023);
+    public const int telDNDTypeNotSupp = unchecked((int)-10024);
+    public const int telFeatNotSub = unchecked((int)-10030);
+    public const int telFeatNotAvail = unchecked((int)-10031);
+    public const int telFeatActive = unchecked((int)-10032);
+    public const int telFeatNotSupp = unchecked((int)-10033);
+    public const int telConfLimitErr = unchecked((int)-10040);
+    public const int telConfNoLimit = unchecked((int)-10041);
+    public const int telConfErr = unchecked((int)-10042);
+    public const int telConfRej = unchecked((int)-10043);
+    public const int telTransferErr = unchecked((int)-10044);
+    public const int telTransferRej = unchecked((int)-10045);
+    public const int telCBErr = unchecked((int)-10046);
+    public const int telConfLimitExceeded = unchecked((int)-10047);
+    public const int telBadDNType = unchecked((int)-10050);
+    public const int telBadPageID = unchecked((int)-10051);
+    public const int telBadIntercomID = unchecked((int)-10052);
+    public const int telBadFeatureID = unchecked((int)-10053);
+    public const int telBadFwdType = unchecked((int)-10054);
+    public const int telBadPickupGroupID = unchecked((int)-10055);
+    public const int telBadParkID = unchecked((int)-10056);
+    public const int telBadSelect = unchecked((int)-10057);
+    public const int telBadBearerType = unchecked((int)-10058);
+    public const int telBadRate = unchecked((int)-10059);
+    public const int telDNTypeNotSupp = unchecked((int)-10060);
+    public const int telFwdTypeNotSupp = unchecked((int)-10061);
+    public const int telBadDisplayMode = unchecked((int)-10062);
+    public const int telDisplayModeNotSupp = unchecked((int)-10063);
+    public const int telNoCallbackRef = unchecked((int)-10064);
+    public const int telAlreadyOpen = unchecked((int)-10070);
+    public const int telStillNeeded = unchecked((int)-10071);
+    public const int telTermNotOpen = unchecked((int)-10072);
+    public const int telCANotAcceptable = unchecked((int)-10080);
+    public const int telCANotRejectable = unchecked((int)-10081);
+    public const int telCANotDeflectable = unchecked((int)-10082);
+    public const int telPBErr = unchecked((int)-10090);
+    public const int telBadFunction = unchecked((int)-10091);
+    public const int telNoSuchTool = unchecked((int)-10102);
+    public const int telUnknownErr = unchecked((int)-10103);
+    public const int telNoCommFolder = unchecked((int)-10106);
+    public const int telInitFailed = unchecked((int)-10107);
+    public const int telBadCodeResource = unchecked((int)-10108);
+    public const int telDeviceNotFound = unchecked((int)-10109);
+    public const int telBadProcID = unchecked((int)-10110);
+    public const int telValidateFailed = unchecked((int)-10111);
+    public const int telAutoAnsNotOn = unchecked((int)-10112);
+    public const int telDetAlreadyOn = unchecked((int)-10113);
+    public const int telBadSWErr = unchecked((int)-10114);
+    public const int telBadSampleRate = unchecked((int)-10115);
+    public const int telNotEnoughdspBW = unchecked((int)-10116);
+    public const int errTaskNotFound = unchecked((int)-10780);
+    public const int pmBusyErr = unchecked((int)-13000);
+    public const int pmReplyTOErr = unchecked((int)-13001);
+    public const int pmSendStartErr = unchecked((int)-13002);
+    public const int pmSendEndErr = unchecked((int)-13003);
+    public const int pmRecvStartErr = unchecked((int)-13004);
+    public const int pmRecvEndErr = unchecked((int)-13005);
+    public const int kPowerHandlerExistsForDeviceErr = unchecked((int)-13006);
+    public const int kPowerHandlerNotFoundForDeviceErr = unchecked((int)-13007);
+    public const int kPowerHandlerNotFoundForProcErr = unchecked((int)-13008);
+    public const int kPowerMgtMessageNotHandled = unchecked((int)-13009);
+    public const int kPowerMgtRequestDenied = unchecked((int)-13010);
+    public const int kCantReportProcessorTemperatureErr = unchecked((int)-13013);
+    public const int kProcessorTempRoutineRequiresMPLib2 = unchecked((int)-13014);
+    public const int kNoSuchPowerSource = unchecked((int)-13020);
+    public const int kBridgeSoftwareRunningCantSleep = unchecked((int)-13038);
+    public const int debuggingExecutionContextErr = unchecked((int)-13880);
+    public const int debuggingDuplicateSignatureErr = unchecked((int)-13881);
+    public const int debuggingDuplicateOptionErr = unchecked((int)-13882);
+    public const int debuggingInvalidSignatureErr = unchecked((int)-13883);
+    public const int debuggingInvalidOptionErr = unchecked((int)-13884);
+    public const int debuggingInvalidNameErr = unchecked((int)-13885);
+    public const int debuggingNoCallbackErr = unchecked((int)-13886);
+    public const int debuggingNoMatchErr = unchecked((int)-13887);
+    public const int kHIDVersionIncompatibleErr = unchecked((int)-13909);
+    public const int kHIDDeviceNotReady = unchecked((int)-13910);
+    public const int kHIDSuccess = unchecked((int)0);
+    public const int kHIDInvalidRangePageErr = unchecked((int)-13923);
+    public const int kHIDReportIDZeroErr = unchecked((int)-13924);
+    public const int kHIDReportCountZeroErr = unchecked((int)-13925);
+    public const int kHIDReportSizeZeroErr = unchecked((int)-13926);
+    public const int kHIDUnmatchedDesignatorRangeErr = unchecked((int)-13927);
+    public const int kHIDUnmatchedStringRangeErr = unchecked((int)-13928);
+    public const int kHIDInvertedUsageRangeErr = unchecked((int)-13929);
+    public const int kHIDUnmatchedUsageRangeErr = unchecked((int)-13930);
+    public const int kHIDInvertedPhysicalRangeErr = unchecked((int)-13931);
+    public const int kHIDInvertedLogicalRangeErr = unchecked((int)-13932);
+    public const int kHIDBadLogicalMaximumErr = unchecked((int)-13933);
+    public const int kHIDBadLogicalMinimumErr = unchecked((int)-13934);
+    public const int kHIDUsagePageZeroErr = unchecked((int)-13935);
+    public const int kHIDEndOfDescriptorErr = unchecked((int)-13936);
+    public const int kHIDNotEnoughMemoryErr = unchecked((int)-13937);
+    public const int kHIDBadParameterErr = unchecked((int)-13938);
+    public const int kHIDNullPointerErr = unchecked((int)-13939);
+    public const int kHIDInvalidReportLengthErr = unchecked((int)-13940);
+    public const int kHIDInvalidReportTypeErr = unchecked((int)-13941);
+    public const int kHIDBadLogPhysValuesErr = unchecked((int)-13942);
+    public const int kHIDIncompatibleReportErr = unchecked((int)-13943);
+    public const int kHIDInvalidPreparsedDataErr = unchecked((int)-13944);
+    public const int kHIDNotValueArrayErr = unchecked((int)-13945);
+    public const int kHIDUsageNotFoundErr = unchecked((int)-13946);
+    public const int kHIDValueOutOfRangeErr = unchecked((int)-13947);
+    public const int kHIDBufferTooSmallErr = unchecked((int)-13948);
+    public const int kHIDNullStateErr = unchecked((int)-13949);
+    public const int kHIDBaseError = unchecked((int)-13950);
+    public const int kModemOutOfMemory = unchecked((int)-14000);
+    public const int kModemPreferencesMissing = unchecked((int)-14001);
+    public const int kModemScriptMissing = unchecked((int)-14002);
+    public const int kTXNEndIterationErr = unchecked((int)-22000);
+    public const int kTXNCannotAddFrameErr = unchecked((int)-22001);
+    public const int kTXNInvalidFrameIDErr = unchecked((int)-22002);
+    public const int kTXNIllegalToCrossDataBoundariesErr = unchecked((int)-22003);
+    public const int kTXNUserCanceledOperationErr = unchecked((int)-22004);
+    public const int kTXNBadDefaultFileTypeWarning = unchecked((int)-22005);
+    public const int kTXNCannotSetAutoIndentErr = unchecked((int)-22006);
+    public const int kTXNRunIndexOutofBoundsErr = unchecked((int)-22007);
+    public const int kTXNNoMatchErr = unchecked((int)-22008);
+    public const int kTXNAttributeTagInvalidForRunErr = unchecked((int)-22009);
+    public const int kTXNSomeOrAllTagsInvalidForRunErr = unchecked((int)-22010);
+    public const int kTXNInvalidRunIndex = unchecked((int)-22011);
+    public const int kTXNAlreadyInitializedErr = unchecked((int)-22012);
+    public const int kTXNCannotTurnTSMOffWhenUsingUnicodeErr = unchecked((int)-22013);
+    public const int kTXNCopyNotAllowedInEchoModeErr = unchecked((int)-22014);
+    public const int kTXNDataTypeNotAllowedErr = unchecked((int)-22015);
+    public const int kTXNATSUIIsNotInstalledErr = unchecked((int)-22016);
+    public const int kTXNOutsideOfLineErr = unchecked((int)-22017);
+    public const int kTXNOutsideOfFrameErr = unchecked((int)-22018);
+    public const int printerStatusOpCodeNotSupportedErr = unchecked((int)-25280);
+    public const int errKCNotAvailable = unchecked((int)-25291);
+    public const int errKCReadOnly = unchecked((int)-25292);
+    public const int errKCAuthFailed = unchecked((int)-25293);
+    public const int errKCNoSuchKeychain = unchecked((int)-25294);
+    public const int errKCInvalidKeychain = unchecked((int)-25295);
+    public const int errKCDuplicateKeychain = unchecked((int)-25296);
+    public const int errKCDuplicateCallback = unchecked((int)-25297);
+    public const int errKCInvalidCallback = unchecked((int)-25298);
+    public const int errKCDuplicateItem = unchecked((int)-25299);
+    public const int errKCItemNotFound = unchecked((int)-25300);
+    public const int errKCBufferTooSmall = unchecked((int)-25301);
+    public const int errKCDataTooLarge = unchecked((int)-25302);
+    public const int errKCNoSuchAttr = unchecked((int)-25303);
+    public const int errKCInvalidItemRef = unchecked((int)-25304);
+    public const int errKCInvalidSearchRef = unchecked((int)-25305);
+    public const int errKCNoSuchClass = unchecked((int)-25306);
+    public const int errKCNoDefaultKeychain = unchecked((int)-25307);
+    public const int errKCInteractionNotAllowed = unchecked((int)-25308);
+    public const int errKCReadOnlyAttr = unchecked((int)-25309);
+    public const int errKCWrongKCVersion = unchecked((int)-25310);
+    public const int errKCKeySizeNotAllowed = unchecked((int)-25311);
+    public const int errKCNoStorageModule = unchecked((int)-25312);
+    public const int errKCNoCertificateModule = unchecked((int)-25313);
+    public const int errKCNoPolicyModule = unchecked((int)-25314);
+    public const int errKCInteractionRequired = unchecked((int)-25315);
+    public const int errKCDataNotAvailable = unchecked((int)-25316);
+    public const int errKCDataNotModifiable = unchecked((int)-25317);
+    public const int errKCCreateChainFailed = unchecked((int)-25318);
+    public const int kUCOutputBufferTooSmall = unchecked((int)-25340);
+    public const int kUCTextBreakLocatorMissingType = unchecked((int)-25341);
+    public const int kUCTSNoKeysAddedToObjectErr = unchecked((int)-25342);
+    public const int kUCTSSearchListErr = unchecked((int)-25343);
+    public const int kUCTokenizerIterationFinished = unchecked((int)-25344);
+    public const int kUCTokenizerUnknownLang = unchecked((int)-25345);
+    public const int kUCTokenNotFound = unchecked((int)-25346);
+    public const int kMPIterationEndErr = unchecked((int)-29275);
+    public const int kMPPrivilegedErr = unchecked((int)-29276);
+    public const int kMPProcessCreatedErr = unchecked((int)-29288);
+    public const int kMPProcessTerminatedErr = unchecked((int)-29289);
+    public const int kMPTaskCreatedErr = unchecked((int)-29290);
+    public const int kMPTaskBlockedErr = unchecked((int)-29291);
+    public const int kMPTaskStoppedErr = unchecked((int)-29292);
+    public const int kMPBlueBlockingErr = unchecked((int)-29293);
+    public const int kMPDeletedErr = unchecked((int)-29295);
+    public const int kMPTimeoutErr = unchecked((int)-29296);
+    public const int kMPTaskAbortedErr = unchecked((int)-29297);
+    public const int kMPInsufficientResourcesErr = unchecked((int)-29298);
+    public const int kMPInvalidIDErr = unchecked((int)-29299);
+    public const int kMPNanokernelNeedsMemoryErr = unchecked((int)-29294);
+    public const int kCollateAttributesNotFoundErr = unchecked((int)-29500);
+    public const int kCollateInvalidOptions = unchecked((int)-29501);
+    public const int kCollateMissingUnicodeTableErr = unchecked((int)-29502);
+    public const int kCollateUnicodeConvertFailedErr = unchecked((int)-29503);
+    public const int kCollatePatternNotFoundErr = unchecked((int)-29504);
+    public const int kCollateInvalidChar = unchecked((int)-29505);
+    public const int kCollateBufferTooSmall = unchecked((int)-29506);
+    public const int kCollateInvalidCollationRef = unchecked((int)-29507);
+    public const int kFNSInvalidReferenceErr = unchecked((int)-29580);
+    public const int kFNSBadReferenceVersionErr = unchecked((int)-29581);
+    public const int kFNSInvalidProfileErr = unchecked((int)-29582);
+    public const int kFNSBadProfileVersionErr = unchecked((int)-29583);
+    public const int kFNSDuplicateReferenceErr = unchecked((int)-29584);
+    public const int kFNSMismatchErr = unchecked((int)-29585);
+    public const int kFNSInsufficientDataErr = unchecked((int)-29586);
+    public const int kFNSBadFlattenedSizeErr = unchecked((int)-29587);
+    public const int kFNSNameNotFoundErr = unchecked((int)-29589);
+    public const int kLocalesBufferTooSmallErr = unchecked((int)-30001);
+    public const int kLocalesTableFormatErr = unchecked((int)-30002);
+    public const int kLocalesDefaultDisplayStatus = unchecked((int)-30029);
+    public const int kALMInternalErr = unchecked((int)-30049);
+    public const int kALMGroupNotFoundErr = unchecked((int)-30048);
+    public const int kALMNoSuchModuleErr = unchecked((int)-30047);
+    public const int kALMModuleCommunicationErr = unchecked((int)-30046);
+    public const int kALMDuplicateModuleErr = unchecked((int)-30045);
+    public const int kALMInstallationErr = unchecked((int)-30044);
+    public const int kALMDeferSwitchErr = unchecked((int)-30043);
+    public const int kALMRebootFlagsLevelErr = unchecked((int)-30042);
+    public const int kALMLocationNotFoundErr = unchecked((int)-30048);
+    public const int kSSpInternalErr = unchecked((int)-30340);
+    public const int kSSpVersionErr = unchecked((int)-30341);
+    public const int kSSpCantInstallErr = unchecked((int)-30342);
+    public const int kSSpParallelUpVectorErr = unchecked((int)-30343);
+    public const int kSSpScaleToZeroErr = unchecked((int)-30344);
+    public const int kNSpInitializationFailedErr = unchecked((int)-30360);
+    public const int kNSpAlreadyInitializedErr = unchecked((int)-30361);
+    public const int kNSpTopologyNotSupportedErr = unchecked((int)-30362);
+    public const int kNSpPipeFullErr = unchecked((int)-30364);
+    public const int kNSpHostFailedErr = unchecked((int)-30365);
+    public const int kNSpProtocolNotAvailableErr = unchecked((int)-30366);
+    public const int kNSpInvalidGameRefErr = unchecked((int)-30367);
+    public const int kNSpInvalidParameterErr = unchecked((int)-30369);
+    public const int kNSpOTNotPresentErr = unchecked((int)-30370);
+    public const int kNSpOTVersionTooOldErr = unchecked((int)-30371);
+    public const int kNSpMemAllocationErr = unchecked((int)-30373);
+    public const int kNSpAlreadyAdvertisingErr = unchecked((int)-30374);
+    public const int kNSpNotAdvertisingErr = unchecked((int)-30376);
+    public const int kNSpInvalidAddressErr = unchecked((int)-30377);
+    public const int kNSpFreeQExhaustedErr = unchecked((int)-30378);
+    public const int kNSpRemovePlayerFailedErr = unchecked((int)-30379);
+    public const int kNSpAddressInUseErr = unchecked((int)-30380);
+    public const int kNSpFeatureNotImplementedErr = unchecked((int)-30381);
+    public const int kNSpNameRequiredErr = unchecked((int)-30382);
+    public const int kNSpInvalidPlayerIDErr = unchecked((int)-30383);
+    public const int kNSpInvalidGroupIDErr = unchecked((int)-30384);
+    public const int kNSpNoPlayersErr = unchecked((int)-30385);
+    public const int kNSpNoGroupsErr = unchecked((int)-30386);
+    public const int kNSpNoHostVolunteersErr = unchecked((int)-30387);
+    public const int kNSpCreateGroupFailedErr = unchecked((int)-30388);
+    public const int kNSpAddPlayerFailedErr = unchecked((int)-30389);
+    public const int kNSpInvalidDefinitionErr = unchecked((int)-30390);
+    public const int kNSpInvalidProtocolRefErr = unchecked((int)-30391);
+    public const int kNSpInvalidProtocolListErr = unchecked((int)-30392);
+    public const int kNSpTimeoutErr = unchecked((int)-30393);
+    public const int kNSpGameTerminatedErr = unchecked((int)-30394);
+    public const int kNSpConnectFailedErr = unchecked((int)-30395);
+    public const int kNSpSendFailedErr = unchecked((int)-30396);
+    public const int kNSpMessageTooBigErr = unchecked((int)-30397);
+    public const int kNSpCantBlockErr = unchecked((int)-30398);
+    public const int kNSpJoinFailedErr = unchecked((int)-30399);
+    public const int kISpInternalErr = unchecked((int)-30420);
+    public const int kISpSystemListErr = unchecked((int)-30421);
+    public const int kISpBufferToSmallErr = unchecked((int)-30422);
+    public const int kISpElementInListErr = unchecked((int)-30423);
+    public const int kISpElementNotInListErr = unchecked((int)-30424);
+    public const int kISpSystemInactiveErr = unchecked((int)-30425);
+    public const int kISpDeviceInactiveErr = unchecked((int)-30426);
+    public const int kISpSystemActiveErr = unchecked((int)-30427);
+    public const int kISpDeviceActiveErr = unchecked((int)-30428);
+    public const int kISpListBusyErr = unchecked((int)-30429);
+    public const int kDSpNotInitializedErr = unchecked((int)-30440);
+    public const int kDSpSystemSWTooOldErr = unchecked((int)-30441);
+    public const int kDSpInvalidContextErr = unchecked((int)-30442);
+    public const int kDSpInvalidAttributesErr = unchecked((int)-30443);
+    public const int kDSpContextAlreadyReservedErr = unchecked((int)-30444);
+    public const int kDSpContextNotReservedErr = unchecked((int)-30445);
+    public const int kDSpContextNotFoundErr = unchecked((int)-30446);
+    public const int kDSpFrameRateNotReadyErr = unchecked((int)-30447);
+    public const int kDSpConfirmSwitchWarning = unchecked((int)-30448);
+    public const int kDSpInternalErr = unchecked((int)-30449);
+    public const int kDSpStereoContextErr = unchecked((int)-30450);
+    public const int kFBCvTwinExceptionErr = unchecked((int)-30500);
+    public const int kFBCnoIndexesFound = unchecked((int)-30501);
+    public const int kFBCallocFailed = unchecked((int)-30502);
+    public const int kFBCbadParam = unchecked((int)-30503);
+    public const int kFBCfileNotIndexed = unchecked((int)-30504);
+    public const int kFBCbadIndexFile = unchecked((int)-30505);
+    public const int kFBCcompactionFailed = unchecked((int)-30506);
+    public const int kFBCvalidationFailed = unchecked((int)-30507);
+    public const int kFBCindexingFailed = unchecked((int)-30508);
+    public const int kFBCcommitFailed = unchecked((int)-30509);
+    public const int kFBCdeletionFailed = unchecked((int)-30510);
+    public const int kFBCmoveFailed = unchecked((int)-30511);
+    public const int kFBCtokenizationFailed = unchecked((int)-30512);
+    public const int kFBCmergingFailed = unchecked((int)-30513);
+    public const int kFBCindexCreationFailed = unchecked((int)-30514);
+    public const int kFBCaccessorStoreFailed = unchecked((int)-30515);
+    public const int kFBCaddDocFailed = unchecked((int)-30516);
+    public const int kFBCflushFailed = unchecked((int)-30517);
+    public const int kFBCindexNotFound = unchecked((int)-30518);
+    public const int kFBCnoSearchSession = unchecked((int)-30519);
+    public const int kFBCindexingCanceled = unchecked((int)-30520);
+    public const int kFBCaccessCanceled = unchecked((int)-30521);
+    public const int kFBCindexFileDestroyed = unchecked((int)-30522);
+    public const int kFBCindexNotAvailable = unchecked((int)-30523);
+    public const int kFBCsearchFailed = unchecked((int)-30524);
+    public const int kFBCsomeFilesNotIndexed = unchecked((int)-30525);
+    public const int kFBCillegalSessionChange = unchecked((int)-30526);
+    public const int kFBCanalysisNotAvailable = unchecked((int)-30527);
+    public const int kFBCbadIndexFileVersion = unchecked((int)-30528);
+    public const int kFBCsummarizationCanceled = unchecked((int)-30529);
+    public const int kFBCindexDiskIOFailed = unchecked((int)-30530);
+    public const int kFBCbadSearchSession = unchecked((int)-30531);
+    public const int kFBCnoSuchHit = unchecked((int)-30532);
+    public const int notAQTVRMovieErr = unchecked((int)-30540);
+    public const int constraintReachedErr = unchecked((int)-30541);
+    public const int callNotSupportedByNodeErr = unchecked((int)-30542);
+    public const int selectorNotSupportedByNodeErr = unchecked((int)-30543);
+    public const int invalidNodeIDErr = unchecked((int)-30544);
+    public const int invalidViewStateErr = unchecked((int)-30545);
+    public const int timeNotInViewErr = unchecked((int)-30546);
+    public const int propertyNotSupportedByNodeErr = unchecked((int)-30547);
+    public const int settingNotSupportedByNodeErr = unchecked((int)-30548);
+    public const int limitReachedErr = unchecked((int)-30549);
+    public const int invalidNodeFormatErr = unchecked((int)-30550);
+    public const int invalidHotSpotIDErr = unchecked((int)-30551);
+    public const int noMemoryNodeFailedInitialize = unchecked((int)-30552);
+    public const int streamingNodeNotReadyErr = unchecked((int)-30553);
+    public const int qtvrLibraryLoadErr = unchecked((int)-30554);
+    public const int qtvrUninitialized = unchecked((int)-30555);
+    public const int themeInvalidBrushErr = unchecked((int)-30560);
+    public const int themeProcessRegisteredErr = unchecked((int)-30561);
+    public const int themeProcessNotRegisteredErr = unchecked((int)-30562);
+    public const int themeBadTextColorErr = unchecked((int)-30563);
+    public const int themeHasNoAccentsErr = unchecked((int)-30564);
+    public const int themeBadCursorIndexErr = unchecked((int)-30565);
+    public const int themeScriptFontNotFoundErr = unchecked((int)-30566);
+    public const int themeMonitorDepthNotSupportedErr = unchecked((int)-30567);
+    public const int themeNoAppropriateBrushErr = unchecked((int)-30568);
+    public const int errMessageNotSupported = unchecked((int)-30580);
+    public const int errDataNotSupported = unchecked((int)-30581);
+    public const int errControlDoesntSupportFocus = unchecked((int)-30582);
+    public const int errUnknownControl = unchecked((int)-30584);
+    public const int errCouldntSetFocus = unchecked((int)-30585);
+    public const int errNoRootControl = unchecked((int)-30586);
+    public const int errRootAlreadyExists = unchecked((int)-30587);
+    public const int errInvalidPartCode = unchecked((int)-30588);
+    public const int errControlsAlreadyExist = unchecked((int)-30589);
+    public const int errControlIsNotEmbedder = unchecked((int)-30590);
+    public const int errDataSizeMismatch = unchecked((int)-30591);
+    public const int errControlHiddenOrDisabled = unchecked((int)-30592);
+    public const int errCantEmbedIntoSelf = unchecked((int)-30594);
+    public const int errCantEmbedRoot = unchecked((int)-30595);
+    public const int errItemNotControl = unchecked((int)-30596);
+    public const int controlInvalidDataVersionErr = unchecked((int)-30597);
+    public const int controlPropertyInvalid = unchecked((int)-5603);
+    public const int controlPropertyNotFoundErr = unchecked((int)-5604);
+    public const int controlHandleInvalidErr = unchecked((int)-30599);
+    public const int kURLInvalidURLReferenceError = unchecked((int)-30770);
+    public const int kURLProgressAlreadyDisplayedError = unchecked((int)-30771);
+    public const int kURLDestinationExistsError = unchecked((int)-30772);
+    public const int kURLInvalidURLError = unchecked((int)-30773);
+    public const int kURLUnsupportedSchemeError = unchecked((int)-30774);
+    public const int kURLServerBusyError = unchecked((int)-30775);
+    public const int kURLAuthenticationError = unchecked((int)-30776);
+    public const int kURLPropertyNotYetKnownError = unchecked((int)-30777);
+    public const int kURLUnknownPropertyError = unchecked((int)-30778);
+    public const int kURLPropertyBufferTooSmallError = unchecked((int)-30779);
+    public const int kURLUnsettablePropertyError = unchecked((int)-30780);
+    public const int kURLInvalidCallError = unchecked((int)-30781);
+    public const int kURLFileEmptyError = unchecked((int)-30783);
+    public const int kURLExtensionFailureError = unchecked((int)-30785);
+    public const int kURLInvalidConfigurationError = unchecked((int)-30786);
+    public const int kURLAccessNotAvailableError = unchecked((int)-30787);
+    public const int kURL68kNotSupportedError = unchecked((int)-30788);
+    public const int errCppGeneral = unchecked((int)-32000);
+    public const int errCppbad_alloc = unchecked((int)-32001);
+    public const int errCppbad_cast = unchecked((int)-32002);
+    public const int errCppbad_exception = unchecked((int)-32003);
+    public const int errCppbad_typeid = unchecked((int)-32004);
+    public const int errCpplogic_error = unchecked((int)-32005);
+    public const int errCppdomain_error = unchecked((int)-32006);
+    public const int errCppinvalid_argument = unchecked((int)-32007);
+    public const int errCpplength_error = unchecked((int)-32008);
+    public const int errCppout_of_range = unchecked((int)-32009);
+    public const int errCppruntime_error = unchecked((int)-32010);
+    public const int errCppoverflow_error = unchecked((int)-32011);
+    public const int errCpprange_error = unchecked((int)-32012);
+    public const int errCppunderflow_error = unchecked((int)-32013);
+    public const int errCppios_base_failure = unchecked((int)-32014);
+    public const int errCppLastSystemDefinedError = unchecked((int)-32020);
+    public const int errCppLastUserDefinedError = unchecked((int)-32049);
+    public const int badComponentInstance = unchecked((int)-2147450879);
+    public const int badComponentSelector = unchecked((int)-2147450878);
+    public const uint dsBusError = unchecked((uint)1);
+    public const uint dsAddressErr = unchecked((uint)2);
+    public const uint dsIllInstErr = unchecked((uint)3);
+    public const uint dsZeroDivErr = unchecked((uint)4);
+    public const uint dsChkErr = unchecked((uint)5);
+    public const uint dsOvflowErr = unchecked((uint)6);
+    public const uint dsPrivErr = unchecked((uint)7);
+    public const uint dsTraceErr = unchecked((uint)8);
+    public const uint dsLineAErr = unchecked((uint)9);
+    public const uint dsLineFErr = unchecked((uint)10);
+    public const uint dsMiscErr = unchecked((uint)11);
+    public const uint dsCoreErr = unchecked((uint)12);
+    public const uint dsIrqErr = unchecked((uint)13);
+    public const uint dsIOCoreErr = unchecked((uint)14);
+    public const uint dsLoadErr = unchecked((uint)15);
+    public const uint dsFPErr = unchecked((uint)16);
+    public const uint dsNoPackErr = unchecked((uint)17);
+    public const uint dsNoPk1 = unchecked((uint)18);
+    public const uint dsNoPk2 = unchecked((uint)19);
+    public const uint dsNoPk3 = unchecked((uint)20);
+    public const uint dsNoPk4 = unchecked((uint)21);
+    public const uint dsNoPk5 = unchecked((uint)22);
+    public const uint dsNoPk6 = unchecked((uint)23);
+    public const uint dsNoPk7 = unchecked((uint)24);
+    public const uint dsMemFullErr = unchecked((uint)25);
+    public const uint dsBadLaunch = unchecked((uint)26);
+    public const uint dsFSErr = unchecked((uint)27);
+    public const uint dsStknHeap = unchecked((uint)28);
+    public const uint negZcbFreeErr = unchecked((uint)33);
+    public const uint dsFinderErr = unchecked((uint)41);
+    public const uint dsBadSlotInt = unchecked((uint)51);
+    public const uint dsBadSANEOpcode = unchecked((uint)81);
+    public const uint dsBadPatchHeader = unchecked((uint)83);
+    public const uint menuPrgErr = unchecked((uint)84);
+    public const uint dsMBarNFnd = unchecked((uint)85);
+    public const uint dsHMenuFindErr = unchecked((uint)86);
+    public const uint dsWDEFNotFound = unchecked((uint)87);
+    public const uint dsCDEFNotFound = unchecked((uint)88);
+    public const uint dsMDEFNotFound = unchecked((uint)89);
+    public const uint dsNoFPU = unchecked((uint)90);
+    public const uint dsNoPatch = unchecked((uint)98);
+    public const uint dsBadPatch = unchecked((uint)99);
+    public const uint dsParityErr = unchecked((uint)101);
+    public const uint dsOldSystem = unchecked((uint)102);
+    public const uint ds32BitMode = unchecked((uint)103);
+    public const uint dsNeedToWriteBootBlocks = unchecked((uint)104);
+    public const uint dsNotEnoughRAMToBoot = unchecked((uint)105);
+    public const uint dsBufPtrTooLow = unchecked((uint)106);
+    public const uint dsVMDeferredFuncTableFull = unchecked((uint)112);
+    public const uint dsVMBadBackingStore = unchecked((uint)113);
+    public const uint dsCantHoldSystemHeap = unchecked((uint)114);
+    public const uint dsSystemRequiresPowerPC = unchecked((uint)116);
+    public const uint dsGibblyMovedToDisabledFolder = unchecked((uint)117);
+    public const uint dsUnBootableSystem = unchecked((uint)118);
+    public const uint dsMustUseFCBAccessors = unchecked((uint)119);
+    public const uint dsMacOSROMVersionTooOld = unchecked((uint)120);
+    public const uint dsLostConnectionToNetworkDisk = unchecked((uint)121);
+    public const uint dsRAMDiskTooBig = unchecked((uint)122);
+    public const uint dsWriteToSupervisorStackGuardPage = unchecked((uint)128);
+    public const uint dsReinsert = unchecked((uint)30);
+    public const uint shutDownAlert = unchecked((uint)42);
+    public const uint dsShutDownOrRestart = unchecked((uint)20000);
+    public const uint dsSwitchOffOrRestart = unchecked((uint)20001);
+    public const uint dsForcedQuit = unchecked((uint)20002);
+    public const uint dsRemoveDisk = unchecked((uint)20003);
+    public const uint dsDirtyDisk = unchecked((uint)20004);
+    public const uint dsShutDownOrResume = unchecked((uint)20109);
+    public const uint dsSCSIWarn = unchecked((uint)20010);
+    public const uint dsMBSysError = unchecked((uint)29200);
+    public const uint dsMBFlpySysError = unchecked((uint)29201);
+    public const uint dsMBATASysError = unchecked((uint)29202);
+    public const uint dsMBATAPISysError = unchecked((uint)29203);
+    public const uint dsMBExternFlpySysError = unchecked((uint)29204);
+    public const uint dsPCCardATASysError = unchecked((uint)29205);
+    public const int dsNoExtsMacsBug = unchecked((int)-1);
+    public const int dsNoExtsDisassembler = unchecked((int)-2);
+    public const int dsMacsBugInstalled = unchecked((int)-10);
+    public const int dsDisassemblerInstalled = unchecked((int)-11);
+    public const int dsExtensionsDisabled = unchecked((int)-13);
+    public const int dsGreeting = unchecked((int)40);
+    public const int dsSysErr = unchecked((int)32767);
+    public const int WDEFNFnd = unchecked((int)87);
+    public const int CDEFNFnd = unchecked((int)88);
+    public const int dsNotThe1 = unchecked((int)31);
+    public const int dsBadStartupDisk = unchecked((int)42);
+    public const int dsSystemFileErr = unchecked((int)43);
+    public const int dsHD20Installed = unchecked((int)-12);
+    public const int mBarNFnd = unchecked((int)-126);
+    public const int fsDSIntErr = unchecked((int)-127);
+    public const int hMenuFindErr = unchecked((int)-127);
+    public const int userBreak = unchecked((int)-490);
+    public const int strUserBreak = unchecked((int)-491);
+    public const int exUserBreak = unchecked((int)-492);
+    public const uint dsBadLibrary = unchecked((uint)1010);
+    public const uint dsMixedModeFailure = unchecked((uint)1011);
+    public const uint kPOSIXErrorBase = unchecked((uint)100000);
+    public const uint kPOSIXErrorEPERM = unchecked((uint)100001);
+    public const uint kPOSIXErrorENOENT = unchecked((uint)100002);
+    public const uint kPOSIXErrorESRCH = unchecked((uint)100003);
+    public const uint kPOSIXErrorEINTR = unchecked((uint)100004);
+    public const uint kPOSIXErrorEIO = unchecked((uint)100005);
+    public const uint kPOSIXErrorENXIO = unchecked((uint)100006);
+    public const uint kPOSIXErrorE2BIG = unchecked((uint)100007);
+    public const uint kPOSIXErrorENOEXEC = unchecked((uint)100008);
+    public const uint kPOSIXErrorEBADF = unchecked((uint)100009);
+    public const uint kPOSIXErrorECHILD = unchecked((uint)100010);
+    public const uint kPOSIXErrorEDEADLK = unchecked((uint)100011);
+    public const uint kPOSIXErrorENOMEM = unchecked((uint)100012);
+    public const uint kPOSIXErrorEACCES = unchecked((uint)100013);
+    public const uint kPOSIXErrorEFAULT = unchecked((uint)100014);
+    public const uint kPOSIXErrorENOTBLK = unchecked((uint)100015);
+    public const uint kPOSIXErrorEBUSY = unchecked((uint)100016);
+    public const uint kPOSIXErrorEEXIST = unchecked((uint)100017);
+    public const uint kPOSIXErrorEXDEV = unchecked((uint)100018);
+    public const uint kPOSIXErrorENODEV = unchecked((uint)100019);
+    public const uint kPOSIXErrorENOTDIR = unchecked((uint)100020);
+    public const uint kPOSIXErrorEISDIR = unchecked((uint)100021);
+    public const uint kPOSIXErrorEINVAL = unchecked((uint)100022);
+    public const uint kPOSIXErrorENFILE = unchecked((uint)100023);
+    public const uint kPOSIXErrorEMFILE = unchecked((uint)100024);
+    public const uint kPOSIXErrorENOTTY = unchecked((uint)100025);
+    public const uint kPOSIXErrorETXTBSY = unchecked((uint)100026);
+    public const uint kPOSIXErrorEFBIG = unchecked((uint)100027);
+    public const uint kPOSIXErrorENOSPC = unchecked((uint)100028);
+    public const uint kPOSIXErrorESPIPE = unchecked((uint)100029);
+    public const uint kPOSIXErrorEROFS = unchecked((uint)100030);
+    public const uint kPOSIXErrorEMLINK = unchecked((uint)100031);
+    public const uint kPOSIXErrorEPIPE = unchecked((uint)100032);
+    public const uint kPOSIXErrorEDOM = unchecked((uint)100033);
+    public const uint kPOSIXErrorERANGE = unchecked((uint)100034);
+    public const uint kPOSIXErrorEAGAIN = unchecked((uint)100035);
+    public const uint kPOSIXErrorEINPROGRESS = unchecked((uint)100036);
+    public const uint kPOSIXErrorEALREADY = unchecked((uint)100037);
+    public const uint kPOSIXErrorENOTSOCK = unchecked((uint)100038);
+    public const uint kPOSIXErrorEDESTADDRREQ = unchecked((uint)100039);
+    public const uint kPOSIXErrorEMSGSIZE = unchecked((uint)100040);
+    public const uint kPOSIXErrorEPROTOTYPE = unchecked((uint)100041);
+    public const uint kPOSIXErrorENOPROTOOPT = unchecked((uint)100042);
+    public const uint kPOSIXErrorEPROTONOSUPPORT = unchecked((uint)100043);
+    public const uint kPOSIXErrorESOCKTNOSUPPORT = unchecked((uint)100044);
+    public const uint kPOSIXErrorENOTSUP = unchecked((uint)100045);
+    public const uint kPOSIXErrorEPFNOSUPPORT = unchecked((uint)100046);
+    public const uint kPOSIXErrorEAFNOSUPPORT = unchecked((uint)100047);
+    public const uint kPOSIXErrorEADDRINUSE = unchecked((uint)100048);
+    public const uint kPOSIXErrorEADDRNOTAVAIL = unchecked((uint)100049);
+    public const uint kPOSIXErrorENETDOWN = unchecked((uint)100050);
+    public const uint kPOSIXErrorENETUNREACH = unchecked((uint)100051);
+    public const uint kPOSIXErrorENETRESET = unchecked((uint)100052);
+    public const uint kPOSIXErrorECONNABORTED = unchecked((uint)100053);
+    public const uint kPOSIXErrorECONNRESET = unchecked((uint)100054);
+    public const uint kPOSIXErrorENOBUFS = unchecked((uint)100055);
+    public const uint kPOSIXErrorEISCONN = unchecked((uint)100056);
+    public const uint kPOSIXErrorENOTCONN = unchecked((uint)100057);
+    public const uint kPOSIXErrorESHUTDOWN = unchecked((uint)100058);
+    public const uint kPOSIXErrorETOOMANYREFS = unchecked((uint)100059);
+    public const uint kPOSIXErrorETIMEDOUT = unchecked((uint)100060);
+    public const uint kPOSIXErrorECONNREFUSED = unchecked((uint)100061);
+    public const uint kPOSIXErrorELOOP = unchecked((uint)100062);
+    public const uint kPOSIXErrorENAMETOOLONG = unchecked((uint)100063);
+    public const uint kPOSIXErrorEHOSTDOWN = unchecked((uint)100064);
+    public const uint kPOSIXErrorEHOSTUNREACH = unchecked((uint)100065);
+    public const uint kPOSIXErrorENOTEMPTY = unchecked((uint)100066);
+    public const uint kPOSIXErrorEPROCLIM = unchecked((uint)100067);
+    public const uint kPOSIXErrorEUSERS = unchecked((uint)100068);
+    public const uint kPOSIXErrorEDQUOT = unchecked((uint)100069);
+    public const uint kPOSIXErrorESTALE = unchecked((uint)100070);
+    public const uint kPOSIXErrorEREMOTE = unchecked((uint)100071);
+    public const uint kPOSIXErrorEBADRPC = unchecked((uint)100072);
+    public const uint kPOSIXErrorERPCMISMATCH = unchecked((uint)100073);
+    public const uint kPOSIXErrorEPROGUNAVAIL = unchecked((uint)100074);
+    public const uint kPOSIXErrorEPROGMISMATCH = unchecked((uint)100075);
+    public const uint kPOSIXErrorEPROCUNAVAIL = unchecked((uint)100076);
+    public const uint kPOSIXErrorENOLCK = unchecked((uint)100077);
+    public const uint kPOSIXErrorENOSYS = unchecked((uint)100078);
+    public const uint kPOSIXErrorEFTYPE = unchecked((uint)100079);
+    public const uint kPOSIXErrorEAUTH = unchecked((uint)100080);
+    public const uint kPOSIXErrorENEEDAUTH = unchecked((uint)100081);
+    public const uint kPOSIXErrorEPWROFF = unchecked((uint)100082);
+    public const uint kPOSIXErrorEDEVERR = unchecked((uint)100083);
+    public const uint kPOSIXErrorEOVERFLOW = unchecked((uint)100084);
+    public const uint kPOSIXErrorEBADEXEC = unchecked((uint)100085);
+    public const uint kPOSIXErrorEBADARCH = unchecked((uint)100086);
+    public const uint kPOSIXErrorESHLIBVERS = unchecked((uint)100087);
+    public const uint kPOSIXErrorEBADMACHO = unchecked((uint)100088);
+    public const uint kPOSIXErrorECANCELED = unchecked((uint)100089);
+    public const uint kPOSIXErrorEIDRM = unchecked((uint)100090);
+    public const uint kPOSIXErrorENOMSG = unchecked((uint)100091);
+    public const uint kPOSIXErrorEILSEQ = unchecked((uint)100092);
+    public const uint kPOSIXErrorENOATTR = unchecked((uint)100093);
+    public const uint kPOSIXErrorEBADMSG = unchecked((uint)100094);
+    public const uint kPOSIXErrorEMULTIHOP = unchecked((uint)100095);
+    public const uint kPOSIXErrorENODATA = unchecked((uint)100096);
+    public const uint kPOSIXErrorENOLINK = unchecked((uint)100097);
+    public const uint kPOSIXErrorENOSR = unchecked((uint)100098);
+    public const uint kPOSIXErrorENOSTR = unchecked((uint)100099);
+    public const uint kPOSIXErrorEPROTO = unchecked((uint)100100);
+    public const uint kPOSIXErrorETIME = unchecked((uint)100101);
+    public const uint kPOSIXErrorEOPNOTSUPP = unchecked((uint)100102);
+    public const uint kUTCDefaultOptions = unchecked((uint)0);
+    public const int kTextFlushDefault = unchecked((int)0);
+    public const int kTextCenter = unchecked((int)1);
+    public const int kTextFlushRight = unchecked((int)-1);
+    public const int kTextFlushLeft = unchecked((int)-2);
+    public const uint kTextEncodingMacRoman = unchecked((uint)0);
+    public const uint kTextEncodingMacJapanese = unchecked((uint)1);
+    public const uint kTextEncodingMacChineseTrad = unchecked((uint)2);
+    public const uint kTextEncodingMacKorean = unchecked((uint)3);
+    public const uint kTextEncodingMacArabic = unchecked((uint)4);
+    public const uint kTextEncodingMacHebrew = unchecked((uint)5);
+    public const uint kTextEncodingMacGreek = unchecked((uint)6);
+    public const uint kTextEncodingMacCyrillic = unchecked((uint)7);
+    public const uint kTextEncodingMacDevanagari = unchecked((uint)9);
+    public const uint kTextEncodingMacGurmukhi = unchecked((uint)10);
+    public const uint kTextEncodingMacGujarati = unchecked((uint)11);
+    public const uint kTextEncodingMacOriya = unchecked((uint)12);
+    public const uint kTextEncodingMacBengali = unchecked((uint)13);
+    public const uint kTextEncodingMacTamil = unchecked((uint)14);
+    public const uint kTextEncodingMacTelugu = unchecked((uint)15);
+    public const uint kTextEncodingMacKannada = unchecked((uint)16);
+    public const uint kTextEncodingMacMalayalam = unchecked((uint)17);
+    public const uint kTextEncodingMacSinhalese = unchecked((uint)18);
+    public const uint kTextEncodingMacBurmese = unchecked((uint)19);
+    public const uint kTextEncodingMacKhmer = unchecked((uint)20);
+    public const uint kTextEncodingMacThai = unchecked((uint)21);
+    public const uint kTextEncodingMacLaotian = unchecked((uint)22);
+    public const uint kTextEncodingMacGeorgian = unchecked((uint)23);
+    public const uint kTextEncodingMacArmenian = unchecked((uint)24);
+    public const uint kTextEncodingMacChineseSimp = unchecked((uint)25);
+    public const uint kTextEncodingMacTibetan = unchecked((uint)26);
+    public const uint kTextEncodingMacMongolian = unchecked((uint)27);
+    public const uint kTextEncodingMacEthiopic = unchecked((uint)28);
+    public const uint kTextEncodingMacCentralEurRoman = unchecked((uint)29);
+    public const uint kTextEncodingMacVietnamese = unchecked((uint)30);
+    public const uint kTextEncodingMacExtArabic = unchecked((uint)31);
+    public const uint kTextEncodingMacSymbol = unchecked((uint)33);
+    public const uint kTextEncodingMacDingbats = unchecked((uint)34);
+    public const uint kTextEncodingMacTurkish = unchecked((uint)35);
+    public const uint kTextEncodingMacCroatian = unchecked((uint)36);
+    public const uint kTextEncodingMacIcelandic = unchecked((uint)37);
+    public const uint kTextEncodingMacRomanian = unchecked((uint)38);
+    public const uint kTextEncodingMacCeltic = unchecked((uint)39);
+    public const uint kTextEncodingMacGaelic = unchecked((uint)40);
+    public const uint kTextEncodingMacKeyboardGlyphs = unchecked((uint)41);
+    public const uint kTextEncodingMacTradChinese = unchecked((uint)2);
+    public const uint kTextEncodingMacRSymbol = unchecked((uint)8);
+    public const uint kTextEncodingMacSimpChinese = unchecked((uint)25);
+    public const uint kTextEncodingMacGeez = unchecked((uint)28);
+    public const uint kTextEncodingMacEastEurRoman = unchecked((uint)29);
+    public const uint kTextEncodingMacUninterp = unchecked((uint)32);
+    public const uint kTextEncodingMacUnicode = unchecked((uint)126);
+    public const uint kTextEncodingMacFarsi = unchecked((uint)140);
+    public const uint kTextEncodingMacUkrainian = unchecked((uint)152);
+    public const uint kTextEncodingMacInuit = unchecked((uint)236);
+    public const uint kTextEncodingMacVT100 = unchecked((uint)252);
+    public const uint kTextEncodingMacHFS = unchecked((uint)255);
+    public const uint kTextEncodingUnicodeDefault = unchecked((uint)256);
+    public const uint kTextEncodingUnicodeV1_1 = unchecked((uint)257);
+    public const uint kTextEncodingISO10646_1993 = unchecked((uint)257);
+    public const uint kTextEncodingUnicodeV2_0 = unchecked((uint)259);
+    public const uint kTextEncodingUnicodeV2_1 = unchecked((uint)259);
+    public const uint kTextEncodingUnicodeV3_0 = unchecked((uint)260);
+    public const uint kTextEncodingUnicodeV3_1 = unchecked((uint)261);
+    public const uint kTextEncodingUnicodeV3_2 = unchecked((uint)262);
+    public const uint kTextEncodingUnicodeV4_0 = unchecked((uint)264);
+    public const uint kTextEncodingUnicodeV5_0 = unchecked((uint)266);
+    public const uint kTextEncodingUnicodeV5_1 = unchecked((uint)267);
+    public const uint kTextEncodingUnicodeV6_0 = unchecked((uint)269);
+    public const uint kTextEncodingUnicodeV6_1 = unchecked((uint)270);
+    public const uint kTextEncodingUnicodeV6_3 = unchecked((uint)272);
+    public const uint kTextEncodingUnicodeV7_0 = unchecked((uint)273);
+    public const uint kTextEncodingUnicodeV8_0 = unchecked((uint)274);
+    public const uint kTextEncodingUnicodeV9_0 = unchecked((uint)275);
+    public const uint kTextEncodingUnicodeV10_0 = unchecked((uint)276);
+    public const uint kTextEncodingUnicodeV11_0 = unchecked((uint)277);
+    public const uint kTextEncodingUnicodeV12_1 = unchecked((uint)278);
+    public const uint kTextEncodingUnicodeV13_0 = unchecked((uint)279);
+    public const uint kTextEncodingUnicodeV14_0 = unchecked((uint)280);
+    public const uint kTextEncodingUnicodeV15_0 = unchecked((uint)281);
+    public const uint kTextEncodingUnicodeV15_1 = unchecked((uint)282);
+    public const uint kTextEncodingISOLatin1 = unchecked((uint)513);
+    public const uint kTextEncodingISOLatin2 = unchecked((uint)514);
+    public const uint kTextEncodingISOLatin3 = unchecked((uint)515);
+    public const uint kTextEncodingISOLatin4 = unchecked((uint)516);
+    public const uint kTextEncodingISOLatinCyrillic = unchecked((uint)517);
+    public const uint kTextEncodingISOLatinArabic = unchecked((uint)518);
+    public const uint kTextEncodingISOLatinGreek = unchecked((uint)519);
+    public const uint kTextEncodingISOLatinHebrew = unchecked((uint)520);
+    public const uint kTextEncodingISOLatin5 = unchecked((uint)521);
+    public const uint kTextEncodingISOLatin6 = unchecked((uint)522);
+    public const uint kTextEncodingISOLatin7 = unchecked((uint)525);
+    public const uint kTextEncodingISOLatin8 = unchecked((uint)526);
+    public const uint kTextEncodingISOLatin9 = unchecked((uint)527);
+    public const uint kTextEncodingISOLatin10 = unchecked((uint)528);
+    public const uint kTextEncodingDOSLatinUS = unchecked((uint)1024);
+    public const uint kTextEncodingDOSGreek = unchecked((uint)1029);
+    public const uint kTextEncodingDOSBalticRim = unchecked((uint)1030);
+    public const uint kTextEncodingDOSLatin1 = unchecked((uint)1040);
+    public const uint kTextEncodingDOSGreek1 = unchecked((uint)1041);
+    public const uint kTextEncodingDOSLatin2 = unchecked((uint)1042);
+    public const uint kTextEncodingDOSCyrillic = unchecked((uint)1043);
+    public const uint kTextEncodingDOSTurkish = unchecked((uint)1044);
+    public const uint kTextEncodingDOSPortuguese = unchecked((uint)1045);
+    public const uint kTextEncodingDOSIcelandic = unchecked((uint)1046);
+    public const uint kTextEncodingDOSHebrew = unchecked((uint)1047);
+    public const uint kTextEncodingDOSCanadianFrench = unchecked((uint)1048);
+    public const uint kTextEncodingDOSArabic = unchecked((uint)1049);
+    public const uint kTextEncodingDOSNordic = unchecked((uint)1050);
+    public const uint kTextEncodingDOSRussian = unchecked((uint)1051);
+    public const uint kTextEncodingDOSGreek2 = unchecked((uint)1052);
+    public const uint kTextEncodingDOSThai = unchecked((uint)1053);
+    public const uint kTextEncodingDOSJapanese = unchecked((uint)1056);
+    public const uint kTextEncodingDOSChineseSimplif = unchecked((uint)1057);
+    public const uint kTextEncodingDOSKorean = unchecked((uint)1058);
+    public const uint kTextEncodingDOSChineseTrad = unchecked((uint)1059);
+    public const uint kTextEncodingWindowsLatin1 = unchecked((uint)1280);
+    public const uint kTextEncodingWindowsANSI = unchecked((uint)1280);
+    public const uint kTextEncodingWindowsLatin2 = unchecked((uint)1281);
+    public const uint kTextEncodingWindowsCyrillic = unchecked((uint)1282);
+    public const uint kTextEncodingWindowsGreek = unchecked((uint)1283);
+    public const uint kTextEncodingWindowsLatin5 = unchecked((uint)1284);
+    public const uint kTextEncodingWindowsHebrew = unchecked((uint)1285);
+    public const uint kTextEncodingWindowsArabic = unchecked((uint)1286);
+    public const uint kTextEncodingWindowsBalticRim = unchecked((uint)1287);
+    public const uint kTextEncodingWindowsVietnamese = unchecked((uint)1288);
+    public const uint kTextEncodingWindowsKoreanJohab = unchecked((uint)1296);
+    public const uint kTextEncodingUS_ASCII = unchecked((uint)1536);
+    public const uint kTextEncodingANSEL = unchecked((uint)1537);
+    public const uint kTextEncodingJIS_X0201_76 = unchecked((uint)1568);
+    public const uint kTextEncodingJIS_X0208_83 = unchecked((uint)1569);
+    public const uint kTextEncodingJIS_X0208_90 = unchecked((uint)1570);
+    public const uint kTextEncodingJIS_X0212_90 = unchecked((uint)1571);
+    public const uint kTextEncodingJIS_C6226_78 = unchecked((uint)1572);
+    public const uint kTextEncodingShiftJIS_X0213 = unchecked((uint)1576);
+    public const uint kTextEncodingJIS_X0213_MenKuTen = unchecked((uint)1577);
+    public const uint kTextEncodingGB_2312_80 = unchecked((uint)1584);
+    public const uint kTextEncodingGBK_95 = unchecked((uint)1585);
+    public const uint kTextEncodingGB_18030_2000 = unchecked((uint)1586);
+    public const uint kTextEncodingGB_18030_2005 = unchecked((uint)1586);
+    public const uint kTextEncodingKSC_5601_87 = unchecked((uint)1600);
+    public const uint kTextEncodingKSC_5601_92_Johab = unchecked((uint)1601);
+    public const uint kTextEncodingCNS_11643_92_P1 = unchecked((uint)1617);
+    public const uint kTextEncodingCNS_11643_92_P2 = unchecked((uint)1618);
+    public const uint kTextEncodingCNS_11643_92_P3 = unchecked((uint)1619);
+    public const uint kTextEncodingISO_2022_JP = unchecked((uint)2080);
+    public const uint kTextEncodingISO_2022_JP_2 = unchecked((uint)2081);
+    public const uint kTextEncodingISO_2022_JP_1 = unchecked((uint)2082);
+    public const uint kTextEncodingISO_2022_JP_3 = unchecked((uint)2083);
+    public const uint kTextEncodingISO_2022_CN = unchecked((uint)2096);
+    public const uint kTextEncodingISO_2022_CN_EXT = unchecked((uint)2097);
+    public const uint kTextEncodingISO_2022_KR = unchecked((uint)2112);
+    public const uint kTextEncodingEUC_JP = unchecked((uint)2336);
+    public const uint kTextEncodingEUC_CN = unchecked((uint)2352);
+    public const uint kTextEncodingEUC_TW = unchecked((uint)2353);
+    public const uint kTextEncodingEUC_KR = unchecked((uint)2368);
+    public const uint kTextEncodingShiftJIS = unchecked((uint)2561);
+    public const uint kTextEncodingKOI8_R = unchecked((uint)2562);
+    public const uint kTextEncodingBig5 = unchecked((uint)2563);
+    public const uint kTextEncodingMacRomanLatin1 = unchecked((uint)2564);
+    public const uint kTextEncodingHZ_GB_2312 = unchecked((uint)2565);
+    public const uint kTextEncodingBig5_HKSCS_1999 = unchecked((uint)2566);
+    public const uint kTextEncodingVISCII = unchecked((uint)2567);
+    public const uint kTextEncodingKOI8_U = unchecked((uint)2568);
+    public const uint kTextEncodingBig5_E = unchecked((uint)2569);
+    public const uint kTextEncodingNextStepLatin = unchecked((uint)2817);
+    public const uint kTextEncodingNextStepJapanese = unchecked((uint)2818);
+    public const uint kTextEncodingEBCDIC_LatinCore = unchecked((uint)3073);
+    public const uint kTextEncodingEBCDIC_CP037 = unchecked((uint)3074);
+    public const uint kTextEncodingMultiRun = unchecked((uint)4095);
+    public const uint kTextEncodingUnknown = unchecked((uint)65535);
+    public const uint kTextEncodingEBCDIC_US = unchecked((uint)3073);
+    public const uint kTextEncodingDefaultVariant = unchecked((uint)0);
+    public const uint kMacRomanDefaultVariant = unchecked((uint)0);
+    public const uint kMacRomanCurrencySignVariant = unchecked((uint)1);
+    public const uint kMacRomanEuroSignVariant = unchecked((uint)2);
+    public const uint kMacCyrillicDefaultVariant = unchecked((uint)0);
+    public const uint kMacCyrillicCurrSignStdVariant = unchecked((uint)1);
+    public const uint kMacCyrillicCurrSignUkrVariant = unchecked((uint)2);
+    public const uint kMacCyrillicEuroSignVariant = unchecked((uint)3);
+    public const uint kMacIcelandicStdDefaultVariant = unchecked((uint)0);
+    public const uint kMacIcelandicTTDefaultVariant = unchecked((uint)1);
+    public const uint kMacIcelandicStdCurrSignVariant = unchecked((uint)2);
+    public const uint kMacIcelandicTTCurrSignVariant = unchecked((uint)3);
+    public const uint kMacIcelandicStdEuroSignVariant = unchecked((uint)4);
+    public const uint kMacIcelandicTTEuroSignVariant = unchecked((uint)5);
+    public const uint kMacCroatianDefaultVariant = unchecked((uint)0);
+    public const uint kMacCroatianCurrencySignVariant = unchecked((uint)1);
+    public const uint kMacCroatianEuroSignVariant = unchecked((uint)2);
+    public const uint kMacRomanianDefaultVariant = unchecked((uint)0);
+    public const uint kMacRomanianCurrencySignVariant = unchecked((uint)1);
+    public const uint kMacRomanianEuroSignVariant = unchecked((uint)2);
+    public const uint kMacJapaneseStandardVariant = unchecked((uint)0);
+    public const uint kMacJapaneseStdNoVerticalsVariant = unchecked((uint)1);
+    public const uint kMacJapaneseBasicVariant = unchecked((uint)2);
+    public const uint kMacJapanesePostScriptScrnVariant = unchecked((uint)3);
+    public const uint kMacJapanesePostScriptPrintVariant = unchecked((uint)4);
+    public const uint kMacJapaneseVertAtKuPlusTenVariant = unchecked((uint)5);
+    public const uint kMacArabicStandardVariant = unchecked((uint)0);
+    public const uint kMacArabicTrueTypeVariant = unchecked((uint)1);
+    public const uint kMacArabicThuluthVariant = unchecked((uint)2);
+    public const uint kMacArabicAlBayanVariant = unchecked((uint)3);
+    public const uint kMacFarsiStandardVariant = unchecked((uint)0);
+    public const uint kMacFarsiTrueTypeVariant = unchecked((uint)1);
+    public const uint kMacHebrewStandardVariant = unchecked((uint)0);
+    public const uint kMacHebrewFigureSpaceVariant = unchecked((uint)1);
+    public const uint kMacGreekDefaultVariant = unchecked((uint)0);
+    public const uint kMacGreekNoEuroSignVariant = unchecked((uint)1);
+    public const uint kMacGreekEuroSignVariant = unchecked((uint)2);
+    public const uint kMacVT100DefaultVariant = unchecked((uint)0);
+    public const uint kMacVT100CurrencySignVariant = unchecked((uint)1);
+    public const uint kMacVT100EuroSignVariant = unchecked((uint)2);
+    public const uint kUnicodeNoSubset = unchecked((uint)0);
+    public const uint kUnicodeNormalizationFormD = unchecked((uint)5);
+    public const uint kUnicodeNormalizationFormC = unchecked((uint)3);
+    public const uint kUnicodeHFSPlusDecompVariant = unchecked((uint)8);
+    public const uint kUnicodeHFSPlusCompVariant = unchecked((uint)9);
+    public const uint kISOLatin1StandardVariant = unchecked((uint)0);
+    public const uint kISOLatin1MusicCDVariant = unchecked((uint)1);
+    public const uint kISOLatinArabicImplicitOrderVariant = unchecked((uint)0);
+    public const uint kISOLatinArabicVisualOrderVariant = unchecked((uint)1);
+    public const uint kISOLatinArabicExplicitOrderVariant = unchecked((uint)2);
+    public const uint kISOLatinHebrewImplicitOrderVariant = unchecked((uint)0);
+    public const uint kISOLatinHebrewVisualOrderVariant = unchecked((uint)1);
+    public const uint kISOLatinHebrewExplicitOrderVariant = unchecked((uint)2);
+    public const uint kWindowsLatin1StandardVariant = unchecked((uint)0);
+    public const uint kWindowsLatin1PalmVariant = unchecked((uint)1);
+    public const uint kDOSJapaneseStandardVariant = unchecked((uint)0);
+    public const uint kDOSJapanesePalmVariant = unchecked((uint)1);
+    public const uint kEUC_CN_BasicVariant = unchecked((uint)0);
+    public const uint kEUC_CN_DOSVariant = unchecked((uint)1);
+    public const uint kEUC_KR_BasicVariant = unchecked((uint)0);
+    public const uint kEUC_KR_DOSVariant = unchecked((uint)1);
+    public const uint kShiftJIS_BasicVariant = unchecked((uint)0);
+    public const uint kShiftJIS_DOSVariant = unchecked((uint)1);
+    public const uint kShiftJIS_MusicCDVariant = unchecked((uint)2);
+    public const uint kBig5_BasicVariant = unchecked((uint)0);
+    public const uint kBig5_StandardVariant = unchecked((uint)1);
+    public const uint kBig5_ETenVariant = unchecked((uint)2);
+    public const uint kBig5_DOSVariant = unchecked((uint)3);
+    public const uint kMacRomanLatin1DefaultVariant = unchecked((uint)0);
+    public const uint kMacRomanLatin1StandardVariant = unchecked((uint)2);
+    public const uint kMacRomanLatin1TurkishVariant = unchecked((uint)6);
+    public const uint kMacRomanLatin1CroatianVariant = unchecked((uint)8);
+    public const uint kMacRomanLatin1IcelandicVariant = unchecked((uint)11);
+    public const uint kMacRomanLatin1RomanianVariant = unchecked((uint)14);
+    public const uint kUnicodeNoCompatibilityVariant = unchecked((uint)1);
+    public const uint kUnicodeNoCorporateVariant = unchecked((uint)4);
+    public const uint kMacRomanStandardVariant = unchecked((uint)0);
+    public const uint kMacIcelandicStandardVariant = unchecked((uint)0);
+    public const uint kMacIcelandicTrueTypeVariant = unchecked((uint)1);
+    public const uint kJapaneseStandardVariant = unchecked((uint)0);
+    public const uint kJapaneseStdNoVerticalsVariant = unchecked((uint)1);
+    public const uint kJapaneseBasicVariant = unchecked((uint)2);
+    public const uint kJapanesePostScriptScrnVariant = unchecked((uint)3);
+    public const uint kJapanesePostScriptPrintVariant = unchecked((uint)4);
+    public const uint kJapaneseVertAtKuPlusTenVariant = unchecked((uint)5);
+    public const uint kTextEncodingShiftJIS_X0213_00 = unchecked((uint)1576);
+    public const uint kHebrewStandardVariant = unchecked((uint)0);
+    public const uint kHebrewFigureSpaceVariant = unchecked((uint)1);
+    public const uint kUnicodeCanonicalDecompVariant = unchecked((uint)2);
+    public const uint kUnicodeMaxDecomposedVariant = unchecked((uint)2);
+    public const uint kUnicodeCanonicalCompVariant = unchecked((uint)3);
+    public const uint kUnicodeNoComposedVariant = unchecked((uint)3);
+    public const uint kTextEncodingDefaultFormat = unchecked((uint)0);
+    public const uint kUnicodeUTF16Format = unchecked((uint)0);
+    public const uint kUnicodeUTF7Format = unchecked((uint)1);
+    public const uint kUnicodeUTF8Format = unchecked((uint)2);
+    public const uint kUnicodeUTF32Format = unchecked((uint)3);
+    public const uint kUnicodeUTF16BEFormat = unchecked((uint)4);
+    public const uint kUnicodeUTF16LEFormat = unchecked((uint)5);
+    public const uint kUnicodeUTF32BEFormat = unchecked((uint)6);
+    public const uint kUnicodeUTF32LEFormat = unchecked((uint)7);
+    public const uint kUnicodeSCSUFormat = unchecked((uint)8);
+    public const uint kUnicode16BitFormat = unchecked((uint)0);
+    public const uint kUnicode32BitFormat = unchecked((uint)3);
+    public const uint kTextEncodingFullName = unchecked((uint)0);
+    public const uint kTextEncodingBaseName = unchecked((uint)1);
+    public const uint kTextEncodingVariantName = unchecked((uint)2);
+    public const uint kTextEncodingFormatName = unchecked((uint)3);
+    public const int kTextScriptDontCare = unchecked((int)-128);
+    public const int kTextLanguageDontCare = unchecked((int)-128);
+    public const int kTextRegionDontCare = unchecked((int)-128);
+    public const uint kTECInfoCurrentFormat = unchecked((uint)2);
+    public const uint kTECKeepInfoFixBit = unchecked((uint)0);
+    public const uint kTECFallbackTextLengthFixBit = unchecked((uint)1);
+    public const uint kTECTextRunBitClearFixBit = unchecked((uint)2);
+    public const uint kTECTextToUnicodeScanFixBit = unchecked((uint)3);
+    public const uint kTECAddForceASCIIChangesBit = unchecked((uint)4);
+    public const uint kTECPreferredEncodingFixBit = unchecked((uint)5);
+    public const uint kTECAddTextRunHeuristicsBit = unchecked((uint)6);
+    public const uint kTECAddFallbackInterruptBit = unchecked((uint)7);
+    public const uint kTECKeepInfoFixMask = unchecked((uint)1);
+    public const uint kTECFallbackTextLengthFixMask = unchecked((uint)2);
+    public const uint kTECTextRunBitClearFixMask = unchecked((uint)4);
+    public const uint kTECTextToUnicodeScanFixMask = unchecked((uint)8);
+    public const uint kTECAddForceASCIIChangesMask = unchecked((uint)16);
+    public const uint kTECPreferredEncodingFixMask = unchecked((uint)32);
+    public const uint kTECAddTextRunHeuristicsMask = unchecked((uint)64);
+    public const uint kTECAddFallbackInterruptMask = unchecked((uint)128);
+    public const uint kUnicodeByteOrderMark = unchecked((uint)65279);
+    public const uint kUnicodeObjectReplacement = unchecked((uint)65532);
+    public const uint kUnicodeReplacementChar = unchecked((uint)65533);
+    public const uint kUnicodeSwappedByteOrderMark = unchecked((uint)65534);
+    public const uint kUnicodeNotAChar = unchecked((uint)65535);
+    public const uint kUCCharPropTypeGenlCategory = unchecked((uint)1);
+    public const uint kUCCharPropTypeCombiningClass = unchecked((uint)2);
+    public const uint kUCCharPropTypeBidiCategory = unchecked((uint)3);
+    public const uint kUCCharPropTypeDecimalDigitValue = unchecked((uint)4);
+    public const uint kUCGenlCatOtherNotAssigned = unchecked((uint)0);
+    public const uint kUCGenlCatOtherControl = unchecked((uint)1);
+    public const uint kUCGenlCatOtherFormat = unchecked((uint)2);
+    public const uint kUCGenlCatOtherSurrogate = unchecked((uint)3);
+    public const uint kUCGenlCatOtherPrivateUse = unchecked((uint)4);
+    public const uint kUCGenlCatMarkNonSpacing = unchecked((uint)5);
+    public const uint kUCGenlCatMarkSpacingCombining = unchecked((uint)6);
+    public const uint kUCGenlCatMarkEnclosing = unchecked((uint)7);
+    public const uint kUCGenlCatNumberDecimalDigit = unchecked((uint)8);
+    public const uint kUCGenlCatNumberLetter = unchecked((uint)9);
+    public const uint kUCGenlCatNumberOther = unchecked((uint)10);
+    public const uint kUCGenlCatSeparatorSpace = unchecked((uint)11);
+    public const uint kUCGenlCatSeparatorLine = unchecked((uint)12);
+    public const uint kUCGenlCatSeparatorParagraph = unchecked((uint)13);
+    public const uint kUCGenlCatLetterUppercase = unchecked((uint)14);
+    public const uint kUCGenlCatLetterLowercase = unchecked((uint)15);
+    public const uint kUCGenlCatLetterTitlecase = unchecked((uint)16);
+    public const uint kUCGenlCatLetterModifier = unchecked((uint)17);
+    public const uint kUCGenlCatLetterOther = unchecked((uint)18);
+    public const uint kUCGenlCatPunctConnector = unchecked((uint)20);
+    public const uint kUCGenlCatPunctDash = unchecked((uint)21);
+    public const uint kUCGenlCatPunctOpen = unchecked((uint)22);
+    public const uint kUCGenlCatPunctClose = unchecked((uint)23);
+    public const uint kUCGenlCatPunctInitialQuote = unchecked((uint)24);
+    public const uint kUCGenlCatPunctFinalQuote = unchecked((uint)25);
+    public const uint kUCGenlCatPunctOther = unchecked((uint)26);
+    public const uint kUCGenlCatSymbolMath = unchecked((uint)28);
+    public const uint kUCGenlCatSymbolCurrency = unchecked((uint)29);
+    public const uint kUCGenlCatSymbolModifier = unchecked((uint)30);
+    public const uint kUCGenlCatSymbolOther = unchecked((uint)31);
+    public const uint kUCBidiCatNotApplicable = unchecked((uint)0);
+    public const uint kUCBidiCatLeftRight = unchecked((uint)1);
+    public const uint kUCBidiCatRightLeft = unchecked((uint)2);
+    public const uint kUCBidiCatEuroNumber = unchecked((uint)3);
+    public const uint kUCBidiCatEuroNumberSeparator = unchecked((uint)4);
+    public const uint kUCBidiCatEuroNumberTerminator = unchecked((uint)5);
+    public const uint kUCBidiCatArabicNumber = unchecked((uint)6);
+    public const uint kUCBidiCatCommonNumberSeparator = unchecked((uint)7);
+    public const uint kUCBidiCatBlockSeparator = unchecked((uint)8);
+    public const uint kUCBidiCatSegmentSeparator = unchecked((uint)9);
+    public const uint kUCBidiCatWhitespace = unchecked((uint)10);
+    public const uint kUCBidiCatOtherNeutral = unchecked((uint)11);
+    public const uint kUCBidiCatRightLeftArabic = unchecked((uint)12);
+    public const uint kUCBidiCatLeftRightEmbedding = unchecked((uint)13);
+    public const uint kUCBidiCatRightLeftEmbedding = unchecked((uint)14);
+    public const uint kUCBidiCatLeftRightOverride = unchecked((uint)15);
+    public const uint kUCBidiCatRightLeftOverride = unchecked((uint)16);
+    public const uint kUCBidiCatPopDirectionalFormat = unchecked((uint)17);
+    public const uint kUCBidiCatNonSpacingMark = unchecked((uint)18);
+    public const uint kUCBidiCatBoundaryNeutral = unchecked((uint)19);
+    public const uint kUCBidiCatLeftRightIsolate = unchecked((uint)20);
+    public const uint kUCBidiCatRightLeftIsolate = unchecked((uint)21);
+    public const uint kUCBidiCatFirstStrongIsolate = unchecked((uint)22);
+    public const uint kUCBidiCatPopDirectionalIsolate = unchecked((uint)23);
+    public const uint kUCHighSurrogateRangeStart = unchecked((uint)55296);
+    public const uint kUCHighSurrogateRangeEnd = unchecked((uint)56319);
+    public const uint kUCLowSurrogateRangeStart = unchecked((uint)56320);
+    public const uint kUCLowSurrogateRangeEnd = unchecked((uint)57343);
+    public const uint kRoutineDescriptorVersion = unchecked((uint)7);
+    public const uint kCurrentMixedModeStateRecord = unchecked((uint)1);
+    public const uint kPascalStackBased = unchecked((uint)0);
+    public const uint kCStackBased = unchecked((uint)1);
+    public const uint kRegisterBased = unchecked((uint)2);
+    public const uint kD0DispatchedPascalStackBased = unchecked((uint)8);
+    public const uint kD1DispatchedPascalStackBased = unchecked((uint)12);
+    public const uint kD0DispatchedCStackBased = unchecked((uint)9);
+    public const uint kStackDispatchedPascalStackBased = unchecked((uint)14);
+    public const uint kThinkCStackBased = unchecked((uint)5);
+    public const uint kM68kISA = unchecked((uint)0);
+    public const uint kPowerPCISA = unchecked((uint)1);
+    public const uint kX86ISA = unchecked((uint)2);
+    public const uint kOld68kRTA = unchecked((uint)0);
+    public const uint kPowerPCRTA = unchecked((uint)0);
+    public const uint kCFM68kRTA = unchecked((uint)16);
+    public const uint kX86RTA = unchecked((uint)32);
+    public const uint kRegisterD0 = unchecked((uint)0);
+    public const uint kRegisterD1 = unchecked((uint)1);
+    public const uint kRegisterD2 = unchecked((uint)2);
+    public const uint kRegisterD3 = unchecked((uint)3);
+    public const uint kRegisterD4 = unchecked((uint)8);
+    public const uint kRegisterD5 = unchecked((uint)9);
+    public const uint kRegisterD6 = unchecked((uint)10);
+    public const uint kRegisterD7 = unchecked((uint)11);
+    public const uint kRegisterA0 = unchecked((uint)4);
+    public const uint kRegisterA1 = unchecked((uint)5);
+    public const uint kRegisterA2 = unchecked((uint)6);
+    public const uint kRegisterA3 = unchecked((uint)7);
+    public const uint kRegisterA4 = unchecked((uint)12);
+    public const uint kRegisterA5 = unchecked((uint)13);
+    public const uint kRegisterA6 = unchecked((uint)14);
+    public const uint kCCRegisterCBit = unchecked((uint)16);
+    public const uint kCCRegisterVBit = unchecked((uint)17);
+    public const uint kCCRegisterZBit = unchecked((uint)18);
+    public const uint kCCRegisterNBit = unchecked((uint)19);
+    public const uint kCCRegisterXBit = unchecked((uint)20);
+    public const uint kNoByteCode = unchecked((uint)0);
+    public const uint kOneByteCode = unchecked((uint)1);
+    public const uint kTwoByteCode = unchecked((uint)2);
+    public const uint kFourByteCode = unchecked((uint)3);
+    public const uint kProcDescriptorIsAbsolute = unchecked((uint)0);
+    public const uint kProcDescriptorIsRelative = unchecked((uint)1);
+    public const uint kFragmentIsPrepared = unchecked((uint)0);
+    public const uint kFragmentNeedsPreparing = unchecked((uint)2);
+    public const uint kUseCurrentISA = unchecked((uint)0);
+    public const uint kUseNativeISA = unchecked((uint)4);
+    public const uint kPassSelector = unchecked((uint)0);
+    public const uint kDontPassSelector = unchecked((uint)8);
+    public const uint kRoutineIsNotDispatchedDefaultRoutine = unchecked((uint)0);
+    public const uint kRoutineIsDispatchedDefaultRoutine = unchecked((uint)16);
+    public const uint kProcDescriptorIsProcPtr = unchecked((uint)0);
+    public const uint kProcDescriptorIsIndex = unchecked((uint)32);
+    public const uint kSelectorsAreNotIndexable = unchecked((uint)0);
+    public const uint kSelectorsAreIndexable = unchecked((uint)1);
+    public const int kCallingConventionWidth = unchecked((int)4);
+    public const int kCallingConventionPhase = unchecked((int)0);
+    public const int kCallingConventionMask = unchecked((int)15);
+    public const int kResultSizeWidth = unchecked((int)2);
+    public const int kResultSizePhase = unchecked((int)4);
+    public const int kResultSizeMask = unchecked((int)48);
+    public const int kStackParameterWidth = unchecked((int)2);
+    public const int kStackParameterPhase = unchecked((int)6);
+    public const int kStackParameterMask = unchecked((int)-64);
+    public const int kRegisterResultLocationWidth = unchecked((int)5);
+    public const int kRegisterResultLocationPhase = unchecked((int)6);
+    public const int kRegisterParameterWidth = unchecked((int)5);
+    public const int kRegisterParameterPhase = unchecked((int)11);
+    public const int kRegisterParameterMask = unchecked((int)2147481600);
+    public const int kRegisterParameterSizePhase = unchecked((int)0);
+    public const int kRegisterParameterSizeWidth = unchecked((int)2);
+    public const int kRegisterParameterWhichPhase = unchecked((int)2);
+    public const int kRegisterParameterWhichWidth = unchecked((int)3);
+    public const int kDispatchedSelectorSizeWidth = unchecked((int)2);
+    public const int kDispatchedSelectorSizePhase = unchecked((int)6);
+    public const int kDispatchedParameterPhase = unchecked((int)8);
+    public const int kSpecialCaseSelectorWidth = unchecked((int)6);
+    public const int kSpecialCaseSelectorPhase = unchecked((int)4);
+    public const int kSpecialCaseSelectorMask = unchecked((int)1008);
+    public const uint kSpecialCase = unchecked((uint)15);
+    public const uint kSpecialCaseHighHook = unchecked((uint)0);
+    public const uint kSpecialCaseCaretHook = unchecked((uint)0);
+    public const uint kSpecialCaseEOLHook = unchecked((uint)1);
+    public const uint kSpecialCaseWidthHook = unchecked((uint)2);
+    public const uint kSpecialCaseTextWidthHook = unchecked((uint)2);
+    public const uint kSpecialCaseNWidthHook = unchecked((uint)3);
+    public const uint kSpecialCaseDrawHook = unchecked((uint)4);
+    public const uint kSpecialCaseHitTestHook = unchecked((uint)5);
+    public const uint kSpecialCaseTEFindWord = unchecked((uint)6);
+    public const uint kSpecialCaseProtocolHandler = unchecked((uint)7);
+    public const uint kSpecialCaseSocketListener = unchecked((uint)8);
+    public const uint kSpecialCaseTERecalc = unchecked((uint)9);
+    public const uint kSpecialCaseTEDoText = unchecked((uint)10);
+    public const uint kSpecialCaseGNEFilterProc = unchecked((uint)11);
+    public const uint kSpecialCaseMBarHook = unchecked((uint)12);
+    public const uint kCollectionDontWantTag = unchecked((uint)0);
+    public const uint kCollectionDontWantId = unchecked((uint)0);
+    public const uint kCollectionDontWantSize = unchecked((uint)0);
+    public const uint kCollectionDontWantAttributes = unchecked((uint)0);
+    public const uint kCollectionDontWantIndex = unchecked((uint)0);
+    public const uint kCollectionDontWantData = unchecked((uint)0);
+    public const int kCollectionNoAttributes = unchecked((int)0);
+    public const int kCollectionAllAttributes = unchecked((int)-1);
+    public const int kCollectionUserAttributes = unchecked((int)65535);
+    public const int kCollectionDefaultAttributes = unchecked((int)1073741824);
+    public const uint kCollectionUser0Bit = unchecked((uint)0);
+    public const uint kCollectionUser1Bit = unchecked((uint)1);
+    public const uint kCollectionUser2Bit = unchecked((uint)2);
+    public const uint kCollectionUser3Bit = unchecked((uint)3);
+    public const uint kCollectionUser4Bit = unchecked((uint)4);
+    public const uint kCollectionUser5Bit = unchecked((uint)5);
+    public const uint kCollectionUser6Bit = unchecked((uint)6);
+    public const uint kCollectionUser7Bit = unchecked((uint)7);
+    public const uint kCollectionUser8Bit = unchecked((uint)8);
+    public const uint kCollectionUser9Bit = unchecked((uint)9);
+    public const uint kCollectionUser10Bit = unchecked((uint)10);
+    public const uint kCollectionUser11Bit = unchecked((uint)11);
+    public const uint kCollectionUser12Bit = unchecked((uint)12);
+    public const uint kCollectionUser13Bit = unchecked((uint)13);
+    public const uint kCollectionUser14Bit = unchecked((uint)14);
+    public const uint kCollectionUser15Bit = unchecked((uint)15);
+    public const uint kCollectionReserved0Bit = unchecked((uint)16);
+    public const uint kCollectionReserved1Bit = unchecked((uint)17);
+    public const uint kCollectionReserved2Bit = unchecked((uint)18);
+    public const uint kCollectionReserved3Bit = unchecked((uint)19);
+    public const uint kCollectionReserved4Bit = unchecked((uint)20);
+    public const uint kCollectionReserved5Bit = unchecked((uint)21);
+    public const uint kCollectionReserved6Bit = unchecked((uint)22);
+    public const uint kCollectionReserved7Bit = unchecked((uint)23);
+    public const uint kCollectionReserved8Bit = unchecked((uint)24);
+    public const uint kCollectionReserved9Bit = unchecked((uint)25);
+    public const uint kCollectionReserved10Bit = unchecked((uint)26);
+    public const uint kCollectionReserved11Bit = unchecked((uint)27);
+    public const uint kCollectionReserved12Bit = unchecked((uint)28);
+    public const uint kCollectionReserved13Bit = unchecked((uint)29);
+    public const uint kCollectionPersistenceBit = unchecked((uint)30);
+    public const uint kCollectionLockBit = unchecked((uint)31);
+    public const uint kCollectionUser0Mask = unchecked((uint)1);
+    public const uint kCollectionUser1Mask = unchecked((uint)2);
+    public const uint kCollectionUser2Mask = unchecked((uint)4);
+    public const uint kCollectionUser3Mask = unchecked((uint)8);
+    public const uint kCollectionUser4Mask = unchecked((uint)16);
+    public const uint kCollectionUser5Mask = unchecked((uint)32);
+    public const uint kCollectionUser6Mask = unchecked((uint)64);
+    public const uint kCollectionUser7Mask = unchecked((uint)128);
+    public const uint kCollectionUser8Mask = unchecked((uint)256);
+    public const uint kCollectionUser9Mask = unchecked((uint)512);
+    public const uint kCollectionUser10Mask = unchecked((uint)1024);
+    public const uint kCollectionUser11Mask = unchecked((uint)2048);
+    public const uint kCollectionUser12Mask = unchecked((uint)4096);
+    public const uint kCollectionUser13Mask = unchecked((uint)8192);
+    public const uint kCollectionUser14Mask = unchecked((uint)16384);
+    public const uint kCollectionUser15Mask = unchecked((uint)32768);
+    public const uint kCollectionReserved0Mask = unchecked((uint)65536);
+    public const uint kCollectionReserved1Mask = unchecked((uint)131072);
+    public const uint kCollectionReserved2Mask = unchecked((uint)262144);
+    public const uint kCollectionReserved3Mask = unchecked((uint)524288);
+    public const uint kCollectionReserved4Mask = unchecked((uint)1048576);
+    public const uint kCollectionReserved5Mask = unchecked((uint)2097152);
+    public const uint kCollectionReserved6Mask = unchecked((uint)4194304);
+    public const uint kCollectionReserved7Mask = unchecked((uint)8388608);
+    public const uint kCollectionReserved8Mask = unchecked((uint)16777216);
+    public const uint kCollectionReserved9Mask = unchecked((uint)33554432);
+    public const uint kCollectionReserved10Mask = unchecked((uint)67108864);
+    public const uint kCollectionReserved11Mask = unchecked((uint)134217728);
+    public const uint kCollectionReserved12Mask = unchecked((uint)268435456);
+    public const uint kCollectionReserved13Mask = unchecked((uint)536870912);
+    public const uint kCollectionPersistenceMask = unchecked((uint)1073741824);
+    public const uint kCollectionLockMask = unchecked((uint)-2147483648);
+    public const uint kCoreEndianResourceManagerDomain = unchecked((uint)1920168547);
+    public const uint kCoreEndianAppleEventManagerDomain = unchecked((uint)1634039412);
+    public const uint gestaltAddressingModeAttr = unchecked((uint)1633969266);
+    public const uint gestalt32BitAddressing = unchecked((uint)0);
+    public const uint gestalt32BitSysZone = unchecked((uint)1);
+    public const uint gestalt32BitCapable = unchecked((uint)2);
+    public const int gestaltAFPClient = unchecked((int)1634103411);
+    public const int gestaltAFPClientVersionMask = unchecked((int)65535);
+    public const int gestaltAFPClient3_5 = unchecked((int)1);
+    public const int gestaltAFPClient3_6 = unchecked((int)2);
+    public const int gestaltAFPClient3_6_1 = unchecked((int)3);
+    public const int gestaltAFPClient3_6_2 = unchecked((int)4);
+    public const int gestaltAFPClient3_6_3 = unchecked((int)5);
+    public const int gestaltAFPClient3_7 = unchecked((int)6);
+    public const int gestaltAFPClient3_7_2 = unchecked((int)7);
+    public const int gestaltAFPClient3_8 = unchecked((int)8);
+    public const int gestaltAFPClient3_8_1 = unchecked((int)9);
+    public const int gestaltAFPClient3_8_3 = unchecked((int)10);
+    public const int gestaltAFPClient3_8_4 = unchecked((int)11);
+    public const int gestaltAFPClientAttributeMask = unchecked((int)-65536);
+    public const int gestaltAFPClientCfgRsrc = unchecked((int)16);
+    public const int gestaltAFPClientSupportsIP = unchecked((int)29);
+    public const int gestaltAFPClientVMUI = unchecked((int)30);
+    public const int gestaltAFPClientMultiReq = unchecked((int)31);
+    public const uint gestaltAliasMgrAttr = unchecked((uint)1634494835);
+    public const uint gestaltAliasMgrPresent = unchecked((uint)0);
+    public const uint gestaltAliasMgrSupportsRemoteAppletalk = unchecked((uint)1);
+    public const uint gestaltAliasMgrSupportsAOCEKeychain = unchecked((uint)2);
+    public const uint gestaltAliasMgrResolveAliasFileWithMountOptions = unchecked((uint)3);
+    public const uint gestaltAliasMgrFollowsAliasesWhenResolving = unchecked((uint)4);
+    public const uint gestaltAliasMgrSupportsExtendedCalls = unchecked((uint)5);
+    public const uint gestaltAliasMgrSupportsFSCalls = unchecked((uint)6);
+    public const uint gestaltAliasMgrPrefersPath = unchecked((uint)7);
+    public const uint gestaltAliasMgrRequiresAccessors = unchecked((uint)8);
+    public const uint gestaltAppearanceAttr = unchecked((uint)1634758770);
+    public const uint gestaltAppearanceExists = unchecked((uint)0);
+    public const uint gestaltAppearanceCompatMode = unchecked((uint)1);
+    public const uint gestaltAppearanceVersion = unchecked((uint)1634760306);
+    public const uint gestaltArbitorAttr = unchecked((uint)1634886176);
+    public const uint gestaltSerialArbitrationExists = unchecked((uint)0);
+    public const uint gestaltAppleScriptVersion = unchecked((uint)1634952054);
+    public const uint gestaltAppleScriptAttr = unchecked((uint)1634952050);
+    public const uint gestaltAppleScriptPresent = unchecked((uint)0);
+    public const uint gestaltAppleScriptPowerPCSupport = unchecked((uint)1);
+    public const uint gestaltATAAttr = unchecked((uint)1635016992);
+    public const uint gestaltATAPresent = unchecked((uint)0);
+    public const uint gestaltATalkVersion = unchecked((uint)1635019638);
+    public const uint gestaltAppleTalkVersion = unchecked((uint)1635019883);
+    public const uint gestaltAUXVersion = unchecked((uint)1630500216);
+    public const uint gestaltMacOSCompatibilityBoxAttr = unchecked((uint)1650618232);
+    public const uint gestaltMacOSCompatibilityBoxPresent = unchecked((uint)0);
+    public const uint gestaltMacOSCompatibilityBoxHasSerial = unchecked((uint)1);
+    public const uint gestaltMacOSCompatibilityBoxless = unchecked((uint)2);
+    public const uint gestaltBusClkSpeed = unchecked((uint)1650682987);
+    public const uint gestaltBusClkSpeedMHz = unchecked((uint)1650682989);
+    public const uint gestaltCloseViewAttr = unchecked((uint)1112753249);
+    public const uint gestaltCloseViewEnabled = unchecked((uint)0);
+    public const uint gestaltCloseViewDisplayMgrFriendly = unchecked((uint)1);
+    public const uint gestaltCarbonVersion = unchecked((uint)1667395438);
+    public const uint gestaltCFMAttr = unchecked((uint)1667658343);
+    public const uint gestaltCFMPresent = unchecked((uint)0);
+    public const uint gestaltCFMPresentMask = unchecked((uint)1);
+    public const uint gestaltCFM99Present = unchecked((uint)2);
+    public const uint gestaltCFM99PresentMask = unchecked((uint)4);
+    public const uint gestaltProcessorCacheLineSize = unchecked((uint)1668508026);
+    public const uint gestaltCollectionMgrVersion = unchecked((uint)1668052078);
+    public const uint gestaltColorMatchingAttr = unchecked((uint)1668117601);
+    public const uint gestaltHighLevelMatching = unchecked((uint)0);
+    public const uint gestaltColorMatchingLibLoaded = unchecked((uint)1);
+    public const uint gestaltColorMatchingVersion = unchecked((uint)1668117603);
+    public const uint gestaltColorSync10 = unchecked((uint)256);
+    public const uint gestaltColorSync11 = unchecked((uint)272);
+    public const uint gestaltColorSync104 = unchecked((uint)260);
+    public const uint gestaltColorSync105 = unchecked((uint)261);
+    public const uint gestaltColorSync20 = unchecked((uint)512);
+    public const uint gestaltColorSync21 = unchecked((uint)528);
+    public const uint gestaltColorSync211 = unchecked((uint)529);
+    public const uint gestaltColorSync212 = unchecked((uint)530);
+    public const uint gestaltColorSync213 = unchecked((uint)531);
+    public const uint gestaltColorSync25 = unchecked((uint)592);
+    public const uint gestaltColorSync26 = unchecked((uint)608);
+    public const uint gestaltColorSync261 = unchecked((uint)609);
+    public const uint gestaltColorSync30 = unchecked((uint)768);
+    public const uint gestaltControlMgrVersion = unchecked((uint)1668118130);
+    public const uint gestaltControlMgrAttr = unchecked((uint)1668183148);
+    public const uint gestaltControlMgrPresent = unchecked((uint)1);
+    public const uint gestaltControlMgrPresentBit = unchecked((uint)0);
+    public const uint gestaltControlMsgPresentMask = unchecked((uint)1);
+    public const uint gestaltConnMgrAttr = unchecked((uint)1668247150);
+    public const uint gestaltConnMgrPresent = unchecked((uint)0);
+    public const uint gestaltConnMgrCMSearchFix = unchecked((uint)1);
+    public const uint gestaltConnMgrErrorString = unchecked((uint)2);
+    public const uint gestaltConnMgrMultiAsyncIO = unchecked((uint)3);
+    public const uint gestaltColorPickerVersion = unchecked((uint)1668311922);
+    public const uint gestaltColorPicker = unchecked((uint)1668311922);
+    public const uint gestaltComponentMgr = unchecked((uint)1668312692);
+    public const uint gestaltComponentPlatform = unchecked((uint)1668247660);
+    public const uint gestaltNativeCPUtype = unchecked((uint)1668314484);
+    public const uint gestaltNativeCPUfamily = unchecked((uint)1668314470);
+    public const uint gestaltCPU68000 = unchecked((uint)0);
+    public const uint gestaltCPU68010 = unchecked((uint)1);
+    public const uint gestaltCPU68020 = unchecked((uint)2);
+    public const uint gestaltCPU68030 = unchecked((uint)3);
+    public const uint gestaltCPU68040 = unchecked((uint)4);
+    public const uint gestaltCPU601 = unchecked((uint)257);
+    public const uint gestaltCPU603 = unchecked((uint)259);
+    public const uint gestaltCPU604 = unchecked((uint)260);
+    public const uint gestaltCPU603e = unchecked((uint)262);
+    public const uint gestaltCPU603ev = unchecked((uint)263);
+    public const uint gestaltCPU750 = unchecked((uint)264);
+    public const uint gestaltCPU604e = unchecked((uint)265);
+    public const uint gestaltCPU604ev = unchecked((uint)266);
+    public const uint gestaltCPUG4 = unchecked((uint)268);
+    public const uint gestaltCPUG47450 = unchecked((uint)272);
+    public const uint gestaltCPUApollo = unchecked((uint)273);
+    public const uint gestaltCPUG47447 = unchecked((uint)274);
+    public const uint gestaltCPU750FX = unchecked((uint)288);
+    public const uint gestaltCPU970 = unchecked((uint)313);
+    public const uint gestaltCPU970FX = unchecked((uint)316);
+    public const uint gestaltCPU970MP = unchecked((uint)324);
+    public const uint gestaltCPU486 = unchecked((uint)1765029942);
+    public const uint gestaltCPUPentium = unchecked((uint)1765095478);
+    public const uint gestaltCPUPentiumPro = unchecked((uint)1765109874);
+    public const uint gestaltCPUPentiumII = unchecked((uint)1765108073);
+    public const uint gestaltCPUX86 = unchecked((uint)1769502840);
+    public const uint gestaltCPUPentium4 = unchecked((uint)1765108086);
+    public const uint gestaltCPUARMFamily = unchecked((uint)1634888992);
+    public const uint gestaltCPUARM64 = unchecked((uint)1635268148);
+    public const uint gestaltCRMAttr = unchecked((uint)1668443424);
+    public const uint gestaltCRMPresent = unchecked((uint)0);
+    public const uint gestaltCRMPersistentFix = unchecked((uint)1);
+    public const uint gestaltCRMToolRsrcCalls = unchecked((uint)2);
+    public const uint gestaltControlStripVersion = unchecked((uint)1668511346);
+    public const uint gestaltCountOfCPUs = unchecked((uint)1668314483);
+    public const uint gestaltCTBVersion = unchecked((uint)1668571766);
+    public const uint gestaltDBAccessMgrAttr = unchecked((uint)1684169059);
+    public const uint gestaltDBAccessMgrPresent = unchecked((uint)0);
+    public const uint gestaltDiskCacheSize = unchecked((uint)1684239226);
+    public const uint gestaltSDPFindVersion = unchecked((uint)1684434532);
+    public const uint gestaltDictionaryMgrAttr = unchecked((uint)1684628340);
+    public const uint gestaltDictionaryMgrPresent = unchecked((uint)0);
+    public const uint gestaltDITLExtAttr = unchecked((uint)1684632684);
+    public const uint gestaltDITLExtPresent = unchecked((uint)0);
+    public const uint gestaltDITLExtSupportsIctb = unchecked((uint)1);
+    public const uint gestaltDialogMgrAttr = unchecked((uint)1684828007);
+    public const uint gestaltDialogMgrPresent = unchecked((uint)1);
+    public const uint gestaltDialogMgrPresentBit = unchecked((uint)0);
+    public const uint gestaltDialogMgrHasAquaAlertBit = unchecked((uint)2);
+    public const uint gestaltDialogMgrPresentMask = unchecked((uint)1);
+    public const uint gestaltDialogMgrHasAquaAlertMask = unchecked((uint)4);
+    public const uint gestaltDialogMsgPresentMask = unchecked((uint)1);
+    public const uint gestaltDesktopPicturesAttr = unchecked((uint)1684762744);
+    public const uint gestaltDesktopPicturesInstalled = unchecked((uint)0);
+    public const uint gestaltDesktopPicturesDisplayed = unchecked((uint)1);
+    public const uint gestaltDisplayMgrVers = unchecked((uint)1685089398);
+    public const uint gestaltDisplayMgrAttr = unchecked((uint)1685089401);
+    public const uint gestaltDisplayMgrPresent = unchecked((uint)0);
+    public const uint gestaltDisplayMgrCanSwitchMirrored = unchecked((uint)2);
+    public const uint gestaltDisplayMgrSetDepthNotifies = unchecked((uint)3);
+    public const uint gestaltDisplayMgrCanConfirm = unchecked((uint)4);
+    public const uint gestaltDisplayMgrColorSyncAware = unchecked((uint)5);
+    public const uint gestaltDisplayMgrGeneratesProfiles = unchecked((uint)6);
+    public const uint gestaltDisplayMgrSleepNotifies = unchecked((uint)7);
+    public const uint gestaltDragMgrAttr = unchecked((uint)1685217639);
+    public const uint gestaltDragMgrPresent = unchecked((uint)0);
+    public const uint gestaltDragMgrFloatingWind = unchecked((uint)1);
+    public const uint gestaltPPCDragLibPresent = unchecked((uint)2);
+    public const uint gestaltDragMgrHasImageSupport = unchecked((uint)3);
+    public const uint gestaltCanStartDragInFloatWindow = unchecked((uint)4);
+    public const uint gestaltSetDragImageUpdates = unchecked((uint)5);
+    public const uint gestaltDrawSprocketVersion = unchecked((uint)1685287030);
+    public const uint gestaltDigitalSignatureVersion = unchecked((uint)1685285223);
+    public const uint gestaltDTPFeatures = unchecked((uint)1685352550);
+    public const uint kDTPThirdPartySupported = unchecked((uint)4);
+    public const uint gestaltDTPInfo = unchecked((uint)1685352568);
+    public const uint gestaltEasyAccessAttr = unchecked((uint)1700885369);
+    public const uint gestaltEasyAccessOff = unchecked((uint)0);
+    public const uint gestaltEasyAccessOn = unchecked((uint)1);
+    public const uint gestaltEasyAccessSticky = unchecked((uint)2);
+    public const uint gestaltEasyAccessLocked = unchecked((uint)3);
+    public const uint gestaltEditionMgrAttr = unchecked((uint)1701082222);
+    public const uint gestaltEditionMgrPresent = unchecked((uint)0);
+    public const uint gestaltEditionMgrTranslationAware = unchecked((uint)1);
+    public const uint gestaltAppleEventsAttr = unchecked((uint)1702260340);
+    public const uint gestaltAppleEventsPresent = unchecked((uint)0);
+    public const uint gestaltScriptingSupport = unchecked((uint)1);
+    public const uint gestaltOSLInSystem = unchecked((uint)2);
+    public const uint gestaltSupportsApplicationURL = unchecked((uint)4);
+    public const uint gestaltExtensionTableVersion = unchecked((uint)1702126188);
+    public const uint gestaltFBCIndexingState = unchecked((uint)1717724009);
+    public const uint gestaltFBCindexingSafe = unchecked((uint)0);
+    public const uint gestaltFBCindexingCritical = unchecked((uint)1);
+    public const uint gestaltFBCVersion = unchecked((uint)1717724022);
+    public const uint gestaltFBCCurrentVersion = unchecked((uint)17);
+    public const uint gestaltOSXFBCCurrentVersion = unchecked((uint)256);
+    public const uint gestaltFileMappingAttr = unchecked((uint)1718381936);
+    public const uint gestaltFileMappingPresent = unchecked((uint)0);
+    public const uint gestaltFileMappingMultipleFilesFix = unchecked((uint)1);
+    public const uint gestaltFloppyAttr = unchecked((uint)1718382713);
+    public const uint gestaltFloppyIsMFMOnly = unchecked((uint)0);
+    public const uint gestaltFloppyIsManualEject = unchecked((uint)1);
+    public const uint gestaltFloppyUsesDiskInPlace = unchecked((uint)2);
+    public const uint gestaltFinderAttr = unchecked((uint)1718510706);
+    public const uint gestaltFinderDropEvent = unchecked((uint)0);
+    public const uint gestaltFinderMagicPlacement = unchecked((uint)1);
+    public const uint gestaltFinderCallsAEProcess = unchecked((uint)2);
+    public const uint gestaltOSLCompliantFinder = unchecked((uint)3);
+    public const uint gestaltFinderSupports4GBVolumes = unchecked((uint)4);
+    public const uint gestaltFinderHasClippings = unchecked((uint)6);
+    public const uint gestaltFinderFullDragManagerSupport = unchecked((uint)7);
+    public const uint gestaltFinderFloppyRootComments = unchecked((uint)8);
+    public const uint gestaltFinderLargeAndNotSavedFlavorsOK = unchecked((uint)9);
+    public const uint gestaltFinderUsesExtensibleFolderManager = unchecked((uint)10);
+    public const uint gestaltFinderUnderstandsRedirectedDesktopFolder = unchecked((uint)11);
+    public const uint gestaltFindFolderAttr = unchecked((uint)1718578276);
+    public const uint gestaltFindFolderPresent = unchecked((uint)0);
+    public const uint gestaltFolderDescSupport = unchecked((uint)1);
+    public const uint gestaltFolderMgrFollowsAliasesWhenResolving = unchecked((uint)2);
+    public const uint gestaltFolderMgrSupportsExtendedCalls = unchecked((uint)3);
+    public const uint gestaltFolderMgrSupportsDomains = unchecked((uint)4);
+    public const uint gestaltFolderMgrSupportsFSCalls = unchecked((uint)5);
+    public const uint gestaltFindFolderRedirectionAttr = unchecked((uint)1718578277);
+    public const uint gestaltFontMgrAttr = unchecked((uint)1718578804);
+    public const uint gestaltOutlineFonts = unchecked((uint)0);
+    public const uint gestaltFPUType = unchecked((uint)1718646048);
+    public const uint gestaltNoFPU = unchecked((uint)0);
+    public const uint gestalt68881 = unchecked((uint)1);
+    public const uint gestalt68882 = unchecked((uint)2);
+    public const uint gestalt68040FPU = unchecked((uint)3);
+    public const uint gestaltFSAttr = unchecked((uint)1718820896);
+    public const uint gestaltFullExtFSDispatching = unchecked((uint)0);
+    public const uint gestaltHasFSSpecCalls = unchecked((uint)1);
+    public const uint gestaltHasFileSystemManager = unchecked((uint)2);
+    public const uint gestaltFSMDoesDynamicLoad = unchecked((uint)3);
+    public const uint gestaltFSSupports4GBVols = unchecked((uint)4);
+    public const uint gestaltFSSupports2TBVols = unchecked((uint)5);
+    public const uint gestaltHasExtendedDiskInit = unchecked((uint)6);
+    public const uint gestaltDTMgrSupportsFSM = unchecked((uint)7);
+    public const uint gestaltFSNoMFSVols = unchecked((uint)8);
+    public const uint gestaltFSSupportsHFSPlusVols = unchecked((uint)9);
+    public const uint gestaltFSIncompatibleDFA82 = unchecked((uint)10);
+    public const uint gestaltFSSupportsDirectIO = unchecked((uint)11);
+    public const uint gestaltHasHFSPlusAPIs = unchecked((uint)12);
+    public const uint gestaltMustUseFCBAccessors = unchecked((uint)13);
+    public const uint gestaltFSUsesPOSIXPathsForConversion = unchecked((uint)14);
+    public const uint gestaltFSSupportsExclusiveLocks = unchecked((uint)15);
+    public const uint gestaltFSSupportsHardLinkDetection = unchecked((uint)16);
+    public const uint gestaltFSAllowsConcurrentAsyncIO = unchecked((uint)17);
+    public const uint gestaltAdminFeaturesFlagsAttr = unchecked((uint)1718773092);
+    public const uint gestaltFinderUsesSpecialOpenFoldersFile = unchecked((uint)0);
+    public const uint gestaltFSMVersion = unchecked((uint)1718840608);
+    public const uint gestaltFXfrMgrAttr = unchecked((uint)1719166578);
+    public const uint gestaltFXfrMgrPresent = unchecked((uint)0);
+    public const uint gestaltFXfrMgrMultiFile = unchecked((uint)1);
+    public const uint gestaltFXfrMgrErrorString = unchecked((uint)2);
+    public const uint gestaltFXfrMgrAsync = unchecked((uint)3);
+    public const uint gestaltGraphicsAttr = unchecked((uint)1734768737);
+    public const uint gestaltGraphicsIsDebugging = unchecked((uint)1);
+    public const uint gestaltGraphicsIsLoaded = unchecked((uint)2);
+    public const uint gestaltGraphicsIsPowerPC = unchecked((uint)4);
+    public const uint gestaltGraphicsVersion = unchecked((uint)1735550584);
+    public const uint gestaltCurrentGraphicsVersion = unchecked((uint)66048);
+    public const uint gestaltHardwareAttr = unchecked((uint)1751414642);
+    public const uint gestaltHasVIA1 = unchecked((uint)0);
+    public const uint gestaltHasVIA2 = unchecked((uint)1);
+    public const uint gestaltHasASC = unchecked((uint)3);
+    public const uint gestaltHasSCC = unchecked((uint)4);
+    public const uint gestaltHasSCSI = unchecked((uint)7);
+    public const uint gestaltHasSoftPowerOff = unchecked((uint)19);
+    public const uint gestaltHasSCSI961 = unchecked((uint)21);
+    public const uint gestaltHasSCSI962 = unchecked((uint)22);
+    public const uint gestaltHasUniversalROM = unchecked((uint)24);
+    public const uint gestaltHasEnhancedLtalk = unchecked((uint)30);
+    public const uint gestaltHelpMgrAttr = unchecked((uint)1751477360);
+    public const uint gestaltHelpMgrPresent = unchecked((uint)0);
+    public const uint gestaltHelpMgrExtensions = unchecked((uint)1);
+    public const uint gestaltAppleGuideIsDebug = unchecked((uint)30);
+    public const uint gestaltAppleGuidePresent = unchecked((uint)31);
+    public const uint gestaltHardwareVendorCode = unchecked((uint)1752326500);
+    public const uint gestaltHardwareVendorApple = unchecked((uint)1097887852);
+    public const uint gestaltCompressionMgr = unchecked((uint)1768123760);
+    public const uint gestaltIconUtilitiesAttr = unchecked((uint)1768124270);
+    public const uint gestaltIconUtilitiesPresent = unchecked((uint)0);
+    public const uint gestaltIconUtilitiesHas48PixelIcons = unchecked((uint)1);
+    public const uint gestaltIconUtilitiesHas32BitIcons = unchecked((uint)2);
+    public const uint gestaltIconUtilitiesHas8BitDeepMasks = unchecked((uint)3);
+    public const uint gestaltIconUtilitiesHasIconServices = unchecked((uint)4);
+    public const uint gestaltInternalDisplay = unchecked((uint)1768190832);
+    public const uint gestaltKeyboardType = unchecked((uint)1801610272);
+    public const uint gestaltMacKbd = unchecked((uint)1);
+    public const uint gestaltMacAndPad = unchecked((uint)2);
+    public const uint gestaltMacPlusKbd = unchecked((uint)3);
+    public const uint gestaltUnknownThirdPartyKbd = unchecked((uint)3);
+    public const uint gestaltExtADBKbd = unchecked((uint)4);
+    public const uint gestaltStdADBKbd = unchecked((uint)5);
+    public const uint gestaltPrtblADBKbd = unchecked((uint)6);
+    public const uint gestaltPrtblISOKbd = unchecked((uint)7);
+    public const uint gestaltStdISOADBKbd = unchecked((uint)8);
+    public const uint gestaltExtISOADBKbd = unchecked((uint)9);
+    public const uint gestaltADBKbdII = unchecked((uint)10);
+    public const uint gestaltADBISOKbdII = unchecked((uint)11);
+    public const uint gestaltPwrBookADBKbd = unchecked((uint)12);
+    public const uint gestaltPwrBookISOADBKbd = unchecked((uint)13);
+    public const uint gestaltAppleAdjustKeypad = unchecked((uint)14);
+    public const uint gestaltAppleAdjustADBKbd = unchecked((uint)15);
+    public const uint gestaltAppleAdjustISOKbd = unchecked((uint)16);
+    public const uint gestaltJapanAdjustADBKbd = unchecked((uint)17);
+    public const uint gestaltPwrBkExtISOKbd = unchecked((uint)20);
+    public const uint gestaltPwrBkExtJISKbd = unchecked((uint)21);
+    public const uint gestaltPwrBkExtADBKbd = unchecked((uint)24);
+    public const uint gestaltPS2Keyboard = unchecked((uint)27);
+    public const uint gestaltPwrBkSubDomKbd = unchecked((uint)28);
+    public const uint gestaltPwrBkSubISOKbd = unchecked((uint)29);
+    public const uint gestaltPwrBkSubJISKbd = unchecked((uint)30);
+    public const uint gestaltPortableUSBANSIKbd = unchecked((uint)37);
+    public const uint gestaltPortableUSBISOKbd = unchecked((uint)38);
+    public const uint gestaltPortableUSBJISKbd = unchecked((uint)39);
+    public const uint gestaltThirdPartyANSIKbd = unchecked((uint)40);
+    public const uint gestaltThirdPartyISOKbd = unchecked((uint)41);
+    public const uint gestaltThirdPartyJISKbd = unchecked((uint)42);
+    public const uint gestaltPwrBkEKDomKbd = unchecked((uint)195);
+    public const uint gestaltPwrBkEKISOKbd = unchecked((uint)196);
+    public const uint gestaltPwrBkEKJISKbd = unchecked((uint)197);
+    public const uint gestaltUSBCosmoANSIKbd = unchecked((uint)198);
+    public const uint gestaltUSBCosmoISOKbd = unchecked((uint)199);
+    public const uint gestaltUSBCosmoJISKbd = unchecked((uint)200);
+    public const uint gestaltPwrBk99JISKbd = unchecked((uint)201);
+    public const uint gestaltUSBAndyANSIKbd = unchecked((uint)204);
+    public const uint gestaltUSBAndyISOKbd = unchecked((uint)205);
+    public const uint gestaltUSBAndyJISKbd = unchecked((uint)206);
+    public const uint gestaltPortable2001ANSIKbd = unchecked((uint)202);
+    public const uint gestaltPortable2001ISOKbd = unchecked((uint)203);
+    public const uint gestaltPortable2001JISKbd = unchecked((uint)207);
+    public const uint gestaltUSBProF16ANSIKbd = unchecked((uint)34);
+    public const uint gestaltUSBProF16ISOKbd = unchecked((uint)35);
+    public const uint gestaltUSBProF16JISKbd = unchecked((uint)36);
+    public const uint gestaltProF16ANSIKbd = unchecked((uint)31);
+    public const uint gestaltProF16ISOKbd = unchecked((uint)32);
+    public const uint gestaltProF16JISKbd = unchecked((uint)33);
+    public const uint gestaltUDFSupport = unchecked((uint)1802855526);
+    public const uint gestaltLowMemorySize = unchecked((uint)1819108717);
+    public const uint gestaltLogicalRAMSize = unchecked((uint)1819435373);
+    public const uint gestaltMachineType = unchecked((uint)1835098984);
+    public const uint gestaltClassic = unchecked((uint)1);
+    public const uint gestaltMacXL = unchecked((uint)2);
+    public const uint gestaltMac512KE = unchecked((uint)3);
+    public const uint gestaltMacPlus = unchecked((uint)4);
+    public const uint gestaltMacSE = unchecked((uint)5);
+    public const uint gestaltMacII = unchecked((uint)6);
+    public const uint gestaltMacIIx = unchecked((uint)7);
+    public const uint gestaltMacIIcx = unchecked((uint)8);
+    public const uint gestaltMacSE030 = unchecked((uint)9);
+    public const uint gestaltPortable = unchecked((uint)10);
+    public const uint gestaltMacIIci = unchecked((uint)11);
+    public const uint gestaltPowerMac8100_120 = unchecked((uint)12);
+    public const uint gestaltMacIIfx = unchecked((uint)13);
+    public const uint gestaltMacClassic = unchecked((uint)17);
+    public const uint gestaltMacIIsi = unchecked((uint)18);
+    public const uint gestaltMacLC = unchecked((uint)19);
+    public const uint gestaltMacQuadra900 = unchecked((uint)20);
+    public const uint gestaltPowerBook170 = unchecked((uint)21);
+    public const uint gestaltMacQuadra700 = unchecked((uint)22);
+    public const uint gestaltClassicII = unchecked((uint)23);
+    public const uint gestaltPowerBook100 = unchecked((uint)24);
+    public const uint gestaltPowerBook140 = unchecked((uint)25);
+    public const uint gestaltMacQuadra950 = unchecked((uint)26);
+    public const uint gestaltMacLCIII = unchecked((uint)27);
+    public const uint gestaltPerforma450 = unchecked((uint)27);
+    public const uint gestaltPowerBookDuo210 = unchecked((uint)29);
+    public const uint gestaltMacCentris650 = unchecked((uint)30);
+    public const uint gestaltPowerBookDuo230 = unchecked((uint)32);
+    public const uint gestaltPowerBook180 = unchecked((uint)33);
+    public const uint gestaltPowerBook160 = unchecked((uint)34);
+    public const uint gestaltMacQuadra800 = unchecked((uint)35);
+    public const uint gestaltMacQuadra650 = unchecked((uint)36);
+    public const uint gestaltMacLCII = unchecked((uint)37);
+    public const uint gestaltPowerBookDuo250 = unchecked((uint)38);
+    public const uint gestaltAWS9150_80 = unchecked((uint)39);
+    public const uint gestaltPowerMac8100_110 = unchecked((uint)40);
+    public const uint gestaltAWS8150_110 = unchecked((uint)40);
+    public const uint gestaltPowerMac5200 = unchecked((uint)41);
+    public const uint gestaltPowerMac5260 = unchecked((uint)41);
+    public const uint gestaltPerforma5300 = unchecked((uint)41);
+    public const uint gestaltPowerMac6200 = unchecked((uint)42);
+    public const uint gestaltPerforma6300 = unchecked((uint)42);
+    public const uint gestaltMacIIvi = unchecked((uint)44);
+    public const uint gestaltMacIIvm = unchecked((uint)45);
+    public const uint gestaltPerforma600 = unchecked((uint)45);
+    public const uint gestaltPowerMac7100_80 = unchecked((uint)47);
+    public const uint gestaltMacIIvx = unchecked((uint)48);
+    public const uint gestaltMacColorClassic = unchecked((uint)49);
+    public const uint gestaltPerforma250 = unchecked((uint)49);
+    public const uint gestaltPowerBook165c = unchecked((uint)50);
+    public const uint gestaltMacCentris610 = unchecked((uint)52);
+    public const uint gestaltMacQuadra610 = unchecked((uint)53);
+    public const uint gestaltPowerBook145 = unchecked((uint)54);
+    public const uint gestaltPowerMac8100_100 = unchecked((uint)55);
+    public const uint gestaltMacLC520 = unchecked((uint)56);
+    public const uint gestaltAWS9150_120 = unchecked((uint)57);
+    public const uint gestaltPowerMac6400 = unchecked((uint)58);
+    public const uint gestaltPerforma6400 = unchecked((uint)58);
+    public const uint gestaltPerforma6360 = unchecked((uint)58);
+    public const uint gestaltMacCentris660AV = unchecked((uint)60);
+    public const uint gestaltMacQuadra660AV = unchecked((uint)60);
+    public const uint gestaltPerforma46x = unchecked((uint)62);
+    public const uint gestaltPowerMac8100_80 = unchecked((uint)65);
+    public const uint gestaltAWS8150_80 = unchecked((uint)65);
+    public const uint gestaltPowerMac9500 = unchecked((uint)67);
+    public const uint gestaltPowerMac9600 = unchecked((uint)67);
+    public const uint gestaltPowerMac7500 = unchecked((uint)68);
+    public const uint gestaltPowerMac7600 = unchecked((uint)68);
+    public const uint gestaltPowerMac8500 = unchecked((uint)69);
+    public const uint gestaltPowerMac8600 = unchecked((uint)69);
+    public const uint gestaltAWS8550 = unchecked((uint)68);
+    public const uint gestaltPowerBook180c = unchecked((uint)71);
+    public const uint gestaltPowerBook520 = unchecked((uint)72);
+    public const uint gestaltPowerBook520c = unchecked((uint)72);
+    public const uint gestaltPowerBook540 = unchecked((uint)72);
+    public const uint gestaltPowerBook540c = unchecked((uint)72);
+    public const uint gestaltPowerMac5400 = unchecked((uint)74);
+    public const uint gestaltPowerMac6100_60 = unchecked((uint)75);
+    public const uint gestaltAWS6150_60 = unchecked((uint)75);
+    public const uint gestaltPowerBookDuo270c = unchecked((uint)77);
+    public const uint gestaltMacQuadra840AV = unchecked((uint)78);
+    public const uint gestaltPerforma550 = unchecked((uint)80);
+    public const uint gestaltPowerBook165 = unchecked((uint)84);
+    public const uint gestaltPowerBook190 = unchecked((uint)85);
+    public const uint gestaltMacTV = unchecked((uint)88);
+    public const uint gestaltMacLC475 = unchecked((uint)89);
+    public const uint gestaltPerforma47x = unchecked((uint)89);
+    public const uint gestaltMacLC575 = unchecked((uint)92);
+    public const uint gestaltMacQuadra605 = unchecked((uint)94);
+    public const uint gestaltMacQuadra630 = unchecked((uint)98);
+    public const uint gestaltMacLC580 = unchecked((uint)99);
+    public const uint gestaltPerforma580 = unchecked((uint)99);
+    public const uint gestaltPowerMac6100_66 = unchecked((uint)100);
+    public const uint gestaltAWS6150_66 = unchecked((uint)100);
+    public const uint gestaltPowerBookDuo280 = unchecked((uint)102);
+    public const uint gestaltPowerBookDuo280c = unchecked((uint)103);
+    public const uint gestaltPowerMacLC475 = unchecked((uint)104);
+    public const uint gestaltPowerMacPerforma47x = unchecked((uint)104);
+    public const uint gestaltPowerMacLC575 = unchecked((uint)105);
+    public const uint gestaltPowerMacPerforma57x = unchecked((uint)105);
+    public const uint gestaltPowerMacQuadra630 = unchecked((uint)106);
+    public const uint gestaltPowerMacLC630 = unchecked((uint)106);
+    public const uint gestaltPowerMacPerforma63x = unchecked((uint)106);
+    public const uint gestaltPowerMac7200 = unchecked((uint)108);
+    public const uint gestaltPowerMac7300 = unchecked((uint)109);
+    public const uint gestaltPowerMac7100_66 = unchecked((uint)112);
+    public const uint gestaltPowerBook150 = unchecked((uint)115);
+    public const uint gestaltPowerMacQuadra700 = unchecked((uint)116);
+    public const uint gestaltPowerMacQuadra900 = unchecked((uint)117);
+    public const uint gestaltPowerMacQuadra950 = unchecked((uint)118);
+    public const uint gestaltPowerMacCentris610 = unchecked((uint)119);
+    public const uint gestaltPowerMacCentris650 = unchecked((uint)120);
+    public const uint gestaltPowerMacQuadra610 = unchecked((uint)121);
+    public const uint gestaltPowerMacQuadra650 = unchecked((uint)122);
+    public const uint gestaltPowerMacQuadra800 = unchecked((uint)123);
+    public const uint gestaltPowerBookDuo2300 = unchecked((uint)124);
+    public const uint gestaltPowerBook500PPCUpgrade = unchecked((uint)126);
+    public const uint gestaltPowerBook5300 = unchecked((uint)128);
+    public const uint gestaltPowerBook1400 = unchecked((uint)310);
+    public const uint gestaltPowerBook3400 = unchecked((uint)306);
+    public const uint gestaltPowerBook2400 = unchecked((uint)307);
+    public const uint gestaltPowerBookG3Series = unchecked((uint)312);
+    public const uint gestaltPowerBookG3 = unchecked((uint)313);
+    public const uint gestaltPowerBookG3Series2 = unchecked((uint)314);
+    public const uint gestaltPowerMacNewWorld = unchecked((uint)406);
+    public const uint gestaltPowerMacG3 = unchecked((uint)510);
+    public const uint gestaltPowerMac5500 = unchecked((uint)512);
+    public const uint gestalt20thAnniversary = unchecked((uint)512);
+    public const uint gestaltPowerMac6500 = unchecked((uint)513);
+    public const uint gestaltPowerMac4400_160 = unchecked((uint)514);
+    public const uint gestaltPowerMac4400 = unchecked((uint)515);
+    public const uint gestaltMacOSCompatibility = unchecked((uint)1206);
+    public const uint gestaltQuadra605 = unchecked((uint)94);
+    public const uint gestaltQuadra610 = unchecked((uint)53);
+    public const uint gestaltQuadra630 = unchecked((uint)98);
+    public const uint gestaltQuadra650 = unchecked((uint)36);
+    public const uint gestaltQuadra660AV = unchecked((uint)60);
+    public const uint gestaltQuadra700 = unchecked((uint)22);
+    public const uint gestaltQuadra800 = unchecked((uint)35);
+    public const uint gestaltQuadra840AV = unchecked((uint)78);
+    public const uint gestaltQuadra900 = unchecked((uint)20);
+    public const uint gestaltQuadra950 = unchecked((uint)26);
+    public const int kMachineNameStrID = unchecked((int)-16395);
+    public const uint gestaltSMPMailerVersion = unchecked((uint)1835101298);
+    public const uint gestaltMediaBay = unchecked((uint)1835165032);
+    public const uint gestaltMBLegacy = unchecked((uint)0);
+    public const uint gestaltMBSingleBay = unchecked((uint)1);
+    public const uint gestaltMBMultipleBays = unchecked((uint)2);
+    public const uint gestaltMessageMgrVersion = unchecked((uint)1835365235);
+    public const uint gestaltMenuMgrAttr = unchecked((uint)1835363957);
+    public const uint gestaltMenuMgrPresent = unchecked((uint)1);
+    public const uint gestaltMenuMgrPresentBit = unchecked((uint)0);
+    public const uint gestaltMenuMgrAquaLayoutBit = unchecked((uint)1);
+    public const uint gestaltMenuMgrMultipleItemsWithCommandIDBit = unchecked((uint)2);
+    public const uint gestaltMenuMgrRetainsIconRefBit = unchecked((uint)3);
+    public const uint gestaltMenuMgrSendsMenuBoundsToDefProcBit = unchecked((uint)4);
+    public const uint gestaltMenuMgrMoreThanFiveMenusDeepBit = unchecked((uint)5);
+    public const uint gestaltMenuMgrCGImageMenuTitleBit = unchecked((uint)6);
+    public const uint gestaltMenuMgrPresentMask = unchecked((uint)1);
+    public const uint gestaltMenuMgrAquaLayoutMask = unchecked((uint)2);
+    public const uint gestaltMenuMgrMultipleItemsWithCommandIDMask = unchecked((uint)4);
+    public const uint gestaltMenuMgrRetainsIconRefMask = unchecked((uint)8);
+    public const uint gestaltMenuMgrSendsMenuBoundsToDefProcMask = unchecked((uint)16);
+    public const uint gestaltMenuMgrMoreThanFiveMenusDeepMask = unchecked((uint)32);
+    public const uint gestaltMenuMgrCGImageMenuTitleMask = unchecked((uint)64);
+    public const uint gestaltMultipleUsersState = unchecked((uint)1835426930);
+    public const uint gestaltMachineIcon = unchecked((uint)1835623278);
+    public const uint gestaltMiscAttr = unchecked((uint)1835627363);
+    public const uint gestaltScrollingThrottle = unchecked((uint)0);
+    public const uint gestaltSquareMenuBar = unchecked((uint)2);
+    public const uint gestaltMixedModeVersion = unchecked((uint)1835628644);
+    public const uint gestaltMixedModeAttr = unchecked((uint)1835628644);
+    public const uint gestaltMixedModePowerPC = unchecked((uint)0);
+    public const uint gestaltPowerPCAware = unchecked((uint)0);
+    public const uint gestaltMixedModeCFM68K = unchecked((uint)1);
+    public const uint gestaltMixedModeCFM68KHasTrap = unchecked((uint)2);
+    public const uint gestaltMixedModeCFM68KHasState = unchecked((uint)3);
+    public const uint gestaltQuickTimeConferencing = unchecked((uint)1836346475);
+    public const uint gestaltMemoryMapAttr = unchecked((uint)1835884912);
+    public const uint gestaltMemoryMapSparse = unchecked((uint)0);
+    public const uint gestaltMMUType = unchecked((uint)1835889952);
+    public const uint gestaltNoMMU = unchecked((uint)0);
+    public const uint gestaltAMU = unchecked((uint)1);
+    public const uint gestalt68851 = unchecked((uint)2);
+    public const uint gestalt68030MMU = unchecked((uint)3);
+    public const uint gestalt68040MMU = unchecked((uint)4);
+    public const uint gestaltEMMU1 = unchecked((uint)5);
+    public const uint gestaltUserVisibleMachineName = unchecked((uint)1835950445);
+    public const uint gestaltMPCallableAPIsAttr = unchecked((uint)1836086115);
+    public const uint gestaltMPFileManager = unchecked((uint)0);
+    public const uint gestaltMPDeviceManager = unchecked((uint)1);
+    public const uint gestaltMPTrapCalls = unchecked((uint)2);
+    public const uint gestaltStdNBPAttr = unchecked((uint)1852601712);
+    public const uint gestaltStdNBPPresent = unchecked((uint)0);
+    public const uint gestaltStdNBPSupportsAutoPosition = unchecked((uint)1);
+    public const uint gestaltNotificationMgrAttr = unchecked((uint)1852663666);
+    public const uint gestaltNotificationPresent = unchecked((uint)0);
+    public const uint gestaltNameRegistryVersion = unchecked((uint)1852990823);
+    public const uint gestaltNuBusSlotCount = unchecked((uint)1853186675);
+    public const uint gestaltOCEToolboxVersion = unchecked((uint)1868785012);
+    public const uint gestaltOCETB = unchecked((uint)258);
+    public const uint gestaltSFServer = unchecked((uint)256);
+    public const uint gestaltOCEToolboxAttr = unchecked((uint)1868785013);
+    public const uint gestaltOCETBPresent = unchecked((uint)1);
+    public const uint gestaltOCETBAvailable = unchecked((uint)2);
+    public const uint gestaltOCESFServerAvailable = unchecked((uint)4);
+    public const uint gestaltOCETBNativeGlueAvailable = unchecked((uint)16);
+    public const uint gestaltOpenFirmwareInfo = unchecked((uint)1869637239);
+    public const uint gestaltOSAttr = unchecked((uint)1869815840);
+    public const uint gestaltSysZoneGrowable = unchecked((uint)0);
+    public const uint gestaltLaunchCanReturn = unchecked((uint)1);
+    public const uint gestaltLaunchFullFileSpec = unchecked((uint)2);
+    public const uint gestaltLaunchControl = unchecked((uint)3);
+    public const uint gestaltTempMemSupport = unchecked((uint)4);
+    public const uint gestaltRealTempMemory = unchecked((uint)5);
+    public const uint gestaltTempMemTracked = unchecked((uint)6);
+    public const uint gestaltIPCSupport = unchecked((uint)7);
+    public const uint gestaltSysDebuggerSupport = unchecked((uint)8);
+    public const uint gestaltNativeProcessMgrBit = unchecked((uint)19);
+    public const uint gestaltAltivecRegistersSwappedCorrectlyBit = unchecked((uint)20);
+    public const uint gestaltOSTable = unchecked((uint)1869837428);
+    public const uint gestaltOpenTptNetworkSetup = unchecked((uint)1869898598);
+    public const uint gestaltOpenTptNetworkSetupLegacyImport = unchecked((uint)0);
+    public const uint gestaltOpenTptNetworkSetupLegacyExport = unchecked((uint)1);
+    public const uint gestaltOpenTptNetworkSetupSupportsMultihoming = unchecked((uint)2);
+    public const uint gestaltOpenTptNetworkSetupVersion = unchecked((uint)1869898614);
+    public const uint gestaltOpenTptRemoteAccess = unchecked((uint)1869902433);
+    public const uint gestaltOpenTptRemoteAccessPresent = unchecked((uint)0);
+    public const uint gestaltOpenTptRemoteAccessLoaded = unchecked((uint)1);
+    public const uint gestaltOpenTptRemoteAccessClientOnly = unchecked((uint)2);
+    public const uint gestaltOpenTptRemoteAccessPServer = unchecked((uint)3);
+    public const uint gestaltOpenTptRemoteAccessMPServer = unchecked((uint)4);
+    public const uint gestaltOpenTptPPPPresent = unchecked((uint)5);
+    public const uint gestaltOpenTptARAPPresent = unchecked((uint)6);
+    public const uint gestaltOpenTptRemoteAccessVersion = unchecked((uint)1869902454);
+    public const uint gestaltOpenTptVersions = unchecked((uint)1869903474);
+    public const uint gestaltOpenTpt = unchecked((uint)1869898094);
+    public const uint gestaltOpenTptPresentMask = unchecked((uint)1);
+    public const uint gestaltOpenTptLoadedMask = unchecked((uint)2);
+    public const uint gestaltOpenTptAppleTalkPresentMask = unchecked((uint)4);
+    public const uint gestaltOpenTptAppleTalkLoadedMask = unchecked((uint)8);
+    public const uint gestaltOpenTptTCPPresentMask = unchecked((uint)16);
+    public const uint gestaltOpenTptTCPLoadedMask = unchecked((uint)32);
+    public const uint gestaltOpenTptIPXSPXPresentMask = unchecked((uint)64);
+    public const uint gestaltOpenTptIPXSPXLoadedMask = unchecked((uint)128);
+    public const uint gestaltOpenTptPresentBit = unchecked((uint)0);
+    public const uint gestaltOpenTptLoadedBit = unchecked((uint)1);
+    public const uint gestaltOpenTptAppleTalkPresentBit = unchecked((uint)2);
+    public const uint gestaltOpenTptAppleTalkLoadedBit = unchecked((uint)3);
+    public const uint gestaltOpenTptTCPPresentBit = unchecked((uint)4);
+    public const uint gestaltOpenTptTCPLoadedBit = unchecked((uint)5);
+    public const uint gestaltOpenTptIPXSPXPresentBit = unchecked((uint)6);
+    public const uint gestaltOpenTptIPXSPXLoadedBit = unchecked((uint)7);
+    public const uint gestaltPCCard = unchecked((uint)1885561700);
+    public const uint gestaltCardServicesPresent = unchecked((uint)0);
+    public const uint gestaltPCCardFamilyPresent = unchecked((uint)1);
+    public const uint gestaltPCCardHasPowerControl = unchecked((uint)2);
+    public const uint gestaltPCCardSupportsCardBus = unchecked((uint)3);
+    public const uint gestaltProcClkSpeed = unchecked((uint)1885564011);
+    public const uint gestaltProcClkSpeedMHz = unchecked((uint)1835232363);
+    public const uint gestaltPCXAttr = unchecked((uint)1885567079);
+    public const uint gestaltPCXHas8and16BitFAT = unchecked((uint)0);
+    public const uint gestaltPCXHasProDOS = unchecked((uint)1);
+    public const uint gestaltPCXNewUI = unchecked((uint)2);
+    public const uint gestaltPCXUseICMapping = unchecked((uint)3);
+    public const uint gestaltLogicalPageSize = unchecked((uint)1885827962);
+    public const uint gestaltScreenCaptureMain = unchecked((uint)1885954865);
+    public const uint gestaltScreenCaptureDir = unchecked((uint)1885954866);
+    public const uint gestaltGXPrintingMgrVersion = unchecked((uint)1886218098);
+    public const uint gestaltPopupAttr = unchecked((uint)1886351393);
+    public const uint gestaltPopupPresent = unchecked((uint)0);
+    public const uint gestaltPowerMgrAttr = unchecked((uint)1886353266);
+    public const uint gestaltPMgrExists = unchecked((uint)0);
+    public const uint gestaltPMgrCPUIdle = unchecked((uint)1);
+    public const uint gestaltPMgrSCC = unchecked((uint)2);
+    public const uint gestaltPMgrSound = unchecked((uint)3);
+    public const uint gestaltPMgrDispatchExists = unchecked((uint)4);
+    public const uint gestaltPMgrSupportsAVPowerStateAtSleepWake = unchecked((uint)5);
+    public const uint gestaltPowerMgrVers = unchecked((uint)1886876278);
+    public const uint gestaltPPCToolboxAttr = unchecked((uint)1886413600);
+    public const uint gestaltPPCToolboxPresent = unchecked((uint)0);
+    public const uint gestaltPPCSupportsRealTime = unchecked((uint)4096);
+    public const uint gestaltPPCSupportsIncoming = unchecked((uint)1);
+    public const uint gestaltPPCSupportsOutGoing = unchecked((uint)2);
+    public const uint gestaltPPCSupportsTCP_IP = unchecked((uint)4);
+    public const uint gestaltPPCSupportsIncomingAppleTalk = unchecked((uint)16);
+    public const uint gestaltPPCSupportsIncomingTCP_IP = unchecked((uint)32);
+    public const uint gestaltPPCSupportsOutgoingAppleTalk = unchecked((uint)256);
+    public const uint gestaltPPCSupportsOutgoingTCP_IP = unchecked((uint)512);
+    public const uint gestaltPowerPCProcessorFeatures = unchecked((uint)1886413670);
+    public const uint gestaltPowerPCHasGraphicsInstructions = unchecked((uint)0);
+    public const uint gestaltPowerPCHasSTFIWXInstruction = unchecked((uint)1);
+    public const uint gestaltPowerPCHasSquareRootInstructions = unchecked((uint)2);
+    public const uint gestaltPowerPCHasDCBAInstruction = unchecked((uint)3);
+    public const uint gestaltPowerPCHasVectorInstructions = unchecked((uint)4);
+    public const uint gestaltPowerPCHasDataStreams = unchecked((uint)5);
+    public const uint gestaltPowerPCHas64BitSupport = unchecked((uint)6);
+    public const uint gestaltPowerPCHasDCBTStreams = unchecked((uint)7);
+    public const uint gestaltPowerPCASArchitecture = unchecked((uint)8);
+    public const uint gestaltPowerPCIgnoresDCBST = unchecked((uint)9);
+    public const uint gestaltProcessorType = unchecked((uint)1886547811);
+    public const uint gestalt68000 = unchecked((uint)1);
+    public const uint gestalt68010 = unchecked((uint)2);
+    public const uint gestalt68020 = unchecked((uint)3);
+    public const uint gestalt68030 = unchecked((uint)4);
+    public const uint gestalt68040 = unchecked((uint)5);
+    public const uint gestaltSDPPromptVersion = unchecked((uint)1886548086);
+    public const uint gestaltParityAttr = unchecked((uint)1886549113);
+    public const uint gestaltHasParityCapability = unchecked((uint)0);
+    public const uint gestaltParityEnabled = unchecked((uint)1);
+    public const uint gestaltQD3DVersion = unchecked((uint)1899197984);
+    public const uint gestaltQD3DViewer = unchecked((uint)1899198051);
+    public const uint gestaltQD3DViewerPresent = unchecked((uint)0);
+    public const uint gestaltQuickdrawVersion = unchecked((uint)1902387232);
+    public const uint gestaltOriginalQD = unchecked((uint)0);
+    public const uint gestalt8BitQD = unchecked((uint)256);
+    public const uint gestalt32BitQD = unchecked((uint)512);
+    public const uint gestalt32BitQD11 = unchecked((uint)513);
+    public const uint gestalt32BitQD12 = unchecked((uint)544);
+    public const uint gestalt32BitQD13 = unchecked((uint)560);
+    public const uint gestaltAllegroQD = unchecked((uint)592);
+    public const uint gestaltMacOSXQD = unchecked((uint)768);
+    public const uint gestaltQD3D = unchecked((uint)1902392164);
+    public const uint gestaltQD3DPresent = unchecked((uint)0);
+    public const uint gestaltGXVersion = unchecked((uint)1902405496);
+    public const uint gestaltQuickdrawFeatures = unchecked((uint)1902408311);
+    public const uint gestaltHasColor = unchecked((uint)0);
+    public const uint gestaltHasDeepGWorlds = unchecked((uint)1);
+    public const uint gestaltHasDirectPixMaps = unchecked((uint)2);
+    public const uint gestaltHasGrayishTextOr = unchecked((uint)3);
+    public const uint gestaltSupportsMirroring = unchecked((uint)4);
+    public const uint gestaltQDHasLongRowBytes = unchecked((uint)5);
+    public const uint gestaltQDTextVersion = unchecked((uint)1902408824);
+    public const uint gestaltOriginalQDText = unchecked((uint)0);
+    public const uint gestaltAllegroQDText = unchecked((uint)256);
+    public const uint gestaltMacOSXQDText = unchecked((uint)512);
+    public const uint gestaltQDTextFeatures = unchecked((uint)1902408806);
+    public const uint gestaltWSIISupport = unchecked((uint)0);
+    public const uint gestaltSbitFontSupport = unchecked((uint)1);
+    public const uint gestaltAntiAliasedTextAvailable = unchecked((uint)2);
+    public const uint gestaltOFA2available = unchecked((uint)3);
+    public const uint gestaltCreatesAliasFontRsrc = unchecked((uint)4);
+    public const uint gestaltNativeType1FontSupport = unchecked((uint)5);
+    public const uint gestaltCanUseCGTextRendering = unchecked((uint)6);
+    public const uint gestaltQuickTimeConferencingInfo = unchecked((uint)1903453033);
+    public const uint gestaltQuickTimeVersion = unchecked((uint)1903454573);
+    public const uint gestaltQuickTime = unchecked((uint)1903454573);
+    public const uint gestaltQuickTimeFeatures = unchecked((uint)1903456883);
+    public const uint gestaltPPCQuickTimeLibPresent = unchecked((uint)0);
+    public const uint gestaltQuickTimeStreamingFeatures = unchecked((uint)1903457126);
+    public const uint gestaltQuickTimeStreamingVersion = unchecked((uint)1903457140);
+    public const uint gestaltQuickTimeThreadSafeFeaturesAttr = unchecked((uint)1903457384);
+    public const uint gestaltQuickTimeThreadSafeICM = unchecked((uint)0);
+    public const uint gestaltQuickTimeThreadSafeMovieToolbox = unchecked((uint)1);
+    public const uint gestaltQuickTimeThreadSafeMovieImport = unchecked((uint)2);
+    public const uint gestaltQuickTimeThreadSafeMovieExport = unchecked((uint)3);
+    public const uint gestaltQuickTimeThreadSafeGraphicsImport = unchecked((uint)4);
+    public const uint gestaltQuickTimeThreadSafeGraphicsExport = unchecked((uint)5);
+    public const uint gestaltQuickTimeThreadSafeMoviePlayback = unchecked((uint)6);
+    public const uint gestaltQTVRMgrAttr = unchecked((uint)1903457906);
+    public const uint gestaltQTVRMgrPresent = unchecked((uint)0);
+    public const uint gestaltQTVRObjMoviesPresent = unchecked((uint)1);
+    public const uint gestaltQTVRCylinderPanosPresent = unchecked((uint)2);
+    public const uint gestaltQTVRCubicPanosPresent = unchecked((uint)3);
+    public const uint gestaltQTVRMgrVers = unchecked((uint)1903457910);
+    public const uint gestaltPhysicalRAMSize = unchecked((uint)1918987552);
+    public const uint gestaltPhysicalRAMSizeInMegabytes = unchecked((uint)1918987629);
+    public const uint gestaltRBVAddr = unchecked((uint)1919055392);
+    public const uint gestaltROMSize = unchecked((uint)1919905056);
+    public const uint gestaltROMVersion = unchecked((uint)1919905142);
+    public const uint gestaltResourceMgrAttr = unchecked((uint)1920168547);
+    public const uint gestaltPartialRsrcs = unchecked((uint)0);
+    public const uint gestaltHasResourceOverrides = unchecked((uint)1);
+    public const uint gestaltResourceMgrBugFixesAttrs = unchecked((uint)1919771239);
+    public const uint gestaltRMForceSysHeapRolledIn = unchecked((uint)0);
+    public const uint gestaltRMFakeAppleMenuItemsRolledIn = unchecked((uint)1);
+    public const uint gestaltSanityCheckResourceFiles = unchecked((uint)2);
+    public const uint gestaltSupportsFSpResourceFileAlreadyOpenBit = unchecked((uint)3);
+    public const uint gestaltRMSupportsFSCalls = unchecked((uint)4);
+    public const uint gestaltRMTypeIndexOrderingReverse = unchecked((uint)8);
+    public const uint gestaltRealtimeMgrAttr = unchecked((uint)1920232818);
+    public const uint gestaltRealtimeMgrPresent = unchecked((uint)0);
+    public const uint gestaltSafeOFAttr = unchecked((uint)1935763045);
+    public const uint gestaltVMZerosPagesBit = unchecked((uint)0);
+    public const uint gestaltInitHeapZerosOutHeapsBit = unchecked((uint)1);
+    public const uint gestaltNewHandleReturnsZeroedMemoryBit = unchecked((uint)2);
+    public const uint gestaltNewPtrReturnsZeroedMemoryBit = unchecked((uint)3);
+    public const uint gestaltFileAllocationZeroedBlocksBit = unchecked((uint)4);
+    public const uint gestaltSCCReadAddr = unchecked((uint)1935893362);
+    public const uint gestaltSCCWriteAddr = unchecked((uint)1935893367);
+    public const uint gestaltScrapMgrAttr = unchecked((uint)1935897185);
+    public const uint gestaltScrapMgrTranslationAware = unchecked((uint)0);
+    public const uint gestaltScriptMgrVersion = unchecked((uint)1935897193);
+    public const uint gestaltScriptCount = unchecked((uint)1935897123);
+    public const uint gestaltSCSI = unchecked((uint)1935897449);
+    public const uint gestaltAsyncSCSI = unchecked((uint)0);
+    public const uint gestaltAsyncSCSIINROM = unchecked((uint)1);
+    public const uint gestaltSCSISlotBoot = unchecked((uint)2);
+    public const uint gestaltSCSIPollSIH = unchecked((uint)3);
+    public const uint gestaltControlStripAttr = unchecked((uint)1935959414);
+    public const uint gestaltControlStripExists = unchecked((uint)0);
+    public const uint gestaltControlStripVersionFixed = unchecked((uint)1);
+    public const uint gestaltControlStripUserFont = unchecked((uint)2);
+    public const uint gestaltControlStripUserHotKey = unchecked((uint)3);
+    public const uint gestaltSDPStandardDirectoryVersion = unchecked((uint)1935963762);
+    public const uint gestaltSerialAttr = unchecked((uint)1936028192);
+    public const uint gestaltHasGPIaToDCDa = unchecked((uint)0);
+    public const uint gestaltHasGPIaToRTxCa = unchecked((uint)1);
+    public const uint gestaltHasGPIbToDCDb = unchecked((uint)2);
+    public const uint gestaltHidePortA = unchecked((uint)3);
+    public const uint gestaltHidePortB = unchecked((uint)4);
+    public const uint gestaltPortADisabled = unchecked((uint)5);
+    public const uint gestaltPortBDisabled = unchecked((uint)6);
+    public const uint gestaltShutdownAttributes = unchecked((uint)1936225652);
+    public const uint gestaltShutdownHassdOnBootVolUnmount = unchecked((uint)0);
+    public const uint gestaltNuBusConnectors = unchecked((uint)1936487523);
+    public const uint gestaltSlotAttr = unchecked((uint)1936486260);
+    public const uint gestaltSlotMgrExists = unchecked((uint)0);
+    public const uint gestaltNuBusPresent = unchecked((uint)1);
+    public const uint gestaltSESlotPresent = unchecked((uint)2);
+    public const uint gestaltSE30SlotPresent = unchecked((uint)3);
+    public const uint gestaltPortableSlotPresent = unchecked((uint)4);
+    public const uint gestaltFirstSlotNumber = unchecked((uint)1936487473);
+    public const uint gestaltSoundAttr = unchecked((uint)1936614432);
+    public const uint gestaltStereoCapability = unchecked((uint)0);
+    public const uint gestaltStereoMixing = unchecked((uint)1);
+    public const uint gestaltSoundIOMgrPresent = unchecked((uint)3);
+    public const uint gestaltBuiltInSoundInput = unchecked((uint)4);
+    public const uint gestaltHasSoundInputDevice = unchecked((uint)5);
+    public const uint gestaltPlayAndRecord = unchecked((uint)6);
+    public const uint gestalt16BitSoundIO = unchecked((uint)7);
+    public const uint gestaltStereoInput = unchecked((uint)8);
+    public const uint gestaltLineLevelInput = unchecked((uint)9);
+    public const uint gestaltSndPlayDoubleBuffer = unchecked((uint)10);
+    public const uint gestaltMultiChannels = unchecked((uint)11);
+    public const uint gestalt16BitAudioSupport = unchecked((uint)12);
+    public const uint gestaltSplitOSAttr = unchecked((uint)1936748403);
+    public const uint gestaltSplitOSBootDriveIsNetworkVolume = unchecked((uint)0);
+    public const uint gestaltSplitOSAware = unchecked((uint)1);
+    public const uint gestaltSplitOSEnablerVolumeIsDifferentFromBootVolume = unchecked((uint)2);
+    public const uint gestaltSplitOSMachineNameSetToNetworkNameTemp = unchecked((uint)3);
+    public const uint gestaltSplitOSMachineNameStartupDiskIsNonPersistent = unchecked((uint)5);
+    public const uint gestaltSMPSPSendLetterVersion = unchecked((uint)1936749420);
+    public const uint gestaltSpeechRecognitionAttr = unchecked((uint)1936880737);
+    public const uint gestaltDesktopSpeechRecognition = unchecked((uint)1);
+    public const uint gestaltTelephoneSpeechRecognition = unchecked((uint)2);
+    public const uint gestaltSpeechRecognitionVersion = unchecked((uint)1936880738);
+    public const uint gestaltSoftwareVendorCode = unchecked((uint)1936875876);
+    public const uint gestaltSoftwareVendorApple = unchecked((uint)1097887852);
+    public const uint gestaltSoftwareVendorLicensee = unchecked((uint)1281584755);
+    public const uint gestaltStandardFileAttr = unchecked((uint)1937007718);
+    public const uint gestaltStandardFile58 = unchecked((uint)0);
+    public const uint gestaltStandardFileTranslationAware = unchecked((uint)1);
+    public const uint gestaltStandardFileHasColorIcons = unchecked((uint)2);
+    public const uint gestaltStandardFileUseGenericIcons = unchecked((uint)3);
+    public const uint gestaltStandardFileHasDynamicVolumeAllocation = unchecked((uint)4);
+    public const uint gestaltSysArchitecture = unchecked((uint)1937339233);
+    public const uint gestalt68k = unchecked((uint)1);
+    public const uint gestaltPowerPC = unchecked((uint)2);
+    public const uint gestaltIntel = unchecked((uint)10);
+    public const uint gestaltArm = unchecked((uint)20);
+    public const uint gestaltSystemUpdateVersion = unchecked((uint)1937339253);
+    public const uint gestaltSystemVersion = unchecked((uint)1937339254);
+    public const uint gestaltSystemVersionMajor = unchecked((uint)1937339185);
+    public const uint gestaltSystemVersionMinor = unchecked((uint)1937339186);
+    public const uint gestaltSystemVersionBugFix = unchecked((uint)1937339187);
+    public const uint gestaltToolboxTable = unchecked((uint)1952609396);
+    public const uint gestaltTextEditVersion = unchecked((uint)1952784416);
+    public const uint gestaltTE1 = unchecked((uint)1);
+    public const uint gestaltTE2 = unchecked((uint)2);
+    public const uint gestaltTE3 = unchecked((uint)3);
+    public const uint gestaltTE4 = unchecked((uint)4);
+    public const uint gestaltTE5 = unchecked((uint)5);
+    public const uint gestaltTE6 = unchecked((uint)6);
+    public const uint gestaltTEAttr = unchecked((uint)1952801140);
+    public const uint gestaltTEHasGetHiliteRgn = unchecked((uint)0);
+    public const uint gestaltTESupportsInlineInput = unchecked((uint)1);
+    public const uint gestaltTESupportsTextObjects = unchecked((uint)2);
+    public const uint gestaltTEHasWhiteBackground = unchecked((uint)3);
+    public const uint gestaltTeleMgrAttr = unchecked((uint)1952803941);
+    public const uint gestaltTeleMgrPresent = unchecked((uint)0);
+    public const uint gestaltTeleMgrPowerPCSupport = unchecked((uint)1);
+    public const uint gestaltTeleMgrSoundStreams = unchecked((uint)2);
+    public const uint gestaltTeleMgrAutoAnswer = unchecked((uint)3);
+    public const uint gestaltTeleMgrIndHandset = unchecked((uint)4);
+    public const uint gestaltTeleMgrSilenceDetect = unchecked((uint)5);
+    public const uint gestaltTeleMgrNewTELNewSupport = unchecked((uint)6);
+    public const uint gestaltTermMgrAttr = unchecked((uint)1952805485);
+    public const uint gestaltTermMgrPresent = unchecked((uint)0);
+    public const uint gestaltTermMgrErrorString = unchecked((uint)2);
+    public const uint gestaltThreadMgrAttr = unchecked((uint)1952998515);
+    public const uint gestaltThreadMgrPresent = unchecked((uint)0);
+    public const uint gestaltSpecificMatchSupport = unchecked((uint)1);
+    public const uint gestaltThreadsLibraryPresent = unchecked((uint)2);
+    public const uint gestaltTimeMgrVersion = unchecked((uint)1953326962);
+    public const uint gestaltStandardTimeMgr = unchecked((uint)1);
+    public const uint gestaltRevisedTimeMgr = unchecked((uint)2);
+    public const uint gestaltExtendedTimeMgr = unchecked((uint)3);
+    public const uint gestaltNativeTimeMgr = unchecked((uint)4);
+    public const uint gestaltTSMTEVersion = unchecked((uint)1953322070);
+    public const uint gestaltTSMTE1 = unchecked((uint)256);
+    public const uint gestaltTSMTE15 = unchecked((uint)336);
+    public const uint gestaltTSMTE152 = unchecked((uint)338);
+    public const uint gestaltTSMTEAttr = unchecked((uint)1953322053);
+    public const uint gestaltTSMTEPresent = unchecked((uint)0);
+    public const uint gestaltTSMTE = unchecked((uint)0);
+    public const uint gestaltAVLTreeAttr = unchecked((uint)1953654117);
+    public const uint gestaltAVLTreePresentBit = unchecked((uint)0);
+    public const uint gestaltAVLTreeSupportsHandleBasedTreeBit = unchecked((uint)1);
+    public const uint gestaltAVLTreeSupportsTreeLockingBit = unchecked((uint)2);
+    public const uint gestaltALMAttr = unchecked((uint)1953655152);
+    public const uint gestaltALMPresent = unchecked((uint)0);
+    public const uint gestaltALMHasSFGroup = unchecked((uint)1);
+    public const uint gestaltALMHasCFMSupport = unchecked((uint)2);
+    public const uint gestaltALMHasRescanNotifiers = unchecked((uint)3);
+    public const uint gestaltALMHasSFLocation = unchecked((uint)1);
+    public const uint gestaltTSMgrVersion = unchecked((uint)1953721718);
+    public const uint gestaltTSMgr15 = unchecked((uint)336);
+    public const uint gestaltTSMgr20 = unchecked((uint)512);
+    public const uint gestaltTSMgr22 = unchecked((uint)544);
+    public const uint gestaltTSMgr23 = unchecked((uint)560);
+    public const uint gestaltTSMgrAttr = unchecked((uint)1953721697);
+    public const uint gestaltTSMDisplayMgrAwareBit = unchecked((uint)0);
+    public const uint gestaltTSMdoesTSMTEBit = unchecked((uint)1);
+    public const uint gestaltSpeechAttr = unchecked((uint)1953788771);
+    public const uint gestaltSpeechMgrPresent = unchecked((uint)0);
+    public const uint gestaltSpeechHasPPCGlue = unchecked((uint)1);
+    public const uint gestaltTVAttr = unchecked((uint)1953898528);
+    public const uint gestaltHasTVTuner = unchecked((uint)0);
+    public const uint gestaltHasSoundFader = unchecked((uint)1);
+    public const uint gestaltHasHWClosedCaptioning = unchecked((uint)2);
+    public const uint gestaltHasIRRemote = unchecked((uint)3);
+    public const uint gestaltHasVidDecoderScaler = unchecked((uint)4);
+    public const uint gestaltHasStereoDecoder = unchecked((uint)5);
+    public const uint gestaltHasSerialFader = unchecked((uint)6);
+    public const uint gestaltHasFMTuner = unchecked((uint)7);
+    public const uint gestaltHasSystemIRFunction = unchecked((uint)8);
+    public const uint gestaltIRDisabled = unchecked((uint)9);
+    public const uint gestaltINeedIRPowerOffConfirm = unchecked((uint)10);
+    public const uint gestaltHasZoomedVideo = unchecked((uint)11);
+    public const uint gestaltATSUVersion = unchecked((uint)1969845110);
+    public const uint gestaltOriginalATSUVersion = unchecked((uint)65536);
+    public const uint gestaltATSUUpdate1 = unchecked((uint)131072);
+    public const uint gestaltATSUUpdate2 = unchecked((uint)196608);
+    public const uint gestaltATSUUpdate3 = unchecked((uint)262144);
+    public const uint gestaltATSUUpdate4 = unchecked((uint)327680);
+    public const uint gestaltATSUUpdate5 = unchecked((uint)393216);
+    public const uint gestaltATSUUpdate6 = unchecked((uint)458752);
+    public const uint gestaltATSUUpdate7 = unchecked((uint)524288);
+    public const uint gestaltATSUFeatures = unchecked((uint)1969845094);
+    public const uint gestaltATSUTrackingFeature = unchecked((uint)1);
+    public const uint gestaltATSUMemoryFeature = unchecked((uint)1);
+    public const uint gestaltATSUFallbacksFeature = unchecked((uint)1);
+    public const uint gestaltATSUGlyphBoundsFeature = unchecked((uint)1);
+    public const uint gestaltATSULineControlFeature = unchecked((uint)1);
+    public const uint gestaltATSULayoutCreateAndCopyFeature = unchecked((uint)1);
+    public const uint gestaltATSULayoutCacheClearFeature = unchecked((uint)1);
+    public const uint gestaltATSUTextLocatorUsageFeature = unchecked((uint)2);
+    public const uint gestaltATSULowLevelOrigFeatures = unchecked((uint)4);
+    public const uint gestaltATSUFallbacksObjFeatures = unchecked((uint)8);
+    public const uint gestaltATSUIgnoreLeadingFeature = unchecked((uint)8);
+    public const uint gestaltATSUByCharacterClusterFeature = unchecked((uint)16);
+    public const uint gestaltATSUAscentDescentControlsFeature = unchecked((uint)16);
+    public const uint gestaltATSUHighlightInactiveTextFeature = unchecked((uint)16);
+    public const uint gestaltATSUPositionToCursorFeature = unchecked((uint)16);
+    public const uint gestaltATSUBatchBreakLinesFeature = unchecked((uint)16);
+    public const uint gestaltATSUTabSupportFeature = unchecked((uint)16);
+    public const uint gestaltATSUDirectAccess = unchecked((uint)16);
+    public const uint gestaltATSUDecimalTabFeature = unchecked((uint)32);
+    public const uint gestaltATSUBiDiCursorPositionFeature = unchecked((uint)32);
+    public const uint gestaltATSUNearestCharLineBreakFeature = unchecked((uint)32);
+    public const uint gestaltATSUHighlightColorControlFeature = unchecked((uint)32);
+    public const uint gestaltATSUUnderlineOptionsStyleFeature = unchecked((uint)32);
+    public const uint gestaltATSUStrikeThroughStyleFeature = unchecked((uint)32);
+    public const uint gestaltATSUDropShadowStyleFeature = unchecked((uint)32);
+    public const uint gestaltUSBAttr = unchecked((uint)1970496032);
+    public const uint gestaltUSBPresent = unchecked((uint)0);
+    public const uint gestaltUSBHasIsoch = unchecked((uint)1);
+    public const uint gestaltUSBVersion = unchecked((uint)1970496118);
+    public const uint gestaltVersion = unchecked((uint)1986359923);
+    public const uint gestaltValueImplementedVers = unchecked((uint)5);
+    public const uint gestaltVIA1Addr = unchecked((uint)1986617649);
+    public const uint gestaltVIA2Addr = unchecked((uint)1986617650);
+    public const uint gestaltVMAttr = unchecked((uint)1986863136);
+    public const uint gestaltVMPresent = unchecked((uint)0);
+    public const uint gestaltVMHasLockMemoryForOutput = unchecked((uint)1);
+    public const uint gestaltVMFilemappingOn = unchecked((uint)3);
+    public const uint gestaltVMHasPagingControl = unchecked((uint)4);
+    public const uint gestaltVMInfoType = unchecked((uint)1986881902);
+    public const uint gestaltVMInfoSizeStorageType = unchecked((uint)0);
+    public const uint gestaltVMInfoSizeType = unchecked((uint)1);
+    public const uint gestaltVMInfoSimpleType = unchecked((uint)2);
+    public const uint gestaltVMInfoNoneType = unchecked((uint)3);
+    public const uint gestaltVMBackingStoreFileRefNum = unchecked((uint)1986880115);
+    public const uint gestaltALMVers = unchecked((uint)2002873451);
+    public const uint gestaltWindowMgrAttr = unchecked((uint)2003398244);
+    public const uint gestaltWindowMgrPresent = unchecked((uint)1);
+    public const uint gestaltWindowMgrPresentBit = unchecked((uint)0);
+    public const uint gestaltExtendedWindowAttributes = unchecked((uint)1);
+    public const uint gestaltExtendedWindowAttributesBit = unchecked((uint)1);
+    public const uint gestaltHasFloatingWindows = unchecked((uint)2);
+    public const uint gestaltHasFloatingWindowsBit = unchecked((uint)2);
+    public const uint gestaltHasWindowBuffering = unchecked((uint)3);
+    public const uint gestaltHasWindowBufferingBit = unchecked((uint)3);
+    public const uint gestaltWindowLiveResizeBit = unchecked((uint)4);
+    public const uint gestaltWindowMinimizeToDockBit = unchecked((uint)5);
+    public const uint gestaltHasWindowShadowsBit = unchecked((uint)6);
+    public const uint gestaltSheetsAreWindowModalBit = unchecked((uint)7);
+    public const uint gestaltFrontWindowMayBeHiddenBit = unchecked((uint)8);
+    public const uint gestaltWindowMgrPresentMask = unchecked((uint)1);
+    public const uint gestaltExtendedWindowAttributesMask = unchecked((uint)2);
+    public const uint gestaltHasFloatingWindowsMask = unchecked((uint)4);
+    public const uint gestaltHasWindowBufferingMask = unchecked((uint)8);
+    public const uint gestaltWindowLiveResizeMask = unchecked((uint)16);
+    public const uint gestaltWindowMinimizeToDockMask = unchecked((uint)32);
+    public const uint gestaltHasWindowShadowsMask = unchecked((uint)64);
+    public const uint gestaltSheetsAreWindowModalMask = unchecked((uint)128);
+    public const uint gestaltFrontWindowMayBeHiddenMask = unchecked((uint)256);
+    public const uint gestaltHasSingleWindowModeBit = unchecked((uint)8);
+    public const uint gestaltHasSingleWindowModeMask = unchecked((uint)256);
+    public const uint gestaltX86Features = unchecked((uint)2016949862);
+    public const uint gestaltX86HasFPU = unchecked((uint)0);
+    public const uint gestaltX86HasVME = unchecked((uint)1);
+    public const uint gestaltX86HasDE = unchecked((uint)2);
+    public const uint gestaltX86HasPSE = unchecked((uint)3);
+    public const uint gestaltX86HasTSC = unchecked((uint)4);
+    public const uint gestaltX86HasMSR = unchecked((uint)5);
+    public const uint gestaltX86HasPAE = unchecked((uint)6);
+    public const uint gestaltX86HasMCE = unchecked((uint)7);
+    public const uint gestaltX86HasCX8 = unchecked((uint)8);
+    public const uint gestaltX86HasAPIC = unchecked((uint)9);
+    public const uint gestaltX86HasSEP = unchecked((uint)11);
+    public const uint gestaltX86HasMTRR = unchecked((uint)12);
+    public const uint gestaltX86HasPGE = unchecked((uint)13);
+    public const uint gestaltX86HasMCA = unchecked((uint)14);
+    public const uint gestaltX86HasCMOV = unchecked((uint)15);
+    public const uint gestaltX86HasPAT = unchecked((uint)16);
+    public const uint gestaltX86HasPSE36 = unchecked((uint)17);
+    public const uint gestaltX86HasPSN = unchecked((uint)18);
+    public const uint gestaltX86HasCLFSH = unchecked((uint)19);
+    public const uint gestaltX86Serviced20 = unchecked((uint)20);
+    public const uint gestaltX86HasDS = unchecked((uint)21);
+    public const uint gestaltX86ResACPI = unchecked((uint)22);
+    public const uint gestaltX86HasMMX = unchecked((uint)23);
+    public const uint gestaltX86HasFXSR = unchecked((uint)24);
+    public const uint gestaltX86HasSSE = unchecked((uint)25);
+    public const uint gestaltX86HasSSE2 = unchecked((uint)26);
+    public const uint gestaltX86HasSS = unchecked((uint)27);
+    public const uint gestaltX86HasHTT = unchecked((uint)28);
+    public const uint gestaltX86HasTM = unchecked((uint)29);
+    public const uint gestaltX86AdditionalFeatures = unchecked((uint)2016949857);
+    public const uint gestaltX86HasSSE3 = unchecked((uint)0);
+    public const uint gestaltX86HasMONITOR = unchecked((uint)3);
+    public const uint gestaltX86HasDSCPL = unchecked((uint)4);
+    public const uint gestaltX86HasVMX = unchecked((uint)5);
+    public const uint gestaltX86HasSMX = unchecked((uint)6);
+    public const uint gestaltX86HasEST = unchecked((uint)7);
+    public const uint gestaltX86HasTM2 = unchecked((uint)8);
+    public const uint gestaltX86HasSupplementalSSE3 = unchecked((uint)9);
+    public const uint gestaltX86HasCID = unchecked((uint)10);
+    public const uint gestaltX86HasCX16 = unchecked((uint)13);
+    public const uint gestaltX86HasxTPR = unchecked((uint)14);
+    public const uint gestaltTranslationAttr = unchecked((uint)2020368756);
+    public const uint gestaltTranslationMgrExists = unchecked((uint)0);
+    public const uint gestaltTranslationMgrHintOrder = unchecked((uint)1);
+    public const uint gestaltTranslationPPCAvail = unchecked((uint)2);
+    public const uint gestaltTranslationGetPathAPIAvail = unchecked((uint)3);
+    public const uint gestaltExtToolboxTable = unchecked((uint)2020897908);
+    public const int gestaltUSBPrinterSharingVersion = unchecked((int)2053204768);
+    public const int gestaltUSBPrinterSharingVersionMask = unchecked((int)65535);
+    public const int gestaltUSBPrinterSharingAttr = unchecked((int)2053204768);
+    public const int gestaltUSBPrinterSharingAttrMask = unchecked((int)-65536);
+    public const int gestaltUSBPrinterSharingAttrRunning = unchecked((int)-2147483648);
+    public const int gestaltUSBPrinterSharingAttrBooted = unchecked((int)1073741824);
+    public const uint gestaltWorldScriptIIVersion = unchecked((uint)1685026146);
+    public const uint gestaltWorldScriptIIAttr = unchecked((uint)2004050292);
+    public const uint gestaltWSIICanPrintWithoutPrGeneralBit = unchecked((uint)0);
+    public const uint kMacMemoryMaximumMemoryManagerBlockSize = unchecked((uint)2147483632);
+    public const uint defaultPhysicalEntryCount = unchecked((uint)8);
+    public const uint kPageInMemory = unchecked((uint)0);
+    public const uint kPageOnDisk = unchecked((uint)1);
+    public const uint kNotPaged = unchecked((uint)2);
+    public const uint k32BitHeap = unchecked((uint)1);
+    public const uint kNewStyleHeap = unchecked((uint)2);
+    public const uint kNewDebugHeap = unchecked((uint)4);
+    public const uint kHandleIsResourceBit = unchecked((uint)5);
+    public const uint kHandlePurgeableBit = unchecked((uint)6);
+    public const uint kHandleLockedBit = unchecked((uint)7);
+    public const uint kHandleIsResourceMask = unchecked((uint)32);
+    public const uint kHandlePurgeableMask = unchecked((uint)64);
+    public const uint kHandleLockedMask = unchecked((uint)128);
+    public const uint kCSDiskSpaceRecoveryOptionNoUI = unchecked((uint)1);
+    public const uint toggleUndefined = unchecked((uint)0);
+    public const uint toggleOK = unchecked((uint)1);
+    public const uint toggleBadField = unchecked((uint)2);
+    public const uint toggleBadDelta = unchecked((uint)3);
+    public const uint toggleBadChar = unchecked((uint)4);
+    public const uint toggleUnknown = unchecked((uint)5);
+    public const uint toggleBadNum = unchecked((uint)6);
+    public const uint toggleOutOfRange = unchecked((uint)7);
+    public const uint toggleErr3 = unchecked((uint)7);
+    public const uint toggleErr4 = unchecked((uint)8);
+    public const uint toggleErr5 = unchecked((uint)9);
+    public const int smallDateBit = unchecked((int)31);
+    public const int togChar12HourBit = unchecked((int)30);
+    public const int togCharZCycleBit = unchecked((int)29);
+    public const int togDelta12HourBit = unchecked((int)28);
+    public const int genCdevRangeBit = unchecked((int)27);
+    public const int validDateFields = unchecked((int)-1);
+    public const int maxDateField = unchecked((int)10);
+    public const uint eraMask = unchecked((uint)1);
+    public const uint yearMask = unchecked((uint)2);
+    public const uint monthMask = unchecked((uint)4);
+    public const uint dayMask = unchecked((uint)8);
+    public const uint hourMask = unchecked((uint)16);
+    public const uint minuteMask = unchecked((uint)32);
+    public const uint secondMask = unchecked((uint)64);
+    public const uint dayOfWeekMask = unchecked((uint)128);
+    public const uint dayOfYearMask = unchecked((uint)256);
+    public const uint weekOfYearMask = unchecked((uint)512);
+    public const uint pmMask = unchecked((uint)1024);
+    public const uint dateStdMask = unchecked((uint)127);
+    public const uint eraField = unchecked((uint)0);
+    public const uint yearField = unchecked((uint)1);
+    public const uint monthField = unchecked((uint)2);
+    public const uint dayField = unchecked((uint)3);
+    public const uint hourField = unchecked((uint)4);
+    public const uint minuteField = unchecked((uint)5);
+    public const uint secondField = unchecked((uint)6);
+    public const uint dayOfWeekField = unchecked((uint)7);
+    public const uint dayOfYearField = unchecked((uint)8);
+    public const uint weekOfYearField = unchecked((uint)9);
+    public const uint pmField = unchecked((uint)10);
+    public const uint res1Field = unchecked((uint)11);
+    public const uint res2Field = unchecked((uint)12);
+    public const uint res3Field = unchecked((uint)13);
+    public const uint shortDate = unchecked((uint)0);
+    public const uint longDate = unchecked((uint)1);
+    public const uint abbrevDate = unchecked((uint)2);
+    public const uint fatalDateTime = unchecked((uint)32768);
+    public const uint longDateFound = unchecked((uint)1);
+    public const uint leftOverChars = unchecked((uint)2);
+    public const uint sepNotIntlSep = unchecked((uint)4);
+    public const uint fieldOrderNotIntl = unchecked((uint)8);
+    public const uint extraneousStrings = unchecked((uint)16);
+    public const uint tooManySeps = unchecked((uint)32);
+    public const uint sepNotConsistent = unchecked((uint)64);
+    public const uint tokenErr = unchecked((uint)33024);
+    public const uint cantReadUtilities = unchecked((uint)33280);
+    public const uint dateTimeNotFound = unchecked((uint)33792);
+    public const uint dateTimeInvalid = unchecked((uint)34816);
+    public const int sortsBefore = unchecked((int)-1);
+    public const int sortsEqual = unchecked((int)0);
+    public const int sortsAfter = unchecked((int)1);
+    public const uint dummyType = unchecked((uint)0);
+    public const uint vType = unchecked((uint)1);
+    public const uint ioQType = unchecked((uint)2);
+    public const uint drvQType = unchecked((uint)3);
+    public const uint evType = unchecked((uint)4);
+    public const uint fsQType = unchecked((uint)5);
+    public const uint sIQType = unchecked((uint)6);
+    public const uint dtQType = unchecked((uint)7);
+    public const uint nmType = unchecked((uint)8);
+    public const uint useFree = unchecked((uint)0);
+    public const uint useATalk = unchecked((uint)1);
+    public const uint useAsync = unchecked((uint)2);
+    public const uint useExtClk = unchecked((uint)3);
+    public const uint useMIDI = unchecked((uint)4);
+    public const uint false32b = unchecked((uint)0);
+    public const uint true32b = unchecked((uint)1);
+    public const uint fsCurPerm = unchecked((uint)0);
+    public const uint fsRdPerm = unchecked((uint)1);
+    public const uint fsWrPerm = unchecked((uint)2);
+    public const uint fsRdWrPerm = unchecked((uint)3);
+    public const uint fsRdWrShPerm = unchecked((uint)4);
+    public const uint fsRdAccessPerm = unchecked((uint)1);
+    public const uint fsWrAccessPerm = unchecked((uint)2);
+    public const uint fsRdDenyPerm = unchecked((uint)16);
+    public const uint fsWrDenyPerm = unchecked((uint)32);
+    public const uint fsRtParID = unchecked((uint)1);
+    public const uint fsRtDirID = unchecked((uint)2);
+    public const uint fsAtMark = unchecked((uint)0);
+    public const uint fsFromStart = unchecked((uint)1);
+    public const uint fsFromLEOF = unchecked((uint)2);
+    public const uint fsFromMark = unchecked((uint)3);
+    public const uint kFSAllowConcurrentAsyncIOBit = unchecked((uint)3);
+    public const uint kFSAllowConcurrentAsyncIOMask = unchecked((uint)8);
+    public const uint kFSPleaseCacheBit = unchecked((uint)4);
+    public const uint kFSPleaseCacheMask = unchecked((uint)16);
+    public const uint kFSNoCacheBit = unchecked((uint)5);
+    public const uint kFSNoCacheMask = unchecked((uint)32);
+    public const uint kFSRdVerifyBit = unchecked((uint)6);
+    public const uint kFSRdVerifyMask = unchecked((uint)64);
+    public const uint kFSForceReadBit = unchecked((uint)6);
+    public const uint kFSForceReadMask = unchecked((uint)64);
+    public const uint kFSNewLineBit = unchecked((uint)7);
+    public const uint kFSNewLineMask = unchecked((uint)128);
+    public const uint kFSNewLineCharMask = unchecked((uint)65280);
+    public const uint fsSBPartialName = unchecked((uint)1);
+    public const uint fsSBFullName = unchecked((uint)2);
+    public const uint fsSBFlAttrib = unchecked((uint)4);
+    public const uint fsSBFlFndrInfo = unchecked((uint)8);
+    public const uint fsSBFlLgLen = unchecked((uint)32);
+    public const uint fsSBFlPyLen = unchecked((uint)64);
+    public const uint fsSBFlRLgLen = unchecked((uint)128);
+    public const uint fsSBFlRPyLen = unchecked((uint)256);
+    public const uint fsSBFlCrDat = unchecked((uint)512);
+    public const uint fsSBFlMdDat = unchecked((uint)1024);
+    public const uint fsSBFlBkDat = unchecked((uint)2048);
+    public const uint fsSBFlXFndrInfo = unchecked((uint)4096);
+    public const uint fsSBFlParID = unchecked((uint)8192);
+    public const uint fsSBNegate = unchecked((uint)16384);
+    public const uint fsSBDrUsrWds = unchecked((uint)8);
+    public const uint fsSBDrNmFls = unchecked((uint)16);
+    public const uint fsSBDrCrDat = unchecked((uint)512);
+    public const uint fsSBDrMdDat = unchecked((uint)1024);
+    public const uint fsSBDrBkDat = unchecked((uint)2048);
+    public const uint fsSBDrFndrInfo = unchecked((uint)4096);
+    public const uint fsSBDrParID = unchecked((uint)8192);
+    public const uint fsSBNodeID = unchecked((uint)32768);
+    public const uint fsSBAttributeModDate = unchecked((uint)65536);
+    public const uint fsSBAccessDate = unchecked((uint)131072);
+    public const uint fsSBPermissions = unchecked((uint)262144);
+    public const uint fsSBSkipPackageContents = unchecked((uint)524288);
+    public const uint fsSBSkipHiddenItems = unchecked((uint)1048576);
+    public const uint fsSBUserID = unchecked((uint)2097152);
+    public const uint fsSBGroupID = unchecked((uint)4194304);
+    public const uint fsSBPartialNameBit = unchecked((uint)0);
+    public const uint fsSBFullNameBit = unchecked((uint)1);
+    public const uint fsSBFlAttribBit = unchecked((uint)2);
+    public const uint fsSBFlFndrInfoBit = unchecked((uint)3);
+    public const uint fsSBFlLgLenBit = unchecked((uint)5);
+    public const uint fsSBFlPyLenBit = unchecked((uint)6);
+    public const uint fsSBFlRLgLenBit = unchecked((uint)7);
+    public const uint fsSBFlRPyLenBit = unchecked((uint)8);
+    public const uint fsSBFlCrDatBit = unchecked((uint)9);
+    public const uint fsSBFlMdDatBit = unchecked((uint)10);
+    public const uint fsSBFlBkDatBit = unchecked((uint)11);
+    public const uint fsSBFlXFndrInfoBit = unchecked((uint)12);
+    public const uint fsSBFlParIDBit = unchecked((uint)13);
+    public const uint fsSBNegateBit = unchecked((uint)14);
+    public const uint fsSBDrUsrWdsBit = unchecked((uint)3);
+    public const uint fsSBDrNmFlsBit = unchecked((uint)4);
+    public const uint fsSBDrCrDatBit = unchecked((uint)9);
+    public const uint fsSBDrMdDatBit = unchecked((uint)10);
+    public const uint fsSBDrBkDatBit = unchecked((uint)11);
+    public const uint fsSBDrFndrInfoBit = unchecked((uint)12);
+    public const uint fsSBDrParIDBit = unchecked((uint)13);
+    public const uint fsSBNodeIDBit = unchecked((uint)15);
+    public const uint fsSBAttributeModDateBit = unchecked((uint)16);
+    public const uint fsSBAccessDateBit = unchecked((uint)17);
+    public const uint fsSBPermissionsBit = unchecked((uint)18);
+    public const uint fsSBSkipPackageContentsBit = unchecked((uint)19);
+    public const uint fsSBSkipHiddenItemsBit = unchecked((uint)20);
+    public const uint fsSBUserIDBit = unchecked((uint)21);
+    public const uint fsSBGroupIDBit = unchecked((uint)22);
+    public const uint bLimitFCBs = unchecked((uint)31);
+    public const uint bLocalWList = unchecked((uint)30);
+    public const uint bNoMiniFndr = unchecked((uint)29);
+    public const uint bNoVNEdit = unchecked((uint)28);
+    public const uint bNoLclSync = unchecked((uint)27);
+    public const uint bTrshOffLine = unchecked((uint)26);
+    public const uint bNoSwitchTo = unchecked((uint)25);
+    public const uint bNoDeskItems = unchecked((uint)20);
+    public const uint bNoBootBlks = unchecked((uint)19);
+    public const uint bAccessCntl = unchecked((uint)18);
+    public const uint bNoSysDir = unchecked((uint)17);
+    public const uint bHasExtFSVol = unchecked((uint)16);
+    public const uint bHasOpenDeny = unchecked((uint)15);
+    public const uint bHasCopyFile = unchecked((uint)14);
+    public const uint bHasMoveRename = unchecked((uint)13);
+    public const uint bHasDesktopMgr = unchecked((uint)12);
+    public const uint bHasShortName = unchecked((uint)11);
+    public const uint bHasFolderLock = unchecked((uint)10);
+    public const uint bHasPersonalAccessPrivileges = unchecked((uint)9);
+    public const uint bHasUserGroupList = unchecked((uint)8);
+    public const uint bHasCatSearch = unchecked((uint)7);
+    public const uint bHasFileIDs = unchecked((uint)6);
+    public const uint bHasBTreeMgr = unchecked((uint)5);
+    public const uint bHasBlankAccessPrivileges = unchecked((uint)4);
+    public const uint bSupportsAsyncRequests = unchecked((uint)3);
+    public const uint bSupportsTrashVolumeCache = unchecked((uint)2);
+    public const uint bHasDirectIO = unchecked((uint)1);
+    public const uint bIsEjectable = unchecked((uint)0);
+    public const uint bSupportsHFSPlusAPIs = unchecked((uint)1);
+    public const uint bSupportsFSCatalogSearch = unchecked((uint)2);
+    public const uint bSupportsFSExchangeObjects = unchecked((uint)3);
+    public const uint bSupports2TBFiles = unchecked((uint)4);
+    public const uint bSupportsLongNames = unchecked((uint)5);
+    public const uint bSupportsMultiScriptNames = unchecked((uint)6);
+    public const uint bSupportsNamedForks = unchecked((uint)7);
+    public const uint bSupportsSubtreeIterators = unchecked((uint)8);
+    public const uint bL2PCanMapFileBlocks = unchecked((uint)9);
+    public const uint bParentModDateChanges = unchecked((uint)10);
+    public const uint bAncestorModDateChanges = unchecked((uint)11);
+    public const uint bSupportsSymbolicLinks = unchecked((uint)13);
+    public const uint bIsAutoMounted = unchecked((uint)14);
+    public const uint bAllowCDiDataHandler = unchecked((uint)17);
+    public const uint bSupportsExclusiveLocks = unchecked((uint)18);
+    public const uint bSupportsJournaling = unchecked((uint)19);
+    public const uint bNoVolumeSizes = unchecked((uint)20);
+    public const uint bIsOnInternalBus = unchecked((uint)21);
+    public const uint bIsCaseSensitive = unchecked((uint)22);
+    public const uint bIsCasePreserving = unchecked((uint)23);
+    public const uint bDoNotDisplay = unchecked((uint)24);
+    public const uint bIsRemovable = unchecked((uint)25);
+    public const uint bNoRootTimes = unchecked((uint)26);
+    public const uint bIsOnExternalBus = unchecked((uint)27);
+    public const uint bSupportsExtendedFileSecurity = unchecked((uint)28);
+    public const uint kWidePosOffsetBit = unchecked((uint)8);
+    public const uint kUseWidePositioning = unchecked((uint)256);
+    public const uint kMaximumBlocksIn4GB = unchecked((uint)8388607);
+    public const uint fsUnixPriv = unchecked((uint)1);
+    public const uint kNoUserAuthentication = unchecked((uint)1);
+    public const uint kPassword = unchecked((uint)2);
+    public const uint kEncryptPassword = unchecked((uint)3);
+    public const uint kTwoWayEncryptPassword = unchecked((uint)6);
+    public const uint knoUser = unchecked((uint)0);
+    public const uint kadministratorUser = unchecked((uint)1);
+    public const uint knoGroup = unchecked((uint)0);
+    public const uint kFSInvalidVolumeRefNum = unchecked((uint)0);
+    public const int kFSCatInfoNone = unchecked((int)0);
+    public const int kFSCatInfoTextEncoding = unchecked((int)1);
+    public const int kFSCatInfoNodeFlags = unchecked((int)2);
+    public const int kFSCatInfoVolume = unchecked((int)4);
+    public const int kFSCatInfoParentDirID = unchecked((int)8);
+    public const int kFSCatInfoNodeID = unchecked((int)16);
+    public const int kFSCatInfoCreateDate = unchecked((int)32);
+    public const int kFSCatInfoContentMod = unchecked((int)64);
+    public const int kFSCatInfoAttrMod = unchecked((int)128);
+    public const int kFSCatInfoAccessDate = unchecked((int)256);
+    public const int kFSCatInfoBackupDate = unchecked((int)512);
+    public const int kFSCatInfoPermissions = unchecked((int)1024);
+    public const int kFSCatInfoFinderInfo = unchecked((int)2048);
+    public const int kFSCatInfoFinderXInfo = unchecked((int)4096);
+    public const int kFSCatInfoValence = unchecked((int)8192);
+    public const int kFSCatInfoDataSizes = unchecked((int)16384);
+    public const int kFSCatInfoRsrcSizes = unchecked((int)32768);
+    public const int kFSCatInfoSharingFlags = unchecked((int)65536);
+    public const int kFSCatInfoUserPrivs = unchecked((int)131072);
+    public const int kFSCatInfoUserAccess = unchecked((int)524288);
+    public const int kFSCatInfoSetOwnership = unchecked((int)1048576);
+    public const int kFSCatInfoFSFileSecurityRef = unchecked((int)4194304);
+    public const int kFSCatInfoAllDates = unchecked((int)992);
+    public const int kFSCatInfoGettableInfo = unchecked((int)262143);
+    public const int kFSCatInfoSettableInfo = unchecked((int)8163);
+    public const int kFSCatInfoReserved = unchecked((int)-262144);
+    public const uint kFSNodeLockedBit = unchecked((uint)0);
+    public const uint kFSNodeLockedMask = unchecked((uint)1);
+    public const uint kFSNodeResOpenBit = unchecked((uint)2);
+    public const uint kFSNodeResOpenMask = unchecked((uint)4);
+    public const uint kFSNodeDataOpenBit = unchecked((uint)3);
+    public const uint kFSNodeDataOpenMask = unchecked((uint)8);
+    public const uint kFSNodeIsDirectoryBit = unchecked((uint)4);
+    public const uint kFSNodeIsDirectoryMask = unchecked((uint)16);
+    public const uint kFSNodeCopyProtectBit = unchecked((uint)6);
+    public const uint kFSNodeCopyProtectMask = unchecked((uint)64);
+    public const uint kFSNodeForkOpenBit = unchecked((uint)7);
+    public const uint kFSNodeForkOpenMask = unchecked((uint)128);
+    public const uint kFSNodeHardLinkBit = unchecked((uint)8);
+    public const uint kFSNodeHardLinkMask = unchecked((uint)256);
+    public const uint kFSNodeInSharedBit = unchecked((uint)2);
+    public const uint kFSNodeInSharedMask = unchecked((uint)4);
+    public const uint kFSNodeIsMountedBit = unchecked((uint)3);
+    public const uint kFSNodeIsMountedMask = unchecked((uint)8);
+    public const uint kFSNodeIsSharePointBit = unchecked((uint)5);
+    public const uint kFSNodeIsSharePointMask = unchecked((uint)32);
+    public const int kFSIterateFlat = unchecked((int)0);
+    public const int kFSIterateSubtree = unchecked((int)1);
+    public const int kFSIterateDelete = unchecked((int)2);
+    public const int kFSIterateReserved = unchecked((int)-4);
+    public const uint kFSAllocDefaultFlags = unchecked((uint)0);
+    public const uint kFSAllocAllOrNothingMask = unchecked((uint)1);
+    public const uint kFSAllocContiguousMask = unchecked((uint)2);
+    public const uint kFSAllocNoRoundUpMask = unchecked((uint)4);
+    public const uint kFSAllocReservedMask = unchecked((uint)65528);
+    public const uint kFSVolInfoNone = unchecked((uint)0);
+    public const uint kFSVolInfoCreateDate = unchecked((uint)1);
+    public const uint kFSVolInfoModDate = unchecked((uint)2);
+    public const uint kFSVolInfoBackupDate = unchecked((uint)4);
+    public const uint kFSVolInfoCheckedDate = unchecked((uint)8);
+    public const uint kFSVolInfoFileCount = unchecked((uint)16);
+    public const uint kFSVolInfoDirCount = unchecked((uint)32);
+    public const uint kFSVolInfoSizes = unchecked((uint)64);
+    public const uint kFSVolInfoBlocks = unchecked((uint)128);
+    public const uint kFSVolInfoNextAlloc = unchecked((uint)256);
+    public const uint kFSVolInfoRsrcClump = unchecked((uint)512);
+    public const uint kFSVolInfoDataClump = unchecked((uint)1024);
+    public const uint kFSVolInfoNextID = unchecked((uint)2048);
+    public const uint kFSVolInfoFinderInfo = unchecked((uint)4096);
+    public const uint kFSVolInfoFlags = unchecked((uint)8192);
+    public const uint kFSVolInfoFSInfo = unchecked((uint)16384);
+    public const uint kFSVolInfoDriveInfo = unchecked((uint)32768);
+    public const uint kFSVolInfoGettableInfo = unchecked((uint)65535);
+    public const uint kFSVolInfoSettableInfo = unchecked((uint)12292);
+    public const uint kFSVolFlagDefaultVolumeBit = unchecked((uint)5);
+    public const uint kFSVolFlagDefaultVolumeMask = unchecked((uint)32);
+    public const uint kFSVolFlagFilesOpenBit = unchecked((uint)6);
+    public const uint kFSVolFlagFilesOpenMask = unchecked((uint)64);
+    public const uint kFSVolFlagHardwareLockedBit = unchecked((uint)7);
+    public const uint kFSVolFlagHardwareLockedMask = unchecked((uint)128);
+    public const uint kFSVolFlagJournalingActiveBit = unchecked((uint)14);
+    public const uint kFSVolFlagJournalingActiveMask = unchecked((uint)16384);
+    public const uint kFSVolFlagSoftwareLockedBit = unchecked((uint)15);
+    public const uint kFSVolFlagSoftwareLockedMask = unchecked((uint)32768);
+    public const uint AppleShareMediaType = unchecked((uint)1634103405);
+    public const uint volMountNoLoginMsgFlagBit = unchecked((uint)0);
+    public const uint volMountNoLoginMsgFlagMask = unchecked((uint)1);
+    public const uint volMountExtendedFlagsBit = unchecked((uint)7);
+    public const uint volMountExtendedFlagsMask = unchecked((uint)128);
+    public const uint volMountInteractBit = unchecked((uint)15);
+    public const uint volMountInteractMask = unchecked((uint)32768);
+    public const uint volMountChangedBit = unchecked((uint)14);
+    public const uint volMountChangedMask = unchecked((uint)16384);
+    public const uint volMountFSReservedMask = unchecked((uint)255);
+    public const uint volMountSysReservedMask = unchecked((uint)65280);
+    public const uint kAFPExtendedFlagsAlternateAddressMask = unchecked((uint)1);
+    public const uint kAFPTagTypeIP = unchecked((uint)1);
+    public const uint kAFPTagTypeIPPort = unchecked((uint)2);
+    public const uint kAFPTagTypeDDP = unchecked((uint)3);
+    public const uint kAFPTagTypeDNS = unchecked((uint)4);
+    public const uint kAFPTagLengthIP = unchecked((uint)6);
+    public const uint kAFPTagLengthIPPort = unchecked((uint)8);
+    public const uint kAFPTagLengthDDP = unchecked((uint)6);
+    public const uint kLargeIconSize = unchecked((uint)256);
+    public const uint kLarge4BitIconSize = unchecked((uint)512);
+    public const uint kLarge8BitIconSize = unchecked((uint)1024);
+    public const uint kSmallIconSize = unchecked((uint)64);
+    public const uint kSmall4BitIconSize = unchecked((uint)128);
+    public const uint kSmall8BitIconSize = unchecked((uint)256);
+    public const uint kFSReplaceObjectDefaultOptions = unchecked((uint)0);
+    public const uint kFSReplaceObjectReplaceMetadata = unchecked((uint)1);
+    public const uint kFSReplaceObjectSaveOriginalAsABackup = unchecked((uint)2);
+    public const uint kFSReplaceObjectReplacePermissionInfo = unchecked((uint)4);
+    public const uint kFSReplaceObjectPreservePermissionInfo = unchecked((uint)8);
+    public const uint kFSReplaceObjectDoNotCheckObjectWriteAccess = unchecked((uint)16);
+    public const uint kFSPathMakeRefDefaultOptions = unchecked((uint)0);
+    public const uint kFSPathMakeRefDoNotFollowLeafSymlink = unchecked((uint)1);
+    public const uint kFNDirectoryModifiedMessage = unchecked((uint)1);
+    public const uint kFNNoImplicitAllSubscription = unchecked((uint)1);
+    public const uint kFNNotifyInBackground = unchecked((uint)2);
+    public const uint kAsyncMountInProgress = unchecked((uint)1);
+    public const uint kAsyncMountComplete = unchecked((uint)2);
+    public const uint kAsyncUnmountInProgress = unchecked((uint)3);
+    public const uint kAsyncUnmountComplete = unchecked((uint)4);
+    public const uint kAsyncEjectInProgress = unchecked((uint)5);
+    public const uint kAsyncEjectComplete = unchecked((uint)6);
+    public const uint kFSMountServerMarkDoNotDisplay = unchecked((uint)1);
+    public const uint kFSMountServerMountOnMountDir = unchecked((uint)4);
+    public const uint kFSMountServerSuppressConnectionUI = unchecked((uint)64);
+    public const uint kFSMountServerMountWithoutNotification = unchecked((uint)2);
+    public const uint kFSEjectVolumeForceEject = unchecked((uint)1);
+    public const uint kFSUnmountVolumeForceUnmount = unchecked((uint)1);
+    public const uint kFSFileOperationDefaultOptions = unchecked((uint)0);
+    public const uint kFSFileOperationOverwrite = unchecked((uint)1);
+    public const uint kFSFileOperationSkipSourcePermissionErrors = unchecked((uint)2);
+    public const uint kFSFileOperationDoNotMoveAcrossVolumes = unchecked((uint)4);
+    public const uint kFSFileOperationSkipPreflight = unchecked((uint)8);
+    public const uint kFSOperationStageUndefined = unchecked((uint)0);
+    public const uint kFSOperationStagePreflighting = unchecked((uint)1);
+    public const uint kFSOperationStageRunning = unchecked((uint)2);
+    public const uint kFSOperationStageComplete = unchecked((uint)3);
+    public const uint pleaseCacheBit = unchecked((uint)4);
+    public const uint pleaseCacheMask = unchecked((uint)16);
+    public const uint noCacheBit = unchecked((uint)5);
+    public const uint noCacheMask = unchecked((uint)32);
+    public const uint rdVerifyBit = unchecked((uint)6);
+    public const uint rdVerifyMask = unchecked((uint)64);
+    public const uint rdVerify = unchecked((uint)64);
+    public const uint forceReadBit = unchecked((uint)6);
+    public const uint forceReadMask = unchecked((uint)64);
+    public const uint newLineBit = unchecked((uint)7);
+    public const uint newLineMask = unchecked((uint)128);
+    public const uint newLineCharMask = unchecked((uint)65280);
+    public const uint kOwnerID2Name = unchecked((uint)1);
+    public const uint kGroupID2Name = unchecked((uint)2);
+    public const uint kOwnerName2ID = unchecked((uint)3);
+    public const uint kGroupName2ID = unchecked((uint)4);
+    public const uint kReturnNextUser = unchecked((uint)1);
+    public const uint kReturnNextGroup = unchecked((uint)2);
+    public const uint kReturnNextUG = unchecked((uint)3);
+    public const uint kVCBFlagsIdleFlushBit = unchecked((uint)3);
+    public const uint kVCBFlagsIdleFlushMask = unchecked((uint)8);
+    public const uint kVCBFlagsHFSPlusAPIsBit = unchecked((uint)4);
+    public const uint kVCBFlagsHFSPlusAPIsMask = unchecked((uint)16);
+    public const uint kVCBFlagsHardwareGoneBit = unchecked((uint)5);
+    public const uint kVCBFlagsHardwareGoneMask = unchecked((uint)32);
+    public const uint kVCBFlagsVolumeDirtyBit = unchecked((uint)15);
+    public const uint kVCBFlagsVolumeDirtyMask = unchecked((uint)32768);
+    public const uint kioVAtrbDefaultVolumeBit = unchecked((uint)5);
+    public const uint kioVAtrbDefaultVolumeMask = unchecked((uint)32);
+    public const uint kioVAtrbFilesOpenBit = unchecked((uint)6);
+    public const uint kioVAtrbFilesOpenMask = unchecked((uint)64);
+    public const uint kioVAtrbHardwareLockedBit = unchecked((uint)7);
+    public const uint kioVAtrbHardwareLockedMask = unchecked((uint)128);
+    public const uint kioVAtrbSoftwareLockedBit = unchecked((uint)15);
+    public const uint kioVAtrbSoftwareLockedMask = unchecked((uint)32768);
+    public const uint kioFlAttribLockedBit = unchecked((uint)0);
+    public const uint kioFlAttribLockedMask = unchecked((uint)1);
+    public const uint kioFlAttribResOpenBit = unchecked((uint)2);
+    public const uint kioFlAttribResOpenMask = unchecked((uint)4);
+    public const uint kioFlAttribDataOpenBit = unchecked((uint)3);
+    public const uint kioFlAttribDataOpenMask = unchecked((uint)8);
+    public const uint kioFlAttribDirBit = unchecked((uint)4);
+    public const uint kioFlAttribDirMask = unchecked((uint)16);
+    public const uint ioDirFlg = unchecked((uint)4);
+    public const uint ioDirMask = unchecked((uint)16);
+    public const uint kioFlAttribCopyProtBit = unchecked((uint)6);
+    public const uint kioFlAttribCopyProtMask = unchecked((uint)64);
+    public const uint kioFlAttribFileOpenBit = unchecked((uint)7);
+    public const uint kioFlAttribFileOpenMask = unchecked((uint)128);
+    public const uint kioFlAttribInSharedBit = unchecked((uint)2);
+    public const uint kioFlAttribInSharedMask = unchecked((uint)4);
+    public const uint kioFlAttribMountedBit = unchecked((uint)3);
+    public const uint kioFlAttribMountedMask = unchecked((uint)8);
+    public const uint kioFlAttribSharePointBit = unchecked((uint)5);
+    public const uint kioFlAttribSharePointMask = unchecked((uint)32);
+    public const uint kioFCBWriteBit = unchecked((uint)8);
+    public const uint kioFCBWriteMask = unchecked((uint)256);
+    public const uint kioFCBResourceBit = unchecked((uint)9);
+    public const uint kioFCBResourceMask = unchecked((uint)512);
+    public const uint kioFCBWriteLockedBit = unchecked((uint)10);
+    public const uint kioFCBWriteLockedMask = unchecked((uint)1024);
+    public const uint kioFCBLargeFileBit = unchecked((uint)11);
+    public const uint kioFCBLargeFileMask = unchecked((uint)2048);
+    public const uint kioFCBSharedWriteBit = unchecked((uint)12);
+    public const uint kioFCBSharedWriteMask = unchecked((uint)4096);
+    public const uint kioFCBFileLockedBit = unchecked((uint)13);
+    public const uint kioFCBFileLockedMask = unchecked((uint)8192);
+    public const uint kioFCBOwnClumpBit = unchecked((uint)14);
+    public const uint kioFCBOwnClumpMask = unchecked((uint)16384);
+    public const uint kioFCBModifiedBit = unchecked((uint)15);
+    public const uint kioFCBModifiedMask = unchecked((uint)32768);
+    public const uint kForkInfoFlagsWriteBit = unchecked((uint)0);
+    public const uint kForkInfoFlagsWriteMask = unchecked((uint)1);
+    public const uint kForkInfoFlagsResourceBit = unchecked((uint)1);
+    public const uint kForkInfoFlagsResourceMask = unchecked((uint)2);
+    public const uint kForkInfoFlagsWriteLockedBit = unchecked((uint)2);
+    public const uint kForkInfoFlagsWriteLockedMask = unchecked((uint)4);
+    public const uint kForkInfoFlagsLargeFileBit = unchecked((uint)3);
+    public const uint kForkInfoFlagsLargeFileMask = unchecked((uint)8);
+    public const uint kForkInfoFlagsSharedWriteBit = unchecked((uint)4);
+    public const uint kForkInfoFlagsSharedWriteMask = unchecked((uint)16);
+    public const uint kForkInfoFlagsFileLockedBit = unchecked((uint)5);
+    public const uint kForkInfoFlagsFileLockedMask = unchecked((uint)32);
+    public const uint kForkInfoFlagsOwnClumpBit = unchecked((uint)6);
+    public const uint kForkInfoFlagsOwnClumpMask = unchecked((uint)64);
+    public const uint kForkInfoFlagsModifiedBit = unchecked((uint)7);
+    public const uint kForkInfoFlagsModifiedMask = unchecked((uint)128);
+    public const uint kioACUserNoSeeFolderBit = unchecked((uint)0);
+    public const uint kioACUserNoSeeFolderMask = unchecked((uint)1);
+    public const uint kioACUserNoSeeFilesBit = unchecked((uint)1);
+    public const uint kioACUserNoSeeFilesMask = unchecked((uint)2);
+    public const uint kioACUserNoMakeChangesBit = unchecked((uint)2);
+    public const uint kioACUserNoMakeChangesMask = unchecked((uint)4);
+    public const uint kioACUserNotOwnerBit = unchecked((uint)7);
+    public const uint kioACUserNotOwnerMask = unchecked((uint)128);
+    public const int kioACAccessOwnerBit = unchecked((int)31);
+    public const int kioACAccessOwnerMask = unchecked((int)-2147483648);
+    public const int kioACAccessBlankAccessBit = unchecked((int)28);
+    public const int kioACAccessBlankAccessMask = unchecked((int)268435456);
+    public const int kioACAccessUserWriteBit = unchecked((int)26);
+    public const int kioACAccessUserWriteMask = unchecked((int)67108864);
+    public const int kioACAccessUserReadBit = unchecked((int)25);
+    public const int kioACAccessUserReadMask = unchecked((int)33554432);
+    public const int kioACAccessUserSearchBit = unchecked((int)24);
+    public const int kioACAccessUserSearchMask = unchecked((int)16777216);
+    public const int kioACAccessEveryoneWriteBit = unchecked((int)18);
+    public const int kioACAccessEveryoneWriteMask = unchecked((int)262144);
+    public const int kioACAccessEveryoneReadBit = unchecked((int)17);
+    public const int kioACAccessEveryoneReadMask = unchecked((int)131072);
+    public const int kioACAccessEveryoneSearchBit = unchecked((int)16);
+    public const int kioACAccessEveryoneSearchMask = unchecked((int)65536);
+    public const int kioACAccessGroupWriteBit = unchecked((int)10);
+    public const int kioACAccessGroupWriteMask = unchecked((int)1024);
+    public const int kioACAccessGroupReadBit = unchecked((int)9);
+    public const int kioACAccessGroupReadMask = unchecked((int)512);
+    public const int kioACAccessGroupSearchBit = unchecked((int)8);
+    public const int kioACAccessGroupSearchMask = unchecked((int)256);
+    public const int kioACAccessOwnerWriteBit = unchecked((int)2);
+    public const int kioACAccessOwnerWriteMask = unchecked((int)4);
+    public const int kioACAccessOwnerReadBit = unchecked((int)1);
+    public const int kioACAccessOwnerReadMask = unchecked((int)2);
+    public const int kioACAccessOwnerSearchBit = unchecked((int)0);
+    public const int kioACAccessOwnerSearchMask = unchecked((int)1);
+    public const int kfullPrivileges = unchecked((int)458759);
+    public const int kownerPrivileges = unchecked((int)7);
+    public const uint resSysRefBit = unchecked((uint)7);
+    public const uint resSysHeapBit = unchecked((uint)6);
+    public const uint resPurgeableBit = unchecked((uint)5);
+    public const uint resLockedBit = unchecked((uint)4);
+    public const uint resProtectedBit = unchecked((uint)3);
+    public const uint resPreloadBit = unchecked((uint)2);
+    public const uint resChangedBit = unchecked((uint)1);
+    public const uint resSysHeap = unchecked((uint)64);
+    public const uint resPurgeable = unchecked((uint)32);
+    public const uint resLocked = unchecked((uint)16);
+    public const uint resProtected = unchecked((uint)8);
+    public const uint resPreload = unchecked((uint)4);
+    public const uint resChanged = unchecked((uint)2);
+    public const uint mapReadOnlyBit = unchecked((uint)7);
+    public const uint mapCompactBit = unchecked((uint)6);
+    public const uint mapChangedBit = unchecked((uint)5);
+    public const uint mapReadOnly = unchecked((uint)128);
+    public const uint mapCompact = unchecked((uint)64);
+    public const uint mapChanged = unchecked((uint)32);
+    public const int kResFileNotOpened = unchecked((int)-1);
+    public const int kSystemResFile = unchecked((int)0);
+    public const uint kRsrcChainBelowSystemMap = unchecked((uint)0);
+    public const uint kRsrcChainBelowApplicationMap = unchecked((uint)1);
+    public const uint kRsrcChainAboveApplicationMap = unchecked((uint)2);
+    public const uint kRsrcChainAboveAllMaps = unchecked((uint)4);
+    public const uint kAppleManufacturer = unchecked((uint)1634758764);
+    public const uint kComponentResourceType = unchecked((uint)1953001063);
+    public const uint kComponentAliasResourceType = unchecked((uint)1952999265);
+    public const uint kAnyComponentType = unchecked((uint)0);
+    public const uint kAnyComponentSubType = unchecked((uint)0);
+    public const uint kAnyComponentManufacturer = unchecked((uint)0);
+    public const uint kAnyComponentFlagsMask = unchecked((uint)0);
+    public const uint cmpThreadSafe = unchecked((uint)268435456);
+    public const uint cmpIsMissing = unchecked((uint)536870912);
+    public const uint cmpWantsRegisterMessage = unchecked((uint)-2147483648);
+    public const int kComponentOpenSelect = unchecked((int)-1);
+    public const int kComponentCloseSelect = unchecked((int)-2);
+    public const int kComponentCanDoSelect = unchecked((int)-3);
+    public const int kComponentVersionSelect = unchecked((int)-4);
+    public const int kComponentRegisterSelect = unchecked((int)-5);
+    public const int kComponentTargetSelect = unchecked((int)-6);
+    public const int kComponentUnregisterSelect = unchecked((int)-7);
+    public const int kComponentGetMPWorkFunctionSelect = unchecked((int)-8);
+    public const int kComponentExecuteWiredActionSelect = unchecked((int)-9);
+    public const int kComponentGetPublicResourceSelect = unchecked((int)-10);
+    public const uint componentDoAutoVersion = unchecked((uint)1);
+    public const uint componentWantsUnregister = unchecked((uint)2);
+    public const uint componentAutoVersionIncludeFlags = unchecked((uint)4);
+    public const uint componentHasMultiplePlatforms = unchecked((uint)8);
+    public const uint componentLoadResident = unchecked((uint)16);
+    public const uint defaultComponentIdentical = unchecked((uint)0);
+    public const uint defaultComponentAnyFlags = unchecked((uint)1);
+    public const uint defaultComponentAnyManufacturer = unchecked((uint)2);
+    public const uint defaultComponentAnySubType = unchecked((uint)4);
+    public const uint defaultComponentAnyFlagsAnyManufacturer = unchecked((uint)3);
+    public const uint defaultComponentAnyFlagsAnyManufacturerAnySubType = unchecked((uint)7);
+    public const uint registerComponentGlobal = unchecked((uint)1);
+    public const uint registerComponentNoDuplicates = unchecked((uint)2);
+    public const uint registerComponentAfterExisting = unchecked((uint)4);
+    public const uint registerComponentAliasesOnly = unchecked((uint)8);
+    public const uint platform68k = unchecked((uint)1);
+    public const uint platformPowerPC = unchecked((uint)2);
+    public const uint platformInterpreted = unchecked((uint)3);
+    public const uint platformWin32 = unchecked((uint)4);
+    public const uint platformPowerPCNativeEntryPoint = unchecked((uint)5);
+    public const uint platformIA32NativeEntryPoint = unchecked((uint)6);
+    public const uint platformPowerPC64NativeEntryPoint = unchecked((uint)7);
+    public const uint platformX86_64NativeEntryPoint = unchecked((uint)8);
+    public const uint platformArm64NativeEntryPoint = unchecked((uint)9);
+    public const uint platformIRIXmips = unchecked((uint)1000);
+    public const uint platformSunOSsparc = unchecked((uint)1100);
+    public const uint platformSunOSintel = unchecked((uint)1101);
+    public const uint platformLinuxppc = unchecked((uint)1200);
+    public const uint platformLinuxintel = unchecked((uint)1201);
+    public const uint platformAIXppc = unchecked((uint)1300);
+    public const uint platformNeXTIntel = unchecked((uint)1400);
+    public const uint platformNeXTppc = unchecked((uint)1401);
+    public const uint platformNeXTsparc = unchecked((uint)1402);
+    public const uint platformNeXT68k = unchecked((uint)1403);
+    public const uint platformMacOSx86 = unchecked((uint)1500);
+    public const uint mpWorkFlagDoWork = unchecked((uint)1);
+    public const uint mpWorkFlagDoCompletion = unchecked((uint)2);
+    public const uint mpWorkFlagCopyWorkBlock = unchecked((uint)4);
+    public const uint mpWorkFlagDontBlock = unchecked((uint)8);
+    public const uint mpWorkFlagGetProcessorCount = unchecked((uint)16);
+    public const uint mpWorkFlagGetIsRunning = unchecked((uint)64);
+    public const uint cmpAliasNoFlags = unchecked((uint)0);
+    public const uint cmpAliasOnlyThisFile = unchecked((uint)1);
+    public const uint kCSAcceptAllComponentsMode = unchecked((uint)0);
+    public const uint kCSAcceptThreadSafeComponentsOnlyMode = unchecked((uint)1);
+    public const uint uppComponentFunctionImplementedProcInfo = unchecked((uint)752);
+    public const uint uppGetComponentVersionProcInfo = unchecked((uint)240);
+    public const uint uppComponentSetTargetProcInfo = unchecked((uint)1008);
+    public const uint uppCallComponentOpenProcInfo = unchecked((uint)1008);
+    public const uint uppCallComponentCloseProcInfo = unchecked((uint)1008);
+    public const uint uppCallComponentCanDoProcInfo = unchecked((uint)752);
+    public const uint uppCallComponentVersionProcInfo = unchecked((uint)240);
+    public const uint uppCallComponentRegisterProcInfo = unchecked((uint)240);
+    public const uint uppCallComponentTargetProcInfo = unchecked((uint)1008);
+    public const uint uppCallComponentUnregisterProcInfo = unchecked((uint)240);
+    public const uint uppCallComponentGetMPWorkFunctionProcInfo = unchecked((uint)4080);
+    public const uint uppCallComponentGetPublicResourceProcInfo = unchecked((uint)15344);
+    public const uint MPLibrary_MajorVersion = unchecked((uint)2);
+    public const uint MPLibrary_MinorVersion = unchecked((uint)3);
+    public const uint MPLibrary_Release = unchecked((uint)1);
+    public const uint MPLibrary_DevelopmentRevision = unchecked((uint)1);
+    public const uint kOpaqueAnyID = unchecked((uint)0);
+    public const uint kOpaqueProcessID = unchecked((uint)1);
+    public const uint kOpaqueTaskID = unchecked((uint)2);
+    public const uint kOpaqueTimerID = unchecked((uint)3);
+    public const uint kOpaqueQueueID = unchecked((uint)4);
+    public const uint kOpaqueSemaphoreID = unchecked((uint)5);
+    public const uint kOpaqueCriticalRegionID = unchecked((uint)6);
+    public const uint kOpaqueCpuID = unchecked((uint)7);
+    public const uint kOpaqueAddressSpaceID = unchecked((uint)8);
+    public const uint kOpaqueEventID = unchecked((uint)9);
+    public const uint kOpaqueCoherenceID = unchecked((uint)10);
+    public const uint kOpaqueAreaID = unchecked((uint)11);
+    public const uint kOpaqueNotificationID = unchecked((uint)12);
+    public const uint kOpaqueConsoleID = unchecked((uint)13);
+    public const uint kMPNoID = unchecked((uint)0);
+    public const int kDurationImmediate = unchecked((int)0);
+    public const int kDurationForever = unchecked((int)2147483647);
+    public const int kDurationMillisecond = unchecked((int)1);
+    public const int kDurationMicrosecond = unchecked((int)-1);
+    public const uint kMPCreateTaskSuspendedMask = unchecked((uint)1);
+    public const uint kMPCreateTaskTakesAllExceptionsMask = unchecked((uint)2);
+    public const uint kMPCreateTaskNotDebuggableMask = unchecked((uint)4);
+    public const uint kMPCreateTaskValidOptionsMask = unchecked((uint)7);
+    public const uint kMPPreserveTimerIDMask = unchecked((uint)1);
+    public const uint kMPTimeIsDeltaMask = unchecked((uint)2);
+    public const uint kMPTimeIsDurationMask = unchecked((uint)4);
+    public const uint kMPMaxAllocSize = unchecked((uint)1073741824);
+    public const uint kMPAllocateDefaultAligned = unchecked((uint)0);
+    public const uint kMPAllocate8ByteAligned = unchecked((uint)3);
+    public const uint kMPAllocate16ByteAligned = unchecked((uint)4);
+    public const uint kMPAllocate32ByteAligned = unchecked((uint)5);
+    public const uint kMPAllocate1024ByteAligned = unchecked((uint)10);
+    public const uint kMPAllocate4096ByteAligned = unchecked((uint)12);
+    public const uint kMPAllocateMaxAlignment = unchecked((uint)16);
+    public const uint kMPAllocateAltiVecAligned = unchecked((uint)4);
+    public const uint kMPAllocateVMXAligned = unchecked((uint)4);
+    public const uint kMPAllocateVMPageAligned = unchecked((uint)254);
+    public const uint kMPAllocateInterlockAligned = unchecked((uint)255);
+    public const uint kMPAllocateClearMask = unchecked((uint)1);
+    public const uint kMPAllocateGloballyMask = unchecked((uint)2);
+    public const uint kMPAllocateResidentMask = unchecked((uint)4);
+    public const uint kMPAllocateNoGrowthMask = unchecked((uint)16);
+    public const uint kMPAllocateNoCreateMask = unchecked((uint)32);
+    public const uint kMPTaskStateRegisters = unchecked((uint)0);
+    public const uint kMPTaskStateFPU = unchecked((uint)1);
+    public const uint kMPTaskStateVectors = unchecked((uint)2);
+    public const uint kMPTaskStateMachine = unchecked((uint)3);
+    public const uint kMPTaskState32BitMemoryException = unchecked((uint)4);
+    public const uint kMPTaskStateTaskInfo = unchecked((uint)5);
+    public const uint kMPTaskPropagate = unchecked((uint)0);
+    public const uint kMPTaskResumeStep = unchecked((uint)1);
+    public const uint kMPTaskResumeBranch = unchecked((uint)2);
+    public const uint kMPTaskResumeMask = unchecked((uint)0);
+    public const uint kMPTaskPropagateMask = unchecked((uint)1);
+    public const uint kMPTaskResumeStepMask = unchecked((uint)2);
+    public const uint kMPTaskResumeBranchMask = unchecked((uint)4);
+    public const uint kMPTaskBlocked = unchecked((uint)0);
+    public const uint kMPTaskReady = unchecked((uint)1);
+    public const uint kMPTaskRunning = unchecked((uint)2);
+    public const uint kMPTaskInfoVersion = unchecked((uint)3);
+    public const uint kMPLowLevelDebugger = unchecked((uint)0);
+    public const uint kMPMidLevelDebugger = unchecked((uint)268435456);
+    public const uint kMPHighLevelDebugger = unchecked((uint)536870912);
+    public const uint kMPAnyRemoteContext = unchecked((uint)0);
+    public const uint kMPOwningProcessRemoteContext = unchecked((uint)1);
+    public const uint kMPInterruptRemoteContext = unchecked((uint)2);
+    public const uint kMPAsyncInterruptRemoteContext = unchecked((uint)3);
+    public const uint kFSAliasInfoNone = unchecked((uint)0);
+    public const uint kFSAliasInfoVolumeCreateDate = unchecked((uint)1);
+    public const uint kFSAliasInfoTargetCreateDate = unchecked((uint)2);
+    public const uint kFSAliasInfoFinderInfo = unchecked((uint)4);
+    public const uint kFSAliasInfoIsDirectory = unchecked((uint)8);
+    public const uint kFSAliasInfoIDs = unchecked((uint)16);
+    public const uint kFSAliasInfoFSInfo = unchecked((uint)32);
+    public const uint kFSAliasInfoVolumeFlags = unchecked((uint)64);
+    public const uint rAliasType = unchecked((uint)1634494835);
+    public const uint kARMMountVol = unchecked((uint)1);
+    public const uint kARMNoUI = unchecked((uint)2);
+    public const uint kARMMultVols = unchecked((uint)8);
+    public const uint kARMSearch = unchecked((uint)256);
+    public const uint kARMSearchMore = unchecked((uint)512);
+    public const uint kARMSearchRelFirst = unchecked((uint)1024);
+    public const uint kARMTryFileIDFirst = unchecked((uint)2048);
+    public const int asiZoneName = unchecked((int)-3);
+    public const int asiServerName = unchecked((int)-2);
+    public const int asiVolumeName = unchecked((int)-1);
+    public const int asiAliasName = unchecked((int)0);
+    public const int asiParentName = unchecked((int)1);
+    public const uint kResolveAliasFileNoUI = unchecked((uint)1);
+    public const uint kResolveAliasTryFileIDFirst = unchecked((uint)2);
+    public const uint kLocaleLanguageMask = unchecked((uint)1);
+    public const uint kLocaleLanguageVariantMask = unchecked((uint)2);
+    public const uint kLocaleScriptMask = unchecked((uint)4);
+    public const uint kLocaleScriptVariantMask = unchecked((uint)8);
+    public const uint kLocaleRegionMask = unchecked((uint)16);
+    public const uint kLocaleRegionVariantMask = unchecked((uint)32);
+    public const uint kLocaleAllPartsMask = unchecked((uint)63);
+    public const uint kLocaleNameMask = unchecked((uint)1);
+    public const uint kLocaleOperationVariantNameMask = unchecked((uint)2);
+    public const uint kLocaleAndVariantNameMask = unchecked((uint)3);
+    public const uint kBlessedBusErrorBait = unchecked((uint)1760651505);
+    public const uint k68kInterruptLevelMask = unchecked((uint)7);
+    public const uint kInVBLTaskMask = unchecked((uint)16);
+    public const uint kInDeferredTaskMask = unchecked((uint)32);
+    public const uint kInSecondaryIntHandlerMask = unchecked((uint)64);
+    public const uint kInNestedInterruptMask = unchecked((uint)128);
+    public const uint kComponentDebugOption = unchecked((uint)0);
+    public const uint kGetDebugOption = unchecked((uint)1);
+    public const uint kSetDebugOption = unchecked((uint)2);
+    public const uint kWriteReference = unchecked((uint)0);
+    public const uint kReadReference = unchecked((uint)1);
+    public const uint kFetchReference = unchecked((uint)2);
+    public const uint writeReference = unchecked((uint)0);
+    public const uint readReference = unchecked((uint)1);
+    public const uint fetchReference = unchecked((uint)2);
+    public const uint kUnknownException = unchecked((uint)0);
+    public const uint kIllegalInstructionException = unchecked((uint)1);
+    public const uint kTrapException = unchecked((uint)2);
+    public const uint kAccessException = unchecked((uint)3);
+    public const uint kUnmappedMemoryException = unchecked((uint)4);
+    public const uint kExcludedMemoryException = unchecked((uint)5);
+    public const uint kReadOnlyMemoryException = unchecked((uint)6);
+    public const uint kUnresolvablePageFaultException = unchecked((uint)7);
+    public const uint kPrivilegeViolationException = unchecked((uint)8);
+    public const uint kTraceException = unchecked((uint)9);
+    public const uint kInstructionBreakpointException = unchecked((uint)10);
+    public const uint kDataBreakpointException = unchecked((uint)11);
+    public const uint kIntegerException = unchecked((uint)12);
+    public const uint kFloatingPointException = unchecked((uint)13);
+    public const uint kStackOverflowException = unchecked((uint)14);
+    public const uint kTaskTerminationException = unchecked((uint)15);
+    public const uint kTaskCreationException = unchecked((uint)16);
+    public const uint kDataAlignmentException = unchecked((uint)17);
+    public const int durationMicrosecond = unchecked((int)-1);
+    public const int durationMillisecond = unchecked((int)1);
+    public const int durationSecond = unchecked((int)1000);
+    public const int durationMinute = unchecked((int)60000);
+    public const int durationHour = unchecked((int)3600000);
+    public const int durationDay = unchecked((int)86400000);
+    public const int durationNoWait = unchecked((int)0);
+    public const int durationForever = unchecked((int)2147483647);
+    public const uint fVNumber = unchecked((uint)0);
+    public const uint fPositive = unchecked((uint)0);
+    public const uint fNegative = unchecked((uint)1);
+    public const uint fZero = unchecked((uint)2);
+    public const uint fFormatOK = unchecked((uint)0);
+    public const uint fBestGuess = unchecked((uint)1);
+    public const uint fOutOfSynch = unchecked((uint)2);
+    public const uint fSpuriousChars = unchecked((uint)3);
+    public const uint fMissingDelimiter = unchecked((uint)4);
+    public const uint fExtraDecimal = unchecked((uint)5);
+    public const uint fMissingLiteral = unchecked((uint)6);
+    public const uint fExtraExp = unchecked((uint)7);
+    public const uint fFormatOverflow = unchecked((uint)8);
+    public const uint fFormStrIsNAN = unchecked((uint)9);
+    public const uint fBadPartsTable = unchecked((uint)10);
+    public const uint fExtraPercent = unchecked((uint)11);
+    public const uint fExtraSeparator = unchecked((uint)12);
+    public const uint fEmptyFormatString = unchecked((uint)13);
+    public const int systemCurLang = unchecked((int)-2);
+    public const int systemDefLang = unchecked((int)-3);
+    public const int currentCurLang = unchecked((int)-4);
+    public const int currentDefLang = unchecked((int)-5);
+    public const int scriptCurLang = unchecked((int)-6);
+    public const int scriptDefLang = unchecked((int)-7);
+    public const int iuSystemCurLang = unchecked((int)-2);
+    public const int iuSystemDefLang = unchecked((int)-3);
+    public const int iuCurrentCurLang = unchecked((int)-4);
+    public const int iuCurrentDefLang = unchecked((int)-5);
+    public const int iuScriptCurLang = unchecked((int)-6);
+    public const int iuScriptDefLang = unchecked((int)-7);
+    public const uint kUCKeyOutputStateIndexMask = unchecked((uint)16384);
+    public const uint kUCKeyOutputSequenceIndexMask = unchecked((uint)32768);
+    public const uint kUCKeyOutputTestForIndexMask = unchecked((uint)49152);
+    public const uint kUCKeyOutputGetIndexMask = unchecked((uint)16383);
+    public const uint kUCKeyStateEntryTerminalFormat = unchecked((uint)1);
+    public const uint kUCKeyStateEntryRangeFormat = unchecked((uint)2);
+    public const uint kUCKeyLayoutHeaderFormat = unchecked((uint)4098);
+    public const uint kUCKeyLayoutFeatureInfoFormat = unchecked((uint)8193);
+    public const uint kUCKeyModifiersToTableNumFormat = unchecked((uint)12289);
+    public const uint kUCKeyToCharTableIndexFormat = unchecked((uint)16385);
+    public const uint kUCKeyStateRecordsIndexFormat = unchecked((uint)20481);
+    public const uint kUCKeyStateTerminatorsFormat = unchecked((uint)24577);
+    public const uint kUCKeySequenceDataIndexFormat = unchecked((uint)28673);
+    public const uint kUCKeyActionDown = unchecked((uint)0);
+    public const uint kUCKeyActionUp = unchecked((uint)1);
+    public const uint kUCKeyActionAutoKey = unchecked((uint)2);
+    public const uint kUCKeyActionDisplay = unchecked((uint)3);
+    public const uint kUCKeyTranslateNoDeadKeysBit = unchecked((uint)0);
+    public const uint kUCKeyTranslateNoDeadKeysMask = unchecked((uint)1);
+    public const uint kUnicodeCollationClass = unchecked((uint)1969450860);
+    public const uint kUCCollateComposeInsensitiveMask = unchecked((uint)2);
+    public const uint kUCCollateWidthInsensitiveMask = unchecked((uint)4);
+    public const uint kUCCollateCaseInsensitiveMask = unchecked((uint)8);
+    public const uint kUCCollateDiacritInsensitiveMask = unchecked((uint)16);
+    public const uint kUCCollatePunctuationSignificantMask = unchecked((uint)32768);
+    public const uint kUCCollateDigitsOverrideMask = unchecked((uint)65536);
+    public const uint kUCCollateDigitsAsNumberMask = unchecked((uint)131072);
+    public const uint kUCCollateStandardOptions = unchecked((uint)6);
+    public const uint kUCCollateTypeHFSExtended = unchecked((uint)1);
+    public const uint kUCCollateTypeSourceMask = unchecked((uint)255);
+    public const uint kUCCollateTypeShiftBits = unchecked((uint)24);
+    public const uint kUCCollateTypeMask = unchecked((uint)-16777216);
+    public const uint kUCTSDirectionNext = unchecked((uint)0);
+    public const uint kUCTSDirectionPrevious = unchecked((uint)1);
+    public const uint kUCTSOptionsNoneMask = unchecked((uint)0);
+    public const uint kUCTSOptionsReleaseStringMask = unchecked((uint)1);
+    public const uint kUCTSOptionsDataIsOrderedMask = unchecked((uint)2);
+    public const uint kUCTypeSelectMaxListSize = unchecked((uint)-1);
+    public const uint kUnicodeTextBreakClass = unchecked((uint)1969386091);
+    public const uint kUCTextBreakCharMask = unchecked((uint)1);
+    public const uint kUCTextBreakClusterMask = unchecked((uint)4);
+    public const uint kUCTextBreakWordMask = unchecked((uint)16);
+    public const uint kUCTextBreakLineMask = unchecked((uint)64);
+    public const uint kUCTextBreakParagraphMask = unchecked((uint)256);
+    public const uint kUCTextBreakLeadingEdgeMask = unchecked((uint)1);
+    public const uint kUCTextBreakGoBackwardsMask = unchecked((uint)2);
+    public const uint kUCTextBreakIterateMask = unchecked((uint)4);
+    public const uint GREATERTHAN = unchecked((uint)0);
+    public const uint LESSTHAN = unchecked((uint)1);
+    public const uint EQUALTO = unchecked((uint)2);
+    public const uint UNORDERED = unchecked((uint)3);
+    public const uint kTECSignature = unchecked((uint)1701733238);
+    public const uint kTECUnicodePluginSignature = unchecked((uint)1886744169);
+    public const uint kTECJapanesePluginSignature = unchecked((uint)1886023790);
+    public const uint kTECChinesePluginSignature = unchecked((uint)1887070319);
+    public const uint kTECKoreanPluginSignature = unchecked((uint)1886089074);
+    public const uint kTECInternetNameDefaultUsageMask = unchecked((uint)0);
+    public const uint kTECInternetNameStrictUsageMask = unchecked((uint)1);
+    public const uint kTECInternetNameTolerantUsageMask = unchecked((uint)2);
+    public const int kTEC_MIBEnumDontCare = unchecked((int)-1);
+    public const uint kTECDisableFallbacksBit = unchecked((uint)16);
+    public const uint kTECDisableLooseMappingsBit = unchecked((uint)17);
+    public const uint kTECDisableFallbacksMask = unchecked((uint)65536);
+    public const uint kTECDisableLooseMappingsMask = unchecked((uint)131072);
+    public const int kUnicodeUseLatestMapping = unchecked((int)-1);
+    public const int kUnicodeUseHFSPlusMapping = unchecked((int)4);
+    public const uint kUnicodeUseFallbacksBit = unchecked((uint)0);
+    public const uint kUnicodeKeepInfoBit = unchecked((uint)1);
+    public const uint kUnicodeDirectionalityBits = unchecked((uint)2);
+    public const uint kUnicodeVerticalFormBit = unchecked((uint)4);
+    public const uint kUnicodeLooseMappingsBit = unchecked((uint)5);
+    public const uint kUnicodeStringUnterminatedBit = unchecked((uint)6);
+    public const uint kUnicodeTextRunBit = unchecked((uint)7);
+    public const uint kUnicodeKeepSameEncodingBit = unchecked((uint)8);
+    public const uint kUnicodeForceASCIIRangeBit = unchecked((uint)9);
+    public const uint kUnicodeNoHalfwidthCharsBit = unchecked((uint)10);
+    public const uint kUnicodeTextRunHeuristicsBit = unchecked((uint)11);
+    public const uint kUnicodeMapLineFeedToReturnBit = unchecked((uint)12);
+    public const uint kUnicodeUseExternalEncodingFormBit = unchecked((uint)13);
+    public const uint kUnicodeUseFallbacksMask = unchecked((uint)1);
+    public const uint kUnicodeKeepInfoMask = unchecked((uint)2);
+    public const uint kUnicodeDirectionalityMask = unchecked((uint)12);
+    public const uint kUnicodeVerticalFormMask = unchecked((uint)16);
+    public const uint kUnicodeLooseMappingsMask = unchecked((uint)32);
+    public const uint kUnicodeStringUnterminatedMask = unchecked((uint)64);
+    public const uint kUnicodeTextRunMask = unchecked((uint)128);
+    public const uint kUnicodeKeepSameEncodingMask = unchecked((uint)256);
+    public const uint kUnicodeForceASCIIRangeMask = unchecked((uint)512);
+    public const uint kUnicodeNoHalfwidthCharsMask = unchecked((uint)1024);
+    public const uint kUnicodeTextRunHeuristicsMask = unchecked((uint)2048);
+    public const uint kUnicodeMapLineFeedToReturnMask = unchecked((uint)4096);
+    public const uint kUnicodeUseExternalEncodingFormMask = unchecked((uint)8192);
+    public const uint kUnicodeDefaultDirection = unchecked((uint)0);
+    public const uint kUnicodeLeftToRight = unchecked((uint)1);
+    public const uint kUnicodeRightToLeft = unchecked((uint)2);
+    public const uint kUnicodeDefaultDirectionMask = unchecked((uint)0);
+    public const uint kUnicodeLeftToRightMask = unchecked((uint)4);
+    public const uint kUnicodeRightToLeftMask = unchecked((uint)8);
+    public const uint kUnicodeMatchUnicodeBaseBit = unchecked((uint)0);
+    public const uint kUnicodeMatchUnicodeVariantBit = unchecked((uint)1);
+    public const uint kUnicodeMatchUnicodeFormatBit = unchecked((uint)2);
+    public const uint kUnicodeMatchOtherBaseBit = unchecked((uint)3);
+    public const uint kUnicodeMatchOtherVariantBit = unchecked((uint)4);
+    public const uint kUnicodeMatchOtherFormatBit = unchecked((uint)5);
+    public const uint kUnicodeMatchUnicodeBaseMask = unchecked((uint)1);
+    public const uint kUnicodeMatchUnicodeVariantMask = unchecked((uint)2);
+    public const uint kUnicodeMatchUnicodeFormatMask = unchecked((uint)4);
+    public const uint kUnicodeMatchOtherBaseMask = unchecked((uint)8);
+    public const uint kUnicodeMatchOtherVariantMask = unchecked((uint)16);
+    public const uint kUnicodeMatchOtherFormatMask = unchecked((uint)32);
+    public const uint kUnicodeFallbackSequencingBits = unchecked((uint)0);
+    public const uint kUnicodeFallbackSequencingMask = unchecked((uint)3);
+    public const uint kUnicodeFallbackInterruptSafeMask = unchecked((uint)4);
+    public const uint kUnicodeFallbackDefaultOnly = unchecked((uint)0);
+    public const uint kUnicodeFallbackCustomOnly = unchecked((uint)1);
+    public const uint kUnicodeFallbackDefaultFirst = unchecked((uint)2);
+    public const uint kUnicodeFallbackCustomFirst = unchecked((uint)3);
+    public const uint kReadyThreadState = unchecked((uint)0);
+    public const uint kStoppedThreadState = unchecked((uint)1);
+    public const uint kRunningThreadState = unchecked((uint)2);
+    public const uint kCooperativeThread = unchecked((uint)1);
+    public const uint kPreemptiveThread = unchecked((uint)2);
+    public const uint kNoThreadID = unchecked((uint)0);
+    public const uint kCurrentThreadID = unchecked((uint)1);
+    public const uint kApplicationThreadID = unchecked((uint)2);
+    public const uint kNewSuspend = unchecked((uint)1);
+    public const uint kUsePremadeThread = unchecked((uint)2);
+    public const uint kCreateIfNeeded = unchecked((uint)4);
+    public const uint kFPUNotNeeded = unchecked((uint)8);
+    public const uint kExactMatchThread = unchecked((uint)16);
+    public const int kOnSystemDisk = unchecked((int)-32768);
+    public const int kOnAppropriateDisk = unchecked((int)-32767);
+    public const int kSystemDomain = unchecked((int)-32766);
+    public const int kLocalDomain = unchecked((int)-32765);
+    public const int kNetworkDomain = unchecked((int)-32764);
+    public const int kUserDomain = unchecked((int)-32763);
+    public const int kFolderManagerLastDomain = unchecked((int)-32760);
+    public const int kClassicDomain = unchecked((int)-32762);
+    public const int kLastDomainConstant = unchecked((int)-32760);
+    public const uint kCreateFolder = unchecked((uint)1);
+    public const uint kDontCreateFolder = unchecked((uint)0);
+    public const uint kDesktopFolderType = unchecked((uint)1684370283);
+    public const uint kTrashFolderType = unchecked((uint)1953657704);
+    public const uint kWhereToEmptyTrashFolderType = unchecked((uint)1701671028);
+    public const uint kFontsFolderType = unchecked((uint)1718578804);
+    public const uint kPreferencesFolderType = unchecked((uint)1886545254);
+    public const uint kSystemPreferencesFolderType = unchecked((uint)1936749158);
+    public const uint kTemporaryFolderType = unchecked((uint)1952804208);
+    public const uint kChewableItemsFolderType = unchecked((uint)1718382196);
+    public const uint kTemporaryItemsInCacheDataFolderType = unchecked((uint)1987341680);
+    public const uint kApplicationsFolderType = unchecked((uint)1634758771);
+    public const uint kVolumeRootFolderType = unchecked((uint)1919905652);
+    public const uint kDomainTopLevelFolderType = unchecked((uint)1685352304);
+    public const uint kDomainLibraryFolderType = unchecked((uint)1684826466);
+    public const uint kUsersFolderType = unchecked((uint)1970500211);
+    public const uint kCurrentUserFolderType = unchecked((uint)1668641650);
+    public const uint kSharedUserDataFolderType = unchecked((uint)1935958388);
+    public const uint kDocumentsFolderType = unchecked((uint)1685021555);
+    public const uint kPictureDocumentsFolderType = unchecked((uint)1885630307);
+    public const uint kMovieDocumentsFolderType = unchecked((uint)1835298659);
+    public const uint kMusicDocumentsFolderType = unchecked((uint)-1251709085);
+    public const uint kInternetSitesFolderType = unchecked((uint)1936290917);
+    public const uint kPublicFolderType = unchecked((uint)1886741090);
+    public const uint kDropBoxFolderType = unchecked((uint)1685221232);
+    public const uint kSharedLibrariesFolderType = unchecked((uint)-999528094);
+    public const uint kVoicesFolderType = unchecked((uint)1719037795);
+    public const uint kUtilitiesFolderType = unchecked((uint)1970563524);
+    public const uint kThemesFolderType = unchecked((uint)1953000805);
+    public const uint kFavoritesFolderType = unchecked((uint)1717663347);
+    public const uint kInternetSearchSitesFolderType = unchecked((uint)1769173862);
+    public const uint kInstallerLogsFolderType = unchecked((uint)1768712038);
+    public const uint kScriptsFolderType = unchecked((uint)1935897284);
+    public const uint kFolderActionsFolderType = unchecked((uint)1717662566);
+    public const uint kSpeakableItemsFolderType = unchecked((uint)1936747369);
+    public const uint kKeychainFolderType = unchecked((uint)1801676910);
+    public const uint kColorSyncFolderType = unchecked((uint)1937337955);
+    public const uint kColorSyncCMMFolderType = unchecked((uint)1667460461);
+    public const uint kColorSyncScriptingFolderType = unchecked((uint)1668506482);
+    public const uint kPrintersFolderType = unchecked((uint)1768779890);
+    public const uint kSpeechFolderType = unchecked((uint)1936745320);
+    public const uint kCarbonLibraryFolderType = unchecked((uint)1667330658);
+    public const uint kDocumentationFolderType = unchecked((uint)1768842863);
+    public const uint kISSDownloadsFolderType = unchecked((uint)1769173860);
+    public const uint kUserSpecificTmpFolderType = unchecked((uint)1970564464);
+    public const uint kCachedDataFolderType = unchecked((uint)1667326824);
+    public const uint kFrameworksFolderType = unchecked((uint)1718772077);
+    public const uint kPrivateFrameworksFolderType = unchecked((uint)1885762157);
+    public const uint kClassicDesktopFolderType = unchecked((uint)1935962987);
+    public const uint kSystemSoundsFolderType = unchecked((uint)1936944740);
+    public const uint kComponentsFolderType = unchecked((uint)1668116580);
+    public const uint kQuickTimeComponentsFolderType = unchecked((uint)2003004784);
+    public const uint kCoreServicesFolderType = unchecked((uint)1668510326);
+    public const uint kAudioSupportFolderType = unchecked((uint)1633970543);
+    public const uint kAudioPresetsFolderType = unchecked((uint)1634759540);
+    public const uint kAudioSoundsFolderType = unchecked((uint)1634954852);
+    public const uint kAudioSoundBanksFolderType = unchecked((uint)1650552427);
+    public const uint kAudioAlertSoundsFolderType = unchecked((uint)1634497140);
+    public const uint kAudioPlugInsFolderType = unchecked((uint)1634757735);
+    public const uint kAudioComponentsFolderType = unchecked((uint)1633906032);
+    public const uint kKernelExtensionsFolderType = unchecked((uint)1801812084);
+    public const uint kDirectoryServicesFolderType = unchecked((uint)1685287542);
+    public const uint kDirectoryServicesPlugInsFolderType = unchecked((uint)1685089383);
+    public const uint kInstallerReceiptsFolderType = unchecked((uint)1919119476);
+    public const uint kFileSystemSupportFolderType = unchecked((uint)1718843763);
+    public const uint kAppleShareSupportFolderType = unchecked((uint)1936220530);
+    public const uint kAppleShareAuthenticationFolderType = unchecked((uint)1635087464);
+    public const uint kMIDIDriversFolderType = unchecked((uint)1835623529);
+    public const uint kKeyboardLayoutsFolderType = unchecked((uint)1802264953);
+    public const uint kIndexFilesFolderType = unchecked((uint)1768842360);
+    public const uint kFindByContentIndexesFolderType = unchecked((uint)1717724024);
+    public const uint kManagedItemsFolderType = unchecked((uint)1835101799);
+    public const uint kBootTimeStartupItemsFolderType = unchecked((uint)1701671034);
+    public const uint kAutomatorWorkflowsFolderType = unchecked((uint)1718382455);
+    public const uint kAutosaveInformationFolderType = unchecked((uint)1634951542);
+    public const uint kSpotlightSavedSearchesFolderType = unchecked((uint)1936748404);
+    public const uint kSpotlightImportersFolderType = unchecked((uint)1936289136);
+    public const uint kSpotlightMetadataCacheFolderType = unchecked((uint)1935893352);
+    public const uint kInputManagersFolderType = unchecked((uint)1768845428);
+    public const uint kInputMethodsFolderType = unchecked((uint)1768845414);
+    public const uint kLibraryAssistantsFolderType = unchecked((uint)1634956396);
+    public const uint kAudioDigidesignFolderType = unchecked((uint)1633970535);
+    public const uint kAudioVSTFolderType = unchecked((uint)1635152756);
+    public const uint kColorPickersFolderType = unchecked((uint)1668311922);
+    public const uint kCompositionsFolderType = unchecked((uint)1668116595);
+    public const uint kFontCollectionsFolderType = unchecked((uint)1718510444);
+    public const uint kiMovieFolderType = unchecked((uint)1768779638);
+    public const uint kiMoviePlugInsFolderType = unchecked((uint)1768779881);
+    public const uint kiMovieSoundEffectsFolderType = unchecked((uint)1768780645);
+    public const uint kDownloadsFolderType = unchecked((uint)1685026670);
+    public const uint kColorSyncProfilesFolderType = unchecked((uint)1886547814);
+    public const uint kApplicationSupportFolderType = unchecked((uint)1634956656);
+    public const uint kTextEncodingsFolderType = unchecked((uint)-999004808);
+    public const uint kPrinterDescriptionFolderType = unchecked((uint)1886413926);
+    public const uint kPrinterDriverFolderType = unchecked((uint)-999263644);
+    public const uint kScriptingAdditionsFolderType = unchecked((uint)-999070862);
+    public const uint kClassicPreferencesFolderType = unchecked((uint)1668313702);
+    public const uint kQuickLookFolderType = unchecked((uint)1902928747);
+    public const uint kServicesFolderType = unchecked((uint)1937138547);
+    public const uint kSystemFolderType = unchecked((uint)1835098995);
+    public const uint kSystemDesktopFolderType = unchecked((uint)1935962987);
+    public const uint kSystemTrashFolderType = unchecked((uint)1937011315);
+    public const uint kPrintMonitorDocsFolderType = unchecked((uint)1886547572);
+    public const uint kALMModulesFolderType = unchecked((uint)2002873451);
+    public const uint kALMPreferencesFolderType = unchecked((uint)1953655152);
+    public const uint kALMLocationsFolderType = unchecked((uint)1717660780);
+    public const uint kAppleExtrasFolderType = unchecked((uint)1634040004);
+    public const uint kContextualMenuItemsFolderType = unchecked((uint)1668116085);
+    public const uint kMacOSReadMesFolderType = unchecked((uint)1836020420);
+    public const uint kStartupFolderType = unchecked((uint)1937011316);
+    public const uint kShutdownFolderType = unchecked((uint)1936221286);
+    public const uint kAppleMenuFolderType = unchecked((uint)1634561653);
+    public const uint kControlPanelFolderType = unchecked((uint)1668575852);
+    public const uint kSystemControlPanelFolderType = unchecked((uint)1935897708);
+    public const uint kExtensionFolderType = unchecked((uint)1702392942);
+    public const uint kExtensionDisabledFolderType = unchecked((uint)1702392900);
+    public const uint kControlPanelDisabledFolderType = unchecked((uint)1668575812);
+    public const uint kSystemExtensionDisabledFolderType = unchecked((uint)1835098948);
+    public const uint kStartupItemsDisabledFolderType = unchecked((uint)1937011268);
+    public const uint kShutdownItemsDisabledFolderType = unchecked((uint)1936221252);
+    public const uint kAssistantsFolderType = unchecked((uint)1634956484);
+    public const uint kStationeryFolderType = unchecked((uint)1868854132);
+    public const uint kOpenDocFolderType = unchecked((uint)1868853092);
+    public const uint kOpenDocShellPlugInsFolderType = unchecked((uint)1868854128);
+    public const uint kEditorsFolderType = unchecked((uint)1868850532);
+    public const uint kOpenDocEditorsFolderType = unchecked((uint)-999332762);
+    public const uint kOpenDocLibrariesFolderType = unchecked((uint)1868852322);
+    public const uint kGenEditorsFolderType = unchecked((uint)-999988119);
+    public const uint kHelpFolderType = unchecked((uint)-999789456);
+    public const uint kInternetPlugInFolderType = unchecked((uint)-999398028);
+    public const uint kModemScriptsFolderType = unchecked((uint)-999461020);
+    public const uint kControlStripModulesFolderType = unchecked((uint)1935959414);
+    public const uint kInternetFolderType = unchecked((uint)1768846532);
+    public const uint kAppearanceFolderType = unchecked((uint)1634758770);
+    public const uint kSoundSetsFolderType = unchecked((uint)1936614515);
+    public const uint kDesktopPicturesFolderType = unchecked((uint)1685352644);
+    public const uint kFindSupportFolderType = unchecked((uint)1718510707);
+    public const uint kRecentApplicationsFolderType = unchecked((uint)1918988400);
+    public const uint kRecentDocumentsFolderType = unchecked((uint)1919184739);
+    public const uint kRecentServersFolderType = unchecked((uint)1920169586);
+    public const uint kLauncherItemsFolderType = unchecked((uint)1818326382);
+    public const uint kQuickTimeExtensionsFolderType = unchecked((uint)1903453560);
+    public const uint kDisplayExtensionsFolderType = unchecked((uint)1685287020);
+    public const uint kMultiprocessingFolderType = unchecked((uint)1836087398);
+    public const uint kPrintingPlugInsFolderType = unchecked((uint)1886415975);
+    public const uint kAppleshareAutomountServerAliasesFolderType = unchecked((uint)1936881348);
+    public const uint kVolumeSettingsFolderType = unchecked((uint)1987274340);
+    public const uint kPreMacOS91ApplicationsFolderType = unchecked((uint)-1938788237);
+    public const uint kPreMacOS91InstallerLogsFolderType = unchecked((uint)-1804834970);
+    public const uint kPreMacOS91AssistantsFolderType = unchecked((uint)-1938590524);
+    public const uint kPreMacOS91UtilitiesFolderType = unchecked((uint)-1619760700);
+    public const uint kPreMacOS91AppleExtrasFolderType = unchecked((uint)-1939507004);
+    public const uint kPreMacOS91MacOSReadMesFolderType = unchecked((uint)-1250987324);
+    public const uint kPreMacOS91InternetFolderType = unchecked((uint)-1804700476);
+    public const uint kPreMacOS91AutomountedServersFolderType = unchecked((uint)-1485670716);
+    public const uint kPreMacOS91StationeryFolderType = unchecked((uint)-1083935884);
+    public const uint kLocalesFolderType = unchecked((uint)-999526557);
+    public const uint kFindByContentPluginsFolderType = unchecked((uint)1717724016);
+    public const uint kFindByContentFolderType = unchecked((uint)1717724006);
+    public const uint kMagicTemporaryItemsFolderType = unchecked((uint)1836346736);
+    public const uint kTemporaryItemsInUserDomainFolderType = unchecked((uint)1952804209);
+    public const uint kCurrentUserRemoteFolderLocation = unchecked((uint)1920299878);
+    public const uint kCurrentUserRemoteFolderType = unchecked((uint)1920299890);
+    public const uint kDeveloperDocsFolderType = unchecked((uint)1684303715);
+    public const uint kDeveloperHelpFolderType = unchecked((uint)1684371048);
+    public const uint kDeveloperFolderType = unchecked((uint)1684371046);
+    public const uint kDeveloperApplicationsFolderType = unchecked((uint)1684107376);
+    public const uint kCreateFolderAtBoot = unchecked((uint)2);
+    public const uint kCreateFolderAtBootBit = unchecked((uint)1);
+    public const uint kFolderCreatedInvisible = unchecked((uint)4);
+    public const uint kFolderCreatedInvisibleBit = unchecked((uint)2);
+    public const uint kFolderCreatedNameLocked = unchecked((uint)8);
+    public const uint kFolderCreatedNameLockedBit = unchecked((uint)3);
+    public const uint kFolderCreatedAdminPrivs = unchecked((uint)16);
+    public const uint kFolderCreatedAdminPrivsBit = unchecked((uint)4);
+    public const uint kFolderInUserFolder = unchecked((uint)32);
+    public const uint kFolderInUserFolderBit = unchecked((uint)5);
+    public const uint kFolderTrackedByAlias = unchecked((uint)64);
+    public const uint kFolderTrackedByAliasBit = unchecked((uint)6);
+    public const uint kFolderInRemoteUserFolderIfAvailable = unchecked((uint)128);
+    public const uint kFolderInRemoteUserFolderIfAvailableBit = unchecked((uint)7);
+    public const uint kFolderNeverMatchedInIdentifyFolder = unchecked((uint)256);
+    public const uint kFolderNeverMatchedInIdentifyFolderBit = unchecked((uint)8);
+    public const uint kFolderMustStayOnSameVolume = unchecked((uint)512);
+    public const uint kFolderMustStayOnSameVolumeBit = unchecked((uint)9);
+    public const uint kFolderManagerFolderInMacOS9FolderIfMacOSXIsInstalledMask = unchecked((uint)1024);
+    public const uint kFolderManagerFolderInMacOS9FolderIfMacOSXIsInstalledBit = unchecked((uint)10);
+    public const uint kFolderInLocalOrRemoteUserFolder = unchecked((uint)160);
+    public const uint kFolderManagerNotCreatedOnRemoteVolumesBit = unchecked((uint)11);
+    public const uint kFolderManagerNotCreatedOnRemoteVolumesMask = unchecked((uint)2048);
+    public const uint kFolderManagerNewlyCreatedFolderIsLocalizedBit = unchecked((uint)12);
+    public const uint kFolderManagerNewlyCreatedFolderShouldHaveDotLocalizedCreatedWithinMask = unchecked((uint)4096);
+    public const uint kRelativeFolder = unchecked((uint)1919249510);
+    public const uint kRedirectedRelativeFolder = unchecked((uint)1920099692);
+    public const uint kSpecialFolder = unchecked((uint)1936745318);
+    public const uint kBlessedFolder = unchecked((uint)1651274598);
+    public const uint kRootFolder = unchecked((uint)1919906918);
+    public const uint kCurrentUserFolderLocation = unchecked((uint)1668641638);
+    public const uint kDictionariesFolderType = unchecked((uint)1684628340);
+    public const uint kLogsFolderType = unchecked((uint)1819240307);
+    public const uint kPreferencePanesFolderType = unchecked((uint)1886413166);
+    public const uint kWidgetsFolderType = unchecked((uint)2003068788);
+    public const uint kScreenSaversFolderType = unchecked((uint)1935897198);
+    public const uint kTMTaskActive = unchecked((uint)32768);
+    public const uint kMPQueueInfoVersion = unchecked((uint)262145);
+    public const uint kMPSemaphoreInfoVersion = unchecked((uint)327681);
+    public const uint kMPEventInfoVersion = unchecked((uint)589825);
+    public const uint kMPCriticalRegionInfoVersion = unchecked((uint)393217);
+    public const uint kMPNotificationInfoVersion = unchecked((uint)786433);
+    public const uint kMPAddressSpaceInfoVersion = unchecked((uint)524289);
+    public const uint kPEFTag1 = unchecked((uint)1248819489);
+    public const uint kPEFTag2 = unchecked((uint)1885693542);
+    public const uint kPEFVersion = unchecked((uint)1);
+    public const uint kPEFFirstSectionHeaderOffset = unchecked((uint)40);
+    public const uint kPEFCodeSection = unchecked((uint)0);
+    public const uint kPEFUnpackedDataSection = unchecked((uint)1);
+    public const uint kPEFPackedDataSection = unchecked((uint)2);
+    public const uint kPEFConstantSection = unchecked((uint)3);
+    public const uint kPEFExecDataSection = unchecked((uint)6);
+    public const uint kPEFLoaderSection = unchecked((uint)4);
+    public const uint kPEFDebugSection = unchecked((uint)5);
+    public const uint kPEFExceptionSection = unchecked((uint)7);
+    public const uint kPEFTracebackSection = unchecked((uint)8);
+    public const uint kPEFProcessShare = unchecked((uint)1);
+    public const uint kPEFGlobalShare = unchecked((uint)4);
+    public const uint kPEFProtectedShare = unchecked((uint)5);
+    public const uint kPEFPkDataZero = unchecked((uint)0);
+    public const uint kPEFPkDataBlock = unchecked((uint)1);
+    public const uint kPEFPkDataRepeat = unchecked((uint)2);
+    public const uint kPEFPkDataRepeatBlock = unchecked((uint)3);
+    public const uint kPEFPkDataRepeatZero = unchecked((uint)4);
+    public const uint kPEFPkDataOpcodeShift = unchecked((uint)5);
+    public const uint kPEFPkDataCount5Mask = unchecked((uint)31);
+    public const uint kPEFPkDataMaxCount5 = unchecked((uint)31);
+    public const uint kPEFPkDataVCountShift = unchecked((uint)7);
+    public const uint kPEFPkDataVCountMask = unchecked((uint)127);
+    public const uint kPEFPkDataVCountEndMask = unchecked((uint)128);
+    public const uint kPEFWeakImportLibMask = unchecked((uint)64);
+    public const uint kPEFInitLibBeforeMask = unchecked((uint)128);
+    public const uint kPEFImpSymClassShift = unchecked((uint)24);
+    public const uint kPEFImpSymNameOffsetMask = unchecked((uint)16777215);
+    public const uint kPEFImpSymMaxNameOffset = unchecked((uint)16777215);
+    public const uint kPEFCodeSymbol = unchecked((uint)0);
+    public const uint kPEFDataSymbol = unchecked((uint)1);
+    public const uint kPEFTVectorSymbol = unchecked((uint)2);
+    public const uint kPEFTOCSymbol = unchecked((uint)3);
+    public const uint kPEFGlueSymbol = unchecked((uint)4);
+    public const uint kPEFUndefinedSymbol = unchecked((uint)15);
+    public const uint kPEFWeakImportSymMask = unchecked((uint)128);
+    public const uint kPEFHashSlotSymCountShift = unchecked((uint)18);
+    public const uint kPEFHashSlotFirstKeyMask = unchecked((uint)262143);
+    public const uint kPEFHashSlotMaxSymbolCount = unchecked((uint)16383);
+    public const uint kPEFHashSlotMaxKeyIndex = unchecked((uint)262143);
+    public const uint kPEFHashLengthShift = unchecked((uint)16);
+    public const uint kPEFHashValueMask = unchecked((uint)65535);
+    public const uint kPEFHashMaxLength = unchecked((uint)65535);
+    public const uint kPEFExpSymClassShift = unchecked((uint)24);
+    public const uint kPEFExpSymNameOffsetMask = unchecked((uint)16777215);
+    public const uint kPEFExpSymMaxNameOffset = unchecked((uint)16777215);
+    public const int kPEFAbsoluteExport = unchecked((int)-2);
+    public const int kPEFReexportedImport = unchecked((int)-3);
+    public const uint kPEFRelocBasicOpcodeRange = unchecked((uint)128);
+    public const uint kPEFRelocBySectDWithSkip = unchecked((uint)0);
+    public const uint kPEFRelocBySectC = unchecked((uint)32);
+    public const uint kPEFRelocBySectD = unchecked((uint)33);
+    public const uint kPEFRelocTVector12 = unchecked((uint)34);
+    public const uint kPEFRelocTVector8 = unchecked((uint)35);
+    public const uint kPEFRelocVTable8 = unchecked((uint)36);
+    public const uint kPEFRelocImportRun = unchecked((uint)37);
+    public const uint kPEFRelocSmByImport = unchecked((uint)48);
+    public const uint kPEFRelocSmSetSectC = unchecked((uint)49);
+    public const uint kPEFRelocSmSetSectD = unchecked((uint)50);
+    public const uint kPEFRelocSmBySection = unchecked((uint)51);
+    public const uint kPEFRelocIncrPosition = unchecked((uint)64);
+    public const uint kPEFRelocSmRepeat = unchecked((uint)72);
+    public const uint kPEFRelocSetPosition = unchecked((uint)80);
+    public const uint kPEFRelocLgByImport = unchecked((uint)82);
+    public const uint kPEFRelocLgRepeat = unchecked((uint)88);
+    public const uint kPEFRelocLgSetOrBySection = unchecked((uint)90);
+    public const uint kPEFRelocUndefinedOpcode = unchecked((uint)255);
+    public const uint kPEFRelocLgBySectionSubopcode = unchecked((uint)0);
+    public const uint kPEFRelocLgSetSectCSubopcode = unchecked((uint)1);
+    public const uint kPEFRelocLgSetSectDSubopcode = unchecked((uint)2);
+    public const uint kPEFRelocWithSkipMaxSkipCount = unchecked((uint)255);
+    public const uint kPEFRelocWithSkipMaxRelocCount = unchecked((uint)63);
+    public const uint kPEFRelocRunMaxRunLength = unchecked((uint)512);
+    public const uint kPEFRelocSmIndexMaxIndex = unchecked((uint)511);
+    public const uint kPEFRelocIncrPositionMaxOffset = unchecked((uint)4096);
+    public const uint kPEFRelocSmRepeatMaxChunkCount = unchecked((uint)16);
+    public const uint kPEFRelocSmRepeatMaxRepeatCount = unchecked((uint)256);
+    public const uint kPEFRelocSetPosMaxOffset = unchecked((uint)67108863);
+    public const uint kPEFRelocLgByImportMaxIndex = unchecked((uint)67108863);
+    public const uint kPEFRelocLgRepeatMaxChunkCount = unchecked((uint)16);
+    public const uint kPEFRelocLgRepeatMaxRepeatCount = unchecked((uint)4194303);
+    public const uint kPEFRelocLgSetOrBySectionMaxIndex = unchecked((uint)4194303);
+    public const int kXLibTag1 = unchecked((int)-263364253);
+    public const int kVLibTag2 = unchecked((int)1447848290);
+    public const int kBLibTag2 = unchecked((int)1112303970);
+    public const int kXLibVersion = unchecked((int)1);
+    public const uint AIFFID = unchecked((uint)1095321158);
+    public const uint AIFCID = unchecked((uint)1095321155);
+    public const uint FormatVersionID = unchecked((uint)1180058962);
+    public const uint CommonID = unchecked((uint)1129270605);
+    public const uint FORMID = unchecked((uint)1179603533);
+    public const uint SoundDataID = unchecked((uint)1397968452);
+    public const uint MarkerID = unchecked((uint)1296126539);
+    public const uint InstrumentID = unchecked((uint)1229869908);
+    public const uint MIDIDataID = unchecked((uint)1296647241);
+    public const uint AudioRecordingID = unchecked((uint)1095062340);
+    public const uint ApplicationSpecificID = unchecked((uint)1095782476);
+    public const uint CommentID = unchecked((uint)1129270612);
+    public const uint NameID = unchecked((uint)1312902469);
+    public const uint AuthorID = unchecked((uint)1096111176);
+    public const uint CopyrightID = unchecked((uint)677587232);
+    public const uint AnnotationID = unchecked((uint)1095650895);
+    public const uint NoLooping = unchecked((uint)0);
+    public const uint ForwardLooping = unchecked((uint)1);
+    public const uint ForwardBackwardLooping = unchecked((uint)2);
+    public const uint AIFCVersion1 = unchecked((uint)-1568648896);
+    public const uint NoneType = unchecked((uint)1313820229);
+    public const uint ACE2Type = unchecked((uint)1094927666);
+    public const uint ACE8Type = unchecked((uint)1094927672);
+    public const uint MACE3Type = unchecked((uint)1296122675);
+    public const uint MACE6Type = unchecked((uint)1296122678);
+    public const uint kTECAvailableEncodingsResType = unchecked((uint)1668703598);
+    public const uint kTECAvailableSniffersResType = unchecked((uint)1668707174);
+    public const uint kTECSubTextEncodingsResType = unchecked((uint)1668707170);
+    public const uint kTECConversionInfoResType = unchecked((uint)1668704614);
+    public const uint kTECMailEncodingsResType = unchecked((uint)1668705644);
+    public const uint kTECWebEncodingsResType = unchecked((uint)1668708194);
+    public const uint kTECInternetNamesResType = unchecked((uint)1668705645);
+    public const uint kTECPluginType = unchecked((uint)1701015655);
+    public const uint kTECPluginCreator = unchecked((uint)1701733238);
+    public const uint kTECPluginOneToOne = unchecked((uint)1869901679);
+    public const uint kTECPluginOneToMany = unchecked((uint)1869901677);
+    public const uint kTECPluginManyToOne = unchecked((uint)1836347247);
+    public const uint kTECPluginSniffObj = unchecked((uint)1936615782);
+    public const uint verUnspecified = unchecked((uint)32767);
+    public const uint kTECResourceID = unchecked((uint)128);
+    public const uint kTECPluginDispatchTableVersion1 = unchecked((uint)65536);
+    public const uint kTECPluginDispatchTableVersion1_1 = unchecked((uint)65537);
+    public const uint kTECPluginDispatchTableVersion1_2 = unchecked((uint)65538);
+    public const uint kTECPluginDispatchTableCurrentVersion = unchecked((uint)65538);
+    public const uint typeBoolean = unchecked((uint)1651470188);
+    public const uint typeChar = unchecked((uint)1413830740);
+    public const uint typeStyledUnicodeText = unchecked((uint)1937077368);
+    public const uint typeEncodedString = unchecked((uint)1701733235);
+    public const uint typeUnicodeText = unchecked((uint)1970567284);
+    public const uint typeCString = unchecked((uint)1668510834);
+    public const uint typePString = unchecked((uint)1886614642);
+    public const uint typeUTF16ExternalRepresentation = unchecked((uint)1970549046);
+    public const uint typeUTF8Text = unchecked((uint)1970562616);
+    public const uint typeSInt16 = unchecked((uint)1936224114);
+    public const uint typeUInt16 = unchecked((uint)1970497650);
+    public const uint typeSInt32 = unchecked((uint)1819242087);
+    public const uint typeUInt32 = unchecked((uint)1835100014);
+    public const uint typeSInt64 = unchecked((uint)1668246896);
+    public const uint typeUInt64 = unchecked((uint)1969450861);
+    public const uint typeIEEE32BitFloatingPoint = unchecked((uint)1936289383);
+    public const uint typeIEEE64BitFloatingPoint = unchecked((uint)1685026146);
+    public const uint type128BitFloatingPoint = unchecked((uint)1818518124);
+    public const uint typeDecimalStruct = unchecked((uint)1684366189);
+    public const uint typeAEList = unchecked((uint)1818850164);
+    public const uint typeAERecord = unchecked((uint)1919247215);
+    public const uint typeAppleEvent = unchecked((uint)1634039412);
+    public const uint typeEventRecord = unchecked((uint)1702261347);
+    public const uint typeTrue = unchecked((uint)1953658213);
+    public const uint typeFalse = unchecked((uint)1717660787);
+    public const uint typeAlias = unchecked((uint)1634494835);
+    public const uint typeEnumerated = unchecked((uint)1701737837);
+    public const uint typeType = unchecked((uint)1954115685);
+    public const uint typeAppParameters = unchecked((uint)1634758753);
+    public const uint typeProperty = unchecked((uint)1886547824);
+    public const uint typeFSRef = unchecked((uint)1718841958);
+    public const uint typeFileURL = unchecked((uint)1718973036);
+    public const uint typeBookmarkData = unchecked((uint)1651339883);
+    public const uint typeKeyword = unchecked((uint)1801812343);
+    public const uint typeSectionH = unchecked((uint)1936024436);
+    public const uint typeWildCard = unchecked((uint)707406378);
+    public const uint typeApplSignature = unchecked((uint)1936287598);
+    public const uint typeQDRectangle = unchecked((uint)1902408308);
+    public const uint typeFixed = unchecked((uint)1718188132);
+    public const uint typeProcessSerialNumber = unchecked((uint)1886613024);
+    public const uint typeApplicationURL = unchecked((uint)1634759276);
+    public const uint typeNull = unchecked((uint)1853189228);
+    public const uint typeCFAttributedStringRef = unchecked((uint)1667654003);
+    public const uint typeCFMutableAttributedStringRef = unchecked((uint)1667653985);
+    public const uint typeCFStringRef = unchecked((uint)1667658612);
+    public const uint typeCFMutableStringRef = unchecked((uint)1667657075);
+    public const uint typeCFArrayRef = unchecked((uint)1667654002);
+    public const uint typeCFMutableArrayRef = unchecked((uint)1667657057);
+    public const uint typeCFDictionaryRef = unchecked((uint)1667654755);
+    public const uint typeCFMutableDictionaryRef = unchecked((uint)1667657060);
+    public const uint typeCFNumberRef = unchecked((uint)1667657314);
+    public const uint typeCFBooleanRef = unchecked((uint)1667658854);
+    public const uint typeCFTypeRef = unchecked((uint)1667658873);
+    public const uint typeKernelProcessID = unchecked((uint)1802529124);
+    public const uint typeMachPort = unchecked((uint)1886351988);
+    public const uint typeAuditToken = unchecked((uint)1953459054);
+    public const uint typeApplicationBundleID = unchecked((uint)1651863140);
+    public const uint keyTransactionIDAttr = unchecked((uint)1953653102);
+    public const uint keyReturnIDAttr = unchecked((uint)1920231780);
+    public const uint keyEventClassAttr = unchecked((uint)1702257516);
+    public const uint keyEventIDAttr = unchecked((uint)1702259044);
+    public const uint keyAddressAttr = unchecked((uint)1633969266);
+    public const uint keyOptionalKeywordAttr = unchecked((uint)1869640811);
+    public const uint keyTimeoutAttr = unchecked((uint)1953066351);
+    public const uint keyInteractLevelAttr = unchecked((uint)1768846437);
+    public const uint keyEventSourceAttr = unchecked((uint)1702064739);
+    public const uint keyMissedKeywordAttr = unchecked((uint)1835627379);
+    public const uint keyOriginalAddressAttr = unchecked((uint)1718775661);
+    public const uint keyAcceptTimeoutAttr = unchecked((uint)1633907821);
+    public const uint keyReplyRequestedAttr = unchecked((uint)1919250545);
+    public const uint keySenderEUIDAttr = unchecked((uint)1936025956);
+    public const uint keySenderEGIDAttr = unchecked((uint)1936157028);
+    public const uint keySenderUIDAttr = unchecked((uint)1969841267);
+    public const uint keySenderGIDAttr = unchecked((uint)1734960243);
+    public const uint keySenderPIDAttr = unchecked((uint)1936746852);
+    public const uint keySenderAuditTokenAttr = unchecked((uint)1953459054);
+    public const uint keySenderApplescriptEntitlementsAttr = unchecked((uint)1701737580);
+    public const uint keySenderApplicationIdentifierEntitlementAttr = unchecked((uint)1634297185);
+    public const uint keySenderApplicationSandboxed = unchecked((uint)1936946018);
+    public const uint keyActualSenderAuditToken = unchecked((uint)1633902964);
+    public const uint keyAppleEventAttributesAttr = unchecked((uint)1635021938);
+    public const int kAEDebugPOSTHeader = unchecked((int)1);
+    public const int kAEDebugReplyHeader = unchecked((int)2);
+    public const int kAEDebugXMLRequest = unchecked((int)4);
+    public const int kAEDebugXMLResponse = unchecked((int)8);
+    public const int kAEDebugXMLDebugAll = unchecked((int)-1);
+    public const uint kSOAP1999Schema = unchecked((uint)1936931129);
+    public const uint kSOAP2001Schema = unchecked((uint)1936928817);
+    public const uint keyUserNameAttr = unchecked((uint)1970168173);
+    public const uint keyUserPasswordAttr = unchecked((uint)1885434739);
+    public const uint keyDisableAuthenticationAttr = unchecked((uint)1635087464);
+    public const uint keyXMLDebuggingAttr = unchecked((uint)2019844711);
+    public const uint kAERPCClass = unchecked((uint)1919968032);
+    public const uint kAEXMLRPCScheme = unchecked((uint)1380991794);
+    public const uint kAESOAPScheme = unchecked((uint)1397702992);
+    public const uint kAESharedScriptHandler = unchecked((uint)2004050800);
+    public const uint keyRPCMethodName = unchecked((uint)1835365480);
+    public const uint keyRPCMethodParam = unchecked((uint)1885434477);
+    public const uint keyRPCMethodParamOrder = unchecked((uint)795832932);
+    public const uint keyAEPOSTHeaderData = unchecked((uint)1885889892);
+    public const uint keyAEReplyHeaderData = unchecked((uint)1919444324);
+    public const uint keyAEXMLRequestData = unchecked((uint)2020762993);
+    public const uint keyAEXMLReplyData = unchecked((uint)2020762992);
+    public const uint keyAdditionalHTTPHeaders = unchecked((uint)1634231652);
+    public const uint keySOAPAction = unchecked((uint)1935762292);
+    public const uint keySOAPMethodNameSpace = unchecked((uint)1836281955);
+    public const uint keySOAPMethodNameSpaceURI = unchecked((uint)1836281973);
+    public const uint keySOAPSchemaVersion = unchecked((uint)1936941928);
+    public const uint keySOAPStructureMetaData = unchecked((uint)796093796);
+    public const uint keySOAPSMDNamespace = unchecked((uint)1936944755);
+    public const uint keySOAPSMDNamespaceURI = unchecked((uint)1936944757);
+    public const uint keySOAPSMDType = unchecked((uint)1936946288);
+    public const uint kAEUseHTTPProxyAttr = unchecked((uint)2020962418);
+    public const uint kAEHTTPProxyPortAttr = unchecked((uint)2020111472);
+    public const uint kAEHTTPProxyHostAttr = unchecked((uint)2020111464);
+    public const uint kAESocks4Protocol = unchecked((uint)4);
+    public const uint kAESocks5Protocol = unchecked((uint)5);
+    public const uint kAEUseSocksAttr = unchecked((uint)2020828019);
+    public const uint kAESocksProxyAttr = unchecked((uint)2020831083);
+    public const uint kAESocksHostAttr = unchecked((uint)2020829299);
+    public const uint kAESocksPortAttr = unchecked((uint)2020829296);
+    public const uint kAESocksUserAttr = unchecked((uint)2020829301);
+    public const uint kAESocksPasswordAttr = unchecked((uint)2020829303);
+    public const uint kAEDescListFactorNone = unchecked((uint)0);
+    public const uint kAEDescListFactorType = unchecked((uint)4);
+    public const uint kAEDescListFactorTypeAndSize = unchecked((uint)8);
+    public const int kAutoGenerateReturnID = unchecked((int)-1);
+    public const int kAnyTransactionID = unchecked((int)0);
+    public const uint kAEDataArray = unchecked((uint)0);
+    public const uint kAEPackedArray = unchecked((uint)1);
+    public const uint kAEDescArray = unchecked((uint)3);
+    public const uint kAEKeyDescArray = unchecked((uint)4);
+    public const uint kAEHandleArray = unchecked((uint)2);
+    public const uint kAENormalPriority = unchecked((uint)0);
+    public const uint kAEHighPriority = unchecked((uint)1);
+    public const uint kAENoReply = unchecked((uint)1);
+    public const uint kAEQueueReply = unchecked((uint)2);
+    public const uint kAEWaitReply = unchecked((uint)3);
+    public const uint kAEDontReconnect = unchecked((uint)128);
+    public const uint kAEWantReceipt = unchecked((uint)512);
+    public const uint kAENeverInteract = unchecked((uint)16);
+    public const uint kAECanInteract = unchecked((uint)32);
+    public const uint kAEAlwaysInteract = unchecked((uint)48);
+    public const uint kAECanSwitchLayer = unchecked((uint)64);
+    public const uint kAEDontRecord = unchecked((uint)4096);
+    public const uint kAEDontExecute = unchecked((uint)8192);
+    public const uint kAEProcessNonReplyEvents = unchecked((uint)32768);
+    public const uint kAEDoNotAutomaticallyAddAnnotationsToEvent = unchecked((uint)65536);
+    public const int kAEDefaultTimeout = unchecked((int)-1);
+    public const int kNoTimeOut = unchecked((int)-2);
+    public const uint keyDirectObject = unchecked((uint)757935405);
+    public const uint keyErrorNumber = unchecked((uint)1701999214);
+    public const uint keyErrorString = unchecked((uint)1701999219);
+    public const uint keyProcessSerialNumber = unchecked((uint)1886613024);
+    public const uint keyPreDispatch = unchecked((uint)1885888867);
+    public const uint keySelectProc = unchecked((uint)1936026728);
+    public const uint keyAERecorderCount = unchecked((uint)1919247218);
+    public const uint keyAEVersion = unchecked((uint)1986359923);
+    public const uint kAEApplicationActivationExpected = unchecked((uint)1633775716);
+    public const uint kCoreEventClass = unchecked((uint)1634039412);
+    public const uint kAEOpenApplication = unchecked((uint)1868656752);
+    public const uint kAEOpenDocuments = unchecked((uint)1868853091);
+    public const uint kAEPrintDocuments = unchecked((uint)1885630307);
+    public const uint kAEOpenContents = unchecked((uint)1868787566);
+    public const uint kAEQuitApplication = unchecked((uint)1903520116);
+    public const uint kAEAnswer = unchecked((uint)1634628466);
+    public const uint kAEApplicationDied = unchecked((uint)1868720500);
+    public const uint kAEShowPreferences = unchecked((uint)1886545254);
+    public const uint keyAERestoreAppState = unchecked((uint)1920169071);
+    public const uint kAEStartRecording = unchecked((uint)1919247201);
+    public const uint kAEStopRecording = unchecked((uint)1919247203);
+    public const uint kAENotifyStartRecording = unchecked((uint)1919247153);
+    public const uint kAENotifyStopRecording = unchecked((uint)1919247152);
+    public const uint kAENotifyRecording = unchecked((uint)1919247218);
+    public const uint kAEUnknownSource = unchecked((uint)0);
+    public const uint kAEDirectCall = unchecked((uint)1);
+    public const uint kAESameProcess = unchecked((uint)2);
+    public const uint kAELocalProcess = unchecked((uint)3);
+    public const uint kAERemoteProcess = unchecked((uint)4);
+    public const int errAETargetAddressNotPermitted = unchecked((int)-1742);
+    public const int errAEEventNotPermitted = unchecked((int)-1743);
+    public const int errAEEventWouldRequireUserConsent = unchecked((int)-1744);
+    public const uint kAEDoNotPromptForUserConsent = unchecked((uint)131072);
+    public const uint kAEAND = unchecked((uint)1095648288);
+    public const uint kAEOR = unchecked((uint)1330782240);
+    public const uint kAENOT = unchecked((uint)1313821728);
+    public const uint kAEFirst = unchecked((uint)1718186611);
+    public const uint kAELast = unchecked((uint)1818325876);
+    public const uint kAEMiddle = unchecked((uint)1835623524);
+    public const uint kAEAny = unchecked((uint)1634629920);
+    public const uint kAEAll = unchecked((uint)1634495520);
+    public const uint kAENext = unchecked((uint)1852143732);
+    public const uint kAEPrevious = unchecked((uint)1886545270);
+    public const uint keyAECompOperator = unchecked((uint)1919249519);
+    public const uint keyAELogicalTerms = unchecked((uint)1952805485);
+    public const uint keyAELogicalOperator = unchecked((uint)1819240291);
+    public const uint keyAEObject1 = unchecked((uint)1868720689);
+    public const uint keyAEObject2 = unchecked((uint)1868720690);
+    public const uint keyAEDesiredClass = unchecked((uint)2002873972);
+    public const uint keyAEContainer = unchecked((uint)1718775661);
+    public const uint keyAEKeyForm = unchecked((uint)1718579821);
+    public const uint keyAEKeyData = unchecked((uint)1936026724);
+    public const uint keyAERangeStart = unchecked((uint)1937006962);
+    public const uint keyAERangeStop = unchecked((uint)1937010544);
+    public const uint keyDisposeTokenProc = unchecked((uint)2020896619);
+    public const uint keyAECompareProc = unchecked((uint)1668116594);
+    public const uint keyAECountProc = unchecked((uint)1668247156);
+    public const uint keyAEMarkTokenProc = unchecked((uint)1835755876);
+    public const uint keyAEMarkProc = unchecked((uint)1835102827);
+    public const uint keyAEAdjustMarksProc = unchecked((uint)1633970797);
+    public const uint keyAEGetErrDescProc = unchecked((uint)1768842339);
+    public const uint formAbsolutePosition = unchecked((uint)1768842360);
+    public const uint formRelativePosition = unchecked((uint)1919249509);
+    public const uint formTest = unchecked((uint)1952805748);
+    public const uint formRange = unchecked((uint)1918987879);
+    public const uint formPropertyID = unchecked((uint)1886547824);
+    public const uint formName = unchecked((uint)1851878757);
+    public const uint formUniqueID = unchecked((uint)1229201440);
+    public const uint typeObjectSpecifier = unchecked((uint)1868720672);
+    public const uint typeObjectBeingExamined = unchecked((uint)1702391150);
+    public const uint typeCurrentContainer = unchecked((uint)1667460724);
+    public const uint typeToken = unchecked((uint)1953459045);
+    public const uint typeRelativeDescriptor = unchecked((uint)1919249440);
+    public const uint typeAbsoluteOrdinal = unchecked((uint)1633842031);
+    public const uint typeIndexDescriptor = unchecked((uint)1768842341);
+    public const uint typeRangeDescriptor = unchecked((uint)1918987879);
+    public const uint typeLogicalDescriptor = unchecked((uint)1819240297);
+    public const uint typeCompDescriptor = unchecked((uint)1668116580);
+    public const uint typeOSLTokenList = unchecked((uint)1869837420);
+    public const uint kAEIDoMinimum = unchecked((uint)0);
+    public const uint kAEIDoWhose = unchecked((uint)1);
+    public const uint kAEIDoMarking = unchecked((uint)4);
+    public const uint kAEPassSubDescs = unchecked((uint)8);
+    public const uint kAEResolveNestedLists = unchecked((uint)16);
+    public const uint kAEHandleSimpleRanges = unchecked((uint)32);
+    public const uint kAEUseRelativeIterators = unchecked((uint)64);
+    public const uint typeWhoseDescriptor = unchecked((uint)2003332979);
+    public const uint formWhose = unchecked((uint)2003332979);
+    public const uint typeWhoseRange = unchecked((uint)2003988071);
+    public const uint keyAEWhoseRangeStart = unchecked((uint)2004055154);
+    public const uint keyAEWhoseRangeStop = unchecked((uint)2004055152);
+    public const uint keyAEIndex = unchecked((uint)1802069112);
+    public const uint keyAETest = unchecked((uint)1802793844);
+    public const uint cAEList = unchecked((uint)1818850164);
+    public const uint cApplication = unchecked((uint)1667330160);
+    public const uint cArc = unchecked((uint)1667330659);
+    public const uint cBoolean = unchecked((uint)1651470188);
+    public const uint cCell = unchecked((uint)1667458412);
+    public const uint cChar = unchecked((uint)1667784992);
+    public const uint cColorTable = unchecked((uint)1668051572);
+    public const uint cColumn = unchecked((uint)1667460972);
+    public const uint cDocument = unchecked((uint)1685021557);
+    public const uint cDrawingArea = unchecked((uint)1667527287);
+    public const uint cEnumeration = unchecked((uint)1701737837);
+    public const uint cFile = unchecked((uint)1718185061);
+    public const uint cFixed = unchecked((uint)1718188132);
+    public const uint cFixedPoint = unchecked((uint)1718644340);
+    public const uint cFixedRectangle = unchecked((uint)1718772596);
+    public const uint cGraphicLine = unchecked((uint)1735158126);
+    public const uint cGraphicObject = unchecked((uint)1667723106);
+    public const uint cGraphicShape = unchecked((uint)1667724136);
+    public const uint cGraphicText = unchecked((uint)1667724408);
+    public const uint cGroupedGraphic = unchecked((uint)1668311395);
+    public const uint cInsertionLoc = unchecked((uint)1768846188);
+    public const uint cInsertionPoint = unchecked((uint)1667853939);
+    public const uint cIntlText = unchecked((uint)1769240692);
+    public const uint cIntlWritingCode = unchecked((uint)1768846444);
+    public const uint cItem = unchecked((uint)1667855469);
+    public const uint cLine = unchecked((uint)1668049262);
+    public const uint cLongDateTime = unchecked((uint)1818522656);
+    public const uint cLongFixed = unchecked((uint)1818654820);
+    public const uint cLongFixedPoint = unchecked((uint)1818652788);
+    public const uint cLongFixedRectangle = unchecked((uint)1818653283);
+    public const uint cLongInteger = unchecked((uint)1819242087);
+    public const uint cLongPoint = unchecked((uint)1819307636);
+    public const uint cLongRectangle = unchecked((uint)1819435892);
+    public const uint cMachineLoc = unchecked((uint)1833725795);
+    public const uint cMenu = unchecked((uint)1668116085);
+    public const uint cMenuItem = unchecked((uint)1668113774);
+    public const uint cObject = unchecked((uint)1668244074);
+    public const uint cObjectSpecifier = unchecked((uint)1868720672);
+    public const uint cOpenableObject = unchecked((uint)1668247394);
+    public const uint cOval = unchecked((uint)1668249196);
+    public const uint cParagraph = unchecked((uint)1668309362);
+    public const uint cPICT = unchecked((uint)1346978644);
+    public const uint cPixel = unchecked((uint)1668315244);
+    public const uint cPixelMap = unchecked((uint)1668311416);
+    public const uint cPolygon = unchecked((uint)1668310894);
+    public const uint cProperty = unchecked((uint)1886547824);
+    public const uint cQDPoint = unchecked((uint)1363439732);
+    public const uint cQDRectangle = unchecked((uint)1902408308);
+    public const uint cRectangle = unchecked((uint)1668441443);
+    public const uint cRGBColor = unchecked((uint)1666336578);
+    public const uint cRotation = unchecked((uint)1953656692);
+    public const uint cRoundedRectangle = unchecked((uint)1668444771);
+    public const uint cRow = unchecked((uint)1668444023);
+    public const uint cSelection = unchecked((uint)1668506988);
+    public const uint cShortInteger = unchecked((uint)1936224114);
+    public const uint cTable = unchecked((uint)1668571756);
+    public const uint cText = unchecked((uint)1668577396);
+    public const uint cTextFlow = unchecked((uint)1667656815);
+    public const uint cTextStyles = unchecked((uint)1953723513);
+    public const uint cType = unchecked((uint)1954115685);
+    public const uint cVersion = unchecked((uint)1986359923);
+    public const uint cWindow = unchecked((uint)1668770158);
+    public const uint cWord = unchecked((uint)1668771698);
+    public const uint enumArrows = unchecked((uint)1634890351);
+    public const uint enumJustification = unchecked((uint)1786082164);
+    public const uint enumKeyForm = unchecked((uint)1801876077);
+    public const uint enumPosition = unchecked((uint)1886352233);
+    public const uint enumProtection = unchecked((uint)1886549102);
+    public const uint enumQuality = unchecked((uint)1903518060);
+    public const uint enumSaveOptions = unchecked((uint)1935767151);
+    public const uint enumStyle = unchecked((uint)1937013100);
+    public const uint enumTransferMode = unchecked((uint)1953653102);
+    public const uint kAEAbout = unchecked((uint)1633841013);
+    public const uint kAEAfter = unchecked((uint)1634104421);
+    public const uint kAEAliasSelection = unchecked((uint)1935764585);
+    public const uint kAEAllCaps = unchecked((uint)1634493296);
+    public const uint kAEArrowAtEnd = unchecked((uint)1634887022);
+    public const uint kAEArrowAtStart = unchecked((uint)1634890612);
+    public const uint kAEArrowBothEnds = unchecked((uint)1634886255);
+    public const uint kAEAsk = unchecked((uint)1634954016);
+    public const uint kAEBefore = unchecked((uint)1650812527);
+    public const uint kAEBeginning = unchecked((uint)1650945639);
+    public const uint kAEBeginsWith = unchecked((uint)1650947956);
+    public const uint kAEBeginTransaction = unchecked((uint)1650812777);
+    public const uint kAEBold = unchecked((uint)1651469412);
+    public const uint kAECaseSensEquals = unchecked((uint)1668506993);
+    public const uint kAECentered = unchecked((uint)1667591796);
+    public const uint kAEChangeView = unchecked((uint)1986618743);
+    public const uint kAEClone = unchecked((uint)1668050798);
+    public const uint kAEClose = unchecked((uint)1668050803);
+    public const uint kAECondensed = unchecked((uint)1668247140);
+    public const uint kAEContains = unchecked((uint)1668247156);
+    public const uint kAECopy = unchecked((uint)1668247673);
+    public const uint kAECoreSuite = unchecked((uint)1668248165);
+    public const uint kAECountElements = unchecked((uint)1668183141);
+    public const uint kAECreateElement = unchecked((uint)1668441452);
+    public const uint kAECreatePublisher = unchecked((uint)1668314466);
+    public const uint kAECut = unchecked((uint)1668641824);
+    public const uint kAEDelete = unchecked((uint)1684368495);
+    public const uint kAEDoObjectsExist = unchecked((uint)1685022072);
+    public const uint kAEDoScript = unchecked((uint)1685025635);
+    public const uint kAEDrag = unchecked((uint)1685217639);
+    public const uint kAEDuplicateSelection = unchecked((uint)1935963504);
+    public const uint kAEEditGraphic = unchecked((uint)1701079412);
+    public const uint kAEEmptyTrash = unchecked((uint)1701671028);
+    public const uint kAEEnd = unchecked((uint)1701733408);
+    public const uint kAEEndsWith = unchecked((uint)1701733491);
+    public const uint kAEEndTransaction = unchecked((uint)1701733492);
+    public const uint kAEEquals = unchecked((uint)1025515552);
+    public const uint kAEExpanded = unchecked((uint)1885698160);
+    public const uint kAEFast = unchecked((uint)1717662580);
+    public const uint kAEFinderEvents = unchecked((uint)1179534418);
+    public const uint kAEFormulaProtect = unchecked((uint)1718645359);
+    public const uint kAEFullyJustified = unchecked((uint)1718971500);
+    public const uint kAEGetClassInfo = unchecked((uint)1903125098);
+    public const uint kAEGetData = unchecked((uint)1734702180);
+    public const uint kAEGetDataSize = unchecked((uint)1685285242);
+    public const uint kAEGetEventInfo = unchecked((uint)1735681385);
+    public const uint kAEGetInfoSelection = unchecked((uint)1936289382);
+    public const uint kAEGetPrivilegeSelection = unchecked((uint)1936749174);
+    public const uint kAEGetSuiteInfo = unchecked((uint)1735684969);
+    public const uint kAEGreaterThan = unchecked((uint)1042292768);
+    public const uint kAEGreaterThanEquals = unchecked((uint)1044193312);
+    public const uint kAEGrow = unchecked((uint)1735552887);
+    public const uint kAEHidden = unchecked((uint)1751737454);
+    public const uint kAEHiQuality = unchecked((uint)1751740789);
+    public const uint kAEImageGraphic = unchecked((uint)1768777586);
+    public const uint kAEIsUniform = unchecked((uint)1769174382);
+    public const uint kAEItalic = unchecked((uint)1769234796);
+    public const uint kAELeftJustified = unchecked((uint)1818584692);
+    public const uint kAELessThan = unchecked((uint)1008738336);
+    public const uint kAELessThanEquals = unchecked((uint)1010638880);
+    public const uint kAELowercase = unchecked((uint)1819244387);
+    public const uint kAEMakeObjectsVisible = unchecked((uint)1836476787);
+    public const uint kAEMiscStandards = unchecked((uint)1835627363);
+    public const uint kAEModifiable = unchecked((uint)1836016742);
+    public const uint kAEMove = unchecked((uint)1836021349);
+    public const uint kAENo = unchecked((uint)1852776480);
+    public const uint kAENoArrow = unchecked((uint)1634889327);
+    public const uint kAENonmodifiable = unchecked((uint)1852665700);
+    public const uint kAEOpen = unchecked((uint)1868853091);
+    public const uint kAEOpenSelection = unchecked((uint)1936683109);
+    public const uint kAEOutline = unchecked((uint)1869968492);
+    public const uint kAEPageSetup = unchecked((uint)1885827957);
+    public const uint kAEPaste = unchecked((uint)1885434740);
+    public const uint kAEPlain = unchecked((uint)1886151022);
+    public const uint kAEPrint = unchecked((uint)1885630307);
+    public const uint kAEPrintSelection = unchecked((uint)1936749161);
+    public const uint kAEPrintWindow = unchecked((uint)1886873966);
+    public const uint kAEPutAwaySelection = unchecked((uint)1936749940);
+    public const uint kAEQDAddOver = unchecked((uint)1633969263);
+    public const uint kAEQDAddPin = unchecked((uint)1633969264);
+    public const uint kAEQDAdMax = unchecked((uint)1633971576);
+    public const uint kAEQDAdMin = unchecked((uint)1633971566);
+    public const uint kAEQDBic = unchecked((uint)1651073824);
+    public const uint kAEQDBlend = unchecked((uint)1651273316);
+    public const uint kAEQDCopy = unchecked((uint)1668315424);
+    public const uint kAEQDNotBic = unchecked((uint)1851943267);
+    public const uint kAEQDNotCopy = unchecked((uint)1852010617);
+    public const uint kAEQDNotOr = unchecked((uint)1853124466);
+    public const uint kAEQDNotXor = unchecked((uint)1853386610);
+    public const uint kAEQDOr = unchecked((uint)1869750304);
+    public const uint kAEQDSubOver = unchecked((uint)1937072751);
+    public const uint kAEQDSubPin = unchecked((uint)1937072752);
+    public const uint kAEQDSupplementalSuite = unchecked((uint)1902408560);
+    public const uint kAEQDXor = unchecked((uint)2020569632);
+    public const uint kAEQuickdrawSuite = unchecked((uint)1902408311);
+    public const uint kAEQuitAll = unchecked((uint)1903520097);
+    public const uint kAERedo = unchecked((uint)1919247471);
+    public const uint kAERegular = unchecked((uint)1919248236);
+    public const uint kAEReopenApplication = unchecked((uint)1918988400);
+    public const uint kAEReplace = unchecked((uint)1919970403);
+    public const uint kAERequiredSuite = unchecked((uint)1919250788);
+    public const uint kAERestart = unchecked((uint)1919251316);
+    public const uint kAERevealSelection = unchecked((uint)1936876918);
+    public const uint kAERevert = unchecked((uint)1920365172);
+    public const uint kAERightJustified = unchecked((uint)1919379572);
+    public const uint kAESave = unchecked((uint)1935767141);
+    public const uint kAESelect = unchecked((uint)1936483188);
+    public const uint kAESetData = unchecked((uint)1936028772);
+    public const uint kAESetPosition = unchecked((uint)1886352238);
+    public const uint kAEShadow = unchecked((uint)1936220516);
+    public const uint kAEShowClipboard = unchecked((uint)1936221036);
+    public const uint kAEShutDown = unchecked((uint)1936225652);
+    public const uint kAESleep = unchecked((uint)1936483696);
+    public const uint kAESmallCaps = unchecked((uint)1936548720);
+    public const uint kAESpecialClassProperties = unchecked((uint)1665147681);
+    public const uint kAEStrikethrough = unchecked((uint)1937011307);
+    public const uint kAESubscript = unchecked((uint)1935831907);
+    public const uint kAESuperscript = unchecked((uint)1936749411);
+    public const uint kAETableSuite = unchecked((uint)1952607347);
+    public const uint kAETextSuite = unchecked((uint)1413830740);
+    public const uint kAETransactionTerminated = unchecked((uint)1953788525);
+    public const uint kAEUnderline = unchecked((uint)1970168940);
+    public const uint kAEUndo = unchecked((uint)1970168943);
+    public const uint kAEWholeWordEquals = unchecked((uint)2004313457);
+    public const uint kAEYes = unchecked((uint)2036691744);
+    public const uint kAEZoom = unchecked((uint)2054123373);
+    public const uint kAELogOut = unchecked((uint)1819240303);
+    public const uint kAEReallyLogOut = unchecked((uint)1919706991);
+    public const uint kAEShowRestartDialog = unchecked((uint)1920103284);
+    public const uint kAEShowShutdownDialog = unchecked((uint)1920164974);
+    public const uint kAEMouseClass = unchecked((uint)1836021107);
+    public const uint kAEDown = unchecked((uint)1685026670);
+    public const uint kAEUp = unchecked((uint)1970282528);
+    public const uint kAEMoved = unchecked((uint)1836021349);
+    public const uint kAEStoppedMoving = unchecked((uint)1937010544);
+    public const uint kAEWindowClass = unchecked((uint)2003398244);
+    public const uint kAEUpdate = unchecked((uint)1970300020);
+    public const uint kAEActivate = unchecked((uint)1633907830);
+    public const uint kAEDeactivate = unchecked((uint)1684104052);
+    public const uint kAECommandClass = unchecked((uint)1668116068);
+    public const uint kAEKeyClass = unchecked((uint)1801812323);
+    public const uint kAERawKey = unchecked((uint)1919640953);
+    public const uint kAEVirtualKey = unchecked((uint)1801812323);
+    public const uint kAENavigationKey = unchecked((uint)1851881061);
+    public const uint kAEAutoDown = unchecked((uint)1635087471);
+    public const uint kAEApplicationClass = unchecked((uint)1634758764);
+    public const uint kAESuspend = unchecked((uint)1937077104);
+    public const uint kAEResume = unchecked((uint)1920167269);
+    public const uint kAEDiskEvent = unchecked((uint)1684632427);
+    public const uint kAENullEvent = unchecked((uint)1853189228);
+    public const uint kAEWakeUpEvent = unchecked((uint)2002873189);
+    public const uint kAEScrapEvent = unchecked((uint)1935897200);
+    public const uint kAEHighLevel = unchecked((uint)1751738216);
+    public const uint keyAEAngle = unchecked((uint)1801547367);
+    public const uint keyAEArcAngle = unchecked((uint)1885434467);
+    public const uint keyAEBaseAddr = unchecked((uint)1650549860);
+    public const uint keyAEBestType = unchecked((uint)1885500276);
+    public const uint keyAEBgndColor = unchecked((uint)1801610092);
+    public const uint keyAEBgndPattern = unchecked((uint)1801613428);
+    public const uint keyAEBounds = unchecked((uint)1885498980);
+    public const uint keyAECellList = unchecked((uint)1801677940);
+    public const uint keyAEClassID = unchecked((uint)1668041028);
+    public const uint keyAEColor = unchecked((uint)1668246642);
+    public const uint keyAEColorTable = unchecked((uint)1668052066);
+    public const uint keyAECurveHeight = unchecked((uint)1801676900);
+    public const uint keyAECurveWidth = unchecked((uint)1801680740);
+    public const uint keyAEDashStyle = unchecked((uint)1885631348);
+    public const uint keyAEData = unchecked((uint)1684108385);
+    public const uint keyAEDefaultType = unchecked((uint)1684366964);
+    public const uint keyAEDefinitionRect = unchecked((uint)1885631092);
+    public const uint keyAEDescType = unchecked((uint)1685288048);
+    public const uint keyAEDestination = unchecked((uint)1684370292);
+    public const uint keyAEDoAntiAlias = unchecked((uint)1634628705);
+    public const uint keyAEDoDithered = unchecked((uint)1734633844);
+    public const uint keyAEDoRotate = unchecked((uint)1801745012);
+    public const uint keyAEDoScale = unchecked((uint)1802724193);
+    public const uint keyAEDoTranslate = unchecked((uint)1802793569);
+    public const uint keyAEEditionFileLoc = unchecked((uint)1701605219);
+    public const uint keyAEElements = unchecked((uint)1701604723);
+    public const uint keyAEEndPoint = unchecked((uint)1885695588);
+    public const uint keyAEEventClass = unchecked((uint)1702257516);
+    public const uint keyAEEventID = unchecked((uint)1702261865);
+    public const uint keyAEFile = unchecked((uint)1801873772);
+    public const uint keyAEFileType = unchecked((uint)1718383728);
+    public const uint keyAEFillColor = unchecked((uint)1718379372);
+    public const uint keyAEFillPattern = unchecked((uint)1718382708);
+    public const uint keyAEFlipHorizontal = unchecked((uint)1801873519);
+    public const uint keyAEFlipVertical = unchecked((uint)1801877108);
+    public const uint keyAEFont = unchecked((uint)1718578804);
+    public const uint keyAEFormula = unchecked((uint)1885761394);
+    public const uint keyAEGraphicObjects = unchecked((uint)1735352947);
+    public const uint keyAEID = unchecked((uint)1229201440);
+    public const uint keyAEImageQuality = unchecked((uint)1735488865);
+    public const uint keyAEInsertHere = unchecked((uint)1768846184);
+    public const uint keyAEKeyForms = unchecked((uint)1801812326);
+    public const uint keyAEKeyword = unchecked((uint)1803122532);
+    public const uint keyAELevel = unchecked((uint)1818588780);
+    public const uint keyAELineArrow = unchecked((uint)1634890351);
+    public const uint keyAEName = unchecked((uint)1886282093);
+    public const uint keyAENewElementLoc = unchecked((uint)1886283116);
+    public const uint keyAEObject = unchecked((uint)1802461802);
+    public const uint keyAEObjectClass = unchecked((uint)1802462060);
+    public const uint keyAEOffStyles = unchecked((uint)1868985204);
+    public const uint keyAEOnStyles = unchecked((uint)1869509492);
+    public const uint keyAEParameters = unchecked((uint)1886547315);
+    public const uint keyAEParamFlags = unchecked((uint)1886217831);
+    public const uint keyAEPenColor = unchecked((uint)1886413676);
+    public const uint keyAEPenPattern = unchecked((uint)1886416993);
+    public const uint keyAEPenWidth = unchecked((uint)1886418788);
+    public const uint keyAEPixelDepth = unchecked((uint)1885630580);
+    public const uint keyAEPixMapMinus = unchecked((uint)1802530157);
+    public const uint keyAEPMTable = unchecked((uint)1802530164);
+    public const uint keyAEPointList = unchecked((uint)1886678132);
+    public const uint keyAEPointSize = unchecked((uint)1886679930);
+    public const uint keyAEPosition = unchecked((uint)1802530675);
+    public const uint keyAEPropData = unchecked((uint)1886545012);
+    public const uint keyAEProperties = unchecked((uint)1903194735);
+    public const uint keyAEProperty = unchecked((uint)1802531440);
+    public const uint keyAEPropFlags = unchecked((uint)1886545511);
+    public const uint keyAEPropID = unchecked((uint)1886547824);
+    public const uint keyAEProtection = unchecked((uint)1886417519);
+    public const uint keyAERenderAs = unchecked((uint)1802659182);
+    public const uint keyAERequestedType = unchecked((uint)1920235888);
+    public const uint keyAEResult = unchecked((uint)757935405);
+    public const uint keyAEResultInfo = unchecked((uint)1920166254);
+    public const uint keyAERotation = unchecked((uint)1886547828);
+    public const uint keyAERotPoint = unchecked((uint)1802663024);
+    public const uint keyAERowList = unchecked((uint)1802660979);
+    public const uint keyAESaveOptions = unchecked((uint)1935767151);
+    public const uint keyAEScale = unchecked((uint)1886610284);
+    public const uint keyAEScriptTag = unchecked((uint)1886610292);
+    public const uint keyAESearchText = unchecked((uint)1937012852);
+    public const uint keyAEShowWhere = unchecked((uint)1936224119);
+    public const uint keyAEStartAngle = unchecked((uint)1885433447);
+    public const uint keyAEStartPoint = unchecked((uint)1886614640);
+    public const uint keyAEStyles = unchecked((uint)1802728569);
+    public const uint keyAESuiteID = unchecked((uint)1937074548);
+    public const uint keyAEText = unchecked((uint)1802795124);
+    public const uint keyAETextColor = unchecked((uint)1886681187);
+    public const uint keyAETextFont = unchecked((uint)1886681190);
+    public const uint keyAETextPointSize = unchecked((uint)1886679155);
+    public const uint keyAETextStyles = unchecked((uint)1954050932);
+    public const uint keyAETextLineHeight = unchecked((uint)1802792040);
+    public const uint keyAETextLineAscent = unchecked((uint)1802789235);
+    public const uint keyAETheText = unchecked((uint)1953002616);
+    public const uint keyAETransferMode = unchecked((uint)1886418029);
+    public const uint keyAETranslation = unchecked((uint)1886679667);
+    public const uint keyAETryAsStructGraf = unchecked((uint)1953460071);
+    public const uint keyAEUniformStyles = unchecked((uint)1970500716);
+    public const uint keyAEUpdateOn = unchecked((uint)1886744676);
+    public const uint keyAEUserTerm = unchecked((uint)1970565741);
+    public const uint keyAEWindow = unchecked((uint)2003723383);
+    public const uint keyAEWritingCode = unchecked((uint)2003985252);
+    public const uint keyMiscellaneous = unchecked((uint)1718448995);
+    public const uint keySelection = unchecked((uint)1718838636);
+    public const uint keyWindow = unchecked((uint)1802989156);
+    public const uint keyWhen = unchecked((uint)2003330414);
+    public const uint keyWhere = unchecked((uint)2003330418);
+    public const uint keyModifiers = unchecked((uint)1836016755);
+    public const uint keyKey = unchecked((uint)1801812256);
+    public const uint keyKeyCode = unchecked((uint)1668244581);
+    public const uint keyKeyboard = unchecked((uint)1801812322);
+    public const uint keyDriveNumber = unchecked((uint)1685222947);
+    public const uint keyErrorCode = unchecked((uint)1701999139);
+    public const uint keyHighLevelClass = unchecked((uint)1751346291);
+    public const uint keyHighLevelID = unchecked((uint)1751737376);
+    public const uint pArcAngle = unchecked((uint)1885434467);
+    public const uint pBackgroundColor = unchecked((uint)1885496172);
+    public const uint pBackgroundPattern = unchecked((uint)1885499508);
+    public const uint pBestType = unchecked((uint)1885500276);
+    public const uint pBounds = unchecked((uint)1885498980);
+    public const uint pClass = unchecked((uint)1885564019);
+    public const uint pClipboard = unchecked((uint)1885564009);
+    public const uint pColor = unchecked((uint)1668246642);
+    public const uint pColorTable = unchecked((uint)1668052066);
+    public const uint pContents = unchecked((uint)1885564532);
+    public const uint pCornerCurveHeight = unchecked((uint)1885562980);
+    public const uint pCornerCurveWidth = unchecked((uint)1885566820);
+    public const uint pDashStyle = unchecked((uint)1885631348);
+    public const uint pDefaultType = unchecked((uint)1684366964);
+    public const uint pDefinitionRect = unchecked((uint)1885631092);
+    public const uint pEnabled = unchecked((uint)1701732972);
+    public const uint pEndPoint = unchecked((uint)1885695588);
+    public const uint pFillColor = unchecked((uint)1718379372);
+    public const uint pFillPattern = unchecked((uint)1718382708);
+    public const uint pFont = unchecked((uint)1718578804);
+    public const uint pFormula = unchecked((uint)1885761394);
+    public const uint pGraphicObjects = unchecked((uint)1735352947);
+    public const uint pHasCloseBox = unchecked((uint)1751346274);
+    public const uint pHasTitleBar = unchecked((uint)1886677364);
+    public const uint pID = unchecked((uint)1229201440);
+    public const uint pIndex = unchecked((uint)1885955192);
+    public const uint pInsertionLoc = unchecked((uint)1885957747);
+    public const uint pIsFloating = unchecked((uint)1769170540);
+    public const uint pIsFrontProcess = unchecked((uint)1885959014);
+    public const uint pIsModal = unchecked((uint)1886220132);
+    public const uint pIsModified = unchecked((uint)1768779620);
+    public const uint pIsResizable = unchecked((uint)1886548858);
+    public const uint pIsStationeryPad = unchecked((uint)1886613604);
+    public const uint pIsZoomable = unchecked((uint)1769175661);
+    public const uint pIsZoomed = unchecked((uint)1887073645);
+    public const uint pItemNumber = unchecked((uint)1769237870);
+    public const uint pJustification = unchecked((uint)1886024564);
+    public const uint pLineArrow = unchecked((uint)1634890351);
+    public const uint pMenuID = unchecked((uint)1835952484);
+    public const uint pName = unchecked((uint)1886282093);
+    public const uint pNewElementLoc = unchecked((uint)1886283116);
+    public const uint pPenColor = unchecked((uint)1886413676);
+    public const uint pPenPattern = unchecked((uint)1886416993);
+    public const uint pPenWidth = unchecked((uint)1886418788);
+    public const uint pPixelDepth = unchecked((uint)1885630580);
+    public const uint pPointList = unchecked((uint)1886678132);
+    public const uint pPointSize = unchecked((uint)1886679930);
+    public const uint pProtection = unchecked((uint)1886417519);
+    public const uint pRotation = unchecked((uint)1886547828);
+    public const uint pScale = unchecked((uint)1886610284);
+    public const uint pScript = unchecked((uint)1935896692);
+    public const uint pScriptTag = unchecked((uint)1886610292);
+    public const uint pSelected = unchecked((uint)1936026723);
+    public const uint pSelection = unchecked((uint)1936026725);
+    public const uint pStartAngle = unchecked((uint)1885433447);
+    public const uint pStartPoint = unchecked((uint)1886614640);
+    public const uint pTextColor = unchecked((uint)1886681187);
+    public const uint pTextFont = unchecked((uint)1886681190);
+    public const uint pTextItemDelimiters = unchecked((uint)1954047084);
+    public const uint pTextPointSize = unchecked((uint)1886679155);
+    public const uint pTextStyles = unchecked((uint)1954050932);
+    public const uint pTransferMode = unchecked((uint)1886418029);
+    public const uint pTranslation = unchecked((uint)1886679667);
+    public const uint pUniformStyles = unchecked((uint)1970500716);
+    public const uint pUpdateOn = unchecked((uint)1886744676);
+    public const uint pUserSelection = unchecked((uint)1886745452);
+    public const uint pVersion = unchecked((uint)1986359923);
+    public const uint pVisible = unchecked((uint)1886808435);
+    public const uint typeAEText = unchecked((uint)1951684692);
+    public const uint typeArc = unchecked((uint)1667330659);
+    public const uint typeBest = unchecked((uint)1650815860);
+    public const uint typeCell = unchecked((uint)1667458412);
+    public const uint typeClassInfo = unchecked((uint)1734569065);
+    public const uint typeColorTable = unchecked((uint)1668051572);
+    public const uint typeColumn = unchecked((uint)1667460972);
+    public const uint typeDashStyle = unchecked((uint)1952735603);
+    public const uint typeData = unchecked((uint)1952740449);
+    public const uint typeDrawingArea = unchecked((uint)1667527287);
+    public const uint typeElemInfo = unchecked((uint)1701603694);
+    public const uint typeEnumeration = unchecked((uint)1701737837);
+    public const uint typeEPS = unchecked((uint)1162892064);
+    public const uint typeEventInfo = unchecked((uint)1702259054);
+    public const uint typeFinderWindow = unchecked((uint)1719101806);
+    public const uint typeFixedPoint = unchecked((uint)1718644340);
+    public const uint typeFixedRectangle = unchecked((uint)1718772596);
+    public const uint typeGraphicLine = unchecked((uint)1735158126);
+    public const uint typeGraphicText = unchecked((uint)1667724408);
+    public const uint typeGroupedGraphic = unchecked((uint)1668311395);
+    public const uint typeInsertionLoc = unchecked((uint)1768846188);
+    public const uint typeIntlText = unchecked((uint)1769240692);
+    public const uint typeIntlWritingCode = unchecked((uint)1768846444);
+    public const uint typeLongDateTime = unchecked((uint)1818522656);
+    public const uint typeCFAbsoluteTime = unchecked((uint)1667654004);
+    public const uint typeISO8601DateTime = unchecked((uint)1769172852);
+    public const uint typeLongFixed = unchecked((uint)1818654820);
+    public const uint typeLongFixedPoint = unchecked((uint)1818652788);
+    public const uint typeLongFixedRectangle = unchecked((uint)1818653283);
+    public const uint typeLongPoint = unchecked((uint)1819307636);
+    public const uint typeLongRectangle = unchecked((uint)1819435892);
+    public const uint typeMachineLoc = unchecked((uint)1833725795);
+    public const uint typeOval = unchecked((uint)1668249196);
+    public const uint typeParamInfo = unchecked((uint)1886218606);
+    public const uint typePict = unchecked((uint)1346978644);
+    public const uint typePixelMap = unchecked((uint)1668311416);
+    public const uint typePixMapMinus = unchecked((uint)1953525101);
+    public const uint typePolygon = unchecked((uint)1668310894);
+    public const uint typePropInfo = unchecked((uint)1885957734);
+    public const uint typePtr = unchecked((uint)1886679584);
+    public const uint typeQDPoint = unchecked((uint)1363439732);
+    public const uint typeQDRegion = unchecked((uint)1366452078);
+    public const uint typeRectangle = unchecked((uint)1668441443);
+    public const uint typeRGB16 = unchecked((uint)1953640758);
+    public const uint typeRGB96 = unchecked((uint)1953642806);
+    public const uint typeRGBColor = unchecked((uint)1666336578);
+    public const uint typeRotation = unchecked((uint)1953656692);
+    public const uint typeRoundedRectangle = unchecked((uint)1668444771);
+    public const uint typeRow = unchecked((uint)1668444023);
+    public const uint typeScrapStyles = unchecked((uint)1937013100);
+    public const uint typeScript = unchecked((uint)1935896692);
+    public const uint typeStyledText = unchecked((uint)1398036564);
+    public const uint typeSuiteInfo = unchecked((uint)1937074542);
+    public const uint typeTable = unchecked((uint)1668571756);
+    public const uint typeTextStyles = unchecked((uint)1953723513);
+    public const uint typeTIFF = unchecked((uint)1414088262);
+    public const uint typeJPEG = unchecked((uint)1246774599);
+    public const uint typeGIF = unchecked((uint)1195984486);
+    public const uint typeVersion = unchecked((uint)1986359923);
+    public const uint kAEMenuClass = unchecked((uint)1835363957);
+    public const uint kAEMenuSelect = unchecked((uint)1835559284);
+    public const uint kAEMouseDown = unchecked((uint)1835300718);
+    public const uint kAEMouseDownInBack = unchecked((uint)1835295339);
+    public const uint kAEKeyDown = unchecked((uint)1801746286);
+    public const uint kAEResized = unchecked((uint)1920166266);
+    public const uint kAEPromise = unchecked((uint)1886547821);
+    public const uint keyMenuID = unchecked((uint)1835623456);
+    public const uint keyMenuItem = unchecked((uint)1835627629);
+    public const uint keyCloseAllWindows = unchecked((uint)1667331872);
+    public const uint keyOriginalBounds = unchecked((uint)1868721764);
+    public const uint keyNewBounds = unchecked((uint)1851944548);
+    public const uint keyLocalWhere = unchecked((uint)1819764850);
+    public const uint typeHIMenu = unchecked((uint)1836016234);
+    public const uint typeHIWindow = unchecked((uint)2003788394);
+    public const uint kAEQuitPreserveState = unchecked((uint)1937006964);
+    public const uint kAEQuitReason = unchecked((uint)2003335487);
+    public const uint kBySmallIcon = unchecked((uint)0);
+    public const uint kByIconView = unchecked((uint)1);
+    public const uint kByNameView = unchecked((uint)2);
+    public const uint kByDateView = unchecked((uint)3);
+    public const uint kBySizeView = unchecked((uint)4);
+    public const uint kByKindView = unchecked((uint)5);
+    public const uint kByCommentView = unchecked((uint)6);
+    public const uint kByLabelView = unchecked((uint)7);
+    public const uint kByVersionView = unchecked((uint)8);
+    public const uint kAEInfo = unchecked((uint)11);
+    public const uint kAEMain = unchecked((uint)0);
+    public const uint kAESharing = unchecked((uint)13);
+    public const uint kAEZoomIn = unchecked((uint)7);
+    public const uint kAEZoomOut = unchecked((uint)8);
+    public const uint kTextServiceClass = unchecked((uint)1953724003);
+    public const uint kUpdateActiveInputArea = unchecked((uint)1970300020);
+    public const uint kShowHideInputWindow = unchecked((uint)1936222583);
+    public const uint kPos2Offset = unchecked((uint)1882354548);
+    public const uint kOffset2Pos = unchecked((uint)1936994928);
+    public const uint kUnicodeNotFromInputMethod = unchecked((uint)1970170221);
+    public const uint kGetSelectedText = unchecked((uint)1735686260);
+    public const uint keyAETSMDocumentRefcon = unchecked((uint)1919247971);
+    public const uint keyAEServerInstance = unchecked((uint)1936881257);
+    public const uint keyAETheData = unchecked((uint)1801740660);
+    public const uint keyAEFixLength = unchecked((uint)1718188140);
+    public const uint keyAEUpdateRange = unchecked((uint)1969516135);
+    public const uint keyAECurrentPoint = unchecked((uint)1668312947);
+    public const uint keyAEBufferSize = unchecked((uint)1651861094);
+    public const uint keyAEMoveView = unchecked((uint)1836480119);
+    public const uint keyAENextBody = unchecked((uint)1853383268);
+    public const uint keyAETSMScriptTag = unchecked((uint)1935895655);
+    public const uint keyAETSMTextFont = unchecked((uint)1802795110);
+    public const uint keyAETSMTextFMFont = unchecked((uint)1802795117);
+    public const uint keyAETSMTextPointSize = unchecked((uint)1802793075);
+    public const uint keyAETSMEventRecord = unchecked((uint)1952806516);
+    public const uint keyAETSMEventRef = unchecked((uint)1952806514);
+    public const uint keyAETextServiceEncoding = unchecked((uint)1953719662);
+    public const uint keyAETextServiceMacEncoding = unchecked((uint)1953326446);
+    public const uint keyAETSMGlyphInfoArray = unchecked((uint)1952934241);
+    public const uint typeTextRange = unchecked((uint)1954050670);
+    public const uint typeComponentInstance = unchecked((uint)1668116585);
+    public const uint typeOffsetArray = unchecked((uint)1868980601);
+    public const uint typeTextRangeArray = unchecked((uint)1953653113);
+    public const uint typeLowLevelEventRecord = unchecked((uint)1702261874);
+    public const uint typeGlyphInfoArray = unchecked((uint)1735158113);
+    public const uint typeEventRef = unchecked((uint)1702261350);
+    public const uint typeText = unchecked((uint)1413830740);
+    public const uint kTSMOutsideOfBody = unchecked((uint)1);
+    public const uint kTSMInsideOfBody = unchecked((uint)2);
+    public const uint kTSMInsideOfActiveInputArea = unchecked((uint)3);
+    public const uint kNextBody = unchecked((uint)1);
+    public const uint kPreviousBody = unchecked((uint)2);
+    public const uint kTSMHiliteCaretPosition = unchecked((uint)1);
+    public const uint kTSMHiliteRawText = unchecked((uint)2);
+    public const uint kTSMHiliteSelectedRawText = unchecked((uint)3);
+    public const uint kTSMHiliteConvertedText = unchecked((uint)4);
+    public const uint kTSMHiliteSelectedConvertedText = unchecked((uint)5);
+    public const uint kTSMHiliteBlockFillText = unchecked((uint)6);
+    public const uint kTSMHiliteOutlineText = unchecked((uint)7);
+    public const uint kTSMHiliteSelectedText = unchecked((uint)8);
+    public const uint kTSMHiliteNoHilite = unchecked((uint)9);
+    public const uint keyAEHiliteRange = unchecked((uint)1752329831);
+    public const uint keyAEPinRange = unchecked((uint)1886286439);
+    public const uint keyAEClauseOffsets = unchecked((uint)1668047221);
+    public const uint keyAEOffset = unchecked((uint)1868985204);
+    public const uint keyAEPoint = unchecked((uint)1735421811);
+    public const uint keyAELeftSide = unchecked((uint)1802265958);
+    public const uint keyAERegionClass = unchecked((uint)1919381091);
+    public const uint keyAEDragging = unchecked((uint)1651470188);
+    public const uint typeMeters = unchecked((uint)1835365490);
+    public const uint typeInches = unchecked((uint)1768842088);
+    public const uint typeFeet = unchecked((uint)1717921140);
+    public const uint typeYards = unchecked((uint)2036429412);
+    public const uint typeMiles = unchecked((uint)1835625573);
+    public const uint typeKilometers = unchecked((uint)1802335346);
+    public const uint typeCentimeters = unchecked((uint)1668117618);
+    public const uint typeSquareMeters = unchecked((uint)1936814701);
+    public const uint typeSquareFeet = unchecked((uint)1936811636);
+    public const uint typeSquareYards = unchecked((uint)1936816484);
+    public const uint typeSquareMiles = unchecked((uint)1936813417);
+    public const uint typeSquareKilometers = unchecked((uint)1936812909);
+    public const uint typeLiters = unchecked((uint)1818850418);
+    public const uint typeQuarts = unchecked((uint)1903326323);
+    public const uint typeGallons = unchecked((uint)1734437998);
+    public const uint typeCubicMeters = unchecked((uint)1668113780);
+    public const uint typeCubicFeet = unchecked((uint)1667655028);
+    public const uint typeCubicInches = unchecked((uint)1668639086);
+    public const uint typeCubicCentimeter = unchecked((uint)1667460468);
+    public const uint typeCubicYards = unchecked((uint)1668903524);
+    public const uint typeKilograms = unchecked((uint)1801941613);
+    public const uint typeGrams = unchecked((uint)1735549293);
+    public const uint typeOunces = unchecked((uint)1870295840);
+    public const uint typePounds = unchecked((uint)1818391328);
+    public const uint typeDegreesC = unchecked((uint)1684367203);
+    public const uint typeDegreesF = unchecked((uint)1684367206);
+    public const uint typeDegreesK = unchecked((uint)1684367211);
+    public const uint kFAServerApp = unchecked((uint)1936945782);
+    public const uint kDoFolderActionEvent = unchecked((uint)1718578273);
+    public const uint kFolderActionCode = unchecked((uint)1633907822);
+    public const uint kFolderOpenedEvent = unchecked((uint)1718579310);
+    public const uint kFolderClosedEvent = unchecked((uint)1717791855);
+    public const uint kFolderWindowMovedEvent = unchecked((uint)1718839674);
+    public const uint kFolderItemsAddedEvent = unchecked((uint)1718052212);
+    public const uint kFolderItemsRemovedEvent = unchecked((uint)1718382451);
+    public const uint kItemList = unchecked((uint)1718383476);
+    public const uint kNewSizeParameter = unchecked((uint)1718514554);
+    public const uint kFASuiteCode = unchecked((uint)1717658479);
+    public const uint kFAAttachCommand = unchecked((uint)1635018337);
+    public const uint kFARemoveCommand = unchecked((uint)1919772257);
+    public const uint kFAEditCommand = unchecked((uint)1701078625);
+    public const uint kFAFileParam = unchecked((uint)1717657964);
+    public const uint kFAIndexParam = unchecked((uint)1768842360);
+    public const uint kAEInternetSuite = unchecked((uint)1735750252);
+    public const uint kAEISWebStarSuite = unchecked((uint)1465341885);
+    public const uint kAEISGetURL = unchecked((uint)1735750252);
+    public const uint KAEISHandleCGI = unchecked((uint)1935961955);
+    public const uint cURL = unchecked((uint)1970433056);
+    public const uint cInternetAddress = unchecked((uint)1229996356);
+    public const uint cHTML = unchecked((uint)1752460652);
+    public const uint cFTPItem = unchecked((uint)1718906912);
+    public const uint kAEISHTTPSearchArgs = unchecked((uint)1801875314);
+    public const uint kAEISPostArgs = unchecked((uint)1886352244);
+    public const uint kAEISMethod = unchecked((uint)1835365480);
+    public const uint kAEISClientAddress = unchecked((uint)1633969266);
+    public const uint kAEISUserName = unchecked((uint)1970496882);
+    public const uint kAEISPassword = unchecked((uint)1885434739);
+    public const uint kAEISFromUser = unchecked((uint)1718775157);
+    public const uint kAEISServerName = unchecked((uint)1937141357);
+    public const uint kAEISServerPort = unchecked((uint)1937141876);
+    public const uint kAEISScriptName = unchecked((uint)1935896173);
+    public const uint kAEISContentType = unchecked((uint)1668577648);
+    public const uint kAEISReferrer = unchecked((uint)1919247986);
+    public const uint kAEISUserAgent = unchecked((uint)1097297524);
+    public const uint kAEISAction = unchecked((uint)1264673652);
+    public const uint kAEISActionPath = unchecked((uint)1264676980);
+    public const uint kAEISClientIP = unchecked((uint)1264806256);
+    public const uint kAEISFullRequest = unchecked((uint)1265005169);
+    public const uint pScheme = unchecked((uint)1886745443);
+    public const uint pHost = unchecked((uint)1213158228);
+    public const uint pPath = unchecked((uint)1179930723);
+    public const uint pUserName = unchecked((uint)1380021614);
+    public const uint pUserPassword = unchecked((uint)1380020343);
+    public const uint pDNSForm = unchecked((uint)1883524691);
+    public const uint pURL = unchecked((uint)1884639820);
+    public const uint pTextEncoding = unchecked((uint)1886681189);
+    public const uint pFTPKind = unchecked((uint)1802071652);
+    public const uint eScheme = unchecked((uint)1702060904);
+    public const uint eurlHTTP = unchecked((uint)1752462448);
+    public const uint eurlHTTPS = unchecked((uint)1752461427);
+    public const uint eurlFTP = unchecked((uint)1718906912);
+    public const uint eurlMail = unchecked((uint)1835100524);
+    public const uint eurlFile = unchecked((uint)1718185061);
+    public const uint eurlGopher = unchecked((uint)1735420018);
+    public const uint eurlTelnet = unchecked((uint)1953263220);
+    public const uint eurlNews = unchecked((uint)1852143475);
+    public const uint eurlSNews = unchecked((uint)1936619379);
+    public const uint eurlNNTP = unchecked((uint)1852732528);
+    public const uint eurlMessage = unchecked((uint)1835365235);
+    public const uint eurlMailbox = unchecked((uint)1835167608);
+    public const uint eurlMulti = unchecked((uint)1836412020);
+    public const uint eurlLaunch = unchecked((uint)1818326382);
+    public const uint eurlAFP = unchecked((uint)1634103328);
+    public const uint eurlAT = unchecked((uint)1635000352);
+    public const uint eurlEPPC = unchecked((uint)1701867619);
+    public const uint eurlRTSP = unchecked((uint)1920234352);
+    public const uint eurlIMAP = unchecked((uint)1768776048);
+    public const uint eurlNFS = unchecked((uint)1970169459);
+    public const uint eurlPOP = unchecked((uint)1970302832);
+    public const uint eurlLDAP = unchecked((uint)1970037872);
+    public const uint eurlUnknown = unchecked((uint)1970433087);
+    public const uint kConnSuite = unchecked((uint)1835098979);
+    public const uint cDevSpec = unchecked((uint)1667523958);
+    public const uint cAddressSpec = unchecked((uint)1667327090);
+    public const uint cADBAddress = unchecked((uint)1667327074);
+    public const uint cAppleTalkAddress = unchecked((uint)1667331104);
+    public const uint cBusAddress = unchecked((uint)1667396979);
+    public const uint cEthernetAddress = unchecked((uint)1667591712);
+    public const uint cFireWireAddress = unchecked((uint)1667659552);
+    public const uint cIPAddress = unchecked((uint)1667854368);
+    public const uint cLocalTalkAddress = unchecked((uint)1668052000);
+    public const uint cSCSIAddress = unchecked((uint)1668506483);
+    public const uint cTokenRingAddress = unchecked((uint)1668575083);
+    public const uint cUSBAddress = unchecked((uint)1668641634);
+    public const uint pDeviceType = unchecked((uint)1885632116);
+    public const uint pDeviceAddress = unchecked((uint)1885632097);
+    public const uint pConduit = unchecked((uint)1885564782);
+    public const uint pProtocol = unchecked((uint)1886417524);
+    public const uint pATMachine = unchecked((uint)1885434989);
+    public const uint pATZone = unchecked((uint)1885435002);
+    public const uint pATType = unchecked((uint)1885434996);
+    public const uint pDottedDecimal = unchecked((uint)1885958244);
+    public const uint pDNS = unchecked((uint)1885630067);
+    public const uint pPort = unchecked((uint)1886416754);
+    public const uint pNetwork = unchecked((uint)1886283124);
+    public const uint pNode = unchecked((uint)1886285668);
+    public const uint pSocket = unchecked((uint)1886613347);
+    public const uint pSCSIBus = unchecked((uint)1886610274);
+    public const uint pSCSILUN = unchecked((uint)1886612597);
+    public const uint eDeviceType = unchecked((uint)1701082740);
+    public const uint eAddressSpec = unchecked((uint)1700881523);
+    public const uint eConduit = unchecked((uint)1701015406);
+    public const uint eProtocol = unchecked((uint)1701868143);
+    public const uint eADB = unchecked((uint)1700881506);
+    public const uint eAnalogAudio = unchecked((uint)1701863797);
+    public const uint eAppleTalk = unchecked((uint)1701863796);
+    public const uint eAudioLineIn = unchecked((uint)1701011817);
+    public const uint eAudioLineOut = unchecked((uint)1701011820);
+    public const uint eAudioOut = unchecked((uint)1701011823);
+    public const uint eBus = unchecked((uint)1700951411);
+    public const uint eCDROM = unchecked((uint)1701012512);
+    public const uint eCommSlot = unchecked((uint)1701012333);
+    public const uint eDigitalAudio = unchecked((uint)1701864545);
+    public const uint eDisplay = unchecked((uint)1701078131);
+    public const uint eDVD = unchecked((uint)1701082724);
+    public const uint eEthernet = unchecked((uint)1701012846);
+    public const uint eFireWire = unchecked((uint)1701013111);
+    public const uint eFloppy = unchecked((uint)1701209120);
+    public const uint eHD = unchecked((uint)1701340192);
+    public const uint eInfrared = unchecked((uint)1701013874);
+    public const uint eIP = unchecked((uint)1701865840);
+    public const uint eIrDA = unchecked((uint)1701865842);
+    public const uint eIRTalk = unchecked((uint)1701865844);
+    public const uint eKeyboard = unchecked((uint)1701536356);
+    public const uint eLCD = unchecked((uint)1701080163);
+    public const uint eLocalTalk = unchecked((uint)1701014644);
+    public const uint eMacIP = unchecked((uint)1701866857);
+    public const uint eMacVideo = unchecked((uint)1701866870);
+    public const uint eMicrophone = unchecked((uint)1701014889);
+    public const uint eModemPort = unchecked((uint)1701014896);
+    public const uint eModemPrinterPort = unchecked((uint)1701671024);
+    public const uint eModem = unchecked((uint)1701080429);
+    public const uint eMonitorOut = unchecked((uint)1701014894);
+    public const uint eMouse = unchecked((uint)1701670773);
+    public const uint eNuBusCard = unchecked((uint)1701080674);
+    public const uint eNuBus = unchecked((uint)1701737826);
+    public const uint ePCcard = unchecked((uint)1701015651);
+    public const uint ePCIbus = unchecked((uint)1701015657);
+    public const uint ePCIcard = unchecked((uint)1701081193);
+    public const uint ePDSslot = unchecked((uint)1701015652);
+    public const uint ePDScard = unchecked((uint)1701864563);
+    public const uint ePointingDevice = unchecked((uint)1701081188);
+    public const uint ePostScript = unchecked((uint)1701867635);
+    public const uint ePPP = unchecked((uint)1701867632);
+    public const uint ePrinterPort = unchecked((uint)1701015664);
+    public const uint ePrinter = unchecked((uint)1701081202);
+    public const uint eSvideo = unchecked((uint)1701868406);
+    public const uint eSCSI = unchecked((uint)1701016419);
+    public const uint eSerial = unchecked((uint)1701868402);
+    public const uint eSpeakers = unchecked((uint)1701081968);
+    public const uint eStorageDevice = unchecked((uint)1701081972);
+    public const uint eSVGA = unchecked((uint)1701868391);
+    public const uint eTokenRing = unchecked((uint)1702129515);
+    public const uint eTrackball = unchecked((uint)1702130283);
+    public const uint eTrackpad = unchecked((uint)1701082224);
+    public const uint eUSB = unchecked((uint)1701016947);
+    public const uint eVideoIn = unchecked((uint)1701017193);
+    public const uint eVideoMonitor = unchecked((uint)1701082733);
+    public const uint eVideoOut = unchecked((uint)1701017199);
+    public const uint cKeystroke = unchecked((uint)1802531443);
+    public const uint pKeystrokeKey = unchecked((uint)1800237927);
+    public const uint pModifiers = unchecked((uint)1800236900);
+    public const uint pKeyKind = unchecked((uint)1802202724);
+    public const uint eModifiers = unchecked((uint)1699570803);
+    public const uint eOptionDown = unchecked((uint)1265594484);
+    public const uint eCommandDown = unchecked((uint)1264807268);
+    public const uint eControlDown = unchecked((uint)1264809068);
+    public const uint eShiftDown = unchecked((uint)1265854068);
+    public const uint eCapsLockDown = unchecked((uint)1264807019);
+    public const uint eKeyKind = unchecked((uint)1701540724);
+    public const uint eEscapeKey = unchecked((uint)1802712320);
+    public const uint eDeleteKey = unchecked((uint)1802711808);
+    public const uint eTabKey = unchecked((uint)1802711040);
+    public const uint eReturnKey = unchecked((uint)1802707968);
+    public const uint eClearKey = unchecked((uint)1802716928);
+    public const uint eEnterKey = unchecked((uint)1802718208);
+    public const uint eUpArrowKey = unchecked((uint)1802731008);
+    public const uint eDownArrowKey = unchecked((uint)1802730752);
+    public const uint eLeftArrowKey = unchecked((uint)1802730240);
+    public const uint eRightArrowKey = unchecked((uint)1802730496);
+    public const uint eHelpKey = unchecked((uint)1802727936);
+    public const uint eHomeKey = unchecked((uint)1802728192);
+    public const uint ePageUpKey = unchecked((uint)1802728448);
+    public const uint ePageDownKey = unchecked((uint)1802729728);
+    public const uint eForwardDelKey = unchecked((uint)1802728704);
+    public const uint eEndKey = unchecked((uint)1802729216);
+    public const uint eF1Key = unchecked((uint)1802729984);
+    public const uint eF2Key = unchecked((uint)1802729472);
+    public const uint eF3Key = unchecked((uint)1802724096);
+    public const uint eF4Key = unchecked((uint)1802728960);
+    public const uint eF5Key = unchecked((uint)1802723328);
+    public const uint eF6Key = unchecked((uint)1802723584);
+    public const uint eF7Key = unchecked((uint)1802723840);
+    public const uint eF8Key = unchecked((uint)1802724352);
+    public const uint eF9Key = unchecked((uint)1802724608);
+    public const uint eF10Key = unchecked((uint)1802726656);
+    public const uint eF11Key = unchecked((uint)1802725120);
+    public const uint eF12Key = unchecked((uint)1802727168);
+    public const uint eF13Key = unchecked((uint)1802725632);
+    public const uint eF14Key = unchecked((uint)1802726144);
+    public const uint eF15Key = unchecked((uint)1802727680);
+    public const uint keyAELaunchedAsLogInItem = unchecked((uint)1818716532);
+    public const uint keyAELaunchedAsServiceItem = unchecked((uint)1937140084);
+    public const uint kAEUserTerminology = unchecked((uint)1634039156);
+    public const uint kAETerminologyExtension = unchecked((uint)1634038885);
+    public const uint kAEScriptingSizeResource = unchecked((uint)1935897466);
+    public const uint kAEOSAXSizeResource = unchecked((uint)1869834618);
+    public const uint kAEUTHasReturningParam = unchecked((uint)31);
+    public const uint kAEUTOptional = unchecked((uint)15);
+    public const uint kAEUTlistOfItems = unchecked((uint)14);
+    public const uint kAEUTEnumerated = unchecked((uint)13);
+    public const uint kAEUTReadWrite = unchecked((uint)12);
+    public const uint kAEUTChangesState = unchecked((uint)12);
+    public const uint kAEUTTightBindingFunction = unchecked((uint)12);
+    public const uint kAEUTEnumsAreTypes = unchecked((uint)11);
+    public const uint kAEUTEnumListIsExclusive = unchecked((uint)10);
+    public const uint kAEUTReplyIsReference = unchecked((uint)9);
+    public const uint kAEUTDirectParamIsReference = unchecked((uint)9);
+    public const uint kAEUTParamIsReference = unchecked((uint)9);
+    public const uint kAEUTPropertyIsReference = unchecked((uint)9);
+    public const uint kAEUTNotDirectParamIsTarget = unchecked((uint)8);
+    public const uint kAEUTParamIsTarget = unchecked((uint)8);
+    public const uint kAEUTApostrophe = unchecked((uint)3);
+    public const uint kAEUTFeminine = unchecked((uint)2);
+    public const uint kAEUTMasculine = unchecked((uint)1);
+    public const uint kAEUTPlural = unchecked((uint)0);
+    public const uint kLaunchToGetTerminology = unchecked((uint)32768);
+    public const uint kDontFindAppBySignature = unchecked((uint)16384);
+    public const uint kAlwaysSendSubject = unchecked((uint)8192);
+    public const uint kReadExtensionTermsMask = unchecked((uint)32768);
+    public const uint kOSIZDontOpenResourceFile = unchecked((uint)15);
+    public const uint kOSIZdontAcceptRemoteEvents = unchecked((uint)14);
+    public const uint kOSIZOpenWithReadPermission = unchecked((uint)13);
+    public const uint kOSIZCodeInSharedLibraries = unchecked((uint)11);
+    public const uint aeBuildSyntaxNoErr = unchecked((uint)0);
+    public const uint aeBuildSyntaxBadToken = unchecked((uint)1);
+    public const uint aeBuildSyntaxBadEOF = unchecked((uint)2);
+    public const uint aeBuildSyntaxNoEOF = unchecked((uint)3);
+    public const uint aeBuildSyntaxBadNegative = unchecked((uint)4);
+    public const uint aeBuildSyntaxMissingQuote = unchecked((uint)5);
+    public const uint aeBuildSyntaxBadHex = unchecked((uint)6);
+    public const uint aeBuildSyntaxOddHex = unchecked((uint)7);
+    public const uint aeBuildSyntaxNoCloseHex = unchecked((uint)8);
+    public const uint aeBuildSyntaxUncoercedHex = unchecked((uint)9);
+    public const uint aeBuildSyntaxNoCloseString = unchecked((uint)10);
+    public const uint aeBuildSyntaxBadDesc = unchecked((uint)11);
+    public const uint aeBuildSyntaxBadData = unchecked((uint)12);
+    public const uint aeBuildSyntaxNoCloseParen = unchecked((uint)13);
+    public const uint aeBuildSyntaxNoCloseBracket = unchecked((uint)14);
+    public const uint aeBuildSyntaxNoCloseBrace = unchecked((uint)15);
+    public const uint aeBuildSyntaxNoKey = unchecked((uint)16);
+    public const uint aeBuildSyntaxNoColon = unchecked((uint)17);
+    public const uint aeBuildSyntaxCoercedList = unchecked((uint)18);
+    public const uint aeBuildSyntaxUncoercedDoubleAt = unchecked((uint)19);
+    public const uint keyReplyPortAttr = unchecked((uint)1919250544);
+    public const uint typeReplyPortAttr = unchecked((uint)1919250544);
+    public const int kCSIdentityUnknownAuthorityErr = unchecked((int)-1);
+    public const int kCSIdentityAuthorityNotAccessibleErr = unchecked((int)-2);
+    public const int kCSIdentityPermissionErr = unchecked((int)-3);
+    public const int kCSIdentityDeletedErr = unchecked((int)-4);
+    public const int kCSIdentityInvalidFullNameErr = unchecked((int)-5);
+    public const int kCSIdentityDuplicateFullNameErr = unchecked((int)-6);
+    public const int kCSIdentityInvalidPosixNameErr = unchecked((int)-7);
+    public const int kCSIdentityDuplicatePosixNameErr = unchecked((int)-8);
+    public const uint kCSIdentityClassUser = unchecked((uint)1);
+    public const uint kCSIdentityClassGroup = unchecked((uint)2);
+    public const uint kCSIdentityFlagNone = unchecked((uint)0);
+    public const uint kCSIdentityFlagHidden = unchecked((uint)1);
+    public const uint kCSIdentityCommitCompleted = unchecked((uint)1);
+    public const uint kCSIdentityQueryGenerateUpdateEvents = unchecked((uint)1);
+    public const uint kCSIdentityQueryIncludeHiddenIdentities = unchecked((uint)2);
+    public const uint kCSIdentityQueryStringEquals = unchecked((uint)1);
+    public const uint kCSIdentityQueryStringBeginsWith = unchecked((uint)2);
+    public const uint kCSIdentityQueryEventSearchPhaseFinished = unchecked((uint)1);
+    public const uint kCSIdentityQueryEventResultsAdded = unchecked((uint)2);
+    public const uint kCSIdentityQueryEventResultsChanged = unchecked((uint)3);
+    public const uint kCSIdentityQueryEventResultsRemoved = unchecked((uint)4);
+    public const uint kCSIdentityQueryEventErrorOccurred = unchecked((uint)5);
+    public const uint kIconServices16PixelDataARGB = unchecked((uint)1768108084);
+    public const uint kIconServices32PixelDataARGB = unchecked((uint)1768108085);
+    public const uint kIconServices48PixelDataARGB = unchecked((uint)1768108086);
+    public const uint kIconServices128PixelDataARGB = unchecked((uint)1768108087);
+    public const uint kIconServices256PixelDataARGB = unchecked((uint)1768108088);
+    public const uint kIconServices512PixelDataARGB = unchecked((uint)1768108089);
+    public const uint kIconServices1024PixelDataARGB = unchecked((uint)1768108336);
+    public const uint kThumbnail32BitData = unchecked((uint)1769222962);
+    public const uint kThumbnail8BitMask = unchecked((uint)1949855083);
+    public const uint kHuge1BitMask = unchecked((uint)1768122403);
+    public const uint kHuge4BitData = unchecked((uint)1768122420);
+    public const uint kHuge8BitData = unchecked((uint)1768122424);
+    public const uint kHuge32BitData = unchecked((uint)1768436530);
+    public const uint kHuge8BitMask = unchecked((uint)1748528491);
+    public const uint kLarge1BitMask = unchecked((uint)1229147683);
+    public const uint kLarge4BitData = unchecked((uint)1768123444);
+    public const uint kLarge8BitData = unchecked((uint)1768123448);
+    public const uint kLarge32BitData = unchecked((uint)1768698674);
+    public const uint kLarge8BitMask = unchecked((uint)1815637355);
+    public const uint kSmall1BitMask = unchecked((uint)1768125219);
+    public const uint kSmall4BitData = unchecked((uint)1768125236);
+    public const uint kSmall8BitData = unchecked((uint)1768125240);
+    public const uint kSmall32BitData = unchecked((uint)1769157426);
+    public const uint kSmall8BitMask = unchecked((uint)1933077867);
+    public const uint kMini1BitMask = unchecked((uint)1768123683);
+    public const uint kMini4BitData = unchecked((uint)1768123700);
+    public const uint kMini8BitData = unchecked((uint)1768123704);
+    public const uint large1BitMask = unchecked((uint)1229147683);
+    public const uint large4BitData = unchecked((uint)1768123444);
+    public const uint large8BitData = unchecked((uint)1768123448);
+    public const uint small1BitMask = unchecked((uint)1768125219);
+    public const uint small4BitData = unchecked((uint)1768125236);
+    public const uint small8BitData = unchecked((uint)1768125240);
+    public const uint mini1BitMask = unchecked((uint)1768123683);
+    public const uint mini4BitData = unchecked((uint)1768123700);
+    public const uint mini8BitData = unchecked((uint)1768123704);
+    public const uint kIconFamilyType = unchecked((uint)1768124019);
+    public const uint kTileIconVariant = unchecked((uint)1953066085);
+    public const uint kRolloverIconVariant = unchecked((uint)1870030194);
+    public const uint kDropIconVariant = unchecked((uint)1685221232);
+    public const uint kOpenIconVariant = unchecked((uint)1869636974);
+    public const uint kOpenDropIconVariant = unchecked((uint)1868853872);
+    public const uint kSleepRequest = unchecked((uint)1);
+    public const uint kSleepDemand = unchecked((uint)2);
+    public const uint kSleepWakeUp = unchecked((uint)3);
+    public const uint kSleepRevoke = unchecked((uint)4);
+    public const uint kSleepUnlock = unchecked((uint)4);
+    public const uint kSleepDeny = unchecked((uint)5);
+    public const uint kSleepNow = unchecked((uint)6);
+    public const uint kDozeDemand = unchecked((uint)7);
+    public const uint kDozeWakeUp = unchecked((uint)8);
+    public const uint kDozeRequest = unchecked((uint)9);
+    public const uint kEnterStandby = unchecked((uint)10);
+    public const uint kEnterRun = unchecked((uint)11);
+    public const uint kSuspendRequest = unchecked((uint)12);
+    public const uint kSuspendDemand = unchecked((uint)13);
+    public const uint kSuspendRevoke = unchecked((uint)14);
+    public const uint kSuspendWakeUp = unchecked((uint)15);
+    public const uint kGetPowerLevel = unchecked((uint)16);
+    public const uint kSetPowerLevel = unchecked((uint)17);
+    public const uint kDeviceInitiatedWake = unchecked((uint)18);
+    public const uint kWakeToDoze = unchecked((uint)19);
+    public const uint kDozeToFullWakeUp = unchecked((uint)20);
+    public const uint kGetPowerInfo = unchecked((uint)21);
+    public const uint kGetWakeOnNetInfo = unchecked((uint)22);
+    public const uint kSuspendWakeToDoze = unchecked((uint)23);
+    public const uint kEnterIdle = unchecked((uint)24);
+    public const uint kStillIdle = unchecked((uint)25);
+    public const uint kExitIdle = unchecked((uint)26);
+    public const uint noCalls = unchecked((uint)1);
+    public const uint noRequest = unchecked((uint)2);
+    public const uint slpQType = unchecked((uint)16);
+    public const uint sleepQType = unchecked((uint)16);
+    public const uint OverallAct = unchecked((uint)0);
+    public const uint UsrActivity = unchecked((uint)1);
+    public const uint NetActivity = unchecked((uint)2);
+    public const uint HDActivity = unchecked((uint)3);
+    public const uint IdleActivity = unchecked((uint)4);
+    public const uint kIdleKCEvent = unchecked((uint)0);
+    public const uint kLockKCEvent = unchecked((uint)1);
+    public const uint kUnlockKCEvent = unchecked((uint)2);
+    public const uint kAddKCEvent = unchecked((uint)3);
+    public const uint kDeleteKCEvent = unchecked((uint)4);
+    public const uint kUpdateKCEvent = unchecked((uint)5);
+    public const uint kPasswordChangedKCEvent = unchecked((uint)6);
+    public const uint kSystemKCEvent = unchecked((uint)8);
+    public const uint kDefaultChangedKCEvent = unchecked((uint)9);
+    public const uint kDataAccessKCEvent = unchecked((uint)10);
+    public const uint kKeychainListChangedKCEvent = unchecked((uint)11);
+    public const uint kIdleKCEventMask = unchecked((uint)1);
+    public const uint kLockKCEventMask = unchecked((uint)2);
+    public const uint kUnlockKCEventMask = unchecked((uint)4);
+    public const uint kAddKCEventMask = unchecked((uint)8);
+    public const uint kDeleteKCEventMask = unchecked((uint)16);
+    public const uint kUpdateKCEventMask = unchecked((uint)32);
+    public const uint kPasswordChangedKCEventMask = unchecked((uint)64);
+    public const uint kSystemEventKCEventMask = unchecked((uint)256);
+    public const uint kDefaultChangedKCEventMask = unchecked((uint)512);
+    public const uint kDataAccessKCEventMask = unchecked((uint)1024);
+    public const uint kEveryKCEventMask = unchecked((uint)65535);
+    public const uint kUnlockStateKCStatus = unchecked((uint)1);
+    public const uint kRdPermKCStatus = unchecked((uint)2);
+    public const uint kWrPermKCStatus = unchecked((uint)4);
+    public const uint kCertificateKCItemClass = unchecked((uint)1667592820);
+    public const uint kAppleSharePasswordKCItemClass = unchecked((uint)1634953328);
+    public const uint kInternetPasswordKCItemClass = unchecked((uint)1768842612);
+    public const uint kGenericPasswordKCItemClass = unchecked((uint)1734700656);
+    public const uint kClassKCItemAttr = unchecked((uint)1668047219);
+    public const uint kCreationDateKCItemAttr = unchecked((uint)1667522932);
+    public const uint kModDateKCItemAttr = unchecked((uint)1835295092);
+    public const uint kDescriptionKCItemAttr = unchecked((uint)1684370275);
+    public const uint kCommentKCItemAttr = unchecked((uint)1768123764);
+    public const uint kCreatorKCItemAttr = unchecked((uint)1668445298);
+    public const uint kTypeKCItemAttr = unchecked((uint)1954115685);
+    public const uint kScriptCodeKCItemAttr = unchecked((uint)1935897200);
+    public const uint kLabelKCItemAttr = unchecked((uint)1818321516);
+    public const uint kInvisibleKCItemAttr = unchecked((uint)1768846953);
+    public const uint kNegativeKCItemAttr = unchecked((uint)1852139361);
+    public const uint kCustomIconKCItemAttr = unchecked((uint)1668641641);
+    public const uint kAccountKCItemAttr = unchecked((uint)1633903476);
+    public const uint kServiceKCItemAttr = unchecked((uint)1937138533);
+    public const uint kGenericKCItemAttr = unchecked((uint)1734700641);
+    public const uint kSecurityDomainKCItemAttr = unchecked((uint)1935961454);
+    public const uint kServerKCItemAttr = unchecked((uint)1936881266);
+    public const uint kAuthTypeKCItemAttr = unchecked((uint)1635023216);
+    public const uint kPortKCItemAttr = unchecked((uint)1886351988);
+    public const uint kPathKCItemAttr = unchecked((uint)1885434984);
+    public const uint kVolumeKCItemAttr = unchecked((uint)1986817381);
+    public const uint kAddressKCItemAttr = unchecked((uint)1633969266);
+    public const uint kSignatureKCItemAttr = unchecked((uint)1936943463);
+    public const uint kProtocolKCItemAttr = unchecked((uint)1886675820);
+    public const uint kSubjectKCItemAttr = unchecked((uint)1937072746);
+    public const uint kCommonNameKCItemAttr = unchecked((uint)1668161568);
+    public const uint kIssuerKCItemAttr = unchecked((uint)1769173877);
+    public const uint kSerialNumberKCItemAttr = unchecked((uint)1936614002);
+    public const uint kEMailKCItemAttr = unchecked((uint)1835100524);
+    public const uint kPublicKeyHashKCItemAttr = unchecked((uint)1752198009);
+    public const uint kIssuerURLKCItemAttr = unchecked((uint)1769304684);
+    public const uint kEncryptKCItemAttr = unchecked((uint)1701733234);
+    public const uint kDecryptKCItemAttr = unchecked((uint)1684366194);
+    public const uint kSignKCItemAttr = unchecked((uint)1936287598);
+    public const uint kVerifyKCItemAttr = unchecked((uint)1986359913);
+    public const uint kWrapKCItemAttr = unchecked((uint)2003984752);
+    public const uint kUnwrapKCItemAttr = unchecked((uint)1970173810);
+    public const uint kStartDateKCItemAttr = unchecked((uint)1935958388);
+    public const uint kEndDateKCItemAttr = unchecked((uint)1701077364);
+    public const uint kKCAuthTypeNTLM = unchecked((uint)1853123693);
+    public const uint kKCAuthTypeMSN = unchecked((uint)1836281441);
+    public const uint kKCAuthTypeDPA = unchecked((uint)1685086561);
+    public const uint kKCAuthTypeRPA = unchecked((uint)1919967585);
+    public const uint kKCAuthTypeHTTPDigest = unchecked((uint)1752462436);
+    public const uint kKCAuthTypeDefault = unchecked((uint)1684434036);
+    public const uint kKCProtocolTypeFTP = unchecked((uint)1718906912);
+    public const uint kKCProtocolTypeFTPAccount = unchecked((uint)1718906977);
+    public const uint kKCProtocolTypeHTTP = unchecked((uint)1752462448);
+    public const uint kKCProtocolTypeIRC = unchecked((uint)1769104160);
+    public const uint kKCProtocolTypeNNTP = unchecked((uint)1852732528);
+    public const uint kKCProtocolTypePOP3 = unchecked((uint)1886351411);
+    public const uint kKCProtocolTypeSMTP = unchecked((uint)1936553072);
+    public const uint kKCProtocolTypeSOCKS = unchecked((uint)1936685088);
+    public const uint kKCProtocolTypeIMAP = unchecked((uint)1768776048);
+    public const uint kKCProtocolTypeLDAP = unchecked((uint)1818517872);
+    public const uint kKCProtocolTypeAppleTalk = unchecked((uint)1635019883);
+    public const uint kKCProtocolTypeAFP = unchecked((uint)1634103328);
+    public const uint kKCProtocolTypeTelnet = unchecked((uint)1952803950);
+    public const uint kSecOptionReserved = unchecked((uint)255);
+    public const uint kCertUsageShift = unchecked((uint)8);
+    public const uint kCertUsageSigningAdd = unchecked((uint)256);
+    public const uint kCertUsageSigningAskAndAdd = unchecked((uint)512);
+    public const uint kCertUsageVerifyAdd = unchecked((uint)1024);
+    public const uint kCertUsageVerifyAskAndAdd = unchecked((uint)2048);
+    public const uint kCertUsageEncryptAdd = unchecked((uint)4096);
+    public const uint kCertUsageEncryptAskAndAdd = unchecked((uint)8192);
+    public const uint kCertUsageDecryptAdd = unchecked((uint)16384);
+    public const uint kCertUsageDecryptAskAndAdd = unchecked((uint)32768);
+    public const uint kCertUsageKeyExchAdd = unchecked((uint)65536);
+    public const uint kCertUsageKeyExchAskAndAdd = unchecked((uint)131072);
+    public const uint kCertUsageRootAdd = unchecked((uint)262144);
+    public const uint kCertUsageRootAskAndAdd = unchecked((uint)524288);
+    public const uint kCertUsageSSLAdd = unchecked((uint)1048576);
+    public const uint kCertUsageSSLAskAndAdd = unchecked((uint)2097152);
+    public const uint kCertUsageAllAdd = unchecked((uint)2147483392);
+    public const uint kPolicyKCStopOn = unchecked((uint)0);
+    public const uint kNoneKCStopOn = unchecked((uint)1);
+    public const uint kFirstPassKCStopOn = unchecked((uint)2);
+    public const uint kFirstFailKCStopOn = unchecked((uint)3);
+    public const uint kCertSearchShift = unchecked((uint)0);
+    public const uint kCertSearchSigningIgnored = unchecked((uint)0);
+    public const uint kCertSearchSigningAllowed = unchecked((uint)1);
+    public const uint kCertSearchSigningDisallowed = unchecked((uint)2);
+    public const uint kCertSearchSigningMask = unchecked((uint)3);
+    public const uint kCertSearchVerifyIgnored = unchecked((uint)0);
+    public const uint kCertSearchVerifyAllowed = unchecked((uint)4);
+    public const uint kCertSearchVerifyDisallowed = unchecked((uint)8);
+    public const uint kCertSearchVerifyMask = unchecked((uint)12);
+    public const uint kCertSearchEncryptIgnored = unchecked((uint)0);
+    public const uint kCertSearchEncryptAllowed = unchecked((uint)16);
+    public const uint kCertSearchEncryptDisallowed = unchecked((uint)32);
+    public const uint kCertSearchEncryptMask = unchecked((uint)48);
+    public const uint kCertSearchDecryptIgnored = unchecked((uint)0);
+    public const uint kCertSearchDecryptAllowed = unchecked((uint)64);
+    public const uint kCertSearchDecryptDisallowed = unchecked((uint)128);
+    public const uint kCertSearchDecryptMask = unchecked((uint)192);
+    public const uint kCertSearchWrapIgnored = unchecked((uint)0);
+    public const uint kCertSearchWrapAllowed = unchecked((uint)256);
+    public const uint kCertSearchWrapDisallowed = unchecked((uint)512);
+    public const uint kCertSearchWrapMask = unchecked((uint)768);
+    public const uint kCertSearchUnwrapIgnored = unchecked((uint)0);
+    public const uint kCertSearchUnwrapAllowed = unchecked((uint)1024);
+    public const uint kCertSearchUnwrapDisallowed = unchecked((uint)2048);
+    public const uint kCertSearchUnwrapMask = unchecked((uint)3072);
+    public const uint kCertSearchPrivKeyRequired = unchecked((uint)4096);
+    public const uint kCertSearchAny = unchecked((uint)0);
+    public const uint kAnyPort = unchecked((uint)0);
+    public const uint kAnyProtocol = unchecked((uint)0);
+    public const uint kAnyAuthType = unchecked((uint)0);
+    public const int errWSInternalError = unchecked((int)-65793);
+    public const int errWSTransportError = unchecked((int)-65794);
+    public const int errWSParseError = unchecked((int)-65795);
+    public const int errWSTimeoutError = unchecked((int)-65796);
+    public const int kGenericDocumentIconResource = unchecked((int)-4000);
+    public const int kGenericStationeryIconResource = unchecked((int)-3985);
+    public const int kGenericEditionFileIconResource = unchecked((int)-3989);
+    public const int kGenericApplicationIconResource = unchecked((int)-3996);
+    public const int kGenericDeskAccessoryIconResource = unchecked((int)-3991);
+    public const int kGenericFolderIconResource = unchecked((int)-3999);
+    public const int kPrivateFolderIconResource = unchecked((int)-3994);
+    public const int kFloppyIconResource = unchecked((int)-3998);
+    public const int kTrashIconResource = unchecked((int)-3993);
+    public const int kGenericRAMDiskIconResource = unchecked((int)-3988);
+    public const int kGenericCDROMIconResource = unchecked((int)-3987);
+    public const int kDesktopIconResource = unchecked((int)-3992);
+    public const int kOpenFolderIconResource = unchecked((int)-3997);
+    public const int kGenericHardDiskIconResource = unchecked((int)-3995);
+    public const int kGenericFileServerIconResource = unchecked((int)-3972);
+    public const int kGenericSuitcaseIconResource = unchecked((int)-3970);
+    public const int kGenericMoverObjectIconResource = unchecked((int)-3969);
+    public const int kGenericPreferencesIconResource = unchecked((int)-3971);
+    public const int kGenericQueryDocumentIconResource = unchecked((int)-16506);
+    public const int kGenericExtensionIconResource = unchecked((int)-16415);
+    public const int kSystemFolderIconResource = unchecked((int)-3983);
+    public const int kHelpIconResource = unchecked((int)-20271);
+    public const int kAppleMenuFolderIconResource = unchecked((int)-3982);
+    public const int genericDocumentIconResource = unchecked((int)-4000);
+    public const int genericStationeryIconResource = unchecked((int)-3985);
+    public const int genericEditionFileIconResource = unchecked((int)-3989);
+    public const int genericApplicationIconResource = unchecked((int)-3996);
+    public const int genericDeskAccessoryIconResource = unchecked((int)-3991);
+    public const int genericFolderIconResource = unchecked((int)-3999);
+    public const int privateFolderIconResource = unchecked((int)-3994);
+    public const int floppyIconResource = unchecked((int)-3998);
+    public const int trashIconResource = unchecked((int)-3993);
+    public const int genericRAMDiskIconResource = unchecked((int)-3988);
+    public const int genericCDROMIconResource = unchecked((int)-3987);
+    public const int desktopIconResource = unchecked((int)-3992);
+    public const int openFolderIconResource = unchecked((int)-3997);
+    public const int genericHardDiskIconResource = unchecked((int)-3995);
+    public const int genericFileServerIconResource = unchecked((int)-3972);
+    public const int genericSuitcaseIconResource = unchecked((int)-3970);
+    public const int genericMoverObjectIconResource = unchecked((int)-3969);
+    public const int genericPreferencesIconResource = unchecked((int)-3971);
+    public const int genericQueryDocumentIconResource = unchecked((int)-16506);
+    public const int genericExtensionIconResource = unchecked((int)-16415);
+    public const int systemFolderIconResource = unchecked((int)-3983);
+    public const int appleMenuFolderIconResource = unchecked((int)-3982);
+    public const int kStartupFolderIconResource = unchecked((int)-3981);
+    public const int kOwnedFolderIconResource = unchecked((int)-3980);
+    public const int kDropFolderIconResource = unchecked((int)-3979);
+    public const int kSharedFolderIconResource = unchecked((int)-3978);
+    public const int kMountedFolderIconResource = unchecked((int)-3977);
+    public const int kControlPanelFolderIconResource = unchecked((int)-3976);
+    public const int kPrintMonitorFolderIconResource = unchecked((int)-3975);
+    public const int kPreferencesFolderIconResource = unchecked((int)-3974);
+    public const int kExtensionsFolderIconResource = unchecked((int)-3973);
+    public const int kFontsFolderIconResource = unchecked((int)-3968);
+    public const int kFullTrashIconResource = unchecked((int)-3984);
+    public const int startupFolderIconResource = unchecked((int)-3981);
+    public const int ownedFolderIconResource = unchecked((int)-3980);
+    public const int dropFolderIconResource = unchecked((int)-3979);
+    public const int sharedFolderIconResource = unchecked((int)-3978);
+    public const int mountedFolderIconResource = unchecked((int)-3977);
+    public const int controlPanelFolderIconResource = unchecked((int)-3976);
+    public const int printMonitorFolderIconResource = unchecked((int)-3975);
+    public const int preferencesFolderIconResource = unchecked((int)-3974);
+    public const int extensionsFolderIconResource = unchecked((int)-3973);
+    public const int fontsFolderIconResource = unchecked((int)-3968);
+    public const int fullTrashIconResource = unchecked((int)-3984);
+    public const uint kSystemIconsCreator = unchecked((uint)1835098995);
+    public const uint kClipboardIcon = unchecked((uint)1129072976);
+    public const uint kClippingUnknownTypeIcon = unchecked((uint)1668051061);
+    public const uint kClippingPictureTypeIcon = unchecked((uint)1668051056);
+    public const uint kClippingTextTypeIcon = unchecked((uint)1668051060);
+    public const uint kClippingSoundTypeIcon = unchecked((uint)1668051059);
+    public const uint kDesktopIcon = unchecked((uint)1684370283);
+    public const uint kFinderIcon = unchecked((uint)1179534418);
+    public const uint kComputerIcon = unchecked((uint)1919905652);
+    public const uint kFontSuitcaseIcon = unchecked((uint)1179011404);
+    public const uint kFullTrashIcon = unchecked((uint)1718907496);
+    public const uint kGenericApplicationIcon = unchecked((uint)1095782476);
+    public const uint kGenericCDROMIcon = unchecked((uint)1667523698);
+    public const uint kGenericControlPanelIcon = unchecked((uint)1095782467);
+    public const uint kGenericControlStripModuleIcon = unchecked((uint)1935959414);
+    public const uint kGenericComponentIcon = unchecked((uint)1953001063);
+    public const uint kGenericDeskAccessoryIcon = unchecked((uint)1095782468);
+    public const uint kGenericDocumentIcon = unchecked((uint)1685021557);
+    public const uint kGenericEditionFileIcon = unchecked((uint)1701082214);
+    public const uint kGenericExtensionIcon = unchecked((uint)1229867348);
+    public const uint kGenericFileServerIcon = unchecked((uint)1936881266);
+    public const uint kGenericFontIcon = unchecked((uint)1717987692);
+    public const uint kGenericFontScalerIcon = unchecked((uint)1935895666);
+    public const uint kGenericFloppyIcon = unchecked((uint)1718382713);
+    public const uint kGenericHardDiskIcon = unchecked((uint)1751413611);
+    public const uint kGenericIDiskIcon = unchecked((uint)1768190827);
+    public const uint kGenericRemovableMediaIcon = unchecked((uint)1919774582);
+    public const uint kGenericMoverObjectIcon = unchecked((uint)1836021362);
+    public const uint kGenericPCCardIcon = unchecked((uint)1885564259);
+    public const uint kGenericPreferencesIcon = unchecked((uint)1886545254);
+    public const uint kGenericQueryDocumentIcon = unchecked((uint)1902473849);
+    public const uint kGenericRAMDiskIcon = unchecked((uint)1918987620);
+    public const uint kGenericSharedLibaryIcon = unchecked((uint)1936223330);
+    public const uint kGenericStationeryIcon = unchecked((uint)1935961955);
+    public const uint kGenericSuitcaseIcon = unchecked((uint)1937074548);
+    public const uint kGenericURLIcon = unchecked((uint)1735750252);
+    public const uint kGenericWORMIcon = unchecked((uint)2003792493);
+    public const uint kInternationalResourcesIcon = unchecked((uint)1768319340);
+    public const uint kKeyboardLayoutIcon = unchecked((uint)1801873772);
+    public const uint kSoundFileIcon = unchecked((uint)1936091500);
+    public const uint kSystemSuitcaseIcon = unchecked((uint)2054388083);
+    public const uint kTrashIcon = unchecked((uint)1953657704);
+    public const uint kTrueTypeFontIcon = unchecked((uint)1952868716);
+    public const uint kTrueTypeFlatFontIcon = unchecked((uint)1936092788);
+    public const uint kTrueTypeMultiFlatFontIcon = unchecked((uint)1953784678);
+    public const uint kUserIDiskIcon = unchecked((uint)1969517419);
+    public const uint kUnknownFSObjectIcon = unchecked((uint)1970169459);
+    public const uint kInternationResourcesIcon = unchecked((uint)1768319340);
+    public const uint kInternetLocationHTTPIcon = unchecked((uint)1768712308);
+    public const uint kInternetLocationFTPIcon = unchecked((uint)1768711796);
+    public const uint kInternetLocationAppleShareIcon = unchecked((uint)1768710502);
+    public const uint kInternetLocationAppleTalkZoneIcon = unchecked((uint)1768710516);
+    public const uint kInternetLocationFileIcon = unchecked((uint)1768711785);
+    public const uint kInternetLocationMailIcon = unchecked((uint)1768713569);
+    public const uint kInternetLocationNewsIcon = unchecked((uint)1768713847);
+    public const uint kInternetLocationNSLNeighborhoodIcon = unchecked((uint)1768713843);
+    public const uint kInternetLocationGenericIcon = unchecked((uint)1768712037);
+    public const uint kGenericFolderIcon = unchecked((uint)1718379634);
+    public const uint kDropFolderIcon = unchecked((uint)1684172664);
+    public const uint kMountedFolderIcon = unchecked((uint)1835955300);
+    public const uint kOpenFolderIcon = unchecked((uint)1868983396);
+    public const uint kOwnedFolderIcon = unchecked((uint)1870098020);
+    public const uint kPrivateFolderIcon = unchecked((uint)1886549606);
+    public const uint kSharedFolderIcon = unchecked((uint)1936221804);
+    public const uint kSharingPrivsNotApplicableIcon = unchecked((uint)1936223841);
+    public const uint kSharingPrivsReadOnlyIcon = unchecked((uint)1936224879);
+    public const uint kSharingPrivsReadWriteIcon = unchecked((uint)1936224887);
+    public const uint kSharingPrivsUnknownIcon = unchecked((uint)1936225643);
+    public const uint kSharingPrivsWritableIcon = unchecked((uint)2003986804);
+    public const uint kUserFolderIcon = unchecked((uint)1969646692);
+    public const uint kWorkgroupFolderIcon = unchecked((uint)2003201124);
+    public const uint kGuestUserIcon = unchecked((uint)1735750514);
+    public const uint kUserIcon = unchecked((uint)1970496882);
+    public const uint kOwnerIcon = unchecked((uint)1937077106);
+    public const uint kGroupIcon = unchecked((uint)1735554416);
+    public const int kAppearanceFolderIcon = unchecked((int)1634758770);
+    public const int kAppleExtrasFolderIcon = unchecked((int)1634040004);
+    public const int kAppleMenuFolderIcon = unchecked((int)1634561653);
+    public const int kApplicationsFolderIcon = unchecked((int)1634758771);
+    public const int kApplicationSupportFolderIcon = unchecked((int)1634956656);
+    public const int kAssistantsFolderIcon = unchecked((int)1634956484);
+    public const int kColorSyncFolderIcon = unchecked((int)1886547814);
+    public const int kContextualMenuItemsFolderIcon = unchecked((int)1668116085);
+    public const int kControlPanelDisabledFolderIcon = unchecked((int)1668575812);
+    public const int kControlPanelFolderIcon = unchecked((int)1668575852);
+    public const int kControlStripModulesFolderIcon = unchecked((int)1935963844);
+    public const int kDocumentsFolderIcon = unchecked((int)1685021555);
+    public const int kExtensionsDisabledFolderIcon = unchecked((int)1702392900);
+    public const int kExtensionsFolderIcon = unchecked((int)1702392942);
+    public const int kFavoritesFolderIcon = unchecked((int)1717663347);
+    public const int kFontsFolderIcon = unchecked((int)1718578804);
+    public const int kHelpFolderIcon = unchecked((int)-999789456);
+    public const int kInternetFolderIcon = unchecked((int)1768846532);
+    public const int kInternetPlugInFolderIcon = unchecked((int)-999398028);
+    public const int kInternetSearchSitesFolderIcon = unchecked((int)1769173862);
+    public const int kLocalesFolderIcon = unchecked((int)-999526557);
+    public const int kMacOSReadMeFolderIcon = unchecked((int)1836020420);
+    public const int kPublicFolderIcon = unchecked((int)1886741094);
+    public const int kPreferencesFolderIcon = unchecked((int)1886545604);
+    public const int kPrinterDescriptionFolderIcon = unchecked((int)1886413926);
+    public const int kPrinterDriverFolderIcon = unchecked((int)-999263644);
+    public const int kPrintMonitorFolderIcon = unchecked((int)1886547572);
+    public const int kRecentApplicationsFolderIcon = unchecked((int)1918988400);
+    public const int kRecentDocumentsFolderIcon = unchecked((int)1919184739);
+    public const int kRecentServersFolderIcon = unchecked((int)1920168566);
+    public const int kScriptingAdditionsFolderIcon = unchecked((int)-999070862);
+    public const int kSharedLibrariesFolderIcon = unchecked((int)-999528094);
+    public const int kScriptsFolderIcon = unchecked((int)1935897284);
+    public const int kShutdownItemsDisabledFolderIcon = unchecked((int)1936221252);
+    public const int kShutdownItemsFolderIcon = unchecked((int)1936221286);
+    public const int kSpeakableItemsFolder = unchecked((int)1936747369);
+    public const int kStartupItemsDisabledFolderIcon = unchecked((int)1937011268);
+    public const int kStartupItemsFolderIcon = unchecked((int)1937011316);
+    public const int kSystemExtensionDisabledFolderIcon = unchecked((int)1835098948);
+    public const int kSystemFolderIcon = unchecked((int)1835098995);
+    public const int kTextEncodingsFolderIcon = unchecked((int)-999004808);
+    public const int kUsersFolderIcon = unchecked((int)1970500292);
+    public const int kUtilitiesFolderIcon = unchecked((int)1970563524);
+    public const int kVoicesFolderIcon = unchecked((int)1719037795);
+    public const uint kAppleScriptBadgeIcon = unchecked((uint)1935897200);
+    public const uint kLockedBadgeIcon = unchecked((uint)1818387559);
+    public const uint kMountedBadgeIcon = unchecked((uint)1835164775);
+    public const uint kSharedBadgeIcon = unchecked((uint)1935828071);
+    public const uint kAliasBadgeIcon = unchecked((uint)1633838183);
+    public const uint kAlertCautionBadgeIcon = unchecked((uint)1667392615);
+    public const uint kAlertNoteIcon = unchecked((uint)1852798053);
+    public const uint kAlertCautionIcon = unchecked((uint)1667331444);
+    public const uint kAlertStopIcon = unchecked((uint)1937010544);
+    public const uint kAppleTalkIcon = unchecked((uint)1635019883);
+    public const uint kAppleTalkZoneIcon = unchecked((uint)1635023470);
+    public const uint kAFPServerIcon = unchecked((uint)1634103411);
+    public const uint kFTPServerIcon = unchecked((uint)1718906995);
+    public const uint kHTTPServerIcon = unchecked((uint)1752461427);
+    public const uint kGenericNetworkIcon = unchecked((uint)1735288180);
+    public const uint kIPFileServerIcon = unchecked((uint)1769173622);
+    public const uint kToolbarCustomizeIcon = unchecked((uint)1952675187);
+    public const uint kToolbarDeleteIcon = unchecked((uint)1952736620);
+    public const uint kToolbarFavoritesIcon = unchecked((uint)1952866678);
+    public const uint kToolbarHomeIcon = unchecked((uint)1953001325);
+    public const uint kToolbarAdvancedIcon = unchecked((uint)1952604534);
+    public const uint kToolbarInfoIcon = unchecked((uint)1952606574);
+    public const uint kToolbarLabelsIcon = unchecked((uint)1952607330);
+    public const uint kToolbarApplicationsFolderIcon = unchecked((uint)1950445683);
+    public const uint kToolbarDocumentsFolderIcon = unchecked((uint)1950642019);
+    public const uint kToolbarMovieFolderIcon = unchecked((uint)1951231862);
+    public const uint kToolbarMusicFolderIcon = unchecked((uint)1951233395);
+    public const uint kToolbarPicturesFolderIcon = unchecked((uint)1951426915);
+    public const uint kToolbarPublicFolderIcon = unchecked((uint)1951429986);
+    public const uint kToolbarDesktopFolderIcon = unchecked((uint)1950643051);
+    public const uint kToolbarDownloadsFolderIcon = unchecked((uint)1950644078);
+    public const uint kToolbarLibraryFolderIcon = unchecked((uint)1951164770);
+    public const uint kToolbarUtilitiesFolderIcon = unchecked((uint)1951757420);
+    public const uint kToolbarSitesFolderIcon = unchecked((uint)1951626355);
+    public const uint kAppleLogoIcon = unchecked((uint)1667330156);
+    public const uint kAppleMenuIcon = unchecked((uint)1935765612);
+    public const uint kBackwardArrowIcon = unchecked((uint)1650553455);
+    public const uint kFavoriteItemsIcon = unchecked((uint)1717663346);
+    public const uint kForwardArrowIcon = unchecked((uint)1717662319);
+    public const uint kGridIcon = unchecked((uint)1735551332);
+    public const uint kHelpIcon = unchecked((uint)1751477360);
+    public const uint kKeepArrangedIcon = unchecked((uint)1634889319);
+    public const uint kLockedIcon = unchecked((uint)1819239275);
+    public const uint kNoFilesIcon = unchecked((uint)1852205420);
+    public const uint kNoFolderIcon = unchecked((uint)1852206180);
+    public const uint kNoWriteIcon = unchecked((uint)1853321844);
+    public const uint kProtectedApplicationFolderIcon = unchecked((uint)1885433968);
+    public const uint kProtectedSystemFolderIcon = unchecked((uint)1886615923);
+    public const uint kRecentItemsIcon = unchecked((uint)1919118964);
+    public const uint kShortcutIcon = unchecked((uint)1936224884);
+    public const uint kSortAscendingIcon = unchecked((uint)1634954852);
+    public const uint kSortDescendingIcon = unchecked((uint)1685286500);
+    public const uint kUnlockedIcon = unchecked((uint)1970037611);
+    public const uint kConnectToIcon = unchecked((uint)1668178804);
+    public const uint kGenericWindowIcon = unchecked((uint)1735879022);
+    public const uint kQuestionMarkIcon = unchecked((uint)1903519091);
+    public const uint kDeleteAliasIcon = unchecked((uint)1684106345);
+    public const uint kEjectMediaIcon = unchecked((uint)1701471587);
+    public const uint kBurningIcon = unchecked((uint)1651864174);
+    public const uint kRightContainerArrowIcon = unchecked((uint)1919115634);
+    public const uint kIconServicesNormalUsageFlag = unchecked((uint)0);
+    public const uint kIconServicesNoBadgeFlag = unchecked((uint)1);
+    public const uint kIconServicesUpdateIfNeededFlag = unchecked((uint)2);
+    public const uint kIconServicesCatalogInfoMask = unchecked((uint)531550);
+    public const int kLSNo32BitEnvironmentErr = unchecked((int)-10386);
+    public const int kLSMalformedLocErr = unchecked((int)-10400);
+    public const int kLSAppInTrashErr = unchecked((int)-10660);
+    public const int kLSExecutableIncorrectFormat = unchecked((int)-10661);
+    public const int kLSAttributeNotFoundErr = unchecked((int)-10662);
+    public const int kLSAttributeNotSettableErr = unchecked((int)-10663);
+    public const int kLSIncompatibleApplicationVersionErr = unchecked((int)-10664);
+    public const int kLSNoRosettaEnvironmentErr = unchecked((int)-10665);
+    public const int kLSGarbageCollectionUnsupportedErr = unchecked((int)-10666);
+    public const int kLSUnknownErr = unchecked((int)-10810);
+    public const int kLSNotAnApplicationErr = unchecked((int)-10811);
+    public const int kLSNotInitializedErr = unchecked((int)-10812);
+    public const int kLSDataUnavailableErr = unchecked((int)-10813);
+    public const int kLSApplicationNotFoundErr = unchecked((int)-10814);
+    public const int kLSUnknownTypeErr = unchecked((int)-10815);
+    public const int kLSDataTooOldErr = unchecked((int)-10816);
+    public const int kLSDataErr = unchecked((int)-10817);
+    public const int kLSLaunchInProgressErr = unchecked((int)-10818);
+    public const int kLSNotRegisteredErr = unchecked((int)-10819);
+    public const int kLSAppDoesNotClaimTypeErr = unchecked((int)-10820);
+    public const int kLSAppDoesNotSupportSchemeWarning = unchecked((int)-10821);
+    public const int kLSServerCommunicationErr = unchecked((int)-10822);
+    public const int kLSCannotSetInfoErr = unchecked((int)-10823);
+    public const int kLSNoRegistrationInfoErr = unchecked((int)-10824);
+    public const int kLSIncompatibleSystemVersionErr = unchecked((int)-10825);
+    public const int kLSNoLaunchPermissionErr = unchecked((int)-10826);
+    public const int kLSNoExecutableErr = unchecked((int)-10827);
+    public const int kLSNoClassicEnvironmentErr = unchecked((int)-10828);
+    public const int kLSMultipleSessionsNotSupportedErr = unchecked((int)-10829);
+    public const uint kLSUnknownType = unchecked((uint)0);
+    public const uint kLSUnknownCreator = unchecked((uint)0);
+    public const uint kLSLaunchInhibitBGOnly = unchecked((uint)128);
+    public const uint kLSLaunchNoParams = unchecked((uint)2048);
+    public const uint kLSLaunchStartClassic = unchecked((uint)131072);
+    public const uint kLSLaunchInClassic = unchecked((uint)262144);
+    public const uint kLSLaunchHasUntrustedContents = unchecked((uint)4194304);
+    public const uint kSKSearchOptionDefault = unchecked((uint)0);
+    public const uint kSKSearchOptionNoRelevanceScores = unchecked((uint)1);
+    public const uint kSKSearchOptionSpaceMeansOR = unchecked((uint)2);
+    public const uint kSKSearchOptionFindSimilar = unchecked((uint)4);
+    public const uint kFSEventStreamCreateFlagNone = unchecked((uint)0);
+    public const uint kFSEventStreamCreateFlagUseCFTypes = unchecked((uint)1);
+    public const uint kFSEventStreamCreateFlagNoDefer = unchecked((uint)2);
+    public const uint kFSEventStreamCreateFlagWatchRoot = unchecked((uint)4);
+    public const uint kFSEventStreamCreateFlagIgnoreSelf = unchecked((uint)8);
+    public const uint kFSEventStreamCreateFlagFileEvents = unchecked((uint)16);
+    public const uint kFSEventStreamCreateFlagMarkSelf = unchecked((uint)32);
+    public const uint kFSEventStreamCreateFlagUseExtendedData = unchecked((uint)64);
+    public const uint kFSEventStreamCreateFlagFullHistory = unchecked((uint)128);
+    public const uint kFSEventStreamCreateWithDocID = unchecked((uint)256);
+    public const uint kFSEventStreamCreateDeviceState = unchecked((uint)512);
+    public const uint kFSEventStreamEventFlagNone = unchecked((uint)0);
+    public const uint kFSEventStreamEventFlagMustScanSubDirs = unchecked((uint)1);
+    public const uint kFSEventStreamEventFlagUserDropped = unchecked((uint)2);
+    public const uint kFSEventStreamEventFlagKernelDropped = unchecked((uint)4);
+    public const uint kFSEventStreamEventFlagEventIdsWrapped = unchecked((uint)8);
+    public const uint kFSEventStreamEventFlagHistoryDone = unchecked((uint)16);
+    public const uint kFSEventStreamEventFlagRootChanged = unchecked((uint)32);
+    public const uint kFSEventStreamEventFlagMount = unchecked((uint)64);
+    public const uint kFSEventStreamEventFlagUnmount = unchecked((uint)128);
+    public const uint kFSEventStreamEventFlagItemCreated = unchecked((uint)256);
+    public const uint kFSEventStreamEventFlagItemRemoved = unchecked((uint)512);
+    public const uint kFSEventStreamEventFlagItemInodeMetaMod = unchecked((uint)1024);
+    public const uint kFSEventStreamEventFlagItemRenamed = unchecked((uint)2048);
+    public const uint kFSEventStreamEventFlagItemModified = unchecked((uint)4096);
+    public const uint kFSEventStreamEventFlagItemFinderInfoMod = unchecked((uint)8192);
+    public const uint kFSEventStreamEventFlagItemChangeOwner = unchecked((uint)16384);
+    public const uint kFSEventStreamEventFlagItemXattrMod = unchecked((uint)32768);
+    public const uint kFSEventStreamEventFlagItemIsFile = unchecked((uint)65536);
+    public const uint kFSEventStreamEventFlagItemIsDir = unchecked((uint)131072);
+    public const uint kFSEventStreamEventFlagItemIsSymlink = unchecked((uint)262144);
+    public const uint kFSEventStreamEventFlagOwnEvent = unchecked((uint)524288);
+    public const uint kFSEventStreamEventFlagItemIsHardlink = unchecked((uint)1048576);
+    public const uint kFSEventStreamEventFlagItemIsLastHardlink = unchecked((uint)2097152);
+    public const uint kFSEventStreamEventFlagItemCloned = unchecked((uint)4194304);
+    public const ulong kFSEventStreamEventIdSinceNow = unchecked((ulong)-1);
+    public const uint kLSSharedFileListNoUserInteraction = unchecked((uint)1);
+    public const uint kLSSharedFileListDoNotMountVolumes = unchecked((uint)2);
     private static class Cache_FixRatio { internal static nint Value; }
     public static int FixRatio(short arg_numer, short arg_denom) =>
         ((delegate* unmanaged<short, short, int>) ObjCRuntime.Export(ref Cache_FixRatio.Value, Native.Library, "FixRatio"))(arg_numer, arg_denom);
@@ -1378,8 +9446,8 @@ public static unsafe partial class CoreServices
     public static int GetTextEncodingName(uint arg_iEncoding, uint arg_iNamePartSelector, short arg_iPreferredRegion, uint arg_iPreferredEncoding, ulong arg_iOutputBufLen, ulong* arg_oNameLength, short* arg_oActualRegion, uint* arg_oActualEncoding, byte* arg_oEncodingName) =>
         ((delegate* unmanaged<uint, uint, short, uint, ulong, ulong*, short*, uint*, byte*, int>) ObjCRuntime.Export(ref Cache_GetTextEncodingName.Value, Native.Library, "GetTextEncodingName"))(arg_iEncoding, arg_iNamePartSelector, arg_iPreferredRegion, arg_iPreferredEncoding, arg_iOutputBufLen, arg_oNameLength, arg_oActualRegion, arg_oActualEncoding, arg_oEncodingName);
     private static class Cache_TECGetInfo { internal static nint Value; }
-    public static int TECGetInfo(void*** arg_tecInfo) =>
-        ((delegate* unmanaged<void***, int>) ObjCRuntime.Export(ref Cache_TECGetInfo.Value, Native.Library, "TECGetInfo"))(arg_tecInfo);
+    public static int TECGetInfo(CoreServices.TECInfo*** arg_tecInfo) =>
+        ((delegate* unmanaged<CoreServices.TECInfo***, int>) ObjCRuntime.Export(ref Cache_TECGetInfo.Value, Native.Library, "TECGetInfo"))(arg_tecInfo);
     private static class Cache_UpgradeScriptInfoToTextEncoding { internal static nint Value; }
     public static int UpgradeScriptInfoToTextEncoding(short arg_iTextScriptID, short arg_iTextLanguageID, short arg_iRegionID, byte* arg_iTextFontname, uint* arg_oEncoding) =>
         ((delegate* unmanaged<short, short, short, byte*, uint*, int>) ObjCRuntime.Export(ref Cache_UpgradeScriptInfoToTextEncoding.Value, Native.Library, "UpgradeScriptInfoToTextEncoding"))(arg_iTextScriptID, arg_iTextLanguageID, arg_iRegionID, arg_iTextFontname, arg_oEncoding);
@@ -1720,11 +9788,11 @@ public static unsafe partial class CoreServices
     public static void Delay(ulong arg_numTicks, ulong* arg_finalTicks) =>
         ((delegate* unmanaged<ulong, ulong*, void>) ObjCRuntime.Export(ref Cache_Delay.Value, Native.Library, "Delay"))(arg_numTicks, arg_finalTicks);
     private static class Cache_Enqueue { internal static nint Value; }
-    public static void Enqueue(void* arg_qElement, CoreServices.QHdr* arg_qHeader) =>
-        ((delegate* unmanaged<void*, CoreServices.QHdr*, void>) ObjCRuntime.Export(ref Cache_Enqueue.Value, Native.Library, "Enqueue"))(arg_qElement, arg_qHeader);
+    public static void Enqueue(CoreServices.QElem* arg_qElement, CoreServices.QHdr* arg_qHeader) =>
+        ((delegate* unmanaged<CoreServices.QElem*, CoreServices.QHdr*, void>) ObjCRuntime.Export(ref Cache_Enqueue.Value, Native.Library, "Enqueue"))(arg_qElement, arg_qHeader);
     private static class Cache_Dequeue { internal static nint Value; }
-    public static short Dequeue(void* arg_qElement, CoreServices.QHdr* arg_qHeader) =>
-        ((delegate* unmanaged<void*, CoreServices.QHdr*, short>) ObjCRuntime.Export(ref Cache_Dequeue.Value, Native.Library, "Dequeue"))(arg_qElement, arg_qHeader);
+    public static short Dequeue(CoreServices.QElem* arg_qElement, CoreServices.QHdr* arg_qHeader) =>
+        ((delegate* unmanaged<CoreServices.QElem*, CoreServices.QHdr*, short>) ObjCRuntime.Export(ref Cache_Dequeue.Value, Native.Library, "Dequeue"))(arg_qElement, arg_qHeader);
     private static class Cache_ReadLocation { internal static nint Value; }
     public static void ReadLocation(void* arg_loc) =>
         ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_ReadLocation.Value, Native.Library, "ReadLocation"))(arg_loc);
@@ -1756,8 +9824,8 @@ public static unsafe partial class CoreServices
     public static void InvokeIOCompletionUPP(void* arg_paramBlock, void* arg_userUPP) =>
         ((delegate* unmanaged<void*, void*, void>) ObjCRuntime.Export(ref Cache_InvokeIOCompletionUPP.Value, Native.Library, "InvokeIOCompletionUPP"))(arg_paramBlock, arg_userUPP);
     private static class Cache_FSMakeFSRefUnicode { internal static nint Value; }
-    public static short FSMakeFSRefUnicode(void* arg_parentRef, ulong arg_nameLength, ushort* arg_name, uint arg_textEncodingHint, void* arg_newRef) =>
-        ((delegate* unmanaged<void*, ulong, ushort*, uint, void*, short>) ObjCRuntime.Export(ref Cache_FSMakeFSRefUnicode.Value, Native.Library, "FSMakeFSRefUnicode"))(arg_parentRef, arg_nameLength, arg_name, arg_textEncodingHint, arg_newRef);
+    public static short FSMakeFSRefUnicode(CoreServices.FSRef* arg_parentRef, ulong arg_nameLength, ushort* arg_name, uint arg_textEncodingHint, CoreServices.FSRef* arg_newRef) =>
+        ((delegate* unmanaged<CoreServices.FSRef*, ulong, ushort*, uint, CoreServices.FSRef*, short>) ObjCRuntime.Export(ref Cache_FSMakeFSRefUnicode.Value, Native.Library, "FSMakeFSRefUnicode"))(arg_parentRef, arg_nameLength, arg_name, arg_textEncodingHint, arg_newRef);
     private static class Cache_PBMakeFSRefUnicodeSync { internal static nint Value; }
     public static short PBMakeFSRefUnicodeSync(CoreServices.FSRefParam* arg_paramBlock) =>
         ((delegate* unmanaged<CoreServices.FSRefParam*, short>) ObjCRuntime.Export(ref Cache_PBMakeFSRefUnicodeSync.Value, Native.Library, "PBMakeFSRefUnicodeSync"))(arg_paramBlock);
@@ -1765,8 +9833,8 @@ public static unsafe partial class CoreServices
     public static void PBMakeFSRefUnicodeAsync(CoreServices.FSRefParam* arg_paramBlock) =>
         ((delegate* unmanaged<CoreServices.FSRefParam*, void>) ObjCRuntime.Export(ref Cache_PBMakeFSRefUnicodeAsync.Value, Native.Library, "PBMakeFSRefUnicodeAsync"))(arg_paramBlock);
     private static class Cache_FSCompareFSRefs { internal static nint Value; }
-    public static short FSCompareFSRefs(void* arg_ref1, void* arg_ref2) =>
-        ((delegate* unmanaged<void*, void*, short>) ObjCRuntime.Export(ref Cache_FSCompareFSRefs.Value, Native.Library, "FSCompareFSRefs"))(arg_ref1, arg_ref2);
+    public static short FSCompareFSRefs(CoreServices.FSRef* arg_ref1, CoreServices.FSRef* arg_ref2) =>
+        ((delegate* unmanaged<CoreServices.FSRef*, CoreServices.FSRef*, short>) ObjCRuntime.Export(ref Cache_FSCompareFSRefs.Value, Native.Library, "FSCompareFSRefs"))(arg_ref1, arg_ref2);
     private static class Cache_PBCompareFSRefsSync { internal static nint Value; }
     public static short PBCompareFSRefsSync(CoreServices.FSRefParam* arg_paramBlock) =>
         ((delegate* unmanaged<CoreServices.FSRefParam*, short>) ObjCRuntime.Export(ref Cache_PBCompareFSRefsSync.Value, Native.Library, "PBCompareFSRefsSync"))(arg_paramBlock);
@@ -1774,8 +9842,8 @@ public static unsafe partial class CoreServices
     public static void PBCompareFSRefsAsync(CoreServices.FSRefParam* arg_paramBlock) =>
         ((delegate* unmanaged<CoreServices.FSRefParam*, void>) ObjCRuntime.Export(ref Cache_PBCompareFSRefsAsync.Value, Native.Library, "PBCompareFSRefsAsync"))(arg_paramBlock);
     private static class Cache_FSCreateFileUnicode { internal static nint Value; }
-    public static short FSCreateFileUnicode(void* arg_parentRef, ulong arg_nameLength, ushort* arg_name, uint arg_whichInfo, void* arg_catalogInfo, void* arg_newRef, void* arg_newSpec) =>
-        ((delegate* unmanaged<void*, ulong, ushort*, uint, void*, void*, void*, short>) ObjCRuntime.Export(ref Cache_FSCreateFileUnicode.Value, Native.Library, "FSCreateFileUnicode"))(arg_parentRef, arg_nameLength, arg_name, arg_whichInfo, arg_catalogInfo, arg_newRef, arg_newSpec);
+    public static short FSCreateFileUnicode(CoreServices.FSRef* arg_parentRef, ulong arg_nameLength, ushort* arg_name, uint arg_whichInfo, CoreServices.FSCatalogInfo* arg_catalogInfo, CoreServices.FSRef* arg_newRef, CoreServices.FSSpec* arg_newSpec) =>
+        ((delegate* unmanaged<CoreServices.FSRef*, ulong, ushort*, uint, CoreServices.FSCatalogInfo*, CoreServices.FSRef*, CoreServices.FSSpec*, short>) ObjCRuntime.Export(ref Cache_FSCreateFileUnicode.Value, Native.Library, "FSCreateFileUnicode"))(arg_parentRef, arg_nameLength, arg_name, arg_whichInfo, arg_catalogInfo, arg_newRef, arg_newSpec);
     private static class Cache_PBCreateFileUnicodeSync { internal static nint Value; }
     public static short PBCreateFileUnicodeSync(CoreServices.FSRefParam* arg_paramBlock) =>
         ((delegate* unmanaged<CoreServices.FSRefParam*, short>) ObjCRuntime.Export(ref Cache_PBCreateFileUnicodeSync.Value, Native.Library, "PBCreateFileUnicodeSync"))(arg_paramBlock);
@@ -1783,8 +9851,8 @@ public static unsafe partial class CoreServices
     public static void PBCreateFileUnicodeAsync(CoreServices.FSRefParam* arg_paramBlock) =>
         ((delegate* unmanaged<CoreServices.FSRefParam*, void>) ObjCRuntime.Export(ref Cache_PBCreateFileUnicodeAsync.Value, Native.Library, "PBCreateFileUnicodeAsync"))(arg_paramBlock);
     private static class Cache_FSCreateDirectoryUnicode { internal static nint Value; }
-    public static short FSCreateDirectoryUnicode(void* arg_parentRef, ulong arg_nameLength, ushort* arg_name, uint arg_whichInfo, void* arg_catalogInfo, void* arg_newRef, void* arg_newSpec, uint* arg_newDirID) =>
-        ((delegate* unmanaged<void*, ulong, ushort*, uint, void*, void*, void*, uint*, short>) ObjCRuntime.Export(ref Cache_FSCreateDirectoryUnicode.Value, Native.Library, "FSCreateDirectoryUnicode"))(arg_parentRef, arg_nameLength, arg_name, arg_whichInfo, arg_catalogInfo, arg_newRef, arg_newSpec, arg_newDirID);
+    public static short FSCreateDirectoryUnicode(CoreServices.FSRef* arg_parentRef, ulong arg_nameLength, ushort* arg_name, uint arg_whichInfo, CoreServices.FSCatalogInfo* arg_catalogInfo, CoreServices.FSRef* arg_newRef, CoreServices.FSSpec* arg_newSpec, uint* arg_newDirID) =>
+        ((delegate* unmanaged<CoreServices.FSRef*, ulong, ushort*, uint, CoreServices.FSCatalogInfo*, CoreServices.FSRef*, CoreServices.FSSpec*, uint*, short>) ObjCRuntime.Export(ref Cache_FSCreateDirectoryUnicode.Value, Native.Library, "FSCreateDirectoryUnicode"))(arg_parentRef, arg_nameLength, arg_name, arg_whichInfo, arg_catalogInfo, arg_newRef, arg_newSpec, arg_newDirID);
     private static class Cache_PBCreateDirectoryUnicodeSync { internal static nint Value; }
     public static short PBCreateDirectoryUnicodeSync(CoreServices.FSRefParam* arg_paramBlock) =>
         ((delegate* unmanaged<CoreServices.FSRefParam*, short>) ObjCRuntime.Export(ref Cache_PBCreateDirectoryUnicodeSync.Value, Native.Library, "PBCreateDirectoryUnicodeSync"))(arg_paramBlock);
@@ -1792,8 +9860,8 @@ public static unsafe partial class CoreServices
     public static void PBCreateDirectoryUnicodeAsync(CoreServices.FSRefParam* arg_paramBlock) =>
         ((delegate* unmanaged<CoreServices.FSRefParam*, void>) ObjCRuntime.Export(ref Cache_PBCreateDirectoryUnicodeAsync.Value, Native.Library, "PBCreateDirectoryUnicodeAsync"))(arg_paramBlock);
     private static class Cache_FSDeleteObject { internal static nint Value; }
-    public static short FSDeleteObject(void* arg_ref) =>
-        ((delegate* unmanaged<void*, short>) ObjCRuntime.Export(ref Cache_FSDeleteObject.Value, Native.Library, "FSDeleteObject"))(arg_ref);
+    public static short FSDeleteObject(CoreServices.FSRef* arg_ref) =>
+        ((delegate* unmanaged<CoreServices.FSRef*, short>) ObjCRuntime.Export(ref Cache_FSDeleteObject.Value, Native.Library, "FSDeleteObject"))(arg_ref);
     private static class Cache_PBDeleteObjectSync { internal static nint Value; }
     public static short PBDeleteObjectSync(CoreServices.FSRefParam* arg_paramBlock) =>
         ((delegate* unmanaged<CoreServices.FSRefParam*, short>) ObjCRuntime.Export(ref Cache_PBDeleteObjectSync.Value, Native.Library, "PBDeleteObjectSync"))(arg_paramBlock);
@@ -1801,8 +9869,8 @@ public static unsafe partial class CoreServices
     public static void PBDeleteObjectAsync(CoreServices.FSRefParam* arg_paramBlock) =>
         ((delegate* unmanaged<CoreServices.FSRefParam*, void>) ObjCRuntime.Export(ref Cache_PBDeleteObjectAsync.Value, Native.Library, "PBDeleteObjectAsync"))(arg_paramBlock);
     private static class Cache_FSUnlinkObject { internal static nint Value; }
-    public static short FSUnlinkObject(void* arg_ref) =>
-        ((delegate* unmanaged<void*, short>) ObjCRuntime.Export(ref Cache_FSUnlinkObject.Value, Native.Library, "FSUnlinkObject"))(arg_ref);
+    public static short FSUnlinkObject(CoreServices.FSRef* arg_ref) =>
+        ((delegate* unmanaged<CoreServices.FSRef*, short>) ObjCRuntime.Export(ref Cache_FSUnlinkObject.Value, Native.Library, "FSUnlinkObject"))(arg_ref);
     private static class Cache_PBUnlinkObjectSync { internal static nint Value; }
     public static short PBUnlinkObjectSync(CoreServices.FSRefParam* arg_paramBlock) =>
         ((delegate* unmanaged<CoreServices.FSRefParam*, short>) ObjCRuntime.Export(ref Cache_PBUnlinkObjectSync.Value, Native.Library, "PBUnlinkObjectSync"))(arg_paramBlock);
@@ -1810,8 +9878,8 @@ public static unsafe partial class CoreServices
     public static void PBUnlinkObjectAsync(CoreServices.FSRefParam* arg_paramBlock) =>
         ((delegate* unmanaged<CoreServices.FSRefParam*, void>) ObjCRuntime.Export(ref Cache_PBUnlinkObjectAsync.Value, Native.Library, "PBUnlinkObjectAsync"))(arg_paramBlock);
     private static class Cache_FSMoveObject { internal static nint Value; }
-    public static short FSMoveObject(void* arg_ref, void* arg_destDirectory, void* arg_newRef) =>
-        ((delegate* unmanaged<void*, void*, void*, short>) ObjCRuntime.Export(ref Cache_FSMoveObject.Value, Native.Library, "FSMoveObject"))(arg_ref, arg_destDirectory, arg_newRef);
+    public static short FSMoveObject(CoreServices.FSRef* arg_ref, CoreServices.FSRef* arg_destDirectory, CoreServices.FSRef* arg_newRef) =>
+        ((delegate* unmanaged<CoreServices.FSRef*, CoreServices.FSRef*, CoreServices.FSRef*, short>) ObjCRuntime.Export(ref Cache_FSMoveObject.Value, Native.Library, "FSMoveObject"))(arg_ref, arg_destDirectory, arg_newRef);
     private static class Cache_PBMoveObjectSync { internal static nint Value; }
     public static short PBMoveObjectSync(CoreServices.FSRefParam* arg_paramBlock) =>
         ((delegate* unmanaged<CoreServices.FSRefParam*, short>) ObjCRuntime.Export(ref Cache_PBMoveObjectSync.Value, Native.Library, "PBMoveObjectSync"))(arg_paramBlock);
@@ -1819,8 +9887,8 @@ public static unsafe partial class CoreServices
     public static void PBMoveObjectAsync(CoreServices.FSRefParam* arg_paramBlock) =>
         ((delegate* unmanaged<CoreServices.FSRefParam*, void>) ObjCRuntime.Export(ref Cache_PBMoveObjectAsync.Value, Native.Library, "PBMoveObjectAsync"))(arg_paramBlock);
     private static class Cache_FSExchangeObjects { internal static nint Value; }
-    public static short FSExchangeObjects(void* arg_ref, void* arg_destRef) =>
-        ((delegate* unmanaged<void*, void*, short>) ObjCRuntime.Export(ref Cache_FSExchangeObjects.Value, Native.Library, "FSExchangeObjects"))(arg_ref, arg_destRef);
+    public static short FSExchangeObjects(CoreServices.FSRef* arg_ref, CoreServices.FSRef* arg_destRef) =>
+        ((delegate* unmanaged<CoreServices.FSRef*, CoreServices.FSRef*, short>) ObjCRuntime.Export(ref Cache_FSExchangeObjects.Value, Native.Library, "FSExchangeObjects"))(arg_ref, arg_destRef);
     private static class Cache_PBExchangeObjectsSync { internal static nint Value; }
     public static short PBExchangeObjectsSync(CoreServices.FSRefParam* arg_paramBlock) =>
         ((delegate* unmanaged<CoreServices.FSRefParam*, short>) ObjCRuntime.Export(ref Cache_PBExchangeObjectsSync.Value, Native.Library, "PBExchangeObjectsSync"))(arg_paramBlock);
@@ -1828,20 +9896,20 @@ public static unsafe partial class CoreServices
     public static void PBExchangeObjectsAsync(CoreServices.FSRefParam* arg_paramBlock) =>
         ((delegate* unmanaged<CoreServices.FSRefParam*, void>) ObjCRuntime.Export(ref Cache_PBExchangeObjectsAsync.Value, Native.Library, "PBExchangeObjectsAsync"))(arg_paramBlock);
     private static class Cache_FSReplaceObject { internal static nint Value; }
-    public static int FSReplaceObject(void* arg_originalObject, void* arg_replacementObject, void* arg_newName, void* arg_temporaryName, void* arg_temporaryDirectory, uint arg_flags, void* arg_resultObject) =>
-        ((delegate* unmanaged<void*, void*, void*, void*, void*, uint, void*, int>) ObjCRuntime.Export(ref Cache_FSReplaceObject.Value, Native.Library, "FSReplaceObject"))(arg_originalObject, arg_replacementObject, arg_newName, arg_temporaryName, arg_temporaryDirectory, arg_flags, arg_resultObject);
+    public static int FSReplaceObject(CoreServices.FSRef* arg_originalObject, CoreServices.FSRef* arg_replacementObject, void* arg_newName, void* arg_temporaryName, CoreServices.FSRef* arg_temporaryDirectory, uint arg_flags, CoreServices.FSRef* arg_resultObject) =>
+        ((delegate* unmanaged<CoreServices.FSRef*, CoreServices.FSRef*, void*, void*, CoreServices.FSRef*, uint, CoreServices.FSRef*, int>) ObjCRuntime.Export(ref Cache_FSReplaceObject.Value, Native.Library, "FSReplaceObject"))(arg_originalObject, arg_replacementObject, arg_newName, arg_temporaryName, arg_temporaryDirectory, arg_flags, arg_resultObject);
     private static class Cache_FSPathReplaceObject { internal static nint Value; }
     public static int FSPathReplaceObject(sbyte* arg_originalObjectPath, sbyte* arg_replacementObjectPath, void* arg_newName, void* arg_temporaryName, sbyte* arg_temporaryDirectoryPath, uint arg_flags) =>
         ((delegate* unmanaged<sbyte*, sbyte*, void*, void*, sbyte*, uint, int>) ObjCRuntime.Export(ref Cache_FSPathReplaceObject.Value, Native.Library, "FSPathReplaceObject"))(arg_originalObjectPath, arg_replacementObjectPath, arg_newName, arg_temporaryName, arg_temporaryDirectoryPath, arg_flags);
     private static class Cache_FSGetTemporaryDirectoryForReplaceObject { internal static nint Value; }
-    public static int FSGetTemporaryDirectoryForReplaceObject(void* arg_originalObject, void* arg_temporaryDirectory, uint arg_flags) =>
-        ((delegate* unmanaged<void*, void*, uint, int>) ObjCRuntime.Export(ref Cache_FSGetTemporaryDirectoryForReplaceObject.Value, Native.Library, "FSGetTemporaryDirectoryForReplaceObject"))(arg_originalObject, arg_temporaryDirectory, arg_flags);
+    public static int FSGetTemporaryDirectoryForReplaceObject(CoreServices.FSRef* arg_originalObject, CoreServices.FSRef* arg_temporaryDirectory, uint arg_flags) =>
+        ((delegate* unmanaged<CoreServices.FSRef*, CoreServices.FSRef*, uint, int>) ObjCRuntime.Export(ref Cache_FSGetTemporaryDirectoryForReplaceObject.Value, Native.Library, "FSGetTemporaryDirectoryForReplaceObject"))(arg_originalObject, arg_temporaryDirectory, arg_flags);
     private static class Cache_FSPathGetTemporaryDirectoryForReplaceObject { internal static nint Value; }
     public static int FSPathGetTemporaryDirectoryForReplaceObject(sbyte* arg_originalObjectPath, sbyte* arg_temporaryDirectoryPath, uint arg_maxPathSize, uint arg_flags) =>
         ((delegate* unmanaged<sbyte*, sbyte*, uint, uint, int>) ObjCRuntime.Export(ref Cache_FSPathGetTemporaryDirectoryForReplaceObject.Value, Native.Library, "FSPathGetTemporaryDirectoryForReplaceObject"))(arg_originalObjectPath, arg_temporaryDirectoryPath, arg_maxPathSize, arg_flags);
     private static class Cache_FSRenameUnicode { internal static nint Value; }
-    public static short FSRenameUnicode(void* arg_ref, ulong arg_nameLength, ushort* arg_name, uint arg_textEncodingHint, void* arg_newRef) =>
-        ((delegate* unmanaged<void*, ulong, ushort*, uint, void*, short>) ObjCRuntime.Export(ref Cache_FSRenameUnicode.Value, Native.Library, "FSRenameUnicode"))(arg_ref, arg_nameLength, arg_name, arg_textEncodingHint, arg_newRef);
+    public static short FSRenameUnicode(CoreServices.FSRef* arg_ref, ulong arg_nameLength, ushort* arg_name, uint arg_textEncodingHint, CoreServices.FSRef* arg_newRef) =>
+        ((delegate* unmanaged<CoreServices.FSRef*, ulong, ushort*, uint, CoreServices.FSRef*, short>) ObjCRuntime.Export(ref Cache_FSRenameUnicode.Value, Native.Library, "FSRenameUnicode"))(arg_ref, arg_nameLength, arg_name, arg_textEncodingHint, arg_newRef);
     private static class Cache_PBRenameUnicodeSync { internal static nint Value; }
     public static short PBRenameUnicodeSync(CoreServices.FSRefParam* arg_paramBlock) =>
         ((delegate* unmanaged<CoreServices.FSRefParam*, short>) ObjCRuntime.Export(ref Cache_PBRenameUnicodeSync.Value, Native.Library, "PBRenameUnicodeSync"))(arg_paramBlock);
@@ -1849,8 +9917,8 @@ public static unsafe partial class CoreServices
     public static void PBRenameUnicodeAsync(CoreServices.FSRefParam* arg_paramBlock) =>
         ((delegate* unmanaged<CoreServices.FSRefParam*, void>) ObjCRuntime.Export(ref Cache_PBRenameUnicodeAsync.Value, Native.Library, "PBRenameUnicodeAsync"))(arg_paramBlock);
     private static class Cache_FSGetCatalogInfo { internal static nint Value; }
-    public static short FSGetCatalogInfo(void* arg_ref, uint arg_whichInfo, void* arg_catalogInfo, void* arg_outName, void* arg_fsSpec, void* arg_parentRef) =>
-        ((delegate* unmanaged<void*, uint, void*, void*, void*, void*, short>) ObjCRuntime.Export(ref Cache_FSGetCatalogInfo.Value, Native.Library, "FSGetCatalogInfo"))(arg_ref, arg_whichInfo, arg_catalogInfo, arg_outName, arg_fsSpec, arg_parentRef);
+    public static short FSGetCatalogInfo(CoreServices.FSRef* arg_ref, uint arg_whichInfo, CoreServices.FSCatalogInfo* arg_catalogInfo, void* arg_outName, CoreServices.FSSpec* arg_fsSpec, CoreServices.FSRef* arg_parentRef) =>
+        ((delegate* unmanaged<CoreServices.FSRef*, uint, CoreServices.FSCatalogInfo*, void*, CoreServices.FSSpec*, CoreServices.FSRef*, short>) ObjCRuntime.Export(ref Cache_FSGetCatalogInfo.Value, Native.Library, "FSGetCatalogInfo"))(arg_ref, arg_whichInfo, arg_catalogInfo, arg_outName, arg_fsSpec, arg_parentRef);
     private static class Cache_PBGetCatalogInfoSync { internal static nint Value; }
     public static short PBGetCatalogInfoSync(CoreServices.FSRefParam* arg_paramBlock) =>
         ((delegate* unmanaged<CoreServices.FSRefParam*, short>) ObjCRuntime.Export(ref Cache_PBGetCatalogInfoSync.Value, Native.Library, "PBGetCatalogInfoSync"))(arg_paramBlock);
@@ -1858,8 +9926,8 @@ public static unsafe partial class CoreServices
     public static void PBGetCatalogInfoAsync(CoreServices.FSRefParam* arg_paramBlock) =>
         ((delegate* unmanaged<CoreServices.FSRefParam*, void>) ObjCRuntime.Export(ref Cache_PBGetCatalogInfoAsync.Value, Native.Library, "PBGetCatalogInfoAsync"))(arg_paramBlock);
     private static class Cache_FSSetCatalogInfo { internal static nint Value; }
-    public static short FSSetCatalogInfo(void* arg_ref, uint arg_whichInfo, void* arg_catalogInfo) =>
-        ((delegate* unmanaged<void*, uint, void*, short>) ObjCRuntime.Export(ref Cache_FSSetCatalogInfo.Value, Native.Library, "FSSetCatalogInfo"))(arg_ref, arg_whichInfo, arg_catalogInfo);
+    public static short FSSetCatalogInfo(CoreServices.FSRef* arg_ref, uint arg_whichInfo, CoreServices.FSCatalogInfo* arg_catalogInfo) =>
+        ((delegate* unmanaged<CoreServices.FSRef*, uint, CoreServices.FSCatalogInfo*, short>) ObjCRuntime.Export(ref Cache_FSSetCatalogInfo.Value, Native.Library, "FSSetCatalogInfo"))(arg_ref, arg_whichInfo, arg_catalogInfo);
     private static class Cache_PBSetCatalogInfoSync { internal static nint Value; }
     public static short PBSetCatalogInfoSync(CoreServices.FSRefParam* arg_paramBlock) =>
         ((delegate* unmanaged<CoreServices.FSRefParam*, short>) ObjCRuntime.Export(ref Cache_PBSetCatalogInfoSync.Value, Native.Library, "PBSetCatalogInfoSync"))(arg_paramBlock);
@@ -1867,8 +9935,8 @@ public static unsafe partial class CoreServices
     public static void PBSetCatalogInfoAsync(CoreServices.FSRefParam* arg_paramBlock) =>
         ((delegate* unmanaged<CoreServices.FSRefParam*, void>) ObjCRuntime.Export(ref Cache_PBSetCatalogInfoAsync.Value, Native.Library, "PBSetCatalogInfoAsync"))(arg_paramBlock);
     private static class Cache_FSOpenIterator { internal static nint Value; }
-    public static short FSOpenIterator(void* arg_container, uint arg_iteratorFlags, void** arg_iterator) =>
-        ((delegate* unmanaged<void*, uint, void**, short>) ObjCRuntime.Export(ref Cache_FSOpenIterator.Value, Native.Library, "FSOpenIterator"))(arg_container, arg_iteratorFlags, arg_iterator);
+    public static short FSOpenIterator(CoreServices.FSRef* arg_container, uint arg_iteratorFlags, void** arg_iterator) =>
+        ((delegate* unmanaged<CoreServices.FSRef*, uint, void**, short>) ObjCRuntime.Export(ref Cache_FSOpenIterator.Value, Native.Library, "FSOpenIterator"))(arg_container, arg_iteratorFlags, arg_iterator);
     private static class Cache_PBOpenIteratorSync { internal static nint Value; }
     public static short PBOpenIteratorSync(CoreServices.FSCatalogBulkParam* arg_paramBlock) =>
         ((delegate* unmanaged<CoreServices.FSCatalogBulkParam*, short>) ObjCRuntime.Export(ref Cache_PBOpenIteratorSync.Value, Native.Library, "PBOpenIteratorSync"))(arg_paramBlock);
@@ -1885,8 +9953,8 @@ public static unsafe partial class CoreServices
     public static void PBCloseIteratorAsync(CoreServices.FSCatalogBulkParam* arg_paramBlock) =>
         ((delegate* unmanaged<CoreServices.FSCatalogBulkParam*, void>) ObjCRuntime.Export(ref Cache_PBCloseIteratorAsync.Value, Native.Library, "PBCloseIteratorAsync"))(arg_paramBlock);
     private static class Cache_FSGetCatalogInfoBulk { internal static nint Value; }
-    public static short FSGetCatalogInfoBulk(void* arg_iterator, ulong arg_maximumObjects, ulong* arg_actualObjects, byte* arg_containerChanged, uint arg_whichInfo, void* arg_catalogInfos, void* arg_refs, void* arg_specs, void* arg_names) =>
-        ((delegate* unmanaged<void*, ulong, ulong*, byte*, uint, void*, void*, void*, void*, short>) ObjCRuntime.Export(ref Cache_FSGetCatalogInfoBulk.Value, Native.Library, "FSGetCatalogInfoBulk"))(arg_iterator, arg_maximumObjects, arg_actualObjects, arg_containerChanged, arg_whichInfo, arg_catalogInfos, arg_refs, arg_specs, arg_names);
+    public static short FSGetCatalogInfoBulk(void* arg_iterator, ulong arg_maximumObjects, ulong* arg_actualObjects, byte* arg_containerChanged, uint arg_whichInfo, CoreServices.FSCatalogInfo* arg_catalogInfos, CoreServices.FSRef* arg_refs, CoreServices.FSSpec* arg_specs, void* arg_names) =>
+        ((delegate* unmanaged<void*, ulong, ulong*, byte*, uint, CoreServices.FSCatalogInfo*, CoreServices.FSRef*, CoreServices.FSSpec*, void*, short>) ObjCRuntime.Export(ref Cache_FSGetCatalogInfoBulk.Value, Native.Library, "FSGetCatalogInfoBulk"))(arg_iterator, arg_maximumObjects, arg_actualObjects, arg_containerChanged, arg_whichInfo, arg_catalogInfos, arg_refs, arg_specs, arg_names);
     private static class Cache_PBGetCatalogInfoBulkSync { internal static nint Value; }
     public static short PBGetCatalogInfoBulkSync(CoreServices.FSCatalogBulkParam* arg_paramBlock) =>
         ((delegate* unmanaged<CoreServices.FSCatalogBulkParam*, short>) ObjCRuntime.Export(ref Cache_PBGetCatalogInfoBulkSync.Value, Native.Library, "PBGetCatalogInfoBulkSync"))(arg_paramBlock);
@@ -1894,8 +9962,8 @@ public static unsafe partial class CoreServices
     public static void PBGetCatalogInfoBulkAsync(CoreServices.FSCatalogBulkParam* arg_paramBlock) =>
         ((delegate* unmanaged<CoreServices.FSCatalogBulkParam*, void>) ObjCRuntime.Export(ref Cache_PBGetCatalogInfoBulkAsync.Value, Native.Library, "PBGetCatalogInfoBulkAsync"))(arg_paramBlock);
     private static class Cache_FSCatalogSearch { internal static nint Value; }
-    public static short FSCatalogSearch(void* arg_iterator, CoreServices.FSSearchParams* arg_searchCriteria, ulong arg_maximumObjects, ulong* arg_actualObjects, byte* arg_containerChanged, uint arg_whichInfo, void* arg_catalogInfos, void* arg_refs, void* arg_specs, void* arg_names) =>
-        ((delegate* unmanaged<void*, CoreServices.FSSearchParams*, ulong, ulong*, byte*, uint, void*, void*, void*, void*, short>) ObjCRuntime.Export(ref Cache_FSCatalogSearch.Value, Native.Library, "FSCatalogSearch"))(arg_iterator, arg_searchCriteria, arg_maximumObjects, arg_actualObjects, arg_containerChanged, arg_whichInfo, arg_catalogInfos, arg_refs, arg_specs, arg_names);
+    public static short FSCatalogSearch(void* arg_iterator, CoreServices.FSSearchParams* arg_searchCriteria, ulong arg_maximumObjects, ulong* arg_actualObjects, byte* arg_containerChanged, uint arg_whichInfo, CoreServices.FSCatalogInfo* arg_catalogInfos, CoreServices.FSRef* arg_refs, CoreServices.FSSpec* arg_specs, void* arg_names) =>
+        ((delegate* unmanaged<void*, CoreServices.FSSearchParams*, ulong, ulong*, byte*, uint, CoreServices.FSCatalogInfo*, CoreServices.FSRef*, CoreServices.FSSpec*, void*, short>) ObjCRuntime.Export(ref Cache_FSCatalogSearch.Value, Native.Library, "FSCatalogSearch"))(arg_iterator, arg_searchCriteria, arg_maximumObjects, arg_actualObjects, arg_containerChanged, arg_whichInfo, arg_catalogInfos, arg_refs, arg_specs, arg_names);
     private static class Cache_PBCatalogSearchSync { internal static nint Value; }
     public static short PBCatalogSearchSync(CoreServices.FSCatalogBulkParam* arg_paramBlock) =>
         ((delegate* unmanaged<CoreServices.FSCatalogBulkParam*, short>) ObjCRuntime.Export(ref Cache_PBCatalogSearchSync.Value, Native.Library, "PBCatalogSearchSync"))(arg_paramBlock);
@@ -1903,8 +9971,8 @@ public static unsafe partial class CoreServices
     public static void PBCatalogSearchAsync(CoreServices.FSCatalogBulkParam* arg_paramBlock) =>
         ((delegate* unmanaged<CoreServices.FSCatalogBulkParam*, void>) ObjCRuntime.Export(ref Cache_PBCatalogSearchAsync.Value, Native.Library, "PBCatalogSearchAsync"))(arg_paramBlock);
     private static class Cache_FSCreateFileAndOpenForkUnicode { internal static nint Value; }
-    public static int FSCreateFileAndOpenForkUnicode(void* arg_parentRef, ulong arg_nameLength, ushort* arg_name, uint arg_whichInfo, void* arg_catalogInfo, ulong arg_forkNameLength, ushort* arg_forkName, sbyte arg_permissions, int* arg_forkRefNum, void* arg_newRef) =>
-        ((delegate* unmanaged<void*, ulong, ushort*, uint, void*, ulong, ushort*, sbyte, int*, void*, int>) ObjCRuntime.Export(ref Cache_FSCreateFileAndOpenForkUnicode.Value, Native.Library, "FSCreateFileAndOpenForkUnicode"))(arg_parentRef, arg_nameLength, arg_name, arg_whichInfo, arg_catalogInfo, arg_forkNameLength, arg_forkName, arg_permissions, arg_forkRefNum, arg_newRef);
+    public static int FSCreateFileAndOpenForkUnicode(CoreServices.FSRef* arg_parentRef, ulong arg_nameLength, ushort* arg_name, uint arg_whichInfo, CoreServices.FSCatalogInfo* arg_catalogInfo, ulong arg_forkNameLength, ushort* arg_forkName, sbyte arg_permissions, int* arg_forkRefNum, CoreServices.FSRef* arg_newRef) =>
+        ((delegate* unmanaged<CoreServices.FSRef*, ulong, ushort*, uint, CoreServices.FSCatalogInfo*, ulong, ushort*, sbyte, int*, CoreServices.FSRef*, int>) ObjCRuntime.Export(ref Cache_FSCreateFileAndOpenForkUnicode.Value, Native.Library, "FSCreateFileAndOpenForkUnicode"))(arg_parentRef, arg_nameLength, arg_name, arg_whichInfo, arg_catalogInfo, arg_forkNameLength, arg_forkName, arg_permissions, arg_forkRefNum, arg_newRef);
     private static class Cache_PBCreateFileAndOpenForkUnicodeSync { internal static nint Value; }
     public static int PBCreateFileAndOpenForkUnicodeSync(CoreServices.FSRefForkIOParam* arg_paramBlock) =>
         ((delegate* unmanaged<CoreServices.FSRefForkIOParam*, int>) ObjCRuntime.Export(ref Cache_PBCreateFileAndOpenForkUnicodeSync.Value, Native.Library, "PBCreateFileAndOpenForkUnicodeSync"))(arg_paramBlock);
@@ -1912,125 +9980,125 @@ public static unsafe partial class CoreServices
     public static void PBCreateFileAndOpenForkUnicodeAsync(CoreServices.FSRefForkIOParam* arg_paramBlock) =>
         ((delegate* unmanaged<CoreServices.FSRefForkIOParam*, void>) ObjCRuntime.Export(ref Cache_PBCreateFileAndOpenForkUnicodeAsync.Value, Native.Library, "PBCreateFileAndOpenForkUnicodeAsync"))(arg_paramBlock);
     private static class Cache_FSCreateFork { internal static nint Value; }
-    public static short FSCreateFork(void* arg_ref, ulong arg_forkNameLength, ushort* arg_forkName) =>
-        ((delegate* unmanaged<void*, ulong, ushort*, short>) ObjCRuntime.Export(ref Cache_FSCreateFork.Value, Native.Library, "FSCreateFork"))(arg_ref, arg_forkNameLength, arg_forkName);
+    public static short FSCreateFork(CoreServices.FSRef* arg_ref, ulong arg_forkNameLength, ushort* arg_forkName) =>
+        ((delegate* unmanaged<CoreServices.FSRef*, ulong, ushort*, short>) ObjCRuntime.Export(ref Cache_FSCreateFork.Value, Native.Library, "FSCreateFork"))(arg_ref, arg_forkNameLength, arg_forkName);
     private static class Cache_PBCreateForkSync { internal static nint Value; }
-    public static short PBCreateForkSync(void* arg_paramBlock) =>
-        ((delegate* unmanaged<void*, short>) ObjCRuntime.Export(ref Cache_PBCreateForkSync.Value, Native.Library, "PBCreateForkSync"))(arg_paramBlock);
+    public static short PBCreateForkSync(CoreServices.FSForkIOParam* arg_paramBlock) =>
+        ((delegate* unmanaged<CoreServices.FSForkIOParam*, short>) ObjCRuntime.Export(ref Cache_PBCreateForkSync.Value, Native.Library, "PBCreateForkSync"))(arg_paramBlock);
     private static class Cache_PBCreateForkAsync { internal static nint Value; }
-    public static void PBCreateForkAsync(void* arg_paramBlock) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_PBCreateForkAsync.Value, Native.Library, "PBCreateForkAsync"))(arg_paramBlock);
+    public static void PBCreateForkAsync(CoreServices.FSForkIOParam* arg_paramBlock) =>
+        ((delegate* unmanaged<CoreServices.FSForkIOParam*, void>) ObjCRuntime.Export(ref Cache_PBCreateForkAsync.Value, Native.Library, "PBCreateForkAsync"))(arg_paramBlock);
     private static class Cache_FSDeleteFork { internal static nint Value; }
-    public static short FSDeleteFork(void* arg_ref, ulong arg_forkNameLength, ushort* arg_forkName) =>
-        ((delegate* unmanaged<void*, ulong, ushort*, short>) ObjCRuntime.Export(ref Cache_FSDeleteFork.Value, Native.Library, "FSDeleteFork"))(arg_ref, arg_forkNameLength, arg_forkName);
+    public static short FSDeleteFork(CoreServices.FSRef* arg_ref, ulong arg_forkNameLength, ushort* arg_forkName) =>
+        ((delegate* unmanaged<CoreServices.FSRef*, ulong, ushort*, short>) ObjCRuntime.Export(ref Cache_FSDeleteFork.Value, Native.Library, "FSDeleteFork"))(arg_ref, arg_forkNameLength, arg_forkName);
     private static class Cache_PBDeleteForkSync { internal static nint Value; }
-    public static short PBDeleteForkSync(void* arg_paramBlock) =>
-        ((delegate* unmanaged<void*, short>) ObjCRuntime.Export(ref Cache_PBDeleteForkSync.Value, Native.Library, "PBDeleteForkSync"))(arg_paramBlock);
+    public static short PBDeleteForkSync(CoreServices.FSForkIOParam* arg_paramBlock) =>
+        ((delegate* unmanaged<CoreServices.FSForkIOParam*, short>) ObjCRuntime.Export(ref Cache_PBDeleteForkSync.Value, Native.Library, "PBDeleteForkSync"))(arg_paramBlock);
     private static class Cache_PBDeleteForkAsync { internal static nint Value; }
-    public static void PBDeleteForkAsync(void* arg_paramBlock) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_PBDeleteForkAsync.Value, Native.Library, "PBDeleteForkAsync"))(arg_paramBlock);
+    public static void PBDeleteForkAsync(CoreServices.FSForkIOParam* arg_paramBlock) =>
+        ((delegate* unmanaged<CoreServices.FSForkIOParam*, void>) ObjCRuntime.Export(ref Cache_PBDeleteForkAsync.Value, Native.Library, "PBDeleteForkAsync"))(arg_paramBlock);
     private static class Cache_FSIterateForks { internal static nint Value; }
-    public static short FSIterateForks(void* arg_ref, void* arg_forkIterator, void* arg_forkName, long* arg_forkSize, ulong* arg_forkPhysicalSize) =>
-        ((delegate* unmanaged<void*, void*, void*, long*, ulong*, short>) ObjCRuntime.Export(ref Cache_FSIterateForks.Value, Native.Library, "FSIterateForks"))(arg_ref, arg_forkIterator, arg_forkName, arg_forkSize, arg_forkPhysicalSize);
+    public static short FSIterateForks(CoreServices.FSRef* arg_ref, CoreServices.CatPositionRec* arg_forkIterator, void* arg_forkName, long* arg_forkSize, ulong* arg_forkPhysicalSize) =>
+        ((delegate* unmanaged<CoreServices.FSRef*, CoreServices.CatPositionRec*, void*, long*, ulong*, short>) ObjCRuntime.Export(ref Cache_FSIterateForks.Value, Native.Library, "FSIterateForks"))(arg_ref, arg_forkIterator, arg_forkName, arg_forkSize, arg_forkPhysicalSize);
     private static class Cache_PBIterateForksSync { internal static nint Value; }
-    public static short PBIterateForksSync(void* arg_paramBlock) =>
-        ((delegate* unmanaged<void*, short>) ObjCRuntime.Export(ref Cache_PBIterateForksSync.Value, Native.Library, "PBIterateForksSync"))(arg_paramBlock);
+    public static short PBIterateForksSync(CoreServices.FSForkIOParam* arg_paramBlock) =>
+        ((delegate* unmanaged<CoreServices.FSForkIOParam*, short>) ObjCRuntime.Export(ref Cache_PBIterateForksSync.Value, Native.Library, "PBIterateForksSync"))(arg_paramBlock);
     private static class Cache_PBIterateForksAsync { internal static nint Value; }
-    public static void PBIterateForksAsync(void* arg_paramBlock) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_PBIterateForksAsync.Value, Native.Library, "PBIterateForksAsync"))(arg_paramBlock);
+    public static void PBIterateForksAsync(CoreServices.FSForkIOParam* arg_paramBlock) =>
+        ((delegate* unmanaged<CoreServices.FSForkIOParam*, void>) ObjCRuntime.Export(ref Cache_PBIterateForksAsync.Value, Native.Library, "PBIterateForksAsync"))(arg_paramBlock);
     private static class Cache_FSOpenFork { internal static nint Value; }
-    public static short FSOpenFork(void* arg_ref, ulong arg_forkNameLength, ushort* arg_forkName, sbyte arg_permissions, int* arg_forkRefNum) =>
-        ((delegate* unmanaged<void*, ulong, ushort*, sbyte, int*, short>) ObjCRuntime.Export(ref Cache_FSOpenFork.Value, Native.Library, "FSOpenFork"))(arg_ref, arg_forkNameLength, arg_forkName, arg_permissions, arg_forkRefNum);
+    public static short FSOpenFork(CoreServices.FSRef* arg_ref, ulong arg_forkNameLength, ushort* arg_forkName, sbyte arg_permissions, int* arg_forkRefNum) =>
+        ((delegate* unmanaged<CoreServices.FSRef*, ulong, ushort*, sbyte, int*, short>) ObjCRuntime.Export(ref Cache_FSOpenFork.Value, Native.Library, "FSOpenFork"))(arg_ref, arg_forkNameLength, arg_forkName, arg_permissions, arg_forkRefNum);
     private static class Cache_PBOpenForkSync { internal static nint Value; }
-    public static short PBOpenForkSync(void* arg_paramBlock) =>
-        ((delegate* unmanaged<void*, short>) ObjCRuntime.Export(ref Cache_PBOpenForkSync.Value, Native.Library, "PBOpenForkSync"))(arg_paramBlock);
+    public static short PBOpenForkSync(CoreServices.FSForkIOParam* arg_paramBlock) =>
+        ((delegate* unmanaged<CoreServices.FSForkIOParam*, short>) ObjCRuntime.Export(ref Cache_PBOpenForkSync.Value, Native.Library, "PBOpenForkSync"))(arg_paramBlock);
     private static class Cache_PBOpenForkAsync { internal static nint Value; }
-    public static void PBOpenForkAsync(void* arg_paramBlock) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_PBOpenForkAsync.Value, Native.Library, "PBOpenForkAsync"))(arg_paramBlock);
+    public static void PBOpenForkAsync(CoreServices.FSForkIOParam* arg_paramBlock) =>
+        ((delegate* unmanaged<CoreServices.FSForkIOParam*, void>) ObjCRuntime.Export(ref Cache_PBOpenForkAsync.Value, Native.Library, "PBOpenForkAsync"))(arg_paramBlock);
     private static class Cache_FSReadFork { internal static nint Value; }
     public static short FSReadFork(int arg_forkRefNum, ushort arg_positionMode, long arg_positionOffset, ulong arg_requestCount, void* arg_buffer, ulong* arg_actualCount) =>
         ((delegate* unmanaged<int, ushort, long, ulong, void*, ulong*, short>) ObjCRuntime.Export(ref Cache_FSReadFork.Value, Native.Library, "FSReadFork"))(arg_forkRefNum, arg_positionMode, arg_positionOffset, arg_requestCount, arg_buffer, arg_actualCount);
     private static class Cache_PBReadForkSync { internal static nint Value; }
-    public static short PBReadForkSync(void* arg_paramBlock) =>
-        ((delegate* unmanaged<void*, short>) ObjCRuntime.Export(ref Cache_PBReadForkSync.Value, Native.Library, "PBReadForkSync"))(arg_paramBlock);
+    public static short PBReadForkSync(CoreServices.FSForkIOParam* arg_paramBlock) =>
+        ((delegate* unmanaged<CoreServices.FSForkIOParam*, short>) ObjCRuntime.Export(ref Cache_PBReadForkSync.Value, Native.Library, "PBReadForkSync"))(arg_paramBlock);
     private static class Cache_PBReadForkAsync { internal static nint Value; }
-    public static void PBReadForkAsync(void* arg_paramBlock) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_PBReadForkAsync.Value, Native.Library, "PBReadForkAsync"))(arg_paramBlock);
+    public static void PBReadForkAsync(CoreServices.FSForkIOParam* arg_paramBlock) =>
+        ((delegate* unmanaged<CoreServices.FSForkIOParam*, void>) ObjCRuntime.Export(ref Cache_PBReadForkAsync.Value, Native.Library, "PBReadForkAsync"))(arg_paramBlock);
     private static class Cache_FSWriteFork { internal static nint Value; }
     public static short FSWriteFork(int arg_forkRefNum, ushort arg_positionMode, long arg_positionOffset, ulong arg_requestCount, void* arg_buffer, ulong* arg_actualCount) =>
         ((delegate* unmanaged<int, ushort, long, ulong, void*, ulong*, short>) ObjCRuntime.Export(ref Cache_FSWriteFork.Value, Native.Library, "FSWriteFork"))(arg_forkRefNum, arg_positionMode, arg_positionOffset, arg_requestCount, arg_buffer, arg_actualCount);
     private static class Cache_PBWriteForkSync { internal static nint Value; }
-    public static short PBWriteForkSync(void* arg_paramBlock) =>
-        ((delegate* unmanaged<void*, short>) ObjCRuntime.Export(ref Cache_PBWriteForkSync.Value, Native.Library, "PBWriteForkSync"))(arg_paramBlock);
+    public static short PBWriteForkSync(CoreServices.FSForkIOParam* arg_paramBlock) =>
+        ((delegate* unmanaged<CoreServices.FSForkIOParam*, short>) ObjCRuntime.Export(ref Cache_PBWriteForkSync.Value, Native.Library, "PBWriteForkSync"))(arg_paramBlock);
     private static class Cache_PBWriteForkAsync { internal static nint Value; }
-    public static void PBWriteForkAsync(void* arg_paramBlock) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_PBWriteForkAsync.Value, Native.Library, "PBWriteForkAsync"))(arg_paramBlock);
+    public static void PBWriteForkAsync(CoreServices.FSForkIOParam* arg_paramBlock) =>
+        ((delegate* unmanaged<CoreServices.FSForkIOParam*, void>) ObjCRuntime.Export(ref Cache_PBWriteForkAsync.Value, Native.Library, "PBWriteForkAsync"))(arg_paramBlock);
     private static class Cache_FSGetForkPosition { internal static nint Value; }
     public static short FSGetForkPosition(int arg_forkRefNum, long* arg_position) =>
         ((delegate* unmanaged<int, long*, short>) ObjCRuntime.Export(ref Cache_FSGetForkPosition.Value, Native.Library, "FSGetForkPosition"))(arg_forkRefNum, arg_position);
     private static class Cache_PBGetForkPositionSync { internal static nint Value; }
-    public static short PBGetForkPositionSync(void* arg_paramBlock) =>
-        ((delegate* unmanaged<void*, short>) ObjCRuntime.Export(ref Cache_PBGetForkPositionSync.Value, Native.Library, "PBGetForkPositionSync"))(arg_paramBlock);
+    public static short PBGetForkPositionSync(CoreServices.FSForkIOParam* arg_paramBlock) =>
+        ((delegate* unmanaged<CoreServices.FSForkIOParam*, short>) ObjCRuntime.Export(ref Cache_PBGetForkPositionSync.Value, Native.Library, "PBGetForkPositionSync"))(arg_paramBlock);
     private static class Cache_PBGetForkPositionAsync { internal static nint Value; }
-    public static void PBGetForkPositionAsync(void* arg_paramBlock) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_PBGetForkPositionAsync.Value, Native.Library, "PBGetForkPositionAsync"))(arg_paramBlock);
+    public static void PBGetForkPositionAsync(CoreServices.FSForkIOParam* arg_paramBlock) =>
+        ((delegate* unmanaged<CoreServices.FSForkIOParam*, void>) ObjCRuntime.Export(ref Cache_PBGetForkPositionAsync.Value, Native.Library, "PBGetForkPositionAsync"))(arg_paramBlock);
     private static class Cache_FSSetForkPosition { internal static nint Value; }
     public static short FSSetForkPosition(int arg_forkRefNum, ushort arg_positionMode, long arg_positionOffset) =>
         ((delegate* unmanaged<int, ushort, long, short>) ObjCRuntime.Export(ref Cache_FSSetForkPosition.Value, Native.Library, "FSSetForkPosition"))(arg_forkRefNum, arg_positionMode, arg_positionOffset);
     private static class Cache_PBSetForkPositionSync { internal static nint Value; }
-    public static short PBSetForkPositionSync(void* arg_paramBlock) =>
-        ((delegate* unmanaged<void*, short>) ObjCRuntime.Export(ref Cache_PBSetForkPositionSync.Value, Native.Library, "PBSetForkPositionSync"))(arg_paramBlock);
+    public static short PBSetForkPositionSync(CoreServices.FSForkIOParam* arg_paramBlock) =>
+        ((delegate* unmanaged<CoreServices.FSForkIOParam*, short>) ObjCRuntime.Export(ref Cache_PBSetForkPositionSync.Value, Native.Library, "PBSetForkPositionSync"))(arg_paramBlock);
     private static class Cache_PBSetForkPositionAsync { internal static nint Value; }
-    public static void PBSetForkPositionAsync(void* arg_paramBlock) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_PBSetForkPositionAsync.Value, Native.Library, "PBSetForkPositionAsync"))(arg_paramBlock);
+    public static void PBSetForkPositionAsync(CoreServices.FSForkIOParam* arg_paramBlock) =>
+        ((delegate* unmanaged<CoreServices.FSForkIOParam*, void>) ObjCRuntime.Export(ref Cache_PBSetForkPositionAsync.Value, Native.Library, "PBSetForkPositionAsync"))(arg_paramBlock);
     private static class Cache_FSGetForkSize { internal static nint Value; }
     public static short FSGetForkSize(int arg_forkRefNum, long* arg_forkSize) =>
         ((delegate* unmanaged<int, long*, short>) ObjCRuntime.Export(ref Cache_FSGetForkSize.Value, Native.Library, "FSGetForkSize"))(arg_forkRefNum, arg_forkSize);
     private static class Cache_PBGetForkSizeSync { internal static nint Value; }
-    public static short PBGetForkSizeSync(void* arg_paramBlock) =>
-        ((delegate* unmanaged<void*, short>) ObjCRuntime.Export(ref Cache_PBGetForkSizeSync.Value, Native.Library, "PBGetForkSizeSync"))(arg_paramBlock);
+    public static short PBGetForkSizeSync(CoreServices.FSForkIOParam* arg_paramBlock) =>
+        ((delegate* unmanaged<CoreServices.FSForkIOParam*, short>) ObjCRuntime.Export(ref Cache_PBGetForkSizeSync.Value, Native.Library, "PBGetForkSizeSync"))(arg_paramBlock);
     private static class Cache_PBGetForkSizeAsync { internal static nint Value; }
-    public static void PBGetForkSizeAsync(void* arg_paramBlock) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_PBGetForkSizeAsync.Value, Native.Library, "PBGetForkSizeAsync"))(arg_paramBlock);
+    public static void PBGetForkSizeAsync(CoreServices.FSForkIOParam* arg_paramBlock) =>
+        ((delegate* unmanaged<CoreServices.FSForkIOParam*, void>) ObjCRuntime.Export(ref Cache_PBGetForkSizeAsync.Value, Native.Library, "PBGetForkSizeAsync"))(arg_paramBlock);
     private static class Cache_FSSetForkSize { internal static nint Value; }
     public static short FSSetForkSize(int arg_forkRefNum, ushort arg_positionMode, long arg_positionOffset) =>
         ((delegate* unmanaged<int, ushort, long, short>) ObjCRuntime.Export(ref Cache_FSSetForkSize.Value, Native.Library, "FSSetForkSize"))(arg_forkRefNum, arg_positionMode, arg_positionOffset);
     private static class Cache_PBSetForkSizeSync { internal static nint Value; }
-    public static short PBSetForkSizeSync(void* arg_paramBlock) =>
-        ((delegate* unmanaged<void*, short>) ObjCRuntime.Export(ref Cache_PBSetForkSizeSync.Value, Native.Library, "PBSetForkSizeSync"))(arg_paramBlock);
+    public static short PBSetForkSizeSync(CoreServices.FSForkIOParam* arg_paramBlock) =>
+        ((delegate* unmanaged<CoreServices.FSForkIOParam*, short>) ObjCRuntime.Export(ref Cache_PBSetForkSizeSync.Value, Native.Library, "PBSetForkSizeSync"))(arg_paramBlock);
     private static class Cache_PBSetForkSizeAsync { internal static nint Value; }
-    public static void PBSetForkSizeAsync(void* arg_paramBlock) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_PBSetForkSizeAsync.Value, Native.Library, "PBSetForkSizeAsync"))(arg_paramBlock);
+    public static void PBSetForkSizeAsync(CoreServices.FSForkIOParam* arg_paramBlock) =>
+        ((delegate* unmanaged<CoreServices.FSForkIOParam*, void>) ObjCRuntime.Export(ref Cache_PBSetForkSizeAsync.Value, Native.Library, "PBSetForkSizeAsync"))(arg_paramBlock);
     private static class Cache_FSAllocateFork { internal static nint Value; }
     public static short FSAllocateFork(int arg_forkRefNum, ushort arg_flags, ushort arg_positionMode, long arg_positionOffset, ulong arg_requestCount, ulong* arg_actualCount) =>
         ((delegate* unmanaged<int, ushort, ushort, long, ulong, ulong*, short>) ObjCRuntime.Export(ref Cache_FSAllocateFork.Value, Native.Library, "FSAllocateFork"))(arg_forkRefNum, arg_flags, arg_positionMode, arg_positionOffset, arg_requestCount, arg_actualCount);
     private static class Cache_PBAllocateForkSync { internal static nint Value; }
-    public static short PBAllocateForkSync(void* arg_paramBlock) =>
-        ((delegate* unmanaged<void*, short>) ObjCRuntime.Export(ref Cache_PBAllocateForkSync.Value, Native.Library, "PBAllocateForkSync"))(arg_paramBlock);
+    public static short PBAllocateForkSync(CoreServices.FSForkIOParam* arg_paramBlock) =>
+        ((delegate* unmanaged<CoreServices.FSForkIOParam*, short>) ObjCRuntime.Export(ref Cache_PBAllocateForkSync.Value, Native.Library, "PBAllocateForkSync"))(arg_paramBlock);
     private static class Cache_PBAllocateForkAsync { internal static nint Value; }
-    public static void PBAllocateForkAsync(void* arg_paramBlock) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_PBAllocateForkAsync.Value, Native.Library, "PBAllocateForkAsync"))(arg_paramBlock);
+    public static void PBAllocateForkAsync(CoreServices.FSForkIOParam* arg_paramBlock) =>
+        ((delegate* unmanaged<CoreServices.FSForkIOParam*, void>) ObjCRuntime.Export(ref Cache_PBAllocateForkAsync.Value, Native.Library, "PBAllocateForkAsync"))(arg_paramBlock);
     private static class Cache_FSFlushFork { internal static nint Value; }
     public static short FSFlushFork(int arg_forkRefNum) =>
         ((delegate* unmanaged<int, short>) ObjCRuntime.Export(ref Cache_FSFlushFork.Value, Native.Library, "FSFlushFork"))(arg_forkRefNum);
     private static class Cache_PBFlushForkSync { internal static nint Value; }
-    public static short PBFlushForkSync(void* arg_paramBlock) =>
-        ((delegate* unmanaged<void*, short>) ObjCRuntime.Export(ref Cache_PBFlushForkSync.Value, Native.Library, "PBFlushForkSync"))(arg_paramBlock);
+    public static short PBFlushForkSync(CoreServices.FSForkIOParam* arg_paramBlock) =>
+        ((delegate* unmanaged<CoreServices.FSForkIOParam*, short>) ObjCRuntime.Export(ref Cache_PBFlushForkSync.Value, Native.Library, "PBFlushForkSync"))(arg_paramBlock);
     private static class Cache_PBFlushForkAsync { internal static nint Value; }
-    public static void PBFlushForkAsync(void* arg_paramBlock) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_PBFlushForkAsync.Value, Native.Library, "PBFlushForkAsync"))(arg_paramBlock);
+    public static void PBFlushForkAsync(CoreServices.FSForkIOParam* arg_paramBlock) =>
+        ((delegate* unmanaged<CoreServices.FSForkIOParam*, void>) ObjCRuntime.Export(ref Cache_PBFlushForkAsync.Value, Native.Library, "PBFlushForkAsync"))(arg_paramBlock);
     private static class Cache_FSCloseFork { internal static nint Value; }
     public static short FSCloseFork(int arg_forkRefNum) =>
         ((delegate* unmanaged<int, short>) ObjCRuntime.Export(ref Cache_FSCloseFork.Value, Native.Library, "FSCloseFork"))(arg_forkRefNum);
     private static class Cache_PBCloseForkSync { internal static nint Value; }
-    public static short PBCloseForkSync(void* arg_paramBlock) =>
-        ((delegate* unmanaged<void*, short>) ObjCRuntime.Export(ref Cache_PBCloseForkSync.Value, Native.Library, "PBCloseForkSync"))(arg_paramBlock);
+    public static short PBCloseForkSync(CoreServices.FSForkIOParam* arg_paramBlock) =>
+        ((delegate* unmanaged<CoreServices.FSForkIOParam*, short>) ObjCRuntime.Export(ref Cache_PBCloseForkSync.Value, Native.Library, "PBCloseForkSync"))(arg_paramBlock);
     private static class Cache_PBCloseForkAsync { internal static nint Value; }
-    public static void PBCloseForkAsync(void* arg_paramBlock) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_PBCloseForkAsync.Value, Native.Library, "PBCloseForkAsync"))(arg_paramBlock);
+    public static void PBCloseForkAsync(CoreServices.FSForkIOParam* arg_paramBlock) =>
+        ((delegate* unmanaged<CoreServices.FSForkIOParam*, void>) ObjCRuntime.Export(ref Cache_PBCloseForkAsync.Value, Native.Library, "PBCloseForkAsync"))(arg_paramBlock);
     private static class Cache_FSGetForkCBInfo { internal static nint Value; }
-    public static short FSGetForkCBInfo(int arg_desiredRefNum, short arg_volume, short* arg_iterator, int* arg_actualRefNum, CoreServices.FSForkInfo* arg_forkInfo, void* arg_ref, void* arg_outForkName) =>
-        ((delegate* unmanaged<int, short, short*, int*, CoreServices.FSForkInfo*, void*, void*, short>) ObjCRuntime.Export(ref Cache_FSGetForkCBInfo.Value, Native.Library, "FSGetForkCBInfo"))(arg_desiredRefNum, arg_volume, arg_iterator, arg_actualRefNum, arg_forkInfo, arg_ref, arg_outForkName);
+    public static short FSGetForkCBInfo(int arg_desiredRefNum, short arg_volume, short* arg_iterator, int* arg_actualRefNum, CoreServices.FSForkInfo* arg_forkInfo, CoreServices.FSRef* arg_ref, void* arg_outForkName) =>
+        ((delegate* unmanaged<int, short, short*, int*, CoreServices.FSForkInfo*, CoreServices.FSRef*, void*, short>) ObjCRuntime.Export(ref Cache_FSGetForkCBInfo.Value, Native.Library, "FSGetForkCBInfo"))(arg_desiredRefNum, arg_volume, arg_iterator, arg_actualRefNum, arg_forkInfo, arg_ref, arg_outForkName);
     private static class Cache_PBGetForkCBInfoSync { internal static nint Value; }
     public static short PBGetForkCBInfoSync(CoreServices.FSForkCBInfoParam* arg_paramBlock) =>
         ((delegate* unmanaged<CoreServices.FSForkCBInfoParam*, short>) ObjCRuntime.Export(ref Cache_PBGetForkCBInfoSync.Value, Native.Library, "PBGetForkCBInfoSync"))(arg_paramBlock);
@@ -2056,8 +10124,8 @@ public static unsafe partial class CoreServices
     public static int PBXUnlockRangeAsync(CoreServices.FSRangeLockParam* arg_paramBlock) =>
         ((delegate* unmanaged<CoreServices.FSRangeLockParam*, int>) ObjCRuntime.Export(ref Cache_PBXUnlockRangeAsync.Value, Native.Library, "PBXUnlockRangeAsync"))(arg_paramBlock);
     private static class Cache_FSGetVolumeInfo { internal static nint Value; }
-    public static short FSGetVolumeInfo(short arg_volume, ulong arg_volumeIndex, short* arg_actualVolume, uint arg_whichInfo, void* arg_info, void* arg_volumeName, void* arg_rootDirectory) =>
-        ((delegate* unmanaged<short, ulong, short*, uint, void*, void*, void*, short>) ObjCRuntime.Export(ref Cache_FSGetVolumeInfo.Value, Native.Library, "FSGetVolumeInfo"))(arg_volume, arg_volumeIndex, arg_actualVolume, arg_whichInfo, arg_info, arg_volumeName, arg_rootDirectory);
+    public static short FSGetVolumeInfo(short arg_volume, ulong arg_volumeIndex, short* arg_actualVolume, uint arg_whichInfo, CoreServices.FSVolumeInfo* arg_info, void* arg_volumeName, CoreServices.FSRef* arg_rootDirectory) =>
+        ((delegate* unmanaged<short, ulong, short*, uint, CoreServices.FSVolumeInfo*, void*, CoreServices.FSRef*, short>) ObjCRuntime.Export(ref Cache_FSGetVolumeInfo.Value, Native.Library, "FSGetVolumeInfo"))(arg_volume, arg_volumeIndex, arg_actualVolume, arg_whichInfo, arg_info, arg_volumeName, arg_rootDirectory);
     private static class Cache_PBGetVolumeInfoSync { internal static nint Value; }
     public static short PBGetVolumeInfoSync(CoreServices.FSVolumeInfoParam* arg_paramBlock) =>
         ((delegate* unmanaged<CoreServices.FSVolumeInfoParam*, short>) ObjCRuntime.Export(ref Cache_PBGetVolumeInfoSync.Value, Native.Library, "PBGetVolumeInfoSync"))(arg_paramBlock);
@@ -2065,8 +10133,8 @@ public static unsafe partial class CoreServices
     public static void PBGetVolumeInfoAsync(CoreServices.FSVolumeInfoParam* arg_paramBlock) =>
         ((delegate* unmanaged<CoreServices.FSVolumeInfoParam*, void>) ObjCRuntime.Export(ref Cache_PBGetVolumeInfoAsync.Value, Native.Library, "PBGetVolumeInfoAsync"))(arg_paramBlock);
     private static class Cache_FSSetVolumeInfo { internal static nint Value; }
-    public static short FSSetVolumeInfo(short arg_volume, uint arg_whichInfo, void* arg_info) =>
-        ((delegate* unmanaged<short, uint, void*, short>) ObjCRuntime.Export(ref Cache_FSSetVolumeInfo.Value, Native.Library, "FSSetVolumeInfo"))(arg_volume, arg_whichInfo, arg_info);
+    public static short FSSetVolumeInfo(short arg_volume, uint arg_whichInfo, CoreServices.FSVolumeInfo* arg_info) =>
+        ((delegate* unmanaged<short, uint, CoreServices.FSVolumeInfo*, short>) ObjCRuntime.Export(ref Cache_FSSetVolumeInfo.Value, Native.Library, "FSSetVolumeInfo"))(arg_volume, arg_whichInfo, arg_info);
     private static class Cache_PBSetVolumeInfoSync { internal static nint Value; }
     public static short PBSetVolumeInfoSync(CoreServices.FSVolumeInfoParam* arg_paramBlock) =>
         ((delegate* unmanaged<CoreServices.FSVolumeInfoParam*, short>) ObjCRuntime.Export(ref Cache_PBSetVolumeInfoSync.Value, Native.Library, "PBSetVolumeInfoSync"))(arg_paramBlock);
@@ -2080,20 +10148,20 @@ public static unsafe partial class CoreServices
     public static short FSGetResourceForkName(void* arg_resourceForkName) =>
         ((delegate* unmanaged<void*, short>) ObjCRuntime.Export(ref Cache_FSGetResourceForkName.Value, Native.Library, "FSGetResourceForkName"))(arg_resourceForkName);
     private static class Cache_FSRefMakePath { internal static nint Value; }
-    public static int FSRefMakePath(void* arg_ref, byte* arg_path, uint arg_pathBufferSize) =>
-        ((delegate* unmanaged<void*, byte*, uint, int>) ObjCRuntime.Export(ref Cache_FSRefMakePath.Value, Native.Library, "FSRefMakePath"))(arg_ref, arg_path, arg_pathBufferSize);
+    public static int FSRefMakePath(CoreServices.FSRef* arg_ref, byte* arg_path, uint arg_pathBufferSize) =>
+        ((delegate* unmanaged<CoreServices.FSRef*, byte*, uint, int>) ObjCRuntime.Export(ref Cache_FSRefMakePath.Value, Native.Library, "FSRefMakePath"))(arg_ref, arg_path, arg_pathBufferSize);
     private static class Cache_FSPathMakeRef { internal static nint Value; }
-    public static int FSPathMakeRef(byte* arg_path, void* arg_ref, byte* arg_isDirectory) =>
-        ((delegate* unmanaged<byte*, void*, byte*, int>) ObjCRuntime.Export(ref Cache_FSPathMakeRef.Value, Native.Library, "FSPathMakeRef"))(arg_path, arg_ref, arg_isDirectory);
+    public static int FSPathMakeRef(byte* arg_path, CoreServices.FSRef* arg_ref, byte* arg_isDirectory) =>
+        ((delegate* unmanaged<byte*, CoreServices.FSRef*, byte*, int>) ObjCRuntime.Export(ref Cache_FSPathMakeRef.Value, Native.Library, "FSPathMakeRef"))(arg_path, arg_ref, arg_isDirectory);
     private static class Cache_FSPathMakeRefWithOptions { internal static nint Value; }
-    public static int FSPathMakeRefWithOptions(byte* arg_path, uint arg_options, void* arg_ref, byte* arg_isDirectory) =>
-        ((delegate* unmanaged<byte*, uint, void*, byte*, int>) ObjCRuntime.Export(ref Cache_FSPathMakeRefWithOptions.Value, Native.Library, "FSPathMakeRefWithOptions"))(arg_path, arg_options, arg_ref, arg_isDirectory);
+    public static int FSPathMakeRefWithOptions(byte* arg_path, uint arg_options, CoreServices.FSRef* arg_ref, byte* arg_isDirectory) =>
+        ((delegate* unmanaged<byte*, uint, CoreServices.FSRef*, byte*, int>) ObjCRuntime.Export(ref Cache_FSPathMakeRefWithOptions.Value, Native.Library, "FSPathMakeRefWithOptions"))(arg_path, arg_options, arg_ref, arg_isDirectory);
     private static class Cache_FSIsFSRefValid { internal static nint Value; }
-    public static byte FSIsFSRefValid(void* arg_ref) =>
-        ((delegate* unmanaged<void*, byte>) ObjCRuntime.Export(ref Cache_FSIsFSRefValid.Value, Native.Library, "FSIsFSRefValid"))(arg_ref);
+    public static byte FSIsFSRefValid(CoreServices.FSRef* arg_ref) =>
+        ((delegate* unmanaged<CoreServices.FSRef*, byte>) ObjCRuntime.Export(ref Cache_FSIsFSRefValid.Value, Native.Library, "FSIsFSRefValid"))(arg_ref);
     private static class Cache_FNNotify { internal static nint Value; }
-    public static int FNNotify(void* arg_ref, uint arg_message, uint arg_flags) =>
-        ((delegate* unmanaged<void*, uint, uint, int>) ObjCRuntime.Export(ref Cache_FNNotify.Value, Native.Library, "FNNotify"))(arg_ref, arg_message, arg_flags);
+    public static int FNNotify(CoreServices.FSRef* arg_ref, uint arg_message, uint arg_flags) =>
+        ((delegate* unmanaged<CoreServices.FSRef*, uint, uint, int>) ObjCRuntime.Export(ref Cache_FNNotify.Value, Native.Library, "FNNotify"))(arg_ref, arg_message, arg_flags);
     private static class Cache_FNNotifyByPath { internal static nint Value; }
     public static int FNNotifyByPath(byte* arg_path, uint arg_message, uint arg_flags) =>
         ((delegate* unmanaged<byte*, uint, uint, int>) ObjCRuntime.Export(ref Cache_FNNotifyByPath.Value, Native.Library, "FNNotifyByPath"))(arg_path, arg_message, arg_flags);
@@ -2110,8 +10178,8 @@ public static unsafe partial class CoreServices
     public static void InvokeFNSubscriptionUPP(uint arg_message, uint arg_flags, void* arg_refcon, void* arg_subscription, void* arg_userUPP) =>
         ((delegate* unmanaged<uint, uint, void*, void*, void*, void>) ObjCRuntime.Export(ref Cache_InvokeFNSubscriptionUPP.Value, Native.Library, "InvokeFNSubscriptionUPP"))(arg_message, arg_flags, arg_refcon, arg_subscription, arg_userUPP);
     private static class Cache_FNSubscribe { internal static nint Value; }
-    public static int FNSubscribe(void* arg_directoryRef, void* arg_callback, void* arg_refcon, uint arg_flags, void** arg_subscription) =>
-        ((delegate* unmanaged<void*, void*, void*, uint, void**, int>) ObjCRuntime.Export(ref Cache_FNSubscribe.Value, Native.Library, "FNSubscribe"))(arg_directoryRef, arg_callback, arg_refcon, arg_flags, arg_subscription);
+    public static int FNSubscribe(CoreServices.FSRef* arg_directoryRef, void* arg_callback, void* arg_refcon, uint arg_flags, void** arg_subscription) =>
+        ((delegate* unmanaged<CoreServices.FSRef*, void*, void*, uint, void**, int>) ObjCRuntime.Export(ref Cache_FNSubscribe.Value, Native.Library, "FNSubscribe"))(arg_directoryRef, arg_callback, arg_refcon, arg_flags, arg_subscription);
     private static class Cache_FNSubscribeByPath { internal static nint Value; }
     public static int FNSubscribeByPath(byte* arg_directoryPath, void* arg_callback, void* arg_refcon, uint arg_flags, void** arg_subscription) =>
         ((delegate* unmanaged<byte*, void*, void*, uint, void**, int>) ObjCRuntime.Export(ref Cache_FNSubscribeByPath.Value, Native.Library, "FNSubscribeByPath"))(arg_directoryPath, arg_callback, arg_refcon, arg_flags, arg_subscription);
@@ -2119,8 +10187,8 @@ public static unsafe partial class CoreServices
     public static int FNUnsubscribe(void* arg_subscription) =>
         ((delegate* unmanaged<void*, int>) ObjCRuntime.Export(ref Cache_FNUnsubscribe.Value, Native.Library, "FNUnsubscribe"))(arg_subscription);
     private static class Cache_FNGetDirectoryForSubscription { internal static nint Value; }
-    public static int FNGetDirectoryForSubscription(void* arg_subscription, void* arg_ref) =>
-        ((delegate* unmanaged<void*, void*, int>) ObjCRuntime.Export(ref Cache_FNGetDirectoryForSubscription.Value, Native.Library, "FNGetDirectoryForSubscription"))(arg_subscription, arg_ref);
+    public static int FNGetDirectoryForSubscription(void* arg_subscription, CoreServices.FSRef* arg_ref) =>
+        ((delegate* unmanaged<void*, CoreServices.FSRef*, int>) ObjCRuntime.Export(ref Cache_FNGetDirectoryForSubscription.Value, Native.Library, "FNGetDirectoryForSubscription"))(arg_subscription, arg_ref);
     private static class Cache_NewFSVolumeMountUPP { internal static nint Value; }
     public static void* NewFSVolumeMountUPP(void* arg_userRoutine) =>
         ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_NewFSVolumeMountUPP.Value, Native.Library, "NewFSVolumeMountUPP"))(arg_userRoutine);
@@ -2206,14 +10274,14 @@ public static unsafe partial class CoreServices
     public static int FSGetVolumeForDADisk(void* arg_disk, short* arg_vRefNum) =>
         ((delegate* unmanaged<void*, short*, int>) ObjCRuntime.Export(ref Cache_FSGetVolumeForDADisk.Value, Native.Library, "FSGetVolumeForDADisk"))(arg_disk, arg_vRefNum);
     private static class Cache_FSCopyObjectSync { internal static nint Value; }
-    public static int FSCopyObjectSync(void* arg_source, void* arg_destDir, void* arg_destName, void* arg_target, uint arg_options) =>
-        ((delegate* unmanaged<void*, void*, void*, void*, uint, int>) ObjCRuntime.Export(ref Cache_FSCopyObjectSync.Value, Native.Library, "FSCopyObjectSync"))(arg_source, arg_destDir, arg_destName, arg_target, arg_options);
+    public static int FSCopyObjectSync(CoreServices.FSRef* arg_source, CoreServices.FSRef* arg_destDir, void* arg_destName, CoreServices.FSRef* arg_target, uint arg_options) =>
+        ((delegate* unmanaged<CoreServices.FSRef*, CoreServices.FSRef*, void*, CoreServices.FSRef*, uint, int>) ObjCRuntime.Export(ref Cache_FSCopyObjectSync.Value, Native.Library, "FSCopyObjectSync"))(arg_source, arg_destDir, arg_destName, arg_target, arg_options);
     private static class Cache_FSMoveObjectSync { internal static nint Value; }
-    public static int FSMoveObjectSync(void* arg_source, void* arg_destDir, void* arg_destName, void* arg_target, uint arg_options) =>
-        ((delegate* unmanaged<void*, void*, void*, void*, uint, int>) ObjCRuntime.Export(ref Cache_FSMoveObjectSync.Value, Native.Library, "FSMoveObjectSync"))(arg_source, arg_destDir, arg_destName, arg_target, arg_options);
+    public static int FSMoveObjectSync(CoreServices.FSRef* arg_source, CoreServices.FSRef* arg_destDir, void* arg_destName, CoreServices.FSRef* arg_target, uint arg_options) =>
+        ((delegate* unmanaged<CoreServices.FSRef*, CoreServices.FSRef*, void*, CoreServices.FSRef*, uint, int>) ObjCRuntime.Export(ref Cache_FSMoveObjectSync.Value, Native.Library, "FSMoveObjectSync"))(arg_source, arg_destDir, arg_destName, arg_target, arg_options);
     private static class Cache_FSMoveObjectToTrashSync { internal static nint Value; }
-    public static int FSMoveObjectToTrashSync(void* arg_source, void* arg_target, uint arg_options) =>
-        ((delegate* unmanaged<void*, void*, uint, int>) ObjCRuntime.Export(ref Cache_FSMoveObjectToTrashSync.Value, Native.Library, "FSMoveObjectToTrashSync"))(arg_source, arg_target, arg_options);
+    public static int FSMoveObjectToTrashSync(CoreServices.FSRef* arg_source, CoreServices.FSRef* arg_target, uint arg_options) =>
+        ((delegate* unmanaged<CoreServices.FSRef*, CoreServices.FSRef*, uint, int>) ObjCRuntime.Export(ref Cache_FSMoveObjectToTrashSync.Value, Native.Library, "FSMoveObjectToTrashSync"))(arg_source, arg_target, arg_options);
     private static class Cache_FSPathCopyObjectSync { internal static nint Value; }
     public static int FSPathCopyObjectSync(sbyte* arg_sourcePath, sbyte* arg_destDirPath, void* arg_destName, sbyte** arg_targetPath, uint arg_options) =>
         ((delegate* unmanaged<sbyte*, sbyte*, void*, sbyte**, uint, int>) ObjCRuntime.Export(ref Cache_FSPathCopyObjectSync.Value, Native.Library, "FSPathCopyObjectSync"))(arg_sourcePath, arg_destDirPath, arg_destName, arg_targetPath, arg_options);
@@ -2236,14 +10304,14 @@ public static unsafe partial class CoreServices
     public static int FSFileOperationUnscheduleFromRunLoop(void* arg_fileOp, void* arg_runLoop, void* arg_runLoopMode) =>
         ((delegate* unmanaged<void*, void*, void*, int>) ObjCRuntime.Export(ref Cache_FSFileOperationUnscheduleFromRunLoop.Value, Native.Library, "FSFileOperationUnscheduleFromRunLoop"))(arg_fileOp, arg_runLoop, arg_runLoopMode);
     private static class Cache_FSCopyObjectAsync { internal static nint Value; }
-    public static int FSCopyObjectAsync(void* arg_fileOp, void* arg_source, void* arg_destDir, void* arg_destName, uint arg_flags, void* arg_callback, double arg_statusChangeInterval, CoreServices.FSFileOperationClientContext* arg_clientContext) =>
-        ((delegate* unmanaged<void*, void*, void*, void*, uint, void*, double, CoreServices.FSFileOperationClientContext*, int>) ObjCRuntime.Export(ref Cache_FSCopyObjectAsync.Value, Native.Library, "FSCopyObjectAsync"))(arg_fileOp, arg_source, arg_destDir, arg_destName, arg_flags, arg_callback, arg_statusChangeInterval, arg_clientContext);
+    public static int FSCopyObjectAsync(void* arg_fileOp, CoreServices.FSRef* arg_source, CoreServices.FSRef* arg_destDir, void* arg_destName, uint arg_flags, void* arg_callback, double arg_statusChangeInterval, CoreServices.FSFileOperationClientContext* arg_clientContext) =>
+        ((delegate* unmanaged<void*, CoreServices.FSRef*, CoreServices.FSRef*, void*, uint, void*, double, CoreServices.FSFileOperationClientContext*, int>) ObjCRuntime.Export(ref Cache_FSCopyObjectAsync.Value, Native.Library, "FSCopyObjectAsync"))(arg_fileOp, arg_source, arg_destDir, arg_destName, arg_flags, arg_callback, arg_statusChangeInterval, arg_clientContext);
     private static class Cache_FSMoveObjectAsync { internal static nint Value; }
-    public static int FSMoveObjectAsync(void* arg_fileOp, void* arg_source, void* arg_destDir, void* arg_destName, uint arg_flags, void* arg_callback, double arg_statusChangeInterval, CoreServices.FSFileOperationClientContext* arg_clientContext) =>
-        ((delegate* unmanaged<void*, void*, void*, void*, uint, void*, double, CoreServices.FSFileOperationClientContext*, int>) ObjCRuntime.Export(ref Cache_FSMoveObjectAsync.Value, Native.Library, "FSMoveObjectAsync"))(arg_fileOp, arg_source, arg_destDir, arg_destName, arg_flags, arg_callback, arg_statusChangeInterval, arg_clientContext);
+    public static int FSMoveObjectAsync(void* arg_fileOp, CoreServices.FSRef* arg_source, CoreServices.FSRef* arg_destDir, void* arg_destName, uint arg_flags, void* arg_callback, double arg_statusChangeInterval, CoreServices.FSFileOperationClientContext* arg_clientContext) =>
+        ((delegate* unmanaged<void*, CoreServices.FSRef*, CoreServices.FSRef*, void*, uint, void*, double, CoreServices.FSFileOperationClientContext*, int>) ObjCRuntime.Export(ref Cache_FSMoveObjectAsync.Value, Native.Library, "FSMoveObjectAsync"))(arg_fileOp, arg_source, arg_destDir, arg_destName, arg_flags, arg_callback, arg_statusChangeInterval, arg_clientContext);
     private static class Cache_FSMoveObjectToTrashAsync { internal static nint Value; }
-    public static int FSMoveObjectToTrashAsync(void* arg_fileOp, void* arg_source, uint arg_flags, void* arg_callback, double arg_statusChangeInterval, CoreServices.FSFileOperationClientContext* arg_clientContext) =>
-        ((delegate* unmanaged<void*, void*, uint, void*, double, CoreServices.FSFileOperationClientContext*, int>) ObjCRuntime.Export(ref Cache_FSMoveObjectToTrashAsync.Value, Native.Library, "FSMoveObjectToTrashAsync"))(arg_fileOp, arg_source, arg_flags, arg_callback, arg_statusChangeInterval, arg_clientContext);
+    public static int FSMoveObjectToTrashAsync(void* arg_fileOp, CoreServices.FSRef* arg_source, uint arg_flags, void* arg_callback, double arg_statusChangeInterval, CoreServices.FSFileOperationClientContext* arg_clientContext) =>
+        ((delegate* unmanaged<void*, CoreServices.FSRef*, uint, void*, double, CoreServices.FSFileOperationClientContext*, int>) ObjCRuntime.Export(ref Cache_FSMoveObjectToTrashAsync.Value, Native.Library, "FSMoveObjectToTrashAsync"))(arg_fileOp, arg_source, arg_flags, arg_callback, arg_statusChangeInterval, arg_clientContext);
     private static class Cache_FSPathCopyObjectAsync { internal static nint Value; }
     public static int FSPathCopyObjectAsync(void* arg_fileOp, sbyte* arg_sourcePath, sbyte* arg_destDirPath, void* arg_destName, uint arg_flags, void* arg_callback, double arg_statusChangeInterval, CoreServices.FSFileOperationClientContext* arg_clientContext) =>
         ((delegate* unmanaged<void*, sbyte*, sbyte*, void*, uint, void*, double, CoreServices.FSFileOperationClientContext*, int>) ObjCRuntime.Export(ref Cache_FSPathCopyObjectAsync.Value, Native.Library, "FSPathCopyObjectAsync"))(arg_fileOp, arg_sourcePath, arg_destDirPath, arg_destName, arg_flags, arg_callback, arg_statusChangeInterval, arg_clientContext);
@@ -2257,8 +10325,8 @@ public static unsafe partial class CoreServices
     public static int FSFileOperationCancel(void* arg_fileOp) =>
         ((delegate* unmanaged<void*, int>) ObjCRuntime.Export(ref Cache_FSFileOperationCancel.Value, Native.Library, "FSFileOperationCancel"))(arg_fileOp);
     private static class Cache_FSFileOperationCopyStatus { internal static nint Value; }
-    public static int FSFileOperationCopyStatus(void* arg_fileOp, void* arg_currentItem, uint* arg_stage, int* arg_error, void** arg_statusDictionary, void** arg_info) =>
-        ((delegate* unmanaged<void*, void*, uint*, int*, void**, void**, int>) ObjCRuntime.Export(ref Cache_FSFileOperationCopyStatus.Value, Native.Library, "FSFileOperationCopyStatus"))(arg_fileOp, arg_currentItem, arg_stage, arg_error, arg_statusDictionary, arg_info);
+    public static int FSFileOperationCopyStatus(void* arg_fileOp, CoreServices.FSRef* arg_currentItem, uint* arg_stage, int* arg_error, void** arg_statusDictionary, void** arg_info) =>
+        ((delegate* unmanaged<void*, CoreServices.FSRef*, uint*, int*, void**, void**, int>) ObjCRuntime.Export(ref Cache_FSFileOperationCopyStatus.Value, Native.Library, "FSFileOperationCopyStatus"))(arg_fileOp, arg_currentItem, arg_stage, arg_error, arg_statusDictionary, arg_info);
     private static class Cache_FSPathFileOperationCopyStatus { internal static nint Value; }
     public static int FSPathFileOperationCopyStatus(void* arg_fileOp, sbyte** arg_currentItem, uint* arg_stage, int* arg_error, void** arg_statusDictionary, void** arg_info) =>
         ((delegate* unmanaged<void*, sbyte**, uint*, int*, void**, void**, int>) ObjCRuntime.Export(ref Cache_FSPathFileOperationCopyStatus.Value, Native.Library, "FSPathFileOperationCopyStatus"))(arg_fileOp, arg_currentItem, arg_stage, arg_error, arg_statusDictionary, arg_info);
@@ -2344,8 +10412,8 @@ public static unsafe partial class CoreServices
     public static int PBFSCopyFileAsync(CoreServices.FSRefParam* arg_paramBlock) =>
         ((delegate* unmanaged<CoreServices.FSRefParam*, int>) ObjCRuntime.Export(ref Cache_PBFSCopyFileAsync.Value, Native.Library, "PBFSCopyFileAsync"))(arg_paramBlock);
     private static class Cache_FSResolveNodeID { internal static nint Value; }
-    public static int FSResolveNodeID(short arg_volume, uint arg_nodeID, void* arg_newRef) =>
-        ((delegate* unmanaged<short, uint, void*, int>) ObjCRuntime.Export(ref Cache_FSResolveNodeID.Value, Native.Library, "FSResolveNodeID"))(arg_volume, arg_nodeID, arg_newRef);
+    public static int FSResolveNodeID(short arg_volume, uint arg_nodeID, CoreServices.FSRef* arg_newRef) =>
+        ((delegate* unmanaged<short, uint, CoreServices.FSRef*, int>) ObjCRuntime.Export(ref Cache_FSResolveNodeID.Value, Native.Library, "FSResolveNodeID"))(arg_volume, arg_nodeID, arg_newRef);
     private static class Cache_PBFSResolveNodeIDSync { internal static nint Value; }
     public static int PBFSResolveNodeIDSync(CoreServices.FSRefParam* arg_paramBlock) =>
         ((delegate* unmanaged<CoreServices.FSRefParam*, int>) ObjCRuntime.Export(ref Cache_PBFSResolveNodeIDSync.Value, Native.Library, "PBFSResolveNodeIDSync"))(arg_paramBlock);
@@ -2497,26 +10565,26 @@ public static unsafe partial class CoreServices
     public static short GetNextResourceFile(int arg_curRefNum, int* arg_nextRefNum) =>
         ((delegate* unmanaged<int, int*, short>) ObjCRuntime.Export(ref Cache_GetNextResourceFile.Value, Native.Library, "GetNextResourceFile"))(arg_curRefNum, arg_nextRefNum);
     private static class Cache_FSOpenResFile { internal static nint Value; }
-    public static int FSOpenResFile(void* arg_ref, sbyte arg_permission) =>
-        ((delegate* unmanaged<void*, sbyte, int>) ObjCRuntime.Export(ref Cache_FSOpenResFile.Value, Native.Library, "FSOpenResFile"))(arg_ref, arg_permission);
+    public static int FSOpenResFile(CoreServices.FSRef* arg_ref, sbyte arg_permission) =>
+        ((delegate* unmanaged<CoreServices.FSRef*, sbyte, int>) ObjCRuntime.Export(ref Cache_FSOpenResFile.Value, Native.Library, "FSOpenResFile"))(arg_ref, arg_permission);
     private static class Cache_FSCreateResFile { internal static nint Value; }
-    public static void FSCreateResFile(void* arg_parentRef, ulong arg_nameLength, ushort* arg_name, uint arg_whichInfo, void* arg_catalogInfo, void* arg_newRef, void* arg_newSpec) =>
-        ((delegate* unmanaged<void*, ulong, ushort*, uint, void*, void*, void*, void>) ObjCRuntime.Export(ref Cache_FSCreateResFile.Value, Native.Library, "FSCreateResFile"))(arg_parentRef, arg_nameLength, arg_name, arg_whichInfo, arg_catalogInfo, arg_newRef, arg_newSpec);
+    public static void FSCreateResFile(CoreServices.FSRef* arg_parentRef, ulong arg_nameLength, ushort* arg_name, uint arg_whichInfo, CoreServices.FSCatalogInfo* arg_catalogInfo, CoreServices.FSRef* arg_newRef, CoreServices.FSSpec* arg_newSpec) =>
+        ((delegate* unmanaged<CoreServices.FSRef*, ulong, ushort*, uint, CoreServices.FSCatalogInfo*, CoreServices.FSRef*, CoreServices.FSSpec*, void>) ObjCRuntime.Export(ref Cache_FSCreateResFile.Value, Native.Library, "FSCreateResFile"))(arg_parentRef, arg_nameLength, arg_name, arg_whichInfo, arg_catalogInfo, arg_newRef, arg_newSpec);
     private static class Cache_FSResourceFileAlreadyOpen { internal static nint Value; }
-    public static byte FSResourceFileAlreadyOpen(void* arg_resourceFileRef, byte* arg_inChain, int* arg_refNum) =>
-        ((delegate* unmanaged<void*, byte*, int*, byte>) ObjCRuntime.Export(ref Cache_FSResourceFileAlreadyOpen.Value, Native.Library, "FSResourceFileAlreadyOpen"))(arg_resourceFileRef, arg_inChain, arg_refNum);
+    public static byte FSResourceFileAlreadyOpen(CoreServices.FSRef* arg_resourceFileRef, byte* arg_inChain, int* arg_refNum) =>
+        ((delegate* unmanaged<CoreServices.FSRef*, byte*, int*, byte>) ObjCRuntime.Export(ref Cache_FSResourceFileAlreadyOpen.Value, Native.Library, "FSResourceFileAlreadyOpen"))(arg_resourceFileRef, arg_inChain, arg_refNum);
     private static class Cache_FSOpenOrphanResFile { internal static nint Value; }
-    public static short FSOpenOrphanResFile(void* arg_ref, sbyte arg_permission, int* arg_refNum) =>
-        ((delegate* unmanaged<void*, sbyte, int*, short>) ObjCRuntime.Export(ref Cache_FSOpenOrphanResFile.Value, Native.Library, "FSOpenOrphanResFile"))(arg_ref, arg_permission, arg_refNum);
+    public static short FSOpenOrphanResFile(CoreServices.FSRef* arg_ref, sbyte arg_permission, int* arg_refNum) =>
+        ((delegate* unmanaged<CoreServices.FSRef*, sbyte, int*, short>) ObjCRuntime.Export(ref Cache_FSOpenOrphanResFile.Value, Native.Library, "FSOpenOrphanResFile"))(arg_ref, arg_permission, arg_refNum);
     private static class Cache_FSCreateResourceFile { internal static nint Value; }
-    public static short FSCreateResourceFile(void* arg_parentRef, ulong arg_nameLength, ushort* arg_name, uint arg_whichInfo, void* arg_catalogInfo, ulong arg_forkNameLength, ushort* arg_forkName, void* arg_newRef, void* arg_newSpec) =>
-        ((delegate* unmanaged<void*, ulong, ushort*, uint, void*, ulong, ushort*, void*, void*, short>) ObjCRuntime.Export(ref Cache_FSCreateResourceFile.Value, Native.Library, "FSCreateResourceFile"))(arg_parentRef, arg_nameLength, arg_name, arg_whichInfo, arg_catalogInfo, arg_forkNameLength, arg_forkName, arg_newRef, arg_newSpec);
+    public static short FSCreateResourceFile(CoreServices.FSRef* arg_parentRef, ulong arg_nameLength, ushort* arg_name, uint arg_whichInfo, CoreServices.FSCatalogInfo* arg_catalogInfo, ulong arg_forkNameLength, ushort* arg_forkName, CoreServices.FSRef* arg_newRef, CoreServices.FSSpec* arg_newSpec) =>
+        ((delegate* unmanaged<CoreServices.FSRef*, ulong, ushort*, uint, CoreServices.FSCatalogInfo*, ulong, ushort*, CoreServices.FSRef*, CoreServices.FSSpec*, short>) ObjCRuntime.Export(ref Cache_FSCreateResourceFile.Value, Native.Library, "FSCreateResourceFile"))(arg_parentRef, arg_nameLength, arg_name, arg_whichInfo, arg_catalogInfo, arg_forkNameLength, arg_forkName, arg_newRef, arg_newSpec);
     private static class Cache_FSCreateResourceFork { internal static nint Value; }
-    public static short FSCreateResourceFork(void* arg_ref, ulong arg_forkNameLength, ushort* arg_forkName, uint arg_flags) =>
-        ((delegate* unmanaged<void*, ulong, ushort*, uint, short>) ObjCRuntime.Export(ref Cache_FSCreateResourceFork.Value, Native.Library, "FSCreateResourceFork"))(arg_ref, arg_forkNameLength, arg_forkName, arg_flags);
+    public static short FSCreateResourceFork(CoreServices.FSRef* arg_ref, ulong arg_forkNameLength, ushort* arg_forkName, uint arg_flags) =>
+        ((delegate* unmanaged<CoreServices.FSRef*, ulong, ushort*, uint, short>) ObjCRuntime.Export(ref Cache_FSCreateResourceFork.Value, Native.Library, "FSCreateResourceFork"))(arg_ref, arg_forkNameLength, arg_forkName, arg_flags);
     private static class Cache_FSOpenResourceFile { internal static nint Value; }
-    public static short FSOpenResourceFile(void* arg_ref, ulong arg_forkNameLength, ushort* arg_forkName, sbyte arg_permissions, int* arg_refNum) =>
-        ((delegate* unmanaged<void*, ulong, ushort*, sbyte, int*, short>) ObjCRuntime.Export(ref Cache_FSOpenResourceFile.Value, Native.Library, "FSOpenResourceFile"))(arg_ref, arg_forkNameLength, arg_forkName, arg_permissions, arg_refNum);
+    public static short FSOpenResourceFile(CoreServices.FSRef* arg_ref, ulong arg_forkNameLength, ushort* arg_forkName, sbyte arg_permissions, int* arg_refNum) =>
+        ((delegate* unmanaged<CoreServices.FSRef*, ulong, ushort*, sbyte, int*, short>) ObjCRuntime.Export(ref Cache_FSOpenResourceFile.Value, Native.Library, "FSOpenResourceFile"))(arg_ref, arg_forkNameLength, arg_forkName, arg_permissions, arg_refNum);
     private static class Cache_CSSetComponentsThreadMode { internal static nint Value; }
     public static void CSSetComponentsThreadMode(uint arg_mode) =>
         ((delegate* unmanaged<uint, void>) ObjCRuntime.Export(ref Cache_CSSetComponentsThreadMode.Value, Native.Library, "CSSetComponentsThreadMode"))(arg_mode);
@@ -2530,23 +10598,23 @@ public static unsafe partial class CoreServices
     public static void DisposeComponentFunctionUPP(void* arg_userUPP) =>
         ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_DisposeComponentFunctionUPP.Value, Native.Library, "DisposeComponentFunctionUPP"))(arg_userUPP);
     private static class Cache_RegisterComponent { internal static nint Value; }
-    public static void* RegisterComponent(CoreServices.ComponentDescription* arg_cd, void* arg_componentEntryPoint, short arg_global, sbyte** arg_componentName, sbyte** arg_componentInfo, sbyte** arg_componentIcon) =>
-        ((delegate* unmanaged<CoreServices.ComponentDescription*, void*, short, sbyte**, sbyte**, sbyte**, void*>) ObjCRuntime.Export(ref Cache_RegisterComponent.Value, Native.Library, "RegisterComponent"))(arg_cd, arg_componentEntryPoint, arg_global, arg_componentName, arg_componentInfo, arg_componentIcon);
+    public static CoreServices.ComponentRecord* RegisterComponent(CoreServices.ComponentDescription* arg_cd, void* arg_componentEntryPoint, short arg_global, sbyte** arg_componentName, sbyte** arg_componentInfo, sbyte** arg_componentIcon) =>
+        ((delegate* unmanaged<CoreServices.ComponentDescription*, void*, short, sbyte**, sbyte**, sbyte**, CoreServices.ComponentRecord*>) ObjCRuntime.Export(ref Cache_RegisterComponent.Value, Native.Library, "RegisterComponent"))(arg_cd, arg_componentEntryPoint, arg_global, arg_componentName, arg_componentInfo, arg_componentIcon);
     private static class Cache_RegisterComponentResource { internal static nint Value; }
-    public static void* RegisterComponentResource(CoreServices.ComponentResource** arg_cr, short arg_global) =>
-        ((delegate* unmanaged<CoreServices.ComponentResource**, short, void*>) ObjCRuntime.Export(ref Cache_RegisterComponentResource.Value, Native.Library, "RegisterComponentResource"))(arg_cr, arg_global);
+    public static CoreServices.ComponentRecord* RegisterComponentResource(CoreServices.ComponentResource** arg_cr, short arg_global) =>
+        ((delegate* unmanaged<CoreServices.ComponentResource**, short, CoreServices.ComponentRecord*>) ObjCRuntime.Export(ref Cache_RegisterComponentResource.Value, Native.Library, "RegisterComponentResource"))(arg_cr, arg_global);
     private static class Cache_UnregisterComponent { internal static nint Value; }
-    public static short UnregisterComponent(void* arg_aComponent) =>
-        ((delegate* unmanaged<void*, short>) ObjCRuntime.Export(ref Cache_UnregisterComponent.Value, Native.Library, "UnregisterComponent"))(arg_aComponent);
+    public static short UnregisterComponent(CoreServices.ComponentRecord* arg_aComponent) =>
+        ((delegate* unmanaged<CoreServices.ComponentRecord*, short>) ObjCRuntime.Export(ref Cache_UnregisterComponent.Value, Native.Library, "UnregisterComponent"))(arg_aComponent);
     private static class Cache_FindNextComponent { internal static nint Value; }
-    public static void* FindNextComponent(void* arg_aComponent, CoreServices.ComponentDescription* arg_looking) =>
-        ((delegate* unmanaged<void*, CoreServices.ComponentDescription*, void*>) ObjCRuntime.Export(ref Cache_FindNextComponent.Value, Native.Library, "FindNextComponent"))(arg_aComponent, arg_looking);
+    public static CoreServices.ComponentRecord* FindNextComponent(CoreServices.ComponentRecord* arg_aComponent, CoreServices.ComponentDescription* arg_looking) =>
+        ((delegate* unmanaged<CoreServices.ComponentRecord*, CoreServices.ComponentDescription*, CoreServices.ComponentRecord*>) ObjCRuntime.Export(ref Cache_FindNextComponent.Value, Native.Library, "FindNextComponent"))(arg_aComponent, arg_looking);
     private static class Cache_CountComponents { internal static nint Value; }
     public static long CountComponents(CoreServices.ComponentDescription* arg_looking) =>
         ((delegate* unmanaged<CoreServices.ComponentDescription*, long>) ObjCRuntime.Export(ref Cache_CountComponents.Value, Native.Library, "CountComponents"))(arg_looking);
     private static class Cache_GetComponentInfo { internal static nint Value; }
-    public static short GetComponentInfo(void* arg_aComponent, CoreServices.ComponentDescription* arg_cd, sbyte** arg_componentName, sbyte** arg_componentInfo, sbyte** arg_componentIcon) =>
-        ((delegate* unmanaged<void*, CoreServices.ComponentDescription*, sbyte**, sbyte**, sbyte**, short>) ObjCRuntime.Export(ref Cache_GetComponentInfo.Value, Native.Library, "GetComponentInfo"))(arg_aComponent, arg_cd, arg_componentName, arg_componentInfo, arg_componentIcon);
+    public static short GetComponentInfo(CoreServices.ComponentRecord* arg_aComponent, CoreServices.ComponentDescription* arg_cd, sbyte** arg_componentName, sbyte** arg_componentInfo, sbyte** arg_componentIcon) =>
+        ((delegate* unmanaged<CoreServices.ComponentRecord*, CoreServices.ComponentDescription*, sbyte**, sbyte**, sbyte**, short>) ObjCRuntime.Export(ref Cache_GetComponentInfo.Value, Native.Library, "GetComponentInfo"))(arg_aComponent, arg_cd, arg_componentName, arg_componentInfo, arg_componentIcon);
     private static class Cache_GetComponentListModSeed { internal static nint Value; }
     public static int GetComponentListModSeed() =>
         ((delegate* unmanaged<int>) ObjCRuntime.Export(ref Cache_GetComponentListModSeed.Value, Native.Library, "GetComponentListModSeed"))();
@@ -2554,128 +10622,128 @@ public static unsafe partial class CoreServices
     public static int GetComponentTypeModSeed(uint arg_componentType) =>
         ((delegate* unmanaged<uint, int>) ObjCRuntime.Export(ref Cache_GetComponentTypeModSeed.Value, Native.Library, "GetComponentTypeModSeed"))(arg_componentType);
     private static class Cache_OpenAComponent { internal static nint Value; }
-    public static short OpenAComponent(void* arg_aComponent, void** arg_ci) =>
-        ((delegate* unmanaged<void*, void**, short>) ObjCRuntime.Export(ref Cache_OpenAComponent.Value, Native.Library, "OpenAComponent"))(arg_aComponent, arg_ci);
+    public static short OpenAComponent(CoreServices.ComponentRecord* arg_aComponent, CoreServices.ComponentInstanceRecord** arg_ci) =>
+        ((delegate* unmanaged<CoreServices.ComponentRecord*, CoreServices.ComponentInstanceRecord**, short>) ObjCRuntime.Export(ref Cache_OpenAComponent.Value, Native.Library, "OpenAComponent"))(arg_aComponent, arg_ci);
     private static class Cache_OpenComponent { internal static nint Value; }
-    public static void* OpenComponent(void* arg_aComponent) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_OpenComponent.Value, Native.Library, "OpenComponent"))(arg_aComponent);
+    public static CoreServices.ComponentInstanceRecord* OpenComponent(CoreServices.ComponentRecord* arg_aComponent) =>
+        ((delegate* unmanaged<CoreServices.ComponentRecord*, CoreServices.ComponentInstanceRecord*>) ObjCRuntime.Export(ref Cache_OpenComponent.Value, Native.Library, "OpenComponent"))(arg_aComponent);
     private static class Cache_CloseComponent { internal static nint Value; }
-    public static short CloseComponent(void* arg_aComponentInstance) =>
-        ((delegate* unmanaged<void*, short>) ObjCRuntime.Export(ref Cache_CloseComponent.Value, Native.Library, "CloseComponent"))(arg_aComponentInstance);
+    public static short CloseComponent(CoreServices.ComponentInstanceRecord* arg_aComponentInstance) =>
+        ((delegate* unmanaged<CoreServices.ComponentInstanceRecord*, short>) ObjCRuntime.Export(ref Cache_CloseComponent.Value, Native.Library, "CloseComponent"))(arg_aComponentInstance);
     private static class Cache_GetComponentInstanceError { internal static nint Value; }
-    public static short GetComponentInstanceError(void* arg_aComponentInstance) =>
-        ((delegate* unmanaged<void*, short>) ObjCRuntime.Export(ref Cache_GetComponentInstanceError.Value, Native.Library, "GetComponentInstanceError"))(arg_aComponentInstance);
+    public static short GetComponentInstanceError(CoreServices.ComponentInstanceRecord* arg_aComponentInstance) =>
+        ((delegate* unmanaged<CoreServices.ComponentInstanceRecord*, short>) ObjCRuntime.Export(ref Cache_GetComponentInstanceError.Value, Native.Library, "GetComponentInstanceError"))(arg_aComponentInstance);
     private static class Cache_ResolveComponentAlias { internal static nint Value; }
-    public static void* ResolveComponentAlias(void* arg_aComponent) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_ResolveComponentAlias.Value, Native.Library, "ResolveComponentAlias"))(arg_aComponent);
+    public static CoreServices.ComponentRecord* ResolveComponentAlias(CoreServices.ComponentRecord* arg_aComponent) =>
+        ((delegate* unmanaged<CoreServices.ComponentRecord*, CoreServices.ComponentRecord*>) ObjCRuntime.Export(ref Cache_ResolveComponentAlias.Value, Native.Library, "ResolveComponentAlias"))(arg_aComponent);
     private static class Cache_GetComponentPublicResource { internal static nint Value; }
-    public static short GetComponentPublicResource(void* arg_aComponent, uint arg_resourceType, short arg_resourceID, sbyte*** arg_theResource) =>
-        ((delegate* unmanaged<void*, uint, short, sbyte***, short>) ObjCRuntime.Export(ref Cache_GetComponentPublicResource.Value, Native.Library, "GetComponentPublicResource"))(arg_aComponent, arg_resourceType, arg_resourceID, arg_theResource);
+    public static short GetComponentPublicResource(CoreServices.ComponentRecord* arg_aComponent, uint arg_resourceType, short arg_resourceID, sbyte*** arg_theResource) =>
+        ((delegate* unmanaged<CoreServices.ComponentRecord*, uint, short, sbyte***, short>) ObjCRuntime.Export(ref Cache_GetComponentPublicResource.Value, Native.Library, "GetComponentPublicResource"))(arg_aComponent, arg_resourceType, arg_resourceID, arg_theResource);
     private static class Cache_GetComponentPublicResourceList { internal static nint Value; }
     public static short GetComponentPublicResourceList(uint arg_resourceType, short arg_resourceID, int arg_flags, CoreServices.ComponentDescription* arg_cd, void* arg_missingProc, void* arg_refCon, void* arg_atomContainerPtr) =>
         ((delegate* unmanaged<uint, short, int, CoreServices.ComponentDescription*, void*, void*, void*, short>) ObjCRuntime.Export(ref Cache_GetComponentPublicResourceList.Value, Native.Library, "GetComponentPublicResourceList"))(arg_resourceType, arg_resourceID, arg_flags, arg_cd, arg_missingProc, arg_refCon, arg_atomContainerPtr);
     private static class Cache_GetComponentPublicIndString { internal static nint Value; }
-    public static short GetComponentPublicIndString(void* arg_aComponent, byte* arg_theString, short arg_strListID, short arg_index) =>
-        ((delegate* unmanaged<void*, byte*, short, short, short>) ObjCRuntime.Export(ref Cache_GetComponentPublicIndString.Value, Native.Library, "GetComponentPublicIndString"))(arg_aComponent, arg_theString, arg_strListID, arg_index);
+    public static short GetComponentPublicIndString(CoreServices.ComponentRecord* arg_aComponent, byte* arg_theString, short arg_strListID, short arg_index) =>
+        ((delegate* unmanaged<CoreServices.ComponentRecord*, byte*, short, short, short>) ObjCRuntime.Export(ref Cache_GetComponentPublicIndString.Value, Native.Library, "GetComponentPublicIndString"))(arg_aComponent, arg_theString, arg_strListID, arg_index);
     private static class Cache_SetComponentInstanceError { internal static nint Value; }
-    public static void SetComponentInstanceError(void* arg_aComponentInstance, short arg_theError) =>
-        ((delegate* unmanaged<void*, short, void>) ObjCRuntime.Export(ref Cache_SetComponentInstanceError.Value, Native.Library, "SetComponentInstanceError"))(arg_aComponentInstance, arg_theError);
+    public static void SetComponentInstanceError(CoreServices.ComponentInstanceRecord* arg_aComponentInstance, short arg_theError) =>
+        ((delegate* unmanaged<CoreServices.ComponentInstanceRecord*, short, void>) ObjCRuntime.Export(ref Cache_SetComponentInstanceError.Value, Native.Library, "SetComponentInstanceError"))(arg_aComponentInstance, arg_theError);
     private static class Cache_GetComponentRefcon { internal static nint Value; }
-    public static long GetComponentRefcon(void* arg_aComponent) =>
-        ((delegate* unmanaged<void*, long>) ObjCRuntime.Export(ref Cache_GetComponentRefcon.Value, Native.Library, "GetComponentRefcon"))(arg_aComponent);
+    public static long GetComponentRefcon(CoreServices.ComponentRecord* arg_aComponent) =>
+        ((delegate* unmanaged<CoreServices.ComponentRecord*, long>) ObjCRuntime.Export(ref Cache_GetComponentRefcon.Value, Native.Library, "GetComponentRefcon"))(arg_aComponent);
     private static class Cache_SetComponentRefcon { internal static nint Value; }
-    public static void SetComponentRefcon(void* arg_aComponent, long arg_theRefcon) =>
-        ((delegate* unmanaged<void*, long, void>) ObjCRuntime.Export(ref Cache_SetComponentRefcon.Value, Native.Library, "SetComponentRefcon"))(arg_aComponent, arg_theRefcon);
+    public static void SetComponentRefcon(CoreServices.ComponentRecord* arg_aComponent, long arg_theRefcon) =>
+        ((delegate* unmanaged<CoreServices.ComponentRecord*, long, void>) ObjCRuntime.Export(ref Cache_SetComponentRefcon.Value, Native.Library, "SetComponentRefcon"))(arg_aComponent, arg_theRefcon);
     private static class Cache_OpenComponentResFile { internal static nint Value; }
-    public static int OpenComponentResFile(void* arg_aComponent) =>
-        ((delegate* unmanaged<void*, int>) ObjCRuntime.Export(ref Cache_OpenComponentResFile.Value, Native.Library, "OpenComponentResFile"))(arg_aComponent);
+    public static int OpenComponentResFile(CoreServices.ComponentRecord* arg_aComponent) =>
+        ((delegate* unmanaged<CoreServices.ComponentRecord*, int>) ObjCRuntime.Export(ref Cache_OpenComponentResFile.Value, Native.Library, "OpenComponentResFile"))(arg_aComponent);
     private static class Cache_OpenAComponentResFile { internal static nint Value; }
-    public static short OpenAComponentResFile(void* arg_aComponent, int* arg_resRef) =>
-        ((delegate* unmanaged<void*, int*, short>) ObjCRuntime.Export(ref Cache_OpenAComponentResFile.Value, Native.Library, "OpenAComponentResFile"))(arg_aComponent, arg_resRef);
+    public static short OpenAComponentResFile(CoreServices.ComponentRecord* arg_aComponent, int* arg_resRef) =>
+        ((delegate* unmanaged<CoreServices.ComponentRecord*, int*, short>) ObjCRuntime.Export(ref Cache_OpenAComponentResFile.Value, Native.Library, "OpenAComponentResFile"))(arg_aComponent, arg_resRef);
     private static class Cache_CloseComponentResFile { internal static nint Value; }
     public static short CloseComponentResFile(int arg_refnum) =>
         ((delegate* unmanaged<int, short>) ObjCRuntime.Export(ref Cache_CloseComponentResFile.Value, Native.Library, "CloseComponentResFile"))(arg_refnum);
     private static class Cache_GetComponentResource { internal static nint Value; }
-    public static short GetComponentResource(void* arg_aComponent, uint arg_resType, short arg_resID, sbyte*** arg_theResource) =>
-        ((delegate* unmanaged<void*, uint, short, sbyte***, short>) ObjCRuntime.Export(ref Cache_GetComponentResource.Value, Native.Library, "GetComponentResource"))(arg_aComponent, arg_resType, arg_resID, arg_theResource);
+    public static short GetComponentResource(CoreServices.ComponentRecord* arg_aComponent, uint arg_resType, short arg_resID, sbyte*** arg_theResource) =>
+        ((delegate* unmanaged<CoreServices.ComponentRecord*, uint, short, sbyte***, short>) ObjCRuntime.Export(ref Cache_GetComponentResource.Value, Native.Library, "GetComponentResource"))(arg_aComponent, arg_resType, arg_resID, arg_theResource);
     private static class Cache_GetComponentIndString { internal static nint Value; }
-    public static short GetComponentIndString(void* arg_aComponent, byte* arg_theString, short arg_strListID, short arg_index) =>
-        ((delegate* unmanaged<void*, byte*, short, short, short>) ObjCRuntime.Export(ref Cache_GetComponentIndString.Value, Native.Library, "GetComponentIndString"))(arg_aComponent, arg_theString, arg_strListID, arg_index);
+    public static short GetComponentIndString(CoreServices.ComponentRecord* arg_aComponent, byte* arg_theString, short arg_strListID, short arg_index) =>
+        ((delegate* unmanaged<CoreServices.ComponentRecord*, byte*, short, short, short>) ObjCRuntime.Export(ref Cache_GetComponentIndString.Value, Native.Library, "GetComponentIndString"))(arg_aComponent, arg_theString, arg_strListID, arg_index);
     private static class Cache_GetComponentInstanceStorage { internal static nint Value; }
-    public static sbyte** GetComponentInstanceStorage(void* arg_aComponentInstance) =>
-        ((delegate* unmanaged<void*, sbyte**>) ObjCRuntime.Export(ref Cache_GetComponentInstanceStorage.Value, Native.Library, "GetComponentInstanceStorage"))(arg_aComponentInstance);
+    public static sbyte** GetComponentInstanceStorage(CoreServices.ComponentInstanceRecord* arg_aComponentInstance) =>
+        ((delegate* unmanaged<CoreServices.ComponentInstanceRecord*, sbyte**>) ObjCRuntime.Export(ref Cache_GetComponentInstanceStorage.Value, Native.Library, "GetComponentInstanceStorage"))(arg_aComponentInstance);
     private static class Cache_SetComponentInstanceStorage { internal static nint Value; }
-    public static void SetComponentInstanceStorage(void* arg_aComponentInstance, sbyte** arg_theStorage) =>
-        ((delegate* unmanaged<void*, sbyte**, void>) ObjCRuntime.Export(ref Cache_SetComponentInstanceStorage.Value, Native.Library, "SetComponentInstanceStorage"))(arg_aComponentInstance, arg_theStorage);
+    public static void SetComponentInstanceStorage(CoreServices.ComponentInstanceRecord* arg_aComponentInstance, sbyte** arg_theStorage) =>
+        ((delegate* unmanaged<CoreServices.ComponentInstanceRecord*, sbyte**, void>) ObjCRuntime.Export(ref Cache_SetComponentInstanceStorage.Value, Native.Library, "SetComponentInstanceStorage"))(arg_aComponentInstance, arg_theStorage);
     private static class Cache_CountComponentInstances { internal static nint Value; }
-    public static long CountComponentInstances(void* arg_aComponent) =>
-        ((delegate* unmanaged<void*, long>) ObjCRuntime.Export(ref Cache_CountComponentInstances.Value, Native.Library, "CountComponentInstances"))(arg_aComponent);
+    public static long CountComponentInstances(CoreServices.ComponentRecord* arg_aComponent) =>
+        ((delegate* unmanaged<CoreServices.ComponentRecord*, long>) ObjCRuntime.Export(ref Cache_CountComponentInstances.Value, Native.Library, "CountComponentInstances"))(arg_aComponent);
     private static class Cache_CallComponentFunction { internal static nint Value; }
-    public static int CallComponentFunction(void* arg_params, void* arg_func) =>
-        ((delegate* unmanaged<void*, void*, int>) ObjCRuntime.Export(ref Cache_CallComponentFunction.Value, Native.Library, "CallComponentFunction"))(arg_params, arg_func);
+    public static int CallComponentFunction(CoreServices.ComponentParameters* arg_params, void* arg_func) =>
+        ((delegate* unmanaged<CoreServices.ComponentParameters*, void*, int>) ObjCRuntime.Export(ref Cache_CallComponentFunction.Value, Native.Library, "CallComponentFunction"))(arg_params, arg_func);
     private static class Cache_CallComponentFunctionWithStorage { internal static nint Value; }
-    public static int CallComponentFunctionWithStorage(sbyte** arg_storage, void* arg_params, void* arg_func) =>
-        ((delegate* unmanaged<sbyte**, void*, void*, int>) ObjCRuntime.Export(ref Cache_CallComponentFunctionWithStorage.Value, Native.Library, "CallComponentFunctionWithStorage"))(arg_storage, arg_params, arg_func);
+    public static int CallComponentFunctionWithStorage(sbyte** arg_storage, CoreServices.ComponentParameters* arg_params, void* arg_func) =>
+        ((delegate* unmanaged<sbyte**, CoreServices.ComponentParameters*, void*, int>) ObjCRuntime.Export(ref Cache_CallComponentFunctionWithStorage.Value, Native.Library, "CallComponentFunctionWithStorage"))(arg_storage, arg_params, arg_func);
     private static class Cache_CallComponentFunctionWithStorageProcInfo { internal static nint Value; }
-    public static int CallComponentFunctionWithStorageProcInfo(sbyte** arg_storage, void* arg_params, void* arg_func, ulong arg_funcProcInfo) =>
-        ((delegate* unmanaged<sbyte**, void*, void*, ulong, int>) ObjCRuntime.Export(ref Cache_CallComponentFunctionWithStorageProcInfo.Value, Native.Library, "CallComponentFunctionWithStorageProcInfo"))(arg_storage, arg_params, arg_func, arg_funcProcInfo);
+    public static int CallComponentFunctionWithStorageProcInfo(sbyte** arg_storage, CoreServices.ComponentParameters* arg_params, void* arg_func, ulong arg_funcProcInfo) =>
+        ((delegate* unmanaged<sbyte**, CoreServices.ComponentParameters*, void*, ulong, int>) ObjCRuntime.Export(ref Cache_CallComponentFunctionWithStorageProcInfo.Value, Native.Library, "CallComponentFunctionWithStorageProcInfo"))(arg_storage, arg_params, arg_func, arg_funcProcInfo);
     private static class Cache_DelegateComponentCall { internal static nint Value; }
-    public static int DelegateComponentCall(void* arg_originalParams, void* arg_ci) =>
-        ((delegate* unmanaged<void*, void*, int>) ObjCRuntime.Export(ref Cache_DelegateComponentCall.Value, Native.Library, "DelegateComponentCall"))(arg_originalParams, arg_ci);
+    public static int DelegateComponentCall(CoreServices.ComponentParameters* arg_originalParams, CoreServices.ComponentInstanceRecord* arg_ci) =>
+        ((delegate* unmanaged<CoreServices.ComponentParameters*, CoreServices.ComponentInstanceRecord*, int>) ObjCRuntime.Export(ref Cache_DelegateComponentCall.Value, Native.Library, "DelegateComponentCall"))(arg_originalParams, arg_ci);
     private static class Cache_SetDefaultComponent { internal static nint Value; }
-    public static short SetDefaultComponent(void* arg_aComponent, short arg_flags) =>
-        ((delegate* unmanaged<void*, short, short>) ObjCRuntime.Export(ref Cache_SetDefaultComponent.Value, Native.Library, "SetDefaultComponent"))(arg_aComponent, arg_flags);
+    public static short SetDefaultComponent(CoreServices.ComponentRecord* arg_aComponent, short arg_flags) =>
+        ((delegate* unmanaged<CoreServices.ComponentRecord*, short, short>) ObjCRuntime.Export(ref Cache_SetDefaultComponent.Value, Native.Library, "SetDefaultComponent"))(arg_aComponent, arg_flags);
     private static class Cache_OpenDefaultComponent { internal static nint Value; }
-    public static void* OpenDefaultComponent(uint arg_componentType, uint arg_componentSubType) =>
-        ((delegate* unmanaged<uint, uint, void*>) ObjCRuntime.Export(ref Cache_OpenDefaultComponent.Value, Native.Library, "OpenDefaultComponent"))(arg_componentType, arg_componentSubType);
+    public static CoreServices.ComponentInstanceRecord* OpenDefaultComponent(uint arg_componentType, uint arg_componentSubType) =>
+        ((delegate* unmanaged<uint, uint, CoreServices.ComponentInstanceRecord*>) ObjCRuntime.Export(ref Cache_OpenDefaultComponent.Value, Native.Library, "OpenDefaultComponent"))(arg_componentType, arg_componentSubType);
     private static class Cache_OpenADefaultComponent { internal static nint Value; }
-    public static short OpenADefaultComponent(uint arg_componentType, uint arg_componentSubType, void** arg_ci) =>
-        ((delegate* unmanaged<uint, uint, void**, short>) ObjCRuntime.Export(ref Cache_OpenADefaultComponent.Value, Native.Library, "OpenADefaultComponent"))(arg_componentType, arg_componentSubType, arg_ci);
+    public static short OpenADefaultComponent(uint arg_componentType, uint arg_componentSubType, CoreServices.ComponentInstanceRecord** arg_ci) =>
+        ((delegate* unmanaged<uint, uint, CoreServices.ComponentInstanceRecord**, short>) ObjCRuntime.Export(ref Cache_OpenADefaultComponent.Value, Native.Library, "OpenADefaultComponent"))(arg_componentType, arg_componentSubType, arg_ci);
     private static class Cache_CaptureComponent { internal static nint Value; }
-    public static void* CaptureComponent(void* arg_capturedComponent, void* arg_capturingComponent) =>
-        ((delegate* unmanaged<void*, void*, void*>) ObjCRuntime.Export(ref Cache_CaptureComponent.Value, Native.Library, "CaptureComponent"))(arg_capturedComponent, arg_capturingComponent);
+    public static CoreServices.ComponentRecord* CaptureComponent(CoreServices.ComponentRecord* arg_capturedComponent, CoreServices.ComponentRecord* arg_capturingComponent) =>
+        ((delegate* unmanaged<CoreServices.ComponentRecord*, CoreServices.ComponentRecord*, CoreServices.ComponentRecord*>) ObjCRuntime.Export(ref Cache_CaptureComponent.Value, Native.Library, "CaptureComponent"))(arg_capturedComponent, arg_capturingComponent);
     private static class Cache_UncaptureComponent { internal static nint Value; }
-    public static short UncaptureComponent(void* arg_aComponent) =>
-        ((delegate* unmanaged<void*, short>) ObjCRuntime.Export(ref Cache_UncaptureComponent.Value, Native.Library, "UncaptureComponent"))(arg_aComponent);
+    public static short UncaptureComponent(CoreServices.ComponentRecord* arg_aComponent) =>
+        ((delegate* unmanaged<CoreServices.ComponentRecord*, short>) ObjCRuntime.Export(ref Cache_UncaptureComponent.Value, Native.Library, "UncaptureComponent"))(arg_aComponent);
     private static class Cache_RegisterComponentResourceFile { internal static nint Value; }
     public static int RegisterComponentResourceFile(short arg_resRefNum, short arg_global) =>
         ((delegate* unmanaged<short, short, int>) ObjCRuntime.Export(ref Cache_RegisterComponentResourceFile.Value, Native.Library, "RegisterComponentResourceFile"))(arg_resRefNum, arg_global);
     private static class Cache_RegisterComponentFileRef { internal static nint Value; }
-    public static short RegisterComponentFileRef(void* arg_ref, short arg_global) =>
-        ((delegate* unmanaged<void*, short, short>) ObjCRuntime.Export(ref Cache_RegisterComponentFileRef.Value, Native.Library, "RegisterComponentFileRef"))(arg_ref, arg_global);
+    public static short RegisterComponentFileRef(CoreServices.FSRef* arg_ref, short arg_global) =>
+        ((delegate* unmanaged<CoreServices.FSRef*, short, short>) ObjCRuntime.Export(ref Cache_RegisterComponentFileRef.Value, Native.Library, "RegisterComponentFileRef"))(arg_ref, arg_global);
     private static class Cache_RegisterComponentFileRefEntries { internal static nint Value; }
-    public static short RegisterComponentFileRefEntries(void* arg_ref, short arg_global, CoreServices.ComponentDescription* arg_toRegister, uint arg_registerCount) =>
-        ((delegate* unmanaged<void*, short, CoreServices.ComponentDescription*, uint, short>) ObjCRuntime.Export(ref Cache_RegisterComponentFileRefEntries.Value, Native.Library, "RegisterComponentFileRefEntries"))(arg_ref, arg_global, arg_toRegister, arg_registerCount);
+    public static short RegisterComponentFileRefEntries(CoreServices.FSRef* arg_ref, short arg_global, CoreServices.ComponentDescription* arg_toRegister, uint arg_registerCount) =>
+        ((delegate* unmanaged<CoreServices.FSRef*, short, CoreServices.ComponentDescription*, uint, short>) ObjCRuntime.Export(ref Cache_RegisterComponentFileRefEntries.Value, Native.Library, "RegisterComponentFileRefEntries"))(arg_ref, arg_global, arg_toRegister, arg_registerCount);
     private static class Cache_CallComponentOpen { internal static nint Value; }
-    public static int CallComponentOpen(void* arg_ci, void* arg_self) =>
-        ((delegate* unmanaged<void*, void*, int>) ObjCRuntime.Export(ref Cache_CallComponentOpen.Value, Native.Library, "CallComponentOpen"))(arg_ci, arg_self);
+    public static int CallComponentOpen(CoreServices.ComponentInstanceRecord* arg_ci, CoreServices.ComponentInstanceRecord* arg_self) =>
+        ((delegate* unmanaged<CoreServices.ComponentInstanceRecord*, CoreServices.ComponentInstanceRecord*, int>) ObjCRuntime.Export(ref Cache_CallComponentOpen.Value, Native.Library, "CallComponentOpen"))(arg_ci, arg_self);
     private static class Cache_CallComponentClose { internal static nint Value; }
-    public static int CallComponentClose(void* arg_ci, void* arg_self) =>
-        ((delegate* unmanaged<void*, void*, int>) ObjCRuntime.Export(ref Cache_CallComponentClose.Value, Native.Library, "CallComponentClose"))(arg_ci, arg_self);
+    public static int CallComponentClose(CoreServices.ComponentInstanceRecord* arg_ci, CoreServices.ComponentInstanceRecord* arg_self) =>
+        ((delegate* unmanaged<CoreServices.ComponentInstanceRecord*, CoreServices.ComponentInstanceRecord*, int>) ObjCRuntime.Export(ref Cache_CallComponentClose.Value, Native.Library, "CallComponentClose"))(arg_ci, arg_self);
     private static class Cache_CallComponentCanDo { internal static nint Value; }
-    public static int CallComponentCanDo(void* arg_ci, short arg_ftnNumber) =>
-        ((delegate* unmanaged<void*, short, int>) ObjCRuntime.Export(ref Cache_CallComponentCanDo.Value, Native.Library, "CallComponentCanDo"))(arg_ci, arg_ftnNumber);
+    public static int CallComponentCanDo(CoreServices.ComponentInstanceRecord* arg_ci, short arg_ftnNumber) =>
+        ((delegate* unmanaged<CoreServices.ComponentInstanceRecord*, short, int>) ObjCRuntime.Export(ref Cache_CallComponentCanDo.Value, Native.Library, "CallComponentCanDo"))(arg_ci, arg_ftnNumber);
     private static class Cache_CallComponentVersion { internal static nint Value; }
-    public static int CallComponentVersion(void* arg_ci) =>
-        ((delegate* unmanaged<void*, int>) ObjCRuntime.Export(ref Cache_CallComponentVersion.Value, Native.Library, "CallComponentVersion"))(arg_ci);
+    public static int CallComponentVersion(CoreServices.ComponentInstanceRecord* arg_ci) =>
+        ((delegate* unmanaged<CoreServices.ComponentInstanceRecord*, int>) ObjCRuntime.Export(ref Cache_CallComponentVersion.Value, Native.Library, "CallComponentVersion"))(arg_ci);
     private static class Cache_CallComponentRegister { internal static nint Value; }
-    public static int CallComponentRegister(void* arg_ci) =>
-        ((delegate* unmanaged<void*, int>) ObjCRuntime.Export(ref Cache_CallComponentRegister.Value, Native.Library, "CallComponentRegister"))(arg_ci);
+    public static int CallComponentRegister(CoreServices.ComponentInstanceRecord* arg_ci) =>
+        ((delegate* unmanaged<CoreServices.ComponentInstanceRecord*, int>) ObjCRuntime.Export(ref Cache_CallComponentRegister.Value, Native.Library, "CallComponentRegister"))(arg_ci);
     private static class Cache_CallComponentTarget { internal static nint Value; }
-    public static int CallComponentTarget(void* arg_ci, void* arg_target) =>
-        ((delegate* unmanaged<void*, void*, int>) ObjCRuntime.Export(ref Cache_CallComponentTarget.Value, Native.Library, "CallComponentTarget"))(arg_ci, arg_target);
+    public static int CallComponentTarget(CoreServices.ComponentInstanceRecord* arg_ci, CoreServices.ComponentInstanceRecord* arg_target) =>
+        ((delegate* unmanaged<CoreServices.ComponentInstanceRecord*, CoreServices.ComponentInstanceRecord*, int>) ObjCRuntime.Export(ref Cache_CallComponentTarget.Value, Native.Library, "CallComponentTarget"))(arg_ci, arg_target);
     private static class Cache_CallComponentUnregister { internal static nint Value; }
-    public static int CallComponentUnregister(void* arg_ci) =>
-        ((delegate* unmanaged<void*, int>) ObjCRuntime.Export(ref Cache_CallComponentUnregister.Value, Native.Library, "CallComponentUnregister"))(arg_ci);
+    public static int CallComponentUnregister(CoreServices.ComponentInstanceRecord* arg_ci) =>
+        ((delegate* unmanaged<CoreServices.ComponentInstanceRecord*, int>) ObjCRuntime.Export(ref Cache_CallComponentUnregister.Value, Native.Library, "CallComponentUnregister"))(arg_ci);
     private static class Cache_CallComponentGetMPWorkFunction { internal static nint Value; }
-    public static int CallComponentGetMPWorkFunction(void* arg_ci, void** arg_workFunction, void** arg_refCon) =>
-        ((delegate* unmanaged<void*, void**, void**, int>) ObjCRuntime.Export(ref Cache_CallComponentGetMPWorkFunction.Value, Native.Library, "CallComponentGetMPWorkFunction"))(arg_ci, arg_workFunction, arg_refCon);
+    public static int CallComponentGetMPWorkFunction(CoreServices.ComponentInstanceRecord* arg_ci, void** arg_workFunction, void** arg_refCon) =>
+        ((delegate* unmanaged<CoreServices.ComponentInstanceRecord*, void**, void**, int>) ObjCRuntime.Export(ref Cache_CallComponentGetMPWorkFunction.Value, Native.Library, "CallComponentGetMPWorkFunction"))(arg_ci, arg_workFunction, arg_refCon);
     private static class Cache_CallComponentGetPublicResource { internal static nint Value; }
-    public static int CallComponentGetPublicResource(void* arg_ci, uint arg_resourceType, short arg_resourceID, sbyte*** arg_resource) =>
-        ((delegate* unmanaged<void*, uint, short, sbyte***, int>) ObjCRuntime.Export(ref Cache_CallComponentGetPublicResource.Value, Native.Library, "CallComponentGetPublicResource"))(arg_ci, arg_resourceType, arg_resourceID, arg_resource);
+    public static int CallComponentGetPublicResource(CoreServices.ComponentInstanceRecord* arg_ci, uint arg_resourceType, short arg_resourceID, sbyte*** arg_resource) =>
+        ((delegate* unmanaged<CoreServices.ComponentInstanceRecord*, uint, short, sbyte***, int>) ObjCRuntime.Export(ref Cache_CallComponentGetPublicResource.Value, Native.Library, "CallComponentGetPublicResource"))(arg_ci, arg_resourceType, arg_resourceID, arg_resource);
     private static class Cache_CallComponentDispatch { internal static nint Value; }
-    public static int CallComponentDispatch(void* arg_cp) =>
-        ((delegate* unmanaged<void*, int>) ObjCRuntime.Export(ref Cache_CallComponentDispatch.Value, Native.Library, "CallComponentDispatch"))(arg_cp);
+    public static int CallComponentDispatch(CoreServices.ComponentParameters* arg_cp) =>
+        ((delegate* unmanaged<CoreServices.ComponentParameters*, int>) ObjCRuntime.Export(ref Cache_CallComponentDispatch.Value, Native.Library, "CallComponentDispatch"))(arg_cp);
     private static class Cache_NewComponentMPWorkFunctionUPP { internal static nint Value; }
     public static void* NewComponentMPWorkFunctionUPP(void* arg_userRoutine) =>
         ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_NewComponentMPWorkFunctionUPP.Value, Native.Library, "NewComponentMPWorkFunctionUPP"))(arg_userRoutine);
@@ -2698,11 +10766,11 @@ public static unsafe partial class CoreServices
     public static int InvokeComponentMPWorkFunctionUPP(void* arg_globalRefCon, CoreServices.ComponentMPWorkFunctionHeaderRecord* arg_header, void* arg_userUPP) =>
         ((delegate* unmanaged<void*, CoreServices.ComponentMPWorkFunctionHeaderRecord*, void*, int>) ObjCRuntime.Export(ref Cache_InvokeComponentMPWorkFunctionUPP.Value, Native.Library, "InvokeComponentMPWorkFunctionUPP"))(arg_globalRefCon, arg_header, arg_userUPP);
     private static class Cache_InvokeComponentRoutineUPP { internal static nint Value; }
-    public static int InvokeComponentRoutineUPP(void* arg_cp, sbyte** arg_componentStorage, void* arg_userUPP) =>
-        ((delegate* unmanaged<void*, sbyte**, void*, int>) ObjCRuntime.Export(ref Cache_InvokeComponentRoutineUPP.Value, Native.Library, "InvokeComponentRoutineUPP"))(arg_cp, arg_componentStorage, arg_userUPP);
+    public static int InvokeComponentRoutineUPP(CoreServices.ComponentParameters* arg_cp, sbyte** arg_componentStorage, void* arg_userUPP) =>
+        ((delegate* unmanaged<CoreServices.ComponentParameters*, sbyte**, void*, int>) ObjCRuntime.Export(ref Cache_InvokeComponentRoutineUPP.Value, Native.Library, "InvokeComponentRoutineUPP"))(arg_cp, arg_componentStorage, arg_userUPP);
     private static class Cache_InvokeGetMissingComponentResourceUPP { internal static nint Value; }
-    public static short InvokeGetMissingComponentResourceUPP(void* arg_c, uint arg_resType, short arg_resID, void* arg_refCon, sbyte*** arg_resource, void* arg_userUPP) =>
-        ((delegate* unmanaged<void*, uint, short, void*, sbyte***, void*, short>) ObjCRuntime.Export(ref Cache_InvokeGetMissingComponentResourceUPP.Value, Native.Library, "InvokeGetMissingComponentResourceUPP"))(arg_c, arg_resType, arg_resID, arg_refCon, arg_resource, arg_userUPP);
+    public static short InvokeGetMissingComponentResourceUPP(CoreServices.ComponentRecord* arg_c, uint arg_resType, short arg_resID, void* arg_refCon, sbyte*** arg_resource, void* arg_userUPP) =>
+        ((delegate* unmanaged<CoreServices.ComponentRecord*, uint, short, void*, sbyte***, void*, short>) ObjCRuntime.Export(ref Cache_InvokeGetMissingComponentResourceUPP.Value, Native.Library, "InvokeGetMissingComponentResourceUPP"))(arg_c, arg_resType, arg_resID, arg_refCon, arg_resource, arg_userUPP);
     private static class Cache_MPProcessors { internal static nint Value; }
     public static ulong MPProcessors() =>
         ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_MPProcessors.Value, Native.Library, "MPProcessors"))();
@@ -2875,65 +10943,65 @@ public static unsafe partial class CoreServices
     public static void* MPRemoteCallCFM(void* arg_remoteProc, void* arg_parameter, byte arg_context) =>
         ((delegate* unmanaged<void*, void*, byte, void*>) ObjCRuntime.Export(ref Cache_MPRemoteCallCFM.Value, Native.Library, "MPRemoteCallCFM"))(arg_remoteProc, arg_parameter, arg_context);
     private static class Cache_FSNewAlias { internal static nint Value; }
-    public static short FSNewAlias(void* arg_fromFile, void* arg_target, void*** arg_inAlias) =>
-        ((delegate* unmanaged<void*, void*, void***, short>) ObjCRuntime.Export(ref Cache_FSNewAlias.Value, Native.Library, "FSNewAlias"))(arg_fromFile, arg_target, arg_inAlias);
+    public static short FSNewAlias(CoreServices.FSRef* arg_fromFile, CoreServices.FSRef* arg_target, CoreServices.AliasRecord*** arg_inAlias) =>
+        ((delegate* unmanaged<CoreServices.FSRef*, CoreServices.FSRef*, CoreServices.AliasRecord***, short>) ObjCRuntime.Export(ref Cache_FSNewAlias.Value, Native.Library, "FSNewAlias"))(arg_fromFile, arg_target, arg_inAlias);
     private static class Cache_FSNewAliasMinimal { internal static nint Value; }
-    public static short FSNewAliasMinimal(void* arg_target, void*** arg_inAlias) =>
-        ((delegate* unmanaged<void*, void***, short>) ObjCRuntime.Export(ref Cache_FSNewAliasMinimal.Value, Native.Library, "FSNewAliasMinimal"))(arg_target, arg_inAlias);
+    public static short FSNewAliasMinimal(CoreServices.FSRef* arg_target, CoreServices.AliasRecord*** arg_inAlias) =>
+        ((delegate* unmanaged<CoreServices.FSRef*, CoreServices.AliasRecord***, short>) ObjCRuntime.Export(ref Cache_FSNewAliasMinimal.Value, Native.Library, "FSNewAliasMinimal"))(arg_target, arg_inAlias);
     private static class Cache_FSIsAliasFile { internal static nint Value; }
-    public static short FSIsAliasFile(void* arg_fileRef, byte* arg_aliasFileFlag, byte* arg_folderFlag) =>
-        ((delegate* unmanaged<void*, byte*, byte*, short>) ObjCRuntime.Export(ref Cache_FSIsAliasFile.Value, Native.Library, "FSIsAliasFile"))(arg_fileRef, arg_aliasFileFlag, arg_folderFlag);
+    public static short FSIsAliasFile(CoreServices.FSRef* arg_fileRef, byte* arg_aliasFileFlag, byte* arg_folderFlag) =>
+        ((delegate* unmanaged<CoreServices.FSRef*, byte*, byte*, short>) ObjCRuntime.Export(ref Cache_FSIsAliasFile.Value, Native.Library, "FSIsAliasFile"))(arg_fileRef, arg_aliasFileFlag, arg_folderFlag);
     private static class Cache_FSResolveAliasWithMountFlags { internal static nint Value; }
-    public static short FSResolveAliasWithMountFlags(void* arg_fromFile, void** arg_inAlias, void* arg_target, byte* arg_wasChanged, ulong arg_mountFlags) =>
-        ((delegate* unmanaged<void*, void**, void*, byte*, ulong, short>) ObjCRuntime.Export(ref Cache_FSResolveAliasWithMountFlags.Value, Native.Library, "FSResolveAliasWithMountFlags"))(arg_fromFile, arg_inAlias, arg_target, arg_wasChanged, arg_mountFlags);
+    public static short FSResolveAliasWithMountFlags(CoreServices.FSRef* arg_fromFile, CoreServices.AliasRecord** arg_inAlias, CoreServices.FSRef* arg_target, byte* arg_wasChanged, ulong arg_mountFlags) =>
+        ((delegate* unmanaged<CoreServices.FSRef*, CoreServices.AliasRecord**, CoreServices.FSRef*, byte*, ulong, short>) ObjCRuntime.Export(ref Cache_FSResolveAliasWithMountFlags.Value, Native.Library, "FSResolveAliasWithMountFlags"))(arg_fromFile, arg_inAlias, arg_target, arg_wasChanged, arg_mountFlags);
     private static class Cache_FSResolveAlias { internal static nint Value; }
-    public static short FSResolveAlias(void* arg_fromFile, void** arg_alias, void* arg_target, byte* arg_wasChanged) =>
-        ((delegate* unmanaged<void*, void**, void*, byte*, short>) ObjCRuntime.Export(ref Cache_FSResolveAlias.Value, Native.Library, "FSResolveAlias"))(arg_fromFile, arg_alias, arg_target, arg_wasChanged);
+    public static short FSResolveAlias(CoreServices.FSRef* arg_fromFile, CoreServices.AliasRecord** arg_alias, CoreServices.FSRef* arg_target, byte* arg_wasChanged) =>
+        ((delegate* unmanaged<CoreServices.FSRef*, CoreServices.AliasRecord**, CoreServices.FSRef*, byte*, short>) ObjCRuntime.Export(ref Cache_FSResolveAlias.Value, Native.Library, "FSResolveAlias"))(arg_fromFile, arg_alias, arg_target, arg_wasChanged);
     private static class Cache_FSResolveAliasFileWithMountFlags { internal static nint Value; }
-    public static short FSResolveAliasFileWithMountFlags(void* arg_theRef, byte arg_resolveAliasChains, byte* arg_targetIsFolder, byte* arg_wasAliased, ulong arg_mountFlags) =>
-        ((delegate* unmanaged<void*, byte, byte*, byte*, ulong, short>) ObjCRuntime.Export(ref Cache_FSResolveAliasFileWithMountFlags.Value, Native.Library, "FSResolveAliasFileWithMountFlags"))(arg_theRef, arg_resolveAliasChains, arg_targetIsFolder, arg_wasAliased, arg_mountFlags);
+    public static short FSResolveAliasFileWithMountFlags(CoreServices.FSRef* arg_theRef, byte arg_resolveAliasChains, byte* arg_targetIsFolder, byte* arg_wasAliased, ulong arg_mountFlags) =>
+        ((delegate* unmanaged<CoreServices.FSRef*, byte, byte*, byte*, ulong, short>) ObjCRuntime.Export(ref Cache_FSResolveAliasFileWithMountFlags.Value, Native.Library, "FSResolveAliasFileWithMountFlags"))(arg_theRef, arg_resolveAliasChains, arg_targetIsFolder, arg_wasAliased, arg_mountFlags);
     private static class Cache_FSResolveAliasFile { internal static nint Value; }
-    public static short FSResolveAliasFile(void* arg_theRef, byte arg_resolveAliasChains, byte* arg_targetIsFolder, byte* arg_wasAliased) =>
-        ((delegate* unmanaged<void*, byte, byte*, byte*, short>) ObjCRuntime.Export(ref Cache_FSResolveAliasFile.Value, Native.Library, "FSResolveAliasFile"))(arg_theRef, arg_resolveAliasChains, arg_targetIsFolder, arg_wasAliased);
+    public static short FSResolveAliasFile(CoreServices.FSRef* arg_theRef, byte arg_resolveAliasChains, byte* arg_targetIsFolder, byte* arg_wasAliased) =>
+        ((delegate* unmanaged<CoreServices.FSRef*, byte, byte*, byte*, short>) ObjCRuntime.Export(ref Cache_FSResolveAliasFile.Value, Native.Library, "FSResolveAliasFile"))(arg_theRef, arg_resolveAliasChains, arg_targetIsFolder, arg_wasAliased);
     private static class Cache_FSFollowFinderAlias { internal static nint Value; }
-    public static short FSFollowFinderAlias(void* arg_fromFile, void** arg_alias, byte arg_logon, void* arg_target, byte* arg_wasChanged) =>
-        ((delegate* unmanaged<void*, void**, byte, void*, byte*, short>) ObjCRuntime.Export(ref Cache_FSFollowFinderAlias.Value, Native.Library, "FSFollowFinderAlias"))(arg_fromFile, arg_alias, arg_logon, arg_target, arg_wasChanged);
+    public static short FSFollowFinderAlias(CoreServices.FSRef* arg_fromFile, CoreServices.AliasRecord** arg_alias, byte arg_logon, CoreServices.FSRef* arg_target, byte* arg_wasChanged) =>
+        ((delegate* unmanaged<CoreServices.FSRef*, CoreServices.AliasRecord**, byte, CoreServices.FSRef*, byte*, short>) ObjCRuntime.Export(ref Cache_FSFollowFinderAlias.Value, Native.Library, "FSFollowFinderAlias"))(arg_fromFile, arg_alias, arg_logon, arg_target, arg_wasChanged);
     private static class Cache_FSUpdateAlias { internal static nint Value; }
-    public static short FSUpdateAlias(void* arg_fromFile, void* arg_target, void** arg_alias, byte* arg_wasChanged) =>
-        ((delegate* unmanaged<void*, void*, void**, byte*, short>) ObjCRuntime.Export(ref Cache_FSUpdateAlias.Value, Native.Library, "FSUpdateAlias"))(arg_fromFile, arg_target, arg_alias, arg_wasChanged);
+    public static short FSUpdateAlias(CoreServices.FSRef* arg_fromFile, CoreServices.FSRef* arg_target, CoreServices.AliasRecord** arg_alias, byte* arg_wasChanged) =>
+        ((delegate* unmanaged<CoreServices.FSRef*, CoreServices.FSRef*, CoreServices.AliasRecord**, byte*, short>) ObjCRuntime.Export(ref Cache_FSUpdateAlias.Value, Native.Library, "FSUpdateAlias"))(arg_fromFile, arg_target, arg_alias, arg_wasChanged);
     private static class Cache_FSNewAliasUnicode { internal static nint Value; }
-    public static short FSNewAliasUnicode(void* arg_fromFile, void* arg_targetParentRef, ulong arg_targetNameLength, ushort* arg_targetName, void*** arg_inAlias, byte* arg_isDirectory) =>
-        ((delegate* unmanaged<void*, void*, ulong, ushort*, void***, byte*, short>) ObjCRuntime.Export(ref Cache_FSNewAliasUnicode.Value, Native.Library, "FSNewAliasUnicode"))(arg_fromFile, arg_targetParentRef, arg_targetNameLength, arg_targetName, arg_inAlias, arg_isDirectory);
+    public static short FSNewAliasUnicode(CoreServices.FSRef* arg_fromFile, CoreServices.FSRef* arg_targetParentRef, ulong arg_targetNameLength, ushort* arg_targetName, CoreServices.AliasRecord*** arg_inAlias, byte* arg_isDirectory) =>
+        ((delegate* unmanaged<CoreServices.FSRef*, CoreServices.FSRef*, ulong, ushort*, CoreServices.AliasRecord***, byte*, short>) ObjCRuntime.Export(ref Cache_FSNewAliasUnicode.Value, Native.Library, "FSNewAliasUnicode"))(arg_fromFile, arg_targetParentRef, arg_targetNameLength, arg_targetName, arg_inAlias, arg_isDirectory);
     private static class Cache_FSNewAliasMinimalUnicode { internal static nint Value; }
-    public static short FSNewAliasMinimalUnicode(void* arg_targetParentRef, ulong arg_targetNameLength, ushort* arg_targetName, void*** arg_inAlias, byte* arg_isDirectory) =>
-        ((delegate* unmanaged<void*, ulong, ushort*, void***, byte*, short>) ObjCRuntime.Export(ref Cache_FSNewAliasMinimalUnicode.Value, Native.Library, "FSNewAliasMinimalUnicode"))(arg_targetParentRef, arg_targetNameLength, arg_targetName, arg_inAlias, arg_isDirectory);
+    public static short FSNewAliasMinimalUnicode(CoreServices.FSRef* arg_targetParentRef, ulong arg_targetNameLength, ushort* arg_targetName, CoreServices.AliasRecord*** arg_inAlias, byte* arg_isDirectory) =>
+        ((delegate* unmanaged<CoreServices.FSRef*, ulong, ushort*, CoreServices.AliasRecord***, byte*, short>) ObjCRuntime.Export(ref Cache_FSNewAliasMinimalUnicode.Value, Native.Library, "FSNewAliasMinimalUnicode"))(arg_targetParentRef, arg_targetNameLength, arg_targetName, arg_inAlias, arg_isDirectory);
     private static class Cache_FSNewAliasFromPath { internal static nint Value; }
-    public static int FSNewAliasFromPath(sbyte* arg_fromFilePath, sbyte* arg_targetPath, uint arg_flags, void*** arg_inAlias, byte* arg_isDirectory) =>
-        ((delegate* unmanaged<sbyte*, sbyte*, uint, void***, byte*, int>) ObjCRuntime.Export(ref Cache_FSNewAliasFromPath.Value, Native.Library, "FSNewAliasFromPath"))(arg_fromFilePath, arg_targetPath, arg_flags, arg_inAlias, arg_isDirectory);
+    public static int FSNewAliasFromPath(sbyte* arg_fromFilePath, sbyte* arg_targetPath, uint arg_flags, CoreServices.AliasRecord*** arg_inAlias, byte* arg_isDirectory) =>
+        ((delegate* unmanaged<sbyte*, sbyte*, uint, CoreServices.AliasRecord***, byte*, int>) ObjCRuntime.Export(ref Cache_FSNewAliasFromPath.Value, Native.Library, "FSNewAliasFromPath"))(arg_fromFilePath, arg_targetPath, arg_flags, arg_inAlias, arg_isDirectory);
     private static class Cache_FSMatchAliasBulk { internal static nint Value; }
-    public static int FSMatchAliasBulk(void* arg_fromFile, ulong arg_rulesMask, void** arg_inAlias, short* arg_aliasCount, void* arg_aliasList, byte* arg_needsUpdate, void* arg_aliasFilter, void* arg_yourDataPtr) =>
-        ((delegate* unmanaged<void*, ulong, void**, short*, void*, byte*, void*, void*, int>) ObjCRuntime.Export(ref Cache_FSMatchAliasBulk.Value, Native.Library, "FSMatchAliasBulk"))(arg_fromFile, arg_rulesMask, arg_inAlias, arg_aliasCount, arg_aliasList, arg_needsUpdate, arg_aliasFilter, arg_yourDataPtr);
+    public static int FSMatchAliasBulk(CoreServices.FSRef* arg_fromFile, ulong arg_rulesMask, CoreServices.AliasRecord** arg_inAlias, short* arg_aliasCount, CoreServices.FSRef* arg_aliasList, byte* arg_needsUpdate, void* arg_aliasFilter, void* arg_yourDataPtr) =>
+        ((delegate* unmanaged<CoreServices.FSRef*, ulong, CoreServices.AliasRecord**, short*, CoreServices.FSRef*, byte*, void*, void*, int>) ObjCRuntime.Export(ref Cache_FSMatchAliasBulk.Value, Native.Library, "FSMatchAliasBulk"))(arg_fromFile, arg_rulesMask, arg_inAlias, arg_aliasCount, arg_aliasList, arg_needsUpdate, arg_aliasFilter, arg_yourDataPtr);
     private static class Cache_FSCopyAliasInfo { internal static nint Value; }
-    public static int FSCopyAliasInfo(void** arg_inAlias, void* arg_targetName, void* arg_volumeName, void** arg_pathString, uint* arg_whichInfo, CoreServices.FSAliasInfo* arg_info) =>
-        ((delegate* unmanaged<void**, void*, void*, void**, uint*, CoreServices.FSAliasInfo*, int>) ObjCRuntime.Export(ref Cache_FSCopyAliasInfo.Value, Native.Library, "FSCopyAliasInfo"))(arg_inAlias, arg_targetName, arg_volumeName, arg_pathString, arg_whichInfo, arg_info);
+    public static int FSCopyAliasInfo(CoreServices.AliasRecord** arg_inAlias, void* arg_targetName, void* arg_volumeName, void** arg_pathString, uint* arg_whichInfo, CoreServices.FSAliasInfo* arg_info) =>
+        ((delegate* unmanaged<CoreServices.AliasRecord**, void*, void*, void**, uint*, CoreServices.FSAliasInfo*, int>) ObjCRuntime.Export(ref Cache_FSCopyAliasInfo.Value, Native.Library, "FSCopyAliasInfo"))(arg_inAlias, arg_targetName, arg_volumeName, arg_pathString, arg_whichInfo, arg_info);
     private static class Cache_GetAliasSize { internal static nint Value; }
-    public static long GetAliasSize(void** arg_alias) =>
-        ((delegate* unmanaged<void**, long>) ObjCRuntime.Export(ref Cache_GetAliasSize.Value, Native.Library, "GetAliasSize"))(arg_alias);
+    public static long GetAliasSize(CoreServices.AliasRecord** arg_alias) =>
+        ((delegate* unmanaged<CoreServices.AliasRecord**, long>) ObjCRuntime.Export(ref Cache_GetAliasSize.Value, Native.Library, "GetAliasSize"))(arg_alias);
     private static class Cache_GetAliasUserType { internal static nint Value; }
-    public static uint GetAliasUserType(void** arg_alias) =>
-        ((delegate* unmanaged<void**, uint>) ObjCRuntime.Export(ref Cache_GetAliasUserType.Value, Native.Library, "GetAliasUserType"))(arg_alias);
+    public static uint GetAliasUserType(CoreServices.AliasRecord** arg_alias) =>
+        ((delegate* unmanaged<CoreServices.AliasRecord**, uint>) ObjCRuntime.Export(ref Cache_GetAliasUserType.Value, Native.Library, "GetAliasUserType"))(arg_alias);
     private static class Cache_SetAliasUserType { internal static nint Value; }
-    public static void SetAliasUserType(void** arg_alias, uint arg_userType) =>
-        ((delegate* unmanaged<void**, uint, void>) ObjCRuntime.Export(ref Cache_SetAliasUserType.Value, Native.Library, "SetAliasUserType"))(arg_alias, arg_userType);
+    public static void SetAliasUserType(CoreServices.AliasRecord** arg_alias, uint arg_userType) =>
+        ((delegate* unmanaged<CoreServices.AliasRecord**, uint, void>) ObjCRuntime.Export(ref Cache_SetAliasUserType.Value, Native.Library, "SetAliasUserType"))(arg_alias, arg_userType);
     private static class Cache_GetAliasSizeFromPtr { internal static nint Value; }
-    public static long GetAliasSizeFromPtr(void* arg_alias) =>
-        ((delegate* unmanaged<void*, long>) ObjCRuntime.Export(ref Cache_GetAliasSizeFromPtr.Value, Native.Library, "GetAliasSizeFromPtr"))(arg_alias);
+    public static long GetAliasSizeFromPtr(CoreServices.AliasRecord* arg_alias) =>
+        ((delegate* unmanaged<CoreServices.AliasRecord*, long>) ObjCRuntime.Export(ref Cache_GetAliasSizeFromPtr.Value, Native.Library, "GetAliasSizeFromPtr"))(arg_alias);
     private static class Cache_GetAliasUserTypeFromPtr { internal static nint Value; }
-    public static uint GetAliasUserTypeFromPtr(void* arg_alias) =>
-        ((delegate* unmanaged<void*, uint>) ObjCRuntime.Export(ref Cache_GetAliasUserTypeFromPtr.Value, Native.Library, "GetAliasUserTypeFromPtr"))(arg_alias);
+    public static uint GetAliasUserTypeFromPtr(CoreServices.AliasRecord* arg_alias) =>
+        ((delegate* unmanaged<CoreServices.AliasRecord*, uint>) ObjCRuntime.Export(ref Cache_GetAliasUserTypeFromPtr.Value, Native.Library, "GetAliasUserTypeFromPtr"))(arg_alias);
     private static class Cache_SetAliasUserTypeWithPtr { internal static nint Value; }
-    public static void SetAliasUserTypeWithPtr(void* arg_alias, uint arg_userType) =>
-        ((delegate* unmanaged<void*, uint, void>) ObjCRuntime.Export(ref Cache_SetAliasUserTypeWithPtr.Value, Native.Library, "SetAliasUserTypeWithPtr"))(arg_alias, arg_userType);
+    public static void SetAliasUserTypeWithPtr(CoreServices.AliasRecord* arg_alias, uint arg_userType) =>
+        ((delegate* unmanaged<CoreServices.AliasRecord*, uint, void>) ObjCRuntime.Export(ref Cache_SetAliasUserTypeWithPtr.Value, Native.Library, "SetAliasUserTypeWithPtr"))(arg_alias, arg_userType);
     private static class Cache_LocaleRefFromLangOrRegionCode { internal static nint Value; }
     public static int LocaleRefFromLangOrRegionCode(short arg_lang, short arg_region, void** arg_locale) =>
         ((delegate* unmanaged<short, short, void**, int>) ObjCRuntime.Export(ref Cache_LocaleRefFromLangOrRegionCode.Value, Native.Library, "LocaleRefFromLangOrRegionCode"))(arg_lang, arg_region, arg_locale);
@@ -3175,8 +11243,8 @@ public static unsafe partial class CoreServices
     public static byte InvokeIndexToUCStringUPP(uint arg_index, void* arg_listDataPtr, void* arg_refcon, void** arg_outString, ushort* arg_tsOptions, void* arg_userUPP) =>
         ((delegate* unmanaged<uint, void*, void*, void**, ushort*, void*, byte>) ObjCRuntime.Export(ref Cache_InvokeIndexToUCStringUPP.Value, Native.Library, "InvokeIndexToUCStringUPP"))(arg_index, arg_listDataPtr, arg_refcon, arg_outString, arg_tsOptions, arg_userUPP);
     private static class Cache_UCKeyTranslate { internal static nint Value; }
-    public static int UCKeyTranslate(void* arg_keyLayoutPtr, ushort arg_virtualKeyCode, ushort arg_keyAction, uint arg_modifierKeyState, uint arg_keyboardType, uint arg_keyTranslateOptions, uint* arg_deadKeyState, ulong arg_maxStringLength, ulong* arg_actualStringLength, ushort* arg_unicodeString) =>
-        ((delegate* unmanaged<void*, ushort, ushort, uint, uint, uint, uint*, ulong, ulong*, ushort*, int>) ObjCRuntime.Export(ref Cache_UCKeyTranslate.Value, Native.Library, "UCKeyTranslate"))(arg_keyLayoutPtr, arg_virtualKeyCode, arg_keyAction, arg_modifierKeyState, arg_keyboardType, arg_keyTranslateOptions, arg_deadKeyState, arg_maxStringLength, arg_actualStringLength, arg_unicodeString);
+    public static int UCKeyTranslate(CoreServices.UCKeyboardLayout* arg_keyLayoutPtr, ushort arg_virtualKeyCode, ushort arg_keyAction, uint arg_modifierKeyState, uint arg_keyboardType, uint arg_keyTranslateOptions, uint* arg_deadKeyState, ulong arg_maxStringLength, ulong* arg_actualStringLength, ushort* arg_unicodeString) =>
+        ((delegate* unmanaged<CoreServices.UCKeyboardLayout*, ushort, ushort, uint, uint, uint, uint*, ulong, ulong*, ushort*, int>) ObjCRuntime.Export(ref Cache_UCKeyTranslate.Value, Native.Library, "UCKeyTranslate"))(arg_keyLayoutPtr, arg_virtualKeyCode, arg_keyAction, arg_modifierKeyState, arg_keyboardType, arg_keyTranslateOptions, arg_deadKeyState, arg_maxStringLength, arg_actualStringLength, arg_unicodeString);
     private static class Cache_UCCreateCollator { internal static nint Value; }
     public static int UCCreateCollator(void* arg_locale, uint arg_opVariant, uint arg_options, void** arg_collatorRef) =>
         ((delegate* unmanaged<void*, uint, uint, void**, int>) ObjCRuntime.Export(ref Cache_UCCreateCollator.Value, Native.Library, "UCCreateCollator"))(arg_locale, arg_opVariant, arg_options, arg_collatorRef);
@@ -3595,8 +11663,8 @@ public static unsafe partial class CoreServices
     public static short ReleaseFolder(short arg_vRefNum, uint arg_folderType) =>
         ((delegate* unmanaged<short, uint, short>) ObjCRuntime.Export(ref Cache_ReleaseFolder.Value, Native.Library, "ReleaseFolder"))(arg_vRefNum, arg_folderType);
     private static class Cache_FSFindFolder { internal static nint Value; }
-    public static short FSFindFolder(short arg_vRefNum, uint arg_folderType, byte arg_createFolder, void* arg_foundRef) =>
-        ((delegate* unmanaged<short, uint, byte, void*, short>) ObjCRuntime.Export(ref Cache_FSFindFolder.Value, Native.Library, "FSFindFolder"))(arg_vRefNum, arg_folderType, arg_createFolder, arg_foundRef);
+    public static short FSFindFolder(short arg_vRefNum, uint arg_folderType, byte arg_createFolder, CoreServices.FSRef* arg_foundRef) =>
+        ((delegate* unmanaged<short, uint, byte, CoreServices.FSRef*, short>) ObjCRuntime.Export(ref Cache_FSFindFolder.Value, Native.Library, "FSFindFolder"))(arg_vRefNum, arg_folderType, arg_createFolder, arg_foundRef);
     private static class Cache_AddFolderDescriptor { internal static nint Value; }
     public static short AddFolderDescriptor(uint arg_foldType, uint arg_flags, uint arg_foldClass, uint arg_foldLocation, uint arg_badgeSignature, uint arg_badgeType, byte* arg_name, byte arg_replaceFlag) =>
         ((delegate* unmanaged<uint, uint, uint, uint, uint, uint, byte*, byte, short>) ObjCRuntime.Export(ref Cache_AddFolderDescriptor.Value, Native.Library, "AddFolderDescriptor"))(arg_foldType, arg_flags, arg_foldClass, arg_foldLocation, arg_badgeSignature, arg_badgeType, arg_name, arg_replaceFlag);
@@ -3616,8 +11684,8 @@ public static unsafe partial class CoreServices
     public static short IdentifyFolder(short arg_vRefNum, int arg_dirID, uint* arg_foldType) =>
         ((delegate* unmanaged<short, int, uint*, short>) ObjCRuntime.Export(ref Cache_IdentifyFolder.Value, Native.Library, "IdentifyFolder"))(arg_vRefNum, arg_dirID, arg_foldType);
     private static class Cache_FSDetermineIfRefIsEnclosedByFolder { internal static nint Value; }
-    public static short FSDetermineIfRefIsEnclosedByFolder(short arg_domainOrVRefNum, uint arg_folderType, void* arg_inRef, byte* arg_outResult) =>
-        ((delegate* unmanaged<short, uint, void*, byte*, short>) ObjCRuntime.Export(ref Cache_FSDetermineIfRefIsEnclosedByFolder.Value, Native.Library, "FSDetermineIfRefIsEnclosedByFolder"))(arg_domainOrVRefNum, arg_folderType, arg_inRef, arg_outResult);
+    public static short FSDetermineIfRefIsEnclosedByFolder(short arg_domainOrVRefNum, uint arg_folderType, CoreServices.FSRef* arg_inRef, byte* arg_outResult) =>
+        ((delegate* unmanaged<short, uint, CoreServices.FSRef*, byte*, short>) ObjCRuntime.Export(ref Cache_FSDetermineIfRefIsEnclosedByFolder.Value, Native.Library, "FSDetermineIfRefIsEnclosedByFolder"))(arg_domainOrVRefNum, arg_folderType, arg_inRef, arg_outResult);
     private static class Cache_DetermineIfPathIsEnclosedByFolder { internal static nint Value; }
     public static short DetermineIfPathIsEnclosedByFolder(short arg_domainOrVRefNum, uint arg_folderType, byte* arg_utf8Path, byte arg_pathIsRealPath, byte* arg_outResult) =>
         ((delegate* unmanaged<short, uint, byte*, byte, byte*, short>) ObjCRuntime.Export(ref Cache_DetermineIfPathIsEnclosedByFolder.Value, Native.Library, "DetermineIfPathIsEnclosedByFolder"))(arg_domainOrVRefNum, arg_folderType, arg_utf8Path, arg_pathIsRealPath, arg_outResult);
@@ -3634,29 +11702,29 @@ public static unsafe partial class CoreServices
     public static void Microseconds(void* arg_microTickCount) =>
         ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_Microseconds.Value, Native.Library, "Microseconds"))(arg_microTickCount);
     private static class Cache_InsTime { internal static nint Value; }
-    public static void InsTime(void* arg_tmTaskPtr) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_InsTime.Value, Native.Library, "InsTime"))(arg_tmTaskPtr);
+    public static void InsTime(CoreServices.QElem* arg_tmTaskPtr) =>
+        ((delegate* unmanaged<CoreServices.QElem*, void>) ObjCRuntime.Export(ref Cache_InsTime.Value, Native.Library, "InsTime"))(arg_tmTaskPtr);
     private static class Cache_InsXTime { internal static nint Value; }
-    public static void InsXTime(void* arg_tmTaskPtr) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_InsXTime.Value, Native.Library, "InsXTime"))(arg_tmTaskPtr);
+    public static void InsXTime(CoreServices.QElem* arg_tmTaskPtr) =>
+        ((delegate* unmanaged<CoreServices.QElem*, void>) ObjCRuntime.Export(ref Cache_InsXTime.Value, Native.Library, "InsXTime"))(arg_tmTaskPtr);
     private static class Cache_PrimeTime { internal static nint Value; }
-    public static void PrimeTime(void* arg_tmTaskPtr, long arg_count) =>
-        ((delegate* unmanaged<void*, long, void>) ObjCRuntime.Export(ref Cache_PrimeTime.Value, Native.Library, "PrimeTime"))(arg_tmTaskPtr, arg_count);
+    public static void PrimeTime(CoreServices.QElem* arg_tmTaskPtr, long arg_count) =>
+        ((delegate* unmanaged<CoreServices.QElem*, long, void>) ObjCRuntime.Export(ref Cache_PrimeTime.Value, Native.Library, "PrimeTime"))(arg_tmTaskPtr, arg_count);
     private static class Cache_RmvTime { internal static nint Value; }
-    public static void RmvTime(void* arg_tmTaskPtr) =>
-        ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_RmvTime.Value, Native.Library, "RmvTime"))(arg_tmTaskPtr);
+    public static void RmvTime(CoreServices.QElem* arg_tmTaskPtr) =>
+        ((delegate* unmanaged<CoreServices.QElem*, void>) ObjCRuntime.Export(ref Cache_RmvTime.Value, Native.Library, "RmvTime"))(arg_tmTaskPtr);
     private static class Cache_InstallTimeTask { internal static nint Value; }
-    public static short InstallTimeTask(void* arg_tmTaskPtr) =>
-        ((delegate* unmanaged<void*, short>) ObjCRuntime.Export(ref Cache_InstallTimeTask.Value, Native.Library, "InstallTimeTask"))(arg_tmTaskPtr);
+    public static short InstallTimeTask(CoreServices.QElem* arg_tmTaskPtr) =>
+        ((delegate* unmanaged<CoreServices.QElem*, short>) ObjCRuntime.Export(ref Cache_InstallTimeTask.Value, Native.Library, "InstallTimeTask"))(arg_tmTaskPtr);
     private static class Cache_InstallXTimeTask { internal static nint Value; }
-    public static short InstallXTimeTask(void* arg_tmTaskPtr) =>
-        ((delegate* unmanaged<void*, short>) ObjCRuntime.Export(ref Cache_InstallXTimeTask.Value, Native.Library, "InstallXTimeTask"))(arg_tmTaskPtr);
+    public static short InstallXTimeTask(CoreServices.QElem* arg_tmTaskPtr) =>
+        ((delegate* unmanaged<CoreServices.QElem*, short>) ObjCRuntime.Export(ref Cache_InstallXTimeTask.Value, Native.Library, "InstallXTimeTask"))(arg_tmTaskPtr);
     private static class Cache_PrimeTimeTask { internal static nint Value; }
-    public static short PrimeTimeTask(void* arg_tmTaskPtr, long arg_count) =>
-        ((delegate* unmanaged<void*, long, short>) ObjCRuntime.Export(ref Cache_PrimeTimeTask.Value, Native.Library, "PrimeTimeTask"))(arg_tmTaskPtr, arg_count);
+    public static short PrimeTimeTask(CoreServices.QElem* arg_tmTaskPtr, long arg_count) =>
+        ((delegate* unmanaged<CoreServices.QElem*, long, short>) ObjCRuntime.Export(ref Cache_PrimeTimeTask.Value, Native.Library, "PrimeTimeTask"))(arg_tmTaskPtr, arg_count);
     private static class Cache_RemoveTimeTask { internal static nint Value; }
-    public static short RemoveTimeTask(void* arg_tmTaskPtr) =>
-        ((delegate* unmanaged<void*, short>) ObjCRuntime.Export(ref Cache_RemoveTimeTask.Value, Native.Library, "RemoveTimeTask"))(arg_tmTaskPtr);
+    public static short RemoveTimeTask(CoreServices.QElem* arg_tmTaskPtr) =>
+        ((delegate* unmanaged<CoreServices.QElem*, short>) ObjCRuntime.Export(ref Cache_RemoveTimeTask.Value, Native.Library, "RemoveTimeTask"))(arg_tmTaskPtr);
     private static class Cache_NewTimerUPP { internal static nint Value; }
     public static void* NewTimerUPP(void* arg_userRoutine) =>
         ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_NewTimerUPP.Value, Native.Library, "NewTimerUPP"))(arg_userRoutine);
@@ -4318,14 +12386,14 @@ public static unsafe partial class CoreServices
     public static byte KCIsInteractionAllowed() =>
         ((delegate* unmanaged<byte>) ObjCRuntime.Export(ref Cache_KCIsInteractionAllowed.Value, Native.Library, "KCIsInteractionAllowed"))();
     private static class Cache_KCMakeKCRefFromFSRef { internal static nint Value; }
-    public static int KCMakeKCRefFromFSRef(void* arg_keychainFSRef, void** arg_keychain) =>
-        ((delegate* unmanaged<void*, void**, int>) ObjCRuntime.Export(ref Cache_KCMakeKCRefFromFSRef.Value, Native.Library, "KCMakeKCRefFromFSRef"))(arg_keychainFSRef, arg_keychain);
+    public static int KCMakeKCRefFromFSRef(CoreServices.FSRef* arg_keychainFSRef, void** arg_keychain) =>
+        ((delegate* unmanaged<CoreServices.FSRef*, void**, int>) ObjCRuntime.Export(ref Cache_KCMakeKCRefFromFSRef.Value, Native.Library, "KCMakeKCRefFromFSRef"))(arg_keychainFSRef, arg_keychain);
     private static class Cache_KCMakeKCRefFromAlias { internal static nint Value; }
-    public static int KCMakeKCRefFromAlias(void** arg_keychainAlias, void** arg_keychain) =>
-        ((delegate* unmanaged<void**, void**, int>) ObjCRuntime.Export(ref Cache_KCMakeKCRefFromAlias.Value, Native.Library, "KCMakeKCRefFromAlias"))(arg_keychainAlias, arg_keychain);
+    public static int KCMakeKCRefFromAlias(CoreServices.AliasRecord** arg_keychainAlias, void** arg_keychain) =>
+        ((delegate* unmanaged<CoreServices.AliasRecord**, void**, int>) ObjCRuntime.Export(ref Cache_KCMakeKCRefFromAlias.Value, Native.Library, "KCMakeKCRefFromAlias"))(arg_keychainAlias, arg_keychain);
     private static class Cache_KCMakeAliasFromKCRef { internal static nint Value; }
-    public static int KCMakeAliasFromKCRef(void* arg_keychain, void*** arg_keychainAlias) =>
-        ((delegate* unmanaged<void*, void***, int>) ObjCRuntime.Export(ref Cache_KCMakeAliasFromKCRef.Value, Native.Library, "KCMakeAliasFromKCRef"))(arg_keychain, arg_keychainAlias);
+    public static int KCMakeAliasFromKCRef(void* arg_keychain, CoreServices.AliasRecord*** arg_keychainAlias) =>
+        ((delegate* unmanaged<void*, CoreServices.AliasRecord***, int>) ObjCRuntime.Export(ref Cache_KCMakeAliasFromKCRef.Value, Native.Library, "KCMakeAliasFromKCRef"))(arg_keychain, arg_keychainAlias);
     private static class Cache_KCReleaseKeychain { internal static nint Value; }
     public static int KCReleaseKeychain(void** arg_keychain) =>
         ((delegate* unmanaged<void**, int>) ObjCRuntime.Export(ref Cache_KCReleaseKeychain.Value, Native.Library, "KCReleaseKeychain"))(arg_keychain);
@@ -4357,8 +12425,8 @@ public static unsafe partial class CoreServices
     public static void DisposeKCCallbackUPP(void* arg_userUPP) =>
         ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_DisposeKCCallbackUPP.Value, Native.Library, "DisposeKCCallbackUPP"))(arg_userUPP);
     private static class Cache_InvokeKCCallbackUPP { internal static nint Value; }
-    public static int InvokeKCCallbackUPP(ushort arg_keychainEvent, void* arg_info, void* arg_userContext, void* arg_userUPP) =>
-        ((delegate* unmanaged<ushort, void*, void*, void*, int>) ObjCRuntime.Export(ref Cache_InvokeKCCallbackUPP.Value, Native.Library, "InvokeKCCallbackUPP"))(arg_keychainEvent, arg_info, arg_userContext, arg_userUPP);
+    public static int InvokeKCCallbackUPP(ushort arg_keychainEvent, CoreServices.KCCallbackInfo* arg_info, void* arg_userContext, void* arg_userUPP) =>
+        ((delegate* unmanaged<ushort, CoreServices.KCCallbackInfo*, void*, void*, int>) ObjCRuntime.Export(ref Cache_InvokeKCCallbackUPP.Value, Native.Library, "InvokeKCCallbackUPP"))(arg_keychainEvent, arg_info, arg_userContext, arg_userUPP);
     private static class Cache_KCFindAppleSharePassword { internal static nint Value; }
     public static int KCFindAppleSharePassword(byte** arg_serverSignature, byte* arg_serverAddress, byte* arg_serverName, byte* arg_volumeName, byte* arg_accountName, uint arg_maxLength, void* arg_passwordData, uint* arg_actualLength, void** arg_item) =>
         ((delegate* unmanaged<byte**, byte*, byte*, byte*, byte*, uint, void*, uint*, void**, int>) ObjCRuntime.Export(ref Cache_KCFindAppleSharePassword.Value, Native.Library, "KCFindAppleSharePassword"))(arg_serverSignature, arg_serverAddress, arg_serverName, arg_volumeName, arg_accountName, arg_maxLength, arg_passwordData, arg_actualLength, arg_item);
@@ -4531,23 +12599,23 @@ public static unsafe partial class CoreServices
     public static short GetIconRefFromFolder(short arg_vRefNum, int arg_parentFolderID, int arg_folderID, sbyte arg_attributes, sbyte arg_accessPrivileges, void** arg_theIconRef) =>
         ((delegate* unmanaged<short, int, int, sbyte, sbyte, void**, short>) ObjCRuntime.Export(ref Cache_GetIconRefFromFolder.Value, Native.Library, "GetIconRefFromFolder"))(arg_vRefNum, arg_parentFolderID, arg_folderID, arg_attributes, arg_accessPrivileges, arg_theIconRef);
     private static class Cache_GetIconRefFromFileInfo { internal static nint Value; }
-    public static int GetIconRefFromFileInfo(void* arg_inRef, ulong arg_inFileNameLength, ushort* arg_inFileName, uint arg_inWhichInfo, void* arg_inCatalogInfo, uint arg_inUsageFlags, void** arg_outIconRef, short* arg_outLabel) =>
-        ((delegate* unmanaged<void*, ulong, ushort*, uint, void*, uint, void**, short*, int>) ObjCRuntime.Export(ref Cache_GetIconRefFromFileInfo.Value, Native.Library, "GetIconRefFromFileInfo"))(arg_inRef, arg_inFileNameLength, arg_inFileName, arg_inWhichInfo, arg_inCatalogInfo, arg_inUsageFlags, arg_outIconRef, arg_outLabel);
+    public static int GetIconRefFromFileInfo(CoreServices.FSRef* arg_inRef, ulong arg_inFileNameLength, ushort* arg_inFileName, uint arg_inWhichInfo, CoreServices.FSCatalogInfo* arg_inCatalogInfo, uint arg_inUsageFlags, void** arg_outIconRef, short* arg_outLabel) =>
+        ((delegate* unmanaged<CoreServices.FSRef*, ulong, ushort*, uint, CoreServices.FSCatalogInfo*, uint, void**, short*, int>) ObjCRuntime.Export(ref Cache_GetIconRefFromFileInfo.Value, Native.Library, "GetIconRefFromFileInfo"))(arg_inRef, arg_inFileNameLength, arg_inFileName, arg_inWhichInfo, arg_inCatalogInfo, arg_inUsageFlags, arg_outIconRef, arg_outLabel);
     private static class Cache_GetIconRefFromTypeInfo { internal static nint Value; }
     public static short GetIconRefFromTypeInfo(uint arg_inCreator, uint arg_inType, void* arg_inExtension, void* arg_inMIMEType, uint arg_inUsageFlags, void** arg_outIconRef) =>
         ((delegate* unmanaged<uint, uint, void*, void*, uint, void**, short>) ObjCRuntime.Export(ref Cache_GetIconRefFromTypeInfo.Value, Native.Library, "GetIconRefFromTypeInfo"))(arg_inCreator, arg_inType, arg_inExtension, arg_inMIMEType, arg_inUsageFlags, arg_outIconRef);
     private static class Cache_GetIconRefFromIconFamilyPtr { internal static nint Value; }
-    public static int GetIconRefFromIconFamilyPtr(void* arg_inIconFamilyPtr, long arg_inSize, void** arg_outIconRef) =>
-        ((delegate* unmanaged<void*, long, void**, int>) ObjCRuntime.Export(ref Cache_GetIconRefFromIconFamilyPtr.Value, Native.Library, "GetIconRefFromIconFamilyPtr"))(arg_inIconFamilyPtr, arg_inSize, arg_outIconRef);
+    public static int GetIconRefFromIconFamilyPtr(CoreServices.IconFamilyResource* arg_inIconFamilyPtr, long arg_inSize, void** arg_outIconRef) =>
+        ((delegate* unmanaged<CoreServices.IconFamilyResource*, long, void**, int>) ObjCRuntime.Export(ref Cache_GetIconRefFromIconFamilyPtr.Value, Native.Library, "GetIconRefFromIconFamilyPtr"))(arg_inIconFamilyPtr, arg_inSize, arg_outIconRef);
     private static class Cache_GetIconRefFromComponent { internal static nint Value; }
-    public static int GetIconRefFromComponent(void* arg_inComponent, void** arg_outIconRef) =>
-        ((delegate* unmanaged<void*, void**, int>) ObjCRuntime.Export(ref Cache_GetIconRefFromComponent.Value, Native.Library, "GetIconRefFromComponent"))(arg_inComponent, arg_outIconRef);
+    public static int GetIconRefFromComponent(CoreServices.ComponentRecord* arg_inComponent, void** arg_outIconRef) =>
+        ((delegate* unmanaged<CoreServices.ComponentRecord*, void**, int>) ObjCRuntime.Export(ref Cache_GetIconRefFromComponent.Value, Native.Library, "GetIconRefFromComponent"))(arg_inComponent, arg_outIconRef);
     private static class Cache_RegisterIconRefFromIconFamily { internal static nint Value; }
-    public static short RegisterIconRefFromIconFamily(uint arg_creator, uint arg_iconType, void** arg_iconFamily, void** arg_theIconRef) =>
-        ((delegate* unmanaged<uint, uint, void**, void**, short>) ObjCRuntime.Export(ref Cache_RegisterIconRefFromIconFamily.Value, Native.Library, "RegisterIconRefFromIconFamily"))(arg_creator, arg_iconType, arg_iconFamily, arg_theIconRef);
+    public static short RegisterIconRefFromIconFamily(uint arg_creator, uint arg_iconType, CoreServices.IconFamilyResource** arg_iconFamily, void** arg_theIconRef) =>
+        ((delegate* unmanaged<uint, uint, CoreServices.IconFamilyResource**, void**, short>) ObjCRuntime.Export(ref Cache_RegisterIconRefFromIconFamily.Value, Native.Library, "RegisterIconRefFromIconFamily"))(arg_creator, arg_iconType, arg_iconFamily, arg_theIconRef);
     private static class Cache_RegisterIconRefFromFSRef { internal static nint Value; }
-    public static int RegisterIconRefFromFSRef(uint arg_creator, uint arg_iconType, void* arg_iconFile, void** arg_theIconRef) =>
-        ((delegate* unmanaged<uint, uint, void*, void**, int>) ObjCRuntime.Export(ref Cache_RegisterIconRefFromFSRef.Value, Native.Library, "RegisterIconRefFromFSRef"))(arg_creator, arg_iconType, arg_iconFile, arg_theIconRef);
+    public static int RegisterIconRefFromFSRef(uint arg_creator, uint arg_iconType, CoreServices.FSRef* arg_iconFile, void** arg_theIconRef) =>
+        ((delegate* unmanaged<uint, uint, CoreServices.FSRef*, void**, int>) ObjCRuntime.Export(ref Cache_RegisterIconRefFromFSRef.Value, Native.Library, "RegisterIconRefFromFSRef"))(arg_creator, arg_iconType, arg_iconFile, arg_theIconRef);
     private static class Cache_UnregisterIconRef { internal static nint Value; }
     public static short UnregisterIconRef(uint arg_creator, uint arg_iconType) =>
         ((delegate* unmanaged<uint, uint, short>) ObjCRuntime.Export(ref Cache_UnregisterIconRef.Value, Native.Library, "UnregisterIconRef"))(arg_creator, arg_iconType);
@@ -4579,8 +12647,8 @@ public static unsafe partial class CoreServices
     public static short GetCustomIconsEnabled(short arg_vRefNum, byte* arg_customIconsEnabled) =>
         ((delegate* unmanaged<short, byte*, short>) ObjCRuntime.Export(ref Cache_GetCustomIconsEnabled.Value, Native.Library, "GetCustomIconsEnabled"))(arg_vRefNum, arg_customIconsEnabled);
     private static class Cache_ReadIconFromFSRef { internal static nint Value; }
-    public static int ReadIconFromFSRef(void* arg_ref, void*** arg_iconFamily) =>
-        ((delegate* unmanaged<void*, void***, int>) ObjCRuntime.Export(ref Cache_ReadIconFromFSRef.Value, Native.Library, "ReadIconFromFSRef"))(arg_ref, arg_iconFamily);
+    public static int ReadIconFromFSRef(CoreServices.FSRef* arg_ref, CoreServices.IconFamilyResource*** arg_iconFamily) =>
+        ((delegate* unmanaged<CoreServices.FSRef*, CoreServices.IconFamilyResource***, int>) ObjCRuntime.Export(ref Cache_ReadIconFromFSRef.Value, Native.Library, "ReadIconFromFSRef"))(arg_ref, arg_iconFamily);
     private static class Cache_LSCopyDefaultApplicationURLForURL { internal static nint Value; }
     public static void* LSCopyDefaultApplicationURLForURL(void* arg_inURL, CoreServices.LSRolesMask arg_inRoleMask, void** arg_outError) =>
         ((delegate* unmanaged<void*, CoreServices.LSRolesMask, void**, void*>) ObjCRuntime.Export(ref Cache_LSCopyDefaultApplicationURLForURL.Value, Native.Library, "LSCopyDefaultApplicationURLForURL"))(arg_inURL, arg_inRoleMask, arg_outError);
@@ -4621,26 +12689,26 @@ public static unsafe partial class CoreServices
     public static int LSCopyItemInfoForURL(void* arg_inURL, CoreServices.LSRequestedInfo arg_inWhichInfo, CoreServices.LSItemInfoRecord* arg_outItemInfo) =>
         ((delegate* unmanaged<void*, CoreServices.LSRequestedInfo, CoreServices.LSItemInfoRecord*, int>) ObjCRuntime.Export(ref Cache_LSCopyItemInfoForURL.Value, Native.Library, "LSCopyItemInfoForURL"))(arg_inURL, arg_inWhichInfo, arg_outItemInfo);
     private static class Cache_LSCopyItemInfoForRef { internal static nint Value; }
-    public static int LSCopyItemInfoForRef(void* arg_inItemRef, CoreServices.LSRequestedInfo arg_inWhichInfo, CoreServices.LSItemInfoRecord* arg_outItemInfo) =>
-        ((delegate* unmanaged<void*, CoreServices.LSRequestedInfo, CoreServices.LSItemInfoRecord*, int>) ObjCRuntime.Export(ref Cache_LSCopyItemInfoForRef.Value, Native.Library, "LSCopyItemInfoForRef"))(arg_inItemRef, arg_inWhichInfo, arg_outItemInfo);
+    public static int LSCopyItemInfoForRef(CoreServices.FSRef* arg_inItemRef, CoreServices.LSRequestedInfo arg_inWhichInfo, CoreServices.LSItemInfoRecord* arg_outItemInfo) =>
+        ((delegate* unmanaged<CoreServices.FSRef*, CoreServices.LSRequestedInfo, CoreServices.LSItemInfoRecord*, int>) ObjCRuntime.Export(ref Cache_LSCopyItemInfoForRef.Value, Native.Library, "LSCopyItemInfoForRef"))(arg_inItemRef, arg_inWhichInfo, arg_outItemInfo);
     private static class Cache_LSGetExtensionInfo { internal static nint Value; }
     public static int LSGetExtensionInfo(ulong arg_inNameLen, ushort* arg_inNameBuffer, ulong* arg_outExtStartIndex) =>
         ((delegate* unmanaged<ulong, ushort*, ulong*, int>) ObjCRuntime.Export(ref Cache_LSGetExtensionInfo.Value, Native.Library, "LSGetExtensionInfo"))(arg_inNameLen, arg_inNameBuffer, arg_outExtStartIndex);
     private static class Cache_LSCopyDisplayNameForRef { internal static nint Value; }
-    public static int LSCopyDisplayNameForRef(void* arg_inRef, void** arg_outDisplayName) =>
-        ((delegate* unmanaged<void*, void**, int>) ObjCRuntime.Export(ref Cache_LSCopyDisplayNameForRef.Value, Native.Library, "LSCopyDisplayNameForRef"))(arg_inRef, arg_outDisplayName);
+    public static int LSCopyDisplayNameForRef(CoreServices.FSRef* arg_inRef, void** arg_outDisplayName) =>
+        ((delegate* unmanaged<CoreServices.FSRef*, void**, int>) ObjCRuntime.Export(ref Cache_LSCopyDisplayNameForRef.Value, Native.Library, "LSCopyDisplayNameForRef"))(arg_inRef, arg_outDisplayName);
     private static class Cache_LSCopyDisplayNameForURL { internal static nint Value; }
     public static int LSCopyDisplayNameForURL(void* arg_inURL, void** arg_outDisplayName) =>
         ((delegate* unmanaged<void*, void**, int>) ObjCRuntime.Export(ref Cache_LSCopyDisplayNameForURL.Value, Native.Library, "LSCopyDisplayNameForURL"))(arg_inURL, arg_outDisplayName);
     private static class Cache_LSSetExtensionHiddenForRef { internal static nint Value; }
-    public static int LSSetExtensionHiddenForRef(void* arg_inRef, byte arg_inHide) =>
-        ((delegate* unmanaged<void*, byte, int>) ObjCRuntime.Export(ref Cache_LSSetExtensionHiddenForRef.Value, Native.Library, "LSSetExtensionHiddenForRef"))(arg_inRef, arg_inHide);
+    public static int LSSetExtensionHiddenForRef(CoreServices.FSRef* arg_inRef, byte arg_inHide) =>
+        ((delegate* unmanaged<CoreServices.FSRef*, byte, int>) ObjCRuntime.Export(ref Cache_LSSetExtensionHiddenForRef.Value, Native.Library, "LSSetExtensionHiddenForRef"))(arg_inRef, arg_inHide);
     private static class Cache_LSSetExtensionHiddenForURL { internal static nint Value; }
     public static int LSSetExtensionHiddenForURL(void* arg_inURL, byte arg_inHide) =>
         ((delegate* unmanaged<void*, byte, int>) ObjCRuntime.Export(ref Cache_LSSetExtensionHiddenForURL.Value, Native.Library, "LSSetExtensionHiddenForURL"))(arg_inURL, arg_inHide);
     private static class Cache_LSCopyKindStringForRef { internal static nint Value; }
-    public static int LSCopyKindStringForRef(void* arg_inFSRef, void** arg_outKindString) =>
-        ((delegate* unmanaged<void*, void**, int>) ObjCRuntime.Export(ref Cache_LSCopyKindStringForRef.Value, Native.Library, "LSCopyKindStringForRef"))(arg_inFSRef, arg_outKindString);
+    public static int LSCopyKindStringForRef(CoreServices.FSRef* arg_inFSRef, void** arg_outKindString) =>
+        ((delegate* unmanaged<CoreServices.FSRef*, void**, int>) ObjCRuntime.Export(ref Cache_LSCopyKindStringForRef.Value, Native.Library, "LSCopyKindStringForRef"))(arg_inFSRef, arg_outKindString);
     private static class Cache_LSCopyKindStringForURL { internal static nint Value; }
     public static int LSCopyKindStringForURL(void* arg_inURL, void** arg_outKindString) =>
         ((delegate* unmanaged<void*, void**, int>) ObjCRuntime.Export(ref Cache_LSCopyKindStringForURL.Value, Native.Library, "LSCopyKindStringForURL"))(arg_inURL, arg_outKindString);
@@ -4651,35 +12719,35 @@ public static unsafe partial class CoreServices
     public static int LSCopyKindStringForMIMEType(void* arg_inMIMEType, void** arg_outKindString) =>
         ((delegate* unmanaged<void*, void**, int>) ObjCRuntime.Export(ref Cache_LSCopyKindStringForMIMEType.Value, Native.Library, "LSCopyKindStringForMIMEType"))(arg_inMIMEType, arg_outKindString);
     private static class Cache_LSGetApplicationForItem { internal static nint Value; }
-    public static int LSGetApplicationForItem(void* arg_inItemRef, CoreServices.LSRolesMask arg_inRoleMask, void* arg_outAppRef, void** arg_outAppURL) =>
-        ((delegate* unmanaged<void*, CoreServices.LSRolesMask, void*, void**, int>) ObjCRuntime.Export(ref Cache_LSGetApplicationForItem.Value, Native.Library, "LSGetApplicationForItem"))(arg_inItemRef, arg_inRoleMask, arg_outAppRef, arg_outAppURL);
+    public static int LSGetApplicationForItem(CoreServices.FSRef* arg_inItemRef, CoreServices.LSRolesMask arg_inRoleMask, CoreServices.FSRef* arg_outAppRef, void** arg_outAppURL) =>
+        ((delegate* unmanaged<CoreServices.FSRef*, CoreServices.LSRolesMask, CoreServices.FSRef*, void**, int>) ObjCRuntime.Export(ref Cache_LSGetApplicationForItem.Value, Native.Library, "LSGetApplicationForItem"))(arg_inItemRef, arg_inRoleMask, arg_outAppRef, arg_outAppURL);
     private static class Cache_LSGetApplicationForInfo { internal static nint Value; }
-    public static int LSGetApplicationForInfo(uint arg_inType, uint arg_inCreator, void* arg_inExtension, CoreServices.LSRolesMask arg_inRoleMask, void* arg_outAppRef, void** arg_outAppURL) =>
-        ((delegate* unmanaged<uint, uint, void*, CoreServices.LSRolesMask, void*, void**, int>) ObjCRuntime.Export(ref Cache_LSGetApplicationForInfo.Value, Native.Library, "LSGetApplicationForInfo"))(arg_inType, arg_inCreator, arg_inExtension, arg_inRoleMask, arg_outAppRef, arg_outAppURL);
+    public static int LSGetApplicationForInfo(uint arg_inType, uint arg_inCreator, void* arg_inExtension, CoreServices.LSRolesMask arg_inRoleMask, CoreServices.FSRef* arg_outAppRef, void** arg_outAppURL) =>
+        ((delegate* unmanaged<uint, uint, void*, CoreServices.LSRolesMask, CoreServices.FSRef*, void**, int>) ObjCRuntime.Export(ref Cache_LSGetApplicationForInfo.Value, Native.Library, "LSGetApplicationForInfo"))(arg_inType, arg_inCreator, arg_inExtension, arg_inRoleMask, arg_outAppRef, arg_outAppURL);
     private static class Cache_LSCopyApplicationForMIMEType { internal static nint Value; }
     public static int LSCopyApplicationForMIMEType(void* arg_inMIMEType, CoreServices.LSRolesMask arg_inRoleMask, void** arg_outAppURL) =>
         ((delegate* unmanaged<void*, CoreServices.LSRolesMask, void**, int>) ObjCRuntime.Export(ref Cache_LSCopyApplicationForMIMEType.Value, Native.Library, "LSCopyApplicationForMIMEType"))(arg_inMIMEType, arg_inRoleMask, arg_outAppURL);
     private static class Cache_LSGetApplicationForURL { internal static nint Value; }
-    public static int LSGetApplicationForURL(void* arg_inURL, CoreServices.LSRolesMask arg_inRoleMask, void* arg_outAppRef, void** arg_outAppURL) =>
-        ((delegate* unmanaged<void*, CoreServices.LSRolesMask, void*, void**, int>) ObjCRuntime.Export(ref Cache_LSGetApplicationForURL.Value, Native.Library, "LSGetApplicationForURL"))(arg_inURL, arg_inRoleMask, arg_outAppRef, arg_outAppURL);
+    public static int LSGetApplicationForURL(void* arg_inURL, CoreServices.LSRolesMask arg_inRoleMask, CoreServices.FSRef* arg_outAppRef, void** arg_outAppURL) =>
+        ((delegate* unmanaged<void*, CoreServices.LSRolesMask, CoreServices.FSRef*, void**, int>) ObjCRuntime.Export(ref Cache_LSGetApplicationForURL.Value, Native.Library, "LSGetApplicationForURL"))(arg_inURL, arg_inRoleMask, arg_outAppRef, arg_outAppURL);
     private static class Cache_LSFindApplicationForInfo { internal static nint Value; }
-    public static int LSFindApplicationForInfo(uint arg_inCreator, void* arg_inBundleID, void* arg_inName, void* arg_outAppRef, void** arg_outAppURL) =>
-        ((delegate* unmanaged<uint, void*, void*, void*, void**, int>) ObjCRuntime.Export(ref Cache_LSFindApplicationForInfo.Value, Native.Library, "LSFindApplicationForInfo"))(arg_inCreator, arg_inBundleID, arg_inName, arg_outAppRef, arg_outAppURL);
+    public static int LSFindApplicationForInfo(uint arg_inCreator, void* arg_inBundleID, void* arg_inName, CoreServices.FSRef* arg_outAppRef, void** arg_outAppURL) =>
+        ((delegate* unmanaged<uint, void*, void*, CoreServices.FSRef*, void**, int>) ObjCRuntime.Export(ref Cache_LSFindApplicationForInfo.Value, Native.Library, "LSFindApplicationForInfo"))(arg_inCreator, arg_inBundleID, arg_inName, arg_outAppRef, arg_outAppURL);
     private static class Cache_LSCanRefAcceptItem { internal static nint Value; }
-    public static int LSCanRefAcceptItem(void* arg_inItemFSRef, void* arg_inTargetRef, CoreServices.LSRolesMask arg_inRoleMask, CoreServices.LSAcceptanceFlags arg_inFlags, byte* arg_outAcceptsItem) =>
-        ((delegate* unmanaged<void*, void*, CoreServices.LSRolesMask, CoreServices.LSAcceptanceFlags, byte*, int>) ObjCRuntime.Export(ref Cache_LSCanRefAcceptItem.Value, Native.Library, "LSCanRefAcceptItem"))(arg_inItemFSRef, arg_inTargetRef, arg_inRoleMask, arg_inFlags, arg_outAcceptsItem);
+    public static int LSCanRefAcceptItem(CoreServices.FSRef* arg_inItemFSRef, CoreServices.FSRef* arg_inTargetRef, CoreServices.LSRolesMask arg_inRoleMask, CoreServices.LSAcceptanceFlags arg_inFlags, byte* arg_outAcceptsItem) =>
+        ((delegate* unmanaged<CoreServices.FSRef*, CoreServices.FSRef*, CoreServices.LSRolesMask, CoreServices.LSAcceptanceFlags, byte*, int>) ObjCRuntime.Export(ref Cache_LSCanRefAcceptItem.Value, Native.Library, "LSCanRefAcceptItem"))(arg_inItemFSRef, arg_inTargetRef, arg_inRoleMask, arg_inFlags, arg_outAcceptsItem);
     private static class Cache_LSRegisterFSRef { internal static nint Value; }
-    public static int LSRegisterFSRef(void* arg_inRef, byte arg_inUpdate) =>
-        ((delegate* unmanaged<void*, byte, int>) ObjCRuntime.Export(ref Cache_LSRegisterFSRef.Value, Native.Library, "LSRegisterFSRef"))(arg_inRef, arg_inUpdate);
+    public static int LSRegisterFSRef(CoreServices.FSRef* arg_inRef, byte arg_inUpdate) =>
+        ((delegate* unmanaged<CoreServices.FSRef*, byte, int>) ObjCRuntime.Export(ref Cache_LSRegisterFSRef.Value, Native.Library, "LSRegisterFSRef"))(arg_inRef, arg_inUpdate);
     private static class Cache_LSCopyItemAttribute { internal static nint Value; }
-    public static int LSCopyItemAttribute(void* arg_inItem, CoreServices.LSRolesMask arg_inRoles, void* arg_inAttributeName, void** arg_outValue) =>
-        ((delegate* unmanaged<void*, CoreServices.LSRolesMask, void*, void**, int>) ObjCRuntime.Export(ref Cache_LSCopyItemAttribute.Value, Native.Library, "LSCopyItemAttribute"))(arg_inItem, arg_inRoles, arg_inAttributeName, arg_outValue);
+    public static int LSCopyItemAttribute(CoreServices.FSRef* arg_inItem, CoreServices.LSRolesMask arg_inRoles, void* arg_inAttributeName, void** arg_outValue) =>
+        ((delegate* unmanaged<CoreServices.FSRef*, CoreServices.LSRolesMask, void*, void**, int>) ObjCRuntime.Export(ref Cache_LSCopyItemAttribute.Value, Native.Library, "LSCopyItemAttribute"))(arg_inItem, arg_inRoles, arg_inAttributeName, arg_outValue);
     private static class Cache_LSCopyItemAttributes { internal static nint Value; }
-    public static int LSCopyItemAttributes(void* arg_inItem, CoreServices.LSRolesMask arg_inRoles, void* arg_inAttributeNames, void** arg_outValues) =>
-        ((delegate* unmanaged<void*, CoreServices.LSRolesMask, void*, void**, int>) ObjCRuntime.Export(ref Cache_LSCopyItemAttributes.Value, Native.Library, "LSCopyItemAttributes"))(arg_inItem, arg_inRoles, arg_inAttributeNames, arg_outValues);
+    public static int LSCopyItemAttributes(CoreServices.FSRef* arg_inItem, CoreServices.LSRolesMask arg_inRoles, void* arg_inAttributeNames, void** arg_outValues) =>
+        ((delegate* unmanaged<CoreServices.FSRef*, CoreServices.LSRolesMask, void*, void**, int>) ObjCRuntime.Export(ref Cache_LSCopyItemAttributes.Value, Native.Library, "LSCopyItemAttributes"))(arg_inItem, arg_inRoles, arg_inAttributeNames, arg_outValues);
     private static class Cache_LSSetItemAttribute { internal static nint Value; }
-    public static int LSSetItemAttribute(void* arg_inItem, CoreServices.LSRolesMask arg_inRoles, void* arg_inAttributeName, void* arg_inValue) =>
-        ((delegate* unmanaged<void*, CoreServices.LSRolesMask, void*, void*, int>) ObjCRuntime.Export(ref Cache_LSSetItemAttribute.Value, Native.Library, "LSSetItemAttribute"))(arg_inItem, arg_inRoles, arg_inAttributeName, arg_inValue);
+    public static int LSSetItemAttribute(CoreServices.FSRef* arg_inItem, CoreServices.LSRolesMask arg_inRoles, void* arg_inAttributeName, void* arg_inValue) =>
+        ((delegate* unmanaged<CoreServices.FSRef*, CoreServices.LSRolesMask, void*, void*, int>) ObjCRuntime.Export(ref Cache_LSSetItemAttribute.Value, Native.Library, "LSSetItemAttribute"))(arg_inItem, arg_inRoles, arg_inAttributeName, arg_inValue);
     private static class Cache_LSGetHandlerOptionsForContentType { internal static nint Value; }
     public static CoreServices.LSHandlerOptions LSGetHandlerOptionsForContentType(void* arg_inContentType) =>
         ((delegate* unmanaged<void*, CoreServices.LSHandlerOptions>) ObjCRuntime.Export(ref Cache_LSGetHandlerOptionsForContentType.Value, Native.Library, "LSGetHandlerOptionsForContentType"))(arg_inContentType);
@@ -4693,17 +12761,17 @@ public static unsafe partial class CoreServices
     public static int LSOpenFromURLSpec(CoreServices.LSLaunchURLSpec* arg_inLaunchSpec, void** arg_outLaunchedURL) =>
         ((delegate* unmanaged<CoreServices.LSLaunchURLSpec*, void**, int>) ObjCRuntime.Export(ref Cache_LSOpenFromURLSpec.Value, Native.Library, "LSOpenFromURLSpec"))(arg_inLaunchSpec, arg_outLaunchedURL);
     private static class Cache_LSOpenFSRef { internal static nint Value; }
-    public static int LSOpenFSRef(void* arg_inRef, void* arg_outLaunchedRef) =>
-        ((delegate* unmanaged<void*, void*, int>) ObjCRuntime.Export(ref Cache_LSOpenFSRef.Value, Native.Library, "LSOpenFSRef"))(arg_inRef, arg_outLaunchedRef);
+    public static int LSOpenFSRef(CoreServices.FSRef* arg_inRef, CoreServices.FSRef* arg_outLaunchedRef) =>
+        ((delegate* unmanaged<CoreServices.FSRef*, CoreServices.FSRef*, int>) ObjCRuntime.Export(ref Cache_LSOpenFSRef.Value, Native.Library, "LSOpenFSRef"))(arg_inRef, arg_outLaunchedRef);
     private static class Cache_LSOpenFromRefSpec { internal static nint Value; }
-    public static int LSOpenFromRefSpec(CoreServices.LSLaunchFSRefSpec* arg_inLaunchSpec, void* arg_outLaunchedRef) =>
-        ((delegate* unmanaged<CoreServices.LSLaunchFSRefSpec*, void*, int>) ObjCRuntime.Export(ref Cache_LSOpenFromRefSpec.Value, Native.Library, "LSOpenFromRefSpec"))(arg_inLaunchSpec, arg_outLaunchedRef);
+    public static int LSOpenFromRefSpec(CoreServices.LSLaunchFSRefSpec* arg_inLaunchSpec, CoreServices.FSRef* arg_outLaunchedRef) =>
+        ((delegate* unmanaged<CoreServices.LSLaunchFSRefSpec*, CoreServices.FSRef*, int>) ObjCRuntime.Export(ref Cache_LSOpenFromRefSpec.Value, Native.Library, "LSOpenFromRefSpec"))(arg_inLaunchSpec, arg_outLaunchedRef);
     private static class Cache_LSOpenApplication { internal static nint Value; }
     public static int LSOpenApplication(CoreServices.LSApplicationParameters* arg_appParams, void* arg_outPSN) =>
         ((delegate* unmanaged<CoreServices.LSApplicationParameters*, void*, int>) ObjCRuntime.Export(ref Cache_LSOpenApplication.Value, Native.Library, "LSOpenApplication"))(arg_appParams, arg_outPSN);
     private static class Cache_LSOpenItemsWithRole { internal static nint Value; }
-    public static int LSOpenItemsWithRole(void* arg_inItems, long arg_inItemCount, CoreServices.LSRolesMask arg_inRole, CoreServices.AEKeyDesc* arg_inAEParam, CoreServices.LSApplicationParameters* arg_inAppParams, void* arg_outPSNs, long arg_inMaxPSNCount) =>
-        ((delegate* unmanaged<void*, long, CoreServices.LSRolesMask, CoreServices.AEKeyDesc*, CoreServices.LSApplicationParameters*, void*, long, int>) ObjCRuntime.Export(ref Cache_LSOpenItemsWithRole.Value, Native.Library, "LSOpenItemsWithRole"))(arg_inItems, arg_inItemCount, arg_inRole, arg_inAEParam, arg_inAppParams, arg_outPSNs, arg_inMaxPSNCount);
+    public static int LSOpenItemsWithRole(CoreServices.FSRef* arg_inItems, long arg_inItemCount, CoreServices.LSRolesMask arg_inRole, CoreServices.AEKeyDesc* arg_inAEParam, CoreServices.LSApplicationParameters* arg_inAppParams, void* arg_outPSNs, long arg_inMaxPSNCount) =>
+        ((delegate* unmanaged<CoreServices.FSRef*, long, CoreServices.LSRolesMask, CoreServices.AEKeyDesc*, CoreServices.LSApplicationParameters*, void*, long, int>) ObjCRuntime.Export(ref Cache_LSOpenItemsWithRole.Value, Native.Library, "LSOpenItemsWithRole"))(arg_inItems, arg_inItemCount, arg_inRole, arg_inAEParam, arg_inAppParams, arg_outPSNs, arg_inMaxPSNCount);
     private static class Cache_LSOpenURLsWithRole { internal static nint Value; }
     public static int LSOpenURLsWithRole(void* arg_inURLs, CoreServices.LSRolesMask arg_inRole, CoreServices.AEKeyDesc* arg_inAEParam, CoreServices.LSApplicationParameters* arg_inAppParams, void* arg_outPSNs, long arg_inMaxPSNCount) =>
         ((delegate* unmanaged<void*, CoreServices.LSRolesMask, CoreServices.AEKeyDesc*, CoreServices.LSApplicationParameters*, void*, long, int>) ObjCRuntime.Export(ref Cache_LSOpenURLsWithRole.Value, Native.Library, "LSOpenURLsWithRole"))(arg_inURLs, arg_inRole, arg_inAEParam, arg_inAppParams, arg_outPSNs, arg_inMaxPSNCount);
@@ -5227,8 +13295,8 @@ public static unsafe partial class CoreServices
     public static void* LSSharedFileListInsertItemURL(void* arg_inList, void* arg_insertAfterThisItem, void* arg_inDisplayName, void* arg_inIconRef, void* arg_inURL, void* arg_inPropertiesToSet, void* arg_inPropertiesToClear) =>
         ((delegate* unmanaged<void*, void*, void*, void*, void*, void*, void*, void*>) ObjCRuntime.Export(ref Cache_LSSharedFileListInsertItemURL.Value, Native.Library, "LSSharedFileListInsertItemURL"))(arg_inList, arg_insertAfterThisItem, arg_inDisplayName, arg_inIconRef, arg_inURL, arg_inPropertiesToSet, arg_inPropertiesToClear);
     private static class Cache_LSSharedFileListInsertItemFSRef { internal static nint Value; }
-    public static void* LSSharedFileListInsertItemFSRef(void* arg_inList, void* arg_insertAfterThisItem, void* arg_inDisplayName, void* arg_inIconRef, void* arg_inFSRef, void* arg_inPropertiesToSet, void* arg_inPropertiesToClear) =>
-        ((delegate* unmanaged<void*, void*, void*, void*, void*, void*, void*, void*>) ObjCRuntime.Export(ref Cache_LSSharedFileListInsertItemFSRef.Value, Native.Library, "LSSharedFileListInsertItemFSRef"))(arg_inList, arg_insertAfterThisItem, arg_inDisplayName, arg_inIconRef, arg_inFSRef, arg_inPropertiesToSet, arg_inPropertiesToClear);
+    public static void* LSSharedFileListInsertItemFSRef(void* arg_inList, void* arg_insertAfterThisItem, void* arg_inDisplayName, void* arg_inIconRef, CoreServices.FSRef* arg_inFSRef, void* arg_inPropertiesToSet, void* arg_inPropertiesToClear) =>
+        ((delegate* unmanaged<void*, void*, void*, void*, CoreServices.FSRef*, void*, void*, void*>) ObjCRuntime.Export(ref Cache_LSSharedFileListInsertItemFSRef.Value, Native.Library, "LSSharedFileListInsertItemFSRef"))(arg_inList, arg_insertAfterThisItem, arg_inDisplayName, arg_inIconRef, arg_inFSRef, arg_inPropertiesToSet, arg_inPropertiesToClear);
     private static class Cache_LSSharedFileListItemMove { internal static nint Value; }
     public static int LSSharedFileListItemMove(void* arg_inList, void* arg_inItem, void* arg_inMoveAfterItem) =>
         ((delegate* unmanaged<void*, void*, void*, int>) ObjCRuntime.Export(ref Cache_LSSharedFileListItemMove.Value, Native.Library, "LSSharedFileListItemMove"))(arg_inList, arg_inItem, arg_inMoveAfterItem);
@@ -5248,8 +13316,8 @@ public static unsafe partial class CoreServices
     public static void* LSSharedFileListItemCopyDisplayName(void* arg_inItem) =>
         ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_LSSharedFileListItemCopyDisplayName.Value, Native.Library, "LSSharedFileListItemCopyDisplayName"))(arg_inItem);
     private static class Cache_LSSharedFileListItemResolve { internal static nint Value; }
-    public static int LSSharedFileListItemResolve(void* arg_inItem, uint arg_inFlags, void** arg_outURL, void* arg_outRef) =>
-        ((delegate* unmanaged<void*, uint, void**, void*, int>) ObjCRuntime.Export(ref Cache_LSSharedFileListItemResolve.Value, Native.Library, "LSSharedFileListItemResolve"))(arg_inItem, arg_inFlags, arg_outURL, arg_outRef);
+    public static int LSSharedFileListItemResolve(void* arg_inItem, uint arg_inFlags, void** arg_outURL, CoreServices.FSRef* arg_outRef) =>
+        ((delegate* unmanaged<void*, uint, void**, CoreServices.FSRef*, int>) ObjCRuntime.Export(ref Cache_LSSharedFileListItemResolve.Value, Native.Library, "LSSharedFileListItemResolve"))(arg_inItem, arg_inFlags, arg_outURL, arg_outRef);
     private static class Cache_LSSharedFileListItemCopyResolvedURL { internal static nint Value; }
     public static void* LSSharedFileListItemCopyResolvedURL(void* arg_inItem, uint arg_inFlags, void** arg_outError) =>
         ((delegate* unmanaged<void*, uint, void**, void*>) ObjCRuntime.Export(ref Cache_LSSharedFileListItemCopyResolvedURL.Value, Native.Library, "LSSharedFileListItemCopyResolvedURL"))(arg_inItem, arg_inFlags, arg_outError);

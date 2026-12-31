@@ -6605,6 +6605,33 @@ public static unsafe partial class Metal
         public void SetEndOfEncoderSampleIndex(nuint arg_endOfEncoderSampleIndex) =>
             ((delegate* unmanaged<nint, nint, nuint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetEndOfEncoderSampleIndex.Value, Native.Library, "setEndOfEncoderSampleIndex:"u8), arg_endOfEncoderSampleIndex);
     }
+    [StructLayout(LayoutKind.Explicit, Size = 12, Pack = 4)]
+    public partial struct MTLDispatchThreadgroupsIndirectArguments
+    {
+        [System.Runtime.CompilerServices.InlineArray(3)]
+        public struct Array_threadgroupsPerGrid { private uint _element0; }
+        [FieldOffset(0)] public Array_threadgroupsPerGrid threadgroupsPerGrid;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 24, Pack = 4)]
+    public partial struct MTLDispatchThreadsIndirectArguments
+    {
+        [System.Runtime.CompilerServices.InlineArray(3)]
+        public struct Array_threadsPerGrid { private uint _element0; }
+        [FieldOffset(0)] public Array_threadsPerGrid threadsPerGrid;
+        [System.Runtime.CompilerServices.InlineArray(3)]
+        public struct Array_threadsPerThreadgroup { private uint _element0; }
+        [FieldOffset(12)] public Array_threadsPerThreadgroup threadsPerThreadgroup;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 24, Pack = 4)]
+    public partial struct MTLStageInRegionIndirectArguments
+    {
+        [System.Runtime.CompilerServices.InlineArray(3)]
+        public struct Array_stageInOrigin { private uint _element0; }
+        [FieldOffset(0)] public Array_stageInOrigin stageInOrigin;
+        [System.Runtime.CompilerServices.InlineArray(3)]
+        public struct Array_stageInSize { private uint _element0; }
+        [FieldOffset(12)] public Array_stageInSize stageInSize;
+    }
     public readonly partial struct MTLVisibleFunctionTableProtocol(nint handle) : ObjCRuntime.IObjCObject
     {
         public nint Handle { get; } = handle;
@@ -6746,6 +6773,24 @@ public static unsafe partial class Metal
         [FieldOffset(8)] public uint patchStart;
         [FieldOffset(12)] public uint baseInstance;
     }
+    [StructLayout(LayoutKind.Explicit, Size = 12, Pack = 2)]
+    public partial struct MTLQuadTessellationFactorsHalf
+    {
+        [System.Runtime.CompilerServices.InlineArray(4)]
+        public struct Array_edgeTessellationFactor { private ushort _element0; }
+        [FieldOffset(0)] public Array_edgeTessellationFactor edgeTessellationFactor;
+        [System.Runtime.CompilerServices.InlineArray(2)]
+        public struct Array_insideTessellationFactor { private ushort _element0; }
+        [FieldOffset(8)] public Array_insideTessellationFactor insideTessellationFactor;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 8, Pack = 2)]
+    public partial struct MTLTriangleTessellationFactorsHalf
+    {
+        [System.Runtime.CompilerServices.InlineArray(3)]
+        public struct Array_edgeTessellationFactor { private ushort _element0; }
+        [FieldOffset(0)] public Array_edgeTessellationFactor edgeTessellationFactor;
+        [FieldOffset(6)] public ushort insideTessellationFactor;
+    }
     public readonly partial struct MTLLogicalToPhysicalColorAttachmentMap(nint handle) : ObjCRuntime.IObjCObject
     {
         public nint Handle { get; } = handle;
@@ -6846,6 +6891,28 @@ public static unsafe partial class Metal
         [FieldOffset(4)] public float y;
         [FieldOffset(8)] public float z;
         [FieldOffset(12)] public float w;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 48, Pack = 4)]
+    public partial struct MTLPackedFloat4x3
+    {
+        [System.Runtime.CompilerServices.InlineArray(4)]
+        public struct Array_columns { private Metal.MTLPackedFloat3 _element0; }
+        [FieldOffset(0)] public Array_columns columns;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 24, Pack = 4)]
+    public partial struct MTLAxisAlignedBoundingBox
+    {
+        [FieldOffset(0)] public Metal.MTLPackedFloat3 min;
+        [FieldOffset(12)] public Metal.MTLPackedFloat3 max;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 64, Pack = 4)]
+    public partial struct MTLComponentTransform
+    {
+        [FieldOffset(0)] public Metal.MTLPackedFloat3 scale;
+        [FieldOffset(12)] public Metal.MTLPackedFloat3 shear;
+        [FieldOffset(24)] public Metal.MTLPackedFloat3 pivot;
+        [FieldOffset(36)] public Metal.MTLPackedFloatQuaternion rotation;
+        [FieldOffset(52)] public Metal.MTLPackedFloat3 translation;
     }
     public readonly partial struct MTLAccelerationStructureGeometryDescriptor(nint handle) : ObjCRuntime.IObjCObject
     {
@@ -7400,6 +7467,25 @@ public static unsafe partial class Metal
         public void SetCurveEndCaps(Metal.MTLCurveEndCaps arg_curveEndCaps) =>
             ((delegate* unmanaged<nint, nint, Metal.MTLCurveEndCaps, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetCurveEndCaps.Value, Native.Library, "setCurveEndCaps:"u8), arg_curveEndCaps);
     }
+    [StructLayout(LayoutKind.Explicit, Size = 64, Pack = 4)]
+    public partial struct MTLAccelerationStructureInstanceDescriptor
+    {
+        [FieldOffset(0)] public Metal.MTLPackedFloat4x3 transformationMatrix;
+        [FieldOffset(48)] public Metal.MTLAccelerationStructureInstanceOptions options;
+        [FieldOffset(52)] public uint mask;
+        [FieldOffset(56)] public uint intersectionFunctionTableOffset;
+        [FieldOffset(60)] public uint accelerationStructureIndex;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 68, Pack = 4)]
+    public partial struct MTLAccelerationStructureUserIDInstanceDescriptor
+    {
+        [FieldOffset(0)] public Metal.MTLPackedFloat4x3 transformationMatrix;
+        [FieldOffset(48)] public Metal.MTLAccelerationStructureInstanceOptions options;
+        [FieldOffset(52)] public uint mask;
+        [FieldOffset(56)] public uint intersectionFunctionTableOffset;
+        [FieldOffset(60)] public uint accelerationStructureIndex;
+        [FieldOffset(64)] public uint userID;
+    }
     [StructLayout(LayoutKind.Explicit, Size = 44, Pack = 4)]
     public partial struct MTLAccelerationStructureMotionInstanceDescriptor
     {
@@ -7414,6 +7500,16 @@ public static unsafe partial class Metal
         [FieldOffset(32)] public Metal.MTLMotionBorderMode motionEndBorderMode;
         [FieldOffset(36)] public float motionStartTime;
         [FieldOffset(40)] public float motionEndTime;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 72, Pack = 8)]
+    public partial struct MTLIndirectAccelerationStructureInstanceDescriptor
+    {
+        [FieldOffset(0)] public Metal.MTLPackedFloat4x3 transformationMatrix;
+        [FieldOffset(48)] public Metal.MTLAccelerationStructureInstanceOptions options;
+        [FieldOffset(52)] public uint mask;
+        [FieldOffset(56)] public uint intersectionFunctionTableOffset;
+        [FieldOffset(60)] public uint userID;
+        [FieldOffset(64)] public Metal.MTLResourceID accelerationStructureID;
     }
     [StructLayout(LayoutKind.Explicit, Size = 48, Pack = 8)]
     public partial struct MTLIndirectAccelerationStructureMotionInstanceDescriptor

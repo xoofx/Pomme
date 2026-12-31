@@ -165,6 +165,19 @@ public static unsafe partial class CFNetwork
         kCFNetDiagnosticConnectionIndeterminate = unchecked((int)-66558),
         kCFNetDiagnosticConnectionDown = unchecked((int)-66557),
     }
+    public const uint kCFStreamErrorSOCKSSubDomainNone = unchecked((uint)0);
+    public const uint kCFStreamErrorSOCKSSubDomainVersionCode = unchecked((uint)1);
+    public const uint kCFStreamErrorSOCKS4SubDomainResponse = unchecked((uint)2);
+    public const uint kCFStreamErrorSOCKS5SubDomainUserPass = unchecked((uint)3);
+    public const uint kCFStreamErrorSOCKS5SubDomainMethod = unchecked((uint)4);
+    public const uint kCFStreamErrorSOCKS5SubDomainResponse = unchecked((uint)5);
+    public const uint kCFStreamErrorSOCKS5BadResponseAddr = unchecked((uint)1);
+    public const uint kCFStreamErrorSOCKS5BadState = unchecked((uint)2);
+    public const uint kCFStreamErrorSOCKSUnknownClientVersion = unchecked((uint)3);
+    public const uint kCFStreamErrorSOCKS4RequestFailed = unchecked((uint)91);
+    public const uint kCFStreamErrorSOCKS4IdentdFailed = unchecked((uint)92);
+    public const uint kCFStreamErrorSOCKS4IdConflict = unchecked((uint)93);
+    public const uint kSOCKS5NoAcceptableMethod = unchecked((uint)255);
     private static class Cache_CFHostGetTypeID { internal static nint Value; }
     public static ulong CFHostGetTypeID() =>
         ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_CFHostGetTypeID.Value, Native.Library, "CFHostGetTypeID"))();

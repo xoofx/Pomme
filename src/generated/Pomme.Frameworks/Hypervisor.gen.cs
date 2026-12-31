@@ -1998,6 +1998,7 @@ public static unsafe partial class Hypervisor
         HV_IPA_GRANULE_4KB = unchecked((uint)0),
         HV_IPA_GRANULE_16KB = unchecked((uint)1),
     }
+    public const uint HV_ALLOCATE_DEFAULT = unchecked((uint)0);
     private static class Cache_hv_vm_allocate { internal static nint Value; }
     public static int hv_vm_allocate(void** arg_uvap, nuint arg_size, ulong arg_flags) =>
         ((delegate* unmanaged<void**, nuint, ulong, int>) ObjCRuntime.Export(ref Cache_hv_vm_allocate.Value, Native.Library, "hv_vm_allocate"))(arg_uvap, arg_size, arg_flags);

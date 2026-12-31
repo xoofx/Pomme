@@ -49,6 +49,21 @@ public static unsafe partial class ExceptionHandling
         public bool ExceptionHandlerShouldHandleExceptionMask(ExceptionHandling.NSExceptionHandler arg_sender, Foundation.NSException arg_exception, nuint arg_aMask) =>
             ((delegate* unmanaged<nint, nint, ExceptionHandling.NSExceptionHandler, Foundation.NSException, nuint, bool>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_ExceptionHandlerShouldHandleExceptionMask.Value, Native.Library, "exceptionHandler:shouldHandleException:mask:"u8), arg_sender, arg_exception, arg_aMask);
     }
+    public const uint NSLogUncaughtExceptionMask = unchecked((uint)1);
+    public const uint NSHandleUncaughtExceptionMask = unchecked((uint)2);
+    public const uint NSLogUncaughtSystemExceptionMask = unchecked((uint)4);
+    public const uint NSHandleUncaughtSystemExceptionMask = unchecked((uint)8);
+    public const uint NSLogUncaughtRuntimeErrorMask = unchecked((uint)16);
+    public const uint NSHandleUncaughtRuntimeErrorMask = unchecked((uint)32);
+    public const uint NSLogTopLevelExceptionMask = unchecked((uint)64);
+    public const uint NSHandleTopLevelExceptionMask = unchecked((uint)128);
+    public const uint NSLogOtherExceptionMask = unchecked((uint)256);
+    public const uint NSHandleOtherExceptionMask = unchecked((uint)512);
+    public const uint NSHangOnUncaughtExceptionMask = unchecked((uint)1);
+    public const uint NSHangOnUncaughtSystemExceptionMask = unchecked((uint)2);
+    public const uint NSHangOnUncaughtRuntimeErrorMask = unchecked((uint)4);
+    public const uint NSHangOnTopLevelExceptionMask = unchecked((uint)8);
+    public const uint NSHangOnOtherExceptionMask = unchecked((uint)16);
     private static class Cache_NSExceptionHandlerResume { internal static nint Value; }
     public static void NSExceptionHandlerResume() =>
         ((delegate* unmanaged<void>) ObjCRuntime.Export(ref Cache_NSExceptionHandlerResume.Value, Native.Library, "NSExceptionHandlerResume"))();

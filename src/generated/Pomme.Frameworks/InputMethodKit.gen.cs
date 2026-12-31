@@ -277,6 +277,16 @@ public static unsafe partial class InputMethodKit
         public Foundation.NSArray Candidates(ObjCRuntime.ObjCObject arg_sender) =>
             ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, Foundation.NSArray>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_Candidates.Value, Native.Library, "candidates:"u8), arg_sender);
     }
+    public const uint kIMKSingleColumnScrollingCandidatePanel = unchecked((uint)1);
+    public const uint kIMKScrollingGridCandidatePanel = unchecked((uint)2);
+    public const uint kIMKSingleRowSteppingCandidatePanel = unchecked((uint)3);
+    public const uint kIMKMain = unchecked((uint)0);
+    public const uint kIMKAnnotation = unchecked((uint)1);
+    public const uint kIMKSubList = unchecked((uint)2);
+    public const uint kIMKLocateCandidatesAboveHint = unchecked((uint)1);
+    public const uint kIMKLocateCandidatesBelowHint = unchecked((uint)2);
+    public const uint kIMKLocateCandidatesLeftHint = unchecked((uint)3);
+    public const uint kIMKLocateCandidatesRightHint = unchecked((uint)4);
     private static class Cache_IMKModeDictionary { internal static nint Value; }
     public static Foundation.NSString* IMKModeDictionary => *(Foundation.NSString**)ObjCRuntime.Export(ref Cache_IMKModeDictionary.Value, Native.Library, "IMKModeDictionary");
     private static class Cache_IMKControllerClass { internal static nint Value; }

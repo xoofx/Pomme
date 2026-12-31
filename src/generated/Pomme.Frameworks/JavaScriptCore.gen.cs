@@ -423,6 +423,12 @@ public static unsafe partial class JavaScriptCore
         kJSTypedArrayTypeBigInt64Array = unchecked((uint)11),
         kJSTypedArrayTypeBigUint64Array = unchecked((uint)12),
     }
+    public const uint kJSPropertyAttributeNone = unchecked((uint)0);
+    public const uint kJSPropertyAttributeReadOnly = unchecked((uint)2);
+    public const uint kJSPropertyAttributeDontEnum = unchecked((uint)4);
+    public const uint kJSPropertyAttributeDontDelete = unchecked((uint)8);
+    public const uint kJSClassAttributeNone = unchecked((uint)0);
+    public const uint kJSClassAttributeNoAutomaticPrototype = unchecked((uint)2);
     private static class Cache_JSEvaluateScript { internal static nint Value; }
     public static void* JSEvaluateScript(void* arg_ctx, void* arg_script, void* arg_thisObject, void* arg_sourceURL, int arg_startingLineNumber, void** arg_exception) =>
         ((delegate* unmanaged<void*, void*, void*, void*, int, void**, void*>) ObjCRuntime.Export(ref Cache_JSEvaluateScript.Value, Native.Library, "JSEvaluateScript"))(arg_ctx, arg_script, arg_thisObject, arg_sourceURL, arg_startingLineNumber, arg_exception);

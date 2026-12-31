@@ -599,6 +599,172 @@ public static unsafe partial class DiscRecording
         public void RemoveObserverNameObject(ObjCRuntime.ObjCObject arg_observer, Foundation.NSString arg_aName, ObjCRuntime.ObjCObject arg_anObject) =>
             ((delegate* unmanaged<nint, nint, ObjCRuntime.ObjCObject, Foundation.NSString, ObjCRuntime.ObjCObject, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_RemoveObserverNameObject.Value, Native.Library, "removeObserver:name:object:"u8), arg_observer, arg_aName, arg_anObject);
     }
+    public const uint kDRBlockSizeAudio = unchecked((uint)2352);
+    public const uint kDRBlockSizeMode1Data = unchecked((uint)2048);
+    public const uint kDRBlockSizeMode2Data = unchecked((uint)2332);
+    public const uint kDRBlockSizeMode2Form1Data = unchecked((uint)2048);
+    public const uint kDRBlockSizeMode2Form2Data = unchecked((uint)2324);
+    public const uint kDRBlockSizeDVDData = unchecked((uint)2048);
+    public const uint kDRBlockTypeAudio = unchecked((uint)0);
+    public const uint kDRBlockTypeMode1Data = unchecked((uint)8);
+    public const uint kDRBlockTypeMode2Data = unchecked((uint)13);
+    public const uint kDRBlockTypeMode2Form1Data = unchecked((uint)10);
+    public const uint kDRBlockTypeMode2Form2Data = unchecked((uint)12);
+    public const uint kDRBlockTypeDVDData = unchecked((uint)8);
+    public const uint kDRDataFormAudio = unchecked((uint)0);
+    public const uint kDRDataFormMode1Data = unchecked((uint)16);
+    public const uint kDRDataFormMode2Data = unchecked((uint)32);
+    public const uint kDRDataFormMode2Form1Data = unchecked((uint)32);
+    public const uint kDRDataFormMode2Form2Data = unchecked((uint)32);
+    public const uint kDRDataFormDVDData = unchecked((uint)16);
+    public const uint kDRTrackModeAudio = unchecked((uint)0);
+    public const uint kDRTrackMode1Data = unchecked((uint)4);
+    public const uint kDRTrackMode2Data = unchecked((uint)4);
+    public const uint kDRTrackMode2Form1Data = unchecked((uint)4);
+    public const uint kDRTrackMode2Form2Data = unchecked((uint)4);
+    public const uint kDRTrackModeDVDData = unchecked((uint)5);
+    public const uint kDRSessionFormatAudio = unchecked((uint)0);
+    public const uint kDRSessionFormatMode1Data = unchecked((uint)0);
+    public const uint kDRSessionFormatCDI = unchecked((uint)16);
+    public const uint kDRSessionFormatCDXA = unchecked((uint)32);
+    public const uint kDRSessionFormatDVDData = unchecked((uint)0);
+    public const uint kDRFlagSubchannelDataRequested = unchecked((uint)2);
+    public const uint kDRFlagNoMoreData = unchecked((uint)1);
+    public const uint kDRTrackMessagePreBurn = unchecked((uint)1886545184);
+    public const uint kDRTrackMessageProduceData = unchecked((uint)1886547812);
+    public const uint kDRTrackMessageVerificationStarting = unchecked((uint)1987277938);
+    public const uint kDRTrackMessageVerifyData = unchecked((uint)1987208825);
+    public const uint kDRTrackMessageVerificationDone = unchecked((uint)1986293614);
+    public const uint kDRTrackMessagePostBurn = unchecked((uint)1886352244);
+    public const uint kDRTrackMessageEstimateLength = unchecked((uint)1702065257);
+    public const uint kDRTrackMessageProducePreGap = unchecked((uint)1886548082);
+    public const uint kDRTrackMessageVerifyPreGap = unchecked((uint)1987211378);
+    public const uint kDRCDTextEncodingISOLatin1Modified = unchecked((uint)513);
+    public const uint kDRCDTextEncodingASCII = unchecked((uint)1536);
+    public const uint kDRCDTextGenreCodeUnknown = unchecked((uint)1);
+    public const uint kDRCDTextGenreCodeAdultContemporary = unchecked((uint)2);
+    public const uint kDRCDTextGenreCodeAlternativeRock = unchecked((uint)3);
+    public const uint kDRCDTextGenreCodeChildrens = unchecked((uint)4);
+    public const uint kDRCDTextGenreCodeClassical = unchecked((uint)5);
+    public const uint kDRCDTextGenreCodeContemporaryChristian = unchecked((uint)6);
+    public const uint kDRCDTextGenreCodeCountry = unchecked((uint)7);
+    public const uint kDRCDTextGenreCodeDance = unchecked((uint)8);
+    public const uint kDRCDTextGenreCodeEasyListening = unchecked((uint)9);
+    public const uint kDRCDTextGenreCodeErotic = unchecked((uint)10);
+    public const uint kDRCDTextGenreCodeFolk = unchecked((uint)11);
+    public const uint kDRCDTextGenreCodeGospel = unchecked((uint)12);
+    public const uint kDRCDTextGenreCodeHipHop = unchecked((uint)13);
+    public const uint kDRCDTextGenreCodeJazz = unchecked((uint)14);
+    public const uint kDRCDTextGenreCodeLatin = unchecked((uint)15);
+    public const uint kDRCDTextGenreCodeMusical = unchecked((uint)16);
+    public const uint kDRCDTextGenreCodeNewAge = unchecked((uint)17);
+    public const uint kDRCDTextGenreCodeOpera = unchecked((uint)18);
+    public const uint kDRCDTextGenreCodeOperetta = unchecked((uint)19);
+    public const uint kDRCDTextGenreCodePop = unchecked((uint)20);
+    public const uint kDRCDTextGenreCodeRap = unchecked((uint)21);
+    public const uint kDRCDTextGenreCodeReggae = unchecked((uint)22);
+    public const uint kDRCDTextGenreCodeRock = unchecked((uint)23);
+    public const uint kDRCDTextGenreCodeRhythmAndBlues = unchecked((uint)24);
+    public const uint kDRCDTextGenreCodeSoundEffects = unchecked((uint)25);
+    public const uint kDRCDTextGenreCodeSoundtrack = unchecked((uint)26);
+    public const uint kDRCDTextGenreCodeSpokenWord = unchecked((uint)27);
+    public const uint kDRCDTextGenreCodeWorldMusic = unchecked((uint)28);
+    public const uint kDRFirstErr = unchecked((uint)-2147352576);
+    public const uint kDRInternalErr = unchecked((uint)-2147352576);
+    public const uint kDRDeviceAccessErr = unchecked((uint)-2147352544);
+    public const uint kDRDeviceBusyErr = unchecked((uint)-2147352543);
+    public const uint kDRDeviceCommunicationErr = unchecked((uint)-2147352542);
+    public const uint kDRDeviceInvalidErr = unchecked((uint)-2147352541);
+    public const uint kDRDeviceNotReadyErr = unchecked((uint)-2147352540);
+    public const uint kDRDeviceNotSupportedErr = unchecked((uint)-2147352539);
+    public const uint kDRMediaBusyErr = unchecked((uint)-2147352512);
+    public const uint kDRMediaNotPresentErr = unchecked((uint)-2147352511);
+    public const uint kDRMediaNotWritableErr = unchecked((uint)-2147352510);
+    public const uint kDRMediaNotSupportedErr = unchecked((uint)-2147352509);
+    public const uint kDRMediaNotBlankErr = unchecked((uint)-2147352508);
+    public const uint kDRMediaNotErasableErr = unchecked((uint)-2147352507);
+    public const uint kDRMediaInvalidErr = unchecked((uint)-2147352506);
+    public const uint kDRBurnUnderrunErr = unchecked((uint)-2147352480);
+    public const uint kDRBurnNotAllowedErr = unchecked((uint)-2147352479);
+    public const uint kDRDataProductionErr = unchecked((uint)-2147352478);
+    public const uint kDRVerificationFailedErr = unchecked((uint)-2147352477);
+    public const uint kDRTooManyTracksForDVDErr = unchecked((uint)-2147352476);
+    public const uint kDRBadLayoutErr = unchecked((uint)-2147352475);
+    public const uint kDRUserCanceledErr = unchecked((uint)-2147352474);
+    public const uint kDRFunctionNotSupportedErr = unchecked((uint)-2147352473);
+    public const uint kDRSpeedTestAlreadyRunningErr = unchecked((uint)-2147352472);
+    public const uint kDRInvalidIndexPointsErr = unchecked((uint)-2147352471);
+    public const uint kDRDoubleLayerL0DataZoneBlocksParamErr = unchecked((uint)-2147352470);
+    public const uint kDRDoubleLayerL0AlreadySpecifiedErr = unchecked((uint)-2147352469);
+    public const uint kDRAudioFileNotSupportedErr = unchecked((uint)-2147352468);
+    public const uint kDRBurnPowerCalibrationErr = unchecked((uint)-2147352467);
+    public const uint kDRBurnMediaWriteFailureErr = unchecked((uint)-2147352466);
+    public const uint kDRTrackReusedErr = unchecked((uint)-2147352465);
+    public const uint kDRFileModifiedDuringBurnErr = unchecked((uint)-2147352320);
+    public const uint kDRFileLocationConflictErr = unchecked((uint)-2147352319);
+    public const uint kDRTooManyNameConflictsErr = unchecked((uint)-2147352318);
+    public const uint kDRFilesystemsNotSupportedErr = unchecked((uint)-2147352317);
+    public const uint kDRDeviceBurnStrategyNotAvailableErr = unchecked((uint)-2147352064);
+    public const uint kDRDeviceCantWriteCDTextErr = unchecked((uint)-2147352063);
+    public const uint kDRDeviceCantWriteIndexPointsErr = unchecked((uint)-2147352062);
+    public const uint kDRDeviceCantWriteISRCErr = unchecked((uint)-2147352061);
+    public const uint kDRDeviceCantWriteSCMSErr = unchecked((uint)-2147352060);
+    public const uint kDRDevicePreGapLengthNotValidErr = unchecked((uint)-2147352059);
+    public const uint kDRFilesystemMaskISO9660 = unchecked((uint)1);
+    public const uint kDRFilesystemMaskJoliet = unchecked((uint)2);
+    public const uint kDRFilesystemMaskUDF = unchecked((uint)4);
+    public const uint kDRFilesystemMaskHFSPlus = unchecked((uint)8);
+    public const uint kDRFilesystemMaskDefault = unchecked((uint)-1);
+    public const uint kDRLinkTypeHardLink = unchecked((uint)1);
+    public const uint kDRLinkTypeSymbolicLink = unchecked((uint)2);
+    public const uint kDRLinkTypeFinderAlias = unchecked((uint)3);
+    public const uint kDRFileMessageForkSize = unchecked((uint)1718839674);
+    public const uint kDRFileMessagePreBurn = unchecked((uint)1886545184);
+    public const uint kDRFileMessageProduceData = unchecked((uint)1886547812);
+    public const uint kDRFileMessageVerificationStarting = unchecked((uint)1987208825);
+    public const uint kDRFileMessagePostBurn = unchecked((uint)1886352244);
+    public const uint kDRFileMessageRelease = unchecked((uint)1652122912);
+    public const uint kDRFileForkData = unchecked((uint)0);
+    public const uint kDRFileForkResource = unchecked((uint)1);
+    public const uint kDRFileForkSizeActual = unchecked((uint)0);
+    public const uint kDRFileForkSizeEstimate = unchecked((uint)1);
+    public const uint DRFlagSubchannelDataRequested = unchecked((uint)2);
+    public const uint DRCDTextEncodingISOLatin1Modified = unchecked((uint)5);
+    public const uint DRCDTextEncodingASCII = unchecked((uint)1);
+    public const uint DRCDTextGenreCodeUnknown = unchecked((uint)1);
+    public const uint DRCDTextGenreCodeAdultContemporary = unchecked((uint)2);
+    public const uint DRCDTextGenreCodeAlternativeRock = unchecked((uint)3);
+    public const uint DRCDTextGenreCodeChildrens = unchecked((uint)4);
+    public const uint DRCDTextGenreCodeClassical = unchecked((uint)5);
+    public const uint DRCDTextGenreCodeContemporaryChristian = unchecked((uint)6);
+    public const uint DRCDTextGenreCodeCountry = unchecked((uint)7);
+    public const uint DRCDTextGenreCodeDance = unchecked((uint)8);
+    public const uint DRCDTextGenreCodeEasyListening = unchecked((uint)9);
+    public const uint DRCDTextGenreCodeErotic = unchecked((uint)10);
+    public const uint DRCDTextGenreCodeFolk = unchecked((uint)11);
+    public const uint DRCDTextGenreCodeGospel = unchecked((uint)12);
+    public const uint DRCDTextGenreCodeHipHop = unchecked((uint)13);
+    public const uint DRCDTextGenreCodeJazz = unchecked((uint)14);
+    public const uint DRCDTextGenreCodeLatin = unchecked((uint)15);
+    public const uint DRCDTextGenreCodeMusical = unchecked((uint)16);
+    public const uint DRCDTextGenreCodeNewAge = unchecked((uint)17);
+    public const uint DRCDTextGenreCodeOpera = unchecked((uint)18);
+    public const uint DRCDTextGenreCodeOperetta = unchecked((uint)19);
+    public const uint DRCDTextGenreCodePop = unchecked((uint)20);
+    public const uint DRCDTextGenreCodeRap = unchecked((uint)21);
+    public const uint DRCDTextGenreCodeReggae = unchecked((uint)22);
+    public const uint DRCDTextGenreCodeRock = unchecked((uint)23);
+    public const uint DRCDTextGenreCodeRhythmAndBlues = unchecked((uint)24);
+    public const uint DRCDTextGenreCodeSoundEffects = unchecked((uint)25);
+    public const uint DRCDTextGenreCodeSoundtrack = unchecked((uint)26);
+    public const uint DRCDTextGenreCodeSpokenWord = unchecked((uint)27);
+    public const uint DRCDTextGenreCodeWorldMusic = unchecked((uint)28);
+    public const uint DRFilesystemInclusionMaskISO9660 = unchecked((uint)1);
+    public const uint DRFilesystemInclusionMaskJoliet = unchecked((uint)2);
+    public const uint DRFilesystemInclusionMaskUDF = unchecked((uint)4);
+    public const uint DRFilesystemInclusionMaskHFSPlus = unchecked((uint)8);
+    public const uint DRFileForkData = unchecked((uint)0);
+    public const uint DRFileForkResource = unchecked((uint)1);
     private static class Cache_DRSetRefCon { internal static nint Value; }
     public static void DRSetRefCon(void* arg_ref, void* arg_refCon, DiscRecording.DRRefConCallbacks* arg_callbacks) =>
         ((delegate* unmanaged<void*, void*, DiscRecording.DRRefConCallbacks*, void>) ObjCRuntime.Export(ref Cache_DRSetRefCon.Value, Native.Library, "DRSetRefCon"))(arg_ref, arg_refCon, arg_callbacks);
@@ -777,8 +943,8 @@ public static unsafe partial class DiscRecording
     public static byte DRFSObjectIsVirtual(void* arg_object) =>
         ((delegate* unmanaged<void*, byte>) ObjCRuntime.Export(ref Cache_DRFSObjectIsVirtual.Value, Native.Library, "DRFSObjectIsVirtual"))(arg_object);
     private static class Cache_DRFSObjectGetRealFSRef { internal static nint Value; }
-    public static void DRFSObjectGetRealFSRef(void* arg_object, void* arg_fsRef) =>
-        ((delegate* unmanaged<void*, void*, void>) ObjCRuntime.Export(ref Cache_DRFSObjectGetRealFSRef.Value, Native.Library, "DRFSObjectGetRealFSRef"))(arg_object, arg_fsRef);
+    public static void DRFSObjectGetRealFSRef(void* arg_object, CoreServices.FSRef* arg_fsRef) =>
+        ((delegate* unmanaged<void*, CoreServices.FSRef*, void>) ObjCRuntime.Export(ref Cache_DRFSObjectGetRealFSRef.Value, Native.Library, "DRFSObjectGetRealFSRef"))(arg_object, arg_fsRef);
     private static class Cache_DRFSObjectCopyRealURL { internal static nint Value; }
     public static void* DRFSObjectCopyRealURL(void* arg_object) =>
         ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_DRFSObjectCopyRealURL.Value, Native.Library, "DRFSObjectCopyRealURL"))(arg_object);
@@ -831,8 +997,8 @@ public static unsafe partial class DiscRecording
     public static ulong DRFolderGetTypeID() =>
         ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_DRFolderGetTypeID.Value, Native.Library, "DRFolderGetTypeID"))();
     private static class Cache_DRFolderCreateReal { internal static nint Value; }
-    public static void* DRFolderCreateReal(void* arg_fsRef) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_DRFolderCreateReal.Value, Native.Library, "DRFolderCreateReal"))(arg_fsRef);
+    public static void* DRFolderCreateReal(CoreServices.FSRef* arg_fsRef) =>
+        ((delegate* unmanaged<CoreServices.FSRef*, void*>) ObjCRuntime.Export(ref Cache_DRFolderCreateReal.Value, Native.Library, "DRFolderCreateReal"))(arg_fsRef);
     private static class Cache_DRFolderCreateRealWithURL { internal static nint Value; }
     public static void* DRFolderCreateRealWithURL(void* arg_urlRef) =>
         ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_DRFolderCreateRealWithURL.Value, Native.Library, "DRFolderCreateRealWithURL"))(arg_urlRef);
@@ -858,8 +1024,8 @@ public static unsafe partial class DiscRecording
     public static ulong DRFileGetTypeID() =>
         ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_DRFileGetTypeID.Value, Native.Library, "DRFileGetTypeID"))();
     private static class Cache_DRFileCreateReal { internal static nint Value; }
-    public static void* DRFileCreateReal(void* arg_fsRef) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_DRFileCreateReal.Value, Native.Library, "DRFileCreateReal"))(arg_fsRef);
+    public static void* DRFileCreateReal(CoreServices.FSRef* arg_fsRef) =>
+        ((delegate* unmanaged<CoreServices.FSRef*, void*>) ObjCRuntime.Export(ref Cache_DRFileCreateReal.Value, Native.Library, "DRFileCreateReal"))(arg_fsRef);
     private static class Cache_DRFileCreateRealWithURL { internal static nint Value; }
     public static void* DRFileCreateRealWithURL(void* arg_urlRef) =>
         ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_DRFileCreateRealWithURL.Value, Native.Library, "DRFileCreateRealWithURL"))(arg_urlRef);
@@ -879,8 +1045,8 @@ public static unsafe partial class DiscRecording
     public static ulong DRFilesystemTrackEstimateOverhead(ulong arg_numBlocks, uint arg_blockSize, uint arg_fsMask) =>
         ((delegate* unmanaged<ulong, uint, uint, ulong>) ObjCRuntime.Export(ref Cache_DRFilesystemTrackEstimateOverhead.Value, Native.Library, "DRFilesystemTrackEstimateOverhead"))(arg_numBlocks, arg_blockSize, arg_fsMask);
     private static class Cache_DRAudioTrackCreate { internal static nint Value; }
-    public static void* DRAudioTrackCreate(void* arg_audioFile) =>
-        ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_DRAudioTrackCreate.Value, Native.Library, "DRAudioTrackCreate"))(arg_audioFile);
+    public static void* DRAudioTrackCreate(CoreServices.FSRef* arg_audioFile) =>
+        ((delegate* unmanaged<CoreServices.FSRef*, void*>) ObjCRuntime.Export(ref Cache_DRAudioTrackCreate.Value, Native.Library, "DRAudioTrackCreate"))(arg_audioFile);
     private static class Cache_DRAudioTrackCreateWithURL { internal static nint Value; }
     public static void* DRAudioTrackCreateWithURL(void* arg_audioFileURL) =>
         ((delegate* unmanaged<void*, void*>) ObjCRuntime.Export(ref Cache_DRAudioTrackCreateWithURL.Value, Native.Library, "DRAudioTrackCreateWithURL"))(arg_audioFileURL);

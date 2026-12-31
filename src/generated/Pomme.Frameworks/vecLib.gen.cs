@@ -30,6 +30,20 @@ public static unsafe partial class vecLib
         [FieldOffset(0)] public double* realp;
         [FieldOffset(8)] public double* imagp;
     }
+    [StructLayout(LayoutKind.Explicit, Size = 3, Pack = 1)]
+    public partial struct vDSP_uint24
+    {
+        [System.Runtime.CompilerServices.InlineArray(3)]
+        public struct Array_bytes { private byte _element0; }
+        [FieldOffset(0)] public Array_bytes bytes;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 3, Pack = 1)]
+    public partial struct vDSP_int24
+    {
+        [System.Runtime.CompilerServices.InlineArray(3)]
+        public struct Array_bytes { private byte _element0; }
+        [FieldOffset(0)] public Array_bytes bytes;
+    }
     [StructLayout(LayoutKind.Explicit, Size = 8, Pack = 4)]
     public partial struct __CLPK_complex
     {
@@ -188,6 +202,207 @@ public static unsafe partial class vecLib
         [FieldOffset(32)] public int* ioffset_per_channel;
         [FieldOffset(40)] public int* ishift_per_channel;
     }
+    [StructLayout(LayoutKind.Explicit, Size = 176, Pack = 8)]
+    public partial struct BNNSNDArrayDescriptor
+    {
+        [FieldOffset(0)] public vecLib.BNNSNDArrayFlags flags;
+        [FieldOffset(4)] public vecLib.BNNSDataLayout layout;
+        [System.Runtime.CompilerServices.InlineArray(8)]
+        public struct Array_size { private nuint _element0; }
+        [FieldOffset(8)] public Array_size size;
+        [System.Runtime.CompilerServices.InlineArray(8)]
+        public struct Array_stride { private nuint _element0; }
+        [FieldOffset(72)] public Array_stride stride;
+        [FieldOffset(136)] public void* data;
+        [FieldOffset(144)] public vecLib.BNNSDataType data_type;
+        [FieldOffset(152)] public void* table_data;
+        [FieldOffset(160)] public vecLib.BNNSDataType table_data_type;
+        [FieldOffset(164)] public float data_scale;
+        [FieldOffset(168)] public float data_bias;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 160, Pack = 8)]
+    public partial struct BNNSTensor
+    {
+        [FieldOffset(0)] public vecLib.BNNSDataType data_type;
+        [FieldOffset(4)] public byte rank;
+        [System.Runtime.CompilerServices.InlineArray(8)]
+        public struct Array_shape { private long _element0; }
+        [FieldOffset(8)] public Array_shape shape;
+        [System.Runtime.CompilerServices.InlineArray(8)]
+        public struct Array_stride { private long _element0; }
+        [FieldOffset(72)] public Array_stride stride;
+        [FieldOffset(136)] public void* data;
+        [FieldOffset(144)] public nuint data_size_in_bytes;
+        [FieldOffset(152)] public sbyte* name;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 928, Pack = 8)]
+    public partial struct BNNSLSTMGateDescriptor
+    {
+        [System.Runtime.CompilerServices.InlineArray(2)]
+        public struct Array_iw_desc { private vecLib.BNNSNDArrayDescriptor _element0; }
+        [FieldOffset(0)] public Array_iw_desc iw_desc;
+        [FieldOffset(352)] public vecLib.BNNSNDArrayDescriptor hw_desc;
+        [FieldOffset(528)] public vecLib.BNNSNDArrayDescriptor cw_desc;
+        [FieldOffset(704)] public vecLib.BNNSNDArrayDescriptor b_desc;
+        [FieldOffset(880)] public vecLib.BNNSActivation activation;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 528, Pack = 8)]
+    public partial struct BNNSLSTMDataDescriptor
+    {
+        [FieldOffset(0)] public vecLib.BNNSNDArrayDescriptor data_desc;
+        [FieldOffset(176)] public vecLib.BNNSNDArrayDescriptor hidden_desc;
+        [FieldOffset(352)] public vecLib.BNNSNDArrayDescriptor cell_state_desc;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 368, Pack = 8)]
+    public partial struct BNNSArithmeticUnary
+    {
+        [FieldOffset(0)] public vecLib.BNNSNDArrayDescriptor @in;
+        [FieldOffset(176)] public vecLib.BNNSDescriptorType in_type;
+        [FieldOffset(184)] public vecLib.BNNSNDArrayDescriptor @out;
+        [FieldOffset(360)] public vecLib.BNNSDescriptorType out_type;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 552, Pack = 8)]
+    public partial struct BNNSArithmeticBinary
+    {
+        [FieldOffset(0)] public vecLib.BNNSNDArrayDescriptor in1;
+        [FieldOffset(176)] public vecLib.BNNSDescriptorType in1_type;
+        [FieldOffset(184)] public vecLib.BNNSNDArrayDescriptor in2;
+        [FieldOffset(360)] public vecLib.BNNSDescriptorType in2_type;
+        [FieldOffset(368)] public vecLib.BNNSNDArrayDescriptor @out;
+        [FieldOffset(544)] public vecLib.BNNSDescriptorType out_type;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 736, Pack = 8)]
+    public partial struct BNNSArithmeticTernary
+    {
+        [FieldOffset(0)] public vecLib.BNNSNDArrayDescriptor in1;
+        [FieldOffset(176)] public vecLib.BNNSDescriptorType in1_type;
+        [FieldOffset(184)] public vecLib.BNNSNDArrayDescriptor in2;
+        [FieldOffset(360)] public vecLib.BNNSDescriptorType in2_type;
+        [FieldOffset(368)] public vecLib.BNNSNDArrayDescriptor in3;
+        [FieldOffset(544)] public vecLib.BNNSDescriptorType in3_type;
+        [FieldOffset(552)] public vecLib.BNNSNDArrayDescriptor @out;
+        [FieldOffset(728)] public vecLib.BNNSDescriptorType out_type;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 528, Pack = 8)]
+    public partial struct BNNSMHAProjectionParameters
+    {
+        [FieldOffset(0)] public vecLib.BNNSNDArrayDescriptor target_desc;
+        [FieldOffset(176)] public vecLib.BNNSNDArrayDescriptor weights;
+        [FieldOffset(352)] public vecLib.BNNSNDArrayDescriptor bias;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 840, Pack = 8)]
+    public partial struct BNNSLayerParametersConvolution
+    {
+        [FieldOffset(0)] public vecLib.BNNSNDArrayDescriptor i_desc;
+        [FieldOffset(176)] public vecLib.BNNSNDArrayDescriptor w_desc;
+        [FieldOffset(352)] public vecLib.BNNSNDArrayDescriptor o_desc;
+        [FieldOffset(528)] public vecLib.BNNSNDArrayDescriptor bias;
+        [FieldOffset(704)] public vecLib.BNNSActivation activation;
+        [FieldOffset(752)] public nuint x_stride;
+        [FieldOffset(760)] public nuint y_stride;
+        [FieldOffset(768)] public nuint x_dilation_stride;
+        [FieldOffset(776)] public nuint y_dilation_stride;
+        [FieldOffset(784)] public nuint x_padding;
+        [FieldOffset(792)] public nuint y_padding;
+        [FieldOffset(800)] public nuint groups;
+        [System.Runtime.CompilerServices.InlineArray(4)]
+        public struct Array_pad { private nuint _element0; }
+        [FieldOffset(808)] public Array_pad pad;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 752, Pack = 8)]
+    public partial struct BNNSLayerParametersFullyConnected
+    {
+        [FieldOffset(0)] public vecLib.BNNSNDArrayDescriptor i_desc;
+        [FieldOffset(176)] public vecLib.BNNSNDArrayDescriptor w_desc;
+        [FieldOffset(352)] public vecLib.BNNSNDArrayDescriptor o_desc;
+        [FieldOffset(528)] public vecLib.BNNSNDArrayDescriptor bias;
+        [FieldOffset(704)] public vecLib.BNNSActivation activation;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 680, Pack = 8)]
+    public partial struct BNNSLayerParametersPooling
+    {
+        [FieldOffset(0)] public vecLib.BNNSNDArrayDescriptor i_desc;
+        [FieldOffset(176)] public vecLib.BNNSNDArrayDescriptor o_desc;
+        [FieldOffset(352)] public vecLib.BNNSNDArrayDescriptor bias;
+        [FieldOffset(528)] public vecLib.BNNSActivation activation;
+        [FieldOffset(576)] public vecLib.BNNSPoolingFunction pooling_function;
+        [FieldOffset(584)] public nuint k_width;
+        [FieldOffset(592)] public nuint k_height;
+        [FieldOffset(600)] public nuint x_stride;
+        [FieldOffset(608)] public nuint y_stride;
+        [FieldOffset(616)] public nuint x_dilation_stride;
+        [FieldOffset(624)] public nuint y_dilation_stride;
+        [FieldOffset(632)] public nuint x_padding;
+        [FieldOffset(640)] public nuint y_padding;
+        [System.Runtime.CompilerServices.InlineArray(4)]
+        public struct Array_pad { private nuint _element0; }
+        [FieldOffset(648)] public Array_pad pad;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 408, Pack = 8)]
+    public partial struct BNNSLayerParametersActivation
+    {
+        [FieldOffset(0)] public vecLib.BNNSNDArrayDescriptor i_desc;
+        [FieldOffset(176)] public vecLib.BNNSNDArrayDescriptor o_desc;
+        [FieldOffset(352)] public vecLib.BNNSActivation activation;
+        [FieldOffset(400)] public uint axis_flags;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 368, Pack = 8)]
+    public partial struct BNNSLayerParametersLossBase
+    {
+        [FieldOffset(0)] public vecLib.BNNSLossFunction function;
+        [FieldOffset(8)] public vecLib.BNNSNDArrayDescriptor i_desc;
+        [FieldOffset(184)] public vecLib.BNNSNDArrayDescriptor o_desc;
+        [FieldOffset(360)] public vecLib.BNNSLossReductionFunction reduction;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 368, Pack = 8)]
+    public partial struct BNNSLayerParametersLossSoftmaxCrossEntropy
+    {
+        [FieldOffset(0)] public vecLib.BNNSLossFunction function;
+        [FieldOffset(8)] public vecLib.BNNSNDArrayDescriptor i_desc;
+        [FieldOffset(184)] public vecLib.BNNSNDArrayDescriptor o_desc;
+        [FieldOffset(360)] public vecLib.BNNSLossReductionFunction reduction;
+        [FieldOffset(364)] public float label_smooth;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 368, Pack = 8)]
+    public partial struct BNNSLayerParametersLossSigmoidCrossEntropy
+    {
+        [FieldOffset(0)] public vecLib.BNNSLossFunction function;
+        [FieldOffset(8)] public vecLib.BNNSNDArrayDescriptor i_desc;
+        [FieldOffset(184)] public vecLib.BNNSNDArrayDescriptor o_desc;
+        [FieldOffset(360)] public vecLib.BNNSLossReductionFunction reduction;
+        [FieldOffset(364)] public float label_smooth;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 368, Pack = 8)]
+    public partial struct BNNSLayerParametersLossHuber
+    {
+        [FieldOffset(0)] public vecLib.BNNSLossFunction function;
+        [FieldOffset(8)] public vecLib.BNNSNDArrayDescriptor i_desc;
+        [FieldOffset(184)] public vecLib.BNNSNDArrayDescriptor o_desc;
+        [FieldOffset(360)] public vecLib.BNNSLossReductionFunction reduction;
+        [FieldOffset(364)] public float huber_delta;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 440, Pack = 8)]
+    public partial struct BNNSLayerParametersLossYolo
+    {
+        [FieldOffset(0)] public vecLib.BNNSLossFunction function;
+        [FieldOffset(8)] public vecLib.BNNSNDArrayDescriptor i_desc;
+        [FieldOffset(184)] public vecLib.BNNSNDArrayDescriptor o_desc;
+        [FieldOffset(360)] public vecLib.BNNSLossReductionFunction reduction;
+        [FieldOffset(364)] public float huber_delta;
+        [FieldOffset(368)] public nuint number_of_grid_columns;
+        [FieldOffset(376)] public nuint number_of_grid_rows;
+        [FieldOffset(384)] public nuint number_of_anchor_boxes;
+        [FieldOffset(392)] public nuint anchor_box_size;
+        [FieldOffset(400)] public bool rescore;
+        [FieldOffset(404)] public float scale_xy;
+        [FieldOffset(408)] public float scale_wh;
+        [FieldOffset(412)] public float scale_object;
+        [FieldOffset(416)] public float scale_no_object;
+        [FieldOffset(420)] public float scale_classification;
+        [FieldOffset(424)] public float object_minimum_iou;
+        [FieldOffset(428)] public float no_object_maximum_iou;
+        [FieldOffset(432)] public float* anchors_data;
+    }
     [StructLayout(LayoutKind.Explicit, Size = 40, Pack = 4)]
     public partial struct BNNSOptimizerSGDMomentumFields
     {
@@ -282,12 +497,89 @@ public static unsafe partial class vecLib
         [FieldOffset(44)] public float clip_gradients_max_norm;
         [FieldOffset(48)] public float clip_gradients_use_norm;
     }
+    [StructLayout(LayoutKind.Explicit, Size = 1128, Pack = 8)]
+    public partial struct BNNSLayerParametersNormalization
+    {
+        [FieldOffset(0)] public vecLib.BNNSNDArrayDescriptor i_desc;
+        [FieldOffset(176)] public vecLib.BNNSNDArrayDescriptor o_desc;
+        [FieldOffset(352)] public vecLib.BNNSNDArrayDescriptor beta_desc;
+        [FieldOffset(528)] public vecLib.BNNSNDArrayDescriptor gamma_desc;
+        [FieldOffset(704)] public vecLib.BNNSNDArrayDescriptor moving_mean_desc;
+        [FieldOffset(880)] public vecLib.BNNSNDArrayDescriptor moving_variance_desc;
+        [FieldOffset(1056)] public float momentum;
+        [FieldOffset(1060)] public float epsilon;
+        [FieldOffset(1064)] public vecLib.BNNSActivation activation;
+        [FieldOffset(1112)] public nuint num_groups;
+        [FieldOffset(1120)] public nuint normalization_axis;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 368, Pack = 8)]
+    public partial struct BNNSLayerParametersDropout
+    {
+        [FieldOffset(0)] public vecLib.BNNSNDArrayDescriptor i_desc;
+        [FieldOffset(176)] public vecLib.BNNSNDArrayDescriptor o_desc;
+        [FieldOffset(352)] public float rate;
+        [FieldOffset(356)] public uint seed;
+        [FieldOffset(360)] public byte control;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 5040, Pack = 8)]
+    public partial struct BNNSLayerParametersLSTM
+    {
+        [FieldOffset(0)] public nuint input_size;
+        [FieldOffset(8)] public nuint hidden_size;
+        [FieldOffset(16)] public nuint batch_size;
+        [FieldOffset(24)] public nuint num_layers;
+        [FieldOffset(32)] public nuint seq_len;
+        [FieldOffset(40)] public float dropout;
+        [FieldOffset(44)] public uint lstm_flags;
+        [FieldOffset(48)] public vecLib.BNNSNDArrayDescriptor sequence_descriptor;
+        [FieldOffset(224)] public vecLib.BNNSLSTMDataDescriptor input_descriptor;
+        [FieldOffset(752)] public vecLib.BNNSLSTMDataDescriptor output_descriptor;
+        [FieldOffset(1280)] public vecLib.BNNSLSTMGateDescriptor input_gate;
+        [FieldOffset(2208)] public vecLib.BNNSLSTMGateDescriptor forget_gate;
+        [FieldOffset(3136)] public vecLib.BNNSLSTMGateDescriptor candidate_gate;
+        [FieldOffset(4064)] public vecLib.BNNSLSTMGateDescriptor output_gate;
+        [FieldOffset(4992)] public vecLib.BNNSActivation hidden_activation;
+    }
     [StructLayout(LayoutKind.Explicit, Size = 64, Pack = 8)]
     public partial struct BNNSLayerParametersArithmetic
     {
         [FieldOffset(0)] public vecLib.BNNSArithmeticFunction arithmetic_function;
         [FieldOffset(8)] public void* arithmetic_function_fields;
         [FieldOffset(16)] public vecLib.BNNSActivation activation;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 416, Pack = 8)]
+    public partial struct BNNSLayerParametersPermute
+    {
+        [FieldOffset(0)] public vecLib.BNNSNDArrayDescriptor i_desc;
+        [FieldOffset(176)] public vecLib.BNNSNDArrayDescriptor o_desc;
+        [System.Runtime.CompilerServices.InlineArray(8)]
+        public struct Array_permutation { private nuint _element0; }
+        [FieldOffset(352)] public Array_permutation permutation;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 544, Pack = 8)]
+    public partial struct BNNSLayerParametersTensorContraction
+    {
+        [FieldOffset(0)] public sbyte* operation;
+        [FieldOffset(8)] public float alpha;
+        [FieldOffset(12)] public float beta;
+        [FieldOffset(16)] public vecLib.BNNSNDArrayDescriptor iA_desc;
+        [FieldOffset(192)] public vecLib.BNNSNDArrayDescriptor iB_desc;
+        [FieldOffset(368)] public vecLib.BNNSNDArrayDescriptor o_desc;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 360, Pack = 8)]
+    public partial struct BNNSLayerParametersGram
+    {
+        [FieldOffset(0)] public float alpha;
+        [FieldOffset(8)] public vecLib.BNNSNDArrayDescriptor i_desc;
+        [FieldOffset(184)] public vecLib.BNNSNDArrayDescriptor o_desc;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 368, Pack = 8)]
+    public partial struct BNNSLayerParametersResize
+    {
+        [FieldOffset(0)] public vecLib.BNNSInterpolationMethod method;
+        [FieldOffset(8)] public vecLib.BNNSNDArrayDescriptor i_desc;
+        [FieldOffset(184)] public vecLib.BNNSNDArrayDescriptor o_desc;
+        [FieldOffset(360)] public bool align_corners;
     }
     [StructLayout(LayoutKind.Explicit, Size = 24, Pack = 4)]
     public partial struct BNNSLayerParametersCropResize
@@ -298,6 +590,73 @@ public static unsafe partial class vecLib
         [FieldOffset(12)] public vecLib.BNNSLinearSamplingMode sampling_mode;
         [FieldOffset(16)] public vecLib.BNNSBoxCoordinateMode box_coordinate_mode;
         [FieldOffset(20)] public vecLib.BNNSInterpolationMethod method;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 544, Pack = 8)]
+    public partial struct BNNSLayerParametersBroadcastMatMul
+    {
+        [FieldOffset(0)] public float alpha;
+        [FieldOffset(4)] public float beta;
+        [FieldOffset(8)] public bool transA;
+        [FieldOffset(9)] public bool transB;
+        [FieldOffset(10)] public bool quadratic;
+        [FieldOffset(11)] public bool a_is_weights;
+        [FieldOffset(12)] public bool b_is_weights;
+        [FieldOffset(16)] public vecLib.BNNSNDArrayDescriptor iA_desc;
+        [FieldOffset(192)] public vecLib.BNNSNDArrayDescriptor iB_desc;
+        [FieldOffset(368)] public vecLib.BNNSNDArrayDescriptor o_desc;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 2480, Pack = 8)]
+    public partial struct BNNSLayerParametersMultiheadAttention
+    {
+        [FieldOffset(0)] public vecLib.BNNSMHAProjectionParameters query;
+        [FieldOffset(528)] public vecLib.BNNSMHAProjectionParameters key;
+        [FieldOffset(1056)] public vecLib.BNNSMHAProjectionParameters value;
+        [FieldOffset(1584)] public bool add_zero_attn;
+        [FieldOffset(1592)] public vecLib.BNNSNDArrayDescriptor key_attn_bias;
+        [FieldOffset(1768)] public vecLib.BNNSNDArrayDescriptor value_attn_bias;
+        [FieldOffset(1944)] public vecLib.BNNSMHAProjectionParameters output;
+        [FieldOffset(2472)] public float dropout;
+        [FieldOffset(2476)] public uint seed;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 536, Pack = 8)]
+    public partial struct BNNSLayerParametersReduction
+    {
+        [FieldOffset(0)] public vecLib.BNNSNDArrayDescriptor i_desc;
+        [FieldOffset(176)] public vecLib.BNNSNDArrayDescriptor o_desc;
+        [FieldOffset(352)] public vecLib.BNNSNDArrayDescriptor w_desc;
+        [FieldOffset(528)] public vecLib.BNNSReduceFunction reduce_func;
+        [FieldOffset(532)] public float epsilon;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 552, Pack = 8)]
+    public partial struct BNNSLayerParametersEmbedding
+    {
+        [FieldOffset(0)] public vecLib.BNNSEmbeddingFlags flags;
+        [FieldOffset(8)] public vecLib.BNNSNDArrayDescriptor i_desc;
+        [FieldOffset(184)] public vecLib.BNNSNDArrayDescriptor o_desc;
+        [FieldOffset(360)] public vecLib.BNNSNDArrayDescriptor dictionary;
+        [FieldOffset(536)] public nuint padding_idx;
+        [FieldOffset(544)] public float max_norm;
+        [FieldOffset(548)] public float norm_type;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 720, Pack = 8)]
+    public partial struct BNNSLayerParametersQuantization
+    {
+        [FieldOffset(0)] public nuint axis_mask;
+        [FieldOffset(8)] public vecLib.BNNSQuantizerFunction function;
+        [FieldOffset(16)] public vecLib.BNNSNDArrayDescriptor i_desc;
+        [FieldOffset(192)] public vecLib.BNNSNDArrayDescriptor o_desc;
+        [FieldOffset(368)] public vecLib.BNNSNDArrayDescriptor scale;
+        [FieldOffset(544)] public vecLib.BNNSNDArrayDescriptor bias;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 24, Pack = 8)]
+    public partial struct BNNSSparsityParameters
+    {
+        [FieldOffset(0)] public ulong flags;
+        [System.Runtime.CompilerServices.InlineArray(2)]
+        public struct Array_sparsity_ratio { private uint _element0; }
+        [FieldOffset(8)] public Array_sparsity_ratio sparsity_ratio;
+        [FieldOffset(16)] public vecLib.BNNSSparsityType sparsity_type;
+        [FieldOffset(20)] public vecLib.BNNSTargetSystem target_system;
     }
     [StructLayout(LayoutKind.Explicit, Size = 56, Pack = 8)]
     public partial struct BNNSImageStackDescriptor
@@ -959,6 +1318,19 @@ public static unsafe partial class vecLib
         BNNSGraphArgumentTypePointer = unchecked((uint)0),
         BNNSGraphArgumentTypeTensor = unchecked((uint)2),
     }
+    public const int kFFTDirection_Forward = unchecked((int)1);
+    public const int kFFTDirection_Inverse = unchecked((int)-1);
+    public const uint kFFTRadix2 = unchecked((uint)0);
+    public const uint kFFTRadix3 = unchecked((uint)1);
+    public const uint kFFTRadix5 = unchecked((uint)2);
+    public const uint vDSP_HALF_WINDOW = unchecked((uint)1);
+    public const uint vDSP_HANN_DENORM = unchecked((uint)0);
+    public const uint vDSP_HANN_NORM = unchecked((uint)2);
+    public const int FFT_FORWARD = unchecked((int)1);
+    public const int FFT_INVERSE = unchecked((int)-1);
+    public const uint FFT_RADIX2 = unchecked((uint)0);
+    public const uint FFT_RADIX3 = unchecked((uint)1);
+    public const uint FFT_RADIX5 = unchecked((uint)2);
     private static class Cache_vU256Divide { internal static nint Value; }
     public static void vU256Divide(void* arg_numerator, void* arg_divisor, void* arg_result, void* arg_remainder) =>
         ((delegate* unmanaged<void*, void*, void*, void*, void>) ObjCRuntime.Export(ref Cache_vU256Divide.Value, Native.Library, "vU256Divide"))(arg_numerator, arg_divisor, arg_result, arg_remainder);
@@ -2154,23 +2526,23 @@ public static unsafe partial class vecLib
     public static void vDSP_vfixu32D(double* arg___A, long arg___IA, uint* arg___C, long arg___IC, ulong arg___N) =>
         ((delegate* unmanaged<double*, long, uint*, long, ulong, void>) ObjCRuntime.Export(ref Cache_vDSP_vfixu32D.Value, Native.Library, "vDSP_vfixu32D"))(arg___A, arg___IA, arg___C, arg___IC, arg___N);
     private static class Cache_vDSP_vsmfixu24 { internal static nint Value; }
-    public static void vDSP_vsmfixu24(float* arg___A, long arg___IA, float* arg___B, void* arg___C, long arg___IC, ulong arg___N) =>
-        ((delegate* unmanaged<float*, long, float*, void*, long, ulong, void>) ObjCRuntime.Export(ref Cache_vDSP_vsmfixu24.Value, Native.Library, "vDSP_vsmfixu24"))(arg___A, arg___IA, arg___B, arg___C, arg___IC, arg___N);
+    public static void vDSP_vsmfixu24(float* arg___A, long arg___IA, float* arg___B, vecLib.vDSP_uint24* arg___C, long arg___IC, ulong arg___N) =>
+        ((delegate* unmanaged<float*, long, float*, vecLib.vDSP_uint24*, long, ulong, void>) ObjCRuntime.Export(ref Cache_vDSP_vsmfixu24.Value, Native.Library, "vDSP_vsmfixu24"))(arg___A, arg___IA, arg___B, arg___C, arg___IC, arg___N);
     private static class Cache_vDSP_vsmfix24 { internal static nint Value; }
-    public static void vDSP_vsmfix24(float* arg___A, long arg___IA, float* arg___B, void* arg___C, long arg___IC, ulong arg___N) =>
-        ((delegate* unmanaged<float*, long, float*, void*, long, ulong, void>) ObjCRuntime.Export(ref Cache_vDSP_vsmfix24.Value, Native.Library, "vDSP_vsmfix24"))(arg___A, arg___IA, arg___B, arg___C, arg___IC, arg___N);
+    public static void vDSP_vsmfix24(float* arg___A, long arg___IA, float* arg___B, vecLib.vDSP_int24* arg___C, long arg___IC, ulong arg___N) =>
+        ((delegate* unmanaged<float*, long, float*, vecLib.vDSP_int24*, long, ulong, void>) ObjCRuntime.Export(ref Cache_vDSP_vsmfix24.Value, Native.Library, "vDSP_vsmfix24"))(arg___A, arg___IA, arg___B, arg___C, arg___IC, arg___N);
     private static class Cache_vDSP_vfltu24 { internal static nint Value; }
-    public static void vDSP_vfltu24(void* arg___A, long arg___IA, float* arg___C, long arg___IC, ulong arg___N) =>
-        ((delegate* unmanaged<void*, long, float*, long, ulong, void>) ObjCRuntime.Export(ref Cache_vDSP_vfltu24.Value, Native.Library, "vDSP_vfltu24"))(arg___A, arg___IA, arg___C, arg___IC, arg___N);
+    public static void vDSP_vfltu24(vecLib.vDSP_uint24* arg___A, long arg___IA, float* arg___C, long arg___IC, ulong arg___N) =>
+        ((delegate* unmanaged<vecLib.vDSP_uint24*, long, float*, long, ulong, void>) ObjCRuntime.Export(ref Cache_vDSP_vfltu24.Value, Native.Library, "vDSP_vfltu24"))(arg___A, arg___IA, arg___C, arg___IC, arg___N);
     private static class Cache_vDSP_vflt24 { internal static nint Value; }
-    public static void vDSP_vflt24(void* arg___A, long arg___IA, float* arg___C, long arg___IC, ulong arg___N) =>
-        ((delegate* unmanaged<void*, long, float*, long, ulong, void>) ObjCRuntime.Export(ref Cache_vDSP_vflt24.Value, Native.Library, "vDSP_vflt24"))(arg___A, arg___IA, arg___C, arg___IC, arg___N);
+    public static void vDSP_vflt24(vecLib.vDSP_int24* arg___A, long arg___IA, float* arg___C, long arg___IC, ulong arg___N) =>
+        ((delegate* unmanaged<vecLib.vDSP_int24*, long, float*, long, ulong, void>) ObjCRuntime.Export(ref Cache_vDSP_vflt24.Value, Native.Library, "vDSP_vflt24"))(arg___A, arg___IA, arg___C, arg___IC, arg___N);
     private static class Cache_vDSP_vfltsmu24 { internal static nint Value; }
-    public static void vDSP_vfltsmu24(void* arg___A, long arg___IA, float* arg___B, float* arg___C, long arg___IC, ulong arg___N) =>
-        ((delegate* unmanaged<void*, long, float*, float*, long, ulong, void>) ObjCRuntime.Export(ref Cache_vDSP_vfltsmu24.Value, Native.Library, "vDSP_vfltsmu24"))(arg___A, arg___IA, arg___B, arg___C, arg___IC, arg___N);
+    public static void vDSP_vfltsmu24(vecLib.vDSP_uint24* arg___A, long arg___IA, float* arg___B, float* arg___C, long arg___IC, ulong arg___N) =>
+        ((delegate* unmanaged<vecLib.vDSP_uint24*, long, float*, float*, long, ulong, void>) ObjCRuntime.Export(ref Cache_vDSP_vfltsmu24.Value, Native.Library, "vDSP_vfltsmu24"))(arg___A, arg___IA, arg___B, arg___C, arg___IC, arg___N);
     private static class Cache_vDSP_vfltsm24 { internal static nint Value; }
-    public static void vDSP_vfltsm24(void* arg___A, long arg___IA, float* arg___B, float* arg___C, long arg___IC, ulong arg___N) =>
-        ((delegate* unmanaged<void*, long, float*, float*, long, ulong, void>) ObjCRuntime.Export(ref Cache_vDSP_vfltsm24.Value, Native.Library, "vDSP_vfltsm24"))(arg___A, arg___IA, arg___B, arg___C, arg___IC, arg___N);
+    public static void vDSP_vfltsm24(vecLib.vDSP_int24* arg___A, long arg___IA, float* arg___B, float* arg___C, long arg___IC, ulong arg___N) =>
+        ((delegate* unmanaged<vecLib.vDSP_int24*, long, float*, float*, long, ulong, void>) ObjCRuntime.Export(ref Cache_vDSP_vfltsm24.Value, Native.Library, "vDSP_vfltsm24"))(arg___A, arg___IA, arg___B, arg___C, arg___IC, arg___N);
     private static class Cache_vDSP_vfixr8 { internal static nint Value; }
     public static void vDSP_vfixr8(float* arg___A, long arg___IA, sbyte* arg___C, long arg___IC, ulong arg___N) =>
         ((delegate* unmanaged<float*, long, sbyte*, long, ulong, void>) ObjCRuntime.Export(ref Cache_vDSP_vfixr8.Value, Native.Library, "vDSP_vfixr8"))(arg___A, arg___IA, arg___C, arg___IC, arg___N);
@@ -8508,8 +8880,8 @@ public static unsafe partial class vecLib
     public static vecLib.bnns_graph_context_t BNNSGraphContextMake(vecLib.bnns_graph_t arg_graph) =>
         ((delegate* unmanaged<vecLib.bnns_graph_t, vecLib.bnns_graph_context_t>) ObjCRuntime.Export(ref Cache_BNNSGraphContextMake.Value, Native.Library, "BNNSGraphContextMake"))(arg_graph);
     private static class Cache_BNNSGraphContextMakeStreaming { internal static nint Value; }
-    public static vecLib.bnns_graph_context_t BNNSGraphContextMakeStreaming(vecLib.bnns_graph_t arg_graph, sbyte* arg_function, nuint arg_initial_states_count, void* arg_initial_states) =>
-        ((delegate* unmanaged<vecLib.bnns_graph_t, sbyte*, nuint, void*, vecLib.bnns_graph_context_t>) ObjCRuntime.Export(ref Cache_BNNSGraphContextMakeStreaming.Value, Native.Library, "BNNSGraphContextMakeStreaming"))(arg_graph, arg_function, arg_initial_states_count, arg_initial_states);
+    public static vecLib.bnns_graph_context_t BNNSGraphContextMakeStreaming(vecLib.bnns_graph_t arg_graph, sbyte* arg_function, nuint arg_initial_states_count, vecLib.BNNSTensor* arg_initial_states) =>
+        ((delegate* unmanaged<vecLib.bnns_graph_t, sbyte*, nuint, vecLib.BNNSTensor*, vecLib.bnns_graph_context_t>) ObjCRuntime.Export(ref Cache_BNNSGraphContextMakeStreaming.Value, Native.Library, "BNNSGraphContextMakeStreaming"))(arg_graph, arg_function, arg_initial_states_count, arg_initial_states);
     private static class Cache_BNNSGraphContextDestroy { internal static nint Value; }
     public static void BNNSGraphContextDestroy(vecLib.bnns_graph_context_t arg_context) =>
         ((delegate* unmanaged<vecLib.bnns_graph_context_t, void>) ObjCRuntime.Export(ref Cache_BNNSGraphContextDestroy.Value, Native.Library, "BNNSGraphContextDestroy"))(arg_context);
@@ -8535,11 +8907,11 @@ public static unsafe partial class vecLib
     public static nuint BNNSGraphContextGetWorkspaceSize(vecLib.bnns_graph_context_t arg_context, sbyte* arg_function) =>
         ((delegate* unmanaged<vecLib.bnns_graph_context_t, sbyte*, nuint>) ObjCRuntime.Export(ref Cache_BNNSGraphContextGetWorkspaceSize.Value, Native.Library, "BNNSGraphContextGetWorkspaceSize"))(arg_context, arg_function);
     private static class Cache_BNNSGraphContextGetTensor { internal static nint Value; }
-    public static int BNNSGraphContextGetTensor(vecLib.bnns_graph_context_t arg_context, sbyte* arg_function, sbyte* arg_argument, bool arg_fill_known_dynamic_shapes, void* arg_tensor) =>
-        ((delegate* unmanaged<vecLib.bnns_graph_context_t, sbyte*, sbyte*, bool, void*, int>) ObjCRuntime.Export(ref Cache_BNNSGraphContextGetTensor.Value, Native.Library, "BNNSGraphContextGetTensor"))(arg_context, arg_function, arg_argument, arg_fill_known_dynamic_shapes, arg_tensor);
+    public static int BNNSGraphContextGetTensor(vecLib.bnns_graph_context_t arg_context, sbyte* arg_function, sbyte* arg_argument, bool arg_fill_known_dynamic_shapes, vecLib.BNNSTensor* arg_tensor) =>
+        ((delegate* unmanaged<vecLib.bnns_graph_context_t, sbyte*, sbyte*, bool, vecLib.BNNSTensor*, int>) ObjCRuntime.Export(ref Cache_BNNSGraphContextGetTensor.Value, Native.Library, "BNNSGraphContextGetTensor"))(arg_context, arg_function, arg_argument, arg_fill_known_dynamic_shapes, arg_tensor);
     private static class Cache_BNNSGraphTensorFillStrides { internal static nint Value; }
-    public static int BNNSGraphTensorFillStrides(vecLib.bnns_graph_t arg_graph, sbyte* arg_function, sbyte* arg_argument, void* arg_tensor) =>
-        ((delegate* unmanaged<vecLib.bnns_graph_t, sbyte*, sbyte*, void*, int>) ObjCRuntime.Export(ref Cache_BNNSGraphTensorFillStrides.Value, Native.Library, "BNNSGraphTensorFillStrides"))(arg_graph, arg_function, arg_argument, arg_tensor);
+    public static int BNNSGraphTensorFillStrides(vecLib.bnns_graph_t arg_graph, sbyte* arg_function, sbyte* arg_argument, vecLib.BNNSTensor* arg_tensor) =>
+        ((delegate* unmanaged<vecLib.bnns_graph_t, sbyte*, sbyte*, vecLib.BNNSTensor*, int>) ObjCRuntime.Export(ref Cache_BNNSGraphTensorFillStrides.Value, Native.Library, "BNNSGraphTensorFillStrides"))(arg_graph, arg_function, arg_argument, arg_tensor);
     private static class Cache_BNNSGraphContextSetWorkspaceAllocationCallback { internal static nint Value; }
     public static int BNNSGraphContextSetWorkspaceAllocationCallback(vecLib.bnns_graph_context_t arg_context, void* arg_realloc, void* arg_free, nuint arg_user_memory_context_size, void* arg_user_memory_context) =>
         ((delegate* unmanaged<vecLib.bnns_graph_context_t, void*, void*, nuint, void*, int>) ObjCRuntime.Export(ref Cache_BNNSGraphContextSetWorkspaceAllocationCallback.Value, Native.Library, "BNNSGraphContextSetWorkspaceAllocationCallback"))(arg_context, arg_realloc, arg_free, arg_user_memory_context_size, arg_user_memory_context);
@@ -8553,62 +8925,62 @@ public static unsafe partial class vecLib
     public static int BNNSGraphContextSetMessageLogMask(vecLib.bnns_graph_context_t arg_context, uint arg_log_level_mask) =>
         ((delegate* unmanaged<vecLib.bnns_graph_context_t, uint, int>) ObjCRuntime.Export(ref Cache_BNNSGraphContextSetMessageLogMask.Value, Native.Library, "BNNSGraphContextSetMessageLogMask"))(arg_context, arg_log_level_mask);
     private static class Cache_BNNSFilterCreateLayerConvolution { internal static nint Value; }
-    public static void* BNNSFilterCreateLayerConvolution(void* arg_layer_params, vecLib.BNNSFilterParameters* arg_filter_params) =>
-        ((delegate* unmanaged<void*, vecLib.BNNSFilterParameters*, void*>) ObjCRuntime.Export(ref Cache_BNNSFilterCreateLayerConvolution.Value, Native.Library, "BNNSFilterCreateLayerConvolution"))(arg_layer_params, arg_filter_params);
+    public static void* BNNSFilterCreateLayerConvolution(vecLib.BNNSLayerParametersConvolution* arg_layer_params, vecLib.BNNSFilterParameters* arg_filter_params) =>
+        ((delegate* unmanaged<vecLib.BNNSLayerParametersConvolution*, vecLib.BNNSFilterParameters*, void*>) ObjCRuntime.Export(ref Cache_BNNSFilterCreateLayerConvolution.Value, Native.Library, "BNNSFilterCreateLayerConvolution"))(arg_layer_params, arg_filter_params);
     private static class Cache_BNNSFilterCreateLayerTransposedConvolution { internal static nint Value; }
-    public static void* BNNSFilterCreateLayerTransposedConvolution(void* arg_layer_params, vecLib.BNNSFilterParameters* arg_filter_params) =>
-        ((delegate* unmanaged<void*, vecLib.BNNSFilterParameters*, void*>) ObjCRuntime.Export(ref Cache_BNNSFilterCreateLayerTransposedConvolution.Value, Native.Library, "BNNSFilterCreateLayerTransposedConvolution"))(arg_layer_params, arg_filter_params);
+    public static void* BNNSFilterCreateLayerTransposedConvolution(vecLib.BNNSLayerParametersConvolution* arg_layer_params, vecLib.BNNSFilterParameters* arg_filter_params) =>
+        ((delegate* unmanaged<vecLib.BNNSLayerParametersConvolution*, vecLib.BNNSFilterParameters*, void*>) ObjCRuntime.Export(ref Cache_BNNSFilterCreateLayerTransposedConvolution.Value, Native.Library, "BNNSFilterCreateLayerTransposedConvolution"))(arg_layer_params, arg_filter_params);
     private static class Cache_BNNSFilterCreateLayerFullyConnected { internal static nint Value; }
-    public static void* BNNSFilterCreateLayerFullyConnected(void* arg_layer_params, vecLib.BNNSFilterParameters* arg_filter_params) =>
-        ((delegate* unmanaged<void*, vecLib.BNNSFilterParameters*, void*>) ObjCRuntime.Export(ref Cache_BNNSFilterCreateLayerFullyConnected.Value, Native.Library, "BNNSFilterCreateLayerFullyConnected"))(arg_layer_params, arg_filter_params);
+    public static void* BNNSFilterCreateLayerFullyConnected(vecLib.BNNSLayerParametersFullyConnected* arg_layer_params, vecLib.BNNSFilterParameters* arg_filter_params) =>
+        ((delegate* unmanaged<vecLib.BNNSLayerParametersFullyConnected*, vecLib.BNNSFilterParameters*, void*>) ObjCRuntime.Export(ref Cache_BNNSFilterCreateLayerFullyConnected.Value, Native.Library, "BNNSFilterCreateLayerFullyConnected"))(arg_layer_params, arg_filter_params);
     private static class Cache_BNNSFilterCreateLayerPooling { internal static nint Value; }
-    public static void* BNNSFilterCreateLayerPooling(void* arg_layer_params, vecLib.BNNSFilterParameters* arg_filter_params) =>
-        ((delegate* unmanaged<void*, vecLib.BNNSFilterParameters*, void*>) ObjCRuntime.Export(ref Cache_BNNSFilterCreateLayerPooling.Value, Native.Library, "BNNSFilterCreateLayerPooling"))(arg_layer_params, arg_filter_params);
+    public static void* BNNSFilterCreateLayerPooling(vecLib.BNNSLayerParametersPooling* arg_layer_params, vecLib.BNNSFilterParameters* arg_filter_params) =>
+        ((delegate* unmanaged<vecLib.BNNSLayerParametersPooling*, vecLib.BNNSFilterParameters*, void*>) ObjCRuntime.Export(ref Cache_BNNSFilterCreateLayerPooling.Value, Native.Library, "BNNSFilterCreateLayerPooling"))(arg_layer_params, arg_filter_params);
     private static class Cache_BNNSFilterCreateLayerActivation { internal static nint Value; }
-    public static void* BNNSFilterCreateLayerActivation(void* arg_layer_params, vecLib.BNNSFilterParameters* arg_filter_params) =>
-        ((delegate* unmanaged<void*, vecLib.BNNSFilterParameters*, void*>) ObjCRuntime.Export(ref Cache_BNNSFilterCreateLayerActivation.Value, Native.Library, "BNNSFilterCreateLayerActivation"))(arg_layer_params, arg_filter_params);
+    public static void* BNNSFilterCreateLayerActivation(vecLib.BNNSLayerParametersActivation* arg_layer_params, vecLib.BNNSFilterParameters* arg_filter_params) =>
+        ((delegate* unmanaged<vecLib.BNNSLayerParametersActivation*, vecLib.BNNSFilterParameters*, void*>) ObjCRuntime.Export(ref Cache_BNNSFilterCreateLayerActivation.Value, Native.Library, "BNNSFilterCreateLayerActivation"))(arg_layer_params, arg_filter_params);
     private static class Cache_BNNSFilterCreateLayerLoss { internal static nint Value; }
     public static void* BNNSFilterCreateLayerLoss(void* arg_layer_params, vecLib.BNNSFilterParameters* arg_filter_params) =>
         ((delegate* unmanaged<void*, vecLib.BNNSFilterParameters*, void*>) ObjCRuntime.Export(ref Cache_BNNSFilterCreateLayerLoss.Value, Native.Library, "BNNSFilterCreateLayerLoss"))(arg_layer_params, arg_filter_params);
     private static class Cache_BNNSFilterCreateLayerNormalization { internal static nint Value; }
-    public static void* BNNSFilterCreateLayerNormalization(vecLib.BNNSFilterType arg_normType, void* arg_layer_params, vecLib.BNNSFilterParameters* arg_filter_params) =>
-        ((delegate* unmanaged<vecLib.BNNSFilterType, void*, vecLib.BNNSFilterParameters*, void*>) ObjCRuntime.Export(ref Cache_BNNSFilterCreateLayerNormalization.Value, Native.Library, "BNNSFilterCreateLayerNormalization"))(arg_normType, arg_layer_params, arg_filter_params);
+    public static void* BNNSFilterCreateLayerNormalization(vecLib.BNNSFilterType arg_normType, vecLib.BNNSLayerParametersNormalization* arg_layer_params, vecLib.BNNSFilterParameters* arg_filter_params) =>
+        ((delegate* unmanaged<vecLib.BNNSFilterType, vecLib.BNNSLayerParametersNormalization*, vecLib.BNNSFilterParameters*, void*>) ObjCRuntime.Export(ref Cache_BNNSFilterCreateLayerNormalization.Value, Native.Library, "BNNSFilterCreateLayerNormalization"))(arg_normType, arg_layer_params, arg_filter_params);
     private static class Cache_BNNSFilterCreateLayerArithmetic { internal static nint Value; }
     public static void* BNNSFilterCreateLayerArithmetic(vecLib.BNNSLayerParametersArithmetic* arg_layer_params, vecLib.BNNSFilterParameters* arg_filter_params) =>
         ((delegate* unmanaged<vecLib.BNNSLayerParametersArithmetic*, vecLib.BNNSFilterParameters*, void*>) ObjCRuntime.Export(ref Cache_BNNSFilterCreateLayerArithmetic.Value, Native.Library, "BNNSFilterCreateLayerArithmetic"))(arg_layer_params, arg_filter_params);
     private static class Cache_BNNSFilterCreateLayerPermute { internal static nint Value; }
-    public static void* BNNSFilterCreateLayerPermute(void* arg_layer_params, vecLib.BNNSFilterParameters* arg_filter_params) =>
-        ((delegate* unmanaged<void*, vecLib.BNNSFilterParameters*, void*>) ObjCRuntime.Export(ref Cache_BNNSFilterCreateLayerPermute.Value, Native.Library, "BNNSFilterCreateLayerPermute"))(arg_layer_params, arg_filter_params);
+    public static void* BNNSFilterCreateLayerPermute(vecLib.BNNSLayerParametersPermute* arg_layer_params, vecLib.BNNSFilterParameters* arg_filter_params) =>
+        ((delegate* unmanaged<vecLib.BNNSLayerParametersPermute*, vecLib.BNNSFilterParameters*, void*>) ObjCRuntime.Export(ref Cache_BNNSFilterCreateLayerPermute.Value, Native.Library, "BNNSFilterCreateLayerPermute"))(arg_layer_params, arg_filter_params);
     private static class Cache_BNNSFilterCreateLayerDropout { internal static nint Value; }
-    public static void* BNNSFilterCreateLayerDropout(void* arg_layer_params, vecLib.BNNSFilterParameters* arg_filter_params) =>
-        ((delegate* unmanaged<void*, vecLib.BNNSFilterParameters*, void*>) ObjCRuntime.Export(ref Cache_BNNSFilterCreateLayerDropout.Value, Native.Library, "BNNSFilterCreateLayerDropout"))(arg_layer_params, arg_filter_params);
+    public static void* BNNSFilterCreateLayerDropout(vecLib.BNNSLayerParametersDropout* arg_layer_params, vecLib.BNNSFilterParameters* arg_filter_params) =>
+        ((delegate* unmanaged<vecLib.BNNSLayerParametersDropout*, vecLib.BNNSFilterParameters*, void*>) ObjCRuntime.Export(ref Cache_BNNSFilterCreateLayerDropout.Value, Native.Library, "BNNSFilterCreateLayerDropout"))(arg_layer_params, arg_filter_params);
     private static class Cache_BNNSFilterCreateLayerPadding { internal static nint Value; }
     public static void* BNNSFilterCreateLayerPadding(void* arg_layer_params, vecLib.BNNSFilterParameters* arg_filter_params) =>
         ((delegate* unmanaged<void*, vecLib.BNNSFilterParameters*, void*>) ObjCRuntime.Export(ref Cache_BNNSFilterCreateLayerPadding.Value, Native.Library, "BNNSFilterCreateLayerPadding"))(arg_layer_params, arg_filter_params);
     private static class Cache_BNNSFilterCreateLayerBroadcastMatMul { internal static nint Value; }
-    public static void* BNNSFilterCreateLayerBroadcastMatMul(void* arg_layer_params, vecLib.BNNSFilterParameters* arg_filter_params) =>
-        ((delegate* unmanaged<void*, vecLib.BNNSFilterParameters*, void*>) ObjCRuntime.Export(ref Cache_BNNSFilterCreateLayerBroadcastMatMul.Value, Native.Library, "BNNSFilterCreateLayerBroadcastMatMul"))(arg_layer_params, arg_filter_params);
+    public static void* BNNSFilterCreateLayerBroadcastMatMul(vecLib.BNNSLayerParametersBroadcastMatMul* arg_layer_params, vecLib.BNNSFilterParameters* arg_filter_params) =>
+        ((delegate* unmanaged<vecLib.BNNSLayerParametersBroadcastMatMul*, vecLib.BNNSFilterParameters*, void*>) ObjCRuntime.Export(ref Cache_BNNSFilterCreateLayerBroadcastMatMul.Value, Native.Library, "BNNSFilterCreateLayerBroadcastMatMul"))(arg_layer_params, arg_filter_params);
     private static class Cache_BNNSFilterCreateLayerTensorContraction { internal static nint Value; }
-    public static void* BNNSFilterCreateLayerTensorContraction(void* arg_layer_params, vecLib.BNNSFilterParameters* arg_filter_params) =>
-        ((delegate* unmanaged<void*, vecLib.BNNSFilterParameters*, void*>) ObjCRuntime.Export(ref Cache_BNNSFilterCreateLayerTensorContraction.Value, Native.Library, "BNNSFilterCreateLayerTensorContraction"))(arg_layer_params, arg_filter_params);
+    public static void* BNNSFilterCreateLayerTensorContraction(vecLib.BNNSLayerParametersTensorContraction* arg_layer_params, vecLib.BNNSFilterParameters* arg_filter_params) =>
+        ((delegate* unmanaged<vecLib.BNNSLayerParametersTensorContraction*, vecLib.BNNSFilterParameters*, void*>) ObjCRuntime.Export(ref Cache_BNNSFilterCreateLayerTensorContraction.Value, Native.Library, "BNNSFilterCreateLayerTensorContraction"))(arg_layer_params, arg_filter_params);
     private static class Cache_BNNSFilterCreateLayerGram { internal static nint Value; }
-    public static void* BNNSFilterCreateLayerGram(void* arg_layer_params, vecLib.BNNSFilterParameters* arg_filter_params) =>
-        ((delegate* unmanaged<void*, vecLib.BNNSFilterParameters*, void*>) ObjCRuntime.Export(ref Cache_BNNSFilterCreateLayerGram.Value, Native.Library, "BNNSFilterCreateLayerGram"))(arg_layer_params, arg_filter_params);
+    public static void* BNNSFilterCreateLayerGram(vecLib.BNNSLayerParametersGram* arg_layer_params, vecLib.BNNSFilterParameters* arg_filter_params) =>
+        ((delegate* unmanaged<vecLib.BNNSLayerParametersGram*, vecLib.BNNSFilterParameters*, void*>) ObjCRuntime.Export(ref Cache_BNNSFilterCreateLayerGram.Value, Native.Library, "BNNSFilterCreateLayerGram"))(arg_layer_params, arg_filter_params);
     private static class Cache_BNNSFilterCreateLayerResize { internal static nint Value; }
-    public static void* BNNSFilterCreateLayerResize(void* arg_layer_params, vecLib.BNNSFilterParameters* arg_filter_params) =>
-        ((delegate* unmanaged<void*, vecLib.BNNSFilterParameters*, void*>) ObjCRuntime.Export(ref Cache_BNNSFilterCreateLayerResize.Value, Native.Library, "BNNSFilterCreateLayerResize"))(arg_layer_params, arg_filter_params);
+    public static void* BNNSFilterCreateLayerResize(vecLib.BNNSLayerParametersResize* arg_layer_params, vecLib.BNNSFilterParameters* arg_filter_params) =>
+        ((delegate* unmanaged<vecLib.BNNSLayerParametersResize*, vecLib.BNNSFilterParameters*, void*>) ObjCRuntime.Export(ref Cache_BNNSFilterCreateLayerResize.Value, Native.Library, "BNNSFilterCreateLayerResize"))(arg_layer_params, arg_filter_params);
     private static class Cache_BNNSFilterCreateLayerMultiheadAttention { internal static nint Value; }
-    public static void* BNNSFilterCreateLayerMultiheadAttention(void* arg_layer_params, vecLib.BNNSFilterParameters* arg_filter_params) =>
-        ((delegate* unmanaged<void*, vecLib.BNNSFilterParameters*, void*>) ObjCRuntime.Export(ref Cache_BNNSFilterCreateLayerMultiheadAttention.Value, Native.Library, "BNNSFilterCreateLayerMultiheadAttention"))(arg_layer_params, arg_filter_params);
+    public static void* BNNSFilterCreateLayerMultiheadAttention(vecLib.BNNSLayerParametersMultiheadAttention* arg_layer_params, vecLib.BNNSFilterParameters* arg_filter_params) =>
+        ((delegate* unmanaged<vecLib.BNNSLayerParametersMultiheadAttention*, vecLib.BNNSFilterParameters*, void*>) ObjCRuntime.Export(ref Cache_BNNSFilterCreateLayerMultiheadAttention.Value, Native.Library, "BNNSFilterCreateLayerMultiheadAttention"))(arg_layer_params, arg_filter_params);
     private static class Cache_BNNSFilterCreateLayerReduction { internal static nint Value; }
-    public static void* BNNSFilterCreateLayerReduction(void* arg_layer_params, vecLib.BNNSFilterParameters* arg_filter_params) =>
-        ((delegate* unmanaged<void*, vecLib.BNNSFilterParameters*, void*>) ObjCRuntime.Export(ref Cache_BNNSFilterCreateLayerReduction.Value, Native.Library, "BNNSFilterCreateLayerReduction"))(arg_layer_params, arg_filter_params);
+    public static void* BNNSFilterCreateLayerReduction(vecLib.BNNSLayerParametersReduction* arg_layer_params, vecLib.BNNSFilterParameters* arg_filter_params) =>
+        ((delegate* unmanaged<vecLib.BNNSLayerParametersReduction*, vecLib.BNNSFilterParameters*, void*>) ObjCRuntime.Export(ref Cache_BNNSFilterCreateLayerReduction.Value, Native.Library, "BNNSFilterCreateLayerReduction"))(arg_layer_params, arg_filter_params);
     private static class Cache_BNNSFilterCreateFusedLayer { internal static nint Value; }
     public static void* BNNSFilterCreateFusedLayer(nuint arg_number_of_fused_filters, vecLib.BNNSFilterType* arg_filter_type, void** arg_layer_params, vecLib.BNNSFilterParameters* arg_filter_params) =>
         ((delegate* unmanaged<nuint, vecLib.BNNSFilterType*, void**, vecLib.BNNSFilterParameters*, void*>) ObjCRuntime.Export(ref Cache_BNNSFilterCreateFusedLayer.Value, Native.Library, "BNNSFilterCreateFusedLayer"))(arg_number_of_fused_filters, arg_filter_type, arg_layer_params, arg_filter_params);
     private static class Cache_BNNSFilterCreateLayerEmbedding { internal static nint Value; }
-    public static void* BNNSFilterCreateLayerEmbedding(void* arg_layer_params, vecLib.BNNSFilterParameters* arg_filter_params) =>
-        ((delegate* unmanaged<void*, vecLib.BNNSFilterParameters*, void*>) ObjCRuntime.Export(ref Cache_BNNSFilterCreateLayerEmbedding.Value, Native.Library, "BNNSFilterCreateLayerEmbedding"))(arg_layer_params, arg_filter_params);
+    public static void* BNNSFilterCreateLayerEmbedding(vecLib.BNNSLayerParametersEmbedding* arg_layer_params, vecLib.BNNSFilterParameters* arg_filter_params) =>
+        ((delegate* unmanaged<vecLib.BNNSLayerParametersEmbedding*, vecLib.BNNSFilterParameters*, void*>) ObjCRuntime.Export(ref Cache_BNNSFilterCreateLayerEmbedding.Value, Native.Library, "BNNSFilterCreateLayerEmbedding"))(arg_layer_params, arg_filter_params);
     private static class Cache_BNNSFilterApply { internal static nint Value; }
     public static int BNNSFilterApply(void* arg_filter, void* arg_in, void* arg_out) =>
         ((delegate* unmanaged<void*, void*, void*, int>) ObjCRuntime.Export(ref Cache_BNNSFilterApply.Value, Native.Library, "BNNSFilterApply"))(arg_filter, arg_in, arg_out);
@@ -8640,152 +9012,155 @@ public static unsafe partial class vecLib
     public static int BNNSArithmeticFilterApplyBatch(void* arg_filter, nuint arg_batch_size, nuint arg_number_of_inputs, void** arg_in, nuint* arg_in_stride, void* arg_out, nuint arg_out_stride) =>
         ((delegate* unmanaged<void*, nuint, nuint, void**, nuint*, void*, nuint, int>) ObjCRuntime.Export(ref Cache_BNNSArithmeticFilterApplyBatch.Value, Native.Library, "BNNSArithmeticFilterApplyBatch"))(arg_filter, arg_batch_size, arg_number_of_inputs, arg_in, arg_in_stride, arg_out, arg_out_stride);
     private static class Cache_BNNSApplyMultiheadAttention { internal static nint Value; }
-    public static int BNNSApplyMultiheadAttention(void* arg_F, nuint arg_batch_size, void* arg_query, nuint arg_query_stride, void* arg_key, nuint arg_key_stride, void* arg_key_mask, nuint arg_key_mask_stride, void* arg_value, nuint arg_value_stride, void* arg_output, nuint arg_output_stride, void* arg_add_to_attention, nuint* arg_backprop_cache_size, void* arg_backprop_cache, nuint* arg_workspace_size, void* arg_workspace) =>
-        ((delegate* unmanaged<void*, nuint, void*, nuint, void*, nuint, void*, nuint, void*, nuint, void*, nuint, void*, nuint*, void*, nuint*, void*, int>) ObjCRuntime.Export(ref Cache_BNNSApplyMultiheadAttention.Value, Native.Library, "BNNSApplyMultiheadAttention"))(arg_F, arg_batch_size, arg_query, arg_query_stride, arg_key, arg_key_stride, arg_key_mask, arg_key_mask_stride, arg_value, arg_value_stride, arg_output, arg_output_stride, arg_add_to_attention, arg_backprop_cache_size, arg_backprop_cache, arg_workspace_size, arg_workspace);
+    public static int BNNSApplyMultiheadAttention(void* arg_F, nuint arg_batch_size, void* arg_query, nuint arg_query_stride, void* arg_key, nuint arg_key_stride, vecLib.BNNSNDArrayDescriptor* arg_key_mask, nuint arg_key_mask_stride, void* arg_value, nuint arg_value_stride, void* arg_output, nuint arg_output_stride, vecLib.BNNSNDArrayDescriptor* arg_add_to_attention, nuint* arg_backprop_cache_size, void* arg_backprop_cache, nuint* arg_workspace_size, void* arg_workspace) =>
+        ((delegate* unmanaged<void*, nuint, void*, nuint, void*, nuint, vecLib.BNNSNDArrayDescriptor*, nuint, void*, nuint, void*, nuint, vecLib.BNNSNDArrayDescriptor*, nuint*, void*, nuint*, void*, int>) ObjCRuntime.Export(ref Cache_BNNSApplyMultiheadAttention.Value, Native.Library, "BNNSApplyMultiheadAttention"))(arg_F, arg_batch_size, arg_query, arg_query_stride, arg_key, arg_key_stride, arg_key_mask, arg_key_mask_stride, arg_value, arg_value_stride, arg_output, arg_output_stride, arg_add_to_attention, arg_backprop_cache_size, arg_backprop_cache, arg_workspace_size, arg_workspace);
     private static class Cache_BNNSDirectApplyQuantizer { internal static nint Value; }
-    public static int BNNSDirectApplyQuantizer(void* arg_layer_params, vecLib.BNNSFilterParameters* arg_filter_params, nuint arg_batch_size, nuint arg_input_stride, nuint arg_output_stride) =>
-        ((delegate* unmanaged<void*, vecLib.BNNSFilterParameters*, nuint, nuint, nuint, int>) ObjCRuntime.Export(ref Cache_BNNSDirectApplyQuantizer.Value, Native.Library, "BNNSDirectApplyQuantizer"))(arg_layer_params, arg_filter_params, arg_batch_size, arg_input_stride, arg_output_stride);
+    public static int BNNSDirectApplyQuantizer(vecLib.BNNSLayerParametersQuantization* arg_layer_params, vecLib.BNNSFilterParameters* arg_filter_params, nuint arg_batch_size, nuint arg_input_stride, nuint arg_output_stride) =>
+        ((delegate* unmanaged<vecLib.BNNSLayerParametersQuantization*, vecLib.BNNSFilterParameters*, nuint, nuint, nuint, int>) ObjCRuntime.Export(ref Cache_BNNSDirectApplyQuantizer.Value, Native.Library, "BNNSDirectApplyQuantizer"))(arg_layer_params, arg_filter_params, arg_batch_size, arg_input_stride, arg_output_stride);
     private static class Cache_BNNSFilterDestroy { internal static nint Value; }
     public static void BNNSFilterDestroy(void* arg_filter) =>
         ((delegate* unmanaged<void*, void>) ObjCRuntime.Export(ref Cache_BNNSFilterDestroy.Value, Native.Library, "BNNSFilterDestroy"))(arg_filter);
     private static class Cache_BNNSOptimizerStep { internal static nint Value; }
-    public static int BNNSOptimizerStep(vecLib.BNNSOptimizerFunction arg_function, void* arg_OptimizerAlgFields, nuint arg_number_of_parameters, void** arg_parameters, void** arg_gradients, void** arg_accumulators, vecLib.BNNSFilterParameters* arg_filter_params) =>
-        ((delegate* unmanaged<vecLib.BNNSOptimizerFunction, void*, nuint, void**, void**, void**, vecLib.BNNSFilterParameters*, int>) ObjCRuntime.Export(ref Cache_BNNSOptimizerStep.Value, Native.Library, "BNNSOptimizerStep"))(arg_function, arg_OptimizerAlgFields, arg_number_of_parameters, arg_parameters, arg_gradients, arg_accumulators, arg_filter_params);
+    public static int BNNSOptimizerStep(vecLib.BNNSOptimizerFunction arg_function, void* arg_OptimizerAlgFields, nuint arg_number_of_parameters, vecLib.BNNSNDArrayDescriptor** arg_parameters, vecLib.BNNSNDArrayDescriptor** arg_gradients, vecLib.BNNSNDArrayDescriptor** arg_accumulators, vecLib.BNNSFilterParameters* arg_filter_params) =>
+        ((delegate* unmanaged<vecLib.BNNSOptimizerFunction, void*, nuint, vecLib.BNNSNDArrayDescriptor**, vecLib.BNNSNDArrayDescriptor**, vecLib.BNNSNDArrayDescriptor**, vecLib.BNNSFilterParameters*, int>) ObjCRuntime.Export(ref Cache_BNNSOptimizerStep.Value, Native.Library, "BNNSOptimizerStep"))(arg_function, arg_OptimizerAlgFields, arg_number_of_parameters, arg_parameters, arg_gradients, arg_accumulators, arg_filter_params);
     private static class Cache_BNNSClipByValue { internal static nint Value; }
-    public static int BNNSClipByValue(void* arg_dest, void* arg_src, float arg_min_val, float arg_max_val) =>
-        ((delegate* unmanaged<void*, void*, float, float, int>) ObjCRuntime.Export(ref Cache_BNNSClipByValue.Value, Native.Library, "BNNSClipByValue"))(arg_dest, arg_src, arg_min_val, arg_max_val);
+    public static int BNNSClipByValue(vecLib.BNNSNDArrayDescriptor* arg_dest, vecLib.BNNSNDArrayDescriptor* arg_src, float arg_min_val, float arg_max_val) =>
+        ((delegate* unmanaged<vecLib.BNNSNDArrayDescriptor*, vecLib.BNNSNDArrayDescriptor*, float, float, int>) ObjCRuntime.Export(ref Cache_BNNSClipByValue.Value, Native.Library, "BNNSClipByValue"))(arg_dest, arg_src, arg_min_val, arg_max_val);
     private static class Cache_BNNSClipByNorm { internal static nint Value; }
-    public static int BNNSClipByNorm(void* arg_dest, void* arg_src, float arg_max_norm, uint arg_axis_flags) =>
-        ((delegate* unmanaged<void*, void*, float, uint, int>) ObjCRuntime.Export(ref Cache_BNNSClipByNorm.Value, Native.Library, "BNNSClipByNorm"))(arg_dest, arg_src, arg_max_norm, arg_axis_flags);
+    public static int BNNSClipByNorm(vecLib.BNNSNDArrayDescriptor* arg_dest, vecLib.BNNSNDArrayDescriptor* arg_src, float arg_max_norm, uint arg_axis_flags) =>
+        ((delegate* unmanaged<vecLib.BNNSNDArrayDescriptor*, vecLib.BNNSNDArrayDescriptor*, float, uint, int>) ObjCRuntime.Export(ref Cache_BNNSClipByNorm.Value, Native.Library, "BNNSClipByNorm"))(arg_dest, arg_src, arg_max_norm, arg_axis_flags);
     private static class Cache_BNNSClipByGlobalNorm { internal static nint Value; }
-    public static int BNNSClipByGlobalNorm(void** arg_dest, void** arg_src, nuint arg_count, float arg_max_norm, float arg_use_norm) =>
-        ((delegate* unmanaged<void**, void**, nuint, float, float, int>) ObjCRuntime.Export(ref Cache_BNNSClipByGlobalNorm.Value, Native.Library, "BNNSClipByGlobalNorm"))(arg_dest, arg_src, arg_count, arg_max_norm, arg_use_norm);
+    public static int BNNSClipByGlobalNorm(vecLib.BNNSNDArrayDescriptor** arg_dest, vecLib.BNNSNDArrayDescriptor** arg_src, nuint arg_count, float arg_max_norm, float arg_use_norm) =>
+        ((delegate* unmanaged<vecLib.BNNSNDArrayDescriptor**, vecLib.BNNSNDArrayDescriptor**, nuint, float, float, int>) ObjCRuntime.Export(ref Cache_BNNSClipByGlobalNorm.Value, Native.Library, "BNNSClipByGlobalNorm"))(arg_dest, arg_src, arg_count, arg_max_norm, arg_use_norm);
     private static class Cache_BNNSComputeNorm { internal static nint Value; }
-    public static int BNNSComputeNorm(void* arg_dest, void* arg_src, vecLib.BNNSNormType arg_norm_type, uint arg_axis_flags) =>
-        ((delegate* unmanaged<void*, void*, vecLib.BNNSNormType, uint, int>) ObjCRuntime.Export(ref Cache_BNNSComputeNorm.Value, Native.Library, "BNNSComputeNorm"))(arg_dest, arg_src, arg_norm_type, arg_axis_flags);
+    public static int BNNSComputeNorm(vecLib.BNNSNDArrayDescriptor* arg_dest, vecLib.BNNSNDArrayDescriptor* arg_src, vecLib.BNNSNormType arg_norm_type, uint arg_axis_flags) =>
+        ((delegate* unmanaged<vecLib.BNNSNDArrayDescriptor*, vecLib.BNNSNDArrayDescriptor*, vecLib.BNNSNormType, uint, int>) ObjCRuntime.Export(ref Cache_BNNSComputeNorm.Value, Native.Library, "BNNSComputeNorm"))(arg_dest, arg_src, arg_norm_type, arg_axis_flags);
     private static class Cache_BNNSComputeNormBackward { internal static nint Value; }
-    public static int BNNSComputeNormBackward(void* arg_in, void* arg_in_delta, void* arg_out, void* arg_out_delta, vecLib.BNNSNormType arg_norm_type, uint arg_axis_flags) =>
-        ((delegate* unmanaged<void*, void*, void*, void*, vecLib.BNNSNormType, uint, int>) ObjCRuntime.Export(ref Cache_BNNSComputeNormBackward.Value, Native.Library, "BNNSComputeNormBackward"))(arg_in, arg_in_delta, arg_out, arg_out_delta, arg_norm_type, arg_axis_flags);
+    public static int BNNSComputeNormBackward(void* arg_in, vecLib.BNNSNDArrayDescriptor* arg_in_delta, void* arg_out, vecLib.BNNSNDArrayDescriptor* arg_out_delta, vecLib.BNNSNormType arg_norm_type, uint arg_axis_flags) =>
+        ((delegate* unmanaged<void*, vecLib.BNNSNDArrayDescriptor*, void*, vecLib.BNNSNDArrayDescriptor*, vecLib.BNNSNormType, uint, int>) ObjCRuntime.Export(ref Cache_BNNSComputeNormBackward.Value, Native.Library, "BNNSComputeNormBackward"))(arg_in, arg_in_delta, arg_out, arg_out_delta, arg_norm_type, arg_axis_flags);
     private static class Cache_BNNSFilterApplyBackwardBatch { internal static nint Value; }
-    public static int BNNSFilterApplyBackwardBatch(void* arg_filter, nuint arg_batch_size, void* arg_in, nuint arg_in_stride, void* arg_in_delta, nuint arg_in_delta_stride, void* arg_out, nuint arg_out_stride, void* arg_out_delta, nuint arg_out_delta_stride, void* arg_weights_delta, void* arg_bias_delta) =>
-        ((delegate* unmanaged<void*, nuint, void*, nuint, void*, nuint, void*, nuint, void*, nuint, void*, void*, int>) ObjCRuntime.Export(ref Cache_BNNSFilterApplyBackwardBatch.Value, Native.Library, "BNNSFilterApplyBackwardBatch"))(arg_filter, arg_batch_size, arg_in, arg_in_stride, arg_in_delta, arg_in_delta_stride, arg_out, arg_out_stride, arg_out_delta, arg_out_delta_stride, arg_weights_delta, arg_bias_delta);
+    public static int BNNSFilterApplyBackwardBatch(void* arg_filter, nuint arg_batch_size, void* arg_in, nuint arg_in_stride, vecLib.BNNSNDArrayDescriptor* arg_in_delta, nuint arg_in_delta_stride, void* arg_out, nuint arg_out_stride, vecLib.BNNSNDArrayDescriptor* arg_out_delta, nuint arg_out_delta_stride, vecLib.BNNSNDArrayDescriptor* arg_weights_delta, vecLib.BNNSNDArrayDescriptor* arg_bias_delta) =>
+        ((delegate* unmanaged<void*, nuint, void*, nuint, vecLib.BNNSNDArrayDescriptor*, nuint, void*, nuint, vecLib.BNNSNDArrayDescriptor*, nuint, vecLib.BNNSNDArrayDescriptor*, vecLib.BNNSNDArrayDescriptor*, int>) ObjCRuntime.Export(ref Cache_BNNSFilterApplyBackwardBatch.Value, Native.Library, "BNNSFilterApplyBackwardBatch"))(arg_filter, arg_batch_size, arg_in, arg_in_stride, arg_in_delta, arg_in_delta_stride, arg_out, arg_out_stride, arg_out_delta, arg_out_delta_stride, arg_weights_delta, arg_bias_delta);
     private static class Cache_BNNSPoolingFilterApplyBackwardBatch { internal static nint Value; }
-    public static int BNNSPoolingFilterApplyBackwardBatch(void* arg_filter, nuint arg_batch_size, void* arg_in, nuint arg_in_stride, void* arg_in_delta, nuint arg_in_delta_stride, void* arg_out, nuint arg_out_stride, void* arg_out_delta, nuint arg_out_delta_stride, void* arg_bias_delta, nuint* arg_indices, nuint arg_idx_stride) =>
-        ((delegate* unmanaged<void*, nuint, void*, nuint, void*, nuint, void*, nuint, void*, nuint, void*, nuint*, nuint, int>) ObjCRuntime.Export(ref Cache_BNNSPoolingFilterApplyBackwardBatch.Value, Native.Library, "BNNSPoolingFilterApplyBackwardBatch"))(arg_filter, arg_batch_size, arg_in, arg_in_stride, arg_in_delta, arg_in_delta_stride, arg_out, arg_out_stride, arg_out_delta, arg_out_delta_stride, arg_bias_delta, arg_indices, arg_idx_stride);
+    public static int BNNSPoolingFilterApplyBackwardBatch(void* arg_filter, nuint arg_batch_size, void* arg_in, nuint arg_in_stride, vecLib.BNNSNDArrayDescriptor* arg_in_delta, nuint arg_in_delta_stride, void* arg_out, nuint arg_out_stride, vecLib.BNNSNDArrayDescriptor* arg_out_delta, nuint arg_out_delta_stride, vecLib.BNNSNDArrayDescriptor* arg_bias_delta, nuint* arg_indices, nuint arg_idx_stride) =>
+        ((delegate* unmanaged<void*, nuint, void*, nuint, vecLib.BNNSNDArrayDescriptor*, nuint, void*, nuint, vecLib.BNNSNDArrayDescriptor*, nuint, vecLib.BNNSNDArrayDescriptor*, nuint*, nuint, int>) ObjCRuntime.Export(ref Cache_BNNSPoolingFilterApplyBackwardBatch.Value, Native.Library, "BNNSPoolingFilterApplyBackwardBatch"))(arg_filter, arg_batch_size, arg_in, arg_in_stride, arg_in_delta, arg_in_delta_stride, arg_out, arg_out_stride, arg_out_delta, arg_out_delta_stride, arg_bias_delta, arg_indices, arg_idx_stride);
     private static class Cache_BNNSPoolingFilterApplyBackwardBatchEx { internal static nint Value; }
-    public static int BNNSPoolingFilterApplyBackwardBatchEx(void* arg_filter, nuint arg_batch_size, void* arg_in, nuint arg_in_stride, void* arg_in_delta, nuint arg_in_delta_stride, void* arg_out, nuint arg_out_stride, void* arg_out_delta, nuint arg_out_delta_stride, void* arg_bias_delta, vecLib.BNNSDataType arg_indices_data_type, void* arg_indices, nuint arg_idx_stride) =>
-        ((delegate* unmanaged<void*, nuint, void*, nuint, void*, nuint, void*, nuint, void*, nuint, void*, vecLib.BNNSDataType, void*, nuint, int>) ObjCRuntime.Export(ref Cache_BNNSPoolingFilterApplyBackwardBatchEx.Value, Native.Library, "BNNSPoolingFilterApplyBackwardBatchEx"))(arg_filter, arg_batch_size, arg_in, arg_in_stride, arg_in_delta, arg_in_delta_stride, arg_out, arg_out_stride, arg_out_delta, arg_out_delta_stride, arg_bias_delta, arg_indices_data_type, arg_indices, arg_idx_stride);
+    public static int BNNSPoolingFilterApplyBackwardBatchEx(void* arg_filter, nuint arg_batch_size, void* arg_in, nuint arg_in_stride, vecLib.BNNSNDArrayDescriptor* arg_in_delta, nuint arg_in_delta_stride, void* arg_out, nuint arg_out_stride, vecLib.BNNSNDArrayDescriptor* arg_out_delta, nuint arg_out_delta_stride, vecLib.BNNSNDArrayDescriptor* arg_bias_delta, vecLib.BNNSDataType arg_indices_data_type, void* arg_indices, nuint arg_idx_stride) =>
+        ((delegate* unmanaged<void*, nuint, void*, nuint, vecLib.BNNSNDArrayDescriptor*, nuint, void*, nuint, vecLib.BNNSNDArrayDescriptor*, nuint, vecLib.BNNSNDArrayDescriptor*, vecLib.BNNSDataType, void*, nuint, int>) ObjCRuntime.Export(ref Cache_BNNSPoolingFilterApplyBackwardBatchEx.Value, Native.Library, "BNNSPoolingFilterApplyBackwardBatchEx"))(arg_filter, arg_batch_size, arg_in, arg_in_stride, arg_in_delta, arg_in_delta_stride, arg_out, arg_out_stride, arg_out_delta, arg_out_delta_stride, arg_bias_delta, arg_indices_data_type, arg_indices, arg_idx_stride);
     private static class Cache_BNNSFilterApplyBackwardTwoInputBatch { internal static nint Value; }
-    public static int BNNSFilterApplyBackwardTwoInputBatch(void* arg_filter, nuint arg_batch_size, void* arg_inA, nuint arg_inA_stride, void* arg_inA_delta, nuint arg_inA_delta_stride, void* arg_inB, nuint arg_inB_stride, void* arg_inB_delta, nuint arg_inB_delta_stride, void* arg_out, nuint arg_out_stride, void* arg_out_delta, nuint arg_out_delta_stride, void* arg_weights_delta, void* arg_bias_delta) =>
-        ((delegate* unmanaged<void*, nuint, void*, nuint, void*, nuint, void*, nuint, void*, nuint, void*, nuint, void*, nuint, void*, void*, int>) ObjCRuntime.Export(ref Cache_BNNSFilterApplyBackwardTwoInputBatch.Value, Native.Library, "BNNSFilterApplyBackwardTwoInputBatch"))(arg_filter, arg_batch_size, arg_inA, arg_inA_stride, arg_inA_delta, arg_inA_delta_stride, arg_inB, arg_inB_stride, arg_inB_delta, arg_inB_delta_stride, arg_out, arg_out_stride, arg_out_delta, arg_out_delta_stride, arg_weights_delta, arg_bias_delta);
+    public static int BNNSFilterApplyBackwardTwoInputBatch(void* arg_filter, nuint arg_batch_size, void* arg_inA, nuint arg_inA_stride, vecLib.BNNSNDArrayDescriptor* arg_inA_delta, nuint arg_inA_delta_stride, void* arg_inB, nuint arg_inB_stride, vecLib.BNNSNDArrayDescriptor* arg_inB_delta, nuint arg_inB_delta_stride, void* arg_out, nuint arg_out_stride, vecLib.BNNSNDArrayDescriptor* arg_out_delta, nuint arg_out_delta_stride, vecLib.BNNSNDArrayDescriptor* arg_weights_delta, vecLib.BNNSNDArrayDescriptor* arg_bias_delta) =>
+        ((delegate* unmanaged<void*, nuint, void*, nuint, vecLib.BNNSNDArrayDescriptor*, nuint, void*, nuint, vecLib.BNNSNDArrayDescriptor*, nuint, void*, nuint, vecLib.BNNSNDArrayDescriptor*, nuint, vecLib.BNNSNDArrayDescriptor*, vecLib.BNNSNDArrayDescriptor*, int>) ObjCRuntime.Export(ref Cache_BNNSFilterApplyBackwardTwoInputBatch.Value, Native.Library, "BNNSFilterApplyBackwardTwoInputBatch"))(arg_filter, arg_batch_size, arg_inA, arg_inA_stride, arg_inA_delta, arg_inA_delta_stride, arg_inB, arg_inB_stride, arg_inB_delta, arg_inB_delta_stride, arg_out, arg_out_stride, arg_out_delta, arg_out_delta_stride, arg_weights_delta, arg_bias_delta);
     private static class Cache_BNNSNormalizationFilterApplyBackwardBatch { internal static nint Value; }
-    public static int BNNSNormalizationFilterApplyBackwardBatch(void* arg_filter, nuint arg_batch_size, void* arg_in_delta, nuint arg_in_delta_stride, void* arg_out, nuint arg_out_stride, void* arg_out_delta, nuint arg_out_delta_stride, void* arg_beta_delta, void* arg_gamma_delta) =>
-        ((delegate* unmanaged<void*, nuint, void*, nuint, void*, nuint, void*, nuint, void*, void*, int>) ObjCRuntime.Export(ref Cache_BNNSNormalizationFilterApplyBackwardBatch.Value, Native.Library, "BNNSNormalizationFilterApplyBackwardBatch"))(arg_filter, arg_batch_size, arg_in_delta, arg_in_delta_stride, arg_out, arg_out_stride, arg_out_delta, arg_out_delta_stride, arg_beta_delta, arg_gamma_delta);
+    public static int BNNSNormalizationFilterApplyBackwardBatch(void* arg_filter, nuint arg_batch_size, vecLib.BNNSNDArrayDescriptor* arg_in_delta, nuint arg_in_delta_stride, void* arg_out, nuint arg_out_stride, vecLib.BNNSNDArrayDescriptor* arg_out_delta, nuint arg_out_delta_stride, vecLib.BNNSNDArrayDescriptor* arg_beta_delta, vecLib.BNNSNDArrayDescriptor* arg_gamma_delta) =>
+        ((delegate* unmanaged<void*, nuint, vecLib.BNNSNDArrayDescriptor*, nuint, void*, nuint, vecLib.BNNSNDArrayDescriptor*, nuint, vecLib.BNNSNDArrayDescriptor*, vecLib.BNNSNDArrayDescriptor*, int>) ObjCRuntime.Export(ref Cache_BNNSNormalizationFilterApplyBackwardBatch.Value, Native.Library, "BNNSNormalizationFilterApplyBackwardBatch"))(arg_filter, arg_batch_size, arg_in_delta, arg_in_delta_stride, arg_out, arg_out_stride, arg_out_delta, arg_out_delta_stride, arg_beta_delta, arg_gamma_delta);
     private static class Cache_BNNSFusedFilterApplyBackwardBatch { internal static nint Value; }
-    public static int BNNSFusedFilterApplyBackwardBatch(void* arg_filter, nuint arg_batch_size, void* arg_in, nuint arg_in_stride, void* arg_in_delta, nuint arg_in_delta_stride, void* arg_out, nuint arg_out_stride, void* arg_out_delta, nuint arg_out_delta_stride, void** arg_delta_parameters) =>
-        ((delegate* unmanaged<void*, nuint, void*, nuint, void*, nuint, void*, nuint, void*, nuint, void**, int>) ObjCRuntime.Export(ref Cache_BNNSFusedFilterApplyBackwardBatch.Value, Native.Library, "BNNSFusedFilterApplyBackwardBatch"))(arg_filter, arg_batch_size, arg_in, arg_in_stride, arg_in_delta, arg_in_delta_stride, arg_out, arg_out_stride, arg_out_delta, arg_out_delta_stride, arg_delta_parameters);
+    public static int BNNSFusedFilterApplyBackwardBatch(void* arg_filter, nuint arg_batch_size, void* arg_in, nuint arg_in_stride, vecLib.BNNSNDArrayDescriptor* arg_in_delta, nuint arg_in_delta_stride, void* arg_out, nuint arg_out_stride, vecLib.BNNSNDArrayDescriptor* arg_out_delta, nuint arg_out_delta_stride, vecLib.BNNSNDArrayDescriptor** arg_delta_parameters) =>
+        ((delegate* unmanaged<void*, nuint, void*, nuint, vecLib.BNNSNDArrayDescriptor*, nuint, void*, nuint, vecLib.BNNSNDArrayDescriptor*, nuint, vecLib.BNNSNDArrayDescriptor**, int>) ObjCRuntime.Export(ref Cache_BNNSFusedFilterApplyBackwardBatch.Value, Native.Library, "BNNSFusedFilterApplyBackwardBatch"))(arg_filter, arg_batch_size, arg_in, arg_in_stride, arg_in_delta, arg_in_delta_stride, arg_out, arg_out_stride, arg_out_delta, arg_out_delta_stride, arg_delta_parameters);
     private static class Cache_BNNSFusedFilterApplyBackwardMultiInputBatch { internal static nint Value; }
-    public static int BNNSFusedFilterApplyBackwardMultiInputBatch(void* arg_filter, nuint arg_batch_size, nuint arg_number_of_inputs, void** arg_in, nuint* arg_in_stride, void** arg_in_delta, nuint* arg_in_delta_stride, void* arg_out, nuint arg_out_stride, void* arg_out_delta, nuint arg_out_delta_stride, void** arg_delta_parameters) =>
-        ((delegate* unmanaged<void*, nuint, nuint, void**, nuint*, void**, nuint*, void*, nuint, void*, nuint, void**, int>) ObjCRuntime.Export(ref Cache_BNNSFusedFilterApplyBackwardMultiInputBatch.Value, Native.Library, "BNNSFusedFilterApplyBackwardMultiInputBatch"))(arg_filter, arg_batch_size, arg_number_of_inputs, arg_in, arg_in_stride, arg_in_delta, arg_in_delta_stride, arg_out, arg_out_stride, arg_out_delta, arg_out_delta_stride, arg_delta_parameters);
+    public static int BNNSFusedFilterApplyBackwardMultiInputBatch(void* arg_filter, nuint arg_batch_size, nuint arg_number_of_inputs, void** arg_in, nuint* arg_in_stride, vecLib.BNNSNDArrayDescriptor** arg_in_delta, nuint* arg_in_delta_stride, void* arg_out, nuint arg_out_stride, vecLib.BNNSNDArrayDescriptor* arg_out_delta, nuint arg_out_delta_stride, vecLib.BNNSNDArrayDescriptor** arg_delta_parameters) =>
+        ((delegate* unmanaged<void*, nuint, nuint, void**, nuint*, vecLib.BNNSNDArrayDescriptor**, nuint*, void*, nuint, vecLib.BNNSNDArrayDescriptor*, nuint, vecLib.BNNSNDArrayDescriptor**, int>) ObjCRuntime.Export(ref Cache_BNNSFusedFilterApplyBackwardMultiInputBatch.Value, Native.Library, "BNNSFusedFilterApplyBackwardMultiInputBatch"))(arg_filter, arg_batch_size, arg_number_of_inputs, arg_in, arg_in_stride, arg_in_delta, arg_in_delta_stride, arg_out, arg_out_stride, arg_out_delta, arg_out_delta_stride, arg_delta_parameters);
     private static class Cache_BNNSArithmeticFilterApplyBackwardBatch { internal static nint Value; }
-    public static int BNNSArithmeticFilterApplyBackwardBatch(void* arg_filter, nuint arg_batch_size, nuint arg_number_of_inputs, void** arg_in, nuint* arg_in_stride, void** arg_in_delta, nuint* arg_in_delta_stride, void* arg_out, nuint arg_out_stride, void* arg_out_delta, nuint arg_out_delta_stride) =>
-        ((delegate* unmanaged<void*, nuint, nuint, void**, nuint*, void**, nuint*, void*, nuint, void*, nuint, int>) ObjCRuntime.Export(ref Cache_BNNSArithmeticFilterApplyBackwardBatch.Value, Native.Library, "BNNSArithmeticFilterApplyBackwardBatch"))(arg_filter, arg_batch_size, arg_number_of_inputs, arg_in, arg_in_stride, arg_in_delta, arg_in_delta_stride, arg_out, arg_out_stride, arg_out_delta, arg_out_delta_stride);
+    public static int BNNSArithmeticFilterApplyBackwardBatch(void* arg_filter, nuint arg_batch_size, nuint arg_number_of_inputs, void** arg_in, nuint* arg_in_stride, vecLib.BNNSNDArrayDescriptor** arg_in_delta, nuint* arg_in_delta_stride, void* arg_out, nuint arg_out_stride, vecLib.BNNSNDArrayDescriptor* arg_out_delta, nuint arg_out_delta_stride) =>
+        ((delegate* unmanaged<void*, nuint, nuint, void**, nuint*, vecLib.BNNSNDArrayDescriptor**, nuint*, void*, nuint, vecLib.BNNSNDArrayDescriptor*, nuint, int>) ObjCRuntime.Export(ref Cache_BNNSArithmeticFilterApplyBackwardBatch.Value, Native.Library, "BNNSArithmeticFilterApplyBackwardBatch"))(arg_filter, arg_batch_size, arg_number_of_inputs, arg_in, arg_in_stride, arg_in_delta, arg_in_delta_stride, arg_out, arg_out_stride, arg_out_delta, arg_out_delta_stride);
     private static class Cache_BNNSPermuteFilterApplyBackwardBatch { internal static nint Value; }
-    public static int BNNSPermuteFilterApplyBackwardBatch(void* arg_filter, nuint arg_batch_size, void* arg_in_delta, nuint arg_in_delta_stride, void* arg_out_delta, nuint arg_out_delta_stride) =>
-        ((delegate* unmanaged<void*, nuint, void*, nuint, void*, nuint, int>) ObjCRuntime.Export(ref Cache_BNNSPermuteFilterApplyBackwardBatch.Value, Native.Library, "BNNSPermuteFilterApplyBackwardBatch"))(arg_filter, arg_batch_size, arg_in_delta, arg_in_delta_stride, arg_out_delta, arg_out_delta_stride);
+    public static int BNNSPermuteFilterApplyBackwardBatch(void* arg_filter, nuint arg_batch_size, vecLib.BNNSNDArrayDescriptor* arg_in_delta, nuint arg_in_delta_stride, vecLib.BNNSNDArrayDescriptor* arg_out_delta, nuint arg_out_delta_stride) =>
+        ((delegate* unmanaged<void*, nuint, vecLib.BNNSNDArrayDescriptor*, nuint, vecLib.BNNSNDArrayDescriptor*, nuint, int>) ObjCRuntime.Export(ref Cache_BNNSPermuteFilterApplyBackwardBatch.Value, Native.Library, "BNNSPermuteFilterApplyBackwardBatch"))(arg_filter, arg_batch_size, arg_in_delta, arg_in_delta_stride, arg_out_delta, arg_out_delta_stride);
     private static class Cache_BNNSLossFilterApplyBatch { internal static nint Value; }
-    public static int BNNSLossFilterApplyBatch(void* arg_filter, nuint arg_batch_size, void* arg_in, nuint arg_in_stride, void* arg_labels, nuint arg_labels_stride, void* arg_weights, nuint arg_weights_size, void* arg_out, void* arg_in_delta, nuint arg_in_delta_stride) =>
-        ((delegate* unmanaged<void*, nuint, void*, nuint, void*, nuint, void*, nuint, void*, void*, nuint, int>) ObjCRuntime.Export(ref Cache_BNNSLossFilterApplyBatch.Value, Native.Library, "BNNSLossFilterApplyBatch"))(arg_filter, arg_batch_size, arg_in, arg_in_stride, arg_labels, arg_labels_stride, arg_weights, arg_weights_size, arg_out, arg_in_delta, arg_in_delta_stride);
+    public static int BNNSLossFilterApplyBatch(void* arg_filter, nuint arg_batch_size, void* arg_in, nuint arg_in_stride, void* arg_labels, nuint arg_labels_stride, void* arg_weights, nuint arg_weights_size, void* arg_out, vecLib.BNNSNDArrayDescriptor* arg_in_delta, nuint arg_in_delta_stride) =>
+        ((delegate* unmanaged<void*, nuint, void*, nuint, void*, nuint, void*, nuint, void*, vecLib.BNNSNDArrayDescriptor*, nuint, int>) ObjCRuntime.Export(ref Cache_BNNSLossFilterApplyBatch.Value, Native.Library, "BNNSLossFilterApplyBatch"))(arg_filter, arg_batch_size, arg_in, arg_in_stride, arg_labels, arg_labels_stride, arg_weights, arg_weights_size, arg_out, arg_in_delta, arg_in_delta_stride);
     private static class Cache_BNNSLossFilterApplyBackwardBatch { internal static nint Value; }
-    public static int BNNSLossFilterApplyBackwardBatch(void* arg_filter, nuint arg_batch_size, void* arg_in, nuint arg_in_stride, void* arg_in_delta, nuint arg_in_delta_stride, void* arg_labels, nuint arg_labels_stride, void* arg_weights, nuint arg_weights_size, void* arg_out_delta, nuint arg_out_delta_stride) =>
-        ((delegate* unmanaged<void*, nuint, void*, nuint, void*, nuint, void*, nuint, void*, nuint, void*, nuint, int>) ObjCRuntime.Export(ref Cache_BNNSLossFilterApplyBackwardBatch.Value, Native.Library, "BNNSLossFilterApplyBackwardBatch"))(arg_filter, arg_batch_size, arg_in, arg_in_stride, arg_in_delta, arg_in_delta_stride, arg_labels, arg_labels_stride, arg_weights, arg_weights_size, arg_out_delta, arg_out_delta_stride);
+    public static int BNNSLossFilterApplyBackwardBatch(void* arg_filter, nuint arg_batch_size, void* arg_in, nuint arg_in_stride, vecLib.BNNSNDArrayDescriptor* arg_in_delta, nuint arg_in_delta_stride, void* arg_labels, nuint arg_labels_stride, void* arg_weights, nuint arg_weights_size, vecLib.BNNSNDArrayDescriptor* arg_out_delta, nuint arg_out_delta_stride) =>
+        ((delegate* unmanaged<void*, nuint, void*, nuint, vecLib.BNNSNDArrayDescriptor*, nuint, void*, nuint, void*, nuint, vecLib.BNNSNDArrayDescriptor*, nuint, int>) ObjCRuntime.Export(ref Cache_BNNSLossFilterApplyBackwardBatch.Value, Native.Library, "BNNSLossFilterApplyBackwardBatch"))(arg_filter, arg_batch_size, arg_in, arg_in_stride, arg_in_delta, arg_in_delta_stride, arg_labels, arg_labels_stride, arg_weights, arg_weights_size, arg_out_delta, arg_out_delta_stride);
     private static class Cache_BNNSApplyMultiheadAttentionBackward { internal static nint Value; }
-    public static int BNNSApplyMultiheadAttentionBackward(void* arg_F, nuint arg_batch_size, void* arg_query, nuint arg_query_stride, void* arg_query_param_delta, void* arg_key, nuint arg_key_stride, void* arg_key_mask, nuint arg_key_mask_stride, void* arg_key_param_delta, void* arg_value, nuint arg_value_stride, void* arg_value_param_delta, void* arg_add_to_attention, void* arg_key_attn_bias_delta, void* arg_value_attn_bias_delta, void* arg_output, nuint arg_output_stride, void* arg_output_param_delta, nuint arg_backprop_cache_size, void* arg_backprop_cache, nuint* arg_workspace_size, void* arg_workspace) =>
-        ((delegate* unmanaged<void*, nuint, void*, nuint, void*, void*, nuint, void*, nuint, void*, void*, nuint, void*, void*, void*, void*, void*, nuint, void*, nuint, void*, nuint*, void*, int>) ObjCRuntime.Export(ref Cache_BNNSApplyMultiheadAttentionBackward.Value, Native.Library, "BNNSApplyMultiheadAttentionBackward"))(arg_F, arg_batch_size, arg_query, arg_query_stride, arg_query_param_delta, arg_key, arg_key_stride, arg_key_mask, arg_key_mask_stride, arg_key_param_delta, arg_value, arg_value_stride, arg_value_param_delta, arg_add_to_attention, arg_key_attn_bias_delta, arg_value_attn_bias_delta, arg_output, arg_output_stride, arg_output_param_delta, arg_backprop_cache_size, arg_backprop_cache, arg_workspace_size, arg_workspace);
+    public static int BNNSApplyMultiheadAttentionBackward(void* arg_F, nuint arg_batch_size, void* arg_query, nuint arg_query_stride, vecLib.BNNSMHAProjectionParameters* arg_query_param_delta, void* arg_key, nuint arg_key_stride, vecLib.BNNSNDArrayDescriptor* arg_key_mask, nuint arg_key_mask_stride, vecLib.BNNSMHAProjectionParameters* arg_key_param_delta, void* arg_value, nuint arg_value_stride, vecLib.BNNSMHAProjectionParameters* arg_value_param_delta, vecLib.BNNSNDArrayDescriptor* arg_add_to_attention, vecLib.BNNSNDArrayDescriptor* arg_key_attn_bias_delta, vecLib.BNNSNDArrayDescriptor* arg_value_attn_bias_delta, void* arg_output, nuint arg_output_stride, vecLib.BNNSMHAProjectionParameters* arg_output_param_delta, nuint arg_backprop_cache_size, void* arg_backprop_cache, nuint* arg_workspace_size, void* arg_workspace) =>
+        ((delegate* unmanaged<void*, nuint, void*, nuint, vecLib.BNNSMHAProjectionParameters*, void*, nuint, vecLib.BNNSNDArrayDescriptor*, nuint, vecLib.BNNSMHAProjectionParameters*, void*, nuint, vecLib.BNNSMHAProjectionParameters*, vecLib.BNNSNDArrayDescriptor*, vecLib.BNNSNDArrayDescriptor*, vecLib.BNNSNDArrayDescriptor*, void*, nuint, vecLib.BNNSMHAProjectionParameters*, nuint, void*, nuint*, void*, int>) ObjCRuntime.Export(ref Cache_BNNSApplyMultiheadAttentionBackward.Value, Native.Library, "BNNSApplyMultiheadAttentionBackward"))(arg_F, arg_batch_size, arg_query, arg_query_stride, arg_query_param_delta, arg_key, arg_key_stride, arg_key_mask, arg_key_mask_stride, arg_key_param_delta, arg_value, arg_value_stride, arg_value_param_delta, arg_add_to_attention, arg_key_attn_bias_delta, arg_value_attn_bias_delta, arg_output, arg_output_stride, arg_output_param_delta, arg_backprop_cache_size, arg_backprop_cache, arg_workspace_size, arg_workspace);
     private static class Cache_BNNSComputeLSTMTrainingCacheCapacity { internal static nint Value; }
-    public static nuint BNNSComputeLSTMTrainingCacheCapacity(void* arg_layer_params) =>
-        ((delegate* unmanaged<void*, nuint>) ObjCRuntime.Export(ref Cache_BNNSComputeLSTMTrainingCacheCapacity.Value, Native.Library, "BNNSComputeLSTMTrainingCacheCapacity"))(arg_layer_params);
+    public static nuint BNNSComputeLSTMTrainingCacheCapacity(vecLib.BNNSLayerParametersLSTM* arg_layer_params) =>
+        ((delegate* unmanaged<vecLib.BNNSLayerParametersLSTM*, nuint>) ObjCRuntime.Export(ref Cache_BNNSComputeLSTMTrainingCacheCapacity.Value, Native.Library, "BNNSComputeLSTMTrainingCacheCapacity"))(arg_layer_params);
     private static class Cache_BNNSDirectApplyLSTMBatchTrainingCaching { internal static nint Value; }
-    public static int BNNSDirectApplyLSTMBatchTrainingCaching(void* arg_layer_params, vecLib.BNNSFilterParameters* arg_filter_params, void* arg_training_cache_ptr, nuint arg_training_cache_capacity) =>
-        ((delegate* unmanaged<void*, vecLib.BNNSFilterParameters*, void*, nuint, int>) ObjCRuntime.Export(ref Cache_BNNSDirectApplyLSTMBatchTrainingCaching.Value, Native.Library, "BNNSDirectApplyLSTMBatchTrainingCaching"))(arg_layer_params, arg_filter_params, arg_training_cache_ptr, arg_training_cache_capacity);
+    public static int BNNSDirectApplyLSTMBatchTrainingCaching(vecLib.BNNSLayerParametersLSTM* arg_layer_params, vecLib.BNNSFilterParameters* arg_filter_params, void* arg_training_cache_ptr, nuint arg_training_cache_capacity) =>
+        ((delegate* unmanaged<vecLib.BNNSLayerParametersLSTM*, vecLib.BNNSFilterParameters*, void*, nuint, int>) ObjCRuntime.Export(ref Cache_BNNSDirectApplyLSTMBatchTrainingCaching.Value, Native.Library, "BNNSDirectApplyLSTMBatchTrainingCaching"))(arg_layer_params, arg_filter_params, arg_training_cache_ptr, arg_training_cache_capacity);
     private static class Cache_BNNSDirectApplyActivationBatch { internal static nint Value; }
-    public static int BNNSDirectApplyActivationBatch(void* arg_layer_params, vecLib.BNNSFilterParameters* arg_filter_params, nuint arg_batch_size, nuint arg_in_stride, nuint arg_out_stride) =>
-        ((delegate* unmanaged<void*, vecLib.BNNSFilterParameters*, nuint, nuint, nuint, int>) ObjCRuntime.Export(ref Cache_BNNSDirectApplyActivationBatch.Value, Native.Library, "BNNSDirectApplyActivationBatch"))(arg_layer_params, arg_filter_params, arg_batch_size, arg_in_stride, arg_out_stride);
+    public static int BNNSDirectApplyActivationBatch(vecLib.BNNSLayerParametersActivation* arg_layer_params, vecLib.BNNSFilterParameters* arg_filter_params, nuint arg_batch_size, nuint arg_in_stride, nuint arg_out_stride) =>
+        ((delegate* unmanaged<vecLib.BNNSLayerParametersActivation*, vecLib.BNNSFilterParameters*, nuint, nuint, nuint, int>) ObjCRuntime.Export(ref Cache_BNNSDirectApplyActivationBatch.Value, Native.Library, "BNNSDirectApplyActivationBatch"))(arg_layer_params, arg_filter_params, arg_batch_size, arg_in_stride, arg_out_stride);
     private static class Cache_BNNSCopy { internal static nint Value; }
-    public static int BNNSCopy(void* arg_dest, void* arg_src, vecLib.BNNSFilterParameters* arg_filter_params) =>
-        ((delegate* unmanaged<void*, void*, vecLib.BNNSFilterParameters*, int>) ObjCRuntime.Export(ref Cache_BNNSCopy.Value, Native.Library, "BNNSCopy"))(arg_dest, arg_src, arg_filter_params);
+    public static int BNNSCopy(vecLib.BNNSNDArrayDescriptor* arg_dest, vecLib.BNNSNDArrayDescriptor* arg_src, vecLib.BNNSFilterParameters* arg_filter_params) =>
+        ((delegate* unmanaged<vecLib.BNNSNDArrayDescriptor*, vecLib.BNNSNDArrayDescriptor*, vecLib.BNNSFilterParameters*, int>) ObjCRuntime.Export(ref Cache_BNNSCopy.Value, Native.Library, "BNNSCopy"))(arg_dest, arg_src, arg_filter_params);
     private static class Cache_BNNSMatMulWorkspaceSize { internal static nint Value; }
-    public static long BNNSMatMulWorkspaceSize(bool arg_transA, bool arg_transB, float arg_alpha, void* arg_inputA, void* arg_inputB, void* arg_output, vecLib.BNNSFilterParameters* arg_filter_params) =>
-        ((delegate* unmanaged<bool, bool, float, void*, void*, void*, vecLib.BNNSFilterParameters*, long>) ObjCRuntime.Export(ref Cache_BNNSMatMulWorkspaceSize.Value, Native.Library, "BNNSMatMulWorkspaceSize"))(arg_transA, arg_transB, arg_alpha, arg_inputA, arg_inputB, arg_output, arg_filter_params);
+    public static long BNNSMatMulWorkspaceSize(bool arg_transA, bool arg_transB, float arg_alpha, vecLib.BNNSNDArrayDescriptor* arg_inputA, vecLib.BNNSNDArrayDescriptor* arg_inputB, vecLib.BNNSNDArrayDescriptor* arg_output, vecLib.BNNSFilterParameters* arg_filter_params) =>
+        ((delegate* unmanaged<bool, bool, float, vecLib.BNNSNDArrayDescriptor*, vecLib.BNNSNDArrayDescriptor*, vecLib.BNNSNDArrayDescriptor*, vecLib.BNNSFilterParameters*, long>) ObjCRuntime.Export(ref Cache_BNNSMatMulWorkspaceSize.Value, Native.Library, "BNNSMatMulWorkspaceSize"))(arg_transA, arg_transB, arg_alpha, arg_inputA, arg_inputB, arg_output, arg_filter_params);
     private static class Cache_BNNSMatMul { internal static nint Value; }
-    public static int BNNSMatMul(bool arg_transA, bool arg_transB, float arg_alpha, void* arg_inputA, void* arg_inputB, void* arg_output, void* arg_workspace, vecLib.BNNSFilterParameters* arg_filter_params) =>
-        ((delegate* unmanaged<bool, bool, float, void*, void*, void*, void*, vecLib.BNNSFilterParameters*, int>) ObjCRuntime.Export(ref Cache_BNNSMatMul.Value, Native.Library, "BNNSMatMul"))(arg_transA, arg_transB, arg_alpha, arg_inputA, arg_inputB, arg_output, arg_workspace, arg_filter_params);
+    public static int BNNSMatMul(bool arg_transA, bool arg_transB, float arg_alpha, vecLib.BNNSNDArrayDescriptor* arg_inputA, vecLib.BNNSNDArrayDescriptor* arg_inputB, vecLib.BNNSNDArrayDescriptor* arg_output, void* arg_workspace, vecLib.BNNSFilterParameters* arg_filter_params) =>
+        ((delegate* unmanaged<bool, bool, float, vecLib.BNNSNDArrayDescriptor*, vecLib.BNNSNDArrayDescriptor*, vecLib.BNNSNDArrayDescriptor*, void*, vecLib.BNNSFilterParameters*, int>) ObjCRuntime.Export(ref Cache_BNNSMatMul.Value, Native.Library, "BNNSMatMul"))(arg_transA, arg_transB, arg_alpha, arg_inputA, arg_inputB, arg_output, arg_workspace, arg_filter_params);
     private static class Cache_BNNSDirectApplyBroadcastMatMul { internal static nint Value; }
-    public static void BNNSDirectApplyBroadcastMatMul(bool arg_transA, bool arg_transB, float arg_alpha, void* arg_inputA, void* arg_inputB, void* arg_output, vecLib.BNNSFilterParameters* arg_filter_params) =>
-        ((delegate* unmanaged<bool, bool, float, void*, void*, void*, vecLib.BNNSFilterParameters*, void>) ObjCRuntime.Export(ref Cache_BNNSDirectApplyBroadcastMatMul.Value, Native.Library, "BNNSDirectApplyBroadcastMatMul"))(arg_transA, arg_transB, arg_alpha, arg_inputA, arg_inputB, arg_output, arg_filter_params);
+    public static void BNNSDirectApplyBroadcastMatMul(bool arg_transA, bool arg_transB, float arg_alpha, vecLib.BNNSNDArrayDescriptor* arg_inputA, vecLib.BNNSNDArrayDescriptor* arg_inputB, vecLib.BNNSNDArrayDescriptor* arg_output, vecLib.BNNSFilterParameters* arg_filter_params) =>
+        ((delegate* unmanaged<bool, bool, float, vecLib.BNNSNDArrayDescriptor*, vecLib.BNNSNDArrayDescriptor*, vecLib.BNNSNDArrayDescriptor*, vecLib.BNNSFilterParameters*, void>) ObjCRuntime.Export(ref Cache_BNNSDirectApplyBroadcastMatMul.Value, Native.Library, "BNNSDirectApplyBroadcastMatMul"))(arg_transA, arg_transB, arg_alpha, arg_inputA, arg_inputB, arg_output, arg_filter_params);
     private static class Cache_BNNSTranspose { internal static nint Value; }
-    public static int BNNSTranspose(void* arg_dest, void* arg_src, nuint arg_axis0, nuint arg_axis1, vecLib.BNNSFilterParameters* arg_filter_params) =>
-        ((delegate* unmanaged<void*, void*, nuint, nuint, vecLib.BNNSFilterParameters*, int>) ObjCRuntime.Export(ref Cache_BNNSTranspose.Value, Native.Library, "BNNSTranspose"))(arg_dest, arg_src, arg_axis0, arg_axis1, arg_filter_params);
+    public static int BNNSTranspose(vecLib.BNNSNDArrayDescriptor* arg_dest, vecLib.BNNSNDArrayDescriptor* arg_src, nuint arg_axis0, nuint arg_axis1, vecLib.BNNSFilterParameters* arg_filter_params) =>
+        ((delegate* unmanaged<vecLib.BNNSNDArrayDescriptor*, vecLib.BNNSNDArrayDescriptor*, nuint, nuint, vecLib.BNNSFilterParameters*, int>) ObjCRuntime.Export(ref Cache_BNNSTranspose.Value, Native.Library, "BNNSTranspose"))(arg_dest, arg_src, arg_axis0, arg_axis1, arg_filter_params);
     private static class Cache_BNNSDirectApplyReduction { internal static nint Value; }
-    public static int BNNSDirectApplyReduction(void* arg_layer_params, vecLib.BNNSFilterParameters* arg_filter_params) =>
-        ((delegate* unmanaged<void*, vecLib.BNNSFilterParameters*, int>) ObjCRuntime.Export(ref Cache_BNNSDirectApplyReduction.Value, Native.Library, "BNNSDirectApplyReduction"))(arg_layer_params, arg_filter_params);
+    public static int BNNSDirectApplyReduction(vecLib.BNNSLayerParametersReduction* arg_layer_params, vecLib.BNNSFilterParameters* arg_filter_params) =>
+        ((delegate* unmanaged<vecLib.BNNSLayerParametersReduction*, vecLib.BNNSFilterParameters*, int>) ObjCRuntime.Export(ref Cache_BNNSDirectApplyReduction.Value, Native.Library, "BNNSDirectApplyReduction"))(arg_layer_params, arg_filter_params);
     private static class Cache_BNNSCompareTensor { internal static nint Value; }
-    public static int BNNSCompareTensor(void* arg_in0, void* arg_in1, vecLib.BNNSRelationalOperator arg_op, void* arg_out) =>
-        ((delegate* unmanaged<void*, void*, vecLib.BNNSRelationalOperator, void*, int>) ObjCRuntime.Export(ref Cache_BNNSCompareTensor.Value, Native.Library, "BNNSCompareTensor"))(arg_in0, arg_in1, arg_op, arg_out);
+    public static int BNNSCompareTensor(vecLib.BNNSNDArrayDescriptor* arg_in0, vecLib.BNNSNDArrayDescriptor* arg_in1, vecLib.BNNSRelationalOperator arg_op, vecLib.BNNSNDArrayDescriptor* arg_out) =>
+        ((delegate* unmanaged<vecLib.BNNSNDArrayDescriptor*, vecLib.BNNSNDArrayDescriptor*, vecLib.BNNSRelationalOperator, vecLib.BNNSNDArrayDescriptor*, int>) ObjCRuntime.Export(ref Cache_BNNSCompareTensor.Value, Native.Library, "BNNSCompareTensor"))(arg_in0, arg_in1, arg_op, arg_out);
     private static class Cache_BNNSTile { internal static nint Value; }
-    public static int BNNSTile(void* arg_input, void* arg_output, vecLib.BNNSFilterParameters* arg_filter_params) =>
-        ((delegate* unmanaged<void*, void*, vecLib.BNNSFilterParameters*, int>) ObjCRuntime.Export(ref Cache_BNNSTile.Value, Native.Library, "BNNSTile"))(arg_input, arg_output, arg_filter_params);
+    public static int BNNSTile(vecLib.BNNSNDArrayDescriptor* arg_input, vecLib.BNNSNDArrayDescriptor* arg_output, vecLib.BNNSFilterParameters* arg_filter_params) =>
+        ((delegate* unmanaged<vecLib.BNNSNDArrayDescriptor*, vecLib.BNNSNDArrayDescriptor*, vecLib.BNNSFilterParameters*, int>) ObjCRuntime.Export(ref Cache_BNNSTile.Value, Native.Library, "BNNSTile"))(arg_input, arg_output, arg_filter_params);
     private static class Cache_BNNSDirectApplyTopK { internal static nint Value; }
-    public static int BNNSDirectApplyTopK(nuint arg_K, nuint arg_axis, nuint arg_batch_size, void* arg_input, nuint arg_input_batch_stride, void* arg_best_values, nuint arg_best_values_batch_stride, void* arg_best_indices, nuint arg_best_indices_batch_stride, vecLib.BNNSFilterParameters* arg_filter_params) =>
-        ((delegate* unmanaged<nuint, nuint, nuint, void*, nuint, void*, nuint, void*, nuint, vecLib.BNNSFilterParameters*, int>) ObjCRuntime.Export(ref Cache_BNNSDirectApplyTopK.Value, Native.Library, "BNNSDirectApplyTopK"))(arg_K, arg_axis, arg_batch_size, arg_input, arg_input_batch_stride, arg_best_values, arg_best_values_batch_stride, arg_best_indices, arg_best_indices_batch_stride, arg_filter_params);
+    public static int BNNSDirectApplyTopK(nuint arg_K, nuint arg_axis, nuint arg_batch_size, vecLib.BNNSNDArrayDescriptor* arg_input, nuint arg_input_batch_stride, vecLib.BNNSNDArrayDescriptor* arg_best_values, nuint arg_best_values_batch_stride, vecLib.BNNSNDArrayDescriptor* arg_best_indices, nuint arg_best_indices_batch_stride, vecLib.BNNSFilterParameters* arg_filter_params) =>
+        ((delegate* unmanaged<nuint, nuint, nuint, vecLib.BNNSNDArrayDescriptor*, nuint, vecLib.BNNSNDArrayDescriptor*, nuint, vecLib.BNNSNDArrayDescriptor*, nuint, vecLib.BNNSFilterParameters*, int>) ObjCRuntime.Export(ref Cache_BNNSDirectApplyTopK.Value, Native.Library, "BNNSDirectApplyTopK"))(arg_K, arg_axis, arg_batch_size, arg_input, arg_input_batch_stride, arg_best_values, arg_best_values_batch_stride, arg_best_indices, arg_best_indices_batch_stride, arg_filter_params);
     private static class Cache_BNNSDirectApplyInTopK { internal static nint Value; }
-    public static int BNNSDirectApplyInTopK(nuint arg_K, nuint arg_axis, nuint arg_batch_size, void* arg_input, nuint arg_input_batch_stride, void* arg_test_indices, nuint arg_test_indices_batch_stride, void* arg_output, nuint arg_output_batch_stride, vecLib.BNNSFilterParameters* arg_filter_params) =>
-        ((delegate* unmanaged<nuint, nuint, nuint, void*, nuint, void*, nuint, void*, nuint, vecLib.BNNSFilterParameters*, int>) ObjCRuntime.Export(ref Cache_BNNSDirectApplyInTopK.Value, Native.Library, "BNNSDirectApplyInTopK"))(arg_K, arg_axis, arg_batch_size, arg_input, arg_input_batch_stride, arg_test_indices, arg_test_indices_batch_stride, arg_output, arg_output_batch_stride, arg_filter_params);
+    public static int BNNSDirectApplyInTopK(nuint arg_K, nuint arg_axis, nuint arg_batch_size, vecLib.BNNSNDArrayDescriptor* arg_input, nuint arg_input_batch_stride, vecLib.BNNSNDArrayDescriptor* arg_test_indices, nuint arg_test_indices_batch_stride, vecLib.BNNSNDArrayDescriptor* arg_output, nuint arg_output_batch_stride, vecLib.BNNSFilterParameters* arg_filter_params) =>
+        ((delegate* unmanaged<nuint, nuint, nuint, vecLib.BNNSNDArrayDescriptor*, nuint, vecLib.BNNSNDArrayDescriptor*, nuint, vecLib.BNNSNDArrayDescriptor*, nuint, vecLib.BNNSFilterParameters*, int>) ObjCRuntime.Export(ref Cache_BNNSDirectApplyInTopK.Value, Native.Library, "BNNSDirectApplyInTopK"))(arg_K, arg_axis, arg_batch_size, arg_input, arg_input_batch_stride, arg_test_indices, arg_test_indices_batch_stride, arg_output, arg_output_batch_stride, arg_filter_params);
     private static class Cache_BNNSGather { internal static nint Value; }
-    public static int BNNSGather(nuint arg_axis, void* arg_input, void* arg_indices, void* arg_output, vecLib.BNNSFilterParameters* arg_filter_params) =>
-        ((delegate* unmanaged<nuint, void*, void*, void*, vecLib.BNNSFilterParameters*, int>) ObjCRuntime.Export(ref Cache_BNNSGather.Value, Native.Library, "BNNSGather"))(arg_axis, arg_input, arg_indices, arg_output, arg_filter_params);
+    public static int BNNSGather(nuint arg_axis, vecLib.BNNSNDArrayDescriptor* arg_input, vecLib.BNNSNDArrayDescriptor* arg_indices, vecLib.BNNSNDArrayDescriptor* arg_output, vecLib.BNNSFilterParameters* arg_filter_params) =>
+        ((delegate* unmanaged<nuint, vecLib.BNNSNDArrayDescriptor*, vecLib.BNNSNDArrayDescriptor*, vecLib.BNNSNDArrayDescriptor*, vecLib.BNNSFilterParameters*, int>) ObjCRuntime.Export(ref Cache_BNNSGather.Value, Native.Library, "BNNSGather"))(arg_axis, arg_input, arg_indices, arg_output, arg_filter_params);
     private static class Cache_BNNSScatter { internal static nint Value; }
-    public static int BNNSScatter(nuint arg_axis, vecLib.BNNSReduceFunction arg_op, void* arg_input, void* arg_indices, void* arg_output, vecLib.BNNSFilterParameters* arg_filter_params) =>
-        ((delegate* unmanaged<nuint, vecLib.BNNSReduceFunction, void*, void*, void*, vecLib.BNNSFilterParameters*, int>) ObjCRuntime.Export(ref Cache_BNNSScatter.Value, Native.Library, "BNNSScatter"))(arg_axis, arg_op, arg_input, arg_indices, arg_output, arg_filter_params);
+    public static int BNNSScatter(nuint arg_axis, vecLib.BNNSReduceFunction arg_op, vecLib.BNNSNDArrayDescriptor* arg_input, vecLib.BNNSNDArrayDescriptor* arg_indices, vecLib.BNNSNDArrayDescriptor* arg_output, vecLib.BNNSFilterParameters* arg_filter_params) =>
+        ((delegate* unmanaged<nuint, vecLib.BNNSReduceFunction, vecLib.BNNSNDArrayDescriptor*, vecLib.BNNSNDArrayDescriptor*, vecLib.BNNSNDArrayDescriptor*, vecLib.BNNSFilterParameters*, int>) ObjCRuntime.Export(ref Cache_BNNSScatter.Value, Native.Library, "BNNSScatter"))(arg_axis, arg_op, arg_input, arg_indices, arg_output, arg_filter_params);
     private static class Cache_BNNSGatherND { internal static nint Value; }
-    public static int BNNSGatherND(void* arg_input, void* arg_indices, void* arg_output, vecLib.BNNSFilterParameters* arg_filter_params) =>
-        ((delegate* unmanaged<void*, void*, void*, vecLib.BNNSFilterParameters*, int>) ObjCRuntime.Export(ref Cache_BNNSGatherND.Value, Native.Library, "BNNSGatherND"))(arg_input, arg_indices, arg_output, arg_filter_params);
+    public static int BNNSGatherND(vecLib.BNNSNDArrayDescriptor* arg_input, vecLib.BNNSNDArrayDescriptor* arg_indices, vecLib.BNNSNDArrayDescriptor* arg_output, vecLib.BNNSFilterParameters* arg_filter_params) =>
+        ((delegate* unmanaged<vecLib.BNNSNDArrayDescriptor*, vecLib.BNNSNDArrayDescriptor*, vecLib.BNNSNDArrayDescriptor*, vecLib.BNNSFilterParameters*, int>) ObjCRuntime.Export(ref Cache_BNNSGatherND.Value, Native.Library, "BNNSGatherND"))(arg_input, arg_indices, arg_output, arg_filter_params);
     private static class Cache_BNNSScatterND { internal static nint Value; }
-    public static int BNNSScatterND(vecLib.BNNSReduceFunction arg_op, void* arg_input, void* arg_indices, void* arg_output, vecLib.BNNSFilterParameters* arg_filter_params) =>
-        ((delegate* unmanaged<vecLib.BNNSReduceFunction, void*, void*, void*, vecLib.BNNSFilterParameters*, int>) ObjCRuntime.Export(ref Cache_BNNSScatterND.Value, Native.Library, "BNNSScatterND"))(arg_op, arg_input, arg_indices, arg_output, arg_filter_params);
+    public static int BNNSScatterND(vecLib.BNNSReduceFunction arg_op, vecLib.BNNSNDArrayDescriptor* arg_input, vecLib.BNNSNDArrayDescriptor* arg_indices, vecLib.BNNSNDArrayDescriptor* arg_output, vecLib.BNNSFilterParameters* arg_filter_params) =>
+        ((delegate* unmanaged<vecLib.BNNSReduceFunction, vecLib.BNNSNDArrayDescriptor*, vecLib.BNNSNDArrayDescriptor*, vecLib.BNNSNDArrayDescriptor*, vecLib.BNNSFilterParameters*, int>) ObjCRuntime.Export(ref Cache_BNNSScatterND.Value, Native.Library, "BNNSScatterND"))(arg_op, arg_input, arg_indices, arg_output, arg_filter_params);
     private static class Cache_BNNSShuffle { internal static nint Value; }
-    public static int BNNSShuffle(vecLib.BNNSShuffleType arg_type, void* arg_input, void* arg_output, vecLib.BNNSFilterParameters* arg_filter_params) =>
-        ((delegate* unmanaged<vecLib.BNNSShuffleType, void*, void*, vecLib.BNNSFilterParameters*, int>) ObjCRuntime.Export(ref Cache_BNNSShuffle.Value, Native.Library, "BNNSShuffle"))(arg_type, arg_input, arg_output, arg_filter_params);
+    public static int BNNSShuffle(vecLib.BNNSShuffleType arg_type, vecLib.BNNSNDArrayDescriptor* arg_input, vecLib.BNNSNDArrayDescriptor* arg_output, vecLib.BNNSFilterParameters* arg_filter_params) =>
+        ((delegate* unmanaged<vecLib.BNNSShuffleType, vecLib.BNNSNDArrayDescriptor*, vecLib.BNNSNDArrayDescriptor*, vecLib.BNNSFilterParameters*, int>) ObjCRuntime.Export(ref Cache_BNNSShuffle.Value, Native.Library, "BNNSShuffle"))(arg_type, arg_input, arg_output, arg_filter_params);
     private static class Cache_BNNSBandPart { internal static nint Value; }
-    public static int BNNSBandPart(int arg_num_lower, int arg_num_upper, void* arg_input, void* arg_output, vecLib.BNNSFilterParameters* arg_filter_params) =>
-        ((delegate* unmanaged<int, int, void*, void*, vecLib.BNNSFilterParameters*, int>) ObjCRuntime.Export(ref Cache_BNNSBandPart.Value, Native.Library, "BNNSBandPart"))(arg_num_lower, arg_num_upper, arg_input, arg_output, arg_filter_params);
+    public static int BNNSBandPart(int arg_num_lower, int arg_num_upper, vecLib.BNNSNDArrayDescriptor* arg_input, vecLib.BNNSNDArrayDescriptor* arg_output, vecLib.BNNSFilterParameters* arg_filter_params) =>
+        ((delegate* unmanaged<int, int, vecLib.BNNSNDArrayDescriptor*, vecLib.BNNSNDArrayDescriptor*, vecLib.BNNSFilterParameters*, int>) ObjCRuntime.Export(ref Cache_BNNSBandPart.Value, Native.Library, "BNNSBandPart"))(arg_num_lower, arg_num_upper, arg_input, arg_output, arg_filter_params);
     private static class Cache_BNNSCropResize { internal static nint Value; }
-    public static int BNNSCropResize(vecLib.BNNSLayerParametersCropResize* arg_layer_params, void* arg_input, void* arg_roi, void* arg_output, vecLib.BNNSFilterParameters* arg_filter_params) =>
-        ((delegate* unmanaged<vecLib.BNNSLayerParametersCropResize*, void*, void*, void*, vecLib.BNNSFilterParameters*, int>) ObjCRuntime.Export(ref Cache_BNNSCropResize.Value, Native.Library, "BNNSCropResize"))(arg_layer_params, arg_input, arg_roi, arg_output, arg_filter_params);
+    public static int BNNSCropResize(vecLib.BNNSLayerParametersCropResize* arg_layer_params, vecLib.BNNSNDArrayDescriptor* arg_input, vecLib.BNNSNDArrayDescriptor* arg_roi, vecLib.BNNSNDArrayDescriptor* arg_output, vecLib.BNNSFilterParameters* arg_filter_params) =>
+        ((delegate* unmanaged<vecLib.BNNSLayerParametersCropResize*, vecLib.BNNSNDArrayDescriptor*, vecLib.BNNSNDArrayDescriptor*, vecLib.BNNSNDArrayDescriptor*, vecLib.BNNSFilterParameters*, int>) ObjCRuntime.Export(ref Cache_BNNSCropResize.Value, Native.Library, "BNNSCropResize"))(arg_layer_params, arg_input, arg_roi, arg_output, arg_filter_params);
     private static class Cache_BNNSDirectApplyLSTMBatchBackward { internal static nint Value; }
-    public static int BNNSDirectApplyLSTMBatchBackward(void* arg_layer_params, void* arg_layer_delta_params, vecLib.BNNSFilterParameters* arg_filter_params, void* arg_training_cache_ptr, nuint arg_training_cache_capacity) =>
-        ((delegate* unmanaged<void*, void*, vecLib.BNNSFilterParameters*, void*, nuint, int>) ObjCRuntime.Export(ref Cache_BNNSDirectApplyLSTMBatchBackward.Value, Native.Library, "BNNSDirectApplyLSTMBatchBackward"))(arg_layer_params, arg_layer_delta_params, arg_filter_params, arg_training_cache_ptr, arg_training_cache_capacity);
+    public static int BNNSDirectApplyLSTMBatchBackward(vecLib.BNNSLayerParametersLSTM* arg_layer_params, vecLib.BNNSLayerParametersLSTM* arg_layer_delta_params, vecLib.BNNSFilterParameters* arg_filter_params, void* arg_training_cache_ptr, nuint arg_training_cache_capacity) =>
+        ((delegate* unmanaged<vecLib.BNNSLayerParametersLSTM*, vecLib.BNNSLayerParametersLSTM*, vecLib.BNNSFilterParameters*, void*, nuint, int>) ObjCRuntime.Export(ref Cache_BNNSDirectApplyLSTMBatchBackward.Value, Native.Library, "BNNSDirectApplyLSTMBatchBackward"))(arg_layer_params, arg_layer_delta_params, arg_filter_params, arg_training_cache_ptr, arg_training_cache_capacity);
     private static class Cache_BNNSTileBackward { internal static nint Value; }
-    public static int BNNSTileBackward(void* arg_in_delta, void* arg_out_delta, vecLib.BNNSFilterParameters* arg_filter_params) =>
-        ((delegate* unmanaged<void*, void*, vecLib.BNNSFilterParameters*, int>) ObjCRuntime.Export(ref Cache_BNNSTileBackward.Value, Native.Library, "BNNSTileBackward"))(arg_in_delta, arg_out_delta, arg_filter_params);
+    public static int BNNSTileBackward(vecLib.BNNSNDArrayDescriptor* arg_in_delta, vecLib.BNNSNDArrayDescriptor* arg_out_delta, vecLib.BNNSFilterParameters* arg_filter_params) =>
+        ((delegate* unmanaged<vecLib.BNNSNDArrayDescriptor*, vecLib.BNNSNDArrayDescriptor*, vecLib.BNNSFilterParameters*, int>) ObjCRuntime.Export(ref Cache_BNNSTileBackward.Value, Native.Library, "BNNSTileBackward"))(arg_in_delta, arg_out_delta, arg_filter_params);
     private static class Cache_BNNSCropResizeBackward { internal static nint Value; }
-    public static int BNNSCropResizeBackward(vecLib.BNNSLayerParametersCropResize* arg_layer_params, void* arg_in_delta, void* arg_roi, void* arg_out_delta, vecLib.BNNSFilterParameters* arg_filter_params) =>
-        ((delegate* unmanaged<vecLib.BNNSLayerParametersCropResize*, void*, void*, void*, vecLib.BNNSFilterParameters*, int>) ObjCRuntime.Export(ref Cache_BNNSCropResizeBackward.Value, Native.Library, "BNNSCropResizeBackward"))(arg_layer_params, arg_in_delta, arg_roi, arg_out_delta, arg_filter_params);
+    public static int BNNSCropResizeBackward(vecLib.BNNSLayerParametersCropResize* arg_layer_params, vecLib.BNNSNDArrayDescriptor* arg_in_delta, vecLib.BNNSNDArrayDescriptor* arg_roi, vecLib.BNNSNDArrayDescriptor* arg_out_delta, vecLib.BNNSFilterParameters* arg_filter_params) =>
+        ((delegate* unmanaged<vecLib.BNNSLayerParametersCropResize*, vecLib.BNNSNDArrayDescriptor*, vecLib.BNNSNDArrayDescriptor*, vecLib.BNNSNDArrayDescriptor*, vecLib.BNNSFilterParameters*, int>) ObjCRuntime.Export(ref Cache_BNNSCropResizeBackward.Value, Native.Library, "BNNSCropResizeBackward"))(arg_layer_params, arg_in_delta, arg_roi, arg_out_delta, arg_filter_params);
+    private static class Cache_BNNSGetPointer { internal static nint Value; }
+    public static vecLib.BNNSNDArrayDescriptor BNNSGetPointer(void* arg_filter, vecLib.BNNSPointerSpecifier arg_target) =>
+        ((delegate* unmanaged<void*, vecLib.BNNSPointerSpecifier, vecLib.BNNSNDArrayDescriptor>) ObjCRuntime.Export(ref Cache_BNNSGetPointer.Value, Native.Library, "BNNSGetPointer"))(arg_filter, arg_target);
     private static class Cache_BNNSNDArrayGetDataSize { internal static nint Value; }
-    public static nuint BNNSNDArrayGetDataSize(void* arg_array) =>
-        ((delegate* unmanaged<void*, nuint>) ObjCRuntime.Export(ref Cache_BNNSNDArrayGetDataSize.Value, Native.Library, "BNNSNDArrayGetDataSize"))(arg_array);
+    public static nuint BNNSNDArrayGetDataSize(vecLib.BNNSNDArrayDescriptor* arg_array) =>
+        ((delegate* unmanaged<vecLib.BNNSNDArrayDescriptor*, nuint>) ObjCRuntime.Export(ref Cache_BNNSNDArrayGetDataSize.Value, Native.Library, "BNNSNDArrayGetDataSize"))(arg_array);
     private static class Cache_BNNSTensorGetAllocationSize { internal static nint Value; }
-    public static nuint BNNSTensorGetAllocationSize(void* arg_tensor) =>
-        ((delegate* unmanaged<void*, nuint>) ObjCRuntime.Export(ref Cache_BNNSTensorGetAllocationSize.Value, Native.Library, "BNNSTensorGetAllocationSize"))(arg_tensor);
+    public static nuint BNNSTensorGetAllocationSize(vecLib.BNNSTensor* arg_tensor) =>
+        ((delegate* unmanaged<vecLib.BNNSTensor*, nuint>) ObjCRuntime.Export(ref Cache_BNNSTensorGetAllocationSize.Value, Native.Library, "BNNSTensorGetAllocationSize"))(arg_tensor);
     private static class Cache_BNNSDataLayoutGetRank { internal static nint Value; }
     public static nuint BNNSDataLayoutGetRank(vecLib.BNNSDataLayout arg_layout) =>
         ((delegate* unmanaged<vecLib.BNNSDataLayout, nuint>) ObjCRuntime.Export(ref Cache_BNNSDataLayoutGetRank.Value, Native.Library, "BNNSDataLayoutGetRank"))(arg_layout);
     private static class Cache_BNNSNDArrayFullyConnectedSparsifySparseCOO { internal static nint Value; }
-    public static int BNNSNDArrayFullyConnectedSparsifySparseCOO(void* arg_in_dense_shape, void* arg_in_indices, void* arg_in_values, void* arg_out, void* arg_sparse_params, nuint arg_batch_size, void* arg_workspace, nuint arg_workspace_size, vecLib.BNNSFilterParameters* arg_filter_params) =>
-        ((delegate* unmanaged<void*, void*, void*, void*, void*, nuint, void*, nuint, vecLib.BNNSFilterParameters*, int>) ObjCRuntime.Export(ref Cache_BNNSNDArrayFullyConnectedSparsifySparseCOO.Value, Native.Library, "BNNSNDArrayFullyConnectedSparsifySparseCOO"))(arg_in_dense_shape, arg_in_indices, arg_in_values, arg_out, arg_sparse_params, arg_batch_size, arg_workspace, arg_workspace_size, arg_filter_params);
+    public static int BNNSNDArrayFullyConnectedSparsifySparseCOO(vecLib.BNNSNDArrayDescriptor* arg_in_dense_shape, vecLib.BNNSNDArrayDescriptor* arg_in_indices, vecLib.BNNSNDArrayDescriptor* arg_in_values, vecLib.BNNSNDArrayDescriptor* arg_out, vecLib.BNNSSparsityParameters* arg_sparse_params, nuint arg_batch_size, void* arg_workspace, nuint arg_workspace_size, vecLib.BNNSFilterParameters* arg_filter_params) =>
+        ((delegate* unmanaged<vecLib.BNNSNDArrayDescriptor*, vecLib.BNNSNDArrayDescriptor*, vecLib.BNNSNDArrayDescriptor*, vecLib.BNNSNDArrayDescriptor*, vecLib.BNNSSparsityParameters*, nuint, void*, nuint, vecLib.BNNSFilterParameters*, int>) ObjCRuntime.Export(ref Cache_BNNSNDArrayFullyConnectedSparsifySparseCOO.Value, Native.Library, "BNNSNDArrayFullyConnectedSparsifySparseCOO"))(arg_in_dense_shape, arg_in_indices, arg_in_values, arg_out, arg_sparse_params, arg_batch_size, arg_workspace, arg_workspace_size, arg_filter_params);
     private static class Cache_BNNSNDArrayFullyConnectedSparsifySparseCSR { internal static nint Value; }
-    public static int BNNSNDArrayFullyConnectedSparsifySparseCSR(void* arg_in_dense_shape, void* arg_in_column_indices, void* arg_in_row_starts, void* arg_in_values, void* arg_out, void* arg_sparse_params, nuint arg_batch_size, void* arg_workspace, nuint arg_workspace_size, vecLib.BNNSFilterParameters* arg_filter_params) =>
-        ((delegate* unmanaged<void*, void*, void*, void*, void*, void*, nuint, void*, nuint, vecLib.BNNSFilterParameters*, int>) ObjCRuntime.Export(ref Cache_BNNSNDArrayFullyConnectedSparsifySparseCSR.Value, Native.Library, "BNNSNDArrayFullyConnectedSparsifySparseCSR"))(arg_in_dense_shape, arg_in_column_indices, arg_in_row_starts, arg_in_values, arg_out, arg_sparse_params, arg_batch_size, arg_workspace, arg_workspace_size, arg_filter_params);
+    public static int BNNSNDArrayFullyConnectedSparsifySparseCSR(vecLib.BNNSNDArrayDescriptor* arg_in_dense_shape, vecLib.BNNSNDArrayDescriptor* arg_in_column_indices, vecLib.BNNSNDArrayDescriptor* arg_in_row_starts, vecLib.BNNSNDArrayDescriptor* arg_in_values, vecLib.BNNSNDArrayDescriptor* arg_out, vecLib.BNNSSparsityParameters* arg_sparse_params, nuint arg_batch_size, void* arg_workspace, nuint arg_workspace_size, vecLib.BNNSFilterParameters* arg_filter_params) =>
+        ((delegate* unmanaged<vecLib.BNNSNDArrayDescriptor*, vecLib.BNNSNDArrayDescriptor*, vecLib.BNNSNDArrayDescriptor*, vecLib.BNNSNDArrayDescriptor*, vecLib.BNNSNDArrayDescriptor*, vecLib.BNNSSparsityParameters*, nuint, void*, nuint, vecLib.BNNSFilterParameters*, int>) ObjCRuntime.Export(ref Cache_BNNSNDArrayFullyConnectedSparsifySparseCSR.Value, Native.Library, "BNNSNDArrayFullyConnectedSparsifySparseCSR"))(arg_in_dense_shape, arg_in_column_indices, arg_in_row_starts, arg_in_values, arg_out, arg_sparse_params, arg_batch_size, arg_workspace, arg_workspace_size, arg_filter_params);
     private static class Cache_BNNSCreateRandomGenerator { internal static nint Value; }
     public static void* BNNSCreateRandomGenerator(vecLib.BNNSRandomGeneratorMethod arg_method, vecLib.BNNSFilterParameters* arg_filter_params) =>
         ((delegate* unmanaged<vecLib.BNNSRandomGeneratorMethod, vecLib.BNNSFilterParameters*, void*>) ObjCRuntime.Export(ref Cache_BNNSCreateRandomGenerator.Value, Native.Library, "BNNSCreateRandomGenerator"))(arg_method, arg_filter_params);
@@ -8805,17 +9180,17 @@ public static unsafe partial class vecLib
     public static int BNNSRandomGeneratorSetState(void* arg_generator, nuint arg_state_size, void* arg_state) =>
         ((delegate* unmanaged<void*, nuint, void*, int>) ObjCRuntime.Export(ref Cache_BNNSRandomGeneratorSetState.Value, Native.Library, "BNNSRandomGeneratorSetState"))(arg_generator, arg_state_size, arg_state);
     private static class Cache_BNNSRandomFillUniformFloat { internal static nint Value; }
-    public static int BNNSRandomFillUniformFloat(void* arg_generator, void* arg_desc, float arg_a, float arg_b) =>
-        ((delegate* unmanaged<void*, void*, float, float, int>) ObjCRuntime.Export(ref Cache_BNNSRandomFillUniformFloat.Value, Native.Library, "BNNSRandomFillUniformFloat"))(arg_generator, arg_desc, arg_a, arg_b);
+    public static int BNNSRandomFillUniformFloat(void* arg_generator, vecLib.BNNSNDArrayDescriptor* arg_desc, float arg_a, float arg_b) =>
+        ((delegate* unmanaged<void*, vecLib.BNNSNDArrayDescriptor*, float, float, int>) ObjCRuntime.Export(ref Cache_BNNSRandomFillUniformFloat.Value, Native.Library, "BNNSRandomFillUniformFloat"))(arg_generator, arg_desc, arg_a, arg_b);
     private static class Cache_BNNSRandomFillUniformInt { internal static nint Value; }
-    public static int BNNSRandomFillUniformInt(void* arg_generator, void* arg_desc, long arg_a, long arg_b) =>
-        ((delegate* unmanaged<void*, void*, long, long, int>) ObjCRuntime.Export(ref Cache_BNNSRandomFillUniformInt.Value, Native.Library, "BNNSRandomFillUniformInt"))(arg_generator, arg_desc, arg_a, arg_b);
+    public static int BNNSRandomFillUniformInt(void* arg_generator, vecLib.BNNSNDArrayDescriptor* arg_desc, long arg_a, long arg_b) =>
+        ((delegate* unmanaged<void*, vecLib.BNNSNDArrayDescriptor*, long, long, int>) ObjCRuntime.Export(ref Cache_BNNSRandomFillUniformInt.Value, Native.Library, "BNNSRandomFillUniformInt"))(arg_generator, arg_desc, arg_a, arg_b);
     private static class Cache_BNNSRandomFillNormalFloat { internal static nint Value; }
-    public static int BNNSRandomFillNormalFloat(void* arg_generator, void* arg_desc, float arg_mean, float arg_stddev) =>
-        ((delegate* unmanaged<void*, void*, float, float, int>) ObjCRuntime.Export(ref Cache_BNNSRandomFillNormalFloat.Value, Native.Library, "BNNSRandomFillNormalFloat"))(arg_generator, arg_desc, arg_mean, arg_stddev);
+    public static int BNNSRandomFillNormalFloat(void* arg_generator, vecLib.BNNSNDArrayDescriptor* arg_desc, float arg_mean, float arg_stddev) =>
+        ((delegate* unmanaged<void*, vecLib.BNNSNDArrayDescriptor*, float, float, int>) ObjCRuntime.Export(ref Cache_BNNSRandomFillNormalFloat.Value, Native.Library, "BNNSRandomFillNormalFloat"))(arg_generator, arg_desc, arg_mean, arg_stddev);
     private static class Cache_BNNSRandomFillCategoricalFloat { internal static nint Value; }
-    public static int BNNSRandomFillCategoricalFloat(void* arg_generator, void* arg_desc, void* arg_probabilities, bool arg_log_probabilities) =>
-        ((delegate* unmanaged<void*, void*, void*, bool, int>) ObjCRuntime.Export(ref Cache_BNNSRandomFillCategoricalFloat.Value, Native.Library, "BNNSRandomFillCategoricalFloat"))(arg_generator, arg_desc, arg_probabilities, arg_log_probabilities);
+    public static int BNNSRandomFillCategoricalFloat(void* arg_generator, vecLib.BNNSNDArrayDescriptor* arg_desc, vecLib.BNNSNDArrayDescriptor* arg_probabilities, bool arg_log_probabilities) =>
+        ((delegate* unmanaged<void*, vecLib.BNNSNDArrayDescriptor*, vecLib.BNNSNDArrayDescriptor*, bool, int>) ObjCRuntime.Export(ref Cache_BNNSRandomFillCategoricalFloat.Value, Native.Library, "BNNSRandomFillCategoricalFloat"))(arg_generator, arg_desc, arg_probabilities, arg_log_probabilities);
     private static class Cache_BNNSCreateNearestNeighbors { internal static nint Value; }
     public static void* BNNSCreateNearestNeighbors(uint arg_max_n_samples, uint arg_n_features, uint arg_n_neighbors, vecLib.BNNSDataType arg_data_type, vecLib.BNNSFilterParameters* arg_filter_params) =>
         ((delegate* unmanaged<uint, uint, uint, vecLib.BNNSDataType, vecLib.BNNSFilterParameters*, void*>) ObjCRuntime.Export(ref Cache_BNNSCreateNearestNeighbors.Value, Native.Library, "BNNSCreateNearestNeighbors"))(arg_max_n_samples, arg_n_features, arg_n_neighbors, arg_data_type, arg_filter_params);

@@ -111,6 +111,19 @@ public static unsafe partial class CoreFoundation
         [FieldOffset(16)] public int minutes;
         [FieldOffset(24)] public double seconds;
     }
+    [StructLayout(LayoutKind.Explicit, Size = 184, Pack = 8)]
+    public partial struct CFStringInlineBuffer
+    {
+        [System.Runtime.CompilerServices.InlineArray(64)]
+        public struct Array_buffer { private ushort _element0; }
+        [FieldOffset(0)] public Array_buffer buffer;
+        [FieldOffset(128)] public void* theString;
+        [FieldOffset(136)] public ushort* directUniCharBuffer;
+        [FieldOffset(144)] public sbyte* directCStringBuffer;
+        [FieldOffset(152)] public CoreFoundation.CFRange rangeToBuffer;
+        [FieldOffset(168)] public long bufferedRangeStart;
+        [FieldOffset(176)] public long bufferedRangeEnd;
+    }
     [StructLayout(LayoutKind.Explicit, Size = 16, Pack = 8)]
     public partial struct CGPoint
     {
@@ -295,6 +308,16 @@ public static unsafe partial class CoreFoundation
         [FieldOffset(16)] public void* retain;
         [FieldOffset(24)] public void* release;
         [FieldOffset(32)] public void* copyDescription;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 24, Pack = 8)]
+    public partial struct CFXMLElementInfo
+    {
+        [FieldOffset(0)] public void* attributes;
+        [FieldOffset(8)] public void* attributeOrder;
+        [FieldOffset(16)] public byte isEmpty;
+        [System.Runtime.CompilerServices.InlineArray(3)]
+        public struct Array__reserved { private sbyte _element0; }
+        [FieldOffset(17)] public Array__reserved _reserved;
     }
     [StructLayout(LayoutKind.Explicit, Size = 8, Pack = 8)]
     public partial struct CFXMLProcessingInstructionInfo
@@ -938,6 +961,50 @@ public static unsafe partial class CoreFoundation
         kCFXMLErrorMalformedParsedCharacterData = unchecked((long)14),
         kCFXMLErrorNoData = unchecked((long)15),
     }
+    public const ulong kCFNotificationDeliverImmediately = unchecked((ulong)1);
+    public const ulong kCFNotificationPostToAllSessions = unchecked((ulong)2);
+    public const ulong kCFCalendarComponentsWrap = unchecked((ulong)1);
+    public const ulong kCFSocketAutomaticallyReenableReadCallBack = unchecked((ulong)1);
+    public const ulong kCFSocketAutomaticallyReenableAcceptCallBack = unchecked((ulong)2);
+    public const ulong kCFSocketAutomaticallyReenableDataCallBack = unchecked((ulong)3);
+    public const ulong kCFSocketAutomaticallyReenableWriteCallBack = unchecked((ulong)8);
+    public const ulong kCFSocketLeaveErrors = unchecked((ulong)64);
+    public const ulong kCFSocketCloseOnInvalidate = unchecked((ulong)128);
+    public const long kCFPropertyListReadCorruptError = unchecked((long)3840);
+    public const long kCFPropertyListReadUnknownVersionError = unchecked((long)3841);
+    public const long kCFPropertyListReadStreamError = unchecked((long)3842);
+    public const long kCFPropertyListWriteStreamError = unchecked((long)3851);
+    public const uint kCFBundleExecutableArchitectureI386 = unchecked((uint)7);
+    public const uint kCFBundleExecutableArchitecturePPC = unchecked((uint)18);
+    public const uint kCFBundleExecutableArchitectureX86_64 = unchecked((uint)16777223);
+    public const uint kCFBundleExecutableArchitecturePPC64 = unchecked((uint)16777234);
+    public const uint kCFBundleExecutableArchitectureARM64 = unchecked((uint)16777228);
+    public const int kCFMessagePortSuccess = unchecked((int)0);
+    public const int kCFMessagePortSendTimeout = unchecked((int)-1);
+    public const int kCFMessagePortReceiveTimeout = unchecked((int)-2);
+    public const int kCFMessagePortIsInvalid = unchecked((int)-3);
+    public const int kCFMessagePortTransportError = unchecked((int)-4);
+    public const int kCFMessagePortBecameInvalidError = unchecked((int)-5);
+    public const ulong kCFStringTokenizerUnitWord = unchecked((ulong)0);
+    public const ulong kCFStringTokenizerUnitSentence = unchecked((ulong)1);
+    public const ulong kCFStringTokenizerUnitParagraph = unchecked((ulong)2);
+    public const ulong kCFStringTokenizerUnitLineBreak = unchecked((ulong)3);
+    public const ulong kCFStringTokenizerUnitWordBoundary = unchecked((ulong)4);
+    public const ulong kCFStringTokenizerAttributeLatinTranscription = unchecked((ulong)65536);
+    public const ulong kCFStringTokenizerAttributeLanguage = unchecked((ulong)131072);
+    public const ulong kCFFileDescriptorReadCallBack = unchecked((ulong)1);
+    public const ulong kCFFileDescriptorWriteCallBack = unchecked((ulong)2);
+    public const ulong kCFUserNotificationStopAlertLevel = unchecked((ulong)0);
+    public const ulong kCFUserNotificationNoteAlertLevel = unchecked((ulong)1);
+    public const ulong kCFUserNotificationCautionAlertLevel = unchecked((ulong)2);
+    public const ulong kCFUserNotificationPlainAlertLevel = unchecked((ulong)3);
+    public const ulong kCFUserNotificationDefaultResponse = unchecked((ulong)0);
+    public const ulong kCFUserNotificationAlternateResponse = unchecked((ulong)1);
+    public const ulong kCFUserNotificationOtherResponse = unchecked((ulong)2);
+    public const ulong kCFUserNotificationCancelResponse = unchecked((ulong)3);
+    public const ulong kCFUserNotificationNoDefaultButtonFlag = unchecked((ulong)32);
+    public const ulong kCFUserNotificationUseRadioButtonsFlag = unchecked((ulong)64);
+    public const long kCFXMLNodeCurrentVersion = unchecked((long)1);
     private static class Cache_CFNullGetTypeID { internal static nint Value; }
     public static ulong CFNullGetTypeID() =>
         ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_CFNullGetTypeID.Value, Native.Library, "CFNullGetTypeID"))();
@@ -2205,11 +2272,11 @@ public static unsafe partial class CoreFoundation
     public static void* CFURLCreateFilePathURL(void* arg_allocator, void* arg_url, void** arg_error) =>
         ((delegate* unmanaged<void*, void*, void**, void*>) ObjCRuntime.Export(ref Cache_CFURLCreateFilePathURL.Value, Native.Library, "CFURLCreateFilePathURL"))(arg_allocator, arg_url, arg_error);
     private static class Cache_CFURLCreateFromFSRef { internal static nint Value; }
-    public static void* CFURLCreateFromFSRef(void* arg_allocator, void* arg_fsRef) =>
-        ((delegate* unmanaged<void*, void*, void*>) ObjCRuntime.Export(ref Cache_CFURLCreateFromFSRef.Value, Native.Library, "CFURLCreateFromFSRef"))(arg_allocator, arg_fsRef);
+    public static void* CFURLCreateFromFSRef(void* arg_allocator, CoreServices.FSRef* arg_fsRef) =>
+        ((delegate* unmanaged<void*, CoreServices.FSRef*, void*>) ObjCRuntime.Export(ref Cache_CFURLCreateFromFSRef.Value, Native.Library, "CFURLCreateFromFSRef"))(arg_allocator, arg_fsRef);
     private static class Cache_CFURLGetFSRef { internal static nint Value; }
-    public static byte CFURLGetFSRef(void* arg_url, void* arg_fsRef) =>
-        ((delegate* unmanaged<void*, void*, byte>) ObjCRuntime.Export(ref Cache_CFURLGetFSRef.Value, Native.Library, "CFURLGetFSRef"))(arg_url, arg_fsRef);
+    public static byte CFURLGetFSRef(void* arg_url, CoreServices.FSRef* arg_fsRef) =>
+        ((delegate* unmanaged<void*, CoreServices.FSRef*, byte>) ObjCRuntime.Export(ref Cache_CFURLGetFSRef.Value, Native.Library, "CFURLGetFSRef"))(arg_url, arg_fsRef);
     private static class Cache_CFURLCopyResourcePropertyForKey { internal static nint Value; }
     public static byte CFURLCopyResourcePropertyForKey(void* arg_url, void* arg_key, void* arg_propertyValueTypeRefPtr, void** arg_error) =>
         ((delegate* unmanaged<void*, void*, void*, void**, byte>) ObjCRuntime.Export(ref Cache_CFURLCopyResourcePropertyForKey.Value, Native.Library, "CFURLCopyResourcePropertyForKey"))(arg_url, arg_key, arg_propertyValueTypeRefPtr, arg_error);

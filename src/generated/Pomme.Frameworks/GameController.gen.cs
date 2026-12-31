@@ -807,6 +807,20 @@ public static unsafe partial class GameController
         public GameController.GCDeviceBatteryState BatteryState() =>
             ((delegate* unmanaged<nint, nint, GameController.GCDeviceBatteryState>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_BatteryState.Value, Native.Library, "batteryState"u8));
     }
+    [StructLayout(LayoutKind.Explicit, Size = 40, Pack = 4)]
+    public partial struct GCDualSenseAdaptiveTriggerPositionalAmplitudes
+    {
+        [System.Runtime.CompilerServices.InlineArray(10)]
+        public struct Array_values { private float _element0; }
+        [FieldOffset(0)] public Array_values values;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 40, Pack = 4)]
+    public partial struct GCDualSenseAdaptiveTriggerPositionalResistiveStrengths
+    {
+        [System.Runtime.CompilerServices.InlineArray(10)]
+        public struct Array_values { private float _element0; }
+        [FieldOffset(0)] public Array_values values;
+    }
     public readonly partial struct GCDualSenseAdaptiveTrigger(nint handle) : ObjCRuntime.IObjCObject
     {
         public nint Handle { get; } = handle;
@@ -820,12 +834,18 @@ public static unsafe partial class GameController
         private static class Cache_SetModeFeedbackWithStartPositionResistiveStrength { internal static nint Value; }
         public void SetModeFeedbackWithStartPositionResistiveStrength(float arg_startPosition, float arg_resistiveStrength) =>
             ((delegate* unmanaged<nint, nint, float, float, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetModeFeedbackWithStartPositionResistiveStrength.Value, Native.Library, "setModeFeedbackWithStartPosition:resistiveStrength:"u8), arg_startPosition, arg_resistiveStrength);
+        private static class Cache_SetModeFeedbackWithResistiveStrengths { internal static nint Value; }
+        public void SetModeFeedbackWithResistiveStrengths(GameController.GCDualSenseAdaptiveTriggerPositionalResistiveStrengths arg_positionalResistiveStrengths) =>
+            ((delegate* unmanaged<nint, nint, GameController.GCDualSenseAdaptiveTriggerPositionalResistiveStrengths, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetModeFeedbackWithResistiveStrengths.Value, Native.Library, "setModeFeedbackWithResistiveStrengths:"u8), arg_positionalResistiveStrengths);
         private static class Cache_SetModeWeaponWithStartPositionEndPositionResistiveStrength { internal static nint Value; }
         public void SetModeWeaponWithStartPositionEndPositionResistiveStrength(float arg_startPosition, float arg_endPosition, float arg_resistiveStrength) =>
             ((delegate* unmanaged<nint, nint, float, float, float, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetModeWeaponWithStartPositionEndPositionResistiveStrength.Value, Native.Library, "setModeWeaponWithStartPosition:endPosition:resistiveStrength:"u8), arg_startPosition, arg_endPosition, arg_resistiveStrength);
         private static class Cache_SetModeVibrationWithStartPositionAmplitudeFrequency { internal static nint Value; }
         public void SetModeVibrationWithStartPositionAmplitudeFrequency(float arg_startPosition, float arg_amplitude, float arg_frequency) =>
             ((delegate* unmanaged<nint, nint, float, float, float, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetModeVibrationWithStartPositionAmplitudeFrequency.Value, Native.Library, "setModeVibrationWithStartPosition:amplitude:frequency:"u8), arg_startPosition, arg_amplitude, arg_frequency);
+        private static class Cache_SetModeVibrationWithAmplitudesFrequency { internal static nint Value; }
+        public void SetModeVibrationWithAmplitudesFrequency(GameController.GCDualSenseAdaptiveTriggerPositionalAmplitudes arg_positionalAmplitudes, float arg_frequency) =>
+            ((delegate* unmanaged<nint, nint, GameController.GCDualSenseAdaptiveTriggerPositionalAmplitudes, float, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetModeVibrationWithAmplitudesFrequency.Value, Native.Library, "setModeVibrationWithAmplitudes:frequency:"u8), arg_positionalAmplitudes, arg_frequency);
         private static class Cache_SetModeOff { internal static nint Value; }
         public void SetModeOff() =>
             ((delegate* unmanaged<nint, nint, void>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_SetModeOff.Value, Native.Library, "setModeOff"u8));
@@ -1742,6 +1762,7 @@ public static unsafe partial class GameController
         public GameController.GCPoint2 GCPoint2Value() =>
             ((delegate* unmanaged<nint, nint, GameController.GCPoint2>) ObjCRuntime.MessageSend)(Handle, ObjCRuntime.Selector(ref Cache_GCPoint2Value.Value, Native.Library, "GCPoint2Value"u8));
     }
+    public const uint GCDualSenseAdaptiveTriggerDiscretePositionCount = unchecked((uint)10);
     private static class Cache_NSStringFromGCPoint2 { internal static nint Value; }
     public static Foundation.NSString NSStringFromGCPoint2(GameController.GCPoint2 arg_point) =>
         ((delegate* unmanaged<GameController.GCPoint2, Foundation.NSString>) ObjCRuntime.Export(ref Cache_NSStringFromGCPoint2.Value, Native.Library, "NSStringFromGCPoint2"))(arg_point);

@@ -52,11 +52,29 @@ public static unsafe partial class Security
         [FieldOffset(8)] public void* sub;
         [FieldOffset(16)] public uint size;
     }
+    [StructLayout(LayoutKind.Explicit, Size = 16, Pack = 4)]
+    public partial struct cssm_guid
+    {
+        [FieldOffset(0)] public uint Data1;
+        [FieldOffset(4)] public ushort Data2;
+        [FieldOffset(6)] public ushort Data3;
+        [System.Runtime.CompilerServices.InlineArray(8)]
+        public struct Array_Data4 { private byte _element0; }
+        [FieldOffset(8)] public Array_Data4 Data4;
+    }
     [StructLayout(LayoutKind.Explicit, Size = 8, Pack = 4)]
     public partial struct cssm_version
     {
         [FieldOffset(0)] public uint Major;
         [FieldOffset(4)] public uint Minor;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 32, Pack = 4)]
+    public partial struct cssm_subservice_uid
+    {
+        [FieldOffset(0)] public Security.cssm_guid Guid;
+        [FieldOffset(16)] public Security.cssm_version Version;
+        [FieldOffset(24)] public uint SubserviceId;
+        [FieldOffset(28)] public uint SubserviceType;
     }
     [StructLayout(LayoutKind.Explicit, Size = 24, Pack = 8)]
     public partial struct cssm_net_address
@@ -97,7 +115,7 @@ public static unsafe partial class Security
     public partial struct cssm_sample
     {
         [FieldOffset(0)] public Security.cssm_list TypedSample;
-        [FieldOffset(24)] public void* Verifier;
+        [FieldOffset(24)] public Security.cssm_subservice_uid* Verifier;
     }
     [StructLayout(LayoutKind.Explicit, Size = 16, Pack = 8)]
     public partial struct cssm_samplegroup
@@ -146,18 +164,69 @@ public static unsafe partial class Security
         [FieldOffset(0)] public Security.cssm_data StartDate;
         [FieldOffset(16)] public Security.cssm_data EndDate;
     }
+    [StructLayout(LayoutKind.Explicit, Size = 152, Pack = 8)]
+    public partial struct cssm_acl_entry_prototype
+    {
+        [FieldOffset(0)] public Security.cssm_list TypedSubject;
+        [FieldOffset(24)] public int Delegate;
+        [FieldOffset(32)] public Security.cssm_authorizationgroup Authorization;
+        [FieldOffset(48)] public Security.cssm_acl_validity_period TimeRange;
+        [System.Runtime.CompilerServices.InlineArray(68)]
+        public struct Array_EntryTag { private sbyte _element0; }
+        [FieldOffset(80)] public Array_EntryTag EntryTag;
+    }
     [StructLayout(LayoutKind.Explicit, Size = 32, Pack = 8)]
     public partial struct cssm_acl_owner_prototype
     {
         [FieldOffset(0)] public Security.cssm_list TypedSubject;
         [FieldOffset(24)] public int Delegate;
     }
+    [StructLayout(LayoutKind.Explicit, Size = 168, Pack = 8)]
+    public partial struct cssm_acl_entry_input
+    {
+        [FieldOffset(0)] public Security.cssm_acl_entry_prototype Prototype;
+        [FieldOffset(152)] public void* Callback;
+        [FieldOffset(160)] public void* CallerContext;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 176, Pack = 8)]
+    public partial struct cssm_resource_control_context
+    {
+        [FieldOffset(0)] public void* AccessCred;
+        [FieldOffset(8)] public Security.cssm_acl_entry_input InitialAclEntry;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 160, Pack = 8)]
+    public partial struct cssm_acl_entry_info
+    {
+        [FieldOffset(0)] public Security.cssm_acl_entry_prototype EntryPublicInfo;
+        [FieldOffset(152)] public long EntryHandle;
+    }
     [StructLayout(LayoutKind.Explicit, Size = 24, Pack = 8)]
     public partial struct cssm_acl_edit
     {
         [FieldOffset(0)] public uint EditMode;
         [FieldOffset(8)] public long OldEntryHandle;
-        [FieldOffset(16)] public void* NewEntry;
+        [FieldOffset(16)] public Security.cssm_acl_entry_input* NewEntry;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 80, Pack = 8)]
+    public partial struct cssm_func_name_addr
+    {
+        [System.Runtime.CompilerServices.InlineArray(68)]
+        public struct Array_Name { private sbyte _element0; }
+        [FieldOffset(0)] public Array_Name Name;
+        [FieldOffset(72)] public void* Address;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 8, Pack = 1)]
+    public partial struct cssm_date
+    {
+        [System.Runtime.CompilerServices.InlineArray(4)]
+        public struct Array_Year { private byte _element0; }
+        [FieldOffset(0)] public Array_Year Year;
+        [System.Runtime.CompilerServices.InlineArray(2)]
+        public struct Array_Month { private byte _element0; }
+        [FieldOffset(4)] public Array_Month Month;
+        [System.Runtime.CompilerServices.InlineArray(2)]
+        public struct Array_Day { private byte _element0; }
+        [FieldOffset(6)] public Array_Day Day;
     }
     [StructLayout(LayoutKind.Explicit, Size = 8, Pack = 4)]
     public partial struct cssm_range
@@ -176,6 +245,30 @@ public static unsafe partial class Security
     {
         [FieldOffset(0)] public uint LogicalKeySizeInBits;
         [FieldOffset(4)] public uint EffectiveKeySizeInBits;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 76, Pack = 4)]
+    public partial struct cssm_keyheader
+    {
+        [FieldOffset(0)] public uint HeaderVersion;
+        [FieldOffset(4)] public Security.cssm_guid CspId;
+        [FieldOffset(20)] public uint BlobType;
+        [FieldOffset(24)] public uint Format;
+        [FieldOffset(28)] public uint AlgorithmId;
+        [FieldOffset(32)] public uint KeyClass;
+        [FieldOffset(36)] public uint LogicalKeySizeInBits;
+        [FieldOffset(40)] public uint KeyAttr;
+        [FieldOffset(44)] public uint KeyUsage;
+        [FieldOffset(48)] public Security.cssm_date StartDate;
+        [FieldOffset(56)] public Security.cssm_date EndDate;
+        [FieldOffset(64)] public uint WrapAlgorithmId;
+        [FieldOffset(68)] public uint WrapMode;
+        [FieldOffset(72)] public uint Reserved;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 96, Pack = 8)]
+    public partial struct cssm_key
+    {
+        [FieldOffset(0)] public Security.cssm_keyheader KeyHeader;
+        [FieldOffset(80)] public Security.cssm_data KeyData;
     }
     [StructLayout(LayoutKind.Explicit, Size = 16, Pack = 8)]
     public partial struct cssm_dl_db_handle
@@ -347,6 +440,18 @@ public static unsafe partial class Security
         [FieldOffset(0)] public uint NumberOfResponses;
         [FieldOffset(8)] public uint* Responses;
     }
+    [StructLayout(LayoutKind.Explicit, Size = 80, Pack = 8)]
+    public partial struct cssm_tp_certissue_input
+    {
+        [FieldOffset(0)] public Security.cssm_subservice_uid CSPSubserviceUid;
+        [FieldOffset(32)] public long CLHandle;
+        [FieldOffset(40)] public uint NumberOfTemplateFields;
+        [FieldOffset(48)] public Security.cssm_field* SubjectCertFields;
+        [FieldOffset(56)] public uint MoreServiceRequests;
+        [FieldOffset(60)] public uint NumberOfServiceControls;
+        [FieldOffset(64)] public Security.cssm_field* ServiceControls;
+        [FieldOffset(72)] public void* UserCredentials;
+    }
     [StructLayout(LayoutKind.Explicit, Size = 24, Pack = 8)]
     public partial struct cssm_tp_certissue_output
     {
@@ -463,6 +568,12 @@ public static unsafe partial class Security
         [FieldOffset(8)] public uint NumberOfAttributes;
         [FieldOffset(16)] public void* AttributeData;
     }
+    [StructLayout(LayoutKind.Explicit, Size = 36, Pack = 4)]
+    public partial struct cssm_db_parsing_module_info
+    {
+        [FieldOffset(0)] public uint RecordType;
+        [FieldOffset(4)] public Security.cssm_subservice_uid ModuleSubserviceUid;
+    }
     [StructLayout(LayoutKind.Explicit, Size = 16, Pack = 8)]
     public partial struct cssm_db_record_index_info
     {
@@ -474,7 +585,7 @@ public static unsafe partial class Security
     public partial struct cssm_dbinfo
     {
         [FieldOffset(0)] public uint NumberOfRecordTypes;
-        [FieldOffset(8)] public void* DefaultParsingModules;
+        [FieldOffset(8)] public Security.cssm_db_parsing_module_info* DefaultParsingModules;
         [FieldOffset(16)] public Security.cssm_db_record_attribute_info* RecordAttributeNames;
         [FieldOffset(24)] public Security.cssm_db_record_index_info* RecordIndexes;
         [FieldOffset(32)] public int IsLocal;
@@ -869,8 +980,8 @@ public static unsafe partial class Security
         [FieldOffset(32)] public uint numIssuerNames;
         [FieldOffset(40)] public Security.CSSM_APPLE_TP_NAME_OID* issuerNames;
         [FieldOffset(48)] public Security.cssm_x509_name* issuerNameX509;
-        [FieldOffset(56)] public void* certPublicKey;
-        [FieldOffset(64)] public void* issuerPrivateKey;
+        [FieldOffset(56)] public Security.cssm_key* certPublicKey;
+        [FieldOffset(64)] public Security.cssm_key* issuerPrivateKey;
         [FieldOffset(72)] public uint signatureAlg;
         [FieldOffset(80)] public Security.cssm_data signatureOid;
         [FieldOffset(96)] public uint notBefore;
@@ -930,8 +1041,8 @@ public static unsafe partial class Security
         [FieldOffset(8)] public uint signatureAlg;
         [FieldOffset(16)] public Security.cssm_data signatureOid;
         [FieldOffset(32)] public long cspHand;
-        [FieldOffset(40)] public void* subjectPublicKey;
-        [FieldOffset(48)] public void* subjectPrivateKey;
+        [FieldOffset(40)] public Security.cssm_key* subjectPublicKey;
+        [FieldOffset(48)] public Security.cssm_key* subjectPrivateKey;
         [FieldOffset(56)] public sbyte* challengeString;
     }
     [StructLayout(LayoutKind.Explicit, Size = 12, Pack = 4)]
@@ -1029,6 +1140,13 @@ public static unsafe partial class Security
     {
         [FieldOffset(0)] public uint count;
         [FieldOffset(8)] public Security.AuthorizationItem* items;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 32, Pack = 1)]
+    public partial struct AuthorizationExternalForm
+    {
+        [System.Runtime.CompilerServices.InlineArray(32)]
+        public struct Array_bytes { private sbyte _element0; }
+        [FieldOffset(0)] public Array_bytes bytes;
     }
     [StructLayout(LayoutKind.Explicit, Size = 32, Pack = 8)]
     public partial struct cssm_manager_event_notification
@@ -1199,6 +1317,29 @@ public static unsafe partial class Security
         [FieldOffset(0)] public byte Type;
         [FieldOffset(1)] public byte Length;
         [FieldOffset(8)] public sbyte* Name;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 224, Pack = 4)]
+    public partial struct cssm_kr_wrappedproductinfo
+    {
+        [FieldOffset(0)] public Security.cssm_version StandardVersion;
+        [System.Runtime.CompilerServices.InlineArray(68)]
+        public struct Array_StandardDescription { private sbyte _element0; }
+        [FieldOffset(8)] public Array_StandardDescription StandardDescription;
+        [FieldOffset(76)] public Security.cssm_version ProductVersion;
+        [System.Runtime.CompilerServices.InlineArray(68)]
+        public struct Array_ProductDescription { private sbyte _element0; }
+        [FieldOffset(84)] public Array_ProductDescription ProductDescription;
+        [System.Runtime.CompilerServices.InlineArray(68)]
+        public struct Array_ProductVendor { private sbyte _element0; }
+        [FieldOffset(152)] public Array_ProductVendor ProductVendor;
+        [FieldOffset(220)] public uint ProductFlags;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 240, Pack = 8)]
+    public partial struct cssm_krsubservice
+    {
+        [FieldOffset(0)] public uint SubServiceId;
+        [FieldOffset(8)] public sbyte* Description;
+        [FieldOffset(16)] public Security.cssm_kr_wrappedproductinfo WrappedProduct;
     }
     [StructLayout(LayoutKind.Explicit, Size = 40, Pack = 8)]
     public partial struct cssm_kr_policy_list_item
@@ -1925,6 +2066,2474 @@ public static unsafe partial class Security
         kAuthorizationResultUndefined = unchecked((uint)2),
         kAuthorizationResultUserCanceled = unchecked((uint)3),
     }
+    public const int errSecSuccess = unchecked((int)0);
+    public const int errSecUnimplemented = unchecked((int)-4);
+    public const int errSecDiskFull = unchecked((int)-34);
+    public const int errSecDskFull = unchecked((int)-34);
+    public const int errSecIO = unchecked((int)-36);
+    public const int errSecOpWr = unchecked((int)-49);
+    public const int errSecParam = unchecked((int)-50);
+    public const int errSecWrPerm = unchecked((int)-61);
+    public const int errSecAllocate = unchecked((int)-108);
+    public const int errSecUserCanceled = unchecked((int)-128);
+    public const int errSecBadReq = unchecked((int)-909);
+    public const int errSecInternalComponent = unchecked((int)-2070);
+    public const int errSecCoreFoundationUnknown = unchecked((int)-4960);
+    public const int errSecMissingEntitlement = unchecked((int)-34018);
+    public const int errSecRestrictedAPI = unchecked((int)-34020);
+    public const int errSecNotAvailable = unchecked((int)-25291);
+    public const int errSecReadOnly = unchecked((int)-25292);
+    public const int errSecAuthFailed = unchecked((int)-25293);
+    public const int errSecNoSuchKeychain = unchecked((int)-25294);
+    public const int errSecInvalidKeychain = unchecked((int)-25295);
+    public const int errSecDuplicateKeychain = unchecked((int)-25296);
+    public const int errSecDuplicateCallback = unchecked((int)-25297);
+    public const int errSecInvalidCallback = unchecked((int)-25298);
+    public const int errSecDuplicateItem = unchecked((int)-25299);
+    public const int errSecItemNotFound = unchecked((int)-25300);
+    public const int errSecBufferTooSmall = unchecked((int)-25301);
+    public const int errSecDataTooLarge = unchecked((int)-25302);
+    public const int errSecNoSuchAttr = unchecked((int)-25303);
+    public const int errSecInvalidItemRef = unchecked((int)-25304);
+    public const int errSecInvalidSearchRef = unchecked((int)-25305);
+    public const int errSecNoSuchClass = unchecked((int)-25306);
+    public const int errSecNoDefaultKeychain = unchecked((int)-25307);
+    public const int errSecInteractionNotAllowed = unchecked((int)-25308);
+    public const int errSecReadOnlyAttr = unchecked((int)-25309);
+    public const int errSecWrongSecVersion = unchecked((int)-25310);
+    public const int errSecKeySizeNotAllowed = unchecked((int)-25311);
+    public const int errSecNoStorageModule = unchecked((int)-25312);
+    public const int errSecNoCertificateModule = unchecked((int)-25313);
+    public const int errSecNoPolicyModule = unchecked((int)-25314);
+    public const int errSecInteractionRequired = unchecked((int)-25315);
+    public const int errSecDataNotAvailable = unchecked((int)-25316);
+    public const int errSecDataNotModifiable = unchecked((int)-25317);
+    public const int errSecCreateChainFailed = unchecked((int)-25318);
+    public const int errSecInvalidPrefsDomain = unchecked((int)-25319);
+    public const int errSecInDarkWake = unchecked((int)-25320);
+    public const int errSecACLNotSimple = unchecked((int)-25240);
+    public const int errSecPolicyNotFound = unchecked((int)-25241);
+    public const int errSecInvalidTrustSetting = unchecked((int)-25242);
+    public const int errSecNoAccessForItem = unchecked((int)-25243);
+    public const int errSecInvalidOwnerEdit = unchecked((int)-25244);
+    public const int errSecTrustNotAvailable = unchecked((int)-25245);
+    public const int errSecUnsupportedFormat = unchecked((int)-25256);
+    public const int errSecUnknownFormat = unchecked((int)-25257);
+    public const int errSecKeyIsSensitive = unchecked((int)-25258);
+    public const int errSecMultiplePrivKeys = unchecked((int)-25259);
+    public const int errSecPassphraseRequired = unchecked((int)-25260);
+    public const int errSecInvalidPasswordRef = unchecked((int)-25261);
+    public const int errSecInvalidTrustSettings = unchecked((int)-25262);
+    public const int errSecNoTrustSettings = unchecked((int)-25263);
+    public const int errSecPkcs12VerifyFailure = unchecked((int)-25264);
+    public const int errSecNotSigner = unchecked((int)-26267);
+    public const int errSecDecode = unchecked((int)-26275);
+    public const int errSecServiceNotAvailable = unchecked((int)-67585);
+    public const int errSecInsufficientClientID = unchecked((int)-67586);
+    public const int errSecDeviceReset = unchecked((int)-67587);
+    public const int errSecDeviceFailed = unchecked((int)-67588);
+    public const int errSecAppleAddAppACLSubject = unchecked((int)-67589);
+    public const int errSecApplePublicKeyIncomplete = unchecked((int)-67590);
+    public const int errSecAppleSignatureMismatch = unchecked((int)-67591);
+    public const int errSecAppleInvalidKeyStartDate = unchecked((int)-67592);
+    public const int errSecAppleInvalidKeyEndDate = unchecked((int)-67593);
+    public const int errSecConversionError = unchecked((int)-67594);
+    public const int errSecAppleSSLv2Rollback = unchecked((int)-67595);
+    public const int errSecQuotaExceeded = unchecked((int)-67596);
+    public const int errSecFileTooBig = unchecked((int)-67597);
+    public const int errSecInvalidDatabaseBlob = unchecked((int)-67598);
+    public const int errSecInvalidKeyBlob = unchecked((int)-67599);
+    public const int errSecIncompatibleDatabaseBlob = unchecked((int)-67600);
+    public const int errSecIncompatibleKeyBlob = unchecked((int)-67601);
+    public const int errSecHostNameMismatch = unchecked((int)-67602);
+    public const int errSecUnknownCriticalExtensionFlag = unchecked((int)-67603);
+    public const int errSecNoBasicConstraints = unchecked((int)-67604);
+    public const int errSecNoBasicConstraintsCA = unchecked((int)-67605);
+    public const int errSecInvalidAuthorityKeyID = unchecked((int)-67606);
+    public const int errSecInvalidSubjectKeyID = unchecked((int)-67607);
+    public const int errSecInvalidKeyUsageForPolicy = unchecked((int)-67608);
+    public const int errSecInvalidExtendedKeyUsage = unchecked((int)-67609);
+    public const int errSecInvalidIDLinkage = unchecked((int)-67610);
+    public const int errSecPathLengthConstraintExceeded = unchecked((int)-67611);
+    public const int errSecInvalidRoot = unchecked((int)-67612);
+    public const int errSecCRLExpired = unchecked((int)-67613);
+    public const int errSecCRLNotValidYet = unchecked((int)-67614);
+    public const int errSecCRLNotFound = unchecked((int)-67615);
+    public const int errSecCRLServerDown = unchecked((int)-67616);
+    public const int errSecCRLBadURI = unchecked((int)-67617);
+    public const int errSecUnknownCertExtension = unchecked((int)-67618);
+    public const int errSecUnknownCRLExtension = unchecked((int)-67619);
+    public const int errSecCRLNotTrusted = unchecked((int)-67620);
+    public const int errSecCRLPolicyFailed = unchecked((int)-67621);
+    public const int errSecIDPFailure = unchecked((int)-67622);
+    public const int errSecSMIMEEmailAddressesNotFound = unchecked((int)-67623);
+    public const int errSecSMIMEBadExtendedKeyUsage = unchecked((int)-67624);
+    public const int errSecSMIMEBadKeyUsage = unchecked((int)-67625);
+    public const int errSecSMIMEKeyUsageNotCritical = unchecked((int)-67626);
+    public const int errSecSMIMENoEmailAddress = unchecked((int)-67627);
+    public const int errSecSMIMESubjAltNameNotCritical = unchecked((int)-67628);
+    public const int errSecSSLBadExtendedKeyUsage = unchecked((int)-67629);
+    public const int errSecOCSPBadResponse = unchecked((int)-67630);
+    public const int errSecOCSPBadRequest = unchecked((int)-67631);
+    public const int errSecOCSPUnavailable = unchecked((int)-67632);
+    public const int errSecOCSPStatusUnrecognized = unchecked((int)-67633);
+    public const int errSecEndOfData = unchecked((int)-67634);
+    public const int errSecIncompleteCertRevocationCheck = unchecked((int)-67635);
+    public const int errSecNetworkFailure = unchecked((int)-67636);
+    public const int errSecOCSPNotTrustedToAnchor = unchecked((int)-67637);
+    public const int errSecRecordModified = unchecked((int)-67638);
+    public const int errSecOCSPSignatureError = unchecked((int)-67639);
+    public const int errSecOCSPNoSigner = unchecked((int)-67640);
+    public const int errSecOCSPResponderMalformedReq = unchecked((int)-67641);
+    public const int errSecOCSPResponderInternalError = unchecked((int)-67642);
+    public const int errSecOCSPResponderTryLater = unchecked((int)-67643);
+    public const int errSecOCSPResponderSignatureRequired = unchecked((int)-67644);
+    public const int errSecOCSPResponderUnauthorized = unchecked((int)-67645);
+    public const int errSecOCSPResponseNonceMismatch = unchecked((int)-67646);
+    public const int errSecCodeSigningBadCertChainLength = unchecked((int)-67647);
+    public const int errSecCodeSigningNoBasicConstraints = unchecked((int)-67648);
+    public const int errSecCodeSigningBadPathLengthConstraint = unchecked((int)-67649);
+    public const int errSecCodeSigningNoExtendedKeyUsage = unchecked((int)-67650);
+    public const int errSecCodeSigningDevelopment = unchecked((int)-67651);
+    public const int errSecResourceSignBadCertChainLength = unchecked((int)-67652);
+    public const int errSecResourceSignBadExtKeyUsage = unchecked((int)-67653);
+    public const int errSecTrustSettingDeny = unchecked((int)-67654);
+    public const int errSecInvalidSubjectName = unchecked((int)-67655);
+    public const int errSecUnknownQualifiedCertStatement = unchecked((int)-67656);
+    public const int errSecMobileMeRequestQueued = unchecked((int)-67657);
+    public const int errSecMobileMeRequestRedirected = unchecked((int)-67658);
+    public const int errSecMobileMeServerError = unchecked((int)-67659);
+    public const int errSecMobileMeServerNotAvailable = unchecked((int)-67660);
+    public const int errSecMobileMeServerAlreadyExists = unchecked((int)-67661);
+    public const int errSecMobileMeServerServiceErr = unchecked((int)-67662);
+    public const int errSecMobileMeRequestAlreadyPending = unchecked((int)-67663);
+    public const int errSecMobileMeNoRequestPending = unchecked((int)-67664);
+    public const int errSecMobileMeCSRVerifyFailure = unchecked((int)-67665);
+    public const int errSecMobileMeFailedConsistencyCheck = unchecked((int)-67666);
+    public const int errSecNotInitialized = unchecked((int)-67667);
+    public const int errSecInvalidHandleUsage = unchecked((int)-67668);
+    public const int errSecPVCReferentNotFound = unchecked((int)-67669);
+    public const int errSecFunctionIntegrityFail = unchecked((int)-67670);
+    public const int errSecInternalError = unchecked((int)-67671);
+    public const int errSecMemoryError = unchecked((int)-67672);
+    public const int errSecInvalidData = unchecked((int)-67673);
+    public const int errSecMDSError = unchecked((int)-67674);
+    public const int errSecInvalidPointer = unchecked((int)-67675);
+    public const int errSecSelfCheckFailed = unchecked((int)-67676);
+    public const int errSecFunctionFailed = unchecked((int)-67677);
+    public const int errSecModuleManifestVerifyFailed = unchecked((int)-67678);
+    public const int errSecInvalidGUID = unchecked((int)-67679);
+    public const int errSecInvalidHandle = unchecked((int)-67680);
+    public const int errSecInvalidDBList = unchecked((int)-67681);
+    public const int errSecInvalidPassthroughID = unchecked((int)-67682);
+    public const int errSecInvalidNetworkAddress = unchecked((int)-67683);
+    public const int errSecCRLAlreadySigned = unchecked((int)-67684);
+    public const int errSecInvalidNumberOfFields = unchecked((int)-67685);
+    public const int errSecVerificationFailure = unchecked((int)-67686);
+    public const int errSecUnknownTag = unchecked((int)-67687);
+    public const int errSecInvalidSignature = unchecked((int)-67688);
+    public const int errSecInvalidName = unchecked((int)-67689);
+    public const int errSecInvalidCertificateRef = unchecked((int)-67690);
+    public const int errSecInvalidCertificateGroup = unchecked((int)-67691);
+    public const int errSecTagNotFound = unchecked((int)-67692);
+    public const int errSecInvalidQuery = unchecked((int)-67693);
+    public const int errSecInvalidValue = unchecked((int)-67694);
+    public const int errSecCallbackFailed = unchecked((int)-67695);
+    public const int errSecACLDeleteFailed = unchecked((int)-67696);
+    public const int errSecACLReplaceFailed = unchecked((int)-67697);
+    public const int errSecACLAddFailed = unchecked((int)-67698);
+    public const int errSecACLChangeFailed = unchecked((int)-67699);
+    public const int errSecInvalidAccessCredentials = unchecked((int)-67700);
+    public const int errSecInvalidRecord = unchecked((int)-67701);
+    public const int errSecInvalidACL = unchecked((int)-67702);
+    public const int errSecInvalidSampleValue = unchecked((int)-67703);
+    public const int errSecIncompatibleVersion = unchecked((int)-67704);
+    public const int errSecPrivilegeNotGranted = unchecked((int)-67705);
+    public const int errSecInvalidScope = unchecked((int)-67706);
+    public const int errSecPVCAlreadyConfigured = unchecked((int)-67707);
+    public const int errSecInvalidPVC = unchecked((int)-67708);
+    public const int errSecEMMLoadFailed = unchecked((int)-67709);
+    public const int errSecEMMUnloadFailed = unchecked((int)-67710);
+    public const int errSecAddinLoadFailed = unchecked((int)-67711);
+    public const int errSecInvalidKeyRef = unchecked((int)-67712);
+    public const int errSecInvalidKeyHierarchy = unchecked((int)-67713);
+    public const int errSecAddinUnloadFailed = unchecked((int)-67714);
+    public const int errSecLibraryReferenceNotFound = unchecked((int)-67715);
+    public const int errSecInvalidAddinFunctionTable = unchecked((int)-67716);
+    public const int errSecInvalidServiceMask = unchecked((int)-67717);
+    public const int errSecModuleNotLoaded = unchecked((int)-67718);
+    public const int errSecInvalidSubServiceID = unchecked((int)-67719);
+    public const int errSecAttributeNotInContext = unchecked((int)-67720);
+    public const int errSecModuleManagerInitializeFailed = unchecked((int)-67721);
+    public const int errSecModuleManagerNotFound = unchecked((int)-67722);
+    public const int errSecEventNotificationCallbackNotFound = unchecked((int)-67723);
+    public const int errSecInputLengthError = unchecked((int)-67724);
+    public const int errSecOutputLengthError = unchecked((int)-67725);
+    public const int errSecPrivilegeNotSupported = unchecked((int)-67726);
+    public const int errSecDeviceError = unchecked((int)-67727);
+    public const int errSecAttachHandleBusy = unchecked((int)-67728);
+    public const int errSecNotLoggedIn = unchecked((int)-67729);
+    public const int errSecAlgorithmMismatch = unchecked((int)-67730);
+    public const int errSecKeyUsageIncorrect = unchecked((int)-67731);
+    public const int errSecKeyBlobTypeIncorrect = unchecked((int)-67732);
+    public const int errSecKeyHeaderInconsistent = unchecked((int)-67733);
+    public const int errSecUnsupportedKeyFormat = unchecked((int)-67734);
+    public const int errSecUnsupportedKeySize = unchecked((int)-67735);
+    public const int errSecInvalidKeyUsageMask = unchecked((int)-67736);
+    public const int errSecUnsupportedKeyUsageMask = unchecked((int)-67737);
+    public const int errSecInvalidKeyAttributeMask = unchecked((int)-67738);
+    public const int errSecUnsupportedKeyAttributeMask = unchecked((int)-67739);
+    public const int errSecInvalidKeyLabel = unchecked((int)-67740);
+    public const int errSecUnsupportedKeyLabel = unchecked((int)-67741);
+    public const int errSecInvalidKeyFormat = unchecked((int)-67742);
+    public const int errSecUnsupportedVectorOfBuffers = unchecked((int)-67743);
+    public const int errSecInvalidInputVector = unchecked((int)-67744);
+    public const int errSecInvalidOutputVector = unchecked((int)-67745);
+    public const int errSecInvalidContext = unchecked((int)-67746);
+    public const int errSecInvalidAlgorithm = unchecked((int)-67747);
+    public const int errSecInvalidAttributeKey = unchecked((int)-67748);
+    public const int errSecMissingAttributeKey = unchecked((int)-67749);
+    public const int errSecInvalidAttributeInitVector = unchecked((int)-67750);
+    public const int errSecMissingAttributeInitVector = unchecked((int)-67751);
+    public const int errSecInvalidAttributeSalt = unchecked((int)-67752);
+    public const int errSecMissingAttributeSalt = unchecked((int)-67753);
+    public const int errSecInvalidAttributePadding = unchecked((int)-67754);
+    public const int errSecMissingAttributePadding = unchecked((int)-67755);
+    public const int errSecInvalidAttributeRandom = unchecked((int)-67756);
+    public const int errSecMissingAttributeRandom = unchecked((int)-67757);
+    public const int errSecInvalidAttributeSeed = unchecked((int)-67758);
+    public const int errSecMissingAttributeSeed = unchecked((int)-67759);
+    public const int errSecInvalidAttributePassphrase = unchecked((int)-67760);
+    public const int errSecMissingAttributePassphrase = unchecked((int)-67761);
+    public const int errSecInvalidAttributeKeyLength = unchecked((int)-67762);
+    public const int errSecMissingAttributeKeyLength = unchecked((int)-67763);
+    public const int errSecInvalidAttributeBlockSize = unchecked((int)-67764);
+    public const int errSecMissingAttributeBlockSize = unchecked((int)-67765);
+    public const int errSecInvalidAttributeOutputSize = unchecked((int)-67766);
+    public const int errSecMissingAttributeOutputSize = unchecked((int)-67767);
+    public const int errSecInvalidAttributeRounds = unchecked((int)-67768);
+    public const int errSecMissingAttributeRounds = unchecked((int)-67769);
+    public const int errSecInvalidAlgorithmParms = unchecked((int)-67770);
+    public const int errSecMissingAlgorithmParms = unchecked((int)-67771);
+    public const int errSecInvalidAttributeLabel = unchecked((int)-67772);
+    public const int errSecMissingAttributeLabel = unchecked((int)-67773);
+    public const int errSecInvalidAttributeKeyType = unchecked((int)-67774);
+    public const int errSecMissingAttributeKeyType = unchecked((int)-67775);
+    public const int errSecInvalidAttributeMode = unchecked((int)-67776);
+    public const int errSecMissingAttributeMode = unchecked((int)-67777);
+    public const int errSecInvalidAttributeEffectiveBits = unchecked((int)-67778);
+    public const int errSecMissingAttributeEffectiveBits = unchecked((int)-67779);
+    public const int errSecInvalidAttributeStartDate = unchecked((int)-67780);
+    public const int errSecMissingAttributeStartDate = unchecked((int)-67781);
+    public const int errSecInvalidAttributeEndDate = unchecked((int)-67782);
+    public const int errSecMissingAttributeEndDate = unchecked((int)-67783);
+    public const int errSecInvalidAttributeVersion = unchecked((int)-67784);
+    public const int errSecMissingAttributeVersion = unchecked((int)-67785);
+    public const int errSecInvalidAttributePrime = unchecked((int)-67786);
+    public const int errSecMissingAttributePrime = unchecked((int)-67787);
+    public const int errSecInvalidAttributeBase = unchecked((int)-67788);
+    public const int errSecMissingAttributeBase = unchecked((int)-67789);
+    public const int errSecInvalidAttributeSubprime = unchecked((int)-67790);
+    public const int errSecMissingAttributeSubprime = unchecked((int)-67791);
+    public const int errSecInvalidAttributeIterationCount = unchecked((int)-67792);
+    public const int errSecMissingAttributeIterationCount = unchecked((int)-67793);
+    public const int errSecInvalidAttributeDLDBHandle = unchecked((int)-67794);
+    public const int errSecMissingAttributeDLDBHandle = unchecked((int)-67795);
+    public const int errSecInvalidAttributeAccessCredentials = unchecked((int)-67796);
+    public const int errSecMissingAttributeAccessCredentials = unchecked((int)-67797);
+    public const int errSecInvalidAttributePublicKeyFormat = unchecked((int)-67798);
+    public const int errSecMissingAttributePublicKeyFormat = unchecked((int)-67799);
+    public const int errSecInvalidAttributePrivateKeyFormat = unchecked((int)-67800);
+    public const int errSecMissingAttributePrivateKeyFormat = unchecked((int)-67801);
+    public const int errSecInvalidAttributeSymmetricKeyFormat = unchecked((int)-67802);
+    public const int errSecMissingAttributeSymmetricKeyFormat = unchecked((int)-67803);
+    public const int errSecInvalidAttributeWrappedKeyFormat = unchecked((int)-67804);
+    public const int errSecMissingAttributeWrappedKeyFormat = unchecked((int)-67805);
+    public const int errSecStagedOperationInProgress = unchecked((int)-67806);
+    public const int errSecStagedOperationNotStarted = unchecked((int)-67807);
+    public const int errSecVerifyFailed = unchecked((int)-67808);
+    public const int errSecQuerySizeUnknown = unchecked((int)-67809);
+    public const int errSecBlockSizeMismatch = unchecked((int)-67810);
+    public const int errSecPublicKeyInconsistent = unchecked((int)-67811);
+    public const int errSecDeviceVerifyFailed = unchecked((int)-67812);
+    public const int errSecInvalidLoginName = unchecked((int)-67813);
+    public const int errSecAlreadyLoggedIn = unchecked((int)-67814);
+    public const int errSecInvalidDigestAlgorithm = unchecked((int)-67815);
+    public const int errSecInvalidCRLGroup = unchecked((int)-67816);
+    public const int errSecCertificateCannotOperate = unchecked((int)-67817);
+    public const int errSecCertificateExpired = unchecked((int)-67818);
+    public const int errSecCertificateNotValidYet = unchecked((int)-67819);
+    public const int errSecCertificateRevoked = unchecked((int)-67820);
+    public const int errSecCertificateSuspended = unchecked((int)-67821);
+    public const int errSecInsufficientCredentials = unchecked((int)-67822);
+    public const int errSecInvalidAction = unchecked((int)-67823);
+    public const int errSecInvalidAuthority = unchecked((int)-67824);
+    public const int errSecVerifyActionFailed = unchecked((int)-67825);
+    public const int errSecInvalidCertAuthority = unchecked((int)-67826);
+    public const int errSecInvalidCRLAuthority = unchecked((int)-67827);
+    public const int errSecInvaldCRLAuthority = unchecked((int)-67827);
+    public const int errSecInvalidCRLEncoding = unchecked((int)-67828);
+    public const int errSecInvalidCRLType = unchecked((int)-67829);
+    public const int errSecInvalidCRL = unchecked((int)-67830);
+    public const int errSecInvalidFormType = unchecked((int)-67831);
+    public const int errSecInvalidID = unchecked((int)-67832);
+    public const int errSecInvalidIdentifier = unchecked((int)-67833);
+    public const int errSecInvalidIndex = unchecked((int)-67834);
+    public const int errSecInvalidPolicyIdentifiers = unchecked((int)-67835);
+    public const int errSecInvalidTimeString = unchecked((int)-67836);
+    public const int errSecInvalidReason = unchecked((int)-67837);
+    public const int errSecInvalidRequestInputs = unchecked((int)-67838);
+    public const int errSecInvalidResponseVector = unchecked((int)-67839);
+    public const int errSecInvalidStopOnPolicy = unchecked((int)-67840);
+    public const int errSecInvalidTuple = unchecked((int)-67841);
+    public const int errSecMultipleValuesUnsupported = unchecked((int)-67842);
+    public const int errSecNotTrusted = unchecked((int)-67843);
+    public const int errSecNoDefaultAuthority = unchecked((int)-67844);
+    public const int errSecRejectedForm = unchecked((int)-67845);
+    public const int errSecRequestLost = unchecked((int)-67846);
+    public const int errSecRequestRejected = unchecked((int)-67847);
+    public const int errSecUnsupportedAddressType = unchecked((int)-67848);
+    public const int errSecUnsupportedService = unchecked((int)-67849);
+    public const int errSecInvalidTupleGroup = unchecked((int)-67850);
+    public const int errSecInvalidBaseACLs = unchecked((int)-67851);
+    public const int errSecInvalidTupleCredentials = unchecked((int)-67852);
+    public const int errSecInvalidTupleCredendtials = unchecked((int)-67852);
+    public const int errSecInvalidEncoding = unchecked((int)-67853);
+    public const int errSecInvalidValidityPeriod = unchecked((int)-67854);
+    public const int errSecInvalidRequestor = unchecked((int)-67855);
+    public const int errSecRequestDescriptor = unchecked((int)-67856);
+    public const int errSecInvalidBundleInfo = unchecked((int)-67857);
+    public const int errSecInvalidCRLIndex = unchecked((int)-67858);
+    public const int errSecNoFieldValues = unchecked((int)-67859);
+    public const int errSecUnsupportedFieldFormat = unchecked((int)-67860);
+    public const int errSecUnsupportedIndexInfo = unchecked((int)-67861);
+    public const int errSecUnsupportedLocality = unchecked((int)-67862);
+    public const int errSecUnsupportedNumAttributes = unchecked((int)-67863);
+    public const int errSecUnsupportedNumIndexes = unchecked((int)-67864);
+    public const int errSecUnsupportedNumRecordTypes = unchecked((int)-67865);
+    public const int errSecFieldSpecifiedMultiple = unchecked((int)-67866);
+    public const int errSecIncompatibleFieldFormat = unchecked((int)-67867);
+    public const int errSecInvalidParsingModule = unchecked((int)-67868);
+    public const int errSecDatabaseLocked = unchecked((int)-67869);
+    public const int errSecDatastoreIsOpen = unchecked((int)-67870);
+    public const int errSecMissingValue = unchecked((int)-67871);
+    public const int errSecUnsupportedQueryLimits = unchecked((int)-67872);
+    public const int errSecUnsupportedNumSelectionPreds = unchecked((int)-67873);
+    public const int errSecUnsupportedOperator = unchecked((int)-67874);
+    public const int errSecInvalidDBLocation = unchecked((int)-67875);
+    public const int errSecInvalidAccessRequest = unchecked((int)-67876);
+    public const int errSecInvalidIndexInfo = unchecked((int)-67877);
+    public const int errSecInvalidNewOwner = unchecked((int)-67878);
+    public const int errSecInvalidModifyMode = unchecked((int)-67879);
+    public const int errSecMissingRequiredExtension = unchecked((int)-67880);
+    public const int errSecExtendedKeyUsageNotCritical = unchecked((int)-67881);
+    public const int errSecTimestampMissing = unchecked((int)-67882);
+    public const int errSecTimestampInvalid = unchecked((int)-67883);
+    public const int errSecTimestampNotTrusted = unchecked((int)-67884);
+    public const int errSecTimestampServiceNotAvailable = unchecked((int)-67885);
+    public const int errSecTimestampBadAlg = unchecked((int)-67886);
+    public const int errSecTimestampBadRequest = unchecked((int)-67887);
+    public const int errSecTimestampBadDataFormat = unchecked((int)-67888);
+    public const int errSecTimestampTimeNotAvailable = unchecked((int)-67889);
+    public const int errSecTimestampUnacceptedPolicy = unchecked((int)-67890);
+    public const int errSecTimestampUnacceptedExtension = unchecked((int)-67891);
+    public const int errSecTimestampAddInfoNotAvailable = unchecked((int)-67892);
+    public const int errSecTimestampSystemFailure = unchecked((int)-67893);
+    public const int errSecSigningTimeMissing = unchecked((int)-67894);
+    public const int errSecTimestampRejection = unchecked((int)-67895);
+    public const int errSecTimestampWaiting = unchecked((int)-67896);
+    public const int errSecTimestampRevocationWarning = unchecked((int)-67897);
+    public const int errSecTimestampRevocationNotification = unchecked((int)-67898);
+    public const int errSecCertificatePolicyNotAllowed = unchecked((int)-67899);
+    public const int errSecCertificateNameNotAllowed = unchecked((int)-67900);
+    public const int errSecCertificateValidityPeriodTooLong = unchecked((int)-67901);
+    public const int errSecCertificateIsCA = unchecked((int)-67902);
+    public const int errSecCertificateDuplicateExtension = unchecked((int)-67903);
+    public const int errSecMissingQualifiedCertStatement = unchecked((int)-67904);
+    public const int errSSLProtocol = unchecked((int)-9800);
+    public const int errSSLNegotiation = unchecked((int)-9801);
+    public const int errSSLFatalAlert = unchecked((int)-9802);
+    public const int errSSLWouldBlock = unchecked((int)-9803);
+    public const int errSSLSessionNotFound = unchecked((int)-9804);
+    public const int errSSLClosedGraceful = unchecked((int)-9805);
+    public const int errSSLClosedAbort = unchecked((int)-9806);
+    public const int errSSLXCertChainInvalid = unchecked((int)-9807);
+    public const int errSSLBadCert = unchecked((int)-9808);
+    public const int errSSLCrypto = unchecked((int)-9809);
+    public const int errSSLInternal = unchecked((int)-9810);
+    public const int errSSLModuleAttach = unchecked((int)-9811);
+    public const int errSSLUnknownRootCert = unchecked((int)-9812);
+    public const int errSSLNoRootCert = unchecked((int)-9813);
+    public const int errSSLCertExpired = unchecked((int)-9814);
+    public const int errSSLCertNotYetValid = unchecked((int)-9815);
+    public const int errSSLClosedNoNotify = unchecked((int)-9816);
+    public const int errSSLBufferOverflow = unchecked((int)-9817);
+    public const int errSSLBadCipherSuite = unchecked((int)-9818);
+    public const int errSSLPeerUnexpectedMsg = unchecked((int)-9819);
+    public const int errSSLPeerBadRecordMac = unchecked((int)-9820);
+    public const int errSSLPeerDecryptionFail = unchecked((int)-9821);
+    public const int errSSLPeerRecordOverflow = unchecked((int)-9822);
+    public const int errSSLPeerDecompressFail = unchecked((int)-9823);
+    public const int errSSLPeerHandshakeFail = unchecked((int)-9824);
+    public const int errSSLPeerBadCert = unchecked((int)-9825);
+    public const int errSSLPeerUnsupportedCert = unchecked((int)-9826);
+    public const int errSSLPeerCertRevoked = unchecked((int)-9827);
+    public const int errSSLPeerCertExpired = unchecked((int)-9828);
+    public const int errSSLPeerCertUnknown = unchecked((int)-9829);
+    public const int errSSLIllegalParam = unchecked((int)-9830);
+    public const int errSSLPeerUnknownCA = unchecked((int)-9831);
+    public const int errSSLPeerAccessDenied = unchecked((int)-9832);
+    public const int errSSLPeerDecodeError = unchecked((int)-9833);
+    public const int errSSLPeerDecryptError = unchecked((int)-9834);
+    public const int errSSLPeerExportRestriction = unchecked((int)-9835);
+    public const int errSSLPeerProtocolVersion = unchecked((int)-9836);
+    public const int errSSLPeerInsufficientSecurity = unchecked((int)-9837);
+    public const int errSSLPeerInternalError = unchecked((int)-9838);
+    public const int errSSLPeerUserCancelled = unchecked((int)-9839);
+    public const int errSSLPeerNoRenegotiation = unchecked((int)-9840);
+    public const int errSSLPeerAuthCompleted = unchecked((int)-9841);
+    public const int errSSLClientCertRequested = unchecked((int)-9842);
+    public const int errSSLHostNameMismatch = unchecked((int)-9843);
+    public const int errSSLConnectionRefused = unchecked((int)-9844);
+    public const int errSSLDecryptionFail = unchecked((int)-9845);
+    public const int errSSLBadRecordMac = unchecked((int)-9846);
+    public const int errSSLRecordOverflow = unchecked((int)-9847);
+    public const int errSSLBadConfiguration = unchecked((int)-9848);
+    public const int errSSLUnexpectedRecord = unchecked((int)-9849);
+    public const int errSSLWeakPeerEphemeralDHKey = unchecked((int)-9850);
+    public const int errSSLClientHelloReceived = unchecked((int)-9851);
+    public const int errSSLTransportReset = unchecked((int)-9852);
+    public const int errSSLNetworkTimeout = unchecked((int)-9853);
+    public const int errSSLConfigurationFailed = unchecked((int)-9854);
+    public const int errSSLUnsupportedExtension = unchecked((int)-9855);
+    public const int errSSLUnexpectedMessage = unchecked((int)-9856);
+    public const int errSSLDecompressFail = unchecked((int)-9857);
+    public const int errSSLHandshakeFail = unchecked((int)-9858);
+    public const int errSSLDecodeError = unchecked((int)-9859);
+    public const int errSSLInappropriateFallback = unchecked((int)-9860);
+    public const int errSSLMissingExtension = unchecked((int)-9861);
+    public const int errSSLBadCertificateStatusResponse = unchecked((int)-9862);
+    public const int errSSLCertificateRequired = unchecked((int)-9863);
+    public const int errSSLUnknownPSKIdentity = unchecked((int)-9864);
+    public const int errSSLUnrecognizedName = unchecked((int)-9865);
+    public const int errSSLATSViolation = unchecked((int)-9880);
+    public const int errSSLATSMinimumVersionViolation = unchecked((int)-9881);
+    public const int errSSLATSCiphersuiteViolation = unchecked((int)-9882);
+    public const int errSSLATSMinimumKeySizeViolation = unchecked((int)-9883);
+    public const int errSSLATSLeafCertificateHashAlgorithmViolation = unchecked((int)-9884);
+    public const int errSSLATSCertificateHashAlgorithmViolation = unchecked((int)-9885);
+    public const int errSSLATSCertificateTrustViolation = unchecked((int)-9886);
+    public const int errSSLEarlyDataRejected = unchecked((int)-9890);
+    public const uint CSSM_INVALID_HANDLE = unchecked((uint)0);
+    public const uint CSSM_FALSE = unchecked((uint)0);
+    public const uint CSSM_TRUE = unchecked((uint)1);
+    public const uint CSSM_OK = unchecked((uint)0);
+    public const uint CSSM_MODULE_STRING_SIZE = unchecked((uint)64);
+    public const uint CSSM_KEY_HIERARCHY_NONE = unchecked((uint)0);
+    public const uint CSSM_KEY_HIERARCHY_INTEG = unchecked((uint)1);
+    public const uint CSSM_KEY_HIERARCHY_EXPORT = unchecked((uint)2);
+    public const uint CSSM_PVC_NONE = unchecked((uint)0);
+    public const uint CSSM_PVC_APP = unchecked((uint)1);
+    public const uint CSSM_PVC_SP = unchecked((uint)2);
+    public const uint CSSM_PRIVILEGE_SCOPE_NONE = unchecked((uint)0);
+    public const uint CSSM_PRIVILEGE_SCOPE_PROCESS = unchecked((uint)1);
+    public const uint CSSM_PRIVILEGE_SCOPE_THREAD = unchecked((uint)2);
+    public const uint CSSM_SERVICE_CSSM = unchecked((uint)1);
+    public const uint CSSM_SERVICE_CSP = unchecked((uint)2);
+    public const uint CSSM_SERVICE_DL = unchecked((uint)4);
+    public const uint CSSM_SERVICE_CL = unchecked((uint)8);
+    public const uint CSSM_SERVICE_TP = unchecked((uint)16);
+    public const uint CSSM_SERVICE_AC = unchecked((uint)32);
+    public const uint CSSM_SERVICE_KR = unchecked((uint)64);
+    public const uint CSSM_NOTIFY_INSERT = unchecked((uint)1);
+    public const uint CSSM_NOTIFY_REMOVE = unchecked((uint)2);
+    public const uint CSSM_NOTIFY_FAULT = unchecked((uint)3);
+    public const uint CSSM_ATTACH_READ_ONLY = unchecked((uint)1);
+    public const uint CSSM_USEE_LAST = unchecked((uint)255);
+    public const uint CSSM_USEE_NONE = unchecked((uint)0);
+    public const uint CSSM_USEE_DOMESTIC = unchecked((uint)1);
+    public const uint CSSM_USEE_FINANCIAL = unchecked((uint)2);
+    public const uint CSSM_USEE_KRLE = unchecked((uint)3);
+    public const uint CSSM_USEE_KRENT = unchecked((uint)4);
+    public const uint CSSM_USEE_SSL = unchecked((uint)5);
+    public const uint CSSM_USEE_AUTHENTICATION = unchecked((uint)6);
+    public const uint CSSM_USEE_KEYEXCH = unchecked((uint)7);
+    public const uint CSSM_USEE_MEDICAL = unchecked((uint)8);
+    public const uint CSSM_USEE_INSURANCE = unchecked((uint)9);
+    public const uint CSSM_USEE_WEAK = unchecked((uint)10);
+    public const uint CSSM_ADDR_NONE = unchecked((uint)0);
+    public const uint CSSM_ADDR_CUSTOM = unchecked((uint)1);
+    public const uint CSSM_ADDR_URL = unchecked((uint)2);
+    public const uint CSSM_ADDR_SOCKADDR = unchecked((uint)3);
+    public const uint CSSM_ADDR_NAME = unchecked((uint)4);
+    public const uint CSSM_NET_PROTO_NONE = unchecked((uint)0);
+    public const uint CSSM_NET_PROTO_CUSTOM = unchecked((uint)1);
+    public const uint CSSM_NET_PROTO_UNSPECIFIED = unchecked((uint)2);
+    public const uint CSSM_NET_PROTO_LDAP = unchecked((uint)3);
+    public const uint CSSM_NET_PROTO_LDAPS = unchecked((uint)4);
+    public const uint CSSM_NET_PROTO_LDAPNS = unchecked((uint)5);
+    public const uint CSSM_NET_PROTO_X500DAP = unchecked((uint)6);
+    public const uint CSSM_NET_PROTO_FTP = unchecked((uint)7);
+    public const uint CSSM_NET_PROTO_FTPS = unchecked((uint)8);
+    public const uint CSSM_NET_PROTO_OCSP = unchecked((uint)9);
+    public const uint CSSM_NET_PROTO_CMP = unchecked((uint)10);
+    public const uint CSSM_NET_PROTO_CMPS = unchecked((uint)11);
+    public const int CSSM_WORDID__UNK_ = unchecked((int)-1);
+    public const int CSSM_WORDID__NLU_ = unchecked((int)0);
+    public const int CSSM_WORDID__STAR_ = unchecked((int)1);
+    public const int CSSM_WORDID_A = unchecked((int)2);
+    public const int CSSM_WORDID_ACL = unchecked((int)3);
+    public const int CSSM_WORDID_ALPHA = unchecked((int)4);
+    public const int CSSM_WORDID_B = unchecked((int)5);
+    public const int CSSM_WORDID_BER = unchecked((int)6);
+    public const int CSSM_WORDID_BINARY = unchecked((int)7);
+    public const int CSSM_WORDID_BIOMETRIC = unchecked((int)8);
+    public const int CSSM_WORDID_C = unchecked((int)9);
+    public const int CSSM_WORDID_CANCELED = unchecked((int)10);
+    public const int CSSM_WORDID_CERT = unchecked((int)11);
+    public const int CSSM_WORDID_COMMENT = unchecked((int)12);
+    public const int CSSM_WORDID_CRL = unchecked((int)13);
+    public const int CSSM_WORDID_CUSTOM = unchecked((int)14);
+    public const int CSSM_WORDID_D = unchecked((int)15);
+    public const int CSSM_WORDID_DATE = unchecked((int)16);
+    public const int CSSM_WORDID_DB_DELETE = unchecked((int)17);
+    public const int CSSM_WORDID_DB_EXEC_STORED_QUERY = unchecked((int)18);
+    public const int CSSM_WORDID_DB_INSERT = unchecked((int)19);
+    public const int CSSM_WORDID_DB_MODIFY = unchecked((int)20);
+    public const int CSSM_WORDID_DB_READ = unchecked((int)21);
+    public const int CSSM_WORDID_DBS_CREATE = unchecked((int)22);
+    public const int CSSM_WORDID_DBS_DELETE = unchecked((int)23);
+    public const int CSSM_WORDID_DECRYPT = unchecked((int)24);
+    public const int CSSM_WORDID_DELETE = unchecked((int)25);
+    public const int CSSM_WORDID_DELTA_CRL = unchecked((int)26);
+    public const int CSSM_WORDID_DER = unchecked((int)27);
+    public const int CSSM_WORDID_DERIVE = unchecked((int)28);
+    public const int CSSM_WORDID_DISPLAY = unchecked((int)29);
+    public const int CSSM_WORDID_DO = unchecked((int)30);
+    public const int CSSM_WORDID_DSA = unchecked((int)31);
+    public const int CSSM_WORDID_DSA_SHA1 = unchecked((int)32);
+    public const int CSSM_WORDID_E = unchecked((int)33);
+    public const int CSSM_WORDID_ELGAMAL = unchecked((int)34);
+    public const int CSSM_WORDID_ENCRYPT = unchecked((int)35);
+    public const int CSSM_WORDID_ENTRY = unchecked((int)36);
+    public const int CSSM_WORDID_EXPORT_CLEAR = unchecked((int)37);
+    public const int CSSM_WORDID_EXPORT_WRAPPED = unchecked((int)38);
+    public const int CSSM_WORDID_G = unchecked((int)39);
+    public const int CSSM_WORDID_GE = unchecked((int)40);
+    public const int CSSM_WORDID_GENKEY = unchecked((int)41);
+    public const int CSSM_WORDID_HASH = unchecked((int)42);
+    public const int CSSM_WORDID_HASHED_PASSWORD = unchecked((int)43);
+    public const int CSSM_WORDID_HASHED_SUBJECT = unchecked((int)44);
+    public const int CSSM_WORDID_HAVAL = unchecked((int)45);
+    public const int CSSM_WORDID_IBCHASH = unchecked((int)46);
+    public const int CSSM_WORDID_IMPORT_CLEAR = unchecked((int)47);
+    public const int CSSM_WORDID_IMPORT_WRAPPED = unchecked((int)48);
+    public const int CSSM_WORDID_INTEL = unchecked((int)49);
+    public const int CSSM_WORDID_ISSUER = unchecked((int)50);
+    public const int CSSM_WORDID_ISSUER_INFO = unchecked((int)51);
+    public const int CSSM_WORDID_K_OF_N = unchecked((int)52);
+    public const int CSSM_WORDID_KEA = unchecked((int)53);
+    public const int CSSM_WORDID_KEYHOLDER = unchecked((int)54);
+    public const int CSSM_WORDID_L = unchecked((int)55);
+    public const int CSSM_WORDID_LE = unchecked((int)56);
+    public const int CSSM_WORDID_LOGIN = unchecked((int)57);
+    public const int CSSM_WORDID_LOGIN_NAME = unchecked((int)58);
+    public const int CSSM_WORDID_MAC = unchecked((int)59);
+    public const int CSSM_WORDID_MD2 = unchecked((int)60);
+    public const int CSSM_WORDID_MD2WITHRSA = unchecked((int)61);
+    public const int CSSM_WORDID_MD4 = unchecked((int)62);
+    public const int CSSM_WORDID_MD5 = unchecked((int)63);
+    public const int CSSM_WORDID_MD5WITHRSA = unchecked((int)64);
+    public const int CSSM_WORDID_N = unchecked((int)65);
+    public const int CSSM_WORDID_NAME = unchecked((int)66);
+    public const int CSSM_WORDID_NDR = unchecked((int)67);
+    public const int CSSM_WORDID_NHASH = unchecked((int)68);
+    public const int CSSM_WORDID_NOT_AFTER = unchecked((int)69);
+    public const int CSSM_WORDID_NOT_BEFORE = unchecked((int)70);
+    public const int CSSM_WORDID_NULL = unchecked((int)71);
+    public const int CSSM_WORDID_NUMERIC = unchecked((int)72);
+    public const int CSSM_WORDID_OBJECT_HASH = unchecked((int)73);
+    public const int CSSM_WORDID_ONE_TIME = unchecked((int)74);
+    public const int CSSM_WORDID_ONLINE = unchecked((int)75);
+    public const int CSSM_WORDID_OWNER = unchecked((int)76);
+    public const int CSSM_WORDID_P = unchecked((int)77);
+    public const int CSSM_WORDID_PAM_NAME = unchecked((int)78);
+    public const int CSSM_WORDID_PASSWORD = unchecked((int)79);
+    public const int CSSM_WORDID_PGP = unchecked((int)80);
+    public const int CSSM_WORDID_PREFIX = unchecked((int)81);
+    public const int CSSM_WORDID_PRIVATE_KEY = unchecked((int)82);
+    public const int CSSM_WORDID_PROMPTED_BIOMETRIC = unchecked((int)83);
+    public const int CSSM_WORDID_PROMPTED_PASSWORD = unchecked((int)84);
+    public const int CSSM_WORDID_PROPAGATE = unchecked((int)85);
+    public const int CSSM_WORDID_PROTECTED_BIOMETRIC = unchecked((int)86);
+    public const int CSSM_WORDID_PROTECTED_PASSWORD = unchecked((int)87);
+    public const int CSSM_WORDID_PROTECTED_PIN = unchecked((int)88);
+    public const int CSSM_WORDID_PUBLIC_KEY = unchecked((int)89);
+    public const int CSSM_WORDID_PUBLIC_KEY_FROM_CERT = unchecked((int)90);
+    public const int CSSM_WORDID_Q = unchecked((int)91);
+    public const int CSSM_WORDID_RANGE = unchecked((int)92);
+    public const int CSSM_WORDID_REVAL = unchecked((int)93);
+    public const int CSSM_WORDID_RIPEMAC = unchecked((int)94);
+    public const int CSSM_WORDID_RIPEMD = unchecked((int)95);
+    public const int CSSM_WORDID_RIPEMD160 = unchecked((int)96);
+    public const int CSSM_WORDID_RSA = unchecked((int)97);
+    public const int CSSM_WORDID_RSA_ISO9796 = unchecked((int)98);
+    public const int CSSM_WORDID_RSA_PKCS = unchecked((int)99);
+    public const int CSSM_WORDID_RSA_PKCS_MD5 = unchecked((int)100);
+    public const int CSSM_WORDID_RSA_PKCS_SHA1 = unchecked((int)101);
+    public const int CSSM_WORDID_RSA_PKCS1 = unchecked((int)102);
+    public const int CSSM_WORDID_RSA_PKCS1_MD5 = unchecked((int)103);
+    public const int CSSM_WORDID_RSA_PKCS1_SHA1 = unchecked((int)104);
+    public const int CSSM_WORDID_RSA_PKCS1_SIG = unchecked((int)105);
+    public const int CSSM_WORDID_RSA_RAW = unchecked((int)106);
+    public const int CSSM_WORDID_SDSIV1 = unchecked((int)107);
+    public const int CSSM_WORDID_SEQUENCE = unchecked((int)108);
+    public const int CSSM_WORDID_SET = unchecked((int)109);
+    public const int CSSM_WORDID_SEXPR = unchecked((int)110);
+    public const int CSSM_WORDID_SHA1 = unchecked((int)111);
+    public const int CSSM_WORDID_SHA1WITHDSA = unchecked((int)112);
+    public const int CSSM_WORDID_SHA1WITHECDSA = unchecked((int)113);
+    public const int CSSM_WORDID_SHA1WITHRSA = unchecked((int)114);
+    public const int CSSM_WORDID_SIGN = unchecked((int)115);
+    public const int CSSM_WORDID_SIGNATURE = unchecked((int)116);
+    public const int CSSM_WORDID_SIGNED_NONCE = unchecked((int)117);
+    public const int CSSM_WORDID_SIGNED_SECRET = unchecked((int)118);
+    public const int CSSM_WORDID_SPKI = unchecked((int)119);
+    public const int CSSM_WORDID_SUBJECT = unchecked((int)120);
+    public const int CSSM_WORDID_SUBJECT_INFO = unchecked((int)121);
+    public const int CSSM_WORDID_TAG = unchecked((int)122);
+    public const int CSSM_WORDID_THRESHOLD = unchecked((int)123);
+    public const int CSSM_WORDID_TIME = unchecked((int)124);
+    public const int CSSM_WORDID_URI = unchecked((int)125);
+    public const int CSSM_WORDID_VERSION = unchecked((int)126);
+    public const int CSSM_WORDID_X509_ATTRIBUTE = unchecked((int)127);
+    public const int CSSM_WORDID_X509V1 = unchecked((int)128);
+    public const int CSSM_WORDID_X509V2 = unchecked((int)129);
+    public const int CSSM_WORDID_X509V3 = unchecked((int)130);
+    public const int CSSM_WORDID_X9_ATTRIBUTE = unchecked((int)131);
+    public const int CSSM_WORDID_VENDOR_START = unchecked((int)65536);
+    public const int CSSM_WORDID_VENDOR_END = unchecked((int)2147418112);
+    public const uint CSSM_LIST_ELEMENT_DATUM = unchecked((uint)0);
+    public const uint CSSM_LIST_ELEMENT_SUBLIST = unchecked((uint)1);
+    public const uint CSSM_LIST_ELEMENT_WORDID = unchecked((uint)2);
+    public const uint CSSM_LIST_TYPE_UNKNOWN = unchecked((uint)0);
+    public const uint CSSM_LIST_TYPE_CUSTOM = unchecked((uint)1);
+    public const uint CSSM_LIST_TYPE_SEXPR = unchecked((uint)2);
+    public const uint CSSM_SAMPLE_TYPE_PASSWORD = unchecked((uint)79);
+    public const uint CSSM_SAMPLE_TYPE_HASHED_PASSWORD = unchecked((uint)43);
+    public const uint CSSM_SAMPLE_TYPE_PROTECTED_PASSWORD = unchecked((uint)87);
+    public const uint CSSM_SAMPLE_TYPE_PROMPTED_PASSWORD = unchecked((uint)84);
+    public const uint CSSM_SAMPLE_TYPE_SIGNED_NONCE = unchecked((uint)117);
+    public const uint CSSM_SAMPLE_TYPE_SIGNED_SECRET = unchecked((uint)118);
+    public const uint CSSM_SAMPLE_TYPE_BIOMETRIC = unchecked((uint)8);
+    public const uint CSSM_SAMPLE_TYPE_PROTECTED_BIOMETRIC = unchecked((uint)86);
+    public const uint CSSM_SAMPLE_TYPE_PROMPTED_BIOMETRIC = unchecked((uint)83);
+    public const uint CSSM_SAMPLE_TYPE_THRESHOLD = unchecked((uint)123);
+    public const uint CSSM_CERT_UNKNOWN = unchecked((uint)0);
+    public const uint CSSM_CERT_X_509v1 = unchecked((uint)1);
+    public const uint CSSM_CERT_X_509v2 = unchecked((uint)2);
+    public const uint CSSM_CERT_X_509v3 = unchecked((uint)3);
+    public const uint CSSM_CERT_PGP = unchecked((uint)4);
+    public const uint CSSM_CERT_SPKI = unchecked((uint)5);
+    public const uint CSSM_CERT_SDSIv1 = unchecked((uint)6);
+    public const uint CSSM_CERT_Intel = unchecked((uint)8);
+    public const uint CSSM_CERT_X_509_ATTRIBUTE = unchecked((uint)9);
+    public const uint CSSM_CERT_X9_ATTRIBUTE = unchecked((uint)10);
+    public const uint CSSM_CERT_TUPLE = unchecked((uint)11);
+    public const uint CSSM_CERT_ACL_ENTRY = unchecked((uint)12);
+    public const uint CSSM_CERT_MULTIPLE = unchecked((uint)32766);
+    public const uint CSSM_CERT_LAST = unchecked((uint)32767);
+    public const uint CSSM_CL_CUSTOM_CERT_TYPE = unchecked((uint)32768);
+    public const uint CSSM_CERT_ENCODING_UNKNOWN = unchecked((uint)0);
+    public const uint CSSM_CERT_ENCODING_CUSTOM = unchecked((uint)1);
+    public const uint CSSM_CERT_ENCODING_BER = unchecked((uint)2);
+    public const uint CSSM_CERT_ENCODING_DER = unchecked((uint)3);
+    public const uint CSSM_CERT_ENCODING_NDR = unchecked((uint)4);
+    public const uint CSSM_CERT_ENCODING_SEXPR = unchecked((uint)5);
+    public const uint CSSM_CERT_ENCODING_PGP = unchecked((uint)6);
+    public const uint CSSM_CERT_ENCODING_MULTIPLE = unchecked((uint)32766);
+    public const uint CSSM_CERT_ENCODING_LAST = unchecked((uint)32767);
+    public const uint CSSM_CL_CUSTOM_CERT_ENCODING = unchecked((uint)32768);
+    public const uint CSSM_CERT_PARSE_FORMAT_NONE = unchecked((uint)0);
+    public const uint CSSM_CERT_PARSE_FORMAT_CUSTOM = unchecked((uint)1);
+    public const uint CSSM_CERT_PARSE_FORMAT_SEXPR = unchecked((uint)2);
+    public const uint CSSM_CERT_PARSE_FORMAT_COMPLEX = unchecked((uint)3);
+    public const uint CSSM_CERT_PARSE_FORMAT_OID_NAMED = unchecked((uint)4);
+    public const uint CSSM_CERT_PARSE_FORMAT_TUPLE = unchecked((uint)5);
+    public const uint CSSM_CERT_PARSE_FORMAT_MULTIPLE = unchecked((uint)32766);
+    public const uint CSSM_CERT_PARSE_FORMAT_LAST = unchecked((uint)32767);
+    public const uint CSSM_CL_CUSTOM_CERT_PARSE_FORMAT = unchecked((uint)32768);
+    public const uint CSSM_CERTGROUP_DATA = unchecked((uint)0);
+    public const uint CSSM_CERTGROUP_ENCODED_CERT = unchecked((uint)1);
+    public const uint CSSM_CERTGROUP_PARSED_CERT = unchecked((uint)2);
+    public const uint CSSM_CERTGROUP_CERT_PAIR = unchecked((uint)3);
+    public const uint CSSM_ACL_SUBJECT_TYPE_ANY = unchecked((uint)1);
+    public const uint CSSM_ACL_SUBJECT_TYPE_THRESHOLD = unchecked((uint)123);
+    public const uint CSSM_ACL_SUBJECT_TYPE_PASSWORD = unchecked((uint)79);
+    public const uint CSSM_ACL_SUBJECT_TYPE_PROTECTED_PASSWORD = unchecked((uint)87);
+    public const uint CSSM_ACL_SUBJECT_TYPE_PROMPTED_PASSWORD = unchecked((uint)84);
+    public const uint CSSM_ACL_SUBJECT_TYPE_PUBLIC_KEY = unchecked((uint)89);
+    public const uint CSSM_ACL_SUBJECT_TYPE_HASHED_SUBJECT = unchecked((uint)44);
+    public const uint CSSM_ACL_SUBJECT_TYPE_BIOMETRIC = unchecked((uint)8);
+    public const uint CSSM_ACL_SUBJECT_TYPE_PROTECTED_BIOMETRIC = unchecked((uint)86);
+    public const uint CSSM_ACL_SUBJECT_TYPE_PROMPTED_BIOMETRIC = unchecked((uint)83);
+    public const uint CSSM_ACL_SUBJECT_TYPE_LOGIN_NAME = unchecked((uint)58);
+    public const uint CSSM_ACL_SUBJECT_TYPE_EXT_PAM_NAME = unchecked((uint)78);
+    public const uint CSSM_ACL_AUTHORIZATION_TAG_VENDOR_DEFINED_START = unchecked((uint)65536);
+    public const uint CSSM_ACL_AUTHORIZATION_ANY = unchecked((uint)1);
+    public const uint CSSM_ACL_AUTHORIZATION_LOGIN = unchecked((uint)57);
+    public const uint CSSM_ACL_AUTHORIZATION_GENKEY = unchecked((uint)41);
+    public const uint CSSM_ACL_AUTHORIZATION_DELETE = unchecked((uint)25);
+    public const uint CSSM_ACL_AUTHORIZATION_EXPORT_WRAPPED = unchecked((uint)38);
+    public const uint CSSM_ACL_AUTHORIZATION_EXPORT_CLEAR = unchecked((uint)37);
+    public const uint CSSM_ACL_AUTHORIZATION_IMPORT_WRAPPED = unchecked((uint)48);
+    public const uint CSSM_ACL_AUTHORIZATION_IMPORT_CLEAR = unchecked((uint)47);
+    public const uint CSSM_ACL_AUTHORIZATION_SIGN = unchecked((uint)115);
+    public const uint CSSM_ACL_AUTHORIZATION_ENCRYPT = unchecked((uint)35);
+    public const uint CSSM_ACL_AUTHORIZATION_DECRYPT = unchecked((uint)24);
+    public const uint CSSM_ACL_AUTHORIZATION_MAC = unchecked((uint)59);
+    public const uint CSSM_ACL_AUTHORIZATION_DERIVE = unchecked((uint)28);
+    public const uint CSSM_ACL_AUTHORIZATION_DBS_CREATE = unchecked((uint)22);
+    public const uint CSSM_ACL_AUTHORIZATION_DBS_DELETE = unchecked((uint)23);
+    public const uint CSSM_ACL_AUTHORIZATION_DB_READ = unchecked((uint)21);
+    public const uint CSSM_ACL_AUTHORIZATION_DB_INSERT = unchecked((uint)19);
+    public const uint CSSM_ACL_AUTHORIZATION_DB_MODIFY = unchecked((uint)20);
+    public const uint CSSM_ACL_AUTHORIZATION_DB_DELETE = unchecked((uint)17);
+    public const uint CSSM_ACL_EDIT_MODE_ADD = unchecked((uint)1);
+    public const uint CSSM_ACL_EDIT_MODE_DELETE = unchecked((uint)2);
+    public const uint CSSM_ACL_EDIT_MODE_REPLACE = unchecked((uint)3);
+    public const uint CSSM_KEYHEADER_VERSION = unchecked((uint)2);
+    public const uint CSSM_KEYBLOB_RAW = unchecked((uint)0);
+    public const uint CSSM_KEYBLOB_REFERENCE = unchecked((uint)2);
+    public const uint CSSM_KEYBLOB_WRAPPED = unchecked((uint)3);
+    public const uint CSSM_KEYBLOB_OTHER = unchecked((uint)-1);
+    public const uint CSSM_KEYBLOB_RAW_FORMAT_NONE = unchecked((uint)0);
+    public const uint CSSM_KEYBLOB_RAW_FORMAT_PKCS1 = unchecked((uint)1);
+    public const uint CSSM_KEYBLOB_RAW_FORMAT_PKCS3 = unchecked((uint)2);
+    public const uint CSSM_KEYBLOB_RAW_FORMAT_MSCAPI = unchecked((uint)3);
+    public const uint CSSM_KEYBLOB_RAW_FORMAT_PGP = unchecked((uint)4);
+    public const uint CSSM_KEYBLOB_RAW_FORMAT_FIPS186 = unchecked((uint)5);
+    public const uint CSSM_KEYBLOB_RAW_FORMAT_BSAFE = unchecked((uint)6);
+    public const uint CSSM_KEYBLOB_RAW_FORMAT_CCA = unchecked((uint)9);
+    public const uint CSSM_KEYBLOB_RAW_FORMAT_PKCS8 = unchecked((uint)10);
+    public const uint CSSM_KEYBLOB_RAW_FORMAT_SPKI = unchecked((uint)11);
+    public const uint CSSM_KEYBLOB_RAW_FORMAT_OCTET_STRING = unchecked((uint)12);
+    public const uint CSSM_KEYBLOB_RAW_FORMAT_OTHER = unchecked((uint)-1);
+    public const uint CSSM_KEYBLOB_WRAPPED_FORMAT_NONE = unchecked((uint)0);
+    public const uint CSSM_KEYBLOB_WRAPPED_FORMAT_PKCS8 = unchecked((uint)1);
+    public const uint CSSM_KEYBLOB_WRAPPED_FORMAT_PKCS7 = unchecked((uint)2);
+    public const uint CSSM_KEYBLOB_WRAPPED_FORMAT_MSCAPI = unchecked((uint)3);
+    public const uint CSSM_KEYBLOB_WRAPPED_FORMAT_OTHER = unchecked((uint)-1);
+    public const uint CSSM_KEYBLOB_REF_FORMAT_INTEGER = unchecked((uint)0);
+    public const uint CSSM_KEYBLOB_REF_FORMAT_STRING = unchecked((uint)1);
+    public const uint CSSM_KEYBLOB_REF_FORMAT_SPKI = unchecked((uint)2);
+    public const uint CSSM_KEYBLOB_REF_FORMAT_OTHER = unchecked((uint)-1);
+    public const uint CSSM_KEYCLASS_PUBLIC_KEY = unchecked((uint)0);
+    public const uint CSSM_KEYCLASS_PRIVATE_KEY = unchecked((uint)1);
+    public const uint CSSM_KEYCLASS_SESSION_KEY = unchecked((uint)2);
+    public const uint CSSM_KEYCLASS_SECRET_PART = unchecked((uint)3);
+    public const uint CSSM_KEYCLASS_OTHER = unchecked((uint)-1);
+    public const uint CSSM_KEYATTR_RETURN_DEFAULT = unchecked((uint)0);
+    public const uint CSSM_KEYATTR_RETURN_DATA = unchecked((uint)268435456);
+    public const uint CSSM_KEYATTR_RETURN_REF = unchecked((uint)536870912);
+    public const uint CSSM_KEYATTR_RETURN_NONE = unchecked((uint)1073741824);
+    public const uint CSSM_KEYATTR_PERMANENT = unchecked((uint)1);
+    public const uint CSSM_KEYATTR_PRIVATE = unchecked((uint)2);
+    public const uint CSSM_KEYATTR_MODIFIABLE = unchecked((uint)4);
+    public const uint CSSM_KEYATTR_SENSITIVE = unchecked((uint)8);
+    public const uint CSSM_KEYATTR_EXTRACTABLE = unchecked((uint)32);
+    public const uint CSSM_KEYATTR_ALWAYS_SENSITIVE = unchecked((uint)16);
+    public const uint CSSM_KEYATTR_NEVER_EXTRACTABLE = unchecked((uint)64);
+    public const uint CSSM_KEYUSE_ANY = unchecked((uint)-2147483648);
+    public const uint CSSM_KEYUSE_ENCRYPT = unchecked((uint)1);
+    public const uint CSSM_KEYUSE_DECRYPT = unchecked((uint)2);
+    public const uint CSSM_KEYUSE_SIGN = unchecked((uint)4);
+    public const uint CSSM_KEYUSE_VERIFY = unchecked((uint)8);
+    public const uint CSSM_KEYUSE_SIGN_RECOVER = unchecked((uint)16);
+    public const uint CSSM_KEYUSE_VERIFY_RECOVER = unchecked((uint)32);
+    public const uint CSSM_KEYUSE_WRAP = unchecked((uint)64);
+    public const uint CSSM_KEYUSE_UNWRAP = unchecked((uint)128);
+    public const uint CSSM_KEYUSE_DERIVE = unchecked((uint)256);
+    public const uint CSSM_ALGID_NONE = unchecked((uint)0);
+    public const uint CSSM_ALGID_CUSTOM = unchecked((uint)1);
+    public const uint CSSM_ALGID_DH = unchecked((uint)2);
+    public const uint CSSM_ALGID_PH = unchecked((uint)3);
+    public const uint CSSM_ALGID_KEA = unchecked((uint)4);
+    public const uint CSSM_ALGID_MD2 = unchecked((uint)5);
+    public const uint CSSM_ALGID_MD4 = unchecked((uint)6);
+    public const uint CSSM_ALGID_MD5 = unchecked((uint)7);
+    public const uint CSSM_ALGID_SHA1 = unchecked((uint)8);
+    public const uint CSSM_ALGID_NHASH = unchecked((uint)9);
+    public const uint CSSM_ALGID_HAVAL = unchecked((uint)10);
+    public const uint CSSM_ALGID_RIPEMD = unchecked((uint)11);
+    public const uint CSSM_ALGID_IBCHASH = unchecked((uint)12);
+    public const uint CSSM_ALGID_RIPEMAC = unchecked((uint)13);
+    public const uint CSSM_ALGID_DES = unchecked((uint)14);
+    public const uint CSSM_ALGID_DESX = unchecked((uint)15);
+    public const uint CSSM_ALGID_RDES = unchecked((uint)16);
+    public const uint CSSM_ALGID_3DES_3KEY_EDE = unchecked((uint)17);
+    public const uint CSSM_ALGID_3DES_2KEY_EDE = unchecked((uint)18);
+    public const uint CSSM_ALGID_3DES_1KEY_EEE = unchecked((uint)19);
+    public const uint CSSM_ALGID_3DES_3KEY = unchecked((uint)17);
+    public const uint CSSM_ALGID_3DES_3KEY_EEE = unchecked((uint)20);
+    public const uint CSSM_ALGID_3DES_2KEY = unchecked((uint)18);
+    public const uint CSSM_ALGID_3DES_2KEY_EEE = unchecked((uint)21);
+    public const uint CSSM_ALGID_3DES_1KEY = unchecked((uint)20);
+    public const uint CSSM_ALGID_IDEA = unchecked((uint)22);
+    public const uint CSSM_ALGID_RC2 = unchecked((uint)23);
+    public const uint CSSM_ALGID_RC5 = unchecked((uint)24);
+    public const uint CSSM_ALGID_RC4 = unchecked((uint)25);
+    public const uint CSSM_ALGID_SEAL = unchecked((uint)26);
+    public const uint CSSM_ALGID_CAST = unchecked((uint)27);
+    public const uint CSSM_ALGID_BLOWFISH = unchecked((uint)28);
+    public const uint CSSM_ALGID_SKIPJACK = unchecked((uint)29);
+    public const uint CSSM_ALGID_LUCIFER = unchecked((uint)30);
+    public const uint CSSM_ALGID_MADRYGA = unchecked((uint)31);
+    public const uint CSSM_ALGID_FEAL = unchecked((uint)32);
+    public const uint CSSM_ALGID_REDOC = unchecked((uint)33);
+    public const uint CSSM_ALGID_REDOC3 = unchecked((uint)34);
+    public const uint CSSM_ALGID_LOKI = unchecked((uint)35);
+    public const uint CSSM_ALGID_KHUFU = unchecked((uint)36);
+    public const uint CSSM_ALGID_KHAFRE = unchecked((uint)37);
+    public const uint CSSM_ALGID_MMB = unchecked((uint)38);
+    public const uint CSSM_ALGID_GOST = unchecked((uint)39);
+    public const uint CSSM_ALGID_SAFER = unchecked((uint)40);
+    public const uint CSSM_ALGID_CRAB = unchecked((uint)41);
+    public const uint CSSM_ALGID_RSA = unchecked((uint)42);
+    public const uint CSSM_ALGID_DSA = unchecked((uint)43);
+    public const uint CSSM_ALGID_MD5WithRSA = unchecked((uint)44);
+    public const uint CSSM_ALGID_MD2WithRSA = unchecked((uint)45);
+    public const uint CSSM_ALGID_ElGamal = unchecked((uint)46);
+    public const uint CSSM_ALGID_MD2Random = unchecked((uint)47);
+    public const uint CSSM_ALGID_MD5Random = unchecked((uint)48);
+    public const uint CSSM_ALGID_SHARandom = unchecked((uint)49);
+    public const uint CSSM_ALGID_DESRandom = unchecked((uint)50);
+    public const uint CSSM_ALGID_SHA1WithRSA = unchecked((uint)51);
+    public const uint CSSM_ALGID_CDMF = unchecked((uint)52);
+    public const uint CSSM_ALGID_CAST3 = unchecked((uint)53);
+    public const uint CSSM_ALGID_CAST5 = unchecked((uint)54);
+    public const uint CSSM_ALGID_GenericSecret = unchecked((uint)55);
+    public const uint CSSM_ALGID_ConcatBaseAndKey = unchecked((uint)56);
+    public const uint CSSM_ALGID_ConcatKeyAndBase = unchecked((uint)57);
+    public const uint CSSM_ALGID_ConcatBaseAndData = unchecked((uint)58);
+    public const uint CSSM_ALGID_ConcatDataAndBase = unchecked((uint)59);
+    public const uint CSSM_ALGID_XORBaseAndData = unchecked((uint)60);
+    public const uint CSSM_ALGID_ExtractFromKey = unchecked((uint)61);
+    public const uint CSSM_ALGID_SSL3PrePrimaryGen = unchecked((uint)62);
+    public const uint CSSM_ALGID_SSL3PreMasterGen = unchecked((uint)62);
+    public const uint CSSM_ALGID_SSL3PrimaryDerive = unchecked((uint)63);
+    public const uint CSSM_ALGID_SSL3MasterDerive = unchecked((uint)63);
+    public const uint CSSM_ALGID_SSL3KeyAndMacDerive = unchecked((uint)64);
+    public const uint CSSM_ALGID_SSL3MD5_MAC = unchecked((uint)65);
+    public const uint CSSM_ALGID_SSL3SHA1_MAC = unchecked((uint)66);
+    public const uint CSSM_ALGID_PKCS5_PBKDF1_MD5 = unchecked((uint)67);
+    public const uint CSSM_ALGID_PKCS5_PBKDF1_MD2 = unchecked((uint)68);
+    public const uint CSSM_ALGID_PKCS5_PBKDF1_SHA1 = unchecked((uint)69);
+    public const uint CSSM_ALGID_WrapLynks = unchecked((uint)70);
+    public const uint CSSM_ALGID_WrapSET_OAEP = unchecked((uint)71);
+    public const uint CSSM_ALGID_BATON = unchecked((uint)72);
+    public const uint CSSM_ALGID_ECDSA = unchecked((uint)73);
+    public const uint CSSM_ALGID_MAYFLY = unchecked((uint)74);
+    public const uint CSSM_ALGID_JUNIPER = unchecked((uint)75);
+    public const uint CSSM_ALGID_FASTHASH = unchecked((uint)76);
+    public const uint CSSM_ALGID_3DES = unchecked((uint)77);
+    public const uint CSSM_ALGID_SSL3MD5 = unchecked((uint)78);
+    public const uint CSSM_ALGID_SSL3SHA1 = unchecked((uint)79);
+    public const uint CSSM_ALGID_FortezzaTimestamp = unchecked((uint)80);
+    public const uint CSSM_ALGID_SHA1WithDSA = unchecked((uint)81);
+    public const uint CSSM_ALGID_SHA1WithECDSA = unchecked((uint)82);
+    public const uint CSSM_ALGID_DSA_BSAFE = unchecked((uint)83);
+    public const uint CSSM_ALGID_ECDH = unchecked((uint)84);
+    public const uint CSSM_ALGID_ECMQV = unchecked((uint)85);
+    public const uint CSSM_ALGID_PKCS12_SHA1_PBE = unchecked((uint)86);
+    public const uint CSSM_ALGID_ECNRA = unchecked((uint)87);
+    public const uint CSSM_ALGID_SHA1WithECNRA = unchecked((uint)88);
+    public const uint CSSM_ALGID_ECES = unchecked((uint)89);
+    public const uint CSSM_ALGID_ECAES = unchecked((uint)90);
+    public const uint CSSM_ALGID_SHA1HMAC = unchecked((uint)91);
+    public const uint CSSM_ALGID_FIPS186Random = unchecked((uint)92);
+    public const uint CSSM_ALGID_ECC = unchecked((uint)93);
+    public const uint CSSM_ALGID_MQV = unchecked((uint)94);
+    public const uint CSSM_ALGID_NRA = unchecked((uint)95);
+    public const uint CSSM_ALGID_IntelPlatformRandom = unchecked((uint)96);
+    public const uint CSSM_ALGID_UTC = unchecked((uint)97);
+    public const uint CSSM_ALGID_HAVAL3 = unchecked((uint)98);
+    public const uint CSSM_ALGID_HAVAL4 = unchecked((uint)99);
+    public const uint CSSM_ALGID_HAVAL5 = unchecked((uint)100);
+    public const uint CSSM_ALGID_TIGER = unchecked((uint)101);
+    public const uint CSSM_ALGID_MD5HMAC = unchecked((uint)102);
+    public const uint CSSM_ALGID_PKCS5_PBKDF2 = unchecked((uint)103);
+    public const uint CSSM_ALGID_RUNNING_COUNTER = unchecked((uint)104);
+    public const uint CSSM_ALGID_LAST = unchecked((uint)2147483647);
+    public const uint CSSM_ALGID_VENDOR_DEFINED = unchecked((uint)-2147483648);
+    public const uint CSSM_ALGMODE_NONE = unchecked((uint)0);
+    public const uint CSSM_ALGMODE_CUSTOM = unchecked((uint)1);
+    public const uint CSSM_ALGMODE_ECB = unchecked((uint)2);
+    public const uint CSSM_ALGMODE_ECBPad = unchecked((uint)3);
+    public const uint CSSM_ALGMODE_CBC = unchecked((uint)4);
+    public const uint CSSM_ALGMODE_CBC_IV8 = unchecked((uint)5);
+    public const uint CSSM_ALGMODE_CBCPadIV8 = unchecked((uint)6);
+    public const uint CSSM_ALGMODE_CFB = unchecked((uint)7);
+    public const uint CSSM_ALGMODE_CFB_IV8 = unchecked((uint)8);
+    public const uint CSSM_ALGMODE_CFBPadIV8 = unchecked((uint)9);
+    public const uint CSSM_ALGMODE_OFB = unchecked((uint)10);
+    public const uint CSSM_ALGMODE_OFB_IV8 = unchecked((uint)11);
+    public const uint CSSM_ALGMODE_OFBPadIV8 = unchecked((uint)12);
+    public const uint CSSM_ALGMODE_COUNTER = unchecked((uint)13);
+    public const uint CSSM_ALGMODE_BC = unchecked((uint)14);
+    public const uint CSSM_ALGMODE_PCBC = unchecked((uint)15);
+    public const uint CSSM_ALGMODE_CBCC = unchecked((uint)16);
+    public const uint CSSM_ALGMODE_OFBNLF = unchecked((uint)17);
+    public const uint CSSM_ALGMODE_PBC = unchecked((uint)18);
+    public const uint CSSM_ALGMODE_PFB = unchecked((uint)19);
+    public const uint CSSM_ALGMODE_CBCPD = unchecked((uint)20);
+    public const uint CSSM_ALGMODE_PUBLIC_KEY = unchecked((uint)21);
+    public const uint CSSM_ALGMODE_PRIVATE_KEY = unchecked((uint)22);
+    public const uint CSSM_ALGMODE_SHUFFLE = unchecked((uint)23);
+    public const uint CSSM_ALGMODE_ECB64 = unchecked((uint)24);
+    public const uint CSSM_ALGMODE_CBC64 = unchecked((uint)25);
+    public const uint CSSM_ALGMODE_OFB64 = unchecked((uint)26);
+    public const uint CSSM_ALGMODE_CFB32 = unchecked((uint)28);
+    public const uint CSSM_ALGMODE_CFB16 = unchecked((uint)29);
+    public const uint CSSM_ALGMODE_CFB8 = unchecked((uint)30);
+    public const uint CSSM_ALGMODE_WRAP = unchecked((uint)31);
+    public const uint CSSM_ALGMODE_PRIVATE_WRAP = unchecked((uint)32);
+    public const uint CSSM_ALGMODE_RELAYX = unchecked((uint)33);
+    public const uint CSSM_ALGMODE_ECB128 = unchecked((uint)34);
+    public const uint CSSM_ALGMODE_ECB96 = unchecked((uint)35);
+    public const uint CSSM_ALGMODE_CBC128 = unchecked((uint)36);
+    public const uint CSSM_ALGMODE_OAEP_HASH = unchecked((uint)37);
+    public const uint CSSM_ALGMODE_PKCS1_EME_V15 = unchecked((uint)38);
+    public const uint CSSM_ALGMODE_PKCS1_EME_OAEP = unchecked((uint)39);
+    public const uint CSSM_ALGMODE_PKCS1_EMSA_V15 = unchecked((uint)40);
+    public const uint CSSM_ALGMODE_ISO_9796 = unchecked((uint)41);
+    public const uint CSSM_ALGMODE_X9_31 = unchecked((uint)42);
+    public const uint CSSM_ALGMODE_LAST = unchecked((uint)2147483647);
+    public const uint CSSM_ALGMODE_VENDOR_DEFINED = unchecked((uint)-2147483648);
+    public const uint CSSM_CSP_SOFTWARE = unchecked((uint)1);
+    public const uint CSSM_CSP_HARDWARE = unchecked((uint)2);
+    public const uint CSSM_CSP_HYBRID = unchecked((uint)3);
+    public const uint CSSM_ALGCLASS_NONE = unchecked((uint)0);
+    public const uint CSSM_ALGCLASS_CUSTOM = unchecked((uint)1);
+    public const uint CSSM_ALGCLASS_SIGNATURE = unchecked((uint)2);
+    public const uint CSSM_ALGCLASS_SYMMETRIC = unchecked((uint)3);
+    public const uint CSSM_ALGCLASS_DIGEST = unchecked((uint)4);
+    public const uint CSSM_ALGCLASS_RANDOMGEN = unchecked((uint)5);
+    public const uint CSSM_ALGCLASS_UNIQUEGEN = unchecked((uint)6);
+    public const uint CSSM_ALGCLASS_MAC = unchecked((uint)7);
+    public const uint CSSM_ALGCLASS_ASYMMETRIC = unchecked((uint)8);
+    public const uint CSSM_ALGCLASS_KEYGEN = unchecked((uint)9);
+    public const uint CSSM_ALGCLASS_DERIVEKEY = unchecked((uint)10);
+    public const uint CSSM_ATTRIBUTE_DATA_NONE = unchecked((uint)0);
+    public const uint CSSM_ATTRIBUTE_DATA_UINT32 = unchecked((uint)268435456);
+    public const uint CSSM_ATTRIBUTE_DATA_CSSM_DATA = unchecked((uint)536870912);
+    public const uint CSSM_ATTRIBUTE_DATA_CRYPTO_DATA = unchecked((uint)805306368);
+    public const uint CSSM_ATTRIBUTE_DATA_KEY = unchecked((uint)1073741824);
+    public const uint CSSM_ATTRIBUTE_DATA_STRING = unchecked((uint)1342177280);
+    public const uint CSSM_ATTRIBUTE_DATA_DATE = unchecked((uint)1610612736);
+    public const uint CSSM_ATTRIBUTE_DATA_RANGE = unchecked((uint)1879048192);
+    public const uint CSSM_ATTRIBUTE_DATA_ACCESS_CREDENTIALS = unchecked((uint)-2147483648);
+    public const uint CSSM_ATTRIBUTE_DATA_VERSION = unchecked((uint)16777216);
+    public const uint CSSM_ATTRIBUTE_DATA_DL_DB_HANDLE = unchecked((uint)33554432);
+    public const uint CSSM_ATTRIBUTE_DATA_KR_PROFILE = unchecked((uint)50331648);
+    public const uint CSSM_ATTRIBUTE_TYPE_MASK = unchecked((uint)-16777216);
+    public const uint CSSM_ATTRIBUTE_NONE = unchecked((uint)0);
+    public const uint CSSM_ATTRIBUTE_CUSTOM = unchecked((uint)536870913);
+    public const uint CSSM_ATTRIBUTE_DESCRIPTION = unchecked((uint)1342177282);
+    public const uint CSSM_ATTRIBUTE_KEY = unchecked((uint)1073741827);
+    public const uint CSSM_ATTRIBUTE_INIT_VECTOR = unchecked((uint)536870916);
+    public const uint CSSM_ATTRIBUTE_SALT = unchecked((uint)536870917);
+    public const uint CSSM_ATTRIBUTE_PADDING = unchecked((uint)268435462);
+    public const uint CSSM_ATTRIBUTE_RANDOM = unchecked((uint)536870919);
+    public const uint CSSM_ATTRIBUTE_SEED = unchecked((uint)805306376);
+    public const uint CSSM_ATTRIBUTE_PASSPHRASE = unchecked((uint)805306377);
+    public const uint CSSM_ATTRIBUTE_KEY_LENGTH = unchecked((uint)268435466);
+    public const uint CSSM_ATTRIBUTE_KEY_LENGTH_RANGE = unchecked((uint)1879048203);
+    public const uint CSSM_ATTRIBUTE_BLOCK_SIZE = unchecked((uint)268435468);
+    public const uint CSSM_ATTRIBUTE_OUTPUT_SIZE = unchecked((uint)268435469);
+    public const uint CSSM_ATTRIBUTE_ROUNDS = unchecked((uint)268435470);
+    public const uint CSSM_ATTRIBUTE_IV_SIZE = unchecked((uint)268435471);
+    public const uint CSSM_ATTRIBUTE_ALG_PARAMS = unchecked((uint)536870928);
+    public const uint CSSM_ATTRIBUTE_LABEL = unchecked((uint)536870929);
+    public const uint CSSM_ATTRIBUTE_KEY_TYPE = unchecked((uint)268435474);
+    public const uint CSSM_ATTRIBUTE_MODE = unchecked((uint)268435475);
+    public const uint CSSM_ATTRIBUTE_EFFECTIVE_BITS = unchecked((uint)268435476);
+    public const uint CSSM_ATTRIBUTE_START_DATE = unchecked((uint)1610612757);
+    public const uint CSSM_ATTRIBUTE_END_DATE = unchecked((uint)1610612758);
+    public const uint CSSM_ATTRIBUTE_KEYUSAGE = unchecked((uint)268435479);
+    public const uint CSSM_ATTRIBUTE_KEYATTR = unchecked((uint)268435480);
+    public const uint CSSM_ATTRIBUTE_VERSION = unchecked((uint)16777241);
+    public const uint CSSM_ATTRIBUTE_PRIME = unchecked((uint)536870938);
+    public const uint CSSM_ATTRIBUTE_BASE = unchecked((uint)536870939);
+    public const uint CSSM_ATTRIBUTE_SUBPRIME = unchecked((uint)536870940);
+    public const uint CSSM_ATTRIBUTE_ALG_ID = unchecked((uint)268435485);
+    public const uint CSSM_ATTRIBUTE_ITERATION_COUNT = unchecked((uint)268435486);
+    public const uint CSSM_ATTRIBUTE_ROUNDS_RANGE = unchecked((uint)1879048223);
+    public const uint CSSM_ATTRIBUTE_KRPROFILE_LOCAL = unchecked((uint)50331680);
+    public const uint CSSM_ATTRIBUTE_KRPROFILE_REMOTE = unchecked((uint)50331681);
+    public const uint CSSM_ATTRIBUTE_CSP_HANDLE = unchecked((uint)268435490);
+    public const uint CSSM_ATTRIBUTE_DL_DB_HANDLE = unchecked((uint)33554467);
+    public const uint CSSM_ATTRIBUTE_ACCESS_CREDENTIALS = unchecked((uint)-2147483612);
+    public const uint CSSM_ATTRIBUTE_PUBLIC_KEY_FORMAT = unchecked((uint)268435493);
+    public const uint CSSM_ATTRIBUTE_PRIVATE_KEY_FORMAT = unchecked((uint)268435494);
+    public const uint CSSM_ATTRIBUTE_SYMMETRIC_KEY_FORMAT = unchecked((uint)268435495);
+    public const uint CSSM_ATTRIBUTE_WRAPPED_KEY_FORMAT = unchecked((uint)268435496);
+    public const uint CSSM_PADDING_NONE = unchecked((uint)0);
+    public const uint CSSM_PADDING_CUSTOM = unchecked((uint)1);
+    public const uint CSSM_PADDING_ZERO = unchecked((uint)2);
+    public const uint CSSM_PADDING_ONE = unchecked((uint)3);
+    public const uint CSSM_PADDING_ALTERNATE = unchecked((uint)4);
+    public const uint CSSM_PADDING_FF = unchecked((uint)5);
+    public const uint CSSM_PADDING_PKCS5 = unchecked((uint)6);
+    public const uint CSSM_PADDING_PKCS7 = unchecked((uint)7);
+    public const uint CSSM_PADDING_CIPHERSTEALING = unchecked((uint)8);
+    public const uint CSSM_PADDING_RANDOM = unchecked((uint)9);
+    public const uint CSSM_PADDING_PKCS1 = unchecked((uint)10);
+    public const uint CSSM_PADDING_SIGRAW = unchecked((uint)11);
+    public const uint CSSM_PADDING_VENDOR_DEFINED = unchecked((uint)-2147483648);
+    public const uint CSSM_CSP_TOK_RNG = unchecked((uint)1);
+    public const uint CSSM_CSP_TOK_CLOCK_EXISTS = unchecked((uint)64);
+    public const uint CSSM_CSP_RDR_TOKENPRESENT = unchecked((uint)1);
+    public const uint CSSM_CSP_RDR_EXISTS = unchecked((uint)2);
+    public const uint CSSM_CSP_RDR_HW = unchecked((uint)4);
+    public const uint CSSM_CSP_TOK_WRITE_PROTECTED = unchecked((uint)2);
+    public const uint CSSM_CSP_TOK_LOGIN_REQUIRED = unchecked((uint)4);
+    public const uint CSSM_CSP_TOK_USER_PIN_INITIALIZED = unchecked((uint)8);
+    public const uint CSSM_CSP_TOK_PROT_AUTHENTICATION = unchecked((uint)256);
+    public const uint CSSM_CSP_TOK_USER_PIN_EXPIRED = unchecked((uint)1048576);
+    public const uint CSSM_CSP_TOK_SESSION_KEY_PASSWORD = unchecked((uint)2097152);
+    public const uint CSSM_CSP_TOK_PRIVATE_KEY_PASSWORD = unchecked((uint)4194304);
+    public const uint CSSM_CSP_STORES_PRIVATE_KEYS = unchecked((uint)16777216);
+    public const uint CSSM_CSP_STORES_PUBLIC_KEYS = unchecked((uint)33554432);
+    public const uint CSSM_CSP_STORES_SESSION_KEYS = unchecked((uint)67108864);
+    public const uint CSSM_CSP_STORES_CERTIFICATES = unchecked((uint)134217728);
+    public const uint CSSM_CSP_STORES_GENERIC = unchecked((uint)268435456);
+    public const uint CSSM_PKCS_OAEP_MGF_NONE = unchecked((uint)0);
+    public const uint CSSM_PKCS_OAEP_MGF1_SHA1 = unchecked((uint)1);
+    public const uint CSSM_PKCS_OAEP_MGF1_MD5 = unchecked((uint)2);
+    public const uint CSSM_PKCS_OAEP_PSOURCE_NONE = unchecked((uint)0);
+    public const uint CSSM_PKCS_OAEP_PSOURCE_Pspecified = unchecked((uint)1);
+    public const int CSSM_VALUE_NOT_AVAILABLE = unchecked((int)-1);
+    public const uint CSSM_PKCS5_PBKDF2_PRF_HMAC_SHA1 = unchecked((uint)0);
+    public const uint CSSM_TP_AUTHORITY_REQUEST_CERTISSUE = unchecked((uint)1);
+    public const uint CSSM_TP_AUTHORITY_REQUEST_CERTREVOKE = unchecked((uint)2);
+    public const uint CSSM_TP_AUTHORITY_REQUEST_CERTSUSPEND = unchecked((uint)3);
+    public const uint CSSM_TP_AUTHORITY_REQUEST_CERTRESUME = unchecked((uint)4);
+    public const uint CSSM_TP_AUTHORITY_REQUEST_CERTVERIFY = unchecked((uint)5);
+    public const uint CSSM_TP_AUTHORITY_REQUEST_CERTNOTARIZE = unchecked((uint)6);
+    public const uint CSSM_TP_AUTHORITY_REQUEST_CERTUSERECOVER = unchecked((uint)7);
+    public const uint CSSM_TP_AUTHORITY_REQUEST_CRLISSUE = unchecked((uint)256);
+    public const uint CSSM_TP_KEY_ARCHIVE = unchecked((uint)1);
+    public const uint CSSM_TP_CERT_PUBLISH = unchecked((uint)2);
+    public const uint CSSM_TP_CERT_NOTIFY_RENEW = unchecked((uint)4);
+    public const uint CSSM_TP_CERT_DIR_UPDATE = unchecked((uint)8);
+    public const uint CSSM_TP_CRL_DISTRIBUTE = unchecked((uint)16);
+    public const uint CSSM_TP_ACTION_DEFAULT = unchecked((uint)0);
+    public const uint CSSM_TP_STOP_ON_POLICY = unchecked((uint)0);
+    public const uint CSSM_TP_STOP_ON_NONE = unchecked((uint)1);
+    public const uint CSSM_TP_STOP_ON_FIRST_PASS = unchecked((uint)2);
+    public const uint CSSM_TP_STOP_ON_FIRST_FAIL = unchecked((uint)3);
+    public const uint CSSM_CRL_PARSE_FORMAT_NONE = unchecked((uint)0);
+    public const uint CSSM_CRL_PARSE_FORMAT_CUSTOM = unchecked((uint)1);
+    public const uint CSSM_CRL_PARSE_FORMAT_SEXPR = unchecked((uint)2);
+    public const uint CSSM_CRL_PARSE_FORMAT_COMPLEX = unchecked((uint)3);
+    public const uint CSSM_CRL_PARSE_FORMAT_OID_NAMED = unchecked((uint)4);
+    public const uint CSSM_CRL_PARSE_FORMAT_TUPLE = unchecked((uint)5);
+    public const uint CSSM_CRL_PARSE_FORMAT_MULTIPLE = unchecked((uint)32766);
+    public const uint CSSM_CRL_PARSE_FORMAT_LAST = unchecked((uint)32767);
+    public const uint CSSM_CL_CUSTOM_CRL_PARSE_FORMAT = unchecked((uint)32768);
+    public const uint CSSM_CRL_TYPE_UNKNOWN = unchecked((uint)0);
+    public const uint CSSM_CRL_TYPE_X_509v1 = unchecked((uint)1);
+    public const uint CSSM_CRL_TYPE_X_509v2 = unchecked((uint)2);
+    public const uint CSSM_CRL_TYPE_SPKI = unchecked((uint)3);
+    public const uint CSSM_CRL_TYPE_MULTIPLE = unchecked((uint)32766);
+    public const uint CSSM_CRL_ENCODING_UNKNOWN = unchecked((uint)0);
+    public const uint CSSM_CRL_ENCODING_CUSTOM = unchecked((uint)1);
+    public const uint CSSM_CRL_ENCODING_BER = unchecked((uint)2);
+    public const uint CSSM_CRL_ENCODING_DER = unchecked((uint)3);
+    public const uint CSSM_CRL_ENCODING_BLOOM = unchecked((uint)4);
+    public const uint CSSM_CRL_ENCODING_SEXPR = unchecked((uint)5);
+    public const uint CSSM_CRL_ENCODING_MULTIPLE = unchecked((uint)32766);
+    public const uint CSSM_CRLGROUP_DATA = unchecked((uint)0);
+    public const uint CSSM_CRLGROUP_ENCODED_CRL = unchecked((uint)1);
+    public const uint CSSM_CRLGROUP_PARSED_CRL = unchecked((uint)2);
+    public const uint CSSM_CRLGROUP_CRL_PAIR = unchecked((uint)3);
+    public const uint CSSM_EVIDENCE_FORM_UNSPECIFIC = unchecked((uint)0);
+    public const uint CSSM_EVIDENCE_FORM_CERT = unchecked((uint)1);
+    public const uint CSSM_EVIDENCE_FORM_CRL = unchecked((uint)2);
+    public const uint CSSM_EVIDENCE_FORM_CERT_ID = unchecked((uint)3);
+    public const uint CSSM_EVIDENCE_FORM_CRL_ID = unchecked((uint)4);
+    public const uint CSSM_EVIDENCE_FORM_VERIFIER_TIME = unchecked((uint)5);
+    public const uint CSSM_EVIDENCE_FORM_CRL_THISTIME = unchecked((uint)6);
+    public const uint CSSM_EVIDENCE_FORM_CRL_NEXTTIME = unchecked((uint)7);
+    public const uint CSSM_EVIDENCE_FORM_POLICYINFO = unchecked((uint)8);
+    public const uint CSSM_EVIDENCE_FORM_TUPLEGROUP = unchecked((uint)9);
+    public const uint CSSM_TP_CONFIRM_STATUS_UNKNOWN = unchecked((uint)0);
+    public const uint CSSM_TP_CONFIRM_ACCEPT = unchecked((uint)1);
+    public const uint CSSM_TP_CONFIRM_REJECT = unchecked((uint)2);
+    public const int CSSM_ESTIMATED_TIME_UNKNOWN = unchecked((int)-1);
+    public const int CSSM_ELAPSED_TIME_UNKNOWN = unchecked((int)-1);
+    public const int CSSM_ELAPSED_TIME_COMPLETE = unchecked((int)-2);
+    public const uint CSSM_TP_CERTISSUE_STATUS_UNKNOWN = unchecked((uint)0);
+    public const uint CSSM_TP_CERTISSUE_OK = unchecked((uint)1);
+    public const uint CSSM_TP_CERTISSUE_OKWITHCERTMODS = unchecked((uint)2);
+    public const uint CSSM_TP_CERTISSUE_OKWITHSERVICEMODS = unchecked((uint)3);
+    public const uint CSSM_TP_CERTISSUE_REJECTED = unchecked((uint)4);
+    public const uint CSSM_TP_CERTISSUE_NOT_AUTHORIZED = unchecked((uint)5);
+    public const uint CSSM_TP_CERTISSUE_WILL_BE_REVOKED = unchecked((uint)6);
+    public const uint CSSM_TP_CERTCHANGE_NONE = unchecked((uint)0);
+    public const uint CSSM_TP_CERTCHANGE_REVOKE = unchecked((uint)1);
+    public const uint CSSM_TP_CERTCHANGE_HOLD = unchecked((uint)2);
+    public const uint CSSM_TP_CERTCHANGE_RELEASE = unchecked((uint)3);
+    public const uint CSSM_TP_CERTCHANGE_REASON_UNKNOWN = unchecked((uint)0);
+    public const uint CSSM_TP_CERTCHANGE_REASON_KEYCOMPROMISE = unchecked((uint)1);
+    public const uint CSSM_TP_CERTCHANGE_REASON_CACOMPROMISE = unchecked((uint)2);
+    public const uint CSSM_TP_CERTCHANGE_REASON_CEASEOPERATION = unchecked((uint)3);
+    public const uint CSSM_TP_CERTCHANGE_REASON_AFFILIATIONCHANGE = unchecked((uint)4);
+    public const uint CSSM_TP_CERTCHANGE_REASON_SUPERCEDED = unchecked((uint)5);
+    public const uint CSSM_TP_CERTCHANGE_REASON_SUSPECTEDCOMPROMISE = unchecked((uint)6);
+    public const uint CSSM_TP_CERTCHANGE_REASON_HOLDRELEASE = unchecked((uint)7);
+    public const uint CSSM_TP_CERTCHANGE_STATUS_UNKNOWN = unchecked((uint)0);
+    public const uint CSSM_TP_CERTCHANGE_OK = unchecked((uint)1);
+    public const uint CSSM_TP_CERTCHANGE_OKWITHNEWTIME = unchecked((uint)2);
+    public const uint CSSM_TP_CERTCHANGE_WRONGCA = unchecked((uint)3);
+    public const uint CSSM_TP_CERTCHANGE_REJECTED = unchecked((uint)4);
+    public const uint CSSM_TP_CERTCHANGE_NOT_AUTHORIZED = unchecked((uint)5);
+    public const uint CSSM_TP_CERTVERIFY_UNKNOWN = unchecked((uint)0);
+    public const uint CSSM_TP_CERTVERIFY_VALID = unchecked((uint)1);
+    public const uint CSSM_TP_CERTVERIFY_INVALID = unchecked((uint)2);
+    public const uint CSSM_TP_CERTVERIFY_REVOKED = unchecked((uint)3);
+    public const uint CSSM_TP_CERTVERIFY_SUSPENDED = unchecked((uint)4);
+    public const uint CSSM_TP_CERTVERIFY_EXPIRED = unchecked((uint)5);
+    public const uint CSSM_TP_CERTVERIFY_NOT_VALID_YET = unchecked((uint)6);
+    public const uint CSSM_TP_CERTVERIFY_INVALID_AUTHORITY = unchecked((uint)7);
+    public const uint CSSM_TP_CERTVERIFY_INVALID_SIGNATURE = unchecked((uint)8);
+    public const uint CSSM_TP_CERTVERIFY_INVALID_CERT_VALUE = unchecked((uint)9);
+    public const uint CSSM_TP_CERTVERIFY_INVALID_CERTGROUP = unchecked((uint)10);
+    public const uint CSSM_TP_CERTVERIFY_INVALID_POLICY = unchecked((uint)11);
+    public const uint CSSM_TP_CERTVERIFY_INVALID_POLICY_IDS = unchecked((uint)12);
+    public const uint CSSM_TP_CERTVERIFY_INVALID_BASIC_CONSTRAINTS = unchecked((uint)13);
+    public const uint CSSM_TP_CERTVERIFY_INVALID_CRL_DIST_PT = unchecked((uint)14);
+    public const uint CSSM_TP_CERTVERIFY_INVALID_NAME_TREE = unchecked((uint)15);
+    public const uint CSSM_TP_CERTVERIFY_UNKNOWN_CRITICAL_EXT = unchecked((uint)16);
+    public const uint CSSM_TP_CERTNOTARIZE_STATUS_UNKNOWN = unchecked((uint)0);
+    public const uint CSSM_TP_CERTNOTARIZE_OK = unchecked((uint)1);
+    public const uint CSSM_TP_CERTNOTARIZE_OKWITHOUTFIELDS = unchecked((uint)2);
+    public const uint CSSM_TP_CERTNOTARIZE_OKWITHSERVICEMODS = unchecked((uint)3);
+    public const uint CSSM_TP_CERTNOTARIZE_REJECTED = unchecked((uint)4);
+    public const uint CSSM_TP_CERTNOTARIZE_NOT_AUTHORIZED = unchecked((uint)5);
+    public const uint CSSM_TP_CERTRECLAIM_STATUS_UNKNOWN = unchecked((uint)0);
+    public const uint CSSM_TP_CERTRECLAIM_OK = unchecked((uint)1);
+    public const uint CSSM_TP_CERTRECLAIM_NOMATCH = unchecked((uint)2);
+    public const uint CSSM_TP_CERTRECLAIM_REJECTED = unchecked((uint)3);
+    public const uint CSSM_TP_CERTRECLAIM_NOT_AUTHORIZED = unchecked((uint)4);
+    public const uint CSSM_TP_CRLISSUE_STATUS_UNKNOWN = unchecked((uint)0);
+    public const uint CSSM_TP_CRLISSUE_OK = unchecked((uint)1);
+    public const uint CSSM_TP_CRLISSUE_NOT_CURRENT = unchecked((uint)2);
+    public const uint CSSM_TP_CRLISSUE_INVALID_DOMAIN = unchecked((uint)3);
+    public const uint CSSM_TP_CRLISSUE_UNKNOWN_IDENTIFIER = unchecked((uint)4);
+    public const uint CSSM_TP_CRLISSUE_REJECTED = unchecked((uint)5);
+    public const uint CSSM_TP_CRLISSUE_NOT_AUTHORIZED = unchecked((uint)6);
+    public const uint CSSM_TP_FORM_TYPE_GENERIC = unchecked((uint)0);
+    public const uint CSSM_TP_FORM_TYPE_REGISTRATION = unchecked((uint)1);
+    public const uint CSSM_CL_TEMPLATE_INTERMEDIATE_CERT = unchecked((uint)1);
+    public const uint CSSM_CL_TEMPLATE_PKIX_CERTTEMPLATE = unchecked((uint)2);
+    public const uint CSSM_CERT_BUNDLE_UNKNOWN = unchecked((uint)0);
+    public const uint CSSM_CERT_BUNDLE_CUSTOM = unchecked((uint)1);
+    public const uint CSSM_CERT_BUNDLE_PKCS7_SIGNED_DATA = unchecked((uint)2);
+    public const uint CSSM_CERT_BUNDLE_PKCS7_SIGNED_ENVELOPED_DATA = unchecked((uint)3);
+    public const uint CSSM_CERT_BUNDLE_PKCS12 = unchecked((uint)4);
+    public const uint CSSM_CERT_BUNDLE_PFX = unchecked((uint)5);
+    public const uint CSSM_CERT_BUNDLE_SPKI_SEQUENCE = unchecked((uint)6);
+    public const uint CSSM_CERT_BUNDLE_PGP_KEYRING = unchecked((uint)7);
+    public const uint CSSM_CERT_BUNDLE_LAST = unchecked((uint)32767);
+    public const uint CSSM_CL_CUSTOM_CERT_BUNDLE_TYPE = unchecked((uint)32768);
+    public const uint CSSM_CERT_BUNDLE_ENCODING_UNKNOWN = unchecked((uint)0);
+    public const uint CSSM_CERT_BUNDLE_ENCODING_CUSTOM = unchecked((uint)1);
+    public const uint CSSM_CERT_BUNDLE_ENCODING_BER = unchecked((uint)2);
+    public const uint CSSM_CERT_BUNDLE_ENCODING_DER = unchecked((uint)3);
+    public const uint CSSM_CERT_BUNDLE_ENCODING_SEXPR = unchecked((uint)4);
+    public const uint CSSM_CERT_BUNDLE_ENCODING_PGP = unchecked((uint)5);
+    public const uint CSSM_FIELDVALUE_COMPLEX_DATA_TYPE = unchecked((uint)-1);
+    public const uint CSSM_DB_ATTRIBUTE_NAME_AS_STRING = unchecked((uint)0);
+    public const uint CSSM_DB_ATTRIBUTE_NAME_AS_OID = unchecked((uint)1);
+    public const uint CSSM_DB_ATTRIBUTE_NAME_AS_INTEGER = unchecked((uint)2);
+    public const uint CSSM_DB_ATTRIBUTE_FORMAT_STRING = unchecked((uint)0);
+    public const uint CSSM_DB_ATTRIBUTE_FORMAT_SINT32 = unchecked((uint)1);
+    public const uint CSSM_DB_ATTRIBUTE_FORMAT_UINT32 = unchecked((uint)2);
+    public const uint CSSM_DB_ATTRIBUTE_FORMAT_BIG_NUM = unchecked((uint)3);
+    public const uint CSSM_DB_ATTRIBUTE_FORMAT_REAL = unchecked((uint)4);
+    public const uint CSSM_DB_ATTRIBUTE_FORMAT_TIME_DATE = unchecked((uint)5);
+    public const uint CSSM_DB_ATTRIBUTE_FORMAT_BLOB = unchecked((uint)6);
+    public const uint CSSM_DB_ATTRIBUTE_FORMAT_MULTI_UINT32 = unchecked((uint)7);
+    public const uint CSSM_DB_ATTRIBUTE_FORMAT_COMPLEX = unchecked((uint)8);
+    public const uint CSSM_DB_RECORDTYPE_SCHEMA_START = unchecked((uint)0);
+    public const uint CSSM_DB_RECORDTYPE_SCHEMA_END = unchecked((uint)4);
+    public const uint CSSM_DB_RECORDTYPE_OPEN_GROUP_START = unchecked((uint)10);
+    public const uint CSSM_DB_RECORDTYPE_OPEN_GROUP_END = unchecked((uint)18);
+    public const uint CSSM_DB_RECORDTYPE_APP_DEFINED_START = unchecked((uint)-2147483648);
+    public const uint CSSM_DB_RECORDTYPE_APP_DEFINED_END = unchecked((uint)-1);
+    public const uint CSSM_DL_DB_SCHEMA_INFO = unchecked((uint)0);
+    public const uint CSSM_DL_DB_SCHEMA_INDEXES = unchecked((uint)1);
+    public const uint CSSM_DL_DB_SCHEMA_ATTRIBUTES = unchecked((uint)2);
+    public const uint CSSM_DL_DB_SCHEMA_PARSING_MODULE = unchecked((uint)3);
+    public const uint CSSM_DL_DB_RECORD_ANY = unchecked((uint)10);
+    public const uint CSSM_DL_DB_RECORD_CERT = unchecked((uint)11);
+    public const uint CSSM_DL_DB_RECORD_CRL = unchecked((uint)12);
+    public const uint CSSM_DL_DB_RECORD_POLICY = unchecked((uint)13);
+    public const uint CSSM_DL_DB_RECORD_GENERIC = unchecked((uint)14);
+    public const uint CSSM_DL_DB_RECORD_PUBLIC_KEY = unchecked((uint)15);
+    public const uint CSSM_DL_DB_RECORD_PRIVATE_KEY = unchecked((uint)16);
+    public const uint CSSM_DL_DB_RECORD_SYMMETRIC_KEY = unchecked((uint)17);
+    public const uint CSSM_DL_DB_RECORD_ALL_KEYS = unchecked((uint)18);
+    public const uint CSSM_DB_CERT_USE_TRUSTED = unchecked((uint)1);
+    public const uint CSSM_DB_CERT_USE_SYSTEM = unchecked((uint)2);
+    public const uint CSSM_DB_CERT_USE_OWNER = unchecked((uint)4);
+    public const uint CSSM_DB_CERT_USE_REVOKED = unchecked((uint)8);
+    public const uint CSSM_DB_CERT_USE_SIGNING = unchecked((uint)16);
+    public const uint CSSM_DB_CERT_USE_PRIVACY = unchecked((uint)32);
+    public const uint CSSM_DB_INDEX_UNIQUE = unchecked((uint)0);
+    public const uint CSSM_DB_INDEX_NONUNIQUE = unchecked((uint)1);
+    public const uint CSSM_DB_INDEX_ON_UNKNOWN = unchecked((uint)0);
+    public const uint CSSM_DB_INDEX_ON_ATTRIBUTE = unchecked((uint)1);
+    public const uint CSSM_DB_INDEX_ON_RECORD = unchecked((uint)2);
+    public const uint CSSM_DB_ACCESS_READ = unchecked((uint)1);
+    public const uint CSSM_DB_ACCESS_WRITE = unchecked((uint)2);
+    public const uint CSSM_DB_ACCESS_PRIVILEGED = unchecked((uint)4);
+    public const uint CSSM_DB_MODIFY_ATTRIBUTE_NONE = unchecked((uint)0);
+    public const uint CSSM_DB_MODIFY_ATTRIBUTE_ADD = unchecked((uint)1);
+    public const uint CSSM_DB_MODIFY_ATTRIBUTE_DELETE = unchecked((uint)2);
+    public const uint CSSM_DB_MODIFY_ATTRIBUTE_REPLACE = unchecked((uint)3);
+    public const uint CSSM_DB_EQUAL = unchecked((uint)0);
+    public const uint CSSM_DB_NOT_EQUAL = unchecked((uint)1);
+    public const uint CSSM_DB_LESS_THAN = unchecked((uint)2);
+    public const uint CSSM_DB_GREATER_THAN = unchecked((uint)3);
+    public const uint CSSM_DB_CONTAINS = unchecked((uint)4);
+    public const uint CSSM_DB_CONTAINS_INITIAL_SUBSTRING = unchecked((uint)5);
+    public const uint CSSM_DB_CONTAINS_FINAL_SUBSTRING = unchecked((uint)6);
+    public const uint CSSM_DB_NONE = unchecked((uint)0);
+    public const uint CSSM_DB_AND = unchecked((uint)1);
+    public const uint CSSM_DB_OR = unchecked((uint)2);
+    public const uint CSSM_QUERY_TIMELIMIT_NONE = unchecked((uint)0);
+    public const uint CSSM_QUERY_SIZELIMIT_NONE = unchecked((uint)0);
+    public const uint CSSM_QUERY_RETURN_DATA = unchecked((uint)1);
+    public const uint CSSM_DL_UNKNOWN = unchecked((uint)0);
+    public const uint CSSM_DL_CUSTOM = unchecked((uint)1);
+    public const uint CSSM_DL_LDAP = unchecked((uint)2);
+    public const uint CSSM_DL_ODBC = unchecked((uint)3);
+    public const uint CSSM_DL_PKCS11 = unchecked((uint)4);
+    public const uint CSSM_DL_FFS = unchecked((uint)5);
+    public const uint CSSM_DL_MEMORY = unchecked((uint)6);
+    public const uint CSSM_DL_REMOTEDIR = unchecked((uint)7);
+    public const uint CSSM_DB_DATASTORES_UNKNOWN = unchecked((uint)-1);
+    public const uint CSSM_DB_TRANSACTIONAL_MODE = unchecked((uint)0);
+    public const uint CSSM_DB_FILESYSTEMSCAN_MODE = unchecked((uint)1);
+    public const uint kSecSubjectItemAttr = unchecked((uint)1937072746);
+    public const uint kSecIssuerItemAttr = unchecked((uint)1769173877);
+    public const uint kSecSerialNumberItemAttr = unchecked((uint)1936614002);
+    public const uint kSecPublicKeyHashItemAttr = unchecked((uint)1752198009);
+    public const uint kSecSubjectKeyIdentifierItemAttr = unchecked((uint)1936419172);
+    public const uint kSecCertTypeItemAttr = unchecked((uint)1668577648);
+    public const uint kSecCertEncodingItemAttr = unchecked((uint)1667591779);
+    public const uint kSecUseOnlyUID = unchecked((uint)1);
+    public const uint kSecUseOnlyGID = unchecked((uint)2);
+    public const uint kSecHonorRoot = unchecked((uint)256);
+    public const uint kSecMatchBits = unchecked((uint)3);
+    public const int kSecKeyKeyClass = unchecked((int)0);
+    public const int kSecKeyPrintName = unchecked((int)1);
+    public const int kSecKeyAlias = unchecked((int)2);
+    public const int kSecKeyPermanent = unchecked((int)3);
+    public const int kSecKeyPrivate = unchecked((int)4);
+    public const int kSecKeyModifiable = unchecked((int)5);
+    public const int kSecKeyLabel = unchecked((int)6);
+    public const int kSecKeyApplicationTag = unchecked((int)7);
+    public const int kSecKeyKeyCreator = unchecked((int)8);
+    public const int kSecKeyKeyType = unchecked((int)9);
+    public const int kSecKeyKeySizeInBits = unchecked((int)10);
+    public const int kSecKeyEffectiveKeySize = unchecked((int)11);
+    public const int kSecKeyStartDate = unchecked((int)12);
+    public const int kSecKeyEndDate = unchecked((int)13);
+    public const int kSecKeySensitive = unchecked((int)14);
+    public const int kSecKeyAlwaysSensitive = unchecked((int)15);
+    public const int kSecKeyExtractable = unchecked((int)16);
+    public const int kSecKeyNeverExtractable = unchecked((int)17);
+    public const int kSecKeyEncrypt = unchecked((int)18);
+    public const int kSecKeyDecrypt = unchecked((int)19);
+    public const int kSecKeyDerive = unchecked((int)20);
+    public const int kSecKeySign = unchecked((int)21);
+    public const int kSecKeyVerify = unchecked((int)22);
+    public const int kSecKeySignRecover = unchecked((int)23);
+    public const int kSecKeyVerifyRecover = unchecked((int)24);
+    public const int kSecKeyWrap = unchecked((int)25);
+    public const int kSecKeyUnwrap = unchecked((int)26);
+    public const ulong kSecRevocationOCSPMethod = unchecked((ulong)1);
+    public const ulong kSecRevocationCRLMethod = unchecked((ulong)2);
+    public const ulong kSecRevocationPreferCRL = unchecked((ulong)4);
+    public const ulong kSecRevocationRequirePositiveResponse = unchecked((ulong)8);
+    public const ulong kSecRevocationNetworkAccessDisabled = unchecked((ulong)16);
+    public const ulong kSecRevocationUseAnyAvailableMethod = unchecked((ulong)3);
+    public const int CSSM_BASE_ERROR = unchecked((int)-2147418112);
+    public const int CSSM_ERRORCODE_MODULE_EXTENT = unchecked((int)2048);
+    public const int CSSM_ERRORCODE_CUSTOM_OFFSET = unchecked((int)1024);
+    public const int CSSM_ERRORCODE_COMMON_EXTENT = unchecked((int)256);
+    public const int CSSM_CSSM_BASE_ERROR = unchecked((int)-2147418112);
+    public const int CSSM_CSSM_PRIVATE_ERROR = unchecked((int)-2147417088);
+    public const int CSSM_CSP_BASE_ERROR = unchecked((int)-2147416064);
+    public const int CSSM_CSP_PRIVATE_ERROR = unchecked((int)-2147415040);
+    public const int CSSM_DL_BASE_ERROR = unchecked((int)-2147414016);
+    public const int CSSM_DL_PRIVATE_ERROR = unchecked((int)-2147412992);
+    public const int CSSM_CL_BASE_ERROR = unchecked((int)-2147411968);
+    public const int CSSM_CL_PRIVATE_ERROR = unchecked((int)-2147410944);
+    public const int CSSM_TP_BASE_ERROR = unchecked((int)-2147409920);
+    public const int CSSM_TP_PRIVATE_ERROR = unchecked((int)-2147408896);
+    public const int CSSM_KR_BASE_ERROR = unchecked((int)-2147407872);
+    public const int CSSM_KR_PRIVATE_ERROR = unchecked((int)-2147406848);
+    public const int CSSM_AC_BASE_ERROR = unchecked((int)-2147405824);
+    public const int CSSM_AC_PRIVATE_ERROR = unchecked((int)-2147404800);
+    public const int CSSM_MDS_BASE_ERROR = unchecked((int)-2147414016);
+    public const int CSSM_MDS_PRIVATE_ERROR = unchecked((int)-2147412992);
+    public const int CSSMERR_CSSM_INVALID_ADDIN_HANDLE = unchecked((int)-2147417855);
+    public const int CSSMERR_CSSM_NOT_INITIALIZED = unchecked((int)-2147417854);
+    public const int CSSMERR_CSSM_INVALID_HANDLE_USAGE = unchecked((int)-2147417853);
+    public const int CSSMERR_CSSM_PVC_REFERENT_NOT_FOUND = unchecked((int)-2147417852);
+    public const int CSSMERR_CSSM_FUNCTION_INTEGRITY_FAIL = unchecked((int)-2147417851);
+    public const uint CSSM_ERRCODE_INTERNAL_ERROR = unchecked((uint)1);
+    public const uint CSSM_ERRCODE_MEMORY_ERROR = unchecked((uint)2);
+    public const uint CSSM_ERRCODE_MDS_ERROR = unchecked((uint)3);
+    public const uint CSSM_ERRCODE_INVALID_POINTER = unchecked((uint)4);
+    public const uint CSSM_ERRCODE_INVALID_INPUT_POINTER = unchecked((uint)5);
+    public const uint CSSM_ERRCODE_INVALID_OUTPUT_POINTER = unchecked((uint)6);
+    public const uint CSSM_ERRCODE_FUNCTION_NOT_IMPLEMENTED = unchecked((uint)7);
+    public const uint CSSM_ERRCODE_SELF_CHECK_FAILED = unchecked((uint)8);
+    public const uint CSSM_ERRCODE_OS_ACCESS_DENIED = unchecked((uint)9);
+    public const uint CSSM_ERRCODE_FUNCTION_FAILED = unchecked((uint)10);
+    public const uint CSSM_ERRCODE_MODULE_MANIFEST_VERIFY_FAILED = unchecked((uint)11);
+    public const uint CSSM_ERRCODE_INVALID_GUID = unchecked((uint)12);
+    public const uint CSSM_ERRCODE_OPERATION_AUTH_DENIED = unchecked((uint)32);
+    public const uint CSSM_ERRCODE_OBJECT_USE_AUTH_DENIED = unchecked((uint)33);
+    public const uint CSSM_ERRCODE_OBJECT_MANIP_AUTH_DENIED = unchecked((uint)34);
+    public const uint CSSM_ERRCODE_OBJECT_ACL_NOT_SUPPORTED = unchecked((uint)35);
+    public const uint CSSM_ERRCODE_OBJECT_ACL_REQUIRED = unchecked((uint)36);
+    public const uint CSSM_ERRCODE_INVALID_ACCESS_CREDENTIALS = unchecked((uint)37);
+    public const uint CSSM_ERRCODE_INVALID_ACL_BASE_CERTS = unchecked((uint)38);
+    public const uint CSSM_ERRCODE_ACL_BASE_CERTS_NOT_SUPPORTED = unchecked((uint)39);
+    public const uint CSSM_ERRCODE_INVALID_SAMPLE_VALUE = unchecked((uint)40);
+    public const uint CSSM_ERRCODE_SAMPLE_VALUE_NOT_SUPPORTED = unchecked((uint)41);
+    public const uint CSSM_ERRCODE_INVALID_ACL_SUBJECT_VALUE = unchecked((uint)42);
+    public const uint CSSM_ERRCODE_ACL_SUBJECT_TYPE_NOT_SUPPORTED = unchecked((uint)43);
+    public const uint CSSM_ERRCODE_INVALID_ACL_CHALLENGE_CALLBACK = unchecked((uint)44);
+    public const uint CSSM_ERRCODE_ACL_CHALLENGE_CALLBACK_FAILED = unchecked((uint)45);
+    public const uint CSSM_ERRCODE_INVALID_ACL_ENTRY_TAG = unchecked((uint)46);
+    public const uint CSSM_ERRCODE_ACL_ENTRY_TAG_NOT_FOUND = unchecked((uint)47);
+    public const uint CSSM_ERRCODE_INVALID_ACL_EDIT_MODE = unchecked((uint)48);
+    public const uint CSSM_ERRCODE_ACL_CHANGE_FAILED = unchecked((uint)49);
+    public const uint CSSM_ERRCODE_INVALID_NEW_ACL_ENTRY = unchecked((uint)50);
+    public const uint CSSM_ERRCODE_INVALID_NEW_ACL_OWNER = unchecked((uint)51);
+    public const uint CSSM_ERRCODE_ACL_DELETE_FAILED = unchecked((uint)52);
+    public const uint CSSM_ERRCODE_ACL_REPLACE_FAILED = unchecked((uint)53);
+    public const uint CSSM_ERRCODE_ACL_ADD_FAILED = unchecked((uint)54);
+    public const uint CSSM_ERRCODE_INVALID_CONTEXT_HANDLE = unchecked((uint)64);
+    public const uint CSSM_ERRCODE_INCOMPATIBLE_VERSION = unchecked((uint)65);
+    public const uint CSSM_ERRCODE_INVALID_CERTGROUP_POINTER = unchecked((uint)66);
+    public const uint CSSM_ERRCODE_INVALID_CERT_POINTER = unchecked((uint)67);
+    public const uint CSSM_ERRCODE_INVALID_CRL_POINTER = unchecked((uint)68);
+    public const uint CSSM_ERRCODE_INVALID_FIELD_POINTER = unchecked((uint)69);
+    public const uint CSSM_ERRCODE_INVALID_DATA = unchecked((uint)70);
+    public const uint CSSM_ERRCODE_CRL_ALREADY_SIGNED = unchecked((uint)71);
+    public const uint CSSM_ERRCODE_INVALID_NUMBER_OF_FIELDS = unchecked((uint)72);
+    public const uint CSSM_ERRCODE_VERIFICATION_FAILURE = unchecked((uint)73);
+    public const uint CSSM_ERRCODE_INVALID_DB_HANDLE = unchecked((uint)74);
+    public const uint CSSM_ERRCODE_PRIVILEGE_NOT_GRANTED = unchecked((uint)75);
+    public const uint CSSM_ERRCODE_INVALID_DB_LIST = unchecked((uint)76);
+    public const uint CSSM_ERRCODE_INVALID_DB_LIST_POINTER = unchecked((uint)77);
+    public const uint CSSM_ERRCODE_UNKNOWN_FORMAT = unchecked((uint)78);
+    public const uint CSSM_ERRCODE_UNKNOWN_TAG = unchecked((uint)79);
+    public const uint CSSM_ERRCODE_INVALID_CSP_HANDLE = unchecked((uint)80);
+    public const uint CSSM_ERRCODE_INVALID_DL_HANDLE = unchecked((uint)81);
+    public const uint CSSM_ERRCODE_INVALID_CL_HANDLE = unchecked((uint)82);
+    public const uint CSSM_ERRCODE_INVALID_TP_HANDLE = unchecked((uint)83);
+    public const uint CSSM_ERRCODE_INVALID_KR_HANDLE = unchecked((uint)84);
+    public const uint CSSM_ERRCODE_INVALID_AC_HANDLE = unchecked((uint)85);
+    public const uint CSSM_ERRCODE_INVALID_PASSTHROUGH_ID = unchecked((uint)86);
+    public const uint CSSM_ERRCODE_INVALID_NETWORK_ADDR = unchecked((uint)87);
+    public const uint CSSM_ERRCODE_INVALID_CRYPTO_DATA = unchecked((uint)88);
+    public const int CSSMERR_CSSM_INTERNAL_ERROR = unchecked((int)-2147418111);
+    public const int CSSMERR_CSSM_MEMORY_ERROR = unchecked((int)-2147418110);
+    public const int CSSMERR_CSSM_MDS_ERROR = unchecked((int)-2147418109);
+    public const int CSSMERR_CSSM_INVALID_POINTER = unchecked((int)-2147418108);
+    public const int CSSMERR_CSSM_INVALID_INPUT_POINTER = unchecked((int)-2147418107);
+    public const int CSSMERR_CSSM_INVALID_OUTPUT_POINTER = unchecked((int)-2147418106);
+    public const int CSSMERR_CSSM_FUNCTION_NOT_IMPLEMENTED = unchecked((int)-2147418105);
+    public const int CSSMERR_CSSM_SELF_CHECK_FAILED = unchecked((int)-2147418104);
+    public const int CSSMERR_CSSM_OS_ACCESS_DENIED = unchecked((int)-2147418103);
+    public const int CSSMERR_CSSM_FUNCTION_FAILED = unchecked((int)-2147418102);
+    public const int CSSMERR_CSSM_MODULE_MANIFEST_VERIFY_FAILED = unchecked((int)-2147418101);
+    public const int CSSMERR_CSSM_INVALID_GUID = unchecked((int)-2147418100);
+    public const int CSSMERR_CSSM_INVALID_CONTEXT_HANDLE = unchecked((int)-2147418048);
+    public const int CSSMERR_CSSM_INCOMPATIBLE_VERSION = unchecked((int)-2147418047);
+    public const int CSSMERR_CSSM_PRIVILEGE_NOT_GRANTED = unchecked((int)-2147418037);
+    public const int CSSM_CSSM_BASE_CSSM_ERROR = unchecked((int)-2147417840);
+    public const int CSSMERR_CSSM_SCOPE_NOT_SUPPORTED = unchecked((int)-2147417839);
+    public const int CSSMERR_CSSM_PVC_ALREADY_CONFIGURED = unchecked((int)-2147417838);
+    public const int CSSMERR_CSSM_INVALID_PVC = unchecked((int)-2147417837);
+    public const int CSSMERR_CSSM_EMM_LOAD_FAILED = unchecked((int)-2147417836);
+    public const int CSSMERR_CSSM_EMM_UNLOAD_FAILED = unchecked((int)-2147417835);
+    public const int CSSMERR_CSSM_ADDIN_LOAD_FAILED = unchecked((int)-2147417834);
+    public const int CSSMERR_CSSM_INVALID_KEY_HIERARCHY = unchecked((int)-2147417833);
+    public const int CSSMERR_CSSM_ADDIN_UNLOAD_FAILED = unchecked((int)-2147417832);
+    public const int CSSMERR_CSSM_LIB_REF_NOT_FOUND = unchecked((int)-2147417831);
+    public const int CSSMERR_CSSM_INVALID_ADDIN_FUNCTION_TABLE = unchecked((int)-2147417830);
+    public const int CSSMERR_CSSM_EMM_AUTHENTICATE_FAILED = unchecked((int)-2147417829);
+    public const int CSSMERR_CSSM_ADDIN_AUTHENTICATE_FAILED = unchecked((int)-2147417828);
+    public const int CSSMERR_CSSM_INVALID_SERVICE_MASK = unchecked((int)-2147417827);
+    public const int CSSMERR_CSSM_MODULE_NOT_LOADED = unchecked((int)-2147417826);
+    public const int CSSMERR_CSSM_INVALID_SUBSERVICEID = unchecked((int)-2147417825);
+    public const int CSSMERR_CSSM_BUFFER_TOO_SMALL = unchecked((int)-2147417824);
+    public const int CSSMERR_CSSM_INVALID_ATTRIBUTE = unchecked((int)-2147417823);
+    public const int CSSMERR_CSSM_ATTRIBUTE_NOT_IN_CONTEXT = unchecked((int)-2147417822);
+    public const int CSSMERR_CSSM_MODULE_MANAGER_INITIALIZE_FAIL = unchecked((int)-2147417821);
+    public const int CSSMERR_CSSM_MODULE_MANAGER_NOT_FOUND = unchecked((int)-2147417820);
+    public const int CSSMERR_CSSM_EVENT_NOTIFICATION_CALLBACK_NOT_FOUND = unchecked((int)-2147417819);
+    public const int CSSMERR_CSP_INTERNAL_ERROR = unchecked((int)-2147416063);
+    public const int CSSMERR_CSP_MEMORY_ERROR = unchecked((int)-2147416062);
+    public const int CSSMERR_CSP_MDS_ERROR = unchecked((int)-2147416061);
+    public const int CSSMERR_CSP_INVALID_POINTER = unchecked((int)-2147416060);
+    public const int CSSMERR_CSP_INVALID_INPUT_POINTER = unchecked((int)-2147416059);
+    public const int CSSMERR_CSP_INVALID_OUTPUT_POINTER = unchecked((int)-2147416058);
+    public const int CSSMERR_CSP_FUNCTION_NOT_IMPLEMENTED = unchecked((int)-2147416057);
+    public const int CSSMERR_CSP_SELF_CHECK_FAILED = unchecked((int)-2147416056);
+    public const int CSSMERR_CSP_OS_ACCESS_DENIED = unchecked((int)-2147416055);
+    public const int CSSMERR_CSP_FUNCTION_FAILED = unchecked((int)-2147416054);
+    public const int CSSMERR_CSP_OPERATION_AUTH_DENIED = unchecked((int)-2147416032);
+    public const int CSSMERR_CSP_OBJECT_USE_AUTH_DENIED = unchecked((int)-2147416031);
+    public const int CSSMERR_CSP_OBJECT_MANIP_AUTH_DENIED = unchecked((int)-2147416030);
+    public const int CSSMERR_CSP_OBJECT_ACL_NOT_SUPPORTED = unchecked((int)-2147416029);
+    public const int CSSMERR_CSP_OBJECT_ACL_REQUIRED = unchecked((int)-2147416028);
+    public const int CSSMERR_CSP_INVALID_ACCESS_CREDENTIALS = unchecked((int)-2147416027);
+    public const int CSSMERR_CSP_INVALID_ACL_BASE_CERTS = unchecked((int)-2147416026);
+    public const int CSSMERR_CSP_ACL_BASE_CERTS_NOT_SUPPORTED = unchecked((int)-2147416025);
+    public const int CSSMERR_CSP_INVALID_SAMPLE_VALUE = unchecked((int)-2147416024);
+    public const int CSSMERR_CSP_SAMPLE_VALUE_NOT_SUPPORTED = unchecked((int)-2147416023);
+    public const int CSSMERR_CSP_INVALID_ACL_SUBJECT_VALUE = unchecked((int)-2147416022);
+    public const int CSSMERR_CSP_ACL_SUBJECT_TYPE_NOT_SUPPORTED = unchecked((int)-2147416021);
+    public const int CSSMERR_CSP_INVALID_ACL_CHALLENGE_CALLBACK = unchecked((int)-2147416020);
+    public const int CSSMERR_CSP_ACL_CHALLENGE_CALLBACK_FAILED = unchecked((int)-2147416019);
+    public const int CSSMERR_CSP_INVALID_ACL_ENTRY_TAG = unchecked((int)-2147416018);
+    public const int CSSMERR_CSP_ACL_ENTRY_TAG_NOT_FOUND = unchecked((int)-2147416017);
+    public const int CSSMERR_CSP_INVALID_ACL_EDIT_MODE = unchecked((int)-2147416016);
+    public const int CSSMERR_CSP_ACL_CHANGE_FAILED = unchecked((int)-2147416015);
+    public const int CSSMERR_CSP_INVALID_NEW_ACL_ENTRY = unchecked((int)-2147416014);
+    public const int CSSMERR_CSP_INVALID_NEW_ACL_OWNER = unchecked((int)-2147416013);
+    public const int CSSMERR_CSP_ACL_DELETE_FAILED = unchecked((int)-2147416012);
+    public const int CSSMERR_CSP_ACL_REPLACE_FAILED = unchecked((int)-2147416011);
+    public const int CSSMERR_CSP_ACL_ADD_FAILED = unchecked((int)-2147416010);
+    public const int CSSMERR_CSP_INVALID_CONTEXT_HANDLE = unchecked((int)-2147416000);
+    public const int CSSMERR_CSP_PRIVILEGE_NOT_GRANTED = unchecked((int)-2147415989);
+    public const int CSSMERR_CSP_INVALID_DATA = unchecked((int)-2147415994);
+    public const int CSSMERR_CSP_INVALID_PASSTHROUGH_ID = unchecked((int)-2147415978);
+    public const int CSSMERR_CSP_INVALID_CRYPTO_DATA = unchecked((int)-2147415976);
+    public const int CSSM_CSP_BASE_CSP_ERROR = unchecked((int)-2147415808);
+    public const int CSSMERR_CSP_INPUT_LENGTH_ERROR = unchecked((int)-2147415807);
+    public const int CSSMERR_CSP_OUTPUT_LENGTH_ERROR = unchecked((int)-2147415806);
+    public const int CSSMERR_CSP_PRIVILEGE_NOT_SUPPORTED = unchecked((int)-2147415805);
+    public const int CSSMERR_CSP_DEVICE_ERROR = unchecked((int)-2147415804);
+    public const int CSSMERR_CSP_DEVICE_MEMORY_ERROR = unchecked((int)-2147415803);
+    public const int CSSMERR_CSP_ATTACH_HANDLE_BUSY = unchecked((int)-2147415802);
+    public const int CSSMERR_CSP_NOT_LOGGED_IN = unchecked((int)-2147415801);
+    public const int CSSMERR_CSP_INVALID_KEY = unchecked((int)-2147415792);
+    public const int CSSMERR_CSP_INVALID_KEY_REFERENCE = unchecked((int)-2147415791);
+    public const int CSSMERR_CSP_INVALID_KEY_CLASS = unchecked((int)-2147415790);
+    public const int CSSMERR_CSP_ALGID_MISMATCH = unchecked((int)-2147415789);
+    public const int CSSMERR_CSP_KEY_USAGE_INCORRECT = unchecked((int)-2147415788);
+    public const int CSSMERR_CSP_KEY_BLOB_TYPE_INCORRECT = unchecked((int)-2147415787);
+    public const int CSSMERR_CSP_KEY_HEADER_INCONSISTENT = unchecked((int)-2147415786);
+    public const int CSSMERR_CSP_UNSUPPORTED_KEY_FORMAT = unchecked((int)-2147415785);
+    public const int CSSMERR_CSP_UNSUPPORTED_KEY_SIZE = unchecked((int)-2147415784);
+    public const int CSSMERR_CSP_INVALID_KEY_POINTER = unchecked((int)-2147415783);
+    public const int CSSMERR_CSP_INVALID_KEYUSAGE_MASK = unchecked((int)-2147415782);
+    public const int CSSMERR_CSP_UNSUPPORTED_KEYUSAGE_MASK = unchecked((int)-2147415781);
+    public const int CSSMERR_CSP_INVALID_KEYATTR_MASK = unchecked((int)-2147415780);
+    public const int CSSMERR_CSP_UNSUPPORTED_KEYATTR_MASK = unchecked((int)-2147415779);
+    public const int CSSMERR_CSP_INVALID_KEY_LABEL = unchecked((int)-2147415778);
+    public const int CSSMERR_CSP_UNSUPPORTED_KEY_LABEL = unchecked((int)-2147415777);
+    public const int CSSMERR_CSP_INVALID_KEY_FORMAT = unchecked((int)-2147415776);
+    public const int CSSMERR_CSP_INVALID_DATA_COUNT = unchecked((int)-2147415768);
+    public const int CSSMERR_CSP_VECTOR_OF_BUFS_UNSUPPORTED = unchecked((int)-2147415767);
+    public const int CSSMERR_CSP_INVALID_INPUT_VECTOR = unchecked((int)-2147415766);
+    public const int CSSMERR_CSP_INVALID_OUTPUT_VECTOR = unchecked((int)-2147415765);
+    public const int CSSMERR_CSP_INVALID_CONTEXT = unchecked((int)-2147415760);
+    public const int CSSMERR_CSP_INVALID_ALGORITHM = unchecked((int)-2147415759);
+    public const int CSSMERR_CSP_INVALID_ATTR_KEY = unchecked((int)-2147415754);
+    public const int CSSMERR_CSP_MISSING_ATTR_KEY = unchecked((int)-2147415753);
+    public const int CSSMERR_CSP_INVALID_ATTR_INIT_VECTOR = unchecked((int)-2147415752);
+    public const int CSSMERR_CSP_MISSING_ATTR_INIT_VECTOR = unchecked((int)-2147415751);
+    public const int CSSMERR_CSP_INVALID_ATTR_SALT = unchecked((int)-2147415750);
+    public const int CSSMERR_CSP_MISSING_ATTR_SALT = unchecked((int)-2147415749);
+    public const int CSSMERR_CSP_INVALID_ATTR_PADDING = unchecked((int)-2147415748);
+    public const int CSSMERR_CSP_MISSING_ATTR_PADDING = unchecked((int)-2147415747);
+    public const int CSSMERR_CSP_INVALID_ATTR_RANDOM = unchecked((int)-2147415746);
+    public const int CSSMERR_CSP_MISSING_ATTR_RANDOM = unchecked((int)-2147415745);
+    public const int CSSMERR_CSP_INVALID_ATTR_SEED = unchecked((int)-2147415744);
+    public const int CSSMERR_CSP_MISSING_ATTR_SEED = unchecked((int)-2147415743);
+    public const int CSSMERR_CSP_INVALID_ATTR_PASSPHRASE = unchecked((int)-2147415742);
+    public const int CSSMERR_CSP_MISSING_ATTR_PASSPHRASE = unchecked((int)-2147415741);
+    public const int CSSMERR_CSP_INVALID_ATTR_KEY_LENGTH = unchecked((int)-2147415740);
+    public const int CSSMERR_CSP_MISSING_ATTR_KEY_LENGTH = unchecked((int)-2147415739);
+    public const int CSSMERR_CSP_INVALID_ATTR_BLOCK_SIZE = unchecked((int)-2147415738);
+    public const int CSSMERR_CSP_MISSING_ATTR_BLOCK_SIZE = unchecked((int)-2147415737);
+    public const int CSSMERR_CSP_INVALID_ATTR_OUTPUT_SIZE = unchecked((int)-2147415708);
+    public const int CSSMERR_CSP_MISSING_ATTR_OUTPUT_SIZE = unchecked((int)-2147415707);
+    public const int CSSMERR_CSP_INVALID_ATTR_ROUNDS = unchecked((int)-2147415706);
+    public const int CSSMERR_CSP_MISSING_ATTR_ROUNDS = unchecked((int)-2147415705);
+    public const int CSSMERR_CSP_INVALID_ATTR_ALG_PARAMS = unchecked((int)-2147415704);
+    public const int CSSMERR_CSP_MISSING_ATTR_ALG_PARAMS = unchecked((int)-2147415703);
+    public const int CSSMERR_CSP_INVALID_ATTR_LABEL = unchecked((int)-2147415702);
+    public const int CSSMERR_CSP_MISSING_ATTR_LABEL = unchecked((int)-2147415701);
+    public const int CSSMERR_CSP_INVALID_ATTR_KEY_TYPE = unchecked((int)-2147415700);
+    public const int CSSMERR_CSP_MISSING_ATTR_KEY_TYPE = unchecked((int)-2147415699);
+    public const int CSSMERR_CSP_INVALID_ATTR_MODE = unchecked((int)-2147415698);
+    public const int CSSMERR_CSP_MISSING_ATTR_MODE = unchecked((int)-2147415697);
+    public const int CSSMERR_CSP_INVALID_ATTR_EFFECTIVE_BITS = unchecked((int)-2147415696);
+    public const int CSSMERR_CSP_MISSING_ATTR_EFFECTIVE_BITS = unchecked((int)-2147415695);
+    public const int CSSMERR_CSP_INVALID_ATTR_START_DATE = unchecked((int)-2147415694);
+    public const int CSSMERR_CSP_MISSING_ATTR_START_DATE = unchecked((int)-2147415693);
+    public const int CSSMERR_CSP_INVALID_ATTR_END_DATE = unchecked((int)-2147415692);
+    public const int CSSMERR_CSP_MISSING_ATTR_END_DATE = unchecked((int)-2147415691);
+    public const int CSSMERR_CSP_INVALID_ATTR_VERSION = unchecked((int)-2147415690);
+    public const int CSSMERR_CSP_MISSING_ATTR_VERSION = unchecked((int)-2147415689);
+    public const int CSSMERR_CSP_INVALID_ATTR_PRIME = unchecked((int)-2147415688);
+    public const int CSSMERR_CSP_MISSING_ATTR_PRIME = unchecked((int)-2147415687);
+    public const int CSSMERR_CSP_INVALID_ATTR_BASE = unchecked((int)-2147415686);
+    public const int CSSMERR_CSP_MISSING_ATTR_BASE = unchecked((int)-2147415685);
+    public const int CSSMERR_CSP_INVALID_ATTR_SUBPRIME = unchecked((int)-2147415684);
+    public const int CSSMERR_CSP_MISSING_ATTR_SUBPRIME = unchecked((int)-2147415683);
+    public const int CSSMERR_CSP_INVALID_ATTR_ITERATION_COUNT = unchecked((int)-2147415682);
+    public const int CSSMERR_CSP_MISSING_ATTR_ITERATION_COUNT = unchecked((int)-2147415681);
+    public const int CSSMERR_CSP_INVALID_ATTR_DL_DB_HANDLE = unchecked((int)-2147415680);
+    public const int CSSMERR_CSP_MISSING_ATTR_DL_DB_HANDLE = unchecked((int)-2147415679);
+    public const int CSSMERR_CSP_INVALID_ATTR_ACCESS_CREDENTIALS = unchecked((int)-2147415678);
+    public const int CSSMERR_CSP_MISSING_ATTR_ACCESS_CREDENTIALS = unchecked((int)-2147415677);
+    public const int CSSMERR_CSP_INVALID_ATTR_PUBLIC_KEY_FORMAT = unchecked((int)-2147415676);
+    public const int CSSMERR_CSP_MISSING_ATTR_PUBLIC_KEY_FORMAT = unchecked((int)-2147415675);
+    public const int CSSMERR_CSP_INVALID_ATTR_PRIVATE_KEY_FORMAT = unchecked((int)-2147415674);
+    public const int CSSMERR_CSP_MISSING_ATTR_PRIVATE_KEY_FORMAT = unchecked((int)-2147415673);
+    public const int CSSMERR_CSP_INVALID_ATTR_SYMMETRIC_KEY_FORMAT = unchecked((int)-2147415672);
+    public const int CSSMERR_CSP_MISSING_ATTR_SYMMETRIC_KEY_FORMAT = unchecked((int)-2147415671);
+    public const int CSSMERR_CSP_INVALID_ATTR_WRAPPED_KEY_FORMAT = unchecked((int)-2147415670);
+    public const int CSSMERR_CSP_MISSING_ATTR_WRAPPED_KEY_FORMAT = unchecked((int)-2147415669);
+    public const int CSSMERR_CSP_STAGED_OPERATION_IN_PROGRESS = unchecked((int)-2147415736);
+    public const int CSSMERR_CSP_STAGED_OPERATION_NOT_STARTED = unchecked((int)-2147415735);
+    public const int CSSMERR_CSP_VERIFY_FAILED = unchecked((int)-2147415734);
+    public const int CSSMERR_CSP_INVALID_SIGNATURE = unchecked((int)-2147415733);
+    public const int CSSMERR_CSP_QUERY_SIZE_UNKNOWN = unchecked((int)-2147415732);
+    public const int CSSMERR_CSP_BLOCK_SIZE_MISMATCH = unchecked((int)-2147415731);
+    public const int CSSMERR_CSP_PRIVATE_KEY_NOT_FOUND = unchecked((int)-2147415730);
+    public const int CSSMERR_CSP_PUBLIC_KEY_INCONSISTENT = unchecked((int)-2147415729);
+    public const int CSSMERR_CSP_DEVICE_VERIFY_FAILED = unchecked((int)-2147415728);
+    public const int CSSMERR_CSP_INVALID_LOGIN_NAME = unchecked((int)-2147415727);
+    public const int CSSMERR_CSP_ALREADY_LOGGED_IN = unchecked((int)-2147415726);
+    public const int CSSMERR_CSP_PRIVATE_KEY_ALREADY_EXISTS = unchecked((int)-2147415725);
+    public const int CSSMERR_CSP_KEY_LABEL_ALREADY_EXISTS = unchecked((int)-2147415724);
+    public const int CSSMERR_CSP_INVALID_DIGEST_ALGORITHM = unchecked((int)-2147415723);
+    public const int CSSMERR_CSP_CRYPTO_DATA_CALLBACK_FAILED = unchecked((int)-2147415722);
+    public const int CSSMERR_TP_INTERNAL_ERROR = unchecked((int)-2147409919);
+    public const int CSSMERR_TP_MEMORY_ERROR = unchecked((int)-2147409918);
+    public const int CSSMERR_TP_MDS_ERROR = unchecked((int)-2147409917);
+    public const int CSSMERR_TP_INVALID_POINTER = unchecked((int)-2147409916);
+    public const int CSSMERR_TP_INVALID_INPUT_POINTER = unchecked((int)-2147409915);
+    public const int CSSMERR_TP_INVALID_OUTPUT_POINTER = unchecked((int)-2147409914);
+    public const int CSSMERR_TP_FUNCTION_NOT_IMPLEMENTED = unchecked((int)-2147409913);
+    public const int CSSMERR_TP_SELF_CHECK_FAILED = unchecked((int)-2147409912);
+    public const int CSSMERR_TP_OS_ACCESS_DENIED = unchecked((int)-2147409911);
+    public const int CSSMERR_TP_FUNCTION_FAILED = unchecked((int)-2147409910);
+    public const int CSSMERR_TP_INVALID_CONTEXT_HANDLE = unchecked((int)-2147409856);
+    public const int CSSMERR_TP_INVALID_DATA = unchecked((int)-2147409850);
+    public const int CSSMERR_TP_INVALID_DB_LIST = unchecked((int)-2147409844);
+    public const int CSSMERR_TP_INVALID_CERTGROUP_POINTER = unchecked((int)-2147409854);
+    public const int CSSMERR_TP_INVALID_CERT_POINTER = unchecked((int)-2147409853);
+    public const int CSSMERR_TP_INVALID_CRL_POINTER = unchecked((int)-2147409852);
+    public const int CSSMERR_TP_INVALID_FIELD_POINTER = unchecked((int)-2147409851);
+    public const int CSSMERR_TP_INVALID_NETWORK_ADDR = unchecked((int)-2147409833);
+    public const int CSSMERR_TP_CRL_ALREADY_SIGNED = unchecked((int)-2147409849);
+    public const int CSSMERR_TP_INVALID_NUMBER_OF_FIELDS = unchecked((int)-2147409848);
+    public const int CSSMERR_TP_VERIFICATION_FAILURE = unchecked((int)-2147409847);
+    public const int CSSMERR_TP_INVALID_DB_HANDLE = unchecked((int)-2147409846);
+    public const int CSSMERR_TP_UNKNOWN_FORMAT = unchecked((int)-2147409842);
+    public const int CSSMERR_TP_UNKNOWN_TAG = unchecked((int)-2147409841);
+    public const int CSSMERR_TP_INVALID_PASSTHROUGH_ID = unchecked((int)-2147409834);
+    public const int CSSMERR_TP_INVALID_CSP_HANDLE = unchecked((int)-2147409840);
+    public const int CSSMERR_TP_INVALID_DL_HANDLE = unchecked((int)-2147409839);
+    public const int CSSMERR_TP_INVALID_CL_HANDLE = unchecked((int)-2147409838);
+    public const int CSSMERR_TP_INVALID_DB_LIST_POINTER = unchecked((int)-2147409843);
+    public const int CSSM_TP_BASE_TP_ERROR = unchecked((int)-2147409664);
+    public const int CSSMERR_TP_INVALID_CALLERAUTH_CONTEXT_POINTER = unchecked((int)-2147409663);
+    public const int CSSMERR_TP_INVALID_IDENTIFIER_POINTER = unchecked((int)-2147409662);
+    public const int CSSMERR_TP_INVALID_KEYCACHE_HANDLE = unchecked((int)-2147409661);
+    public const int CSSMERR_TP_INVALID_CERTGROUP = unchecked((int)-2147409660);
+    public const int CSSMERR_TP_INVALID_CRLGROUP = unchecked((int)-2147409659);
+    public const int CSSMERR_TP_INVALID_CRLGROUP_POINTER = unchecked((int)-2147409658);
+    public const int CSSMERR_TP_AUTHENTICATION_FAILED = unchecked((int)-2147409657);
+    public const int CSSMERR_TP_CERTGROUP_INCOMPLETE = unchecked((int)-2147409656);
+    public const int CSSMERR_TP_CERTIFICATE_CANT_OPERATE = unchecked((int)-2147409655);
+    public const int CSSMERR_TP_CERT_EXPIRED = unchecked((int)-2147409654);
+    public const int CSSMERR_TP_CERT_NOT_VALID_YET = unchecked((int)-2147409653);
+    public const int CSSMERR_TP_CERT_REVOKED = unchecked((int)-2147409652);
+    public const int CSSMERR_TP_CERT_SUSPENDED = unchecked((int)-2147409651);
+    public const int CSSMERR_TP_INSUFFICIENT_CREDENTIALS = unchecked((int)-2147409650);
+    public const int CSSMERR_TP_INVALID_ACTION = unchecked((int)-2147409649);
+    public const int CSSMERR_TP_INVALID_ACTION_DATA = unchecked((int)-2147409648);
+    public const int CSSMERR_TP_INVALID_ANCHOR_CERT = unchecked((int)-2147409646);
+    public const int CSSMERR_TP_INVALID_AUTHORITY = unchecked((int)-2147409645);
+    public const int CSSMERR_TP_VERIFY_ACTION_FAILED = unchecked((int)-2147409644);
+    public const int CSSMERR_TP_INVALID_CERTIFICATE = unchecked((int)-2147409643);
+    public const int CSSMERR_TP_INVALID_CERT_AUTHORITY = unchecked((int)-2147409642);
+    public const int CSSMERR_TP_INVALID_CRL_AUTHORITY = unchecked((int)-2147409641);
+    public const int CSSMERR_TP_INVALID_CRL_ENCODING = unchecked((int)-2147409640);
+    public const int CSSMERR_TP_INVALID_CRL_TYPE = unchecked((int)-2147409639);
+    public const int CSSMERR_TP_INVALID_CRL = unchecked((int)-2147409638);
+    public const int CSSMERR_TP_INVALID_FORM_TYPE = unchecked((int)-2147409637);
+    public const int CSSMERR_TP_INVALID_ID = unchecked((int)-2147409636);
+    public const int CSSMERR_TP_INVALID_IDENTIFIER = unchecked((int)-2147409635);
+    public const int CSSMERR_TP_INVALID_INDEX = unchecked((int)-2147409634);
+    public const int CSSMERR_TP_INVALID_NAME = unchecked((int)-2147409633);
+    public const int CSSMERR_TP_INVALID_POLICY_IDENTIFIERS = unchecked((int)-2147409632);
+    public const int CSSMERR_TP_INVALID_TIMESTRING = unchecked((int)-2147409631);
+    public const int CSSMERR_TP_INVALID_REASON = unchecked((int)-2147409630);
+    public const int CSSMERR_TP_INVALID_REQUEST_INPUTS = unchecked((int)-2147409629);
+    public const int CSSMERR_TP_INVALID_RESPONSE_VECTOR = unchecked((int)-2147409628);
+    public const int CSSMERR_TP_INVALID_SIGNATURE = unchecked((int)-2147409627);
+    public const int CSSMERR_TP_INVALID_STOP_ON_POLICY = unchecked((int)-2147409626);
+    public const int CSSMERR_TP_INVALID_CALLBACK = unchecked((int)-2147409625);
+    public const int CSSMERR_TP_INVALID_TUPLE = unchecked((int)-2147409624);
+    public const int CSSMERR_TP_NOT_SIGNER = unchecked((int)-2147409623);
+    public const int CSSMERR_TP_NOT_TRUSTED = unchecked((int)-2147409622);
+    public const int CSSMERR_TP_NO_DEFAULT_AUTHORITY = unchecked((int)-2147409621);
+    public const int CSSMERR_TP_REJECTED_FORM = unchecked((int)-2147409620);
+    public const int CSSMERR_TP_REQUEST_LOST = unchecked((int)-2147409619);
+    public const int CSSMERR_TP_REQUEST_REJECTED = unchecked((int)-2147409618);
+    public const int CSSMERR_TP_UNSUPPORTED_ADDR_TYPE = unchecked((int)-2147409617);
+    public const int CSSMERR_TP_UNSUPPORTED_SERVICE = unchecked((int)-2147409616);
+    public const int CSSMERR_TP_INVALID_TUPLEGROUP_POINTER = unchecked((int)-2147409615);
+    public const int CSSMERR_TP_INVALID_TUPLEGROUP = unchecked((int)-2147409614);
+    public const int CSSMERR_AC_INTERNAL_ERROR = unchecked((int)-2147405823);
+    public const int CSSMERR_AC_MEMORY_ERROR = unchecked((int)-2147405822);
+    public const int CSSMERR_AC_MDS_ERROR = unchecked((int)-2147405821);
+    public const int CSSMERR_AC_INVALID_POINTER = unchecked((int)-2147405820);
+    public const int CSSMERR_AC_INVALID_INPUT_POINTER = unchecked((int)-2147405819);
+    public const int CSSMERR_AC_INVALID_OUTPUT_POINTER = unchecked((int)-2147405818);
+    public const int CSSMERR_AC_FUNCTION_NOT_IMPLEMENTED = unchecked((int)-2147405817);
+    public const int CSSMERR_AC_SELF_CHECK_FAILED = unchecked((int)-2147405816);
+    public const int CSSMERR_AC_OS_ACCESS_DENIED = unchecked((int)-2147405815);
+    public const int CSSMERR_AC_FUNCTION_FAILED = unchecked((int)-2147405814);
+    public const int CSSMERR_AC_INVALID_CONTEXT_HANDLE = unchecked((int)-2147405760);
+    public const int CSSMERR_AC_INVALID_DATA = unchecked((int)-2147405754);
+    public const int CSSMERR_AC_INVALID_DB_LIST = unchecked((int)-2147405748);
+    public const int CSSMERR_AC_INVALID_PASSTHROUGH_ID = unchecked((int)-2147405738);
+    public const int CSSMERR_AC_INVALID_DL_HANDLE = unchecked((int)-2147405743);
+    public const int CSSMERR_AC_INVALID_CL_HANDLE = unchecked((int)-2147405742);
+    public const int CSSMERR_AC_INVALID_TP_HANDLE = unchecked((int)-2147405741);
+    public const int CSSMERR_AC_INVALID_DB_HANDLE = unchecked((int)-2147405750);
+    public const int CSSMERR_AC_INVALID_DB_LIST_POINTER = unchecked((int)-2147405747);
+    public const int CSSM_AC_BASE_AC_ERROR = unchecked((int)-2147405568);
+    public const int CSSMERR_AC_INVALID_BASE_ACLS = unchecked((int)-2147405567);
+    public const int CSSMERR_AC_INVALID_TUPLE_CREDENTIALS = unchecked((int)-2147405566);
+    public const int CSSMERR_AC_INVALID_ENCODING = unchecked((int)-2147405565);
+    public const int CSSMERR_AC_INVALID_VALIDITY_PERIOD = unchecked((int)-2147405564);
+    public const int CSSMERR_AC_INVALID_REQUESTOR = unchecked((int)-2147405563);
+    public const int CSSMERR_AC_INVALID_REQUEST_DESCRIPTOR = unchecked((int)-2147405562);
+    public const int CSSMERR_CL_INTERNAL_ERROR = unchecked((int)-2147411967);
+    public const int CSSMERR_CL_MEMORY_ERROR = unchecked((int)-2147411966);
+    public const int CSSMERR_CL_MDS_ERROR = unchecked((int)-2147411965);
+    public const int CSSMERR_CL_INVALID_POINTER = unchecked((int)-2147411964);
+    public const int CSSMERR_CL_INVALID_INPUT_POINTER = unchecked((int)-2147411963);
+    public const int CSSMERR_CL_INVALID_OUTPUT_POINTER = unchecked((int)-2147411962);
+    public const int CSSMERR_CL_FUNCTION_NOT_IMPLEMENTED = unchecked((int)-2147411961);
+    public const int CSSMERR_CL_SELF_CHECK_FAILED = unchecked((int)-2147411960);
+    public const int CSSMERR_CL_OS_ACCESS_DENIED = unchecked((int)-2147411959);
+    public const int CSSMERR_CL_FUNCTION_FAILED = unchecked((int)-2147411958);
+    public const int CSSMERR_CL_INVALID_CONTEXT_HANDLE = unchecked((int)-2147411904);
+    public const int CSSMERR_CL_INVALID_CERTGROUP_POINTER = unchecked((int)-2147411902);
+    public const int CSSMERR_CL_INVALID_CERT_POINTER = unchecked((int)-2147411901);
+    public const int CSSMERR_CL_INVALID_CRL_POINTER = unchecked((int)-2147411900);
+    public const int CSSMERR_CL_INVALID_FIELD_POINTER = unchecked((int)-2147411899);
+    public const int CSSMERR_CL_INVALID_DATA = unchecked((int)-2147411898);
+    public const int CSSMERR_CL_CRL_ALREADY_SIGNED = unchecked((int)-2147411897);
+    public const int CSSMERR_CL_INVALID_NUMBER_OF_FIELDS = unchecked((int)-2147411896);
+    public const int CSSMERR_CL_VERIFICATION_FAILURE = unchecked((int)-2147411895);
+    public const int CSSMERR_CL_UNKNOWN_FORMAT = unchecked((int)-2147411890);
+    public const int CSSMERR_CL_UNKNOWN_TAG = unchecked((int)-2147411889);
+    public const int CSSMERR_CL_INVALID_PASSTHROUGH_ID = unchecked((int)-2147411882);
+    public const int CSSM_CL_BASE_CL_ERROR = unchecked((int)-2147411712);
+    public const int CSSMERR_CL_INVALID_BUNDLE_POINTER = unchecked((int)-2147411711);
+    public const int CSSMERR_CL_INVALID_CACHE_HANDLE = unchecked((int)-2147411710);
+    public const int CSSMERR_CL_INVALID_RESULTS_HANDLE = unchecked((int)-2147411709);
+    public const int CSSMERR_CL_INVALID_BUNDLE_INFO = unchecked((int)-2147411708);
+    public const int CSSMERR_CL_INVALID_CRL_INDEX = unchecked((int)-2147411707);
+    public const int CSSMERR_CL_INVALID_SCOPE = unchecked((int)-2147411706);
+    public const int CSSMERR_CL_NO_FIELD_VALUES = unchecked((int)-2147411705);
+    public const int CSSMERR_CL_SCOPE_NOT_SUPPORTED = unchecked((int)-2147411704);
+    public const int CSSMERR_DL_INTERNAL_ERROR = unchecked((int)-2147414015);
+    public const int CSSMERR_DL_MEMORY_ERROR = unchecked((int)-2147414014);
+    public const int CSSMERR_DL_MDS_ERROR = unchecked((int)-2147414013);
+    public const int CSSMERR_DL_INVALID_POINTER = unchecked((int)-2147414012);
+    public const int CSSMERR_DL_INVALID_INPUT_POINTER = unchecked((int)-2147414011);
+    public const int CSSMERR_DL_INVALID_OUTPUT_POINTER = unchecked((int)-2147414010);
+    public const int CSSMERR_DL_FUNCTION_NOT_IMPLEMENTED = unchecked((int)-2147414009);
+    public const int CSSMERR_DL_SELF_CHECK_FAILED = unchecked((int)-2147414008);
+    public const int CSSMERR_DL_OS_ACCESS_DENIED = unchecked((int)-2147414007);
+    public const int CSSMERR_DL_FUNCTION_FAILED = unchecked((int)-2147414006);
+    public const int CSSMERR_DL_INVALID_CSP_HANDLE = unchecked((int)-2147413936);
+    public const int CSSMERR_DL_INVALID_DL_HANDLE = unchecked((int)-2147413935);
+    public const int CSSMERR_DL_INVALID_CL_HANDLE = unchecked((int)-2147413934);
+    public const int CSSMERR_DL_INVALID_DB_LIST_POINTER = unchecked((int)-2147413939);
+    public const int CSSMERR_DL_OPERATION_AUTH_DENIED = unchecked((int)-2147413984);
+    public const int CSSMERR_DL_OBJECT_USE_AUTH_DENIED = unchecked((int)-2147413983);
+    public const int CSSMERR_DL_OBJECT_MANIP_AUTH_DENIED = unchecked((int)-2147413982);
+    public const int CSSMERR_DL_OBJECT_ACL_NOT_SUPPORTED = unchecked((int)-2147413981);
+    public const int CSSMERR_DL_OBJECT_ACL_REQUIRED = unchecked((int)-2147413980);
+    public const int CSSMERR_DL_INVALID_ACCESS_CREDENTIALS = unchecked((int)-2147413979);
+    public const int CSSMERR_DL_INVALID_ACL_BASE_CERTS = unchecked((int)-2147413978);
+    public const int CSSMERR_DL_ACL_BASE_CERTS_NOT_SUPPORTED = unchecked((int)-2147413977);
+    public const int CSSMERR_DL_INVALID_SAMPLE_VALUE = unchecked((int)-2147413976);
+    public const int CSSMERR_DL_SAMPLE_VALUE_NOT_SUPPORTED = unchecked((int)-2147413975);
+    public const int CSSMERR_DL_INVALID_ACL_SUBJECT_VALUE = unchecked((int)-2147413974);
+    public const int CSSMERR_DL_ACL_SUBJECT_TYPE_NOT_SUPPORTED = unchecked((int)-2147413973);
+    public const int CSSMERR_DL_INVALID_ACL_CHALLENGE_CALLBACK = unchecked((int)-2147413972);
+    public const int CSSMERR_DL_ACL_CHALLENGE_CALLBACK_FAILED = unchecked((int)-2147413971);
+    public const int CSSMERR_DL_INVALID_ACL_ENTRY_TAG = unchecked((int)-2147413970);
+    public const int CSSMERR_DL_ACL_ENTRY_TAG_NOT_FOUND = unchecked((int)-2147413969);
+    public const int CSSMERR_DL_INVALID_ACL_EDIT_MODE = unchecked((int)-2147413968);
+    public const int CSSMERR_DL_ACL_CHANGE_FAILED = unchecked((int)-2147413967);
+    public const int CSSMERR_DL_INVALID_NEW_ACL_ENTRY = unchecked((int)-2147413966);
+    public const int CSSMERR_DL_INVALID_NEW_ACL_OWNER = unchecked((int)-2147413965);
+    public const int CSSMERR_DL_ACL_DELETE_FAILED = unchecked((int)-2147413964);
+    public const int CSSMERR_DL_ACL_REPLACE_FAILED = unchecked((int)-2147413963);
+    public const int CSSMERR_DL_ACL_ADD_FAILED = unchecked((int)-2147413962);
+    public const int CSSMERR_DL_INVALID_DB_HANDLE = unchecked((int)-2147413942);
+    public const int CSSMERR_DL_INVALID_PASSTHROUGH_ID = unchecked((int)-2147413930);
+    public const int CSSMERR_DL_INVALID_NETWORK_ADDR = unchecked((int)-2147413929);
+    public const int CSSM_DL_BASE_DL_ERROR = unchecked((int)-2147413760);
+    public const int CSSMERR_DL_DATABASE_CORRUPT = unchecked((int)-2147413759);
+    public const int CSSMERR_DL_INVALID_RECORD_INDEX = unchecked((int)-2147413752);
+    public const int CSSMERR_DL_INVALID_RECORDTYPE = unchecked((int)-2147413751);
+    public const int CSSMERR_DL_INVALID_FIELD_NAME = unchecked((int)-2147413750);
+    public const int CSSMERR_DL_UNSUPPORTED_FIELD_FORMAT = unchecked((int)-2147413749);
+    public const int CSSMERR_DL_UNSUPPORTED_INDEX_INFO = unchecked((int)-2147413748);
+    public const int CSSMERR_DL_UNSUPPORTED_LOCALITY = unchecked((int)-2147413747);
+    public const int CSSMERR_DL_UNSUPPORTED_NUM_ATTRIBUTES = unchecked((int)-2147413746);
+    public const int CSSMERR_DL_UNSUPPORTED_NUM_INDEXES = unchecked((int)-2147413745);
+    public const int CSSMERR_DL_UNSUPPORTED_NUM_RECORDTYPES = unchecked((int)-2147413744);
+    public const int CSSMERR_DL_UNSUPPORTED_RECORDTYPE = unchecked((int)-2147413743);
+    public const int CSSMERR_DL_FIELD_SPECIFIED_MULTIPLE = unchecked((int)-2147413742);
+    public const int CSSMERR_DL_INCOMPATIBLE_FIELD_FORMAT = unchecked((int)-2147413741);
+    public const int CSSMERR_DL_INVALID_PARSING_MODULE = unchecked((int)-2147413740);
+    public const int CSSMERR_DL_INVALID_DB_NAME = unchecked((int)-2147413738);
+    public const int CSSMERR_DL_DATASTORE_DOESNOT_EXIST = unchecked((int)-2147413737);
+    public const int CSSMERR_DL_DATASTORE_ALREADY_EXISTS = unchecked((int)-2147413736);
+    public const int CSSMERR_DL_DB_LOCKED = unchecked((int)-2147413735);
+    public const int CSSMERR_DL_DATASTORE_IS_OPEN = unchecked((int)-2147413734);
+    public const int CSSMERR_DL_RECORD_NOT_FOUND = unchecked((int)-2147413733);
+    public const int CSSMERR_DL_MISSING_VALUE = unchecked((int)-2147413732);
+    public const int CSSMERR_DL_UNSUPPORTED_QUERY = unchecked((int)-2147413731);
+    public const int CSSMERR_DL_UNSUPPORTED_QUERY_LIMITS = unchecked((int)-2147413730);
+    public const int CSSMERR_DL_UNSUPPORTED_NUM_SELECTION_PREDS = unchecked((int)-2147413729);
+    public const int CSSMERR_DL_UNSUPPORTED_OPERATOR = unchecked((int)-2147413727);
+    public const int CSSMERR_DL_INVALID_RESULTS_HANDLE = unchecked((int)-2147413726);
+    public const int CSSMERR_DL_INVALID_DB_LOCATION = unchecked((int)-2147413725);
+    public const int CSSMERR_DL_INVALID_ACCESS_REQUEST = unchecked((int)-2147413724);
+    public const int CSSMERR_DL_INVALID_INDEX_INFO = unchecked((int)-2147413723);
+    public const int CSSMERR_DL_INVALID_SELECTION_TAG = unchecked((int)-2147413722);
+    public const int CSSMERR_DL_INVALID_NEW_OWNER = unchecked((int)-2147413721);
+    public const int CSSMERR_DL_INVALID_RECORD_UID = unchecked((int)-2147413720);
+    public const int CSSMERR_DL_INVALID_UNIQUE_INDEX_DATA = unchecked((int)-2147413719);
+    public const int CSSMERR_DL_INVALID_MODIFY_MODE = unchecked((int)-2147413718);
+    public const int CSSMERR_DL_INVALID_OPEN_PARAMETERS = unchecked((int)-2147413717);
+    public const int CSSMERR_DL_RECORD_MODIFIED = unchecked((int)-2147413716);
+    public const int CSSMERR_DL_ENDOFDATA = unchecked((int)-2147413715);
+    public const int CSSMERR_DL_INVALID_QUERY = unchecked((int)-2147413714);
+    public const int CSSMERR_DL_INVALID_VALUE = unchecked((int)-2147413713);
+    public const int CSSMERR_DL_MULTIPLE_VALUES_UNSUPPORTED = unchecked((int)-2147413712);
+    public const int CSSMERR_DL_STALE_UNIQUE_RECORD = unchecked((int)-2147413711);
+    public const uint CSSM_WORDID_KEYCHAIN_PROMPT = unchecked((uint)65536);
+    public const uint CSSM_WORDID_KEYCHAIN_LOCK = unchecked((uint)65537);
+    public const uint CSSM_WORDID_KEYCHAIN_CHANGE_LOCK = unchecked((uint)65538);
+    public const uint CSSM_WORDID_PROCESS = unchecked((uint)65539);
+    public const uint CSSM_WORDID__RESERVED_1 = unchecked((uint)65540);
+    public const uint CSSM_WORDID_SYMMETRIC_KEY = unchecked((uint)65541);
+    public const uint CSSM_WORDID_SYSTEM = unchecked((uint)65542);
+    public const uint CSSM_WORDID_KEY = unchecked((uint)65543);
+    public const uint CSSM_WORDID_PIN = unchecked((uint)65544);
+    public const uint CSSM_WORDID_PREAUTH = unchecked((uint)65545);
+    public const uint CSSM_WORDID_PREAUTH_SOURCE = unchecked((uint)65546);
+    public const uint CSSM_WORDID_ASYMMETRIC_KEY = unchecked((uint)65547);
+    public const uint CSSM_WORDID_PARTITION = unchecked((uint)65548);
+    public const uint CSSM_WORDID_KEYBAG_KEY = unchecked((uint)65549);
+    public const uint CSSM_WORDID__FIRST_UNUSED = unchecked((uint)65550);
+    public const uint CSSM_ACL_SUBJECT_TYPE_KEYCHAIN_PROMPT = unchecked((uint)65536);
+    public const uint CSSM_ACL_SUBJECT_TYPE_PROCESS = unchecked((uint)65539);
+    public const uint CSSM_ACL_SUBJECT_TYPE_CODE_SIGNATURE = unchecked((uint)116);
+    public const uint CSSM_ACL_SUBJECT_TYPE_COMMENT = unchecked((uint)12);
+    public const uint CSSM_ACL_SUBJECT_TYPE_SYMMETRIC_KEY = unchecked((uint)65541);
+    public const uint CSSM_ACL_SUBJECT_TYPE_PREAUTH = unchecked((uint)65545);
+    public const uint CSSM_ACL_SUBJECT_TYPE_PREAUTH_SOURCE = unchecked((uint)65546);
+    public const uint CSSM_ACL_SUBJECT_TYPE_ASYMMETRIC_KEY = unchecked((uint)65547);
+    public const uint CSSM_ACL_SUBJECT_TYPE_PARTITION = unchecked((uint)65548);
+    public const uint CSSM_SAMPLE_TYPE_KEYCHAIN_PROMPT = unchecked((uint)65536);
+    public const uint CSSM_SAMPLE_TYPE_KEYCHAIN_LOCK = unchecked((uint)65537);
+    public const uint CSSM_SAMPLE_TYPE_KEYCHAIN_CHANGE_LOCK = unchecked((uint)65538);
+    public const uint CSSM_SAMPLE_TYPE_PROCESS = unchecked((uint)65539);
+    public const uint CSSM_SAMPLE_TYPE_COMMENT = unchecked((uint)12);
+    public const uint CSSM_SAMPLE_TYPE_RETRY_ID = unchecked((uint)85);
+    public const uint CSSM_SAMPLE_TYPE_SYMMETRIC_KEY = unchecked((uint)65541);
+    public const uint CSSM_SAMPLE_TYPE_PREAUTH = unchecked((uint)65545);
+    public const uint CSSM_SAMPLE_TYPE_ASYMMETRIC_KEY = unchecked((uint)65547);
+    public const uint CSSM_SAMPLE_TYPE_KEYBAG_KEY = unchecked((uint)65549);
+    public const uint CSSM_ACL_AUTHORIZATION_CHANGE_ACL = unchecked((uint)65536);
+    public const uint CSSM_ACL_AUTHORIZATION_CHANGE_OWNER = unchecked((uint)65537);
+    public const uint CSSM_ACL_AUTHORIZATION_PARTITION_ID = unchecked((uint)65538);
+    public const uint CSSM_ACL_AUTHORIZATION_INTEGRITY = unchecked((uint)65539);
+    public const uint CSSM_ACL_AUTHORIZATION_PREAUTH_BASE = unchecked((uint)16842752);
+    public const uint CSSM_ACL_AUTHORIZATION_PREAUTH_END = unchecked((uint)16908288);
+    public const uint CSSM_ACL_CODE_SIGNATURE_INVALID = unchecked((uint)0);
+    public const uint CSSM_ACL_CODE_SIGNATURE_OSX = unchecked((uint)1);
+    public const uint CSSM_ACL_MATCH_UID = unchecked((uint)1);
+    public const uint CSSM_ACL_MATCH_GID = unchecked((uint)2);
+    public const uint CSSM_ACL_MATCH_HONOR_ROOT = unchecked((uint)256);
+    public const uint CSSM_ACL_MATCH_BITS = unchecked((uint)3);
+    public const uint CSSM_ACL_PROCESS_SELECTOR_CURRENT_VERSION = unchecked((uint)257);
+    public const uint CSSM_ACL_KEYCHAIN_PROMPT_CURRENT_VERSION = unchecked((uint)257);
+    public const uint CSSM_ACL_KEYCHAIN_PROMPT_REQUIRE_PASSPHRASE = unchecked((uint)1);
+    public const uint CSSM_ACL_KEYCHAIN_PROMPT_UNSIGNED = unchecked((uint)16);
+    public const uint CSSM_ACL_KEYCHAIN_PROMPT_UNSIGNED_ACT = unchecked((uint)32);
+    public const uint CSSM_ACL_KEYCHAIN_PROMPT_INVALID = unchecked((uint)64);
+    public const uint CSSM_ACL_KEYCHAIN_PROMPT_INVALID_ACT = unchecked((uint)128);
+    public const uint CSSM_ACL_PREAUTH_TRACKING_COUNT_MASK = unchecked((uint)255);
+    public const uint CSSM_ACL_PREAUTH_TRACKING_BLOCKED = unchecked((uint)0);
+    public const uint CSSM_ACL_PREAUTH_TRACKING_UNKNOWN = unchecked((uint)1073741824);
+    public const uint CSSM_ACL_PREAUTH_TRACKING_AUTHORIZED = unchecked((uint)-2147483648);
+    public const uint CSSM_DB_ACCESS_RESET = unchecked((uint)65536);
+    public const uint CSSM_ALGID_APPLE_YARROW = unchecked((uint)-2147483648);
+    public const uint CSSM_ALGID_AES = unchecked((uint)-2147483647);
+    public const uint CSSM_ALGID_FEE = unchecked((uint)-2147483646);
+    public const uint CSSM_ALGID_FEE_MD5 = unchecked((uint)-2147483645);
+    public const uint CSSM_ALGID_FEE_SHA1 = unchecked((uint)-2147483644);
+    public const uint CSSM_ALGID_FEED = unchecked((uint)-2147483643);
+    public const uint CSSM_ALGID_FEEDEXP = unchecked((uint)-2147483642);
+    public const uint CSSM_ALGID_ASC = unchecked((uint)-2147483641);
+    public const uint CSSM_ALGID_SHA1HMAC_LEGACY = unchecked((uint)-2147483640);
+    public const uint CSSM_ALGID_KEYCHAIN_KEY = unchecked((uint)-2147483639);
+    public const uint CSSM_ALGID_PKCS12_PBE_ENCR = unchecked((uint)-2147483638);
+    public const uint CSSM_ALGID_PKCS12_PBE_MAC = unchecked((uint)-2147483637);
+    public const uint CSSM_ALGID_SECURE_PASSPHRASE = unchecked((uint)-2147483636);
+    public const uint CSSM_ALGID_PBE_OPENSSL_MD5 = unchecked((uint)-2147483635);
+    public const uint CSSM_ALGID_SHA256 = unchecked((uint)-2147483634);
+    public const uint CSSM_ALGID_SHA384 = unchecked((uint)-2147483633);
+    public const uint CSSM_ALGID_SHA512 = unchecked((uint)-2147483632);
+    public const uint CSSM_ALGID_ENTROPY_DEFAULT = unchecked((uint)-2147483631);
+    public const uint CSSM_ALGID_SHA224 = unchecked((uint)-2147483630);
+    public const uint CSSM_ALGID_SHA224WithRSA = unchecked((uint)-2147483629);
+    public const uint CSSM_ALGID_SHA256WithRSA = unchecked((uint)-2147483628);
+    public const uint CSSM_ALGID_SHA384WithRSA = unchecked((uint)-2147483627);
+    public const uint CSSM_ALGID_SHA512WithRSA = unchecked((uint)-2147483626);
+    public const uint CSSM_ALGID_OPENSSH1 = unchecked((uint)-2147483625);
+    public const uint CSSM_ALGID_SHA224WithECDSA = unchecked((uint)-2147483624);
+    public const uint CSSM_ALGID_SHA256WithECDSA = unchecked((uint)-2147483623);
+    public const uint CSSM_ALGID_SHA384WithECDSA = unchecked((uint)-2147483622);
+    public const uint CSSM_ALGID_SHA512WithECDSA = unchecked((uint)-2147483621);
+    public const uint CSSM_ALGID_ECDSA_SPECIFIED = unchecked((uint)-2147483620);
+    public const uint CSSM_ALGID_ECDH_X963_KDF = unchecked((uint)-2147483619);
+    public const uint CSSM_ALGID__FIRST_UNUSED = unchecked((uint)-2147483618);
+    public const uint CSSM_PADDING_APPLE_SSLv2 = unchecked((uint)-2147483648);
+    public const uint CSSM_KEYBLOB_RAW_FORMAT_VENDOR_DEFINED = unchecked((uint)-2147483648);
+    public const uint CSSM_KEYBLOB_RAW_FORMAT_X509 = unchecked((uint)-2147483648);
+    public const uint CSSM_KEYBLOB_RAW_FORMAT_OPENSSH = unchecked((uint)-2147483647);
+    public const uint CSSM_KEYBLOB_RAW_FORMAT_OPENSSL = unchecked((uint)-2147483646);
+    public const uint CSSM_KEYBLOB_RAW_FORMAT_OPENSSH2 = unchecked((uint)-2147483645);
+    public const uint CSSM_CUSTOM_COMMON_ERROR_EXTENT = unchecked((uint)224);
+    public const uint CSSM_ERRCODE_NO_USER_INTERACTION = unchecked((uint)224);
+    public const uint CSSM_ERRCODE_USER_CANCELED = unchecked((uint)225);
+    public const uint CSSM_ERRCODE_SERVICE_NOT_AVAILABLE = unchecked((uint)226);
+    public const uint CSSM_ERRCODE_INSUFFICIENT_CLIENT_IDENTIFICATION = unchecked((uint)227);
+    public const uint CSSM_ERRCODE_DEVICE_RESET = unchecked((uint)228);
+    public const uint CSSM_ERRCODE_DEVICE_FAILED = unchecked((uint)229);
+    public const uint CSSM_ERRCODE_IN_DARK_WAKE = unchecked((uint)230);
+    public const int CSSMERR_CSSM_NO_USER_INTERACTION = unchecked((int)-2147417888);
+    public const int CSSMERR_AC_NO_USER_INTERACTION = unchecked((int)-2147405600);
+    public const int CSSMERR_CSP_NO_USER_INTERACTION = unchecked((int)-2147415840);
+    public const int CSSMERR_CL_NO_USER_INTERACTION = unchecked((int)-2147411744);
+    public const int CSSMERR_DL_NO_USER_INTERACTION = unchecked((int)-2147413792);
+    public const int CSSMERR_TP_NO_USER_INTERACTION = unchecked((int)-2147409696);
+    public const int CSSMERR_CSSM_USER_CANCELED = unchecked((int)-2147417887);
+    public const int CSSMERR_AC_USER_CANCELED = unchecked((int)-2147405599);
+    public const int CSSMERR_CSP_USER_CANCELED = unchecked((int)-2147415839);
+    public const int CSSMERR_CL_USER_CANCELED = unchecked((int)-2147411743);
+    public const int CSSMERR_DL_USER_CANCELED = unchecked((int)-2147413791);
+    public const int CSSMERR_TP_USER_CANCELED = unchecked((int)-2147409695);
+    public const int CSSMERR_CSSM_SERVICE_NOT_AVAILABLE = unchecked((int)-2147417886);
+    public const int CSSMERR_AC_SERVICE_NOT_AVAILABLE = unchecked((int)-2147405598);
+    public const int CSSMERR_CSP_SERVICE_NOT_AVAILABLE = unchecked((int)-2147415838);
+    public const int CSSMERR_CL_SERVICE_NOT_AVAILABLE = unchecked((int)-2147411742);
+    public const int CSSMERR_DL_SERVICE_NOT_AVAILABLE = unchecked((int)-2147413790);
+    public const int CSSMERR_TP_SERVICE_NOT_AVAILABLE = unchecked((int)-2147409694);
+    public const int CSSMERR_CSSM_INSUFFICIENT_CLIENT_IDENTIFICATION = unchecked((int)-2147417885);
+    public const int CSSMERR_AC_INSUFFICIENT_CLIENT_IDENTIFICATION = unchecked((int)-2147405597);
+    public const int CSSMERR_CSP_INSUFFICIENT_CLIENT_IDENTIFICATION = unchecked((int)-2147415837);
+    public const int CSSMERR_CL_INSUFFICIENT_CLIENT_IDENTIFICATION = unchecked((int)-2147411741);
+    public const int CSSMERR_DL_INSUFFICIENT_CLIENT_IDENTIFICATION = unchecked((int)-2147413789);
+    public const int CSSMERR_TP_INSUFFICIENT_CLIENT_IDENTIFICATION = unchecked((int)-2147409693);
+    public const int CSSMERR_CSSM_DEVICE_RESET = unchecked((int)-2147417884);
+    public const int CSSMERR_AC_DEVICE_RESET = unchecked((int)-2147405596);
+    public const int CSSMERR_CSP_DEVICE_RESET = unchecked((int)-2147415836);
+    public const int CSSMERR_CL_DEVICE_RESET = unchecked((int)-2147411740);
+    public const int CSSMERR_DL_DEVICE_RESET = unchecked((int)-2147413788);
+    public const int CSSMERR_TP_DEVICE_RESET = unchecked((int)-2147409692);
+    public const int CSSMERR_CSSM_DEVICE_FAILED = unchecked((int)-2147417883);
+    public const int CSSMERR_AC_DEVICE_FAILED = unchecked((int)-2147405595);
+    public const int CSSMERR_CSP_DEVICE_FAILED = unchecked((int)-2147415835);
+    public const int CSSMERR_CL_DEVICE_FAILED = unchecked((int)-2147411739);
+    public const int CSSMERR_DL_DEVICE_FAILED = unchecked((int)-2147413787);
+    public const int CSSMERR_TP_DEVICE_FAILED = unchecked((int)-2147409691);
+    public const int CSSMERR_CSSM_IN_DARK_WAKE = unchecked((int)-2147417882);
+    public const int CSSMERR_AC_IN_DARK_WAKE = unchecked((int)-2147405594);
+    public const int CSSMERR_CSP_IN_DARK_WAKE = unchecked((int)-2147415834);
+    public const int CSSMERR_CL_IN_DARK_WAKE = unchecked((int)-2147411738);
+    public const int CSSMERR_DL_IN_DARK_WAKE = unchecked((int)-2147413786);
+    public const int CSSMERR_TP_IN_DARK_WAKE = unchecked((int)-2147409690);
+    public const int CSSMERR_CSP_APPLE_ADD_APPLICATION_ACL_SUBJECT = unchecked((int)-2147415040);
+    public const int CSSMERR_CSP_APPLE_PUBLIC_KEY_INCOMPLETE = unchecked((int)-2147415039);
+    public const int CSSMERR_CSP_APPLE_SIGNATURE_MISMATCH = unchecked((int)-2147415038);
+    public const int CSSMERR_CSP_APPLE_INVALID_KEY_START_DATE = unchecked((int)-2147415037);
+    public const int CSSMERR_CSP_APPLE_INVALID_KEY_END_DATE = unchecked((int)-2147415036);
+    public const int CSSMERR_CSPDL_APPLE_DL_CONVERSION_ERROR = unchecked((int)-2147415035);
+    public const int CSSMERR_CSP_APPLE_SSLv2_ROLLBACK = unchecked((int)-2147415034);
+    public const uint CSSM_DL_DB_RECORD_GENERIC_PASSWORD = unchecked((uint)-2147483648);
+    public const uint CSSM_DL_DB_RECORD_INTERNET_PASSWORD = unchecked((uint)-2147483647);
+    public const uint CSSM_DL_DB_RECORD_APPLESHARE_PASSWORD = unchecked((uint)-2147483646);
+    public const uint CSSM_DL_DB_RECORD_X509_CERTIFICATE = unchecked((uint)-2147479552);
+    public const uint CSSM_DL_DB_RECORD_USER_TRUST = unchecked((uint)-2147479551);
+    public const uint CSSM_DL_DB_RECORD_X509_CRL = unchecked((uint)-2147479550);
+    public const uint CSSM_DL_DB_RECORD_UNLOCK_REFERRAL = unchecked((uint)-2147479549);
+    public const uint CSSM_DL_DB_RECORD_EXTENDED_ATTRIBUTE = unchecked((uint)-2147479548);
+    public const uint CSSM_DL_DB_RECORD_METADATA = unchecked((uint)-2147450880);
+    public const uint CSSM_APPLEFILEDL_TOGGLE_AUTOCOMMIT = unchecked((uint)0);
+    public const uint CSSM_APPLEFILEDL_COMMIT = unchecked((uint)1);
+    public const uint CSSM_APPLEFILEDL_ROLLBACK = unchecked((uint)2);
+    public const uint CSSM_APPLEFILEDL_TAKE_FILE_LOCK = unchecked((uint)3);
+    public const uint CSSM_APPLEFILEDL_MAKE_BACKUP = unchecked((uint)4);
+    public const uint CSSM_APPLEFILEDL_MAKE_COPY = unchecked((uint)5);
+    public const uint CSSM_APPLEFILEDL_DELETE_FILE = unchecked((uint)6);
+    public const uint CSSM_APPLE_UNLOCK_TYPE_KEY_DIRECT = unchecked((uint)1);
+    public const uint CSSM_APPLE_UNLOCK_TYPE_WRAPPED_PRIVATE = unchecked((uint)2);
+    public const uint CSSM_APPLE_UNLOCK_TYPE_KEYBAG = unchecked((uint)3);
+    public const int CSSMERR_APPLEDL_INVALID_OPEN_PARAMETERS = unchecked((int)-2147412992);
+    public const int CSSMERR_APPLEDL_DISK_FULL = unchecked((int)-2147412991);
+    public const int CSSMERR_APPLEDL_QUOTA_EXCEEDED = unchecked((int)-2147412990);
+    public const int CSSMERR_APPLEDL_FILE_TOO_BIG = unchecked((int)-2147412989);
+    public const int CSSMERR_APPLEDL_INVALID_DATABASE_BLOB = unchecked((int)-2147412988);
+    public const int CSSMERR_APPLEDL_INVALID_KEY_BLOB = unchecked((int)-2147412987);
+    public const int CSSMERR_APPLEDL_INCOMPATIBLE_DATABASE_BLOB = unchecked((int)-2147412986);
+    public const int CSSMERR_APPLEDL_INCOMPATIBLE_KEY_BLOB = unchecked((int)-2147412985);
+    public const int CSSMERR_APPLETP_HOSTNAME_MISMATCH = unchecked((int)-2147408896);
+    public const int CSSMERR_APPLETP_UNKNOWN_CRITICAL_EXTEN = unchecked((int)-2147408895);
+    public const int CSSMERR_APPLETP_NO_BASIC_CONSTRAINTS = unchecked((int)-2147408894);
+    public const int CSSMERR_APPLETP_INVALID_CA = unchecked((int)-2147408893);
+    public const int CSSMERR_APPLETP_INVALID_AUTHORITY_ID = unchecked((int)-2147408892);
+    public const int CSSMERR_APPLETP_INVALID_SUBJECT_ID = unchecked((int)-2147408891);
+    public const int CSSMERR_APPLETP_INVALID_KEY_USAGE = unchecked((int)-2147408890);
+    public const int CSSMERR_APPLETP_INVALID_EXTENDED_KEY_USAGE = unchecked((int)-2147408889);
+    public const int CSSMERR_APPLETP_INVALID_ID_LINKAGE = unchecked((int)-2147408888);
+    public const int CSSMERR_APPLETP_PATH_LEN_CONSTRAINT = unchecked((int)-2147408887);
+    public const int CSSMERR_APPLETP_INVALID_ROOT = unchecked((int)-2147408886);
+    public const int CSSMERR_APPLETP_CRL_EXPIRED = unchecked((int)-2147408885);
+    public const int CSSMERR_APPLETP_CRL_NOT_VALID_YET = unchecked((int)-2147408884);
+    public const int CSSMERR_APPLETP_CRL_NOT_FOUND = unchecked((int)-2147408883);
+    public const int CSSMERR_APPLETP_CRL_SERVER_DOWN = unchecked((int)-2147408882);
+    public const int CSSMERR_APPLETP_CRL_BAD_URI = unchecked((int)-2147408881);
+    public const int CSSMERR_APPLETP_UNKNOWN_CERT_EXTEN = unchecked((int)-2147408880);
+    public const int CSSMERR_APPLETP_UNKNOWN_CRL_EXTEN = unchecked((int)-2147408879);
+    public const int CSSMERR_APPLETP_CRL_NOT_TRUSTED = unchecked((int)-2147408878);
+    public const int CSSMERR_APPLETP_CRL_INVALID_ANCHOR_CERT = unchecked((int)-2147408877);
+    public const int CSSMERR_APPLETP_CRL_POLICY_FAIL = unchecked((int)-2147408876);
+    public const int CSSMERR_APPLETP_IDP_FAIL = unchecked((int)-2147408875);
+    public const int CSSMERR_APPLETP_CERT_NOT_FOUND_FROM_ISSUER = unchecked((int)-2147408874);
+    public const int CSSMERR_APPLETP_BAD_CERT_FROM_ISSUER = unchecked((int)-2147408873);
+    public const int CSSMERR_APPLETP_SMIME_EMAIL_ADDRS_NOT_FOUND = unchecked((int)-2147408872);
+    public const int CSSMERR_APPLETP_SMIME_BAD_EXT_KEY_USE = unchecked((int)-2147408871);
+    public const int CSSMERR_APPLETP_SMIME_BAD_KEY_USE = unchecked((int)-2147408870);
+    public const int CSSMERR_APPLETP_SMIME_KEYUSAGE_NOT_CRITICAL = unchecked((int)-2147408869);
+    public const int CSSMERR_APPLETP_SMIME_NO_EMAIL_ADDRS = unchecked((int)-2147408868);
+    public const int CSSMERR_APPLETP_SMIME_SUBJ_ALT_NAME_NOT_CRIT = unchecked((int)-2147408867);
+    public const int CSSMERR_APPLETP_SSL_BAD_EXT_KEY_USE = unchecked((int)-2147408866);
+    public const int CSSMERR_APPLETP_OCSP_BAD_RESPONSE = unchecked((int)-2147408865);
+    public const int CSSMERR_APPLETP_OCSP_BAD_REQUEST = unchecked((int)-2147408864);
+    public const int CSSMERR_APPLETP_OCSP_UNAVAILABLE = unchecked((int)-2147408863);
+    public const int CSSMERR_APPLETP_OCSP_STATUS_UNRECOGNIZED = unchecked((int)-2147408862);
+    public const int CSSMERR_APPLETP_INCOMPLETE_REVOCATION_CHECK = unchecked((int)-2147408861);
+    public const int CSSMERR_APPLETP_NETWORK_FAILURE = unchecked((int)-2147408860);
+    public const int CSSMERR_APPLETP_OCSP_NOT_TRUSTED = unchecked((int)-2147408859);
+    public const int CSSMERR_APPLETP_OCSP_INVALID_ANCHOR_CERT = unchecked((int)-2147408858);
+    public const int CSSMERR_APPLETP_OCSP_SIG_ERROR = unchecked((int)-2147408857);
+    public const int CSSMERR_APPLETP_OCSP_NO_SIGNER = unchecked((int)-2147408856);
+    public const int CSSMERR_APPLETP_OCSP_RESP_MALFORMED_REQ = unchecked((int)-2147408855);
+    public const int CSSMERR_APPLETP_OCSP_RESP_INTERNAL_ERR = unchecked((int)-2147408854);
+    public const int CSSMERR_APPLETP_OCSP_RESP_TRY_LATER = unchecked((int)-2147408853);
+    public const int CSSMERR_APPLETP_OCSP_RESP_SIG_REQUIRED = unchecked((int)-2147408852);
+    public const int CSSMERR_APPLETP_OCSP_RESP_UNAUTHORIZED = unchecked((int)-2147408851);
+    public const int CSSMERR_APPLETP_OCSP_NONCE_MISMATCH = unchecked((int)-2147408850);
+    public const int CSSMERR_APPLETP_CS_BAD_CERT_CHAIN_LENGTH = unchecked((int)-2147408849);
+    public const int CSSMERR_APPLETP_CS_NO_BASIC_CONSTRAINTS = unchecked((int)-2147408848);
+    public const int CSSMERR_APPLETP_CS_BAD_PATH_LENGTH = unchecked((int)-2147408847);
+    public const int CSSMERR_APPLETP_CS_NO_EXTENDED_KEY_USAGE = unchecked((int)-2147408846);
+    public const int CSSMERR_APPLETP_CODE_SIGN_DEVELOPMENT = unchecked((int)-2147408845);
+    public const int CSSMERR_APPLETP_RS_BAD_CERT_CHAIN_LENGTH = unchecked((int)-2147408844);
+    public const int CSSMERR_APPLETP_RS_BAD_EXTENDED_KEY_USAGE = unchecked((int)-2147408843);
+    public const int CSSMERR_APPLETP_TRUST_SETTING_DENY = unchecked((int)-2147408842);
+    public const int CSSMERR_APPLETP_INVALID_EMPTY_SUBJECT = unchecked((int)-2147408841);
+    public const int CSSMERR_APPLETP_UNKNOWN_QUAL_CERT_STATEMENT = unchecked((int)-2147408840);
+    public const int CSSMERR_APPLETP_MISSING_REQUIRED_EXTENSION = unchecked((int)-2147408839);
+    public const int CSSMERR_APPLETP_EXT_KEYUSAGE_NOT_CRITICAL = unchecked((int)-2147408838);
+    public const int CSSMERR_APPLETP_IDENTIFIER_MISSING = unchecked((int)-2147408837);
+    public const int CSSMERR_APPLETP_CA_PIN_MISMATCH = unchecked((int)-2147408836);
+    public const int CSSMERR_APPLETP_LEAF_PIN_MISMATCH = unchecked((int)-2147408835);
+    public const int CSSMERR_APPLE_DOTMAC_REQ_QUEUED = unchecked((int)-2147408796);
+    public const int CSSMERR_APPLE_DOTMAC_REQ_REDIRECT = unchecked((int)-2147408795);
+    public const int CSSMERR_APPLE_DOTMAC_REQ_SERVER_ERR = unchecked((int)-2147408794);
+    public const int CSSMERR_APPLE_DOTMAC_REQ_SERVER_PARAM = unchecked((int)-2147408793);
+    public const int CSSMERR_APPLE_DOTMAC_REQ_SERVER_AUTH = unchecked((int)-2147408792);
+    public const int CSSMERR_APPLE_DOTMAC_REQ_SERVER_UNIMPL = unchecked((int)-2147408791);
+    public const int CSSMERR_APPLE_DOTMAC_REQ_SERVER_NOT_AVAIL = unchecked((int)-2147408790);
+    public const int CSSMERR_APPLE_DOTMAC_REQ_SERVER_ALREADY_EXIST = unchecked((int)-2147408789);
+    public const int CSSMERR_APPLE_DOTMAC_REQ_SERVER_SERVICE_ERROR = unchecked((int)-2147408788);
+    public const int CSSMERR_APPLE_DOTMAC_REQ_IS_PENDING = unchecked((int)-2147408787);
+    public const int CSSMERR_APPLE_DOTMAC_NO_REQ_PENDING = unchecked((int)-2147408786);
+    public const int CSSMERR_APPLE_DOTMAC_CSR_VERIFY_FAIL = unchecked((int)-2147408785);
+    public const int CSSMERR_APPLE_DOTMAC_FAILED_CONSISTENCY_CHECK = unchecked((int)-2147408784);
+    public const uint CSSM_APPLEDL_OPEN_PARAMETERS_VERSION = unchecked((uint)1);
+    public const uint CSSM_APPLECSPDL_DB_LOCK = unchecked((uint)0);
+    public const uint CSSM_APPLECSPDL_DB_UNLOCK = unchecked((uint)1);
+    public const uint CSSM_APPLECSPDL_DB_GET_SETTINGS = unchecked((uint)2);
+    public const uint CSSM_APPLECSPDL_DB_SET_SETTINGS = unchecked((uint)3);
+    public const uint CSSM_APPLECSPDL_DB_IS_LOCKED = unchecked((uint)4);
+    public const uint CSSM_APPLECSPDL_DB_CHANGE_PASSWORD = unchecked((uint)5);
+    public const uint CSSM_APPLECSPDL_DB_GET_HANDLE = unchecked((uint)6);
+    public const uint CSSM_APPLESCPDL_CSP_GET_KEYHANDLE = unchecked((uint)7);
+    public const uint CSSM_APPLE_PRIVATE_CSPDL_CODE_8 = unchecked((uint)8);
+    public const uint CSSM_APPLE_PRIVATE_CSPDL_CODE_9 = unchecked((uint)9);
+    public const uint CSSM_APPLE_PRIVATE_CSPDL_CODE_10 = unchecked((uint)10);
+    public const uint CSSM_APPLE_PRIVATE_CSPDL_CODE_11 = unchecked((uint)11);
+    public const uint CSSM_APPLE_PRIVATE_CSPDL_CODE_12 = unchecked((uint)12);
+    public const uint CSSM_APPLE_PRIVATE_CSPDL_CODE_13 = unchecked((uint)13);
+    public const uint CSSM_APPLE_PRIVATE_CSPDL_CODE_14 = unchecked((uint)14);
+    public const uint CSSM_APPLE_PRIVATE_CSPDL_CODE_15 = unchecked((uint)15);
+    public const uint CSSM_APPLE_PRIVATE_CSPDL_CODE_16 = unchecked((uint)16);
+    public const uint CSSM_APPLE_PRIVATE_CSPDL_CODE_17 = unchecked((uint)17);
+    public const uint CSSM_APPLE_PRIVATE_CSPDL_CODE_18 = unchecked((uint)18);
+    public const uint CSSM_APPLE_PRIVATE_CSPDL_CODE_19 = unchecked((uint)19);
+    public const uint CSSM_APPLE_PRIVATE_CSPDL_CODE_20 = unchecked((uint)20);
+    public const uint CSSM_APPLE_PRIVATE_CSPDL_CODE_21 = unchecked((uint)21);
+    public const uint CSSM_APPLE_PRIVATE_CSPDL_CODE_22 = unchecked((uint)22);
+    public const uint CSSM_APPLE_PRIVATE_CSPDL_CODE_23 = unchecked((uint)23);
+    public const uint CSSM_APPLE_PRIVATE_CSPDL_CODE_24 = unchecked((uint)24);
+    public const uint CSSM_APPLE_PRIVATE_CSPDL_CODE_25 = unchecked((uint)25);
+    public const uint CSSM_APPLE_PRIVATE_CSPDL_CODE_26 = unchecked((uint)26);
+    public const uint CSSM_APPLE_PRIVATE_CSPDL_CODE_27 = unchecked((uint)27);
+    public const uint CSSM_APPLE_PRIVATE_CSPDL_CODE_28 = unchecked((uint)28);
+    public const uint CSSM_APPLECSP_KEYDIGEST = unchecked((uint)256);
+    public const uint CSSM_APPLECSP_PUBKEY = unchecked((uint)257);
+    public const uint CSSM_KEYBLOB_WRAPPED_FORMAT_APPLE_CUSTOM = unchecked((uint)100);
+    public const uint CSSM_KEYBLOB_WRAPPED_FORMAT_OPENSSL = unchecked((uint)101);
+    public const uint CSSM_KEYBLOB_WRAPPED_FORMAT_OPENSSH1 = unchecked((uint)102);
+    public const uint CSSM_ATTRIBUTE_VENDOR_DEFINED = unchecked((uint)8388608);
+    public const uint CSSM_ATTRIBUTE_PUBLIC_KEY = unchecked((uint)1082130432);
+    public const uint CSSM_ATTRIBUTE_FEE_PRIME_TYPE = unchecked((uint)276824065);
+    public const uint CSSM_ATTRIBUTE_FEE_CURVE_TYPE = unchecked((uint)276824066);
+    public const uint CSSM_ATTRIBUTE_ASC_OPTIMIZATION = unchecked((uint)276824067);
+    public const uint CSSM_ATTRIBUTE_RSA_BLINDING = unchecked((uint)276824068);
+    public const uint CSSM_ATTRIBUTE_PARAM_KEY = unchecked((uint)1082130437);
+    public const uint CSSM_ATTRIBUTE_PROMPT = unchecked((uint)545259526);
+    public const uint CSSM_ATTRIBUTE_ALERT_TITLE = unchecked((uint)545259527);
+    public const uint CSSM_ATTRIBUTE_VERIFY_PASSPHRASE = unchecked((uint)276824072);
+    public const uint CSSM_FEE_PRIME_TYPE_DEFAULT = unchecked((uint)0);
+    public const uint CSSM_FEE_PRIME_TYPE_MERSENNE = unchecked((uint)1);
+    public const uint CSSM_FEE_PRIME_TYPE_FEE = unchecked((uint)2);
+    public const uint CSSM_FEE_PRIME_TYPE_GENERAL = unchecked((uint)3);
+    public const uint CSSM_FEE_CURVE_TYPE_DEFAULT = unchecked((uint)0);
+    public const uint CSSM_FEE_CURVE_TYPE_MONTGOMERY = unchecked((uint)1);
+    public const uint CSSM_FEE_CURVE_TYPE_WEIERSTRASS = unchecked((uint)2);
+    public const uint CSSM_FEE_CURVE_TYPE_ANSI_X9_62 = unchecked((uint)3);
+    public const uint CSSM_ASC_OPTIMIZE_DEFAULT = unchecked((uint)0);
+    public const uint CSSM_ASC_OPTIMIZE_SIZE = unchecked((uint)1);
+    public const uint CSSM_ASC_OPTIMIZE_SECURITY = unchecked((uint)2);
+    public const uint CSSM_ASC_OPTIMIZE_TIME = unchecked((uint)3);
+    public const uint CSSM_ASC_OPTIMIZE_TIME_SIZE = unchecked((uint)4);
+    public const uint CSSM_ASC_OPTIMIZE_ASCII = unchecked((uint)5);
+    public const uint CSSM_KEYATTR_PARTIAL = unchecked((uint)65536);
+    public const uint CSSM_KEYATTR_PUBLIC_KEY_ENCRYPT = unchecked((uint)131072);
+    public const uint CSSM_TP_ACTION_REQUIRE_CRL_PER_CERT = unchecked((uint)1);
+    public const uint CSSM_TP_ACTION_FETCH_CRL_FROM_NET = unchecked((uint)2);
+    public const uint CSSM_TP_ACTION_CRL_SUFFICIENT = unchecked((uint)4);
+    public const uint CSSM_TP_ACTION_REQUIRE_CRL_IF_PRESENT = unchecked((uint)8);
+    public const uint CSSM_TP_ACTION_ALLOW_EXPIRED = unchecked((uint)1);
+    public const uint CSSM_TP_ACTION_LEAF_IS_CA = unchecked((uint)2);
+    public const uint CSSM_TP_ACTION_FETCH_CERT_FROM_NET = unchecked((uint)4);
+    public const uint CSSM_TP_ACTION_ALLOW_EXPIRED_ROOT = unchecked((uint)8);
+    public const uint CSSM_TP_ACTION_REQUIRE_REV_PER_CERT = unchecked((uint)16);
+    public const uint CSSM_TP_ACTION_TRUST_SETTINGS = unchecked((uint)32);
+    public const uint CSSM_TP_ACTION_IMPLICIT_ANCHORS = unchecked((uint)64);
+    public const uint CSSM_CERT_STATUS_EXPIRED = unchecked((uint)1);
+    public const uint CSSM_CERT_STATUS_NOT_VALID_YET = unchecked((uint)2);
+    public const uint CSSM_CERT_STATUS_IS_IN_INPUT_CERTS = unchecked((uint)4);
+    public const uint CSSM_CERT_STATUS_IS_IN_ANCHORS = unchecked((uint)8);
+    public const uint CSSM_CERT_STATUS_IS_ROOT = unchecked((uint)16);
+    public const uint CSSM_CERT_STATUS_IS_FROM_NET = unchecked((uint)32);
+    public const uint CSSM_CERT_STATUS_TRUST_SETTINGS_FOUND_USER = unchecked((uint)64);
+    public const uint CSSM_CERT_STATUS_TRUST_SETTINGS_FOUND_ADMIN = unchecked((uint)128);
+    public const uint CSSM_CERT_STATUS_TRUST_SETTINGS_FOUND_SYSTEM = unchecked((uint)256);
+    public const uint CSSM_CERT_STATUS_TRUST_SETTINGS_TRUST = unchecked((uint)512);
+    public const uint CSSM_CERT_STATUS_TRUST_SETTINGS_DENY = unchecked((uint)1024);
+    public const uint CSSM_CERT_STATUS_TRUST_SETTINGS_IGNORED_ERROR = unchecked((uint)2048);
+    public const uint CSSM_EVIDENCE_FORM_APPLE_HEADER = unchecked((uint)-2147483648);
+    public const uint CSSM_EVIDENCE_FORM_APPLE_CERTGROUP = unchecked((uint)-2147483647);
+    public const uint CSSM_EVIDENCE_FORM_APPLE_CERT_INFO = unchecked((uint)-2147483646);
+    public const uint CSSM_APPLEX509CL_OBTAIN_CSR = unchecked((uint)0);
+    public const uint CSSM_APPLEX509CL_VERIFY_CSR = unchecked((uint)1);
+    public const uint kSecUnlockStateStatus = unchecked((uint)1);
+    public const uint kSecReadPermStatus = unchecked((uint)2);
+    public const uint kSecWritePermStatus = unchecked((uint)4);
+    public const ushort SSL_NULL_WITH_NULL_NULL = unchecked((ushort)0);
+    public const ushort SSL_RSA_WITH_NULL_MD5 = unchecked((ushort)1);
+    public const ushort SSL_RSA_WITH_NULL_SHA = unchecked((ushort)2);
+    public const ushort SSL_RSA_EXPORT_WITH_RC4_40_MD5 = unchecked((ushort)3);
+    public const ushort SSL_RSA_WITH_RC4_128_MD5 = unchecked((ushort)4);
+    public const ushort SSL_RSA_WITH_RC4_128_SHA = unchecked((ushort)5);
+    public const ushort SSL_RSA_EXPORT_WITH_RC2_CBC_40_MD5 = unchecked((ushort)6);
+    public const ushort SSL_RSA_WITH_IDEA_CBC_SHA = unchecked((ushort)7);
+    public const ushort SSL_RSA_EXPORT_WITH_DES40_CBC_SHA = unchecked((ushort)8);
+    public const ushort SSL_RSA_WITH_DES_CBC_SHA = unchecked((ushort)9);
+    public const ushort SSL_RSA_WITH_3DES_EDE_CBC_SHA = unchecked((ushort)10);
+    public const ushort SSL_DH_DSS_EXPORT_WITH_DES40_CBC_SHA = unchecked((ushort)11);
+    public const ushort SSL_DH_DSS_WITH_DES_CBC_SHA = unchecked((ushort)12);
+    public const ushort SSL_DH_DSS_WITH_3DES_EDE_CBC_SHA = unchecked((ushort)13);
+    public const ushort SSL_DH_RSA_EXPORT_WITH_DES40_CBC_SHA = unchecked((ushort)14);
+    public const ushort SSL_DH_RSA_WITH_DES_CBC_SHA = unchecked((ushort)15);
+    public const ushort SSL_DH_RSA_WITH_3DES_EDE_CBC_SHA = unchecked((ushort)16);
+    public const ushort SSL_DHE_DSS_EXPORT_WITH_DES40_CBC_SHA = unchecked((ushort)17);
+    public const ushort SSL_DHE_DSS_WITH_DES_CBC_SHA = unchecked((ushort)18);
+    public const ushort SSL_DHE_DSS_WITH_3DES_EDE_CBC_SHA = unchecked((ushort)19);
+    public const ushort SSL_DHE_RSA_EXPORT_WITH_DES40_CBC_SHA = unchecked((ushort)20);
+    public const ushort SSL_DHE_RSA_WITH_DES_CBC_SHA = unchecked((ushort)21);
+    public const ushort SSL_DHE_RSA_WITH_3DES_EDE_CBC_SHA = unchecked((ushort)22);
+    public const ushort SSL_DH_anon_EXPORT_WITH_RC4_40_MD5 = unchecked((ushort)23);
+    public const ushort SSL_DH_anon_WITH_RC4_128_MD5 = unchecked((ushort)24);
+    public const ushort SSL_DH_anon_EXPORT_WITH_DES40_CBC_SHA = unchecked((ushort)25);
+    public const ushort SSL_DH_anon_WITH_DES_CBC_SHA = unchecked((ushort)26);
+    public const ushort SSL_DH_anon_WITH_3DES_EDE_CBC_SHA = unchecked((ushort)27);
+    public const ushort SSL_FORTEZZA_DMS_WITH_NULL_SHA = unchecked((ushort)28);
+    public const ushort SSL_FORTEZZA_DMS_WITH_FORTEZZA_CBC_SHA = unchecked((ushort)29);
+    public const ushort TLS_RSA_WITH_AES_128_CBC_SHA = unchecked((ushort)47);
+    public const ushort TLS_DH_DSS_WITH_AES_128_CBC_SHA = unchecked((ushort)48);
+    public const ushort TLS_DH_RSA_WITH_AES_128_CBC_SHA = unchecked((ushort)49);
+    public const ushort TLS_DHE_DSS_WITH_AES_128_CBC_SHA = unchecked((ushort)50);
+    public const ushort TLS_DHE_RSA_WITH_AES_128_CBC_SHA = unchecked((ushort)51);
+    public const ushort TLS_DH_anon_WITH_AES_128_CBC_SHA = unchecked((ushort)52);
+    public const ushort TLS_RSA_WITH_AES_256_CBC_SHA = unchecked((ushort)53);
+    public const ushort TLS_DH_DSS_WITH_AES_256_CBC_SHA = unchecked((ushort)54);
+    public const ushort TLS_DH_RSA_WITH_AES_256_CBC_SHA = unchecked((ushort)55);
+    public const ushort TLS_DHE_DSS_WITH_AES_256_CBC_SHA = unchecked((ushort)56);
+    public const ushort TLS_DHE_RSA_WITH_AES_256_CBC_SHA = unchecked((ushort)57);
+    public const ushort TLS_DH_anon_WITH_AES_256_CBC_SHA = unchecked((ushort)58);
+    public const ushort TLS_ECDH_ECDSA_WITH_NULL_SHA = unchecked((ushort)-16383);
+    public const ushort TLS_ECDH_ECDSA_WITH_RC4_128_SHA = unchecked((ushort)-16382);
+    public const ushort TLS_ECDH_ECDSA_WITH_3DES_EDE_CBC_SHA = unchecked((ushort)-16381);
+    public const ushort TLS_ECDH_ECDSA_WITH_AES_128_CBC_SHA = unchecked((ushort)-16380);
+    public const ushort TLS_ECDH_ECDSA_WITH_AES_256_CBC_SHA = unchecked((ushort)-16379);
+    public const ushort TLS_ECDHE_ECDSA_WITH_NULL_SHA = unchecked((ushort)-16378);
+    public const ushort TLS_ECDHE_ECDSA_WITH_RC4_128_SHA = unchecked((ushort)-16377);
+    public const ushort TLS_ECDHE_ECDSA_WITH_3DES_EDE_CBC_SHA = unchecked((ushort)-16376);
+    public const ushort TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA = unchecked((ushort)-16375);
+    public const ushort TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA = unchecked((ushort)-16374);
+    public const ushort TLS_ECDH_RSA_WITH_NULL_SHA = unchecked((ushort)-16373);
+    public const ushort TLS_ECDH_RSA_WITH_RC4_128_SHA = unchecked((ushort)-16372);
+    public const ushort TLS_ECDH_RSA_WITH_3DES_EDE_CBC_SHA = unchecked((ushort)-16371);
+    public const ushort TLS_ECDH_RSA_WITH_AES_128_CBC_SHA = unchecked((ushort)-16370);
+    public const ushort TLS_ECDH_RSA_WITH_AES_256_CBC_SHA = unchecked((ushort)-16369);
+    public const ushort TLS_ECDHE_RSA_WITH_NULL_SHA = unchecked((ushort)-16368);
+    public const ushort TLS_ECDHE_RSA_WITH_RC4_128_SHA = unchecked((ushort)-16367);
+    public const ushort TLS_ECDHE_RSA_WITH_3DES_EDE_CBC_SHA = unchecked((ushort)-16366);
+    public const ushort TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA = unchecked((ushort)-16365);
+    public const ushort TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA = unchecked((ushort)-16364);
+    public const ushort TLS_ECDH_anon_WITH_NULL_SHA = unchecked((ushort)-16363);
+    public const ushort TLS_ECDH_anon_WITH_RC4_128_SHA = unchecked((ushort)-16362);
+    public const ushort TLS_ECDH_anon_WITH_3DES_EDE_CBC_SHA = unchecked((ushort)-16361);
+    public const ushort TLS_ECDH_anon_WITH_AES_128_CBC_SHA = unchecked((ushort)-16360);
+    public const ushort TLS_ECDH_anon_WITH_AES_256_CBC_SHA = unchecked((ushort)-16359);
+    public const ushort TLS_ECDHE_PSK_WITH_AES_128_CBC_SHA = unchecked((ushort)-16331);
+    public const ushort TLS_ECDHE_PSK_WITH_AES_256_CBC_SHA = unchecked((ushort)-16330);
+    public const ushort TLS_PSK_WITH_CHACHA20_POLY1305_SHA256 = unchecked((ushort)-13141);
+    public const ushort TLS_ECDHE_PSK_WITH_CHACHA20_POLY1305_SHA256 = unchecked((ushort)-13140);
+    public const ushort TLS_NULL_WITH_NULL_NULL = unchecked((ushort)0);
+    public const ushort TLS_RSA_WITH_NULL_MD5 = unchecked((ushort)1);
+    public const ushort TLS_RSA_WITH_NULL_SHA = unchecked((ushort)2);
+    public const ushort TLS_RSA_WITH_RC4_128_MD5 = unchecked((ushort)4);
+    public const ushort TLS_RSA_WITH_RC4_128_SHA = unchecked((ushort)5);
+    public const ushort TLS_RSA_WITH_3DES_EDE_CBC_SHA = unchecked((ushort)10);
+    public const ushort TLS_RSA_WITH_NULL_SHA256 = unchecked((ushort)59);
+    public const ushort TLS_RSA_WITH_AES_128_CBC_SHA256 = unchecked((ushort)60);
+    public const ushort TLS_RSA_WITH_AES_256_CBC_SHA256 = unchecked((ushort)61);
+    public const ushort TLS_DH_DSS_WITH_3DES_EDE_CBC_SHA = unchecked((ushort)13);
+    public const ushort TLS_DH_RSA_WITH_3DES_EDE_CBC_SHA = unchecked((ushort)16);
+    public const ushort TLS_DHE_DSS_WITH_3DES_EDE_CBC_SHA = unchecked((ushort)19);
+    public const ushort TLS_DHE_RSA_WITH_3DES_EDE_CBC_SHA = unchecked((ushort)22);
+    public const ushort TLS_DH_DSS_WITH_AES_128_CBC_SHA256 = unchecked((ushort)62);
+    public const ushort TLS_DH_RSA_WITH_AES_128_CBC_SHA256 = unchecked((ushort)63);
+    public const ushort TLS_DHE_DSS_WITH_AES_128_CBC_SHA256 = unchecked((ushort)64);
+    public const ushort TLS_DHE_RSA_WITH_AES_128_CBC_SHA256 = unchecked((ushort)103);
+    public const ushort TLS_DH_DSS_WITH_AES_256_CBC_SHA256 = unchecked((ushort)104);
+    public const ushort TLS_DH_RSA_WITH_AES_256_CBC_SHA256 = unchecked((ushort)105);
+    public const ushort TLS_DHE_DSS_WITH_AES_256_CBC_SHA256 = unchecked((ushort)106);
+    public const ushort TLS_DHE_RSA_WITH_AES_256_CBC_SHA256 = unchecked((ushort)107);
+    public const ushort TLS_DH_anon_WITH_RC4_128_MD5 = unchecked((ushort)24);
+    public const ushort TLS_DH_anon_WITH_3DES_EDE_CBC_SHA = unchecked((ushort)27);
+    public const ushort TLS_DH_anon_WITH_AES_128_CBC_SHA256 = unchecked((ushort)108);
+    public const ushort TLS_DH_anon_WITH_AES_256_CBC_SHA256 = unchecked((ushort)109);
+    public const ushort TLS_PSK_WITH_RC4_128_SHA = unchecked((ushort)138);
+    public const ushort TLS_PSK_WITH_3DES_EDE_CBC_SHA = unchecked((ushort)139);
+    public const ushort TLS_PSK_WITH_AES_128_CBC_SHA = unchecked((ushort)140);
+    public const ushort TLS_PSK_WITH_AES_256_CBC_SHA = unchecked((ushort)141);
+    public const ushort TLS_DHE_PSK_WITH_RC4_128_SHA = unchecked((ushort)142);
+    public const ushort TLS_DHE_PSK_WITH_3DES_EDE_CBC_SHA = unchecked((ushort)143);
+    public const ushort TLS_DHE_PSK_WITH_AES_128_CBC_SHA = unchecked((ushort)144);
+    public const ushort TLS_DHE_PSK_WITH_AES_256_CBC_SHA = unchecked((ushort)145);
+    public const ushort TLS_RSA_PSK_WITH_RC4_128_SHA = unchecked((ushort)146);
+    public const ushort TLS_RSA_PSK_WITH_3DES_EDE_CBC_SHA = unchecked((ushort)147);
+    public const ushort TLS_RSA_PSK_WITH_AES_128_CBC_SHA = unchecked((ushort)148);
+    public const ushort TLS_RSA_PSK_WITH_AES_256_CBC_SHA = unchecked((ushort)149);
+    public const ushort TLS_PSK_WITH_NULL_SHA = unchecked((ushort)44);
+    public const ushort TLS_DHE_PSK_WITH_NULL_SHA = unchecked((ushort)45);
+    public const ushort TLS_RSA_PSK_WITH_NULL_SHA = unchecked((ushort)46);
+    public const ushort TLS_RSA_WITH_AES_128_GCM_SHA256 = unchecked((ushort)156);
+    public const ushort TLS_RSA_WITH_AES_256_GCM_SHA384 = unchecked((ushort)157);
+    public const ushort TLS_DHE_RSA_WITH_AES_128_GCM_SHA256 = unchecked((ushort)158);
+    public const ushort TLS_DHE_RSA_WITH_AES_256_GCM_SHA384 = unchecked((ushort)159);
+    public const ushort TLS_DH_RSA_WITH_AES_128_GCM_SHA256 = unchecked((ushort)160);
+    public const ushort TLS_DH_RSA_WITH_AES_256_GCM_SHA384 = unchecked((ushort)161);
+    public const ushort TLS_DHE_DSS_WITH_AES_128_GCM_SHA256 = unchecked((ushort)162);
+    public const ushort TLS_DHE_DSS_WITH_AES_256_GCM_SHA384 = unchecked((ushort)163);
+    public const ushort TLS_DH_DSS_WITH_AES_128_GCM_SHA256 = unchecked((ushort)164);
+    public const ushort TLS_DH_DSS_WITH_AES_256_GCM_SHA384 = unchecked((ushort)165);
+    public const ushort TLS_DH_anon_WITH_AES_128_GCM_SHA256 = unchecked((ushort)166);
+    public const ushort TLS_DH_anon_WITH_AES_256_GCM_SHA384 = unchecked((ushort)167);
+    public const ushort TLS_PSK_WITH_AES_128_GCM_SHA256 = unchecked((ushort)168);
+    public const ushort TLS_PSK_WITH_AES_256_GCM_SHA384 = unchecked((ushort)169);
+    public const ushort TLS_DHE_PSK_WITH_AES_128_GCM_SHA256 = unchecked((ushort)170);
+    public const ushort TLS_DHE_PSK_WITH_AES_256_GCM_SHA384 = unchecked((ushort)171);
+    public const ushort TLS_RSA_PSK_WITH_AES_128_GCM_SHA256 = unchecked((ushort)172);
+    public const ushort TLS_RSA_PSK_WITH_AES_256_GCM_SHA384 = unchecked((ushort)173);
+    public const ushort TLS_PSK_WITH_AES_128_CBC_SHA256 = unchecked((ushort)174);
+    public const ushort TLS_PSK_WITH_AES_256_CBC_SHA384 = unchecked((ushort)175);
+    public const ushort TLS_PSK_WITH_NULL_SHA256 = unchecked((ushort)176);
+    public const ushort TLS_PSK_WITH_NULL_SHA384 = unchecked((ushort)177);
+    public const ushort TLS_DHE_PSK_WITH_AES_128_CBC_SHA256 = unchecked((ushort)178);
+    public const ushort TLS_DHE_PSK_WITH_AES_256_CBC_SHA384 = unchecked((ushort)179);
+    public const ushort TLS_DHE_PSK_WITH_NULL_SHA256 = unchecked((ushort)180);
+    public const ushort TLS_DHE_PSK_WITH_NULL_SHA384 = unchecked((ushort)181);
+    public const ushort TLS_RSA_PSK_WITH_AES_128_CBC_SHA256 = unchecked((ushort)182);
+    public const ushort TLS_RSA_PSK_WITH_AES_256_CBC_SHA384 = unchecked((ushort)183);
+    public const ushort TLS_RSA_PSK_WITH_NULL_SHA256 = unchecked((ushort)184);
+    public const ushort TLS_RSA_PSK_WITH_NULL_SHA384 = unchecked((ushort)185);
+    public const ushort TLS_AES_128_GCM_SHA256 = unchecked((ushort)4865);
+    public const ushort TLS_AES_256_GCM_SHA384 = unchecked((ushort)4866);
+    public const ushort TLS_CHACHA20_POLY1305_SHA256 = unchecked((ushort)4867);
+    public const ushort TLS_AES_128_CCM_SHA256 = unchecked((ushort)4868);
+    public const ushort TLS_AES_128_CCM_8_SHA256 = unchecked((ushort)4869);
+    public const ushort TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA256 = unchecked((ushort)-16349);
+    public const ushort TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA384 = unchecked((ushort)-16348);
+    public const ushort TLS_ECDH_ECDSA_WITH_AES_128_CBC_SHA256 = unchecked((ushort)-16347);
+    public const ushort TLS_ECDH_ECDSA_WITH_AES_256_CBC_SHA384 = unchecked((ushort)-16346);
+    public const ushort TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256 = unchecked((ushort)-16345);
+    public const ushort TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA384 = unchecked((ushort)-16344);
+    public const ushort TLS_ECDH_RSA_WITH_AES_128_CBC_SHA256 = unchecked((ushort)-16343);
+    public const ushort TLS_ECDH_RSA_WITH_AES_256_CBC_SHA384 = unchecked((ushort)-16342);
+    public const ushort TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256 = unchecked((ushort)-16341);
+    public const ushort TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384 = unchecked((ushort)-16340);
+    public const ushort TLS_ECDH_ECDSA_WITH_AES_128_GCM_SHA256 = unchecked((ushort)-16339);
+    public const ushort TLS_ECDH_ECDSA_WITH_AES_256_GCM_SHA384 = unchecked((ushort)-16338);
+    public const ushort TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256 = unchecked((ushort)-16337);
+    public const ushort TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 = unchecked((ushort)-16336);
+    public const ushort TLS_ECDH_RSA_WITH_AES_128_GCM_SHA256 = unchecked((ushort)-16335);
+    public const ushort TLS_ECDH_RSA_WITH_AES_256_GCM_SHA384 = unchecked((ushort)-16334);
+    public const ushort TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256 = unchecked((ushort)-13144);
+    public const ushort TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256 = unchecked((ushort)-13143);
+    public const ushort TLS_EMPTY_RENEGOTIATION_INFO_SCSV = unchecked((ushort)255);
+    public const ushort SSL_RSA_WITH_RC2_CBC_MD5 = unchecked((ushort)-128);
+    public const ushort SSL_RSA_WITH_IDEA_CBC_MD5 = unchecked((ushort)-127);
+    public const ushort SSL_RSA_WITH_DES_CBC_MD5 = unchecked((ushort)-126);
+    public const ushort SSL_RSA_WITH_3DES_EDE_CBC_MD5 = unchecked((ushort)-125);
+    public const ushort SSL_NO_SUCH_CIPHERSUITE = unchecked((ushort)-1);
+    public const int errAuthorizationSuccess = unchecked((int)0);
+    public const int errAuthorizationInvalidSet = unchecked((int)-60001);
+    public const int errAuthorizationInvalidRef = unchecked((int)-60002);
+    public const int errAuthorizationInvalidTag = unchecked((int)-60003);
+    public const int errAuthorizationInvalidPointer = unchecked((int)-60004);
+    public const int errAuthorizationDenied = unchecked((int)-60005);
+    public const int errAuthorizationCanceled = unchecked((int)-60006);
+    public const int errAuthorizationInteractionNotAllowed = unchecked((int)-60007);
+    public const int errAuthorizationInternal = unchecked((int)-60008);
+    public const int errAuthorizationExternalizeNotAllowed = unchecked((int)-60009);
+    public const int errAuthorizationInternalizeNotAllowed = unchecked((int)-60010);
+    public const int errAuthorizationInvalidFlags = unchecked((int)-60011);
+    public const int errAuthorizationToolExecuteFailure = unchecked((int)-60031);
+    public const int errAuthorizationToolEnvironmentError = unchecked((int)-60032);
+    public const int errAuthorizationBadAddress = unchecked((int)-60033);
+    public const uint kAuthorizationFlagCanNotPreAuthorize = unchecked((uint)1);
+    public const uint noSecuritySession = unchecked((uint)0);
+    public const uint callerSecuritySession = unchecked((uint)-1);
+    public const int errSessionSuccess = unchecked((int)0);
+    public const int errSessionInvalidId = unchecked((int)-60500);
+    public const int errSessionInvalidAttributes = unchecked((int)-60501);
+    public const int errSessionAuthorizationDenied = unchecked((int)-60502);
+    public const int errSessionValueNotSet = unchecked((int)-60503);
+    public const int errSessionInternal = unchecked((int)-60008);
+    public const int errSessionInvalidFlags = unchecked((int)-60011);
+    public const uint CSSM_CONTEXT_EVENT_CREATE = unchecked((uint)1);
+    public const uint CSSM_CONTEXT_EVENT_DELETE = unchecked((uint)2);
+    public const uint CSSM_CONTEXT_EVENT_UPDATE = unchecked((uint)3);
+    public const uint CSSM_HINT_NONE = unchecked((uint)0);
+    public const uint CSSM_HINT_ADDRESS_APP = unchecked((uint)1);
+    public const uint CSSM_HINT_ADDRESS_SP = unchecked((uint)2);
+    public const int errSecCSUnimplemented = unchecked((int)-67072);
+    public const int errSecCSInvalidObjectRef = unchecked((int)-67071);
+    public const int errSecCSInvalidFlags = unchecked((int)-67070);
+    public const int errSecCSObjectRequired = unchecked((int)-67069);
+    public const int errSecCSStaticCodeNotFound = unchecked((int)-67068);
+    public const int errSecCSUnsupportedGuestAttributes = unchecked((int)-67067);
+    public const int errSecCSInvalidAttributeValues = unchecked((int)-67066);
+    public const int errSecCSNoSuchCode = unchecked((int)-67065);
+    public const int errSecCSMultipleGuests = unchecked((int)-67064);
+    public const int errSecCSGuestInvalid = unchecked((int)-67063);
+    public const int errSecCSUnsigned = unchecked((int)-67062);
+    public const int errSecCSSignatureFailed = unchecked((int)-67061);
+    public const int errSecCSSignatureNotVerifiable = unchecked((int)-67060);
+    public const int errSecCSSignatureUnsupported = unchecked((int)-67059);
+    public const int errSecCSBadDictionaryFormat = unchecked((int)-67058);
+    public const int errSecCSResourcesNotSealed = unchecked((int)-67057);
+    public const int errSecCSResourcesNotFound = unchecked((int)-67056);
+    public const int errSecCSResourcesInvalid = unchecked((int)-67055);
+    public const int errSecCSBadResource = unchecked((int)-67054);
+    public const int errSecCSResourceRulesInvalid = unchecked((int)-67053);
+    public const int errSecCSReqInvalid = unchecked((int)-67052);
+    public const int errSecCSReqUnsupported = unchecked((int)-67051);
+    public const int errSecCSReqFailed = unchecked((int)-67050);
+    public const int errSecCSBadObjectFormat = unchecked((int)-67049);
+    public const int errSecCSInternalError = unchecked((int)-67048);
+    public const int errSecCSHostReject = unchecked((int)-67047);
+    public const int errSecCSNotAHost = unchecked((int)-67046);
+    public const int errSecCSSignatureInvalid = unchecked((int)-67045);
+    public const int errSecCSHostProtocolRelativePath = unchecked((int)-67044);
+    public const int errSecCSHostProtocolContradiction = unchecked((int)-67043);
+    public const int errSecCSHostProtocolDedicationError = unchecked((int)-67042);
+    public const int errSecCSHostProtocolNotProxy = unchecked((int)-67041);
+    public const int errSecCSHostProtocolStateError = unchecked((int)-67040);
+    public const int errSecCSHostProtocolUnrelated = unchecked((int)-67039);
+    public const int errSecCSNotSupported = unchecked((int)-67037);
+    public const int errSecCSCMSTooLarge = unchecked((int)-67036);
+    public const int errSecCSHostProtocolInvalidHash = unchecked((int)-67035);
+    public const int errSecCSStaticCodeChanged = unchecked((int)-67034);
+    public const int errSecCSDBDenied = unchecked((int)-67033);
+    public const int errSecCSDBAccess = unchecked((int)-67032);
+    public const int errSecCSSigDBDenied = unchecked((int)-67033);
+    public const int errSecCSSigDBAccess = unchecked((int)-67032);
+    public const int errSecCSHostProtocolInvalidAttribute = unchecked((int)-67031);
+    public const int errSecCSInfoPlistFailed = unchecked((int)-67030);
+    public const int errSecCSNoMainExecutable = unchecked((int)-67029);
+    public const int errSecCSBadBundleFormat = unchecked((int)-67028);
+    public const int errSecCSNoMatches = unchecked((int)-67027);
+    public const int errSecCSFileHardQuarantined = unchecked((int)-67026);
+    public const int errSecCSOutdated = unchecked((int)-67025);
+    public const int errSecCSDbCorrupt = unchecked((int)-67024);
+    public const int errSecCSResourceDirectoryFailed = unchecked((int)-67023);
+    public const int errSecCSUnsignedNestedCode = unchecked((int)-67022);
+    public const int errSecCSBadNestedCode = unchecked((int)-67021);
+    public const int errSecCSBadCallbackValue = unchecked((int)-67020);
+    public const int errSecCSHelperFailed = unchecked((int)-67019);
+    public const int errSecCSVetoed = unchecked((int)-67018);
+    public const int errSecCSBadLVArch = unchecked((int)-67017);
+    public const int errSecCSResourceNotSupported = unchecked((int)-67016);
+    public const int errSecCSRegularFile = unchecked((int)-67015);
+    public const int errSecCSUnsealedAppRoot = unchecked((int)-67014);
+    public const int errSecCSWeakResourceRules = unchecked((int)-67013);
+    public const int errSecCSDSStoreSymlink = unchecked((int)-67012);
+    public const int errSecCSAmbiguousBundleFormat = unchecked((int)-67011);
+    public const int errSecCSBadMainExecutable = unchecked((int)-67010);
+    public const int errSecCSBadFrameworkVersion = unchecked((int)-67009);
+    public const int errSecCSUnsealedFrameworkRoot = unchecked((int)-67008);
+    public const int errSecCSWeakResourceEnvelope = unchecked((int)-67007);
+    public const int errSecCSCancelled = unchecked((int)-67006);
+    public const int errSecCSInvalidPlatform = unchecked((int)-67005);
+    public const int errSecCSTooBig = unchecked((int)-67004);
+    public const int errSecCSInvalidSymlink = unchecked((int)-67003);
+    public const int errSecCSNotAppLike = unchecked((int)-67002);
+    public const int errSecCSBadDiskImageFormat = unchecked((int)-67001);
+    public const int errSecCSUnsupportedDigestAlgorithm = unchecked((int)-67000);
+    public const int errSecCSInvalidAssociatedFileData = unchecked((int)-66999);
+    public const int errSecCSInvalidTeamIdentifier = unchecked((int)-66998);
+    public const int errSecCSBadTeamIdentifier = unchecked((int)-66997);
+    public const int errSecCSSignatureUntrusted = unchecked((int)-66996);
+    public const int errSecMultipleExecSegments = unchecked((int)-66995);
+    public const int errSecCSInvalidEntitlements = unchecked((int)-66994);
+    public const int errSecCSInvalidRuntimeVersion = unchecked((int)-66993);
+    public const int errSecCSRevokedNotarization = unchecked((int)-66992);
+    public const int errSecCSCMSConstructionFailed = unchecked((int)-66991);
+    public const int errSecCSRemoteSignerFailed = unchecked((int)-66990);
+    public const uint kSecNoGuest = unchecked((uint)0);
+    public const uint kSecCSCheckAllArchitectures = unchecked((uint)1);
+    public const uint kSecCSDoNotValidateExecutable = unchecked((uint)2);
+    public const uint kSecCSDoNotValidateResources = unchecked((uint)4);
+    public const uint kSecCSBasicValidateOnly = unchecked((uint)6);
+    public const uint kSecCSCheckNestedCode = unchecked((uint)8);
+    public const uint kSecCSStrictValidate = unchecked((uint)16);
+    public const uint kSecCSFullReport = unchecked((uint)32);
+    public const uint kSecCSCheckGatekeeperArchitectures = unchecked((uint)65);
+    public const uint kSecCSRestrictSymlinks = unchecked((uint)128);
+    public const uint kSecCSRestrictToAppLike = unchecked((uint)256);
+    public const uint kSecCSRestrictSidebandData = unchecked((uint)512);
+    public const uint kSecCSUseSoftwareSigningCert = unchecked((uint)1024);
+    public const uint kSecCSValidatePEH = unchecked((uint)2048);
+    public const uint kSecCSSingleThreaded = unchecked((uint)4096);
+    public const uint kSecCSAllowNetworkAccess = unchecked((uint)65536);
+    public const uint kSecCSFastExecutableValidation = unchecked((uint)131072);
+    public const uint kSecCSUseAllArchitectures = unchecked((uint)1);
+    public const uint kSecCSInternalInformation = unchecked((uint)1);
+    public const uint kSecCSSigningInformation = unchecked((uint)2);
+    public const uint kSecCSRequirementInformation = unchecked((uint)4);
+    public const uint kSecCSDynamicInformation = unchecked((uint)8);
+    public const uint kSecCSContentInformation = unchecked((uint)16);
+    public const uint kSecCSSkipResourceDirectory = unchecked((uint)32);
+    public const uint kSecCSCalculateCMSDigest = unchecked((uint)64);
+    public const uint kSecCSDedicatedHost = unchecked((uint)1);
+    public const uint kSecCSGenerateGuestHash = unchecked((uint)2);
+    public const long kSecTransformErrorAttributeNotFound = unchecked((long)1);
+    public const long kSecTransformErrorInvalidOperation = unchecked((long)2);
+    public const long kSecTransformErrorNotInitializedCorrectly = unchecked((long)3);
+    public const long kSecTransformErrorMoreThanOneOutput = unchecked((long)4);
+    public const long kSecTransformErrorInvalidInputDictionary = unchecked((long)5);
+    public const long kSecTransformErrorInvalidAlgorithm = unchecked((long)6);
+    public const long kSecTransformErrorInvalidLength = unchecked((long)7);
+    public const long kSecTransformErrorInvalidType = unchecked((long)8);
+    public const long kSecTransformErrorInvalidInput = unchecked((long)10);
+    public const long kSecTransformErrorNameAlreadyRegistered = unchecked((long)11);
+    public const long kSecTransformErrorUnsupportedAttribute = unchecked((long)12);
+    public const long kSecTransformOperationNotSupportedOnGroup = unchecked((long)13);
+    public const long kSecTransformErrorMissingParameter = unchecked((long)14);
+    public const long kSecTransformErrorInvalidConnection = unchecked((long)15);
+    public const long kSecTransformTransformIsExecuting = unchecked((long)16);
+    public const long kSecTransformInvalidOverride = unchecked((long)17);
+    public const long kSecTransformTransformIsNotRegistered = unchecked((long)18);
+    public const long kSecTransformErrorAbortInProgress = unchecked((long)19);
+    public const long kSecTransformErrorAborted = unchecked((long)20);
+    public const long kSecTransformInvalidArgument = unchecked((long)21);
+    public const uint kAuthorizationPluginInterfaceVersion = unchecked((uint)0);
+    public const uint kAuthorizationCallbacksVersion = unchecked((uint)4);
     private static class Cache_SecCopyErrorMessageString { internal static nint Value; }
     public static void* SecCopyErrorMessageString(int arg_status, void* arg_reserved) =>
         ((delegate* unmanaged<int, void*, void*>) ObjCRuntime.Export(ref Cache_SecCopyErrorMessageString.Value, Native.Library, "SecCopyErrorMessageString"))(arg_status, arg_reserved);
@@ -2079,14 +4688,14 @@ public static unsafe partial class Security
     public static int SecAccessCreate(void* arg_descriptor, void* arg_trustedlist, void** arg_accessRef) =>
         ((delegate* unmanaged<void*, void*, void**, int>) ObjCRuntime.Export(ref Cache_SecAccessCreate.Value, Native.Library, "SecAccessCreate"))(arg_descriptor, arg_trustedlist, arg_accessRef);
     private static class Cache_SecAccessCreateFromOwnerAndACL { internal static nint Value; }
-    public static int SecAccessCreateFromOwnerAndACL(Security.cssm_acl_owner_prototype* arg_owner, uint arg_aclCount, void* arg_acls, void** arg_accessRef) =>
-        ((delegate* unmanaged<Security.cssm_acl_owner_prototype*, uint, void*, void**, int>) ObjCRuntime.Export(ref Cache_SecAccessCreateFromOwnerAndACL.Value, Native.Library, "SecAccessCreateFromOwnerAndACL"))(arg_owner, arg_aclCount, arg_acls, arg_accessRef);
+    public static int SecAccessCreateFromOwnerAndACL(Security.cssm_acl_owner_prototype* arg_owner, uint arg_aclCount, Security.cssm_acl_entry_info* arg_acls, void** arg_accessRef) =>
+        ((delegate* unmanaged<Security.cssm_acl_owner_prototype*, uint, Security.cssm_acl_entry_info*, void**, int>) ObjCRuntime.Export(ref Cache_SecAccessCreateFromOwnerAndACL.Value, Native.Library, "SecAccessCreateFromOwnerAndACL"))(arg_owner, arg_aclCount, arg_acls, arg_accessRef);
     private static class Cache_SecAccessCreateWithOwnerAndACL { internal static nint Value; }
     public static void* SecAccessCreateWithOwnerAndACL(uint arg_userId, uint arg_groupId, uint arg_ownerType, void* arg_acls, void** arg_error) =>
         ((delegate* unmanaged<uint, uint, uint, void*, void**, void*>) ObjCRuntime.Export(ref Cache_SecAccessCreateWithOwnerAndACL.Value, Native.Library, "SecAccessCreateWithOwnerAndACL"))(arg_userId, arg_groupId, arg_ownerType, arg_acls, arg_error);
     private static class Cache_SecAccessGetOwnerAndACL { internal static nint Value; }
-    public static int SecAccessGetOwnerAndACL(void* arg_accessRef, Security.cssm_acl_owner_prototype** arg_owner, uint* arg_aclCount, void** arg_acls) =>
-        ((delegate* unmanaged<void*, Security.cssm_acl_owner_prototype**, uint*, void**, int>) ObjCRuntime.Export(ref Cache_SecAccessGetOwnerAndACL.Value, Native.Library, "SecAccessGetOwnerAndACL"))(arg_accessRef, arg_owner, arg_aclCount, arg_acls);
+    public static int SecAccessGetOwnerAndACL(void* arg_accessRef, Security.cssm_acl_owner_prototype** arg_owner, uint* arg_aclCount, Security.cssm_acl_entry_info** arg_acls) =>
+        ((delegate* unmanaged<void*, Security.cssm_acl_owner_prototype**, uint*, Security.cssm_acl_entry_info**, int>) ObjCRuntime.Export(ref Cache_SecAccessGetOwnerAndACL.Value, Native.Library, "SecAccessGetOwnerAndACL"))(arg_accessRef, arg_owner, arg_aclCount, arg_acls);
     private static class Cache_SecAccessCopyOwnerAndACL { internal static nint Value; }
     public static int SecAccessCopyOwnerAndACL(void* arg_accessRef, uint* arg_userId, uint* arg_groupId, uint* arg_ownerType, void** arg_aclList) =>
         ((delegate* unmanaged<void*, uint*, uint*, uint*, void**, int>) ObjCRuntime.Export(ref Cache_SecAccessCopyOwnerAndACL.Value, Native.Library, "SecAccessCopyOwnerAndACL"))(arg_accessRef, arg_userId, arg_groupId, arg_ownerType, arg_aclList);
@@ -2109,8 +4718,8 @@ public static unsafe partial class Security
     public static int SecKeyGenerate(void* arg_keychainRef, uint arg_algorithm, uint arg_keySizeInBits, ulong arg_contextHandle, uint arg_keyUsage, uint arg_keyAttr, void* arg_initialAccess, void** arg_keyRef) =>
         ((delegate* unmanaged<void*, uint, uint, ulong, uint, uint, void*, void**, int>) ObjCRuntime.Export(ref Cache_SecKeyGenerate.Value, Native.Library, "SecKeyGenerate"))(arg_keychainRef, arg_algorithm, arg_keySizeInBits, arg_contextHandle, arg_keyUsage, arg_keyAttr, arg_initialAccess, arg_keyRef);
     private static class Cache_SecKeyGetCSSMKey { internal static nint Value; }
-    public static int SecKeyGetCSSMKey(void* arg_key, void** arg_cssmKey) =>
-        ((delegate* unmanaged<void*, void**, int>) ObjCRuntime.Export(ref Cache_SecKeyGetCSSMKey.Value, Native.Library, "SecKeyGetCSSMKey"))(arg_key, arg_cssmKey);
+    public static int SecKeyGetCSSMKey(void* arg_key, Security.cssm_key** arg_cssmKey) =>
+        ((delegate* unmanaged<void*, Security.cssm_key**, int>) ObjCRuntime.Export(ref Cache_SecKeyGetCSSMKey.Value, Native.Library, "SecKeyGetCSSMKey"))(arg_key, arg_cssmKey);
     private static class Cache_SecKeyGetCSPHandle { internal static nint Value; }
     public static int SecKeyGetCSPHandle(void* arg_keyRef, long* arg_cspHandle) =>
         ((delegate* unmanaged<void*, long*, int>) ObjCRuntime.Export(ref Cache_SecKeyGetCSPHandle.Value, Native.Library, "SecKeyGetCSPHandle"))(arg_keyRef, arg_cspHandle);
@@ -2658,11 +5267,11 @@ public static unsafe partial class Security
     public static int AuthorizationCopyInfo(void* arg_authorization, sbyte* arg_tag, Security.AuthorizationItemSet** arg_info) =>
         ((delegate* unmanaged<void*, sbyte*, Security.AuthorizationItemSet**, int>) ObjCRuntime.Export(ref Cache_AuthorizationCopyInfo.Value, Native.Library, "AuthorizationCopyInfo"))(arg_authorization, arg_tag, arg_info);
     private static class Cache_AuthorizationMakeExternalForm { internal static nint Value; }
-    public static int AuthorizationMakeExternalForm(void* arg_authorization, void* arg_extForm) =>
-        ((delegate* unmanaged<void*, void*, int>) ObjCRuntime.Export(ref Cache_AuthorizationMakeExternalForm.Value, Native.Library, "AuthorizationMakeExternalForm"))(arg_authorization, arg_extForm);
+    public static int AuthorizationMakeExternalForm(void* arg_authorization, Security.AuthorizationExternalForm* arg_extForm) =>
+        ((delegate* unmanaged<void*, Security.AuthorizationExternalForm*, int>) ObjCRuntime.Export(ref Cache_AuthorizationMakeExternalForm.Value, Native.Library, "AuthorizationMakeExternalForm"))(arg_authorization, arg_extForm);
     private static class Cache_AuthorizationCreateFromExternalForm { internal static nint Value; }
-    public static int AuthorizationCreateFromExternalForm(void* arg_extForm, void** arg_authorization) =>
-        ((delegate* unmanaged<void*, void**, int>) ObjCRuntime.Export(ref Cache_AuthorizationCreateFromExternalForm.Value, Native.Library, "AuthorizationCreateFromExternalForm"))(arg_extForm, arg_authorization);
+    public static int AuthorizationCreateFromExternalForm(Security.AuthorizationExternalForm* arg_extForm, void** arg_authorization) =>
+        ((delegate* unmanaged<Security.AuthorizationExternalForm*, void**, int>) ObjCRuntime.Export(ref Cache_AuthorizationCreateFromExternalForm.Value, Native.Library, "AuthorizationCreateFromExternalForm"))(arg_extForm, arg_authorization);
     private static class Cache_AuthorizationFreeItemSet { internal static nint Value; }
     public static int AuthorizationFreeItemSet(Security.AuthorizationItemSet* arg_set) =>
         ((delegate* unmanaged<Security.AuthorizationItemSet*, int>) ObjCRuntime.Export(ref Cache_AuthorizationFreeItemSet.Value, Native.Library, "AuthorizationFreeItemSet"))(arg_set);
@@ -2679,26 +5288,26 @@ public static unsafe partial class Security
     public static int SessionCreate(Security.SessionCreationFlags arg_flags, Security.SessionAttributeBits arg_attributes) =>
         ((delegate* unmanaged<Security.SessionCreationFlags, Security.SessionAttributeBits, int>) ObjCRuntime.Export(ref Cache_SessionCreate.Value, Native.Library, "SessionCreate"))(arg_flags, arg_attributes);
     private static class Cache_CSSM_Init { internal static nint Value; }
-    public static int CSSM_Init(Security.cssm_version* arg_Version, uint arg_Scope, void* arg_CallerGuid, uint arg_KeyHierarchy, uint* arg_PvcPolicy, void* arg_Reserved) =>
-        ((delegate* unmanaged<Security.cssm_version*, uint, void*, uint, uint*, void*, int>) ObjCRuntime.Export(ref Cache_CSSM_Init.Value, Native.Library, "CSSM_Init"))(arg_Version, arg_Scope, arg_CallerGuid, arg_KeyHierarchy, arg_PvcPolicy, arg_Reserved);
+    public static int CSSM_Init(Security.cssm_version* arg_Version, uint arg_Scope, Security.cssm_guid* arg_CallerGuid, uint arg_KeyHierarchy, uint* arg_PvcPolicy, void* arg_Reserved) =>
+        ((delegate* unmanaged<Security.cssm_version*, uint, Security.cssm_guid*, uint, uint*, void*, int>) ObjCRuntime.Export(ref Cache_CSSM_Init.Value, Native.Library, "CSSM_Init"))(arg_Version, arg_Scope, arg_CallerGuid, arg_KeyHierarchy, arg_PvcPolicy, arg_Reserved);
     private static class Cache_CSSM_Terminate { internal static nint Value; }
     public static int CSSM_Terminate() =>
         ((delegate* unmanaged<int>) ObjCRuntime.Export(ref Cache_CSSM_Terminate.Value, Native.Library, "CSSM_Terminate"))();
     private static class Cache_CSSM_ModuleLoad { internal static nint Value; }
-    public static int CSSM_ModuleLoad(void* arg_ModuleGuid, uint arg_KeyHierarchy, void* arg_AppNotifyCallback, void* arg_AppNotifyCallbackCtx) =>
-        ((delegate* unmanaged<void*, uint, void*, void*, int>) ObjCRuntime.Export(ref Cache_CSSM_ModuleLoad.Value, Native.Library, "CSSM_ModuleLoad"))(arg_ModuleGuid, arg_KeyHierarchy, arg_AppNotifyCallback, arg_AppNotifyCallbackCtx);
+    public static int CSSM_ModuleLoad(Security.cssm_guid* arg_ModuleGuid, uint arg_KeyHierarchy, void* arg_AppNotifyCallback, void* arg_AppNotifyCallbackCtx) =>
+        ((delegate* unmanaged<Security.cssm_guid*, uint, void*, void*, int>) ObjCRuntime.Export(ref Cache_CSSM_ModuleLoad.Value, Native.Library, "CSSM_ModuleLoad"))(arg_ModuleGuid, arg_KeyHierarchy, arg_AppNotifyCallback, arg_AppNotifyCallbackCtx);
     private static class Cache_CSSM_ModuleUnload { internal static nint Value; }
-    public static int CSSM_ModuleUnload(void* arg_ModuleGuid, void* arg_AppNotifyCallback, void* arg_AppNotifyCallbackCtx) =>
-        ((delegate* unmanaged<void*, void*, void*, int>) ObjCRuntime.Export(ref Cache_CSSM_ModuleUnload.Value, Native.Library, "CSSM_ModuleUnload"))(arg_ModuleGuid, arg_AppNotifyCallback, arg_AppNotifyCallbackCtx);
+    public static int CSSM_ModuleUnload(Security.cssm_guid* arg_ModuleGuid, void* arg_AppNotifyCallback, void* arg_AppNotifyCallbackCtx) =>
+        ((delegate* unmanaged<Security.cssm_guid*, void*, void*, int>) ObjCRuntime.Export(ref Cache_CSSM_ModuleUnload.Value, Native.Library, "CSSM_ModuleUnload"))(arg_ModuleGuid, arg_AppNotifyCallback, arg_AppNotifyCallbackCtx);
     private static class Cache_CSSM_Introduce { internal static nint Value; }
-    public static int CSSM_Introduce(void* arg_ModuleID, uint arg_KeyHierarchy) =>
-        ((delegate* unmanaged<void*, uint, int>) ObjCRuntime.Export(ref Cache_CSSM_Introduce.Value, Native.Library, "CSSM_Introduce"))(arg_ModuleID, arg_KeyHierarchy);
+    public static int CSSM_Introduce(Security.cssm_guid* arg_ModuleID, uint arg_KeyHierarchy) =>
+        ((delegate* unmanaged<Security.cssm_guid*, uint, int>) ObjCRuntime.Export(ref Cache_CSSM_Introduce.Value, Native.Library, "CSSM_Introduce"))(arg_ModuleID, arg_KeyHierarchy);
     private static class Cache_CSSM_Unintroduce { internal static nint Value; }
-    public static int CSSM_Unintroduce(void* arg_ModuleID) =>
-        ((delegate* unmanaged<void*, int>) ObjCRuntime.Export(ref Cache_CSSM_Unintroduce.Value, Native.Library, "CSSM_Unintroduce"))(arg_ModuleID);
+    public static int CSSM_Unintroduce(Security.cssm_guid* arg_ModuleID) =>
+        ((delegate* unmanaged<Security.cssm_guid*, int>) ObjCRuntime.Export(ref Cache_CSSM_Unintroduce.Value, Native.Library, "CSSM_Unintroduce"))(arg_ModuleID);
     private static class Cache_CSSM_ModuleAttach { internal static nint Value; }
-    public static int CSSM_ModuleAttach(void* arg_ModuleGuid, Security.cssm_version* arg_Version, Security.cssm_memory_funcs* arg_MemoryFuncs, uint arg_SubserviceID, uint arg_SubServiceType, uint arg_AttachFlags, uint arg_KeyHierarchy, void* arg_FunctionTable, uint arg_NumFunctionTable, void* arg_Reserved, long* arg_NewModuleHandle) =>
-        ((delegate* unmanaged<void*, Security.cssm_version*, Security.cssm_memory_funcs*, uint, uint, uint, uint, void*, uint, void*, long*, int>) ObjCRuntime.Export(ref Cache_CSSM_ModuleAttach.Value, Native.Library, "CSSM_ModuleAttach"))(arg_ModuleGuid, arg_Version, arg_MemoryFuncs, arg_SubserviceID, arg_SubServiceType, arg_AttachFlags, arg_KeyHierarchy, arg_FunctionTable, arg_NumFunctionTable, arg_Reserved, arg_NewModuleHandle);
+    public static int CSSM_ModuleAttach(Security.cssm_guid* arg_ModuleGuid, Security.cssm_version* arg_Version, Security.cssm_memory_funcs* arg_MemoryFuncs, uint arg_SubserviceID, uint arg_SubServiceType, uint arg_AttachFlags, uint arg_KeyHierarchy, Security.cssm_func_name_addr* arg_FunctionTable, uint arg_NumFunctionTable, void* arg_Reserved, long* arg_NewModuleHandle) =>
+        ((delegate* unmanaged<Security.cssm_guid*, Security.cssm_version*, Security.cssm_memory_funcs*, uint, uint, uint, uint, Security.cssm_func_name_addr*, uint, void*, long*, int>) ObjCRuntime.Export(ref Cache_CSSM_ModuleAttach.Value, Native.Library, "CSSM_ModuleAttach"))(arg_ModuleGuid, arg_Version, arg_MemoryFuncs, arg_SubserviceID, arg_SubServiceType, arg_AttachFlags, arg_KeyHierarchy, arg_FunctionTable, arg_NumFunctionTable, arg_Reserved, arg_NewModuleHandle);
     private static class Cache_CSSM_ModuleDetach { internal static nint Value; }
     public static int CSSM_ModuleDetach(long arg_ModuleHandle) =>
         ((delegate* unmanaged<long, int>) ObjCRuntime.Export(ref Cache_CSSM_ModuleDetach.Value, Native.Library, "CSSM_ModuleDetach"))(arg_ModuleHandle);
@@ -2709,44 +5318,44 @@ public static unsafe partial class Security
     public static int CSSM_GetPrivilege(ulong* arg_Privilege) =>
         ((delegate* unmanaged<ulong*, int>) ObjCRuntime.Export(ref Cache_CSSM_GetPrivilege.Value, Native.Library, "CSSM_GetPrivilege"))(arg_Privilege);
     private static class Cache_CSSM_GetModuleGUIDFromHandle { internal static nint Value; }
-    public static int CSSM_GetModuleGUIDFromHandle(long arg_ModuleHandle, void* arg_ModuleGUID) =>
-        ((delegate* unmanaged<long, void*, int>) ObjCRuntime.Export(ref Cache_CSSM_GetModuleGUIDFromHandle.Value, Native.Library, "CSSM_GetModuleGUIDFromHandle"))(arg_ModuleHandle, arg_ModuleGUID);
+    public static int CSSM_GetModuleGUIDFromHandle(long arg_ModuleHandle, Security.cssm_guid* arg_ModuleGUID) =>
+        ((delegate* unmanaged<long, Security.cssm_guid*, int>) ObjCRuntime.Export(ref Cache_CSSM_GetModuleGUIDFromHandle.Value, Native.Library, "CSSM_GetModuleGUIDFromHandle"))(arg_ModuleHandle, arg_ModuleGUID);
     private static class Cache_CSSM_GetSubserviceUIDFromHandle { internal static nint Value; }
-    public static int CSSM_GetSubserviceUIDFromHandle(long arg_ModuleHandle, void* arg_SubserviceUID) =>
-        ((delegate* unmanaged<long, void*, int>) ObjCRuntime.Export(ref Cache_CSSM_GetSubserviceUIDFromHandle.Value, Native.Library, "CSSM_GetSubserviceUIDFromHandle"))(arg_ModuleHandle, arg_SubserviceUID);
+    public static int CSSM_GetSubserviceUIDFromHandle(long arg_ModuleHandle, Security.cssm_subservice_uid* arg_SubserviceUID) =>
+        ((delegate* unmanaged<long, Security.cssm_subservice_uid*, int>) ObjCRuntime.Export(ref Cache_CSSM_GetSubserviceUIDFromHandle.Value, Native.Library, "CSSM_GetSubserviceUIDFromHandle"))(arg_ModuleHandle, arg_SubserviceUID);
     private static class Cache_CSSM_ListAttachedModuleManagers { internal static nint Value; }
-    public static int CSSM_ListAttachedModuleManagers(uint* arg_NumberOfModuleManagers, void* arg_ModuleManagerGuids) =>
-        ((delegate* unmanaged<uint*, void*, int>) ObjCRuntime.Export(ref Cache_CSSM_ListAttachedModuleManagers.Value, Native.Library, "CSSM_ListAttachedModuleManagers"))(arg_NumberOfModuleManagers, arg_ModuleManagerGuids);
+    public static int CSSM_ListAttachedModuleManagers(uint* arg_NumberOfModuleManagers, Security.cssm_guid* arg_ModuleManagerGuids) =>
+        ((delegate* unmanaged<uint*, Security.cssm_guid*, int>) ObjCRuntime.Export(ref Cache_CSSM_ListAttachedModuleManagers.Value, Native.Library, "CSSM_ListAttachedModuleManagers"))(arg_NumberOfModuleManagers, arg_ModuleManagerGuids);
     private static class Cache_CSSM_GetAPIMemoryFunctions { internal static nint Value; }
     public static int CSSM_GetAPIMemoryFunctions(long arg_AddInHandle, Security.cssm_memory_funcs* arg_AppMemoryFuncs) =>
         ((delegate* unmanaged<long, Security.cssm_memory_funcs*, int>) ObjCRuntime.Export(ref Cache_CSSM_GetAPIMemoryFunctions.Value, Native.Library, "CSSM_GetAPIMemoryFunctions"))(arg_AddInHandle, arg_AppMemoryFuncs);
     private static class Cache_CSSM_CSP_CreateSignatureContext { internal static nint Value; }
-    public static int CSSM_CSP_CreateSignatureContext(long arg_CSPHandle, uint arg_AlgorithmID, void* arg_AccessCred, void* arg_Key, ulong* arg_NewContextHandle) =>
-        ((delegate* unmanaged<long, uint, void*, void*, ulong*, int>) ObjCRuntime.Export(ref Cache_CSSM_CSP_CreateSignatureContext.Value, Native.Library, "CSSM_CSP_CreateSignatureContext"))(arg_CSPHandle, arg_AlgorithmID, arg_AccessCred, arg_Key, arg_NewContextHandle);
+    public static int CSSM_CSP_CreateSignatureContext(long arg_CSPHandle, uint arg_AlgorithmID, void* arg_AccessCred, Security.cssm_key* arg_Key, ulong* arg_NewContextHandle) =>
+        ((delegate* unmanaged<long, uint, void*, Security.cssm_key*, ulong*, int>) ObjCRuntime.Export(ref Cache_CSSM_CSP_CreateSignatureContext.Value, Native.Library, "CSSM_CSP_CreateSignatureContext"))(arg_CSPHandle, arg_AlgorithmID, arg_AccessCred, arg_Key, arg_NewContextHandle);
     private static class Cache_CSSM_CSP_CreateSymmetricContext { internal static nint Value; }
-    public static int CSSM_CSP_CreateSymmetricContext(long arg_CSPHandle, uint arg_AlgorithmID, uint arg_Mode, void* arg_AccessCred, void* arg_Key, Security.cssm_data* arg_InitVector, uint arg_Padding, void* arg_Reserved, ulong* arg_NewContextHandle) =>
-        ((delegate* unmanaged<long, uint, uint, void*, void*, Security.cssm_data*, uint, void*, ulong*, int>) ObjCRuntime.Export(ref Cache_CSSM_CSP_CreateSymmetricContext.Value, Native.Library, "CSSM_CSP_CreateSymmetricContext"))(arg_CSPHandle, arg_AlgorithmID, arg_Mode, arg_AccessCred, arg_Key, arg_InitVector, arg_Padding, arg_Reserved, arg_NewContextHandle);
+    public static int CSSM_CSP_CreateSymmetricContext(long arg_CSPHandle, uint arg_AlgorithmID, uint arg_Mode, void* arg_AccessCred, Security.cssm_key* arg_Key, Security.cssm_data* arg_InitVector, uint arg_Padding, void* arg_Reserved, ulong* arg_NewContextHandle) =>
+        ((delegate* unmanaged<long, uint, uint, void*, Security.cssm_key*, Security.cssm_data*, uint, void*, ulong*, int>) ObjCRuntime.Export(ref Cache_CSSM_CSP_CreateSymmetricContext.Value, Native.Library, "CSSM_CSP_CreateSymmetricContext"))(arg_CSPHandle, arg_AlgorithmID, arg_Mode, arg_AccessCred, arg_Key, arg_InitVector, arg_Padding, arg_Reserved, arg_NewContextHandle);
     private static class Cache_CSSM_CSP_CreateDigestContext { internal static nint Value; }
     public static int CSSM_CSP_CreateDigestContext(long arg_CSPHandle, uint arg_AlgorithmID, ulong* arg_NewContextHandle) =>
         ((delegate* unmanaged<long, uint, ulong*, int>) ObjCRuntime.Export(ref Cache_CSSM_CSP_CreateDigestContext.Value, Native.Library, "CSSM_CSP_CreateDigestContext"))(arg_CSPHandle, arg_AlgorithmID, arg_NewContextHandle);
     private static class Cache_CSSM_CSP_CreateMacContext { internal static nint Value; }
-    public static int CSSM_CSP_CreateMacContext(long arg_CSPHandle, uint arg_AlgorithmID, void* arg_Key, ulong* arg_NewContextHandle) =>
-        ((delegate* unmanaged<long, uint, void*, ulong*, int>) ObjCRuntime.Export(ref Cache_CSSM_CSP_CreateMacContext.Value, Native.Library, "CSSM_CSP_CreateMacContext"))(arg_CSPHandle, arg_AlgorithmID, arg_Key, arg_NewContextHandle);
+    public static int CSSM_CSP_CreateMacContext(long arg_CSPHandle, uint arg_AlgorithmID, Security.cssm_key* arg_Key, ulong* arg_NewContextHandle) =>
+        ((delegate* unmanaged<long, uint, Security.cssm_key*, ulong*, int>) ObjCRuntime.Export(ref Cache_CSSM_CSP_CreateMacContext.Value, Native.Library, "CSSM_CSP_CreateMacContext"))(arg_CSPHandle, arg_AlgorithmID, arg_Key, arg_NewContextHandle);
     private static class Cache_CSSM_CSP_CreateRandomGenContext { internal static nint Value; }
     public static int CSSM_CSP_CreateRandomGenContext(long arg_CSPHandle, uint arg_AlgorithmID, Security.cssm_crypto_data* arg_Seed, nuint arg_Length, ulong* arg_NewContextHandle) =>
         ((delegate* unmanaged<long, uint, Security.cssm_crypto_data*, nuint, ulong*, int>) ObjCRuntime.Export(ref Cache_CSSM_CSP_CreateRandomGenContext.Value, Native.Library, "CSSM_CSP_CreateRandomGenContext"))(arg_CSPHandle, arg_AlgorithmID, arg_Seed, arg_Length, arg_NewContextHandle);
     private static class Cache_CSSM_CSP_CreateAsymmetricContext { internal static nint Value; }
-    public static int CSSM_CSP_CreateAsymmetricContext(long arg_CSPHandle, uint arg_AlgorithmID, void* arg_AccessCred, void* arg_Key, uint arg_Padding, ulong* arg_NewContextHandle) =>
-        ((delegate* unmanaged<long, uint, void*, void*, uint, ulong*, int>) ObjCRuntime.Export(ref Cache_CSSM_CSP_CreateAsymmetricContext.Value, Native.Library, "CSSM_CSP_CreateAsymmetricContext"))(arg_CSPHandle, arg_AlgorithmID, arg_AccessCred, arg_Key, arg_Padding, arg_NewContextHandle);
+    public static int CSSM_CSP_CreateAsymmetricContext(long arg_CSPHandle, uint arg_AlgorithmID, void* arg_AccessCred, Security.cssm_key* arg_Key, uint arg_Padding, ulong* arg_NewContextHandle) =>
+        ((delegate* unmanaged<long, uint, void*, Security.cssm_key*, uint, ulong*, int>) ObjCRuntime.Export(ref Cache_CSSM_CSP_CreateAsymmetricContext.Value, Native.Library, "CSSM_CSP_CreateAsymmetricContext"))(arg_CSPHandle, arg_AlgorithmID, arg_AccessCred, arg_Key, arg_Padding, arg_NewContextHandle);
     private static class Cache_CSSM_CSP_CreateDeriveKeyContext { internal static nint Value; }
-    public static int CSSM_CSP_CreateDeriveKeyContext(long arg_CSPHandle, uint arg_AlgorithmID, uint arg_DeriveKeyType, uint arg_DeriveKeyLengthInBits, void* arg_AccessCred, void* arg_BaseKey, uint arg_IterationCount, Security.cssm_data* arg_Salt, Security.cssm_crypto_data* arg_Seed, ulong* arg_NewContextHandle) =>
-        ((delegate* unmanaged<long, uint, uint, uint, void*, void*, uint, Security.cssm_data*, Security.cssm_crypto_data*, ulong*, int>) ObjCRuntime.Export(ref Cache_CSSM_CSP_CreateDeriveKeyContext.Value, Native.Library, "CSSM_CSP_CreateDeriveKeyContext"))(arg_CSPHandle, arg_AlgorithmID, arg_DeriveKeyType, arg_DeriveKeyLengthInBits, arg_AccessCred, arg_BaseKey, arg_IterationCount, arg_Salt, arg_Seed, arg_NewContextHandle);
+    public static int CSSM_CSP_CreateDeriveKeyContext(long arg_CSPHandle, uint arg_AlgorithmID, uint arg_DeriveKeyType, uint arg_DeriveKeyLengthInBits, void* arg_AccessCred, Security.cssm_key* arg_BaseKey, uint arg_IterationCount, Security.cssm_data* arg_Salt, Security.cssm_crypto_data* arg_Seed, ulong* arg_NewContextHandle) =>
+        ((delegate* unmanaged<long, uint, uint, uint, void*, Security.cssm_key*, uint, Security.cssm_data*, Security.cssm_crypto_data*, ulong*, int>) ObjCRuntime.Export(ref Cache_CSSM_CSP_CreateDeriveKeyContext.Value, Native.Library, "CSSM_CSP_CreateDeriveKeyContext"))(arg_CSPHandle, arg_AlgorithmID, arg_DeriveKeyType, arg_DeriveKeyLengthInBits, arg_AccessCred, arg_BaseKey, arg_IterationCount, arg_Salt, arg_Seed, arg_NewContextHandle);
     private static class Cache_CSSM_CSP_CreateKeyGenContext { internal static nint Value; }
-    public static int CSSM_CSP_CreateKeyGenContext(long arg_CSPHandle, uint arg_AlgorithmID, uint arg_KeySizeInBits, Security.cssm_crypto_data* arg_Seed, Security.cssm_data* arg_Salt, void* arg_StartDate, void* arg_EndDate, Security.cssm_data* arg_Params, ulong* arg_NewContextHandle) =>
-        ((delegate* unmanaged<long, uint, uint, Security.cssm_crypto_data*, Security.cssm_data*, void*, void*, Security.cssm_data*, ulong*, int>) ObjCRuntime.Export(ref Cache_CSSM_CSP_CreateKeyGenContext.Value, Native.Library, "CSSM_CSP_CreateKeyGenContext"))(arg_CSPHandle, arg_AlgorithmID, arg_KeySizeInBits, arg_Seed, arg_Salt, arg_StartDate, arg_EndDate, arg_Params, arg_NewContextHandle);
+    public static int CSSM_CSP_CreateKeyGenContext(long arg_CSPHandle, uint arg_AlgorithmID, uint arg_KeySizeInBits, Security.cssm_crypto_data* arg_Seed, Security.cssm_data* arg_Salt, Security.cssm_date* arg_StartDate, Security.cssm_date* arg_EndDate, Security.cssm_data* arg_Params, ulong* arg_NewContextHandle) =>
+        ((delegate* unmanaged<long, uint, uint, Security.cssm_crypto_data*, Security.cssm_data*, Security.cssm_date*, Security.cssm_date*, Security.cssm_data*, ulong*, int>) ObjCRuntime.Export(ref Cache_CSSM_CSP_CreateKeyGenContext.Value, Native.Library, "CSSM_CSP_CreateKeyGenContext"))(arg_CSPHandle, arg_AlgorithmID, arg_KeySizeInBits, arg_Seed, arg_Salt, arg_StartDate, arg_EndDate, arg_Params, arg_NewContextHandle);
     private static class Cache_CSSM_CSP_CreatePassThroughContext { internal static nint Value; }
-    public static int CSSM_CSP_CreatePassThroughContext(long arg_CSPHandle, void* arg_Key, ulong* arg_NewContextHandle) =>
-        ((delegate* unmanaged<long, void*, ulong*, int>) ObjCRuntime.Export(ref Cache_CSSM_CSP_CreatePassThroughContext.Value, Native.Library, "CSSM_CSP_CreatePassThroughContext"))(arg_CSPHandle, arg_Key, arg_NewContextHandle);
+    public static int CSSM_CSP_CreatePassThroughContext(long arg_CSPHandle, Security.cssm_key* arg_Key, ulong* arg_NewContextHandle) =>
+        ((delegate* unmanaged<long, Security.cssm_key*, ulong*, int>) ObjCRuntime.Export(ref Cache_CSSM_CSP_CreatePassThroughContext.Value, Native.Library, "CSSM_CSP_CreatePassThroughContext"))(arg_CSPHandle, arg_Key, arg_NewContextHandle);
     private static class Cache_CSSM_GetContext { internal static nint Value; }
     public static int CSSM_GetContext(ulong arg_CCHandle, Security.cssm_context** arg_Context) =>
         ((delegate* unmanaged<ulong, Security.cssm_context**, int>) ObjCRuntime.Export(ref Cache_CSSM_GetContext.Value, Native.Library, "CSSM_GetContext"))(arg_CCHandle, arg_Context);
@@ -2775,23 +5384,23 @@ public static unsafe partial class Security
     public static int CSSM_CSP_Logout(long arg_CSPHandle) =>
         ((delegate* unmanaged<long, int>) ObjCRuntime.Export(ref Cache_CSSM_CSP_Logout.Value, Native.Library, "CSSM_CSP_Logout"))(arg_CSPHandle);
     private static class Cache_CSSM_CSP_GetLoginAcl { internal static nint Value; }
-    public static int CSSM_CSP_GetLoginAcl(long arg_CSPHandle, sbyte** arg_SelectionTag, uint* arg_NumberOfAclInfos, void** arg_AclInfos) =>
-        ((delegate* unmanaged<long, sbyte**, uint*, void**, int>) ObjCRuntime.Export(ref Cache_CSSM_CSP_GetLoginAcl.Value, Native.Library, "CSSM_CSP_GetLoginAcl"))(arg_CSPHandle, arg_SelectionTag, arg_NumberOfAclInfos, arg_AclInfos);
+    public static int CSSM_CSP_GetLoginAcl(long arg_CSPHandle, sbyte** arg_SelectionTag, uint* arg_NumberOfAclInfos, Security.cssm_acl_entry_info** arg_AclInfos) =>
+        ((delegate* unmanaged<long, sbyte**, uint*, Security.cssm_acl_entry_info**, int>) ObjCRuntime.Export(ref Cache_CSSM_CSP_GetLoginAcl.Value, Native.Library, "CSSM_CSP_GetLoginAcl"))(arg_CSPHandle, arg_SelectionTag, arg_NumberOfAclInfos, arg_AclInfos);
     private static class Cache_CSSM_CSP_ChangeLoginAcl { internal static nint Value; }
     public static int CSSM_CSP_ChangeLoginAcl(long arg_CSPHandle, void* arg_AccessCred, Security.cssm_acl_edit* arg_AclEdit) =>
         ((delegate* unmanaged<long, void*, Security.cssm_acl_edit*, int>) ObjCRuntime.Export(ref Cache_CSSM_CSP_ChangeLoginAcl.Value, Native.Library, "CSSM_CSP_ChangeLoginAcl"))(arg_CSPHandle, arg_AccessCred, arg_AclEdit);
     private static class Cache_CSSM_GetKeyAcl { internal static nint Value; }
-    public static int CSSM_GetKeyAcl(long arg_CSPHandle, void* arg_Key, sbyte** arg_SelectionTag, uint* arg_NumberOfAclInfos, void** arg_AclInfos) =>
-        ((delegate* unmanaged<long, void*, sbyte**, uint*, void**, int>) ObjCRuntime.Export(ref Cache_CSSM_GetKeyAcl.Value, Native.Library, "CSSM_GetKeyAcl"))(arg_CSPHandle, arg_Key, arg_SelectionTag, arg_NumberOfAclInfos, arg_AclInfos);
+    public static int CSSM_GetKeyAcl(long arg_CSPHandle, Security.cssm_key* arg_Key, sbyte** arg_SelectionTag, uint* arg_NumberOfAclInfos, Security.cssm_acl_entry_info** arg_AclInfos) =>
+        ((delegate* unmanaged<long, Security.cssm_key*, sbyte**, uint*, Security.cssm_acl_entry_info**, int>) ObjCRuntime.Export(ref Cache_CSSM_GetKeyAcl.Value, Native.Library, "CSSM_GetKeyAcl"))(arg_CSPHandle, arg_Key, arg_SelectionTag, arg_NumberOfAclInfos, arg_AclInfos);
     private static class Cache_CSSM_ChangeKeyAcl { internal static nint Value; }
-    public static int CSSM_ChangeKeyAcl(long arg_CSPHandle, void* arg_AccessCred, Security.cssm_acl_edit* arg_AclEdit, void* arg_Key) =>
-        ((delegate* unmanaged<long, void*, Security.cssm_acl_edit*, void*, int>) ObjCRuntime.Export(ref Cache_CSSM_ChangeKeyAcl.Value, Native.Library, "CSSM_ChangeKeyAcl"))(arg_CSPHandle, arg_AccessCred, arg_AclEdit, arg_Key);
+    public static int CSSM_ChangeKeyAcl(long arg_CSPHandle, void* arg_AccessCred, Security.cssm_acl_edit* arg_AclEdit, Security.cssm_key* arg_Key) =>
+        ((delegate* unmanaged<long, void*, Security.cssm_acl_edit*, Security.cssm_key*, int>) ObjCRuntime.Export(ref Cache_CSSM_ChangeKeyAcl.Value, Native.Library, "CSSM_ChangeKeyAcl"))(arg_CSPHandle, arg_AccessCred, arg_AclEdit, arg_Key);
     private static class Cache_CSSM_GetKeyOwner { internal static nint Value; }
-    public static int CSSM_GetKeyOwner(long arg_CSPHandle, void* arg_Key, Security.cssm_acl_owner_prototype* arg_Owner) =>
-        ((delegate* unmanaged<long, void*, Security.cssm_acl_owner_prototype*, int>) ObjCRuntime.Export(ref Cache_CSSM_GetKeyOwner.Value, Native.Library, "CSSM_GetKeyOwner"))(arg_CSPHandle, arg_Key, arg_Owner);
+    public static int CSSM_GetKeyOwner(long arg_CSPHandle, Security.cssm_key* arg_Key, Security.cssm_acl_owner_prototype* arg_Owner) =>
+        ((delegate* unmanaged<long, Security.cssm_key*, Security.cssm_acl_owner_prototype*, int>) ObjCRuntime.Export(ref Cache_CSSM_GetKeyOwner.Value, Native.Library, "CSSM_GetKeyOwner"))(arg_CSPHandle, arg_Key, arg_Owner);
     private static class Cache_CSSM_ChangeKeyOwner { internal static nint Value; }
-    public static int CSSM_ChangeKeyOwner(long arg_CSPHandle, void* arg_AccessCred, void* arg_Key, Security.cssm_acl_owner_prototype* arg_NewOwner) =>
-        ((delegate* unmanaged<long, void*, void*, Security.cssm_acl_owner_prototype*, int>) ObjCRuntime.Export(ref Cache_CSSM_ChangeKeyOwner.Value, Native.Library, "CSSM_ChangeKeyOwner"))(arg_CSPHandle, arg_AccessCred, arg_Key, arg_NewOwner);
+    public static int CSSM_ChangeKeyOwner(long arg_CSPHandle, void* arg_AccessCred, Security.cssm_key* arg_Key, Security.cssm_acl_owner_prototype* arg_NewOwner) =>
+        ((delegate* unmanaged<long, void*, Security.cssm_key*, Security.cssm_acl_owner_prototype*, int>) ObjCRuntime.Export(ref Cache_CSSM_ChangeKeyOwner.Value, Native.Library, "CSSM_ChangeKeyOwner"))(arg_CSPHandle, arg_AccessCred, arg_Key, arg_NewOwner);
     private static class Cache_CSSM_CSP_GetLoginOwner { internal static nint Value; }
     public static int CSSM_CSP_GetLoginOwner(long arg_CSPHandle, Security.cssm_acl_owner_prototype* arg_Owner) =>
         ((delegate* unmanaged<long, Security.cssm_acl_owner_prototype*, int>) ObjCRuntime.Export(ref Cache_CSSM_CSP_GetLoginOwner.Value, Native.Library, "CSSM_CSP_GetLoginOwner"))(arg_CSPHandle, arg_Owner);
@@ -2901,44 +5510,44 @@ public static unsafe partial class Security
     public static int CSSM_DecryptDataFinal(ulong arg_CCHandle, Security.cssm_data* arg_RemData) =>
         ((delegate* unmanaged<ulong, Security.cssm_data*, int>) ObjCRuntime.Export(ref Cache_CSSM_DecryptDataFinal.Value, Native.Library, "CSSM_DecryptDataFinal"))(arg_CCHandle, arg_RemData);
     private static class Cache_CSSM_QueryKeySizeInBits { internal static nint Value; }
-    public static int CSSM_QueryKeySizeInBits(long arg_CSPHandle, ulong arg_CCHandle, void* arg_Key, Security.cssm_key_size* arg_KeySize) =>
-        ((delegate* unmanaged<long, ulong, void*, Security.cssm_key_size*, int>) ObjCRuntime.Export(ref Cache_CSSM_QueryKeySizeInBits.Value, Native.Library, "CSSM_QueryKeySizeInBits"))(arg_CSPHandle, arg_CCHandle, arg_Key, arg_KeySize);
+    public static int CSSM_QueryKeySizeInBits(long arg_CSPHandle, ulong arg_CCHandle, Security.cssm_key* arg_Key, Security.cssm_key_size* arg_KeySize) =>
+        ((delegate* unmanaged<long, ulong, Security.cssm_key*, Security.cssm_key_size*, int>) ObjCRuntime.Export(ref Cache_CSSM_QueryKeySizeInBits.Value, Native.Library, "CSSM_QueryKeySizeInBits"))(arg_CSPHandle, arg_CCHandle, arg_Key, arg_KeySize);
     private static class Cache_CSSM_GenerateKey { internal static nint Value; }
-    public static int CSSM_GenerateKey(ulong arg_CCHandle, uint arg_KeyUsage, uint arg_KeyAttr, Security.cssm_data* arg_KeyLabel, void* arg_CredAndAclEntry, void* arg_Key) =>
-        ((delegate* unmanaged<ulong, uint, uint, Security.cssm_data*, void*, void*, int>) ObjCRuntime.Export(ref Cache_CSSM_GenerateKey.Value, Native.Library, "CSSM_GenerateKey"))(arg_CCHandle, arg_KeyUsage, arg_KeyAttr, arg_KeyLabel, arg_CredAndAclEntry, arg_Key);
+    public static int CSSM_GenerateKey(ulong arg_CCHandle, uint arg_KeyUsage, uint arg_KeyAttr, Security.cssm_data* arg_KeyLabel, Security.cssm_resource_control_context* arg_CredAndAclEntry, Security.cssm_key* arg_Key) =>
+        ((delegate* unmanaged<ulong, uint, uint, Security.cssm_data*, Security.cssm_resource_control_context*, Security.cssm_key*, int>) ObjCRuntime.Export(ref Cache_CSSM_GenerateKey.Value, Native.Library, "CSSM_GenerateKey"))(arg_CCHandle, arg_KeyUsage, arg_KeyAttr, arg_KeyLabel, arg_CredAndAclEntry, arg_Key);
     private static class Cache_CSSM_GenerateKeyP { internal static nint Value; }
-    public static int CSSM_GenerateKeyP(ulong arg_CCHandle, uint arg_KeyUsage, uint arg_KeyAttr, Security.cssm_data* arg_KeyLabel, void* arg_CredAndAclEntry, void* arg_Key, ulong arg_Privilege) =>
-        ((delegate* unmanaged<ulong, uint, uint, Security.cssm_data*, void*, void*, ulong, int>) ObjCRuntime.Export(ref Cache_CSSM_GenerateKeyP.Value, Native.Library, "CSSM_GenerateKeyP"))(arg_CCHandle, arg_KeyUsage, arg_KeyAttr, arg_KeyLabel, arg_CredAndAclEntry, arg_Key, arg_Privilege);
+    public static int CSSM_GenerateKeyP(ulong arg_CCHandle, uint arg_KeyUsage, uint arg_KeyAttr, Security.cssm_data* arg_KeyLabel, Security.cssm_resource_control_context* arg_CredAndAclEntry, Security.cssm_key* arg_Key, ulong arg_Privilege) =>
+        ((delegate* unmanaged<ulong, uint, uint, Security.cssm_data*, Security.cssm_resource_control_context*, Security.cssm_key*, ulong, int>) ObjCRuntime.Export(ref Cache_CSSM_GenerateKeyP.Value, Native.Library, "CSSM_GenerateKeyP"))(arg_CCHandle, arg_KeyUsage, arg_KeyAttr, arg_KeyLabel, arg_CredAndAclEntry, arg_Key, arg_Privilege);
     private static class Cache_CSSM_GenerateKeyPair { internal static nint Value; }
-    public static int CSSM_GenerateKeyPair(ulong arg_CCHandle, uint arg_PublicKeyUsage, uint arg_PublicKeyAttr, Security.cssm_data* arg_PublicKeyLabel, void* arg_PublicKey, uint arg_PrivateKeyUsage, uint arg_PrivateKeyAttr, Security.cssm_data* arg_PrivateKeyLabel, void* arg_CredAndAclEntry, void* arg_PrivateKey) =>
-        ((delegate* unmanaged<ulong, uint, uint, Security.cssm_data*, void*, uint, uint, Security.cssm_data*, void*, void*, int>) ObjCRuntime.Export(ref Cache_CSSM_GenerateKeyPair.Value, Native.Library, "CSSM_GenerateKeyPair"))(arg_CCHandle, arg_PublicKeyUsage, arg_PublicKeyAttr, arg_PublicKeyLabel, arg_PublicKey, arg_PrivateKeyUsage, arg_PrivateKeyAttr, arg_PrivateKeyLabel, arg_CredAndAclEntry, arg_PrivateKey);
+    public static int CSSM_GenerateKeyPair(ulong arg_CCHandle, uint arg_PublicKeyUsage, uint arg_PublicKeyAttr, Security.cssm_data* arg_PublicKeyLabel, Security.cssm_key* arg_PublicKey, uint arg_PrivateKeyUsage, uint arg_PrivateKeyAttr, Security.cssm_data* arg_PrivateKeyLabel, Security.cssm_resource_control_context* arg_CredAndAclEntry, Security.cssm_key* arg_PrivateKey) =>
+        ((delegate* unmanaged<ulong, uint, uint, Security.cssm_data*, Security.cssm_key*, uint, uint, Security.cssm_data*, Security.cssm_resource_control_context*, Security.cssm_key*, int>) ObjCRuntime.Export(ref Cache_CSSM_GenerateKeyPair.Value, Native.Library, "CSSM_GenerateKeyPair"))(arg_CCHandle, arg_PublicKeyUsage, arg_PublicKeyAttr, arg_PublicKeyLabel, arg_PublicKey, arg_PrivateKeyUsage, arg_PrivateKeyAttr, arg_PrivateKeyLabel, arg_CredAndAclEntry, arg_PrivateKey);
     private static class Cache_CSSM_GenerateKeyPairP { internal static nint Value; }
-    public static int CSSM_GenerateKeyPairP(ulong arg_CCHandle, uint arg_PublicKeyUsage, uint arg_PublicKeyAttr, Security.cssm_data* arg_PublicKeyLabel, void* arg_PublicKey, uint arg_PrivateKeyUsage, uint arg_PrivateKeyAttr, Security.cssm_data* arg_PrivateKeyLabel, void* arg_CredAndAclEntry, void* arg_PrivateKey, ulong arg_Privilege) =>
-        ((delegate* unmanaged<ulong, uint, uint, Security.cssm_data*, void*, uint, uint, Security.cssm_data*, void*, void*, ulong, int>) ObjCRuntime.Export(ref Cache_CSSM_GenerateKeyPairP.Value, Native.Library, "CSSM_GenerateKeyPairP"))(arg_CCHandle, arg_PublicKeyUsage, arg_PublicKeyAttr, arg_PublicKeyLabel, arg_PublicKey, arg_PrivateKeyUsage, arg_PrivateKeyAttr, arg_PrivateKeyLabel, arg_CredAndAclEntry, arg_PrivateKey, arg_Privilege);
+    public static int CSSM_GenerateKeyPairP(ulong arg_CCHandle, uint arg_PublicKeyUsage, uint arg_PublicKeyAttr, Security.cssm_data* arg_PublicKeyLabel, Security.cssm_key* arg_PublicKey, uint arg_PrivateKeyUsage, uint arg_PrivateKeyAttr, Security.cssm_data* arg_PrivateKeyLabel, Security.cssm_resource_control_context* arg_CredAndAclEntry, Security.cssm_key* arg_PrivateKey, ulong arg_Privilege) =>
+        ((delegate* unmanaged<ulong, uint, uint, Security.cssm_data*, Security.cssm_key*, uint, uint, Security.cssm_data*, Security.cssm_resource_control_context*, Security.cssm_key*, ulong, int>) ObjCRuntime.Export(ref Cache_CSSM_GenerateKeyPairP.Value, Native.Library, "CSSM_GenerateKeyPairP"))(arg_CCHandle, arg_PublicKeyUsage, arg_PublicKeyAttr, arg_PublicKeyLabel, arg_PublicKey, arg_PrivateKeyUsage, arg_PrivateKeyAttr, arg_PrivateKeyLabel, arg_CredAndAclEntry, arg_PrivateKey, arg_Privilege);
     private static class Cache_CSSM_GenerateRandom { internal static nint Value; }
     public static int CSSM_GenerateRandom(ulong arg_CCHandle, Security.cssm_data* arg_RandomNumber) =>
         ((delegate* unmanaged<ulong, Security.cssm_data*, int>) ObjCRuntime.Export(ref Cache_CSSM_GenerateRandom.Value, Native.Library, "CSSM_GenerateRandom"))(arg_CCHandle, arg_RandomNumber);
     private static class Cache_CSSM_CSP_ObtainPrivateKeyFromPublicKey { internal static nint Value; }
-    public static int CSSM_CSP_ObtainPrivateKeyFromPublicKey(long arg_CSPHandle, void* arg_PublicKey, void* arg_PrivateKey) =>
-        ((delegate* unmanaged<long, void*, void*, int>) ObjCRuntime.Export(ref Cache_CSSM_CSP_ObtainPrivateKeyFromPublicKey.Value, Native.Library, "CSSM_CSP_ObtainPrivateKeyFromPublicKey"))(arg_CSPHandle, arg_PublicKey, arg_PrivateKey);
+    public static int CSSM_CSP_ObtainPrivateKeyFromPublicKey(long arg_CSPHandle, Security.cssm_key* arg_PublicKey, Security.cssm_key* arg_PrivateKey) =>
+        ((delegate* unmanaged<long, Security.cssm_key*, Security.cssm_key*, int>) ObjCRuntime.Export(ref Cache_CSSM_CSP_ObtainPrivateKeyFromPublicKey.Value, Native.Library, "CSSM_CSP_ObtainPrivateKeyFromPublicKey"))(arg_CSPHandle, arg_PublicKey, arg_PrivateKey);
     private static class Cache_CSSM_WrapKey { internal static nint Value; }
-    public static int CSSM_WrapKey(ulong arg_CCHandle, void* arg_AccessCred, void* arg_Key, Security.cssm_data* arg_DescriptiveData, void* arg_WrappedKey) =>
-        ((delegate* unmanaged<ulong, void*, void*, Security.cssm_data*, void*, int>) ObjCRuntime.Export(ref Cache_CSSM_WrapKey.Value, Native.Library, "CSSM_WrapKey"))(arg_CCHandle, arg_AccessCred, arg_Key, arg_DescriptiveData, arg_WrappedKey);
+    public static int CSSM_WrapKey(ulong arg_CCHandle, void* arg_AccessCred, Security.cssm_key* arg_Key, Security.cssm_data* arg_DescriptiveData, Security.cssm_key* arg_WrappedKey) =>
+        ((delegate* unmanaged<ulong, void*, Security.cssm_key*, Security.cssm_data*, Security.cssm_key*, int>) ObjCRuntime.Export(ref Cache_CSSM_WrapKey.Value, Native.Library, "CSSM_WrapKey"))(arg_CCHandle, arg_AccessCred, arg_Key, arg_DescriptiveData, arg_WrappedKey);
     private static class Cache_CSSM_UnwrapKey { internal static nint Value; }
-    public static int CSSM_UnwrapKey(ulong arg_CCHandle, void* arg_PublicKey, void* arg_WrappedKey, uint arg_KeyUsage, uint arg_KeyAttr, Security.cssm_data* arg_KeyLabel, void* arg_CredAndAclEntry, void* arg_UnwrappedKey, Security.cssm_data* arg_DescriptiveData) =>
-        ((delegate* unmanaged<ulong, void*, void*, uint, uint, Security.cssm_data*, void*, void*, Security.cssm_data*, int>) ObjCRuntime.Export(ref Cache_CSSM_UnwrapKey.Value, Native.Library, "CSSM_UnwrapKey"))(arg_CCHandle, arg_PublicKey, arg_WrappedKey, arg_KeyUsage, arg_KeyAttr, arg_KeyLabel, arg_CredAndAclEntry, arg_UnwrappedKey, arg_DescriptiveData);
+    public static int CSSM_UnwrapKey(ulong arg_CCHandle, Security.cssm_key* arg_PublicKey, Security.cssm_key* arg_WrappedKey, uint arg_KeyUsage, uint arg_KeyAttr, Security.cssm_data* arg_KeyLabel, Security.cssm_resource_control_context* arg_CredAndAclEntry, Security.cssm_key* arg_UnwrappedKey, Security.cssm_data* arg_DescriptiveData) =>
+        ((delegate* unmanaged<ulong, Security.cssm_key*, Security.cssm_key*, uint, uint, Security.cssm_data*, Security.cssm_resource_control_context*, Security.cssm_key*, Security.cssm_data*, int>) ObjCRuntime.Export(ref Cache_CSSM_UnwrapKey.Value, Native.Library, "CSSM_UnwrapKey"))(arg_CCHandle, arg_PublicKey, arg_WrappedKey, arg_KeyUsage, arg_KeyAttr, arg_KeyLabel, arg_CredAndAclEntry, arg_UnwrappedKey, arg_DescriptiveData);
     private static class Cache_CSSM_WrapKeyP { internal static nint Value; }
-    public static int CSSM_WrapKeyP(ulong arg_CCHandle, void* arg_AccessCred, void* arg_Key, Security.cssm_data* arg_DescriptiveData, void* arg_WrappedKey, ulong arg_Privilege) =>
-        ((delegate* unmanaged<ulong, void*, void*, Security.cssm_data*, void*, ulong, int>) ObjCRuntime.Export(ref Cache_CSSM_WrapKeyP.Value, Native.Library, "CSSM_WrapKeyP"))(arg_CCHandle, arg_AccessCred, arg_Key, arg_DescriptiveData, arg_WrappedKey, arg_Privilege);
+    public static int CSSM_WrapKeyP(ulong arg_CCHandle, void* arg_AccessCred, Security.cssm_key* arg_Key, Security.cssm_data* arg_DescriptiveData, Security.cssm_key* arg_WrappedKey, ulong arg_Privilege) =>
+        ((delegate* unmanaged<ulong, void*, Security.cssm_key*, Security.cssm_data*, Security.cssm_key*, ulong, int>) ObjCRuntime.Export(ref Cache_CSSM_WrapKeyP.Value, Native.Library, "CSSM_WrapKeyP"))(arg_CCHandle, arg_AccessCred, arg_Key, arg_DescriptiveData, arg_WrappedKey, arg_Privilege);
     private static class Cache_CSSM_UnwrapKeyP { internal static nint Value; }
-    public static int CSSM_UnwrapKeyP(ulong arg_CCHandle, void* arg_PublicKey, void* arg_WrappedKey, uint arg_KeyUsage, uint arg_KeyAttr, Security.cssm_data* arg_KeyLabel, void* arg_CredAndAclEntry, void* arg_UnwrappedKey, Security.cssm_data* arg_DescriptiveData, ulong arg_Privilege) =>
-        ((delegate* unmanaged<ulong, void*, void*, uint, uint, Security.cssm_data*, void*, void*, Security.cssm_data*, ulong, int>) ObjCRuntime.Export(ref Cache_CSSM_UnwrapKeyP.Value, Native.Library, "CSSM_UnwrapKeyP"))(arg_CCHandle, arg_PublicKey, arg_WrappedKey, arg_KeyUsage, arg_KeyAttr, arg_KeyLabel, arg_CredAndAclEntry, arg_UnwrappedKey, arg_DescriptiveData, arg_Privilege);
+    public static int CSSM_UnwrapKeyP(ulong arg_CCHandle, Security.cssm_key* arg_PublicKey, Security.cssm_key* arg_WrappedKey, uint arg_KeyUsage, uint arg_KeyAttr, Security.cssm_data* arg_KeyLabel, Security.cssm_resource_control_context* arg_CredAndAclEntry, Security.cssm_key* arg_UnwrappedKey, Security.cssm_data* arg_DescriptiveData, ulong arg_Privilege) =>
+        ((delegate* unmanaged<ulong, Security.cssm_key*, Security.cssm_key*, uint, uint, Security.cssm_data*, Security.cssm_resource_control_context*, Security.cssm_key*, Security.cssm_data*, ulong, int>) ObjCRuntime.Export(ref Cache_CSSM_UnwrapKeyP.Value, Native.Library, "CSSM_UnwrapKeyP"))(arg_CCHandle, arg_PublicKey, arg_WrappedKey, arg_KeyUsage, arg_KeyAttr, arg_KeyLabel, arg_CredAndAclEntry, arg_UnwrappedKey, arg_DescriptiveData, arg_Privilege);
     private static class Cache_CSSM_DeriveKey { internal static nint Value; }
-    public static int CSSM_DeriveKey(ulong arg_CCHandle, Security.cssm_data* arg_Param, uint arg_KeyUsage, uint arg_KeyAttr, Security.cssm_data* arg_KeyLabel, void* arg_CredAndAclEntry, void* arg_DerivedKey) =>
-        ((delegate* unmanaged<ulong, Security.cssm_data*, uint, uint, Security.cssm_data*, void*, void*, int>) ObjCRuntime.Export(ref Cache_CSSM_DeriveKey.Value, Native.Library, "CSSM_DeriveKey"))(arg_CCHandle, arg_Param, arg_KeyUsage, arg_KeyAttr, arg_KeyLabel, arg_CredAndAclEntry, arg_DerivedKey);
+    public static int CSSM_DeriveKey(ulong arg_CCHandle, Security.cssm_data* arg_Param, uint arg_KeyUsage, uint arg_KeyAttr, Security.cssm_data* arg_KeyLabel, Security.cssm_resource_control_context* arg_CredAndAclEntry, Security.cssm_key* arg_DerivedKey) =>
+        ((delegate* unmanaged<ulong, Security.cssm_data*, uint, uint, Security.cssm_data*, Security.cssm_resource_control_context*, Security.cssm_key*, int>) ObjCRuntime.Export(ref Cache_CSSM_DeriveKey.Value, Native.Library, "CSSM_DeriveKey"))(arg_CCHandle, arg_Param, arg_KeyUsage, arg_KeyAttr, arg_KeyLabel, arg_CredAndAclEntry, arg_DerivedKey);
     private static class Cache_CSSM_FreeKey { internal static nint Value; }
-    public static int CSSM_FreeKey(long arg_CSPHandle, void* arg_AccessCred, void* arg_KeyPtr, int arg_Delete) =>
-        ((delegate* unmanaged<long, void*, void*, int, int>) ObjCRuntime.Export(ref Cache_CSSM_FreeKey.Value, Native.Library, "CSSM_FreeKey"))(arg_CSPHandle, arg_AccessCred, arg_KeyPtr, arg_Delete);
+    public static int CSSM_FreeKey(long arg_CSPHandle, void* arg_AccessCred, Security.cssm_key* arg_KeyPtr, int arg_Delete) =>
+        ((delegate* unmanaged<long, void*, Security.cssm_key*, int, int>) ObjCRuntime.Export(ref Cache_CSSM_FreeKey.Value, Native.Library, "CSSM_FreeKey"))(arg_CSPHandle, arg_AccessCred, arg_KeyPtr, arg_Delete);
     private static class Cache_CSSM_GenerateAlgorithmParams { internal static nint Value; }
     public static int CSSM_GenerateAlgorithmParams(ulong arg_CCHandle, uint arg_ParamBits, Security.cssm_data* arg_Param) =>
         ((delegate* unmanaged<ulong, uint, Security.cssm_data*, int>) ObjCRuntime.Export(ref Cache_CSSM_GenerateAlgorithmParams.Value, Native.Library, "CSSM_GenerateAlgorithmParams"))(arg_CCHandle, arg_ParamBits, arg_Param);
@@ -2973,8 +5582,8 @@ public static unsafe partial class Security
     public static int CSSM_TP_ReceiveConfirmation(long arg_TPHandle, Security.cssm_data* arg_ReferenceIdentifier, Security.cssm_tp_confirm_response** arg_Responses, int* arg_ElapsedTime) =>
         ((delegate* unmanaged<long, Security.cssm_data*, Security.cssm_tp_confirm_response**, int*, int>) ObjCRuntime.Export(ref Cache_CSSM_TP_ReceiveConfirmation.Value, Native.Library, "CSSM_TP_ReceiveConfirmation"))(arg_TPHandle, arg_ReferenceIdentifier, arg_Responses, arg_ElapsedTime);
     private static class Cache_CSSM_TP_CertReclaimKey { internal static nint Value; }
-    public static int CSSM_TP_CertReclaimKey(long arg_TPHandle, void* arg_CertGroup, uint arg_CertIndex, ulong arg_KeyCacheHandle, long arg_CSPHandle, void* arg_CredAndAclEntry) =>
-        ((delegate* unmanaged<long, void*, uint, ulong, long, void*, int>) ObjCRuntime.Export(ref Cache_CSSM_TP_CertReclaimKey.Value, Native.Library, "CSSM_TP_CertReclaimKey"))(arg_TPHandle, arg_CertGroup, arg_CertIndex, arg_KeyCacheHandle, arg_CSPHandle, arg_CredAndAclEntry);
+    public static int CSSM_TP_CertReclaimKey(long arg_TPHandle, void* arg_CertGroup, uint arg_CertIndex, ulong arg_KeyCacheHandle, long arg_CSPHandle, Security.cssm_resource_control_context* arg_CredAndAclEntry) =>
+        ((delegate* unmanaged<long, void*, uint, ulong, long, Security.cssm_resource_control_context*, int>) ObjCRuntime.Export(ref Cache_CSSM_TP_CertReclaimKey.Value, Native.Library, "CSSM_TP_CertReclaimKey"))(arg_TPHandle, arg_CertGroup, arg_CertIndex, arg_KeyCacheHandle, arg_CSPHandle, arg_CredAndAclEntry);
     private static class Cache_CSSM_TP_CertReclaimAbort { internal static nint Value; }
     public static int CSSM_TP_CertReclaimAbort(long arg_TPHandle, ulong arg_KeyCacheHandle) =>
         ((delegate* unmanaged<long, ulong, int>) ObjCRuntime.Export(ref Cache_CSSM_TP_CertReclaimAbort.Value, Native.Library, "CSSM_TP_CertReclaimAbort"))(arg_TPHandle, arg_KeyCacheHandle);
@@ -3060,8 +5669,8 @@ public static unsafe partial class Security
     public static int CSSM_CL_CertAbortQuery(long arg_CLHandle, long arg_ResultsHandle) =>
         ((delegate* unmanaged<long, long, int>) ObjCRuntime.Export(ref Cache_CSSM_CL_CertAbortQuery.Value, Native.Library, "CSSM_CL_CertAbortQuery"))(arg_CLHandle, arg_ResultsHandle);
     private static class Cache_CSSM_CL_CertGetKeyInfo { internal static nint Value; }
-    public static int CSSM_CL_CertGetKeyInfo(long arg_CLHandle, Security.cssm_data* arg_Cert, void** arg_Key) =>
-        ((delegate* unmanaged<long, Security.cssm_data*, void**, int>) ObjCRuntime.Export(ref Cache_CSSM_CL_CertGetKeyInfo.Value, Native.Library, "CSSM_CL_CertGetKeyInfo"))(arg_CLHandle, arg_Cert, arg_Key);
+    public static int CSSM_CL_CertGetKeyInfo(long arg_CLHandle, Security.cssm_data* arg_Cert, Security.cssm_key** arg_Key) =>
+        ((delegate* unmanaged<long, Security.cssm_data*, Security.cssm_key**, int>) ObjCRuntime.Export(ref Cache_CSSM_CL_CertGetKeyInfo.Value, Native.Library, "CSSM_CL_CertGetKeyInfo"))(arg_CLHandle, arg_Cert, arg_Key);
     private static class Cache_CSSM_CL_CertGetAllFields { internal static nint Value; }
     public static int CSSM_CL_CertGetAllFields(long arg_CLHandle, Security.cssm_data* arg_Cert, uint* arg_NumberOfFields, Security.cssm_field** arg_CertFields) =>
         ((delegate* unmanaged<long, Security.cssm_data*, uint*, Security.cssm_field**, int>) ObjCRuntime.Export(ref Cache_CSSM_CL_CertGetAllFields.Value, Native.Library, "CSSM_CL_CertGetAllFields"))(arg_CLHandle, arg_Cert, arg_NumberOfFields, arg_CertFields);
@@ -3159,8 +5768,8 @@ public static unsafe partial class Security
     public static int CSSM_DL_DbClose(Security.cssm_dl_db_handle arg_DLDBHandle) =>
         ((delegate* unmanaged<Security.cssm_dl_db_handle, int>) ObjCRuntime.Export(ref Cache_CSSM_DL_DbClose.Value, Native.Library, "CSSM_DL_DbClose"))(arg_DLDBHandle);
     private static class Cache_CSSM_DL_DbCreate { internal static nint Value; }
-    public static int CSSM_DL_DbCreate(long arg_DLHandle, sbyte* arg_DbName, Security.cssm_net_address* arg_DbLocation, Security.cssm_dbinfo* arg_DBInfo, uint arg_AccessRequest, void* arg_CredAndAclEntry, void* arg_OpenParameters, long* arg_DbHandle) =>
-        ((delegate* unmanaged<long, sbyte*, Security.cssm_net_address*, Security.cssm_dbinfo*, uint, void*, void*, long*, int>) ObjCRuntime.Export(ref Cache_CSSM_DL_DbCreate.Value, Native.Library, "CSSM_DL_DbCreate"))(arg_DLHandle, arg_DbName, arg_DbLocation, arg_DBInfo, arg_AccessRequest, arg_CredAndAclEntry, arg_OpenParameters, arg_DbHandle);
+    public static int CSSM_DL_DbCreate(long arg_DLHandle, sbyte* arg_DbName, Security.cssm_net_address* arg_DbLocation, Security.cssm_dbinfo* arg_DBInfo, uint arg_AccessRequest, Security.cssm_resource_control_context* arg_CredAndAclEntry, void* arg_OpenParameters, long* arg_DbHandle) =>
+        ((delegate* unmanaged<long, sbyte*, Security.cssm_net_address*, Security.cssm_dbinfo*, uint, Security.cssm_resource_control_context*, void*, long*, int>) ObjCRuntime.Export(ref Cache_CSSM_DL_DbCreate.Value, Native.Library, "CSSM_DL_DbCreate"))(arg_DLHandle, arg_DbName, arg_DbLocation, arg_DBInfo, arg_AccessRequest, arg_CredAndAclEntry, arg_OpenParameters, arg_DbHandle);
     private static class Cache_CSSM_DL_DbDelete { internal static nint Value; }
     public static int CSSM_DL_DbDelete(long arg_DLHandle, sbyte* arg_DbName, Security.cssm_net_address* arg_DbLocation, void* arg_AccessCred) =>
         ((delegate* unmanaged<long, sbyte*, Security.cssm_net_address*, void*, int>) ObjCRuntime.Export(ref Cache_CSSM_DL_DbDelete.Value, Native.Library, "CSSM_DL_DbDelete"))(arg_DLHandle, arg_DbName, arg_DbLocation, arg_AccessCred);
@@ -3174,8 +5783,8 @@ public static unsafe partial class Security
     public static int CSSM_DL_Authenticate(Security.cssm_dl_db_handle arg_DLDBHandle, uint arg_AccessRequest, void* arg_AccessCred) =>
         ((delegate* unmanaged<Security.cssm_dl_db_handle, uint, void*, int>) ObjCRuntime.Export(ref Cache_CSSM_DL_Authenticate.Value, Native.Library, "CSSM_DL_Authenticate"))(arg_DLDBHandle, arg_AccessRequest, arg_AccessCred);
     private static class Cache_CSSM_DL_GetDbAcl { internal static nint Value; }
-    public static int CSSM_DL_GetDbAcl(Security.cssm_dl_db_handle arg_DLDBHandle, sbyte** arg_SelectionTag, uint* arg_NumberOfAclInfos, void** arg_AclInfos) =>
-        ((delegate* unmanaged<Security.cssm_dl_db_handle, sbyte**, uint*, void**, int>) ObjCRuntime.Export(ref Cache_CSSM_DL_GetDbAcl.Value, Native.Library, "CSSM_DL_GetDbAcl"))(arg_DLDBHandle, arg_SelectionTag, arg_NumberOfAclInfos, arg_AclInfos);
+    public static int CSSM_DL_GetDbAcl(Security.cssm_dl_db_handle arg_DLDBHandle, sbyte** arg_SelectionTag, uint* arg_NumberOfAclInfos, Security.cssm_acl_entry_info** arg_AclInfos) =>
+        ((delegate* unmanaged<Security.cssm_dl_db_handle, sbyte**, uint*, Security.cssm_acl_entry_info**, int>) ObjCRuntime.Export(ref Cache_CSSM_DL_GetDbAcl.Value, Native.Library, "CSSM_DL_GetDbAcl"))(arg_DLDBHandle, arg_SelectionTag, arg_NumberOfAclInfos, arg_AclInfos);
     private static class Cache_CSSM_DL_ChangeDbAcl { internal static nint Value; }
     public static int CSSM_DL_ChangeDbAcl(Security.cssm_dl_db_handle arg_DLDBHandle, void* arg_AccessCred, Security.cssm_acl_edit* arg_AclEdit) =>
         ((delegate* unmanaged<Security.cssm_dl_db_handle, void*, Security.cssm_acl_edit*, int>) ObjCRuntime.Export(ref Cache_CSSM_DL_ChangeDbAcl.Value, Native.Library, "CSSM_DL_ChangeDbAcl"))(arg_DLDBHandle, arg_AccessCred, arg_AclEdit);
@@ -3222,8 +5831,8 @@ public static unsafe partial class Security
     public static int CSSM_DL_PassThrough(Security.cssm_dl_db_handle arg_DLDBHandle, uint arg_PassThroughId, void* arg_InputParams, void** arg_OutputParams) =>
         ((delegate* unmanaged<Security.cssm_dl_db_handle, uint, void*, void**, int>) ObjCRuntime.Export(ref Cache_CSSM_DL_PassThrough.Value, Native.Library, "CSSM_DL_PassThrough"))(arg_DLDBHandle, arg_PassThroughId, arg_InputParams, arg_OutputParams);
     private static class Cache_MDS_Initialize { internal static nint Value; }
-    public static int MDS_Initialize(void* arg_pCallerGuid, Security.cssm_memory_funcs* arg_pMemoryFunctions, Security.mds_funcs* arg_pDlFunctions, long* arg_hMds) =>
-        ((delegate* unmanaged<void*, Security.cssm_memory_funcs*, Security.mds_funcs*, long*, int>) ObjCRuntime.Export(ref Cache_MDS_Initialize.Value, Native.Library, "MDS_Initialize"))(arg_pCallerGuid, arg_pMemoryFunctions, arg_pDlFunctions, arg_hMds);
+    public static int MDS_Initialize(Security.cssm_guid* arg_pCallerGuid, Security.cssm_memory_funcs* arg_pMemoryFunctions, Security.mds_funcs* arg_pDlFunctions, long* arg_hMds) =>
+        ((delegate* unmanaged<Security.cssm_guid*, Security.cssm_memory_funcs*, Security.mds_funcs*, long*, int>) ObjCRuntime.Export(ref Cache_MDS_Initialize.Value, Native.Library, "MDS_Initialize"))(arg_pCallerGuid, arg_pMemoryFunctions, arg_pDlFunctions, arg_hMds);
     private static class Cache_MDS_Terminate { internal static nint Value; }
     public static int MDS_Terminate(long arg_MdsHandle) =>
         ((delegate* unmanaged<long, int>) ObjCRuntime.Export(ref Cache_MDS_Terminate.Value, Native.Library, "MDS_Terminate"))(arg_MdsHandle);
@@ -4589,6 +7198,26 @@ public static unsafe partial class Security
     public static void* kSecPolicyKU_DecipherOnly => *(void**)ObjCRuntime.Export(ref Cache_kSecPolicyKU_DecipherOnly.Value, Native.Library, "kSecPolicyKU_DecipherOnly");
     private static class Cache_kSecRandomDefault { internal static nint Value; }
     public static void* kSecRandomDefault => *(void**)ObjCRuntime.Export(ref Cache_kSecRandomDefault.Value, Native.Library, "kSecRandomDefault");
+    private static class Cache_gGuidCssm { internal static nint Value; }
+    public static Security.cssm_guid gGuidCssm => *(Security.cssm_guid*)ObjCRuntime.Export(ref Cache_gGuidCssm.Value, Native.Library, "gGuidCssm");
+    private static class Cache_gGuidAppleFileDL { internal static nint Value; }
+    public static Security.cssm_guid gGuidAppleFileDL => *(Security.cssm_guid*)ObjCRuntime.Export(ref Cache_gGuidAppleFileDL.Value, Native.Library, "gGuidAppleFileDL");
+    private static class Cache_gGuidAppleCSP { internal static nint Value; }
+    public static Security.cssm_guid gGuidAppleCSP => *(Security.cssm_guid*)ObjCRuntime.Export(ref Cache_gGuidAppleCSP.Value, Native.Library, "gGuidAppleCSP");
+    private static class Cache_gGuidAppleCSPDL { internal static nint Value; }
+    public static Security.cssm_guid gGuidAppleCSPDL => *(Security.cssm_guid*)ObjCRuntime.Export(ref Cache_gGuidAppleCSPDL.Value, Native.Library, "gGuidAppleCSPDL");
+    private static class Cache_gGuidAppleX509CL { internal static nint Value; }
+    public static Security.cssm_guid gGuidAppleX509CL => *(Security.cssm_guid*)ObjCRuntime.Export(ref Cache_gGuidAppleX509CL.Value, Native.Library, "gGuidAppleX509CL");
+    private static class Cache_gGuidAppleX509TP { internal static nint Value; }
+    public static Security.cssm_guid gGuidAppleX509TP => *(Security.cssm_guid*)ObjCRuntime.Export(ref Cache_gGuidAppleX509TP.Value, Native.Library, "gGuidAppleX509TP");
+    private static class Cache_gGuidAppleLDAPDL { internal static nint Value; }
+    public static Security.cssm_guid gGuidAppleLDAPDL => *(Security.cssm_guid*)ObjCRuntime.Export(ref Cache_gGuidAppleLDAPDL.Value, Native.Library, "gGuidAppleLDAPDL");
+    private static class Cache_gGuidAppleDotMacTP { internal static nint Value; }
+    public static Security.cssm_guid gGuidAppleDotMacTP => *(Security.cssm_guid*)ObjCRuntime.Export(ref Cache_gGuidAppleDotMacTP.Value, Native.Library, "gGuidAppleDotMacTP");
+    private static class Cache_gGuidAppleSdCSPDL { internal static nint Value; }
+    public static Security.cssm_guid gGuidAppleSdCSPDL => *(Security.cssm_guid*)ObjCRuntime.Export(ref Cache_gGuidAppleSdCSPDL.Value, Native.Library, "gGuidAppleSdCSPDL");
+    private static class Cache_gGuidAppleDotMacDL { internal static nint Value; }
+    public static Security.cssm_guid gGuidAppleDotMacDL => *(Security.cssm_guid*)ObjCRuntime.Export(ref Cache_gGuidAppleDotMacDL.Value, Native.Library, "gGuidAppleDotMacDL");
     private static class Cache_kSecImportExportPassphrase { internal static nint Value; }
     public static void* kSecImportExportPassphrase => *(void**)ObjCRuntime.Export(ref Cache_kSecImportExportPassphrase.Value, Native.Library, "kSecImportExportPassphrase");
     private static class Cache_kSecImportExportKeychain { internal static nint Value; }

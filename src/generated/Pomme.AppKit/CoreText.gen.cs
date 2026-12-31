@@ -15,6 +15,65 @@ public static unsafe partial class CoreText
         [FieldOffset(6)] public ushort entrySelector;
         [FieldOffset(8)] public ushort rangeShift;
     }
+    [StructLayout(LayoutKind.Explicit, Size = 2, Pack = 2)]
+    public partial struct SFNTLookupArrayHeader
+    {
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_lookupValues { private ushort _element0; }
+        [FieldOffset(0)] public Array_lookupValues lookupValues;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 6, Pack = 2)]
+    public partial struct SFNTLookupTrimmedArrayHeader
+    {
+        [FieldOffset(0)] public ushort firstGlyph;
+        [FieldOffset(2)] public ushort count;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_valueArray { private ushort _element0; }
+        [FieldOffset(4)] public Array_valueArray valueArray;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 8, Pack = 2)]
+    public partial struct SFNTLookupVectorHeader
+    {
+        [FieldOffset(0)] public ushort valueSize;
+        [FieldOffset(2)] public ushort firstGlyph;
+        [FieldOffset(4)] public ushort count;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_values { private byte _element0; }
+        [FieldOffset(6)] public Array_values values;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 6, Pack = 2)]
+    public partial struct SFNTLookupSegment
+    {
+        [FieldOffset(0)] public ushort lastGlyph;
+        [FieldOffset(2)] public ushort firstGlyph;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_value { private ushort _element0; }
+        [FieldOffset(4)] public Array_value value;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 16, Pack = 2)]
+    public partial struct SFNTLookupSegmentHeader
+    {
+        [FieldOffset(0)] public CoreText.SFNTLookupBinarySearchHeader binSearch;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_segments { private CoreText.SFNTLookupSegment _element0; }
+        [FieldOffset(10)] public Array_segments segments;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 4, Pack = 2)]
+    public partial struct SFNTLookupSingle
+    {
+        [FieldOffset(0)] public ushort glyph;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_value { private ushort _element0; }
+        [FieldOffset(2)] public Array_value value;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 14, Pack = 2)]
+    public partial struct SFNTLookupSingleHeader
+    {
+        [FieldOffset(0)] public CoreText.SFNTLookupBinarySearchHeader binSearch;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_entries { private CoreText.SFNTLookupSingle _element0; }
+        [FieldOffset(10)] public Array_entries entries;
+    }
     [StructLayout(LayoutKind.Explicit, Size = 8, Pack = 2)]
     public partial struct STHeader
     {
@@ -23,6 +82,15 @@ public static unsafe partial class CoreText
         [FieldOffset(2)] public ushort classTableOffset;
         [FieldOffset(4)] public ushort stateArrayOffset;
         [FieldOffset(6)] public ushort entryTableOffset;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 6, Pack = 2)]
+    public partial struct STClassTable
+    {
+        [FieldOffset(0)] public ushort firstGlyph;
+        [FieldOffset(2)] public ushort nGlyphs;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_classes { private byte _element0; }
+        [FieldOffset(4)] public Array_classes classes;
     }
     [StructLayout(LayoutKind.Explicit, Size = 4, Pack = 2)]
     public partial struct STEntryZero
@@ -74,6 +142,25 @@ public static unsafe partial class CoreText
         [FieldOffset(4)] public ushort index1;
         [FieldOffset(6)] public ushort index2;
     }
+    [StructLayout(LayoutKind.Explicit, Size = 4, Pack = 2)]
+    public partial struct LcarCaretClassEntry
+    {
+        [FieldOffset(0)] public ushort count;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_partials { private ushort _element0; }
+        [FieldOffset(2)] public Array_partials partials;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 14, Pack = 2)]
+    public partial struct JustPCDecompositionAction
+    {
+        [FieldOffset(0)] public int lowerLimit;
+        [FieldOffset(4)] public int upperLimit;
+        [FieldOffset(8)] public ushort order;
+        [FieldOffset(10)] public ushort count;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_glyphs { private ushort _element0; }
+        [FieldOffset(12)] public Array_glyphs glyphs;
+    }
     [StructLayout(LayoutKind.Explicit, Size = 8, Pack = 2)]
     public partial struct JustPCConditionalAddAction
     {
@@ -103,6 +190,14 @@ public static unsafe partial class CoreText
         [FieldOffset(4)] public uint length;
         [FieldOffset(8)] public uint data;
     }
+    [StructLayout(LayoutKind.Explicit, Size = 16, Pack = 2)]
+    public partial struct JustPCAction
+    {
+        [FieldOffset(0)] public uint actionCount;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_actions { private CoreText.JustPCActionSubrecord _element0; }
+        [FieldOffset(4)] public Array_actions actions;
+    }
     [StructLayout(LayoutKind.Explicit, Size = 24, Pack = 2)]
     public partial struct JustWidthDeltaEntry
     {
@@ -113,6 +208,14 @@ public static unsafe partial class CoreText
         [FieldOffset(16)] public int afterShrinkLimit;
         [FieldOffset(20)] public ushort growFlags;
         [FieldOffset(22)] public ushort shrinkFlags;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 28, Pack = 2)]
+    public partial struct JustWidthDeltaGroup
+    {
+        [FieldOffset(0)] public uint count;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_entries { private CoreText.JustWidthDeltaEntry _element0; }
+        [FieldOffset(4)] public Array_entries entries;
     }
     [StructLayout(LayoutKind.Explicit, Size = 10, Pack = 2)]
     public partial struct JustTable
@@ -162,6 +265,26 @@ public static unsafe partial class CoreText
         [FieldOffset(4)] public uint enableFlags;
         [FieldOffset(8)] public uint disableFlags;
     }
+    [StructLayout(LayoutKind.Explicit, Size = 24, Pack = 2)]
+    public partial struct MortChain
+    {
+        [FieldOffset(0)] public uint defaultFlags;
+        [FieldOffset(4)] public uint length;
+        [FieldOffset(8)] public ushort nFeatures;
+        [FieldOffset(10)] public ushort nSubtables;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_featureEntries { private CoreText.MortFeatureEntry _element0; }
+        [FieldOffset(12)] public Array_featureEntries featureEntries;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 32, Pack = 2)]
+    public partial struct MortTable
+    {
+        [FieldOffset(0)] public int version;
+        [FieldOffset(4)] public uint nChains;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_chains { private CoreText.MortChain _element0; }
+        [FieldOffset(8)] public Array_chains chains;
+    }
     [StructLayout(LayoutKind.Explicit, Size = 16, Pack = 2)]
     public partial struct MorxRearrangementSubtable
     {
@@ -187,6 +310,26 @@ public static unsafe partial class CoreText
         [FieldOffset(0)] public CoreText.STXHeader header;
         [FieldOffset(16)] public uint insertionGlyphTableOffset;
     }
+    [StructLayout(LayoutKind.Explicit, Size = 28, Pack = 2)]
+    public partial struct MorxChain
+    {
+        [FieldOffset(0)] public uint defaultFlags;
+        [FieldOffset(4)] public uint length;
+        [FieldOffset(8)] public uint nFeatures;
+        [FieldOffset(12)] public uint nSubtables;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_featureEntries { private CoreText.MortFeatureEntry _element0; }
+        [FieldOffset(16)] public Array_featureEntries featureEntries;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 36, Pack = 2)]
+    public partial struct MorxTable
+    {
+        [FieldOffset(0)] public int version;
+        [FieldOffset(4)] public uint nChains;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_chains { private CoreText.MorxChain _element0; }
+        [FieldOffset(8)] public Array_chains chains;
+    }
     [StructLayout(LayoutKind.Explicit, Size = 6, Pack = 2)]
     public partial struct PropLookupSegment
     {
@@ -207,6 +350,16 @@ public static unsafe partial class CoreText
         [FieldOffset(4)] public ushort nameTableIndex;
         [FieldOffset(6)] public ushort sizesOffset;
     }
+    [StructLayout(LayoutKind.Explicit, Size = 16, Pack = 2)]
+    public partial struct TrakTableData
+    {
+        [FieldOffset(0)] public ushort nTracks;
+        [FieldOffset(2)] public ushort nSizes;
+        [FieldOffset(4)] public uint sizeTableOffset;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_trakTable { private CoreText.TrakTableEntry _element0; }
+        [FieldOffset(8)] public Array_trakTable trakTable;
+    }
     [StructLayout(LayoutKind.Explicit, Size = 10, Pack = 2)]
     public partial struct TrakTable
     {
@@ -214,6 +367,24 @@ public static unsafe partial class CoreText
         [FieldOffset(4)] public ushort format;
         [FieldOffset(6)] public ushort horizOffset;
         [FieldOffset(8)] public ushort vertOffset;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 6, Pack = 2)]
+    public partial struct KernVersion0Header
+    {
+        [FieldOffset(0)] public ushort version;
+        [FieldOffset(2)] public ushort nTables;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_firstSubtable { private ushort _element0; }
+        [FieldOffset(4)] public Array_firstSubtable firstSubtable;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 10, Pack = 2)]
+    public partial struct KernTableHeader
+    {
+        [FieldOffset(0)] public int version;
+        [FieldOffset(4)] public int nTables;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_firstSubtable { private ushort _element0; }
+        [FieldOffset(8)] public Array_firstSubtable firstSubtable;
     }
     [StructLayout(LayoutKind.Explicit, Size = 4, Pack = 2)]
     public partial struct KernKerningPair
@@ -227,11 +398,81 @@ public static unsafe partial class CoreText
         [FieldOffset(0)] public CoreText.KernKerningPair pair;
         [FieldOffset(4)] public short value;
     }
+    [StructLayout(LayoutKind.Explicit, Size = 10, Pack = 2)]
+    public partial struct KernOrderedListHeader
+    {
+        [FieldOffset(0)] public ushort nPairs;
+        [FieldOffset(2)] public ushort searchRange;
+        [FieldOffset(4)] public ushort entrySelector;
+        [FieldOffset(6)] public ushort rangeShift;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_table { private ushort _element0; }
+        [FieldOffset(8)] public Array_table table;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 12, Pack = 2)]
+    public partial struct KernStateHeader
+    {
+        [FieldOffset(0)] public CoreText.STHeader header;
+        [FieldOffset(8)] public ushort valueTable;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_firstTable { private byte _element0; }
+        [FieldOffset(10)] public Array_firstTable firstTable;
+    }
     [StructLayout(LayoutKind.Explicit, Size = 4, Pack = 2)]
     public partial struct KernStateEntry
     {
         [FieldOffset(0)] public ushort newState;
         [FieldOffset(2)] public ushort flags;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 6, Pack = 2)]
+    public partial struct KernOffsetTable
+    {
+        [FieldOffset(0)] public ushort firstGlyph;
+        [FieldOffset(2)] public ushort nGlyphs;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_offsetTable { private ushort _element0; }
+        [FieldOffset(4)] public Array_offsetTable offsetTable;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 10, Pack = 2)]
+    public partial struct KernSimpleArrayHeader
+    {
+        [FieldOffset(0)] public ushort rowWidth;
+        [FieldOffset(2)] public ushort leftOffsetTable;
+        [FieldOffset(4)] public ushort rightOffsetTable;
+        [FieldOffset(6)] public ushort theArray;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_firstTable { private ushort _element0; }
+        [FieldOffset(8)] public Array_firstTable firstTable;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 12, Pack = 2)]
+    public partial struct KernIndexArrayHeader
+    {
+        [FieldOffset(0)] public ushort glyphCount;
+        [FieldOffset(2)] public byte kernValueCount;
+        [FieldOffset(3)] public byte leftClassCount;
+        [FieldOffset(4)] public byte rightClassCount;
+        [FieldOffset(5)] public byte flags;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_kernValue { private short _element0; }
+        [FieldOffset(6)] public Array_kernValue kernValue;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_leftClass { private byte _element0; }
+        [FieldOffset(8)] public Array_leftClass leftClass;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_rightClass { private byte _element0; }
+        [FieldOffset(9)] public Array_rightClass rightClass;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_kernIndex { private byte _element0; }
+        [FieldOffset(10)] public Array_kernIndex kernIndex;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 12, Pack = 2)]
+    public partial struct KerxTableHeader
+    {
+        [FieldOffset(0)] public int version;
+        [FieldOffset(4)] public uint nTables;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_firstSubtable { private uint _element0; }
+        [FieldOffset(8)] public Array_firstSubtable firstSubtable;
     }
     [StructLayout(LayoutKind.Explicit, Size = 4, Pack = 2)]
     public partial struct KerxKerningPair
@@ -245,12 +486,41 @@ public static unsafe partial class CoreText
         [FieldOffset(0)] public CoreText.KerxKerningPair pair;
         [FieldOffset(4)] public short value;
     }
+    [StructLayout(LayoutKind.Explicit, Size = 20, Pack = 2)]
+    public partial struct KerxOrderedListHeader
+    {
+        [FieldOffset(0)] public uint nPairs;
+        [FieldOffset(4)] public uint searchRange;
+        [FieldOffset(8)] public uint entrySelector;
+        [FieldOffset(12)] public uint rangeShift;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_table { private uint _element0; }
+        [FieldOffset(16)] public Array_table table;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 22, Pack = 2)]
+    public partial struct KerxStateHeader
+    {
+        [FieldOffset(0)] public CoreText.STXHeader header;
+        [FieldOffset(16)] public uint valueTable;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_firstTable { private byte _element0; }
+        [FieldOffset(20)] public Array_firstTable firstTable;
+    }
     [StructLayout(LayoutKind.Explicit, Size = 6, Pack = 2)]
     public partial struct KerxStateEntry
     {
         [FieldOffset(0)] public ushort newState;
         [FieldOffset(2)] public ushort flags;
         [FieldOffset(4)] public ushort valueIndex;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 22, Pack = 2)]
+    public partial struct KerxControlPointHeader
+    {
+        [FieldOffset(0)] public CoreText.STXHeader header;
+        [FieldOffset(16)] public uint flags;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_firstTable { private byte _element0; }
+        [FieldOffset(20)] public Array_firstTable firstTable;
     }
     [StructLayout(LayoutKind.Explicit, Size = 6, Pack = 2)]
     public partial struct KerxControlPointEntry
@@ -279,6 +549,17 @@ public static unsafe partial class CoreText
         [FieldOffset(4)] public ushort currX;
         [FieldOffset(6)] public ushort currY;
     }
+    [StructLayout(LayoutKind.Explicit, Size = 20, Pack = 2)]
+    public partial struct KerxSimpleArrayHeader
+    {
+        [FieldOffset(0)] public uint rowWidth;
+        [FieldOffset(4)] public uint leftOffsetTable;
+        [FieldOffset(8)] public uint rightOffsetTable;
+        [FieldOffset(12)] public uint theArray;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_firstTable { private uint _element0; }
+        [FieldOffset(16)] public Array_firstTable firstTable;
+    }
     [StructLayout(LayoutKind.Explicit, Size = 24, Pack = 2)]
     public partial struct KerxIndexArrayHeader
     {
@@ -289,6 +570,21 @@ public static unsafe partial class CoreText
         [FieldOffset(12)] public uint columnIndexTableOffset;
         [FieldOffset(16)] public uint kerningArrayOffset;
         [FieldOffset(20)] public uint kerningVectorOffset;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 64, Pack = 2)]
+    public partial struct BslnFormat0Part
+    {
+        [System.Runtime.CompilerServices.InlineArray(32)]
+        public struct Array_deltas { private short _element0; }
+        [FieldOffset(0)] public Array_deltas deltas;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 66, Pack = 2)]
+    public partial struct BslnFormat2Part
+    {
+        [FieldOffset(0)] public ushort stdGlyph;
+        [System.Runtime.CompilerServices.InlineArray(32)]
+        public struct Array_ctlPoints { private short _element0; }
+        [FieldOffset(2)] public Array_ctlPoints ctlPoints;
     }
     [StructLayout(LayoutKind.Explicit, Size = 10, Pack = 2)]
     public partial struct ALMXGlyphEntry
@@ -312,6 +608,14 @@ public static unsafe partial class CoreText
         [FieldOffset(0)] public short x;
         [FieldOffset(2)] public short y;
     }
+    [StructLayout(LayoutKind.Explicit, Size = 8, Pack = 2)]
+    public partial struct AnchorPointTable
+    {
+        [FieldOffset(0)] public uint nPoints;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_points { private CoreText.AnchorPoint _element0; }
+        [FieldOffset(4)] public Array_points points;
+    }
     [StructLayout(LayoutKind.Explicit, Size = 12, Pack = 2)]
     public partial struct AnkrTable
     {
@@ -327,12 +631,34 @@ public static unsafe partial class CoreText
         [FieldOffset(2)] public ushort length;
     }
     [StructLayout(LayoutKind.Explicit, Size = 16, Pack = 2)]
+    public partial struct LtagTable
+    {
+        [FieldOffset(0)] public uint version;
+        [FieldOffset(4)] public uint flags;
+        [FieldOffset(8)] public uint numTags;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_tagRange { private CoreText.LtagStringRange _element0; }
+        [FieldOffset(12)] public Array_tagRange tagRange;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 16, Pack = 2)]
     public partial struct sfntDirectoryEntry
     {
         [FieldOffset(0)] public uint tableTag;
         [FieldOffset(4)] public uint checkSum;
         [FieldOffset(8)] public uint offset;
         [FieldOffset(12)] public uint length;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 28, Pack = 2)]
+    public partial struct sfntDirectory
+    {
+        [FieldOffset(0)] public uint format;
+        [FieldOffset(4)] public ushort numOffsets;
+        [FieldOffset(6)] public ushort searchRange;
+        [FieldOffset(8)] public ushort entrySelector;
+        [FieldOffset(10)] public ushort rangeShift;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_table { private CoreText.sfntDirectoryEntry _element0; }
+        [FieldOffset(12)] public Array_table table;
     }
     [StructLayout(LayoutKind.Explicit, Size = 6, Pack = 2)]
     public partial struct sfntCMapSubHeader
@@ -357,6 +683,15 @@ public static unsafe partial class CoreText
         [FieldOffset(4)] public uint offset;
     }
     [StructLayout(LayoutKind.Explicit, Size = 12, Pack = 2)]
+    public partial struct sfntCMapHeader
+    {
+        [FieldOffset(0)] public ushort version;
+        [FieldOffset(2)] public ushort numTables;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_encoding { private CoreText.sfntCMapEncoding _element0; }
+        [FieldOffset(4)] public Array_encoding encoding;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 12, Pack = 2)]
     public partial struct sfntNameRecord
     {
         [FieldOffset(0)] public ushort platformID;
@@ -365,6 +700,16 @@ public static unsafe partial class CoreText
         [FieldOffset(6)] public ushort nameID;
         [FieldOffset(8)] public ushort length;
         [FieldOffset(10)] public ushort offset;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 18, Pack = 2)]
+    public partial struct sfntNameHeader
+    {
+        [FieldOffset(0)] public ushort format;
+        [FieldOffset(2)] public ushort count;
+        [FieldOffset(4)] public ushort stringOffset;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_rec { private CoreText.sfntNameRecord _element0; }
+        [FieldOffset(6)] public Array_rec rec;
     }
     [StructLayout(LayoutKind.Explicit, Size = 20, Pack = 2)]
     public partial struct sfntVariationAxis
@@ -377,10 +722,45 @@ public static unsafe partial class CoreText
         [FieldOffset(18)] public short nameID;
     }
     [StructLayout(LayoutKind.Explicit, Size = 8, Pack = 2)]
+    public partial struct sfntInstance
+    {
+        [FieldOffset(0)] public short nameID;
+        [FieldOffset(2)] public short flags;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_coord { private int _element0; }
+        [FieldOffset(4)] public Array_coord coord;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 44, Pack = 2)]
+    public partial struct sfntVariationHeader
+    {
+        [FieldOffset(0)] public int version;
+        [FieldOffset(4)] public ushort offsetToData;
+        [FieldOffset(6)] public ushort countSizePairs;
+        [FieldOffset(8)] public ushort axisCount;
+        [FieldOffset(10)] public ushort axisSize;
+        [FieldOffset(12)] public ushort instanceCount;
+        [FieldOffset(14)] public ushort instanceSize;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_axis { private CoreText.sfntVariationAxis _element0; }
+        [FieldOffset(16)] public Array_axis axis;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_instance { private CoreText.sfntInstance _element0; }
+        [FieldOffset(36)] public Array_instance instance;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 8, Pack = 2)]
     public partial struct sfntFontDescriptor
     {
         [FieldOffset(0)] public uint name;
         [FieldOffset(4)] public int value;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 16, Pack = 2)]
+    public partial struct sfntDescriptorHeader
+    {
+        [FieldOffset(0)] public int version;
+        [FieldOffset(4)] public int descriptorCount;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_descriptor { private CoreText.sfntFontDescriptor _element0; }
+        [FieldOffset(8)] public Array_descriptor descriptor;
     }
     [StructLayout(LayoutKind.Explicit, Size = 12, Pack = 2)]
     public partial struct sfntFeatureName
@@ -402,6 +782,23 @@ public static unsafe partial class CoreText
     {
         [FieldOffset(0)] public ushort featureType;
         [FieldOffset(2)] public ushort setting;
+    }
+    [StructLayout(LayoutKind.Explicit, Size = 32, Pack = 2)]
+    public partial struct sfntFeatureHeader
+    {
+        [FieldOffset(0)] public int version;
+        [FieldOffset(4)] public ushort featureNameCount;
+        [FieldOffset(6)] public ushort featureSetCount;
+        [FieldOffset(8)] public int reserved;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_names { private CoreText.sfntFeatureName _element0; }
+        [FieldOffset(12)] public Array_names names;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_settings { private CoreText.sfntFontFeatureSetting _element0; }
+        [FieldOffset(24)] public Array_settings settings;
+        [System.Runtime.CompilerServices.InlineArray(1)]
+        public struct Array_runs { private CoreText.sfntFontRunFeature _element0; }
+        [FieldOffset(28)] public Array_runs runs;
     }
     [StructLayout(LayoutKind.Explicit, Size = 8, Pack = 2)]
     public partial struct FontVariation
@@ -764,6 +1161,791 @@ public static unsafe partial class CoreText
         kCTUnderlinePatternDashDot = unchecked((int)768),
         kCTUnderlinePatternDashDotDot = unchecked((int)1024),
     }
+    public const int kAllTypographicFeaturesType = unchecked((int)0);
+    public const int kLigaturesType = unchecked((int)1);
+    public const int kCursiveConnectionType = unchecked((int)2);
+    public const int kLetterCaseType = unchecked((int)3);
+    public const int kVerticalSubstitutionType = unchecked((int)4);
+    public const int kLinguisticRearrangementType = unchecked((int)5);
+    public const int kNumberSpacingType = unchecked((int)6);
+    public const int kSmartSwashType = unchecked((int)8);
+    public const int kDiacriticsType = unchecked((int)9);
+    public const int kVerticalPositionType = unchecked((int)10);
+    public const int kFractionsType = unchecked((int)11);
+    public const int kOverlappingCharactersType = unchecked((int)13);
+    public const int kTypographicExtrasType = unchecked((int)14);
+    public const int kMathematicalExtrasType = unchecked((int)15);
+    public const int kOrnamentSetsType = unchecked((int)16);
+    public const int kCharacterAlternativesType = unchecked((int)17);
+    public const int kDesignComplexityType = unchecked((int)18);
+    public const int kStyleOptionsType = unchecked((int)19);
+    public const int kCharacterShapeType = unchecked((int)20);
+    public const int kNumberCaseType = unchecked((int)21);
+    public const int kTextSpacingType = unchecked((int)22);
+    public const int kTransliterationType = unchecked((int)23);
+    public const int kAnnotationType = unchecked((int)24);
+    public const int kKanaSpacingType = unchecked((int)25);
+    public const int kIdeographicSpacingType = unchecked((int)26);
+    public const int kUnicodeDecompositionType = unchecked((int)27);
+    public const int kRubyKanaType = unchecked((int)28);
+    public const int kCJKSymbolAlternativesType = unchecked((int)29);
+    public const int kIdeographicAlternativesType = unchecked((int)30);
+    public const int kCJKVerticalRomanPlacementType = unchecked((int)31);
+    public const int kItalicCJKRomanType = unchecked((int)32);
+    public const int kCaseSensitiveLayoutType = unchecked((int)33);
+    public const int kAlternateKanaType = unchecked((int)34);
+    public const int kStylisticAlternativesType = unchecked((int)35);
+    public const int kContextualAlternatesType = unchecked((int)36);
+    public const int kLowerCaseType = unchecked((int)37);
+    public const int kUpperCaseType = unchecked((int)38);
+    public const int kLanguageTagType = unchecked((int)39);
+    public const int kCJKRomanSpacingType = unchecked((int)103);
+    public const int kLastFeatureType = unchecked((int)-1);
+    public const uint kAllTypeFeaturesOnSelector = unchecked((uint)0);
+    public const uint kAllTypeFeaturesOffSelector = unchecked((uint)1);
+    public const uint kRequiredLigaturesOnSelector = unchecked((uint)0);
+    public const uint kRequiredLigaturesOffSelector = unchecked((uint)1);
+    public const uint kCommonLigaturesOnSelector = unchecked((uint)2);
+    public const uint kCommonLigaturesOffSelector = unchecked((uint)3);
+    public const uint kRareLigaturesOnSelector = unchecked((uint)4);
+    public const uint kRareLigaturesOffSelector = unchecked((uint)5);
+    public const uint kLogosOnSelector = unchecked((uint)6);
+    public const uint kLogosOffSelector = unchecked((uint)7);
+    public const uint kRebusPicturesOnSelector = unchecked((uint)8);
+    public const uint kRebusPicturesOffSelector = unchecked((uint)9);
+    public const uint kDiphthongLigaturesOnSelector = unchecked((uint)10);
+    public const uint kDiphthongLigaturesOffSelector = unchecked((uint)11);
+    public const uint kSquaredLigaturesOnSelector = unchecked((uint)12);
+    public const uint kSquaredLigaturesOffSelector = unchecked((uint)13);
+    public const uint kAbbrevSquaredLigaturesOnSelector = unchecked((uint)14);
+    public const uint kAbbrevSquaredLigaturesOffSelector = unchecked((uint)15);
+    public const uint kSymbolLigaturesOnSelector = unchecked((uint)16);
+    public const uint kSymbolLigaturesOffSelector = unchecked((uint)17);
+    public const uint kContextualLigaturesOnSelector = unchecked((uint)18);
+    public const uint kContextualLigaturesOffSelector = unchecked((uint)19);
+    public const uint kHistoricalLigaturesOnSelector = unchecked((uint)20);
+    public const uint kHistoricalLigaturesOffSelector = unchecked((uint)21);
+    public const uint kUnconnectedSelector = unchecked((uint)0);
+    public const uint kPartiallyConnectedSelector = unchecked((uint)1);
+    public const uint kCursiveSelector = unchecked((uint)2);
+    public const uint kUpperAndLowerCaseSelector = unchecked((uint)0);
+    public const uint kAllCapsSelector = unchecked((uint)1);
+    public const uint kAllLowerCaseSelector = unchecked((uint)2);
+    public const uint kSmallCapsSelector = unchecked((uint)3);
+    public const uint kInitialCapsSelector = unchecked((uint)4);
+    public const uint kInitialCapsAndSmallCapsSelector = unchecked((uint)5);
+    public const uint kSubstituteVerticalFormsOnSelector = unchecked((uint)0);
+    public const uint kSubstituteVerticalFormsOffSelector = unchecked((uint)1);
+    public const uint kLinguisticRearrangementOnSelector = unchecked((uint)0);
+    public const uint kLinguisticRearrangementOffSelector = unchecked((uint)1);
+    public const uint kMonospacedNumbersSelector = unchecked((uint)0);
+    public const uint kProportionalNumbersSelector = unchecked((uint)1);
+    public const uint kThirdWidthNumbersSelector = unchecked((uint)2);
+    public const uint kQuarterWidthNumbersSelector = unchecked((uint)3);
+    public const uint kWordInitialSwashesOnSelector = unchecked((uint)0);
+    public const uint kWordInitialSwashesOffSelector = unchecked((uint)1);
+    public const uint kWordFinalSwashesOnSelector = unchecked((uint)2);
+    public const uint kWordFinalSwashesOffSelector = unchecked((uint)3);
+    public const uint kLineInitialSwashesOnSelector = unchecked((uint)4);
+    public const uint kLineInitialSwashesOffSelector = unchecked((uint)5);
+    public const uint kLineFinalSwashesOnSelector = unchecked((uint)6);
+    public const uint kLineFinalSwashesOffSelector = unchecked((uint)7);
+    public const uint kNonFinalSwashesOnSelector = unchecked((uint)8);
+    public const uint kNonFinalSwashesOffSelector = unchecked((uint)9);
+    public const uint kShowDiacriticsSelector = unchecked((uint)0);
+    public const uint kHideDiacriticsSelector = unchecked((uint)1);
+    public const uint kDecomposeDiacriticsSelector = unchecked((uint)2);
+    public const uint kNormalPositionSelector = unchecked((uint)0);
+    public const uint kSuperiorsSelector = unchecked((uint)1);
+    public const uint kInferiorsSelector = unchecked((uint)2);
+    public const uint kOrdinalsSelector = unchecked((uint)3);
+    public const uint kScientificInferiorsSelector = unchecked((uint)4);
+    public const uint kNoFractionsSelector = unchecked((uint)0);
+    public const uint kVerticalFractionsSelector = unchecked((uint)1);
+    public const uint kDiagonalFractionsSelector = unchecked((uint)2);
+    public const uint kPreventOverlapOnSelector = unchecked((uint)0);
+    public const uint kPreventOverlapOffSelector = unchecked((uint)1);
+    public const uint kHyphensToEmDashOnSelector = unchecked((uint)0);
+    public const uint kHyphensToEmDashOffSelector = unchecked((uint)1);
+    public const uint kHyphenToEnDashOnSelector = unchecked((uint)2);
+    public const uint kHyphenToEnDashOffSelector = unchecked((uint)3);
+    public const uint kSlashedZeroOnSelector = unchecked((uint)4);
+    public const uint kSlashedZeroOffSelector = unchecked((uint)5);
+    public const uint kFormInterrobangOnSelector = unchecked((uint)6);
+    public const uint kFormInterrobangOffSelector = unchecked((uint)7);
+    public const uint kSmartQuotesOnSelector = unchecked((uint)8);
+    public const uint kSmartQuotesOffSelector = unchecked((uint)9);
+    public const uint kPeriodsToEllipsisOnSelector = unchecked((uint)10);
+    public const uint kPeriodsToEllipsisOffSelector = unchecked((uint)11);
+    public const uint kHyphenToMinusOnSelector = unchecked((uint)0);
+    public const uint kHyphenToMinusOffSelector = unchecked((uint)1);
+    public const uint kAsteriskToMultiplyOnSelector = unchecked((uint)2);
+    public const uint kAsteriskToMultiplyOffSelector = unchecked((uint)3);
+    public const uint kSlashToDivideOnSelector = unchecked((uint)4);
+    public const uint kSlashToDivideOffSelector = unchecked((uint)5);
+    public const uint kInequalityLigaturesOnSelector = unchecked((uint)6);
+    public const uint kInequalityLigaturesOffSelector = unchecked((uint)7);
+    public const uint kExponentsOnSelector = unchecked((uint)8);
+    public const uint kExponentsOffSelector = unchecked((uint)9);
+    public const uint kMathematicalGreekOnSelector = unchecked((uint)10);
+    public const uint kMathematicalGreekOffSelector = unchecked((uint)11);
+    public const uint kNoOrnamentsSelector = unchecked((uint)0);
+    public const uint kDingbatsSelector = unchecked((uint)1);
+    public const uint kPiCharactersSelector = unchecked((uint)2);
+    public const uint kFleuronsSelector = unchecked((uint)3);
+    public const uint kDecorativeBordersSelector = unchecked((uint)4);
+    public const uint kInternationalSymbolsSelector = unchecked((uint)5);
+    public const uint kMathSymbolsSelector = unchecked((uint)6);
+    public const uint kNoAlternatesSelector = unchecked((uint)0);
+    public const uint kDesignLevel1Selector = unchecked((uint)0);
+    public const uint kDesignLevel2Selector = unchecked((uint)1);
+    public const uint kDesignLevel3Selector = unchecked((uint)2);
+    public const uint kDesignLevel4Selector = unchecked((uint)3);
+    public const uint kDesignLevel5Selector = unchecked((uint)4);
+    public const uint kNoStyleOptionsSelector = unchecked((uint)0);
+    public const uint kDisplayTextSelector = unchecked((uint)1);
+    public const uint kEngravedTextSelector = unchecked((uint)2);
+    public const uint kIlluminatedCapsSelector = unchecked((uint)3);
+    public const uint kTitlingCapsSelector = unchecked((uint)4);
+    public const uint kTallCapsSelector = unchecked((uint)5);
+    public const uint kTraditionalCharactersSelector = unchecked((uint)0);
+    public const uint kSimplifiedCharactersSelector = unchecked((uint)1);
+    public const uint kJIS1978CharactersSelector = unchecked((uint)2);
+    public const uint kJIS1983CharactersSelector = unchecked((uint)3);
+    public const uint kJIS1990CharactersSelector = unchecked((uint)4);
+    public const uint kTraditionalAltOneSelector = unchecked((uint)5);
+    public const uint kTraditionalAltTwoSelector = unchecked((uint)6);
+    public const uint kTraditionalAltThreeSelector = unchecked((uint)7);
+    public const uint kTraditionalAltFourSelector = unchecked((uint)8);
+    public const uint kTraditionalAltFiveSelector = unchecked((uint)9);
+    public const uint kExpertCharactersSelector = unchecked((uint)10);
+    public const uint kJIS2004CharactersSelector = unchecked((uint)11);
+    public const uint kHojoCharactersSelector = unchecked((uint)12);
+    public const uint kNLCCharactersSelector = unchecked((uint)13);
+    public const uint kTraditionalNamesCharactersSelector = unchecked((uint)14);
+    public const uint kLowerCaseNumbersSelector = unchecked((uint)0);
+    public const uint kUpperCaseNumbersSelector = unchecked((uint)1);
+    public const uint kProportionalTextSelector = unchecked((uint)0);
+    public const uint kMonospacedTextSelector = unchecked((uint)1);
+    public const uint kHalfWidthTextSelector = unchecked((uint)2);
+    public const uint kThirdWidthTextSelector = unchecked((uint)3);
+    public const uint kQuarterWidthTextSelector = unchecked((uint)4);
+    public const uint kAltProportionalTextSelector = unchecked((uint)5);
+    public const uint kAltHalfWidthTextSelector = unchecked((uint)6);
+    public const uint kNoTransliterationSelector = unchecked((uint)0);
+    public const uint kHanjaToHangulSelector = unchecked((uint)1);
+    public const uint kHiraganaToKatakanaSelector = unchecked((uint)2);
+    public const uint kKatakanaToHiraganaSelector = unchecked((uint)3);
+    public const uint kKanaToRomanizationSelector = unchecked((uint)4);
+    public const uint kRomanizationToHiraganaSelector = unchecked((uint)5);
+    public const uint kRomanizationToKatakanaSelector = unchecked((uint)6);
+    public const uint kHanjaToHangulAltOneSelector = unchecked((uint)7);
+    public const uint kHanjaToHangulAltTwoSelector = unchecked((uint)8);
+    public const uint kHanjaToHangulAltThreeSelector = unchecked((uint)9);
+    public const uint kNoAnnotationSelector = unchecked((uint)0);
+    public const uint kBoxAnnotationSelector = unchecked((uint)1);
+    public const uint kRoundedBoxAnnotationSelector = unchecked((uint)2);
+    public const uint kCircleAnnotationSelector = unchecked((uint)3);
+    public const uint kInvertedCircleAnnotationSelector = unchecked((uint)4);
+    public const uint kParenthesisAnnotationSelector = unchecked((uint)5);
+    public const uint kPeriodAnnotationSelector = unchecked((uint)6);
+    public const uint kRomanNumeralAnnotationSelector = unchecked((uint)7);
+    public const uint kDiamondAnnotationSelector = unchecked((uint)8);
+    public const uint kInvertedBoxAnnotationSelector = unchecked((uint)9);
+    public const uint kInvertedRoundedBoxAnnotationSelector = unchecked((uint)10);
+    public const uint kFullWidthKanaSelector = unchecked((uint)0);
+    public const uint kProportionalKanaSelector = unchecked((uint)1);
+    public const uint kFullWidthIdeographsSelector = unchecked((uint)0);
+    public const uint kProportionalIdeographsSelector = unchecked((uint)1);
+    public const uint kHalfWidthIdeographsSelector = unchecked((uint)2);
+    public const uint kCanonicalCompositionOnSelector = unchecked((uint)0);
+    public const uint kCanonicalCompositionOffSelector = unchecked((uint)1);
+    public const uint kCompatibilityCompositionOnSelector = unchecked((uint)2);
+    public const uint kCompatibilityCompositionOffSelector = unchecked((uint)3);
+    public const uint kTranscodingCompositionOnSelector = unchecked((uint)4);
+    public const uint kTranscodingCompositionOffSelector = unchecked((uint)5);
+    public const uint kNoRubyKanaSelector = unchecked((uint)0);
+    public const uint kRubyKanaSelector = unchecked((uint)1);
+    public const uint kRubyKanaOnSelector = unchecked((uint)2);
+    public const uint kRubyKanaOffSelector = unchecked((uint)3);
+    public const uint kNoCJKSymbolAlternativesSelector = unchecked((uint)0);
+    public const uint kCJKSymbolAltOneSelector = unchecked((uint)1);
+    public const uint kCJKSymbolAltTwoSelector = unchecked((uint)2);
+    public const uint kCJKSymbolAltThreeSelector = unchecked((uint)3);
+    public const uint kCJKSymbolAltFourSelector = unchecked((uint)4);
+    public const uint kCJKSymbolAltFiveSelector = unchecked((uint)5);
+    public const uint kNoIdeographicAlternativesSelector = unchecked((uint)0);
+    public const uint kIdeographicAltOneSelector = unchecked((uint)1);
+    public const uint kIdeographicAltTwoSelector = unchecked((uint)2);
+    public const uint kIdeographicAltThreeSelector = unchecked((uint)3);
+    public const uint kIdeographicAltFourSelector = unchecked((uint)4);
+    public const uint kIdeographicAltFiveSelector = unchecked((uint)5);
+    public const uint kCJKVerticalRomanCenteredSelector = unchecked((uint)0);
+    public const uint kCJKVerticalRomanHBaselineSelector = unchecked((uint)1);
+    public const uint kNoCJKItalicRomanSelector = unchecked((uint)0);
+    public const uint kCJKItalicRomanSelector = unchecked((uint)1);
+    public const uint kCJKItalicRomanOnSelector = unchecked((uint)2);
+    public const uint kCJKItalicRomanOffSelector = unchecked((uint)3);
+    public const uint kCaseSensitiveLayoutOnSelector = unchecked((uint)0);
+    public const uint kCaseSensitiveLayoutOffSelector = unchecked((uint)1);
+    public const uint kCaseSensitiveSpacingOnSelector = unchecked((uint)2);
+    public const uint kCaseSensitiveSpacingOffSelector = unchecked((uint)3);
+    public const uint kAlternateHorizKanaOnSelector = unchecked((uint)0);
+    public const uint kAlternateHorizKanaOffSelector = unchecked((uint)1);
+    public const uint kAlternateVertKanaOnSelector = unchecked((uint)2);
+    public const uint kAlternateVertKanaOffSelector = unchecked((uint)3);
+    public const uint kNoStylisticAlternatesSelector = unchecked((uint)0);
+    public const uint kStylisticAltOneOnSelector = unchecked((uint)2);
+    public const uint kStylisticAltOneOffSelector = unchecked((uint)3);
+    public const uint kStylisticAltTwoOnSelector = unchecked((uint)4);
+    public const uint kStylisticAltTwoOffSelector = unchecked((uint)5);
+    public const uint kStylisticAltThreeOnSelector = unchecked((uint)6);
+    public const uint kStylisticAltThreeOffSelector = unchecked((uint)7);
+    public const uint kStylisticAltFourOnSelector = unchecked((uint)8);
+    public const uint kStylisticAltFourOffSelector = unchecked((uint)9);
+    public const uint kStylisticAltFiveOnSelector = unchecked((uint)10);
+    public const uint kStylisticAltFiveOffSelector = unchecked((uint)11);
+    public const uint kStylisticAltSixOnSelector = unchecked((uint)12);
+    public const uint kStylisticAltSixOffSelector = unchecked((uint)13);
+    public const uint kStylisticAltSevenOnSelector = unchecked((uint)14);
+    public const uint kStylisticAltSevenOffSelector = unchecked((uint)15);
+    public const uint kStylisticAltEightOnSelector = unchecked((uint)16);
+    public const uint kStylisticAltEightOffSelector = unchecked((uint)17);
+    public const uint kStylisticAltNineOnSelector = unchecked((uint)18);
+    public const uint kStylisticAltNineOffSelector = unchecked((uint)19);
+    public const uint kStylisticAltTenOnSelector = unchecked((uint)20);
+    public const uint kStylisticAltTenOffSelector = unchecked((uint)21);
+    public const uint kStylisticAltElevenOnSelector = unchecked((uint)22);
+    public const uint kStylisticAltElevenOffSelector = unchecked((uint)23);
+    public const uint kStylisticAltTwelveOnSelector = unchecked((uint)24);
+    public const uint kStylisticAltTwelveOffSelector = unchecked((uint)25);
+    public const uint kStylisticAltThirteenOnSelector = unchecked((uint)26);
+    public const uint kStylisticAltThirteenOffSelector = unchecked((uint)27);
+    public const uint kStylisticAltFourteenOnSelector = unchecked((uint)28);
+    public const uint kStylisticAltFourteenOffSelector = unchecked((uint)29);
+    public const uint kStylisticAltFifteenOnSelector = unchecked((uint)30);
+    public const uint kStylisticAltFifteenOffSelector = unchecked((uint)31);
+    public const uint kStylisticAltSixteenOnSelector = unchecked((uint)32);
+    public const uint kStylisticAltSixteenOffSelector = unchecked((uint)33);
+    public const uint kStylisticAltSeventeenOnSelector = unchecked((uint)34);
+    public const uint kStylisticAltSeventeenOffSelector = unchecked((uint)35);
+    public const uint kStylisticAltEighteenOnSelector = unchecked((uint)36);
+    public const uint kStylisticAltEighteenOffSelector = unchecked((uint)37);
+    public const uint kStylisticAltNineteenOnSelector = unchecked((uint)38);
+    public const uint kStylisticAltNineteenOffSelector = unchecked((uint)39);
+    public const uint kStylisticAltTwentyOnSelector = unchecked((uint)40);
+    public const uint kStylisticAltTwentyOffSelector = unchecked((uint)41);
+    public const uint kContextualAlternatesOnSelector = unchecked((uint)0);
+    public const uint kContextualAlternatesOffSelector = unchecked((uint)1);
+    public const uint kSwashAlternatesOnSelector = unchecked((uint)2);
+    public const uint kSwashAlternatesOffSelector = unchecked((uint)3);
+    public const uint kContextualSwashAlternatesOnSelector = unchecked((uint)4);
+    public const uint kContextualSwashAlternatesOffSelector = unchecked((uint)5);
+    public const uint kDefaultLowerCaseSelector = unchecked((uint)0);
+    public const uint kLowerCaseSmallCapsSelector = unchecked((uint)1);
+    public const uint kLowerCasePetiteCapsSelector = unchecked((uint)2);
+    public const uint kDefaultUpperCaseSelector = unchecked((uint)0);
+    public const uint kUpperCaseSmallCapsSelector = unchecked((uint)1);
+    public const uint kUpperCasePetiteCapsSelector = unchecked((uint)2);
+    public const uint kHalfWidthCJKRomanSelector = unchecked((uint)0);
+    public const uint kProportionalCJKRomanSelector = unchecked((uint)1);
+    public const uint kDefaultCJKRomanSelector = unchecked((uint)2);
+    public const uint kFullWidthCJKRomanSelector = unchecked((uint)3);
+    public const uint kSFNTLookupSimpleArray = unchecked((uint)0);
+    public const uint kSFNTLookupSegmentSingle = unchecked((uint)2);
+    public const uint kSFNTLookupSegmentArray = unchecked((uint)4);
+    public const uint kSFNTLookupSingleTable = unchecked((uint)6);
+    public const uint kSFNTLookupTrimmedArray = unchecked((uint)8);
+    public const uint kSFNTLookupVector = unchecked((uint)10);
+    public const uint kSTClassEndOfText = unchecked((uint)0);
+    public const uint kSTClassOutOfBounds = unchecked((uint)1);
+    public const uint kSTClassDeletedGlyph = unchecked((uint)2);
+    public const uint kSTClassEndOfLine = unchecked((uint)3);
+    public const uint kSTSetMark = unchecked((uint)32768);
+    public const uint kSTNoAdvance = unchecked((uint)16384);
+    public const uint kSTMarkEnd = unchecked((uint)8192);
+    public const uint kSTLigActionMask = unchecked((uint)16383);
+    public const uint kSTRearrVerbMask = unchecked((uint)15);
+    public const uint kSTXHasLigAction = unchecked((uint)8192);
+    public const uint kSTKCrossStreamReset = unchecked((uint)8192);
+    public const uint kLCARTag = unchecked((uint)1818452338);
+    public const uint kLCARCurrentVersion = unchecked((uint)65536);
+    public const uint kLCARLinearFormat = unchecked((uint)0);
+    public const uint kLCARCtlPointFormat = unchecked((uint)1);
+    public const uint kJUSTTag = unchecked((uint)1786082164);
+    public const uint kJUSTCurrentVersion = unchecked((uint)65536);
+    public const uint kJUSTStandardFormat = unchecked((uint)0);
+    public const uint kJUSTnoGlyphcode = unchecked((uint)65535);
+    public const uint kJUSTpcDecompositionAction = unchecked((uint)0);
+    public const uint kJUSTpcUnconditionalAddAction = unchecked((uint)1);
+    public const uint kJUSTpcConditionalAddAction = unchecked((uint)2);
+    public const uint kJUSTpcGlyphStretchAction = unchecked((uint)3);
+    public const uint kJUSTpcDuctilityAction = unchecked((uint)4);
+    public const uint kJUSTpcGlyphRepeatAddAction = unchecked((uint)5);
+    public const uint kJUSTKashidaPriority = unchecked((uint)0);
+    public const uint kJUSTSpacePriority = unchecked((uint)1);
+    public const uint kJUSTLetterPriority = unchecked((uint)2);
+    public const uint kJUSTNullPriority = unchecked((uint)3);
+    public const uint kJUSTPriorityCount = unchecked((uint)4);
+    public const uint kJUSTOverridePriority = unchecked((uint)32768);
+    public const uint kJUSTOverrideLimits = unchecked((uint)16384);
+    public const uint kJUSTOverrideUnlimited = unchecked((uint)8192);
+    public const uint kJUSTUnlimited = unchecked((uint)4096);
+    public const uint kJUSTPriorityMask = unchecked((uint)3);
+    public const uint kOPBDTag = unchecked((uint)1869636196);
+    public const uint kOPBDCurrentVersion = unchecked((uint)65536);
+    public const uint kOPBDDistanceFormat = unchecked((uint)0);
+    public const uint kOPBDControlPointFormat = unchecked((uint)1);
+    public const int kMORTTag = unchecked((int)1836020340);
+    public const int kMORTCurrentVersion = unchecked((int)65536);
+    public const int kMORTCoverVertical = unchecked((int)32768);
+    public const int kMORTCoverDescending = unchecked((int)16384);
+    public const int kMORTCoverIgnoreVertical = unchecked((int)8192);
+    public const int kMORTCoverTypeMask = unchecked((int)15);
+    public const int kMORTRearrangementType = unchecked((int)0);
+    public const int kMORTContextualType = unchecked((int)1);
+    public const int kMORTLigatureType = unchecked((int)2);
+    public const int kMORTSwashType = unchecked((int)4);
+    public const int kMORTInsertionType = unchecked((int)5);
+    public const int kMORTLigLastAction = unchecked((int)-2147483648);
+    public const int kMORTLigStoreLigature = unchecked((int)1073741824);
+    public const int kMORTLigFormOffsetMask = unchecked((int)1073741823);
+    public const int kMORTLigFormOffsetShift = unchecked((int)2);
+    public const int kMORTraNoAction = unchecked((int)0);
+    public const int kMORTraxA = unchecked((int)1);
+    public const int kMORTraDx = unchecked((int)2);
+    public const int kMORTraDxA = unchecked((int)3);
+    public const int kMORTraxAB = unchecked((int)4);
+    public const int kMORTraxBA = unchecked((int)5);
+    public const int kMORTraCDx = unchecked((int)6);
+    public const int kMORTraDCx = unchecked((int)7);
+    public const int kMORTraCDxA = unchecked((int)8);
+    public const int kMORTraDCxA = unchecked((int)9);
+    public const int kMORTraDxAB = unchecked((int)10);
+    public const int kMORTraDxBA = unchecked((int)11);
+    public const int kMORTraCDxAB = unchecked((int)12);
+    public const int kMORTraCDxBA = unchecked((int)13);
+    public const int kMORTraDCxAB = unchecked((int)14);
+    public const int kMORTraDCxBA = unchecked((int)15);
+    public const int kMORTDoInsertionsBefore = unchecked((int)128);
+    public const int kMORTIsSplitVowelPiece = unchecked((int)64);
+    public const int kMORTInsertionsCountMask = unchecked((int)63);
+    public const int kMORTCurrInsertKashidaLike = unchecked((int)8192);
+    public const int kMORTMarkInsertKashidaLike = unchecked((int)4096);
+    public const int kMORTCurrInsertBefore = unchecked((int)2048);
+    public const int kMORTMarkInsertBefore = unchecked((int)1024);
+    public const int kMORTMarkJustTableCountMask = unchecked((int)16256);
+    public const int kMORTMarkJustTableCountShift = unchecked((int)7);
+    public const int kMORTCurrJustTableCountMask = unchecked((int)127);
+    public const int kMORTCurrJustTableCountShift = unchecked((int)0);
+    public const int kMORTCurrInsertCountMask = unchecked((int)992);
+    public const int kMORTCurrInsertCountShift = unchecked((int)5);
+    public const int kMORTMarkInsertCountMask = unchecked((int)31);
+    public const int kMORTMarkInsertCountShift = unchecked((int)0);
+    public const int kMORXTag = unchecked((int)1836020344);
+    public const int kMORXCurrentVersion = unchecked((int)131072);
+    public const int kMORXCoverVertical = unchecked((int)-2147483648);
+    public const int kMORXCoverDescending = unchecked((int)1073741824);
+    public const int kMORXCoverIgnoreVertical = unchecked((int)536870912);
+    public const int kMORXCoverLogicalOrder = unchecked((int)268435456);
+    public const int kMORXCoverTypeMask = unchecked((int)255);
+    public const uint kPROPTag = unchecked((uint)1886547824);
+    public const uint kPROPCurrentVersion = unchecked((uint)196608);
+    public const uint kPROPPairOffsetShift = unchecked((uint)8);
+    public const uint kPROPPairOffsetSign = unchecked((uint)7);
+    public const uint kPROPIsFloaterMask = unchecked((uint)32768);
+    public const uint kPROPCanHangLTMask = unchecked((uint)16384);
+    public const uint kPROPCanHangRBMask = unchecked((uint)8192);
+    public const uint kPROPUseRLPairMask = unchecked((uint)4096);
+    public const uint kPROPPairOffsetMask = unchecked((uint)3840);
+    public const uint kPROPRightConnectMask = unchecked((uint)128);
+    public const uint kPROPZeroReserved = unchecked((uint)96);
+    public const uint kPROPDirectionMask = unchecked((uint)31);
+    public const uint kPROPLDirectionClass = unchecked((uint)0);
+    public const uint kPROPRDirectionClass = unchecked((uint)1);
+    public const uint kPROPALDirectionClass = unchecked((uint)2);
+    public const uint kPROPENDirectionClass = unchecked((uint)3);
+    public const uint kPROPESDirectionClass = unchecked((uint)4);
+    public const uint kPROPETDirectionClass = unchecked((uint)5);
+    public const uint kPROPANDirectionClass = unchecked((uint)6);
+    public const uint kPROPCSDirectionClass = unchecked((uint)7);
+    public const uint kPROPPSDirectionClass = unchecked((uint)8);
+    public const uint kPROPSDirectionClass = unchecked((uint)9);
+    public const uint kPROPWSDirectionClass = unchecked((uint)10);
+    public const uint kPROPONDirectionClass = unchecked((uint)11);
+    public const uint kPROPSENDirectionClass = unchecked((uint)12);
+    public const uint kPROPLREDirectionClass = unchecked((uint)13);
+    public const uint kPROPLRODirectionClass = unchecked((uint)14);
+    public const uint kPROPRLEDirectionClass = unchecked((uint)15);
+    public const uint kPROPRLODirectionClass = unchecked((uint)16);
+    public const uint kPROPPDFDirectionClass = unchecked((uint)17);
+    public const uint kPROPNSMDirectionClass = unchecked((uint)18);
+    public const uint kPROPBNDirectionClass = unchecked((uint)19);
+    public const uint kPROPNumDirectionClasses = unchecked((uint)20);
+    public const uint kTRAKTag = unchecked((uint)1953653099);
+    public const uint kTRAKCurrentVersion = unchecked((uint)65536);
+    public const uint kTRAKUniformFormat = unchecked((uint)0);
+    public const uint kKERNTag = unchecked((uint)1801810542);
+    public const uint kKERNCurrentVersion = unchecked((uint)65536);
+    public const uint kKERNVertical = unchecked((uint)32768);
+    public const uint kKERNResetCrossStream = unchecked((uint)32768);
+    public const uint kKERNCrossStream = unchecked((uint)16384);
+    public const uint kKERNVariation = unchecked((uint)8192);
+    public const uint kKERNUnusedBits = unchecked((uint)7936);
+    public const uint kKERNFormatMask = unchecked((uint)255);
+    public const uint kKERNOrderedList = unchecked((uint)0);
+    public const uint kKERNStateTable = unchecked((uint)1);
+    public const uint kKERNSimpleArray = unchecked((uint)2);
+    public const uint kKERNIndexArray = unchecked((uint)3);
+    public const uint kKERNLineStart = unchecked((uint)1);
+    public const uint kKERNLineEndKerning = unchecked((uint)2);
+    public const uint kKERNNoCrossKerning = unchecked((uint)4);
+    public const uint kKERNNotesRequested = unchecked((uint)8);
+    public const uint kKERNNoStakeNote = unchecked((uint)1);
+    public const uint kKERNCrossStreamResetNote = unchecked((uint)2);
+    public const uint kKERNNotApplied = unchecked((uint)1);
+    public const int kKERXTag = unchecked((int)1801810552);
+    public const int kKERXCurrentVersion = unchecked((int)131072);
+    public const int kKERXVertical = unchecked((int)-2147483648);
+    public const int kKERXResetCrossStream = unchecked((int)32768);
+    public const int kKERXCrossStream = unchecked((int)1073741824);
+    public const int kKERXVariation = unchecked((int)536870912);
+    public const int kKERXDescending = unchecked((int)268435456);
+    public const int kKERXUnusedBits = unchecked((int)268435200);
+    public const int kKERXFormatMask = unchecked((int)255);
+    public const uint kKERXOrderedList = unchecked((uint)0);
+    public const uint kKERXStateTable = unchecked((uint)1);
+    public const uint kKERXSimpleArray = unchecked((uint)2);
+    public const uint kKERXControlPoint = unchecked((uint)4);
+    public const uint kKERXIndexArray = unchecked((uint)6);
+    public const uint kKERXLineStart = unchecked((uint)1);
+    public const uint kKERXLineEndKerning = unchecked((uint)2);
+    public const uint kKERXNoCrossKerning = unchecked((uint)4);
+    public const uint kKERXNotesRequested = unchecked((uint)8);
+    public const uint kKERXNoStakeNote = unchecked((uint)1);
+    public const uint kKERXCrossStreamResetNote = unchecked((uint)2);
+    public const uint kKERXNotApplied = unchecked((uint)1);
+    public const uint kKERXActionTypeMask = unchecked((uint)-1073741824);
+    public const uint kKERXActionTypeControlPoints = unchecked((uint)0);
+    public const uint kKERXActionTypeAnchorPoints = unchecked((uint)1073741824);
+    public const uint kKERXActionTypeCoordinates = unchecked((uint)-2147483648);
+    public const uint kKERXUnusedFlags = unchecked((uint)1056964608);
+    public const uint kKERXActionOffsetMask = unchecked((uint)16777215);
+    public const uint kKERXValuesAreLong = unchecked((uint)1);
+    public const uint kBSLNTag = unchecked((uint)1651731566);
+    public const uint kBSLNCurrentVersion = unchecked((uint)65536);
+    public const uint kBSLNDistanceFormatNoMap = unchecked((uint)0);
+    public const uint kBSLNDistanceFormatWithMap = unchecked((uint)1);
+    public const uint kBSLNControlPointFormatNoMap = unchecked((uint)2);
+    public const uint kBSLNControlPointFormatWithMap = unchecked((uint)3);
+    public const uint kBSLNRomanBaseline = unchecked((uint)0);
+    public const uint kBSLNIdeographicCenterBaseline = unchecked((uint)1);
+    public const uint kBSLNIdeographicLowBaseline = unchecked((uint)2);
+    public const uint kBSLNHangingBaseline = unchecked((uint)3);
+    public const uint kBSLNMathBaseline = unchecked((uint)4);
+    public const uint kBSLNIdeographicHighBaseline = unchecked((uint)5);
+    public const uint kBSLNLastBaseline = unchecked((uint)31);
+    public const uint kBSLNNumBaselineClasses = unchecked((uint)32);
+    public const uint kBSLNNoBaseline = unchecked((uint)255);
+    public const uint kBSLNNoBaselineOverride = unchecked((uint)255);
+    public const uint kANKRCurrentVersion = unchecked((uint)0);
+    public const uint kLTAGCurrentVersion = unchecked((uint)1);
+    public const uint sizeof_sfntDirectory = unchecked((uint)12);
+    public const uint cmapFontTableTag = unchecked((uint)1668112752);
+    public const uint kFontUnicodePlatform = unchecked((uint)0);
+    public const uint kFontMacintoshPlatform = unchecked((uint)1);
+    public const uint kFontReservedPlatform = unchecked((uint)2);
+    public const uint kFontMicrosoftPlatform = unchecked((uint)3);
+    public const uint kFontCustomPlatform = unchecked((uint)4);
+    public const uint kFontUnicodeDefaultSemantics = unchecked((uint)0);
+    public const uint kFontUnicodeV1_1Semantics = unchecked((uint)1);
+    public const uint kFontISO10646_1993Semantics = unchecked((uint)2);
+    public const uint kFontUnicodeV2_0BMPOnlySemantics = unchecked((uint)3);
+    public const uint kFontUnicodeV2_0FullCoverageSemantics = unchecked((uint)4);
+    public const uint kFontUnicodeV4_0VariationSequenceSemantics = unchecked((uint)5);
+    public const uint kFontUnicode_FullRepertoire = unchecked((uint)6);
+    public const uint kFontRomanScript = unchecked((uint)0);
+    public const uint kFontJapaneseScript = unchecked((uint)1);
+    public const uint kFontTraditionalChineseScript = unchecked((uint)2);
+    public const uint kFontChineseScript = unchecked((uint)2);
+    public const uint kFontKoreanScript = unchecked((uint)3);
+    public const uint kFontArabicScript = unchecked((uint)4);
+    public const uint kFontHebrewScript = unchecked((uint)5);
+    public const uint kFontGreekScript = unchecked((uint)6);
+    public const uint kFontCyrillicScript = unchecked((uint)7);
+    public const uint kFontRussian = unchecked((uint)7);
+    public const uint kFontRSymbolScript = unchecked((uint)8);
+    public const uint kFontDevanagariScript = unchecked((uint)9);
+    public const uint kFontGurmukhiScript = unchecked((uint)10);
+    public const uint kFontGujaratiScript = unchecked((uint)11);
+    public const uint kFontOriyaScript = unchecked((uint)12);
+    public const uint kFontBengaliScript = unchecked((uint)13);
+    public const uint kFontTamilScript = unchecked((uint)14);
+    public const uint kFontTeluguScript = unchecked((uint)15);
+    public const uint kFontKannadaScript = unchecked((uint)16);
+    public const uint kFontMalayalamScript = unchecked((uint)17);
+    public const uint kFontSinhaleseScript = unchecked((uint)18);
+    public const uint kFontBurmeseScript = unchecked((uint)19);
+    public const uint kFontKhmerScript = unchecked((uint)20);
+    public const uint kFontThaiScript = unchecked((uint)21);
+    public const uint kFontLaotianScript = unchecked((uint)22);
+    public const uint kFontGeorgianScript = unchecked((uint)23);
+    public const uint kFontArmenianScript = unchecked((uint)24);
+    public const uint kFontSimpleChineseScript = unchecked((uint)25);
+    public const uint kFontTibetanScript = unchecked((uint)26);
+    public const uint kFontMongolianScript = unchecked((uint)27);
+    public const uint kFontGeezScript = unchecked((uint)28);
+    public const uint kFontEthiopicScript = unchecked((uint)28);
+    public const uint kFontAmharicScript = unchecked((uint)28);
+    public const uint kFontSlavicScript = unchecked((uint)29);
+    public const uint kFontEastEuropeanRomanScript = unchecked((uint)29);
+    public const uint kFontVietnameseScript = unchecked((uint)30);
+    public const uint kFontExtendedArabicScript = unchecked((uint)31);
+    public const uint kFontSindhiScript = unchecked((uint)31);
+    public const uint kFontUninterpretedScript = unchecked((uint)32);
+    public const uint kFontMicrosoftSymbolScript = unchecked((uint)0);
+    public const uint kFontMicrosoftStandardScript = unchecked((uint)1);
+    public const uint kFontMicrosoftUCS4Script = unchecked((uint)10);
+    public const uint kFontCustom8BitScript = unchecked((uint)0);
+    public const uint kFontCustom816BitScript = unchecked((uint)1);
+    public const uint kFontCustom16BitScript = unchecked((uint)2);
+    public const uint kFontEnglishLanguage = unchecked((uint)0);
+    public const uint kFontFrenchLanguage = unchecked((uint)1);
+    public const uint kFontGermanLanguage = unchecked((uint)2);
+    public const uint kFontItalianLanguage = unchecked((uint)3);
+    public const uint kFontDutchLanguage = unchecked((uint)4);
+    public const uint kFontSwedishLanguage = unchecked((uint)5);
+    public const uint kFontSpanishLanguage = unchecked((uint)6);
+    public const uint kFontDanishLanguage = unchecked((uint)7);
+    public const uint kFontPortugueseLanguage = unchecked((uint)8);
+    public const uint kFontNorwegianLanguage = unchecked((uint)9);
+    public const uint kFontHebrewLanguage = unchecked((uint)10);
+    public const uint kFontJapaneseLanguage = unchecked((uint)11);
+    public const uint kFontArabicLanguage = unchecked((uint)12);
+    public const uint kFontFinnishLanguage = unchecked((uint)13);
+    public const uint kFontGreekLanguage = unchecked((uint)14);
+    public const uint kFontIcelandicLanguage = unchecked((uint)15);
+    public const uint kFontMalteseLanguage = unchecked((uint)16);
+    public const uint kFontTurkishLanguage = unchecked((uint)17);
+    public const uint kFontCroatianLanguage = unchecked((uint)18);
+    public const uint kFontTradChineseLanguage = unchecked((uint)19);
+    public const uint kFontUrduLanguage = unchecked((uint)20);
+    public const uint kFontHindiLanguage = unchecked((uint)21);
+    public const uint kFontThaiLanguage = unchecked((uint)22);
+    public const uint kFontKoreanLanguage = unchecked((uint)23);
+    public const uint kFontLithuanianLanguage = unchecked((uint)24);
+    public const uint kFontPolishLanguage = unchecked((uint)25);
+    public const uint kFontHungarianLanguage = unchecked((uint)26);
+    public const uint kFontEstonianLanguage = unchecked((uint)27);
+    public const uint kFontLettishLanguage = unchecked((uint)28);
+    public const uint kFontLatvianLanguage = unchecked((uint)28);
+    public const uint kFontSaamiskLanguage = unchecked((uint)29);
+    public const uint kFontLappishLanguage = unchecked((uint)29);
+    public const uint kFontFaeroeseLanguage = unchecked((uint)30);
+    public const uint kFontFarsiLanguage = unchecked((uint)31);
+    public const uint kFontPersianLanguage = unchecked((uint)31);
+    public const uint kFontRussianLanguage = unchecked((uint)32);
+    public const uint kFontSimpChineseLanguage = unchecked((uint)33);
+    public const uint kFontFlemishLanguage = unchecked((uint)34);
+    public const uint kFontIrishLanguage = unchecked((uint)35);
+    public const uint kFontAlbanianLanguage = unchecked((uint)36);
+    public const uint kFontRomanianLanguage = unchecked((uint)37);
+    public const uint kFontCzechLanguage = unchecked((uint)38);
+    public const uint kFontSlovakLanguage = unchecked((uint)39);
+    public const uint kFontSlovenianLanguage = unchecked((uint)40);
+    public const uint kFontYiddishLanguage = unchecked((uint)41);
+    public const uint kFontSerbianLanguage = unchecked((uint)42);
+    public const uint kFontMacedonianLanguage = unchecked((uint)43);
+    public const uint kFontBulgarianLanguage = unchecked((uint)44);
+    public const uint kFontUkrainianLanguage = unchecked((uint)45);
+    public const uint kFontByelorussianLanguage = unchecked((uint)46);
+    public const uint kFontUzbekLanguage = unchecked((uint)47);
+    public const uint kFontKazakhLanguage = unchecked((uint)48);
+    public const uint kFontAzerbaijaniLanguage = unchecked((uint)49);
+    public const uint kFontAzerbaijanArLanguage = unchecked((uint)50);
+    public const uint kFontArmenianLanguage = unchecked((uint)51);
+    public const uint kFontGeorgianLanguage = unchecked((uint)52);
+    public const uint kFontMoldavianLanguage = unchecked((uint)53);
+    public const uint kFontKirghizLanguage = unchecked((uint)54);
+    public const uint kFontTajikiLanguage = unchecked((uint)55);
+    public const uint kFontTurkmenLanguage = unchecked((uint)56);
+    public const uint kFontMongolianLanguage = unchecked((uint)57);
+    public const uint kFontMongolianCyrLanguage = unchecked((uint)58);
+    public const uint kFontPashtoLanguage = unchecked((uint)59);
+    public const uint kFontKurdishLanguage = unchecked((uint)60);
+    public const uint kFontKashmiriLanguage = unchecked((uint)61);
+    public const uint kFontSindhiLanguage = unchecked((uint)62);
+    public const uint kFontTibetanLanguage = unchecked((uint)63);
+    public const uint kFontNepaliLanguage = unchecked((uint)64);
+    public const uint kFontSanskritLanguage = unchecked((uint)65);
+    public const uint kFontMarathiLanguage = unchecked((uint)66);
+    public const uint kFontBengaliLanguage = unchecked((uint)67);
+    public const uint kFontAssameseLanguage = unchecked((uint)68);
+    public const uint kFontGujaratiLanguage = unchecked((uint)69);
+    public const uint kFontPunjabiLanguage = unchecked((uint)70);
+    public const uint kFontOriyaLanguage = unchecked((uint)71);
+    public const uint kFontMalayalamLanguage = unchecked((uint)72);
+    public const uint kFontKannadaLanguage = unchecked((uint)73);
+    public const uint kFontTamilLanguage = unchecked((uint)74);
+    public const uint kFontTeluguLanguage = unchecked((uint)75);
+    public const uint kFontSinhaleseLanguage = unchecked((uint)76);
+    public const uint kFontBurmeseLanguage = unchecked((uint)77);
+    public const uint kFontKhmerLanguage = unchecked((uint)78);
+    public const uint kFontLaoLanguage = unchecked((uint)79);
+    public const uint kFontVietnameseLanguage = unchecked((uint)80);
+    public const uint kFontIndonesianLanguage = unchecked((uint)81);
+    public const uint kFontTagalogLanguage = unchecked((uint)82);
+    public const uint kFontMalayRomanLanguage = unchecked((uint)83);
+    public const uint kFontMalayArabicLanguage = unchecked((uint)84);
+    public const uint kFontAmharicLanguage = unchecked((uint)85);
+    public const uint kFontTigrinyaLanguage = unchecked((uint)86);
+    public const uint kFontGallaLanguage = unchecked((uint)87);
+    public const uint kFontOromoLanguage = unchecked((uint)87);
+    public const uint kFontSomaliLanguage = unchecked((uint)88);
+    public const uint kFontSwahiliLanguage = unchecked((uint)89);
+    public const uint kFontRuandaLanguage = unchecked((uint)90);
+    public const uint kFontRundiLanguage = unchecked((uint)91);
+    public const uint kFontChewaLanguage = unchecked((uint)92);
+    public const uint kFontMalagasyLanguage = unchecked((uint)93);
+    public const uint kFontEsperantoLanguage = unchecked((uint)94);
+    public const uint kFontWelshLanguage = unchecked((uint)128);
+    public const uint kFontBasqueLanguage = unchecked((uint)129);
+    public const uint kFontCatalanLanguage = unchecked((uint)130);
+    public const uint kFontLatinLanguage = unchecked((uint)131);
+    public const uint kFontQuechuaLanguage = unchecked((uint)132);
+    public const uint kFontGuaraniLanguage = unchecked((uint)133);
+    public const uint kFontAymaraLanguage = unchecked((uint)134);
+    public const uint kFontTatarLanguage = unchecked((uint)135);
+    public const uint kFontUighurLanguage = unchecked((uint)136);
+    public const uint kFontDzongkhaLanguage = unchecked((uint)137);
+    public const uint kFontJavaneseRomLanguage = unchecked((uint)138);
+    public const uint kFontSundaneseRomLanguage = unchecked((uint)139);
+    public const uint kFontNoPlatformCode = unchecked((uint)-1);
+    public const uint kFontNoScriptCode = unchecked((uint)-1);
+    public const uint kFontNoLanguageCode = unchecked((uint)-1);
+    public const uint sizeof_sfntCMapSubHeader = unchecked((uint)6);
+    public const uint sizeof_sfntCMapExtendedSubHeader = unchecked((uint)12);
+    public const uint sizeof_sfntCMapEncoding = unchecked((uint)8);
+    public const uint sizeof_sfntCMapHeader = unchecked((uint)4);
+    public const uint nameFontTableTag = unchecked((uint)1851878757);
+    public const uint kFontCopyrightName = unchecked((uint)0);
+    public const uint kFontFamilyName = unchecked((uint)1);
+    public const uint kFontStyleName = unchecked((uint)2);
+    public const uint kFontUniqueName = unchecked((uint)3);
+    public const uint kFontFullName = unchecked((uint)4);
+    public const uint kFontVersionName = unchecked((uint)5);
+    public const uint kFontPostscriptName = unchecked((uint)6);
+    public const uint kFontTrademarkName = unchecked((uint)7);
+    public const uint kFontManufacturerName = unchecked((uint)8);
+    public const uint kFontDesignerName = unchecked((uint)9);
+    public const uint kFontDescriptionName = unchecked((uint)10);
+    public const uint kFontVendorURLName = unchecked((uint)11);
+    public const uint kFontDesignerURLName = unchecked((uint)12);
+    public const uint kFontLicenseDescriptionName = unchecked((uint)13);
+    public const uint kFontLicenseInfoURLName = unchecked((uint)14);
+    public const uint kFontPreferredFamilyName = unchecked((uint)16);
+    public const uint kFontPreferredSubfamilyName = unchecked((uint)17);
+    public const uint kFontMacCompatibleFullName = unchecked((uint)18);
+    public const uint kFontSampleTextName = unchecked((uint)19);
+    public const uint kFontPostScriptCIDName = unchecked((uint)20);
+    public const uint kFontLastReservedName = unchecked((uint)255);
+    public const uint kFontNoNameCode = unchecked((uint)-1);
+    public const uint sizeof_sfntNameRecord = unchecked((uint)12);
+    public const uint sizeof_sfntNameHeader = unchecked((uint)6);
+    public const uint variationFontTableTag = unchecked((uint)1719034226);
+    public const uint sizeof_sfntVariationAxis = unchecked((uint)20);
+    public const uint sizeof_sfntInstance = unchecked((uint)4);
+    public const uint sizeof_sfntVariationHeader = unchecked((uint)16);
+    public const uint descriptorFontTableTag = unchecked((uint)1717859171);
+    public const uint sizeof_sfntDescriptorHeader = unchecked((uint)8);
+    public const uint featureFontTableTag = unchecked((uint)1717920116);
+    public const uint os2FontTableTag = unchecked((uint)1330851634);
+    public const uint nonGlyphID = unchecked((uint)65535);
+    public const uint kCTFontClassMaskShift = unchecked((uint)28);
+    public const uint kCTFontPrioritySystem = unchecked((uint)10000);
+    public const uint kCTFontPriorityNetwork = unchecked((uint)20000);
+    public const uint kCTFontPriorityComputer = unchecked((uint)30000);
+    public const uint kCTFontPriorityUser = unchecked((uint)40000);
+    public const uint kCTFontPriorityDynamic = unchecked((uint)50000);
+    public const uint kCTFontPriorityProcess = unchecked((uint)60000);
+    public const uint kCTFontTableBASE = unchecked((uint)1111577413);
+    public const uint kCTFontTableCBDT = unchecked((uint)1128416340);
+    public const uint kCTFontTableCBLC = unchecked((uint)1128418371);
+    public const uint kCTFontTableCFF = unchecked((uint)1128678944);
+    public const uint kCTFontTableCFF2 = unchecked((uint)1128678962);
+    public const uint kCTFontTableCOLR = unchecked((uint)1129270354);
+    public const uint kCTFontTableCPAL = unchecked((uint)1129333068);
+    public const uint kCTFontTableDSIG = unchecked((uint)1146308935);
+    public const uint kCTFontTableEBDT = unchecked((uint)1161970772);
+    public const uint kCTFontTableEBLC = unchecked((uint)1161972803);
+    public const uint kCTFontTableEBSC = unchecked((uint)1161974595);
+    public const uint kCTFontTableGDEF = unchecked((uint)1195656518);
+    public const uint kCTFontTableGPOS = unchecked((uint)1196445523);
+    public const uint kCTFontTableGSUB = unchecked((uint)1196643650);
+    public const uint kCTFontTableHVAR = unchecked((uint)1213612370);
+    public const uint kCTFontTableJSTF = unchecked((uint)1246975046);
+    public const uint kCTFontTableLTSH = unchecked((uint)1280594760);
+    public const uint kCTFontTableMATH = unchecked((uint)1296127048);
+    public const uint kCTFontTableMERG = unchecked((uint)1296388679);
+    public const uint kCTFontTableMVAR = unchecked((uint)1297498450);
+    public const uint kCTFontTableOS2 = unchecked((uint)1330851634);
+    public const uint kCTFontTablePCLT = unchecked((uint)1346587732);
+    public const uint kCTFontTableSTAT = unchecked((uint)1398030676);
+    public const uint kCTFontTableSVG = unchecked((uint)1398163232);
+    public const uint kCTFontTableVDMX = unchecked((uint)1447316824);
+    public const uint kCTFontTableVORG = unchecked((uint)1448038983);
+    public const uint kCTFontTableVVAR = unchecked((uint)1448493394);
+    public const uint kCTFontTableZapf = unchecked((uint)1516335206);
+    public const uint kCTFontTableAcnt = unchecked((uint)1633906292);
+    public const uint kCTFontTableAnkr = unchecked((uint)1634626418);
+    public const uint kCTFontTableAvar = unchecked((uint)1635148146);
+    public const uint kCTFontTableBdat = unchecked((uint)1650745716);
+    public const uint kCTFontTableBhed = unchecked((uint)1651008868);
+    public const uint kCTFontTableBloc = unchecked((uint)1651273571);
+    public const uint kCTFontTableBsln = unchecked((uint)1651731566);
+    public const uint kCTFontTableCidg = unchecked((uint)1667851367);
+    public const uint kCTFontTableCmap = unchecked((uint)1668112752);
+    public const uint kCTFontTableCvar = unchecked((uint)1668702578);
+    public const uint kCTFontTableCvt = unchecked((uint)1668707360);
+    public const uint kCTFontTableFdsc = unchecked((uint)1717859171);
+    public const uint kCTFontTableFeat = unchecked((uint)1717920116);
+    public const uint kCTFontTableFmtx = unchecked((uint)1718449272);
+    public const uint kCTFontTableFond = unchecked((uint)1718578788);
+    public const uint kCTFontTableFpgm = unchecked((uint)1718642541);
+    public const uint kCTFontTableFvar = unchecked((uint)1719034226);
+    public const uint kCTFontTableGasp = unchecked((uint)1734439792);
+    public const uint kCTFontTableGlyf = unchecked((uint)1735162214);
+    public const uint kCTFontTableGvar = unchecked((uint)1735811442);
+    public const uint kCTFontTableHdmx = unchecked((uint)1751412088);
+    public const uint kCTFontTableHead = unchecked((uint)1751474532);
+    public const uint kCTFontTableHhea = unchecked((uint)1751672161);
+    public const uint kCTFontTableHmtx = unchecked((uint)1752003704);
+    public const uint kCTFontTableHsty = unchecked((uint)1752396921);
+    public const uint kCTFontTableJust = unchecked((uint)1786082164);
+    public const uint kCTFontTableKern = unchecked((uint)1801810542);
+    public const uint kCTFontTableKerx = unchecked((uint)1801810552);
+    public const uint kCTFontTableLcar = unchecked((uint)1818452338);
+    public const uint kCTFontTableLoca = unchecked((uint)1819239265);
+    public const uint kCTFontTableLtag = unchecked((uint)1819566439);
+    public const uint kCTFontTableMaxp = unchecked((uint)1835104368);
+    public const uint kCTFontTableMeta = unchecked((uint)1835365473);
+    public const uint kCTFontTableMort = unchecked((uint)1836020340);
+    public const uint kCTFontTableMorx = unchecked((uint)1836020344);
+    public const uint kCTFontTableName = unchecked((uint)1851878757);
+    public const uint kCTFontTableOpbd = unchecked((uint)1869636196);
+    public const uint kCTFontTablePost = unchecked((uint)1886352244);
+    public const uint kCTFontTablePrep = unchecked((uint)1886545264);
+    public const uint kCTFontTableProp = unchecked((uint)1886547824);
+    public const uint kCTFontTableSbit = unchecked((uint)1935829364);
+    public const uint kCTFontTableSbix = unchecked((uint)1935829368);
+    public const uint kCTFontTableTrak = unchecked((uint)1953653099);
+    public const uint kCTFontTableVhea = unchecked((uint)1986553185);
+    public const uint kCTFontTableVmtx = unchecked((uint)1986884728);
+    public const uint kCTFontTableXref = unchecked((uint)2020762982);
+    public const uint kCTRunDelegateVersion1 = unchecked((uint)1);
+    public const uint kCTRunDelegateCurrentVersion = unchecked((uint)1);
+    public const uint kCTWritingDirectionEmbedding = unchecked((uint)0);
+    public const uint kCTWritingDirectionOverride = unchecked((uint)2);
     private static class Cache_CTFontDescriptorGetTypeID { internal static nint Value; }
     public static ulong CTFontDescriptorGetTypeID() =>
         ((delegate* unmanaged<ulong>) ObjCRuntime.Export(ref Cache_CTFontDescriptorGetTypeID.Value, Native.Library, "CTFontDescriptorGetTypeID"))();
