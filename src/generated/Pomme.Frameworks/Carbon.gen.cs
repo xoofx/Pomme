@@ -1220,7 +1220,7 @@ public static unsafe partial class Carbon
         public static explicit operator IBNibRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct TISInputSourceRef(nint Handle)
+    public readonly partial record struct TISInputSourceRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(TISInputSourceRef value) => (void*)value.Handle;

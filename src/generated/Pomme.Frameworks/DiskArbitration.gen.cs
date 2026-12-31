@@ -9,21 +9,21 @@ public static unsafe partial class DiskArbitration
     internal const string DiskArbitrationLibraryName = "/System/Library/Frameworks/DiskArbitration.framework/DiskArbitration";
     internal static class Native { internal static readonly nint Library = ObjCRuntime.LoadLibrary(DiskArbitrationLibraryName); }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct DASessionRef(nint Handle)
+    public readonly partial record struct DASessionRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(DASessionRef value) => (void*)value.Handle;
         public static explicit operator DASessionRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct DAApprovalSessionRef(nint Handle)
+    public readonly partial record struct DAApprovalSessionRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(DAApprovalSessionRef value) => (void*)value.Handle;
         public static explicit operator DAApprovalSessionRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct DADiskRef(nint Handle)
+    public readonly partial record struct DADiskRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(DADiskRef value) => (void*)value.Handle;
@@ -177,95 +177,95 @@ public static unsafe partial class DiskArbitration
     public static void DAUnregisterApprovalCallback(DiskArbitration.DASessionRef session, void* callback, void* context) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_DAUnregisterApprovalCallback.Value, Native.Library, "DAUnregisterApprovalCallback"), session, callback, context, "DAUnregisterApprovalCallback");
     private static class Cache_kDADiskDescriptionVolumeKindKey { internal static nint Value; }
-    public static void* kDADiskDescriptionVolumeKindKey => *(void**)ObjCRuntime.Export(ref Cache_kDADiskDescriptionVolumeKindKey.Value, Native.Library, "kDADiskDescriptionVolumeKindKey");
+    public static CoreFoundation.CFStringRef kDADiskDescriptionVolumeKindKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDADiskDescriptionVolumeKindKey.Value, Native.Library, "kDADiskDescriptionVolumeKindKey");
     private static class Cache_kDADiskDescriptionVolumeMountableKey { internal static nint Value; }
-    public static void* kDADiskDescriptionVolumeMountableKey => *(void**)ObjCRuntime.Export(ref Cache_kDADiskDescriptionVolumeMountableKey.Value, Native.Library, "kDADiskDescriptionVolumeMountableKey");
+    public static CoreFoundation.CFStringRef kDADiskDescriptionVolumeMountableKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDADiskDescriptionVolumeMountableKey.Value, Native.Library, "kDADiskDescriptionVolumeMountableKey");
     private static class Cache_kDADiskDescriptionVolumeNameKey { internal static nint Value; }
-    public static void* kDADiskDescriptionVolumeNameKey => *(void**)ObjCRuntime.Export(ref Cache_kDADiskDescriptionVolumeNameKey.Value, Native.Library, "kDADiskDescriptionVolumeNameKey");
+    public static CoreFoundation.CFStringRef kDADiskDescriptionVolumeNameKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDADiskDescriptionVolumeNameKey.Value, Native.Library, "kDADiskDescriptionVolumeNameKey");
     private static class Cache_kDADiskDescriptionVolumeNetworkKey { internal static nint Value; }
-    public static void* kDADiskDescriptionVolumeNetworkKey => *(void**)ObjCRuntime.Export(ref Cache_kDADiskDescriptionVolumeNetworkKey.Value, Native.Library, "kDADiskDescriptionVolumeNetworkKey");
+    public static CoreFoundation.CFStringRef kDADiskDescriptionVolumeNetworkKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDADiskDescriptionVolumeNetworkKey.Value, Native.Library, "kDADiskDescriptionVolumeNetworkKey");
     private static class Cache_kDADiskDescriptionVolumePathKey { internal static nint Value; }
-    public static void* kDADiskDescriptionVolumePathKey => *(void**)ObjCRuntime.Export(ref Cache_kDADiskDescriptionVolumePathKey.Value, Native.Library, "kDADiskDescriptionVolumePathKey");
+    public static CoreFoundation.CFStringRef kDADiskDescriptionVolumePathKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDADiskDescriptionVolumePathKey.Value, Native.Library, "kDADiskDescriptionVolumePathKey");
     private static class Cache_kDADiskDescriptionVolumeTypeKey { internal static nint Value; }
-    public static void* kDADiskDescriptionVolumeTypeKey => *(void**)ObjCRuntime.Export(ref Cache_kDADiskDescriptionVolumeTypeKey.Value, Native.Library, "kDADiskDescriptionVolumeTypeKey");
+    public static CoreFoundation.CFStringRef kDADiskDescriptionVolumeTypeKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDADiskDescriptionVolumeTypeKey.Value, Native.Library, "kDADiskDescriptionVolumeTypeKey");
     private static class Cache_kDADiskDescriptionVolumeUUIDKey { internal static nint Value; }
-    public static void* kDADiskDescriptionVolumeUUIDKey => *(void**)ObjCRuntime.Export(ref Cache_kDADiskDescriptionVolumeUUIDKey.Value, Native.Library, "kDADiskDescriptionVolumeUUIDKey");
+    public static CoreFoundation.CFStringRef kDADiskDescriptionVolumeUUIDKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDADiskDescriptionVolumeUUIDKey.Value, Native.Library, "kDADiskDescriptionVolumeUUIDKey");
     private static class Cache_kDADiskDescriptionMediaBlockSizeKey { internal static nint Value; }
-    public static void* kDADiskDescriptionMediaBlockSizeKey => *(void**)ObjCRuntime.Export(ref Cache_kDADiskDescriptionMediaBlockSizeKey.Value, Native.Library, "kDADiskDescriptionMediaBlockSizeKey");
+    public static CoreFoundation.CFStringRef kDADiskDescriptionMediaBlockSizeKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDADiskDescriptionMediaBlockSizeKey.Value, Native.Library, "kDADiskDescriptionMediaBlockSizeKey");
     private static class Cache_kDADiskDescriptionMediaBSDMajorKey { internal static nint Value; }
-    public static void* kDADiskDescriptionMediaBSDMajorKey => *(void**)ObjCRuntime.Export(ref Cache_kDADiskDescriptionMediaBSDMajorKey.Value, Native.Library, "kDADiskDescriptionMediaBSDMajorKey");
+    public static CoreFoundation.CFStringRef kDADiskDescriptionMediaBSDMajorKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDADiskDescriptionMediaBSDMajorKey.Value, Native.Library, "kDADiskDescriptionMediaBSDMajorKey");
     private static class Cache_kDADiskDescriptionMediaBSDMinorKey { internal static nint Value; }
-    public static void* kDADiskDescriptionMediaBSDMinorKey => *(void**)ObjCRuntime.Export(ref Cache_kDADiskDescriptionMediaBSDMinorKey.Value, Native.Library, "kDADiskDescriptionMediaBSDMinorKey");
+    public static CoreFoundation.CFStringRef kDADiskDescriptionMediaBSDMinorKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDADiskDescriptionMediaBSDMinorKey.Value, Native.Library, "kDADiskDescriptionMediaBSDMinorKey");
     private static class Cache_kDADiskDescriptionMediaBSDNameKey { internal static nint Value; }
-    public static void* kDADiskDescriptionMediaBSDNameKey => *(void**)ObjCRuntime.Export(ref Cache_kDADiskDescriptionMediaBSDNameKey.Value, Native.Library, "kDADiskDescriptionMediaBSDNameKey");
+    public static CoreFoundation.CFStringRef kDADiskDescriptionMediaBSDNameKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDADiskDescriptionMediaBSDNameKey.Value, Native.Library, "kDADiskDescriptionMediaBSDNameKey");
     private static class Cache_kDADiskDescriptionMediaBSDUnitKey { internal static nint Value; }
-    public static void* kDADiskDescriptionMediaBSDUnitKey => *(void**)ObjCRuntime.Export(ref Cache_kDADiskDescriptionMediaBSDUnitKey.Value, Native.Library, "kDADiskDescriptionMediaBSDUnitKey");
+    public static CoreFoundation.CFStringRef kDADiskDescriptionMediaBSDUnitKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDADiskDescriptionMediaBSDUnitKey.Value, Native.Library, "kDADiskDescriptionMediaBSDUnitKey");
     private static class Cache_kDADiskDescriptionMediaContentKey { internal static nint Value; }
-    public static void* kDADiskDescriptionMediaContentKey => *(void**)ObjCRuntime.Export(ref Cache_kDADiskDescriptionMediaContentKey.Value, Native.Library, "kDADiskDescriptionMediaContentKey");
+    public static CoreFoundation.CFStringRef kDADiskDescriptionMediaContentKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDADiskDescriptionMediaContentKey.Value, Native.Library, "kDADiskDescriptionMediaContentKey");
     private static class Cache_kDADiskDescriptionMediaEjectableKey { internal static nint Value; }
-    public static void* kDADiskDescriptionMediaEjectableKey => *(void**)ObjCRuntime.Export(ref Cache_kDADiskDescriptionMediaEjectableKey.Value, Native.Library, "kDADiskDescriptionMediaEjectableKey");
+    public static CoreFoundation.CFStringRef kDADiskDescriptionMediaEjectableKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDADiskDescriptionMediaEjectableKey.Value, Native.Library, "kDADiskDescriptionMediaEjectableKey");
     private static class Cache_kDADiskDescriptionMediaIconKey { internal static nint Value; }
-    public static void* kDADiskDescriptionMediaIconKey => *(void**)ObjCRuntime.Export(ref Cache_kDADiskDescriptionMediaIconKey.Value, Native.Library, "kDADiskDescriptionMediaIconKey");
+    public static CoreFoundation.CFStringRef kDADiskDescriptionMediaIconKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDADiskDescriptionMediaIconKey.Value, Native.Library, "kDADiskDescriptionMediaIconKey");
     private static class Cache_kDADiskDescriptionMediaKindKey { internal static nint Value; }
-    public static void* kDADiskDescriptionMediaKindKey => *(void**)ObjCRuntime.Export(ref Cache_kDADiskDescriptionMediaKindKey.Value, Native.Library, "kDADiskDescriptionMediaKindKey");
+    public static CoreFoundation.CFStringRef kDADiskDescriptionMediaKindKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDADiskDescriptionMediaKindKey.Value, Native.Library, "kDADiskDescriptionMediaKindKey");
     private static class Cache_kDADiskDescriptionMediaLeafKey { internal static nint Value; }
-    public static void* kDADiskDescriptionMediaLeafKey => *(void**)ObjCRuntime.Export(ref Cache_kDADiskDescriptionMediaLeafKey.Value, Native.Library, "kDADiskDescriptionMediaLeafKey");
+    public static CoreFoundation.CFStringRef kDADiskDescriptionMediaLeafKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDADiskDescriptionMediaLeafKey.Value, Native.Library, "kDADiskDescriptionMediaLeafKey");
     private static class Cache_kDADiskDescriptionMediaNameKey { internal static nint Value; }
-    public static void* kDADiskDescriptionMediaNameKey => *(void**)ObjCRuntime.Export(ref Cache_kDADiskDescriptionMediaNameKey.Value, Native.Library, "kDADiskDescriptionMediaNameKey");
+    public static CoreFoundation.CFStringRef kDADiskDescriptionMediaNameKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDADiskDescriptionMediaNameKey.Value, Native.Library, "kDADiskDescriptionMediaNameKey");
     private static class Cache_kDADiskDescriptionMediaPathKey { internal static nint Value; }
-    public static void* kDADiskDescriptionMediaPathKey => *(void**)ObjCRuntime.Export(ref Cache_kDADiskDescriptionMediaPathKey.Value, Native.Library, "kDADiskDescriptionMediaPathKey");
+    public static CoreFoundation.CFStringRef kDADiskDescriptionMediaPathKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDADiskDescriptionMediaPathKey.Value, Native.Library, "kDADiskDescriptionMediaPathKey");
     private static class Cache_kDADiskDescriptionMediaRemovableKey { internal static nint Value; }
-    public static void* kDADiskDescriptionMediaRemovableKey => *(void**)ObjCRuntime.Export(ref Cache_kDADiskDescriptionMediaRemovableKey.Value, Native.Library, "kDADiskDescriptionMediaRemovableKey");
+    public static CoreFoundation.CFStringRef kDADiskDescriptionMediaRemovableKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDADiskDescriptionMediaRemovableKey.Value, Native.Library, "kDADiskDescriptionMediaRemovableKey");
     private static class Cache_kDADiskDescriptionMediaSizeKey { internal static nint Value; }
-    public static void* kDADiskDescriptionMediaSizeKey => *(void**)ObjCRuntime.Export(ref Cache_kDADiskDescriptionMediaSizeKey.Value, Native.Library, "kDADiskDescriptionMediaSizeKey");
+    public static CoreFoundation.CFStringRef kDADiskDescriptionMediaSizeKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDADiskDescriptionMediaSizeKey.Value, Native.Library, "kDADiskDescriptionMediaSizeKey");
     private static class Cache_kDADiskDescriptionMediaTypeKey { internal static nint Value; }
-    public static void* kDADiskDescriptionMediaTypeKey => *(void**)ObjCRuntime.Export(ref Cache_kDADiskDescriptionMediaTypeKey.Value, Native.Library, "kDADiskDescriptionMediaTypeKey");
+    public static CoreFoundation.CFStringRef kDADiskDescriptionMediaTypeKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDADiskDescriptionMediaTypeKey.Value, Native.Library, "kDADiskDescriptionMediaTypeKey");
     private static class Cache_kDADiskDescriptionMediaUUIDKey { internal static nint Value; }
-    public static void* kDADiskDescriptionMediaUUIDKey => *(void**)ObjCRuntime.Export(ref Cache_kDADiskDescriptionMediaUUIDKey.Value, Native.Library, "kDADiskDescriptionMediaUUIDKey");
+    public static CoreFoundation.CFStringRef kDADiskDescriptionMediaUUIDKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDADiskDescriptionMediaUUIDKey.Value, Native.Library, "kDADiskDescriptionMediaUUIDKey");
     private static class Cache_kDADiskDescriptionMediaWholeKey { internal static nint Value; }
-    public static void* kDADiskDescriptionMediaWholeKey => *(void**)ObjCRuntime.Export(ref Cache_kDADiskDescriptionMediaWholeKey.Value, Native.Library, "kDADiskDescriptionMediaWholeKey");
+    public static CoreFoundation.CFStringRef kDADiskDescriptionMediaWholeKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDADiskDescriptionMediaWholeKey.Value, Native.Library, "kDADiskDescriptionMediaWholeKey");
     private static class Cache_kDADiskDescriptionMediaWritableKey { internal static nint Value; }
-    public static void* kDADiskDescriptionMediaWritableKey => *(void**)ObjCRuntime.Export(ref Cache_kDADiskDescriptionMediaWritableKey.Value, Native.Library, "kDADiskDescriptionMediaWritableKey");
+    public static CoreFoundation.CFStringRef kDADiskDescriptionMediaWritableKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDADiskDescriptionMediaWritableKey.Value, Native.Library, "kDADiskDescriptionMediaWritableKey");
     private static class Cache_kDADiskDescriptionMediaEncryptedKey { internal static nint Value; }
-    public static void* kDADiskDescriptionMediaEncryptedKey => *(void**)ObjCRuntime.Export(ref Cache_kDADiskDescriptionMediaEncryptedKey.Value, Native.Library, "kDADiskDescriptionMediaEncryptedKey");
+    public static CoreFoundation.CFStringRef kDADiskDescriptionMediaEncryptedKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDADiskDescriptionMediaEncryptedKey.Value, Native.Library, "kDADiskDescriptionMediaEncryptedKey");
     private static class Cache_kDADiskDescriptionMediaEncryptionDetailKey { internal static nint Value; }
-    public static void* kDADiskDescriptionMediaEncryptionDetailKey => *(void**)ObjCRuntime.Export(ref Cache_kDADiskDescriptionMediaEncryptionDetailKey.Value, Native.Library, "kDADiskDescriptionMediaEncryptionDetailKey");
+    public static CoreFoundation.CFStringRef kDADiskDescriptionMediaEncryptionDetailKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDADiskDescriptionMediaEncryptionDetailKey.Value, Native.Library, "kDADiskDescriptionMediaEncryptionDetailKey");
     private static class Cache_kDADiskDescriptionDeviceGUIDKey { internal static nint Value; }
-    public static void* kDADiskDescriptionDeviceGUIDKey => *(void**)ObjCRuntime.Export(ref Cache_kDADiskDescriptionDeviceGUIDKey.Value, Native.Library, "kDADiskDescriptionDeviceGUIDKey");
+    public static CoreFoundation.CFStringRef kDADiskDescriptionDeviceGUIDKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDADiskDescriptionDeviceGUIDKey.Value, Native.Library, "kDADiskDescriptionDeviceGUIDKey");
     private static class Cache_kDADiskDescriptionDeviceInternalKey { internal static nint Value; }
-    public static void* kDADiskDescriptionDeviceInternalKey => *(void**)ObjCRuntime.Export(ref Cache_kDADiskDescriptionDeviceInternalKey.Value, Native.Library, "kDADiskDescriptionDeviceInternalKey");
+    public static CoreFoundation.CFStringRef kDADiskDescriptionDeviceInternalKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDADiskDescriptionDeviceInternalKey.Value, Native.Library, "kDADiskDescriptionDeviceInternalKey");
     private static class Cache_kDADiskDescriptionDeviceModelKey { internal static nint Value; }
-    public static void* kDADiskDescriptionDeviceModelKey => *(void**)ObjCRuntime.Export(ref Cache_kDADiskDescriptionDeviceModelKey.Value, Native.Library, "kDADiskDescriptionDeviceModelKey");
+    public static CoreFoundation.CFStringRef kDADiskDescriptionDeviceModelKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDADiskDescriptionDeviceModelKey.Value, Native.Library, "kDADiskDescriptionDeviceModelKey");
     private static class Cache_kDADiskDescriptionDevicePathKey { internal static nint Value; }
-    public static void* kDADiskDescriptionDevicePathKey => *(void**)ObjCRuntime.Export(ref Cache_kDADiskDescriptionDevicePathKey.Value, Native.Library, "kDADiskDescriptionDevicePathKey");
+    public static CoreFoundation.CFStringRef kDADiskDescriptionDevicePathKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDADiskDescriptionDevicePathKey.Value, Native.Library, "kDADiskDescriptionDevicePathKey");
     private static class Cache_kDADiskDescriptionDeviceProtocolKey { internal static nint Value; }
-    public static void* kDADiskDescriptionDeviceProtocolKey => *(void**)ObjCRuntime.Export(ref Cache_kDADiskDescriptionDeviceProtocolKey.Value, Native.Library, "kDADiskDescriptionDeviceProtocolKey");
+    public static CoreFoundation.CFStringRef kDADiskDescriptionDeviceProtocolKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDADiskDescriptionDeviceProtocolKey.Value, Native.Library, "kDADiskDescriptionDeviceProtocolKey");
     private static class Cache_kDADiskDescriptionDeviceRevisionKey { internal static nint Value; }
-    public static void* kDADiskDescriptionDeviceRevisionKey => *(void**)ObjCRuntime.Export(ref Cache_kDADiskDescriptionDeviceRevisionKey.Value, Native.Library, "kDADiskDescriptionDeviceRevisionKey");
+    public static CoreFoundation.CFStringRef kDADiskDescriptionDeviceRevisionKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDADiskDescriptionDeviceRevisionKey.Value, Native.Library, "kDADiskDescriptionDeviceRevisionKey");
     private static class Cache_kDADiskDescriptionDeviceUnitKey { internal static nint Value; }
-    public static void* kDADiskDescriptionDeviceUnitKey => *(void**)ObjCRuntime.Export(ref Cache_kDADiskDescriptionDeviceUnitKey.Value, Native.Library, "kDADiskDescriptionDeviceUnitKey");
+    public static CoreFoundation.CFStringRef kDADiskDescriptionDeviceUnitKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDADiskDescriptionDeviceUnitKey.Value, Native.Library, "kDADiskDescriptionDeviceUnitKey");
     private static class Cache_kDADiskDescriptionDeviceVendorKey { internal static nint Value; }
-    public static void* kDADiskDescriptionDeviceVendorKey => *(void**)ObjCRuntime.Export(ref Cache_kDADiskDescriptionDeviceVendorKey.Value, Native.Library, "kDADiskDescriptionDeviceVendorKey");
+    public static CoreFoundation.CFStringRef kDADiskDescriptionDeviceVendorKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDADiskDescriptionDeviceVendorKey.Value, Native.Library, "kDADiskDescriptionDeviceVendorKey");
     private static class Cache_kDADiskDescriptionDeviceTDMLockedKey { internal static nint Value; }
-    public static void* kDADiskDescriptionDeviceTDMLockedKey => *(void**)ObjCRuntime.Export(ref Cache_kDADiskDescriptionDeviceTDMLockedKey.Value, Native.Library, "kDADiskDescriptionDeviceTDMLockedKey");
+    public static CoreFoundation.CFStringRef kDADiskDescriptionDeviceTDMLockedKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDADiskDescriptionDeviceTDMLockedKey.Value, Native.Library, "kDADiskDescriptionDeviceTDMLockedKey");
     private static class Cache_kDADiskDescriptionBusNameKey { internal static nint Value; }
-    public static void* kDADiskDescriptionBusNameKey => *(void**)ObjCRuntime.Export(ref Cache_kDADiskDescriptionBusNameKey.Value, Native.Library, "kDADiskDescriptionBusNameKey");
+    public static CoreFoundation.CFStringRef kDADiskDescriptionBusNameKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDADiskDescriptionBusNameKey.Value, Native.Library, "kDADiskDescriptionBusNameKey");
     private static class Cache_kDADiskDescriptionBusPathKey { internal static nint Value; }
-    public static void* kDADiskDescriptionBusPathKey => *(void**)ObjCRuntime.Export(ref Cache_kDADiskDescriptionBusPathKey.Value, Native.Library, "kDADiskDescriptionBusPathKey");
+    public static CoreFoundation.CFStringRef kDADiskDescriptionBusPathKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDADiskDescriptionBusPathKey.Value, Native.Library, "kDADiskDescriptionBusPathKey");
     private static class Cache_kDADiskDescriptionFSKitPrefix { internal static nint Value; }
-    public static void* kDADiskDescriptionFSKitPrefix => *(void**)ObjCRuntime.Export(ref Cache_kDADiskDescriptionFSKitPrefix.Value, Native.Library, "kDADiskDescriptionFSKitPrefix");
+    public static CoreFoundation.CFStringRef kDADiskDescriptionFSKitPrefix => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDADiskDescriptionFSKitPrefix.Value, Native.Library, "kDADiskDescriptionFSKitPrefix");
     private static class Cache_kDADiskDescriptionRepairRunningKey { internal static nint Value; }
-    public static void* kDADiskDescriptionRepairRunningKey => *(void**)ObjCRuntime.Export(ref Cache_kDADiskDescriptionRepairRunningKey.Value, Native.Library, "kDADiskDescriptionRepairRunningKey");
+    public static CoreFoundation.CFStringRef kDADiskDescriptionRepairRunningKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDADiskDescriptionRepairRunningKey.Value, Native.Library, "kDADiskDescriptionRepairRunningKey");
     private static class Cache_kDADiskDescriptionMatchMediaUnformatted { internal static nint Value; }
-    public static void* kDADiskDescriptionMatchMediaUnformatted => *(void**)ObjCRuntime.Export(ref Cache_kDADiskDescriptionMatchMediaUnformatted.Value, Native.Library, "kDADiskDescriptionMatchMediaUnformatted");
+    public static CoreFoundation.CFDictionaryRef kDADiskDescriptionMatchMediaUnformatted => *(CoreFoundation.CFDictionaryRef*)ObjCRuntime.Export(ref Cache_kDADiskDescriptionMatchMediaUnformatted.Value, Native.Library, "kDADiskDescriptionMatchMediaUnformatted");
     private static class Cache_kDADiskDescriptionMatchMediaWhole { internal static nint Value; }
-    public static void* kDADiskDescriptionMatchMediaWhole => *(void**)ObjCRuntime.Export(ref Cache_kDADiskDescriptionMatchMediaWhole.Value, Native.Library, "kDADiskDescriptionMatchMediaWhole");
+    public static CoreFoundation.CFDictionaryRef kDADiskDescriptionMatchMediaWhole => *(CoreFoundation.CFDictionaryRef*)ObjCRuntime.Export(ref Cache_kDADiskDescriptionMatchMediaWhole.Value, Native.Library, "kDADiskDescriptionMatchMediaWhole");
     private static class Cache_kDADiskDescriptionMatchVolumeMountable { internal static nint Value; }
-    public static void* kDADiskDescriptionMatchVolumeMountable => *(void**)ObjCRuntime.Export(ref Cache_kDADiskDescriptionMatchVolumeMountable.Value, Native.Library, "kDADiskDescriptionMatchVolumeMountable");
+    public static CoreFoundation.CFDictionaryRef kDADiskDescriptionMatchVolumeMountable => *(CoreFoundation.CFDictionaryRef*)ObjCRuntime.Export(ref Cache_kDADiskDescriptionMatchVolumeMountable.Value, Native.Library, "kDADiskDescriptionMatchVolumeMountable");
     private static class Cache_kDADiskDescriptionMatchVolumeUnrecognized { internal static nint Value; }
-    public static void* kDADiskDescriptionMatchVolumeUnrecognized => *(void**)ObjCRuntime.Export(ref Cache_kDADiskDescriptionMatchVolumeUnrecognized.Value, Native.Library, "kDADiskDescriptionMatchVolumeUnrecognized");
+    public static CoreFoundation.CFDictionaryRef kDADiskDescriptionMatchVolumeUnrecognized => *(CoreFoundation.CFDictionaryRef*)ObjCRuntime.Export(ref Cache_kDADiskDescriptionMatchVolumeUnrecognized.Value, Native.Library, "kDADiskDescriptionMatchVolumeUnrecognized");
     private static class Cache_kDADiskDescriptionWatchVolumeName { internal static nint Value; }
-    public static void* kDADiskDescriptionWatchVolumeName => *(void**)ObjCRuntime.Export(ref Cache_kDADiskDescriptionWatchVolumeName.Value, Native.Library, "kDADiskDescriptionWatchVolumeName");
+    public static CoreFoundation.CFArrayRef kDADiskDescriptionWatchVolumeName => *(CoreFoundation.CFArrayRef*)ObjCRuntime.Export(ref Cache_kDADiskDescriptionWatchVolumeName.Value, Native.Library, "kDADiskDescriptionWatchVolumeName");
     private static class Cache_kDADiskDescriptionWatchVolumePath { internal static nint Value; }
-    public static void* kDADiskDescriptionWatchVolumePath => *(void**)ObjCRuntime.Export(ref Cache_kDADiskDescriptionWatchVolumePath.Value, Native.Library, "kDADiskDescriptionWatchVolumePath");
+    public static CoreFoundation.CFArrayRef kDADiskDescriptionWatchVolumePath => *(CoreFoundation.CFArrayRef*)ObjCRuntime.Export(ref Cache_kDADiskDescriptionWatchVolumePath.Value, Native.Library, "kDADiskDescriptionWatchVolumePath");
 }

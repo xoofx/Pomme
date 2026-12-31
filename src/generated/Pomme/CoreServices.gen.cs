@@ -1938,7 +1938,7 @@ public static unsafe partial class CoreServices
         kSKSearchPrefixRanked = unchecked((uint)3),
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct FSFileSecurityRef(nint Handle)
+    public readonly partial record struct FSFileSecurityRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(FSFileSecurityRef value) => (void*)value.Handle;
@@ -1952,7 +1952,7 @@ public static unsafe partial class CoreServices
         public static explicit operator FNSubscriptionRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct FSFileOperationRef(nint Handle)
+    public readonly partial record struct FSFileOperationRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(FSFileOperationRef value) => (void*)value.Handle;
@@ -2022,35 +2022,35 @@ public static unsafe partial class CoreServices
         public static explicit operator DCSDictionaryRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct CSIdentityAuthorityRef(nint Handle)
+    public readonly partial record struct CSIdentityAuthorityRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(CSIdentityAuthorityRef value) => (void*)value.Handle;
         public static explicit operator CSIdentityAuthorityRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct CSIdentityRef(nint Handle)
+    public readonly partial record struct CSIdentityRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(CSIdentityRef value) => (void*)value.Handle;
         public static explicit operator CSIdentityRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct CSIdentityQueryRef(nint Handle)
+    public readonly partial record struct CSIdentityQueryRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(CSIdentityQueryRef value) => (void*)value.Handle;
         public static explicit operator CSIdentityQueryRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct WSMethodInvocationRef(nint Handle)
+    public readonly partial record struct WSMethodInvocationRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(WSMethodInvocationRef value) => (void*)value.Handle;
         public static explicit operator WSMethodInvocationRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct WSProtocolHandlerRef(nint Handle)
+    public readonly partial record struct WSProtocolHandlerRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(WSProtocolHandlerRef value) => (void*)value.Handle;
@@ -2064,63 +2064,63 @@ public static unsafe partial class CoreServices
         public static explicit operator IconRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct MDItemRef(nint Handle)
+    public readonly partial record struct MDItemRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(MDItemRef value) => (void*)value.Handle;
         public static explicit operator MDItemRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct MDQueryRef(nint Handle)
+    public readonly partial record struct MDQueryRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(MDQueryRef value) => (void*)value.Handle;
         public static explicit operator MDQueryRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct MDLabelRef(nint Handle)
+    public readonly partial record struct MDLabelRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(MDLabelRef value) => (void*)value.Handle;
         public static explicit operator MDLabelRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct SKIndexRef(nint Handle)
+    public readonly partial record struct SKIndexRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(SKIndexRef value) => (void*)value.Handle;
         public static explicit operator SKIndexRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct SKIndexDocumentIteratorRef(nint Handle)
+    public readonly partial record struct SKIndexDocumentIteratorRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(SKIndexDocumentIteratorRef value) => (void*)value.Handle;
         public static explicit operator SKIndexDocumentIteratorRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct SKSearchRef(nint Handle)
+    public readonly partial record struct SKSearchRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(SKSearchRef value) => (void*)value.Handle;
         public static explicit operator SKSearchRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct SKSearchGroupRef(nint Handle)
+    public readonly partial record struct SKSearchGroupRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(SKSearchGroupRef value) => (void*)value.Handle;
         public static explicit operator SKSearchGroupRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct SKSearchResultsRef(nint Handle)
+    public readonly partial record struct SKSearchResultsRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(SKSearchResultsRef value) => (void*)value.Handle;
         public static explicit operator SKSearchResultsRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct SKSummaryRef(nint Handle)
+    public readonly partial record struct SKSummaryRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(SKSummaryRef value) => (void*)value.Handle;
@@ -2141,14 +2141,14 @@ public static unsafe partial class CoreServices
         public static explicit operator ConstFSEventStreamRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct LSSharedFileListRef(nint Handle)
+    public readonly partial record struct LSSharedFileListRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(LSSharedFileListRef value) => (void*)value.Handle;
         public static explicit operator LSSharedFileListRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct LSSharedFileListItemRef(nint Handle)
+    public readonly partial record struct LSSharedFileListItemRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(LSSharedFileListItemRef value) => (void*)value.Handle;
@@ -13660,29 +13660,29 @@ public static unsafe partial class CoreServices
     private static class Cache_kLSItemQuarantineProperties { internal static nint Value; }
     public static CoreFoundation.CFStringRef kLSItemQuarantineProperties => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kLSItemQuarantineProperties.Value, Native.Library, "kLSItemQuarantineProperties");
     private static class Cache_kLSQuarantineAgentNameKey { internal static nint Value; }
-    public static void* kLSQuarantineAgentNameKey => *(void**)ObjCRuntime.Export(ref Cache_kLSQuarantineAgentNameKey.Value, Native.Library, "kLSQuarantineAgentNameKey");
+    public static CoreFoundation.CFStringRef kLSQuarantineAgentNameKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kLSQuarantineAgentNameKey.Value, Native.Library, "kLSQuarantineAgentNameKey");
     private static class Cache_kLSQuarantineAgentBundleIdentifierKey { internal static nint Value; }
-    public static void* kLSQuarantineAgentBundleIdentifierKey => *(void**)ObjCRuntime.Export(ref Cache_kLSQuarantineAgentBundleIdentifierKey.Value, Native.Library, "kLSQuarantineAgentBundleIdentifierKey");
+    public static CoreFoundation.CFStringRef kLSQuarantineAgentBundleIdentifierKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kLSQuarantineAgentBundleIdentifierKey.Value, Native.Library, "kLSQuarantineAgentBundleIdentifierKey");
     private static class Cache_kLSQuarantineTimeStampKey { internal static nint Value; }
-    public static void* kLSQuarantineTimeStampKey => *(void**)ObjCRuntime.Export(ref Cache_kLSQuarantineTimeStampKey.Value, Native.Library, "kLSQuarantineTimeStampKey");
+    public static CoreFoundation.CFStringRef kLSQuarantineTimeStampKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kLSQuarantineTimeStampKey.Value, Native.Library, "kLSQuarantineTimeStampKey");
     private static class Cache_kLSQuarantineTypeKey { internal static nint Value; }
-    public static void* kLSQuarantineTypeKey => *(void**)ObjCRuntime.Export(ref Cache_kLSQuarantineTypeKey.Value, Native.Library, "kLSQuarantineTypeKey");
+    public static CoreFoundation.CFStringRef kLSQuarantineTypeKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kLSQuarantineTypeKey.Value, Native.Library, "kLSQuarantineTypeKey");
     private static class Cache_kLSQuarantineTypeWebDownload { internal static nint Value; }
-    public static void* kLSQuarantineTypeWebDownload => *(void**)ObjCRuntime.Export(ref Cache_kLSQuarantineTypeWebDownload.Value, Native.Library, "kLSQuarantineTypeWebDownload");
+    public static CoreFoundation.CFStringRef kLSQuarantineTypeWebDownload => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kLSQuarantineTypeWebDownload.Value, Native.Library, "kLSQuarantineTypeWebDownload");
     private static class Cache_kLSQuarantineTypeOtherDownload { internal static nint Value; }
-    public static void* kLSQuarantineTypeOtherDownload => *(void**)ObjCRuntime.Export(ref Cache_kLSQuarantineTypeOtherDownload.Value, Native.Library, "kLSQuarantineTypeOtherDownload");
+    public static CoreFoundation.CFStringRef kLSQuarantineTypeOtherDownload => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kLSQuarantineTypeOtherDownload.Value, Native.Library, "kLSQuarantineTypeOtherDownload");
     private static class Cache_kLSQuarantineTypeEmailAttachment { internal static nint Value; }
-    public static void* kLSQuarantineTypeEmailAttachment => *(void**)ObjCRuntime.Export(ref Cache_kLSQuarantineTypeEmailAttachment.Value, Native.Library, "kLSQuarantineTypeEmailAttachment");
+    public static CoreFoundation.CFStringRef kLSQuarantineTypeEmailAttachment => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kLSQuarantineTypeEmailAttachment.Value, Native.Library, "kLSQuarantineTypeEmailAttachment");
     private static class Cache_kLSQuarantineTypeInstantMessageAttachment { internal static nint Value; }
-    public static void* kLSQuarantineTypeInstantMessageAttachment => *(void**)ObjCRuntime.Export(ref Cache_kLSQuarantineTypeInstantMessageAttachment.Value, Native.Library, "kLSQuarantineTypeInstantMessageAttachment");
+    public static CoreFoundation.CFStringRef kLSQuarantineTypeInstantMessageAttachment => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kLSQuarantineTypeInstantMessageAttachment.Value, Native.Library, "kLSQuarantineTypeInstantMessageAttachment");
     private static class Cache_kLSQuarantineTypeCalendarEventAttachment { internal static nint Value; }
-    public static void* kLSQuarantineTypeCalendarEventAttachment => *(void**)ObjCRuntime.Export(ref Cache_kLSQuarantineTypeCalendarEventAttachment.Value, Native.Library, "kLSQuarantineTypeCalendarEventAttachment");
+    public static CoreFoundation.CFStringRef kLSQuarantineTypeCalendarEventAttachment => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kLSQuarantineTypeCalendarEventAttachment.Value, Native.Library, "kLSQuarantineTypeCalendarEventAttachment");
     private static class Cache_kLSQuarantineTypeOtherAttachment { internal static nint Value; }
-    public static void* kLSQuarantineTypeOtherAttachment => *(void**)ObjCRuntime.Export(ref Cache_kLSQuarantineTypeOtherAttachment.Value, Native.Library, "kLSQuarantineTypeOtherAttachment");
+    public static CoreFoundation.CFStringRef kLSQuarantineTypeOtherAttachment => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kLSQuarantineTypeOtherAttachment.Value, Native.Library, "kLSQuarantineTypeOtherAttachment");
     private static class Cache_kLSQuarantineOriginURLKey { internal static nint Value; }
-    public static void* kLSQuarantineOriginURLKey => *(void**)ObjCRuntime.Export(ref Cache_kLSQuarantineOriginURLKey.Value, Native.Library, "kLSQuarantineOriginURLKey");
+    public static CoreFoundation.CFStringRef kLSQuarantineOriginURLKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kLSQuarantineOriginURLKey.Value, Native.Library, "kLSQuarantineOriginURLKey");
     private static class Cache_kLSQuarantineDataURLKey { internal static nint Value; }
-    public static void* kLSQuarantineDataURLKey => *(void**)ObjCRuntime.Export(ref Cache_kLSQuarantineDataURLKey.Value, Native.Library, "kLSQuarantineDataURLKey");
+    public static CoreFoundation.CFStringRef kLSQuarantineDataURLKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kLSQuarantineDataURLKey.Value, Native.Library, "kLSQuarantineDataURLKey");
     private static class Cache_kUTTypeItem { internal static nint Value; }
     public static CoreFoundation.CFStringRef kUTTypeItem => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kUTTypeItem.Value, Native.Library, "kUTTypeItem");
     private static class Cache_kUTTypeContent { internal static nint Value; }
@@ -13962,9 +13962,9 @@ public static unsafe partial class CoreServices
     private static class Cache_kUTTagClassMIMEType { internal static nint Value; }
     public static CoreFoundation.CFStringRef kUTTagClassMIMEType => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kUTTagClassMIMEType.Value, Native.Library, "kUTTagClassMIMEType");
     private static class Cache_kUTTagClassNSPboardType { internal static nint Value; }
-    public static void* kUTTagClassNSPboardType => *(void**)ObjCRuntime.Export(ref Cache_kUTTagClassNSPboardType.Value, Native.Library, "kUTTagClassNSPboardType");
+    public static CoreFoundation.CFStringRef kUTTagClassNSPboardType => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kUTTagClassNSPboardType.Value, Native.Library, "kUTTagClassNSPboardType");
     private static class Cache_kUTTagClassOSType { internal static nint Value; }
-    public static void* kUTTagClassOSType => *(void**)ObjCRuntime.Export(ref Cache_kUTTagClassOSType.Value, Native.Library, "kUTTagClassOSType");
+    public static CoreFoundation.CFStringRef kUTTagClassOSType => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kUTTagClassOSType.Value, Native.Library, "kUTTagClassOSType");
     private static class Cache_kMDItemAttributeChangeDate { internal static nint Value; }
     public static CoreFoundation.CFStringRef kMDItemAttributeChangeDate => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kMDItemAttributeChangeDate.Value, Native.Library, "kMDItemAttributeChangeDate");
     private static class Cache_kMDItemContentType { internal static nint Value; }
@@ -14406,33 +14406,33 @@ public static unsafe partial class CoreServices
     private static class Cache_kSKLanguageTypes { internal static nint Value; }
     public static CoreFoundation.CFStringRef kSKLanguageTypes => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSKLanguageTypes.Value, Native.Library, "kSKLanguageTypes");
     private static class Cache_kLSSharedFileListFavoriteVolumes { internal static nint Value; }
-    public static void* kLSSharedFileListFavoriteVolumes => *(void**)ObjCRuntime.Export(ref Cache_kLSSharedFileListFavoriteVolumes.Value, Native.Library, "kLSSharedFileListFavoriteVolumes");
+    public static CoreFoundation.CFStringRef kLSSharedFileListFavoriteVolumes => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kLSSharedFileListFavoriteVolumes.Value, Native.Library, "kLSSharedFileListFavoriteVolumes");
     private static class Cache_kLSSharedFileListFavoriteItems { internal static nint Value; }
-    public static void* kLSSharedFileListFavoriteItems => *(void**)ObjCRuntime.Export(ref Cache_kLSSharedFileListFavoriteItems.Value, Native.Library, "kLSSharedFileListFavoriteItems");
+    public static CoreFoundation.CFStringRef kLSSharedFileListFavoriteItems => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kLSSharedFileListFavoriteItems.Value, Native.Library, "kLSSharedFileListFavoriteItems");
     private static class Cache_kLSSharedFileListRecentApplicationItems { internal static nint Value; }
-    public static void* kLSSharedFileListRecentApplicationItems => *(void**)ObjCRuntime.Export(ref Cache_kLSSharedFileListRecentApplicationItems.Value, Native.Library, "kLSSharedFileListRecentApplicationItems");
+    public static CoreFoundation.CFStringRef kLSSharedFileListRecentApplicationItems => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kLSSharedFileListRecentApplicationItems.Value, Native.Library, "kLSSharedFileListRecentApplicationItems");
     private static class Cache_kLSSharedFileListRecentDocumentItems { internal static nint Value; }
-    public static void* kLSSharedFileListRecentDocumentItems => *(void**)ObjCRuntime.Export(ref Cache_kLSSharedFileListRecentDocumentItems.Value, Native.Library, "kLSSharedFileListRecentDocumentItems");
+    public static CoreFoundation.CFStringRef kLSSharedFileListRecentDocumentItems => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kLSSharedFileListRecentDocumentItems.Value, Native.Library, "kLSSharedFileListRecentDocumentItems");
     private static class Cache_kLSSharedFileListRecentServerItems { internal static nint Value; }
-    public static void* kLSSharedFileListRecentServerItems => *(void**)ObjCRuntime.Export(ref Cache_kLSSharedFileListRecentServerItems.Value, Native.Library, "kLSSharedFileListRecentServerItems");
+    public static CoreFoundation.CFStringRef kLSSharedFileListRecentServerItems => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kLSSharedFileListRecentServerItems.Value, Native.Library, "kLSSharedFileListRecentServerItems");
     private static class Cache_kLSSharedFileListSessionLoginItems { internal static nint Value; }
-    public static void* kLSSharedFileListSessionLoginItems => *(void**)ObjCRuntime.Export(ref Cache_kLSSharedFileListSessionLoginItems.Value, Native.Library, "kLSSharedFileListSessionLoginItems");
+    public static CoreFoundation.CFStringRef kLSSharedFileListSessionLoginItems => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kLSSharedFileListSessionLoginItems.Value, Native.Library, "kLSSharedFileListSessionLoginItems");
     private static class Cache_kLSSharedFileListGlobalLoginItems { internal static nint Value; }
-    public static void* kLSSharedFileListGlobalLoginItems => *(void**)ObjCRuntime.Export(ref Cache_kLSSharedFileListGlobalLoginItems.Value, Native.Library, "kLSSharedFileListGlobalLoginItems");
+    public static CoreFoundation.CFStringRef kLSSharedFileListGlobalLoginItems => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kLSSharedFileListGlobalLoginItems.Value, Native.Library, "kLSSharedFileListGlobalLoginItems");
     private static class Cache_kLSSharedFileListRecentItemsMaxAmount { internal static nint Value; }
-    public static void* kLSSharedFileListRecentItemsMaxAmount => *(void**)ObjCRuntime.Export(ref Cache_kLSSharedFileListRecentItemsMaxAmount.Value, Native.Library, "kLSSharedFileListRecentItemsMaxAmount");
+    public static CoreFoundation.CFStringRef kLSSharedFileListRecentItemsMaxAmount => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kLSSharedFileListRecentItemsMaxAmount.Value, Native.Library, "kLSSharedFileListRecentItemsMaxAmount");
     private static class Cache_kLSSharedFileListVolumesComputerVisible { internal static nint Value; }
-    public static void* kLSSharedFileListVolumesComputerVisible => *(void**)ObjCRuntime.Export(ref Cache_kLSSharedFileListVolumesComputerVisible.Value, Native.Library, "kLSSharedFileListVolumesComputerVisible");
+    public static CoreFoundation.CFStringRef kLSSharedFileListVolumesComputerVisible => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kLSSharedFileListVolumesComputerVisible.Value, Native.Library, "kLSSharedFileListVolumesComputerVisible");
     private static class Cache_kLSSharedFileListVolumesIDiskVisible { internal static nint Value; }
-    public static void* kLSSharedFileListVolumesIDiskVisible => *(void**)ObjCRuntime.Export(ref Cache_kLSSharedFileListVolumesIDiskVisible.Value, Native.Library, "kLSSharedFileListVolumesIDiskVisible");
+    public static CoreFoundation.CFStringRef kLSSharedFileListVolumesIDiskVisible => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kLSSharedFileListVolumesIDiskVisible.Value, Native.Library, "kLSSharedFileListVolumesIDiskVisible");
     private static class Cache_kLSSharedFileListVolumesNetworkVisible { internal static nint Value; }
-    public static void* kLSSharedFileListVolumesNetworkVisible => *(void**)ObjCRuntime.Export(ref Cache_kLSSharedFileListVolumesNetworkVisible.Value, Native.Library, "kLSSharedFileListVolumesNetworkVisible");
+    public static CoreFoundation.CFStringRef kLSSharedFileListVolumesNetworkVisible => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kLSSharedFileListVolumesNetworkVisible.Value, Native.Library, "kLSSharedFileListVolumesNetworkVisible");
     private static class Cache_kLSSharedFileListItemBeforeFirst { internal static nint Value; }
-    public static void* kLSSharedFileListItemBeforeFirst => *(void**)ObjCRuntime.Export(ref Cache_kLSSharedFileListItemBeforeFirst.Value, Native.Library, "kLSSharedFileListItemBeforeFirst");
+    public static CoreServices.LSSharedFileListItemRef kLSSharedFileListItemBeforeFirst => *(CoreServices.LSSharedFileListItemRef*)ObjCRuntime.Export(ref Cache_kLSSharedFileListItemBeforeFirst.Value, Native.Library, "kLSSharedFileListItemBeforeFirst");
     private static class Cache_kLSSharedFileListItemLast { internal static nint Value; }
-    public static void* kLSSharedFileListItemLast => *(void**)ObjCRuntime.Export(ref Cache_kLSSharedFileListItemLast.Value, Native.Library, "kLSSharedFileListItemLast");
+    public static CoreServices.LSSharedFileListItemRef kLSSharedFileListItemLast => *(CoreServices.LSSharedFileListItemRef*)ObjCRuntime.Export(ref Cache_kLSSharedFileListItemLast.Value, Native.Library, "kLSSharedFileListItemLast");
     private static class Cache_kLSSharedFileListItemHidden { internal static nint Value; }
-    public static void* kLSSharedFileListItemHidden => *(void**)ObjCRuntime.Export(ref Cache_kLSSharedFileListItemHidden.Value, Native.Library, "kLSSharedFileListItemHidden");
+    public static CoreFoundation.CFStringRef kLSSharedFileListItemHidden => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kLSSharedFileListItemHidden.Value, Native.Library, "kLSSharedFileListItemHidden");
     private static class Cache_kLSSharedFileListLoginItemHidden { internal static nint Value; }
-    public static void* kLSSharedFileListLoginItemHidden => *(void**)ObjCRuntime.Export(ref Cache_kLSSharedFileListLoginItemHidden.Value, Native.Library, "kLSSharedFileListLoginItemHidden");
+    public static CoreFoundation.CFStringRef kLSSharedFileListLoginItemHidden => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kLSSharedFileListLoginItemHidden.Value, Native.Library, "kLSSharedFileListLoginItemHidden");
 }

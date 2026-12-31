@@ -61,35 +61,35 @@ public static unsafe partial class ImageIO
         kCGImageAnimationStatus_AllocationFailure = unchecked((int)-22144),
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct CGImageSourceRef(nint Handle)
+    public readonly partial record struct CGImageSourceRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(CGImageSourceRef value) => (void*)value.Handle;
         public static explicit operator CGImageSourceRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct CGImageMetadataRef(nint Handle)
+    public readonly partial record struct CGImageMetadataRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(CGImageMetadataRef value) => (void*)value.Handle;
         public static explicit operator CGImageMetadataRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct CGMutableImageMetadataRef(nint Handle)
+    public readonly partial record struct CGMutableImageMetadataRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(CGMutableImageMetadataRef value) => (void*)value.Handle;
         public static explicit operator CGMutableImageMetadataRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct CGImageMetadataTagRef(nint Handle)
+    public readonly partial record struct CGImageMetadataTagRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(CGImageMetadataTagRef value) => (void*)value.Handle;
         public static explicit operator CGImageMetadataTagRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct CGImageDestinationRef(nint Handle)
+    public readonly partial record struct CGImageDestinationRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(CGImageDestinationRef value) => (void*)value.Handle;

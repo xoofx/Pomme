@@ -1603,63 +1603,63 @@ public static unsafe partial class ApplicationServices
         public static explicit operator CMWorldRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct HIShapeRef(nint Handle)
+    public readonly partial record struct HIShapeRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(HIShapeRef value) => (void*)value.Handle;
         public static explicit operator HIShapeRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct HIMutableShapeRef(nint Handle)
+    public readonly partial record struct HIMutableShapeRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(HIMutableShapeRef value) => (void*)value.Handle;
         public static explicit operator HIMutableShapeRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct PasteboardRef(nint Handle)
+    public readonly partial record struct PasteboardRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(PasteboardRef value) => (void*)value.Handle;
         public static explicit operator PasteboardRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct TranslationRef(nint Handle)
+    public readonly partial record struct TranslationRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(TranslationRef value) => (void*)value.Handle;
         public static explicit operator TranslationRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct AXUIElementRef(nint Handle)
+    public readonly partial record struct AXUIElementRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(AXUIElementRef value) => (void*)value.Handle;
         public static explicit operator AXUIElementRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct AXTextMarkerRef(nint Handle)
+    public readonly partial record struct AXTextMarkerRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(AXTextMarkerRef value) => (void*)value.Handle;
         public static explicit operator AXTextMarkerRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct AXTextMarkerRangeRef(nint Handle)
+    public readonly partial record struct AXTextMarkerRangeRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(AXTextMarkerRangeRef value) => (void*)value.Handle;
         public static explicit operator AXTextMarkerRangeRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct AXObserverRef(nint Handle)
+    public readonly partial record struct AXObserverRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(AXObserverRef value) => (void*)value.Handle;
         public static explicit operator AXObserverRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct AXValueRef(nint Handle)
+    public readonly partial record struct AXValueRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(AXValueRef value) => (void*)value.Handle;
@@ -3847,191 +3847,191 @@ public static unsafe partial class ApplicationServices
     public static short SpeechSynthesisUnregisterModuleURL(CoreFoundation.CFURLRef url) =>
         PommeFrameworksDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_SpeechSynthesisUnregisterModuleURL.Value, Native.Library, "SpeechSynthesisUnregisterModuleURL"), url, "SpeechSynthesisUnregisterModuleURL");
     private static class Cache_kAXTrustedCheckOptionPrompt { internal static nint Value; }
-    public static void* kAXTrustedCheckOptionPrompt => *(void**)ObjCRuntime.Export(ref Cache_kAXTrustedCheckOptionPrompt.Value, Native.Library, "kAXTrustedCheckOptionPrompt");
+    public static CoreFoundation.CFStringRef kAXTrustedCheckOptionPrompt => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kAXTrustedCheckOptionPrompt.Value, Native.Library, "kAXTrustedCheckOptionPrompt");
     private static class Cache_kAXFontTextAttribute { internal static nint Value; }
-    public static void* kAXFontTextAttribute => *(void**)ObjCRuntime.Export(ref Cache_kAXFontTextAttribute.Value, Native.Library, "kAXFontTextAttribute");
+    public static CoreFoundation.CFStringRef kAXFontTextAttribute => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kAXFontTextAttribute.Value, Native.Library, "kAXFontTextAttribute");
     private static class Cache_kAXForegroundColorTextAttribute { internal static nint Value; }
-    public static void* kAXForegroundColorTextAttribute => *(void**)ObjCRuntime.Export(ref Cache_kAXForegroundColorTextAttribute.Value, Native.Library, "kAXForegroundColorTextAttribute");
+    public static CoreFoundation.CFStringRef kAXForegroundColorTextAttribute => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kAXForegroundColorTextAttribute.Value, Native.Library, "kAXForegroundColorTextAttribute");
     private static class Cache_kAXBackgroundColorTextAttribute { internal static nint Value; }
-    public static void* kAXBackgroundColorTextAttribute => *(void**)ObjCRuntime.Export(ref Cache_kAXBackgroundColorTextAttribute.Value, Native.Library, "kAXBackgroundColorTextAttribute");
+    public static CoreFoundation.CFStringRef kAXBackgroundColorTextAttribute => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kAXBackgroundColorTextAttribute.Value, Native.Library, "kAXBackgroundColorTextAttribute");
     private static class Cache_kAXUnderlineColorTextAttribute { internal static nint Value; }
-    public static void* kAXUnderlineColorTextAttribute => *(void**)ObjCRuntime.Export(ref Cache_kAXUnderlineColorTextAttribute.Value, Native.Library, "kAXUnderlineColorTextAttribute");
+    public static CoreFoundation.CFStringRef kAXUnderlineColorTextAttribute => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kAXUnderlineColorTextAttribute.Value, Native.Library, "kAXUnderlineColorTextAttribute");
     private static class Cache_kAXStrikethroughColorTextAttribute { internal static nint Value; }
-    public static void* kAXStrikethroughColorTextAttribute => *(void**)ObjCRuntime.Export(ref Cache_kAXStrikethroughColorTextAttribute.Value, Native.Library, "kAXStrikethroughColorTextAttribute");
+    public static CoreFoundation.CFStringRef kAXStrikethroughColorTextAttribute => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kAXStrikethroughColorTextAttribute.Value, Native.Library, "kAXStrikethroughColorTextAttribute");
     private static class Cache_kAXUnderlineTextAttribute { internal static nint Value; }
-    public static void* kAXUnderlineTextAttribute => *(void**)ObjCRuntime.Export(ref Cache_kAXUnderlineTextAttribute.Value, Native.Library, "kAXUnderlineTextAttribute");
+    public static CoreFoundation.CFStringRef kAXUnderlineTextAttribute => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kAXUnderlineTextAttribute.Value, Native.Library, "kAXUnderlineTextAttribute");
     private static class Cache_kAXSuperscriptTextAttribute { internal static nint Value; }
-    public static void* kAXSuperscriptTextAttribute => *(void**)ObjCRuntime.Export(ref Cache_kAXSuperscriptTextAttribute.Value, Native.Library, "kAXSuperscriptTextAttribute");
+    public static CoreFoundation.CFStringRef kAXSuperscriptTextAttribute => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kAXSuperscriptTextAttribute.Value, Native.Library, "kAXSuperscriptTextAttribute");
     private static class Cache_kAXStrikethroughTextAttribute { internal static nint Value; }
-    public static void* kAXStrikethroughTextAttribute => *(void**)ObjCRuntime.Export(ref Cache_kAXStrikethroughTextAttribute.Value, Native.Library, "kAXStrikethroughTextAttribute");
+    public static CoreFoundation.CFStringRef kAXStrikethroughTextAttribute => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kAXStrikethroughTextAttribute.Value, Native.Library, "kAXStrikethroughTextAttribute");
     private static class Cache_kAXShadowTextAttribute { internal static nint Value; }
-    public static void* kAXShadowTextAttribute => *(void**)ObjCRuntime.Export(ref Cache_kAXShadowTextAttribute.Value, Native.Library, "kAXShadowTextAttribute");
+    public static CoreFoundation.CFStringRef kAXShadowTextAttribute => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kAXShadowTextAttribute.Value, Native.Library, "kAXShadowTextAttribute");
     private static class Cache_kAXAttachmentTextAttribute { internal static nint Value; }
-    public static void* kAXAttachmentTextAttribute => *(void**)ObjCRuntime.Export(ref Cache_kAXAttachmentTextAttribute.Value, Native.Library, "kAXAttachmentTextAttribute");
+    public static CoreFoundation.CFStringRef kAXAttachmentTextAttribute => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kAXAttachmentTextAttribute.Value, Native.Library, "kAXAttachmentTextAttribute");
     private static class Cache_kAXLinkTextAttribute { internal static nint Value; }
-    public static void* kAXLinkTextAttribute => *(void**)ObjCRuntime.Export(ref Cache_kAXLinkTextAttribute.Value, Native.Library, "kAXLinkTextAttribute");
+    public static CoreFoundation.CFStringRef kAXLinkTextAttribute => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kAXLinkTextAttribute.Value, Native.Library, "kAXLinkTextAttribute");
     private static class Cache_kAXNaturalLanguageTextAttribute { internal static nint Value; }
-    public static void* kAXNaturalLanguageTextAttribute => *(void**)ObjCRuntime.Export(ref Cache_kAXNaturalLanguageTextAttribute.Value, Native.Library, "kAXNaturalLanguageTextAttribute");
+    public static CoreFoundation.CFStringRef kAXNaturalLanguageTextAttribute => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kAXNaturalLanguageTextAttribute.Value, Native.Library, "kAXNaturalLanguageTextAttribute");
     private static class Cache_kAXReplacementStringTextAttribute { internal static nint Value; }
-    public static void* kAXReplacementStringTextAttribute => *(void**)ObjCRuntime.Export(ref Cache_kAXReplacementStringTextAttribute.Value, Native.Library, "kAXReplacementStringTextAttribute");
+    public static CoreFoundation.CFStringRef kAXReplacementStringTextAttribute => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kAXReplacementStringTextAttribute.Value, Native.Library, "kAXReplacementStringTextAttribute");
     private static class Cache_kAXMisspelledTextAttribute { internal static nint Value; }
-    public static void* kAXMisspelledTextAttribute => *(void**)ObjCRuntime.Export(ref Cache_kAXMisspelledTextAttribute.Value, Native.Library, "kAXMisspelledTextAttribute");
+    public static CoreFoundation.CFStringRef kAXMisspelledTextAttribute => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kAXMisspelledTextAttribute.Value, Native.Library, "kAXMisspelledTextAttribute");
     private static class Cache_kAXMarkedMisspelledTextAttribute { internal static nint Value; }
-    public static void* kAXMarkedMisspelledTextAttribute => *(void**)ObjCRuntime.Export(ref Cache_kAXMarkedMisspelledTextAttribute.Value, Native.Library, "kAXMarkedMisspelledTextAttribute");
+    public static CoreFoundation.CFStringRef kAXMarkedMisspelledTextAttribute => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kAXMarkedMisspelledTextAttribute.Value, Native.Library, "kAXMarkedMisspelledTextAttribute");
     private static class Cache_kAXAutocorrectedTextAttribute { internal static nint Value; }
-    public static void* kAXAutocorrectedTextAttribute => *(void**)ObjCRuntime.Export(ref Cache_kAXAutocorrectedTextAttribute.Value, Native.Library, "kAXAutocorrectedTextAttribute");
+    public static CoreFoundation.CFStringRef kAXAutocorrectedTextAttribute => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kAXAutocorrectedTextAttribute.Value, Native.Library, "kAXAutocorrectedTextAttribute");
     private static class Cache_kAXListItemPrefixTextAttribute { internal static nint Value; }
-    public static void* kAXListItemPrefixTextAttribute => *(void**)ObjCRuntime.Export(ref Cache_kAXListItemPrefixTextAttribute.Value, Native.Library, "kAXListItemPrefixTextAttribute");
+    public static CoreFoundation.CFStringRef kAXListItemPrefixTextAttribute => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kAXListItemPrefixTextAttribute.Value, Native.Library, "kAXListItemPrefixTextAttribute");
     private static class Cache_kAXListItemIndexTextAttribute { internal static nint Value; }
-    public static void* kAXListItemIndexTextAttribute => *(void**)ObjCRuntime.Export(ref Cache_kAXListItemIndexTextAttribute.Value, Native.Library, "kAXListItemIndexTextAttribute");
+    public static CoreFoundation.CFStringRef kAXListItemIndexTextAttribute => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kAXListItemIndexTextAttribute.Value, Native.Library, "kAXListItemIndexTextAttribute");
     private static class Cache_kAXListItemLevelTextAttribute { internal static nint Value; }
-    public static void* kAXListItemLevelTextAttribute => *(void**)ObjCRuntime.Export(ref Cache_kAXListItemLevelTextAttribute.Value, Native.Library, "kAXListItemLevelTextAttribute");
+    public static CoreFoundation.CFStringRef kAXListItemLevelTextAttribute => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kAXListItemLevelTextAttribute.Value, Native.Library, "kAXListItemLevelTextAttribute");
     private static class Cache_kAXFontNameKey { internal static nint Value; }
-    public static void* kAXFontNameKey => *(void**)ObjCRuntime.Export(ref Cache_kAXFontNameKey.Value, Native.Library, "kAXFontNameKey");
+    public static CoreFoundation.CFStringRef kAXFontNameKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kAXFontNameKey.Value, Native.Library, "kAXFontNameKey");
     private static class Cache_kAXFontFamilyKey { internal static nint Value; }
-    public static void* kAXFontFamilyKey => *(void**)ObjCRuntime.Export(ref Cache_kAXFontFamilyKey.Value, Native.Library, "kAXFontFamilyKey");
+    public static CoreFoundation.CFStringRef kAXFontFamilyKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kAXFontFamilyKey.Value, Native.Library, "kAXFontFamilyKey");
     private static class Cache_kAXVisibleNameKey { internal static nint Value; }
-    public static void* kAXVisibleNameKey => *(void**)ObjCRuntime.Export(ref Cache_kAXVisibleNameKey.Value, Native.Library, "kAXVisibleNameKey");
+    public static CoreFoundation.CFStringRef kAXVisibleNameKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kAXVisibleNameKey.Value, Native.Library, "kAXVisibleNameKey");
     private static class Cache_kAXFontSizeKey { internal static nint Value; }
-    public static void* kAXFontSizeKey => *(void**)ObjCRuntime.Export(ref Cache_kAXFontSizeKey.Value, Native.Library, "kAXFontSizeKey");
+    public static CoreFoundation.CFStringRef kAXFontSizeKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kAXFontSizeKey.Value, Native.Library, "kAXFontSizeKey");
     private static class Cache_kAXForegoundColorTextAttribute { internal static nint Value; }
-    public static void* kAXForegoundColorTextAttribute => *(void**)ObjCRuntime.Export(ref Cache_kAXForegoundColorTextAttribute.Value, Native.Library, "kAXForegoundColorTextAttribute");
+    public static CoreFoundation.CFStringRef kAXForegoundColorTextAttribute => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kAXForegoundColorTextAttribute.Value, Native.Library, "kAXForegoundColorTextAttribute");
     private static class Cache_kSpeechStatusProperty { internal static nint Value; }
-    public static void* kSpeechStatusProperty => *(void**)ObjCRuntime.Export(ref Cache_kSpeechStatusProperty.Value, Native.Library, "kSpeechStatusProperty");
+    public static CoreFoundation.CFStringRef kSpeechStatusProperty => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSpeechStatusProperty.Value, Native.Library, "kSpeechStatusProperty");
     private static class Cache_kSpeechErrorsProperty { internal static nint Value; }
-    public static void* kSpeechErrorsProperty => *(void**)ObjCRuntime.Export(ref Cache_kSpeechErrorsProperty.Value, Native.Library, "kSpeechErrorsProperty");
+    public static CoreFoundation.CFStringRef kSpeechErrorsProperty => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSpeechErrorsProperty.Value, Native.Library, "kSpeechErrorsProperty");
     private static class Cache_kSpeechInputModeProperty { internal static nint Value; }
-    public static void* kSpeechInputModeProperty => *(void**)ObjCRuntime.Export(ref Cache_kSpeechInputModeProperty.Value, Native.Library, "kSpeechInputModeProperty");
+    public static CoreFoundation.CFStringRef kSpeechInputModeProperty => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSpeechInputModeProperty.Value, Native.Library, "kSpeechInputModeProperty");
     private static class Cache_kSpeechCharacterModeProperty { internal static nint Value; }
-    public static void* kSpeechCharacterModeProperty => *(void**)ObjCRuntime.Export(ref Cache_kSpeechCharacterModeProperty.Value, Native.Library, "kSpeechCharacterModeProperty");
+    public static CoreFoundation.CFStringRef kSpeechCharacterModeProperty => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSpeechCharacterModeProperty.Value, Native.Library, "kSpeechCharacterModeProperty");
     private static class Cache_kSpeechNumberModeProperty { internal static nint Value; }
-    public static void* kSpeechNumberModeProperty => *(void**)ObjCRuntime.Export(ref Cache_kSpeechNumberModeProperty.Value, Native.Library, "kSpeechNumberModeProperty");
+    public static CoreFoundation.CFStringRef kSpeechNumberModeProperty => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSpeechNumberModeProperty.Value, Native.Library, "kSpeechNumberModeProperty");
     private static class Cache_kSpeechRateProperty { internal static nint Value; }
-    public static void* kSpeechRateProperty => *(void**)ObjCRuntime.Export(ref Cache_kSpeechRateProperty.Value, Native.Library, "kSpeechRateProperty");
+    public static CoreFoundation.CFStringRef kSpeechRateProperty => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSpeechRateProperty.Value, Native.Library, "kSpeechRateProperty");
     private static class Cache_kSpeechPitchBaseProperty { internal static nint Value; }
-    public static void* kSpeechPitchBaseProperty => *(void**)ObjCRuntime.Export(ref Cache_kSpeechPitchBaseProperty.Value, Native.Library, "kSpeechPitchBaseProperty");
+    public static CoreFoundation.CFStringRef kSpeechPitchBaseProperty => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSpeechPitchBaseProperty.Value, Native.Library, "kSpeechPitchBaseProperty");
     private static class Cache_kSpeechPitchModProperty { internal static nint Value; }
-    public static void* kSpeechPitchModProperty => *(void**)ObjCRuntime.Export(ref Cache_kSpeechPitchModProperty.Value, Native.Library, "kSpeechPitchModProperty");
+    public static CoreFoundation.CFStringRef kSpeechPitchModProperty => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSpeechPitchModProperty.Value, Native.Library, "kSpeechPitchModProperty");
     private static class Cache_kSpeechVolumeProperty { internal static nint Value; }
-    public static void* kSpeechVolumeProperty => *(void**)ObjCRuntime.Export(ref Cache_kSpeechVolumeProperty.Value, Native.Library, "kSpeechVolumeProperty");
+    public static CoreFoundation.CFStringRef kSpeechVolumeProperty => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSpeechVolumeProperty.Value, Native.Library, "kSpeechVolumeProperty");
     private static class Cache_kSpeechSynthesizerInfoProperty { internal static nint Value; }
-    public static void* kSpeechSynthesizerInfoProperty => *(void**)ObjCRuntime.Export(ref Cache_kSpeechSynthesizerInfoProperty.Value, Native.Library, "kSpeechSynthesizerInfoProperty");
+    public static CoreFoundation.CFStringRef kSpeechSynthesizerInfoProperty => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSpeechSynthesizerInfoProperty.Value, Native.Library, "kSpeechSynthesizerInfoProperty");
     private static class Cache_kSpeechRecentSyncProperty { internal static nint Value; }
-    public static void* kSpeechRecentSyncProperty => *(void**)ObjCRuntime.Export(ref Cache_kSpeechRecentSyncProperty.Value, Native.Library, "kSpeechRecentSyncProperty");
+    public static CoreFoundation.CFStringRef kSpeechRecentSyncProperty => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSpeechRecentSyncProperty.Value, Native.Library, "kSpeechRecentSyncProperty");
     private static class Cache_kSpeechPhonemeSymbolsProperty { internal static nint Value; }
-    public static void* kSpeechPhonemeSymbolsProperty => *(void**)ObjCRuntime.Export(ref Cache_kSpeechPhonemeSymbolsProperty.Value, Native.Library, "kSpeechPhonemeSymbolsProperty");
+    public static CoreFoundation.CFStringRef kSpeechPhonemeSymbolsProperty => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSpeechPhonemeSymbolsProperty.Value, Native.Library, "kSpeechPhonemeSymbolsProperty");
     private static class Cache_kSpeechCurrentVoiceProperty { internal static nint Value; }
-    public static void* kSpeechCurrentVoiceProperty => *(void**)ObjCRuntime.Export(ref Cache_kSpeechCurrentVoiceProperty.Value, Native.Library, "kSpeechCurrentVoiceProperty");
+    public static CoreFoundation.CFStringRef kSpeechCurrentVoiceProperty => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSpeechCurrentVoiceProperty.Value, Native.Library, "kSpeechCurrentVoiceProperty");
     private static class Cache_kSpeechCommandDelimiterProperty { internal static nint Value; }
-    public static void* kSpeechCommandDelimiterProperty => *(void**)ObjCRuntime.Export(ref Cache_kSpeechCommandDelimiterProperty.Value, Native.Library, "kSpeechCommandDelimiterProperty");
+    public static CoreFoundation.CFStringRef kSpeechCommandDelimiterProperty => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSpeechCommandDelimiterProperty.Value, Native.Library, "kSpeechCommandDelimiterProperty");
     private static class Cache_kSpeechResetProperty { internal static nint Value; }
-    public static void* kSpeechResetProperty => *(void**)ObjCRuntime.Export(ref Cache_kSpeechResetProperty.Value, Native.Library, "kSpeechResetProperty");
+    public static CoreFoundation.CFStringRef kSpeechResetProperty => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSpeechResetProperty.Value, Native.Library, "kSpeechResetProperty");
     private static class Cache_kSpeechOutputToFileURLProperty { internal static nint Value; }
-    public static void* kSpeechOutputToFileURLProperty => *(void**)ObjCRuntime.Export(ref Cache_kSpeechOutputToFileURLProperty.Value, Native.Library, "kSpeechOutputToFileURLProperty");
+    public static CoreFoundation.CFStringRef kSpeechOutputToFileURLProperty => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSpeechOutputToFileURLProperty.Value, Native.Library, "kSpeechOutputToFileURLProperty");
     private static class Cache_kSpeechOutputToExtAudioFileProperty { internal static nint Value; }
-    public static void* kSpeechOutputToExtAudioFileProperty => *(void**)ObjCRuntime.Export(ref Cache_kSpeechOutputToExtAudioFileProperty.Value, Native.Library, "kSpeechOutputToExtAudioFileProperty");
+    public static CoreFoundation.CFStringRef kSpeechOutputToExtAudioFileProperty => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSpeechOutputToExtAudioFileProperty.Value, Native.Library, "kSpeechOutputToExtAudioFileProperty");
     private static class Cache_kSpeechOutputToAudioDeviceProperty { internal static nint Value; }
-    public static void* kSpeechOutputToAudioDeviceProperty => *(void**)ObjCRuntime.Export(ref Cache_kSpeechOutputToAudioDeviceProperty.Value, Native.Library, "kSpeechOutputToAudioDeviceProperty");
+    public static CoreFoundation.CFStringRef kSpeechOutputToAudioDeviceProperty => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSpeechOutputToAudioDeviceProperty.Value, Native.Library, "kSpeechOutputToAudioDeviceProperty");
     private static class Cache_kSpeechOutputToFileDescriptorProperty { internal static nint Value; }
-    public static void* kSpeechOutputToFileDescriptorProperty => *(void**)ObjCRuntime.Export(ref Cache_kSpeechOutputToFileDescriptorProperty.Value, Native.Library, "kSpeechOutputToFileDescriptorProperty");
+    public static CoreFoundation.CFStringRef kSpeechOutputToFileDescriptorProperty => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSpeechOutputToFileDescriptorProperty.Value, Native.Library, "kSpeechOutputToFileDescriptorProperty");
     private static class Cache_kSpeechAudioOutputFormatProperty { internal static nint Value; }
-    public static void* kSpeechAudioOutputFormatProperty => *(void**)ObjCRuntime.Export(ref Cache_kSpeechAudioOutputFormatProperty.Value, Native.Library, "kSpeechAudioOutputFormatProperty");
+    public static CoreFoundation.CFStringRef kSpeechAudioOutputFormatProperty => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSpeechAudioOutputFormatProperty.Value, Native.Library, "kSpeechAudioOutputFormatProperty");
     private static class Cache_kSpeechOutputChannelMapProperty { internal static nint Value; }
-    public static void* kSpeechOutputChannelMapProperty => *(void**)ObjCRuntime.Export(ref Cache_kSpeechOutputChannelMapProperty.Value, Native.Library, "kSpeechOutputChannelMapProperty");
+    public static CoreFoundation.CFStringRef kSpeechOutputChannelMapProperty => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSpeechOutputChannelMapProperty.Value, Native.Library, "kSpeechOutputChannelMapProperty");
     private static class Cache_kSpeechRefConProperty { internal static nint Value; }
-    public static void* kSpeechRefConProperty => *(void**)ObjCRuntime.Export(ref Cache_kSpeechRefConProperty.Value, Native.Library, "kSpeechRefConProperty");
+    public static CoreFoundation.CFStringRef kSpeechRefConProperty => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSpeechRefConProperty.Value, Native.Library, "kSpeechRefConProperty");
     private static class Cache_kSpeechTextDoneCallBack { internal static nint Value; }
-    public static void* kSpeechTextDoneCallBack => *(void**)ObjCRuntime.Export(ref Cache_kSpeechTextDoneCallBack.Value, Native.Library, "kSpeechTextDoneCallBack");
+    public static CoreFoundation.CFStringRef kSpeechTextDoneCallBack => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSpeechTextDoneCallBack.Value, Native.Library, "kSpeechTextDoneCallBack");
     private static class Cache_kSpeechSpeechDoneCallBack { internal static nint Value; }
-    public static void* kSpeechSpeechDoneCallBack => *(void**)ObjCRuntime.Export(ref Cache_kSpeechSpeechDoneCallBack.Value, Native.Library, "kSpeechSpeechDoneCallBack");
+    public static CoreFoundation.CFStringRef kSpeechSpeechDoneCallBack => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSpeechSpeechDoneCallBack.Value, Native.Library, "kSpeechSpeechDoneCallBack");
     private static class Cache_kSpeechSyncCallBack { internal static nint Value; }
-    public static void* kSpeechSyncCallBack => *(void**)ObjCRuntime.Export(ref Cache_kSpeechSyncCallBack.Value, Native.Library, "kSpeechSyncCallBack");
+    public static CoreFoundation.CFStringRef kSpeechSyncCallBack => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSpeechSyncCallBack.Value, Native.Library, "kSpeechSyncCallBack");
     private static class Cache_kSpeechPhonemeCallBack { internal static nint Value; }
-    public static void* kSpeechPhonemeCallBack => *(void**)ObjCRuntime.Export(ref Cache_kSpeechPhonemeCallBack.Value, Native.Library, "kSpeechPhonemeCallBack");
+    public static CoreFoundation.CFStringRef kSpeechPhonemeCallBack => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSpeechPhonemeCallBack.Value, Native.Library, "kSpeechPhonemeCallBack");
     private static class Cache_kSpeechErrorCFCallBack { internal static nint Value; }
-    public static void* kSpeechErrorCFCallBack => *(void**)ObjCRuntime.Export(ref Cache_kSpeechErrorCFCallBack.Value, Native.Library, "kSpeechErrorCFCallBack");
+    public static CoreFoundation.CFStringRef kSpeechErrorCFCallBack => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSpeechErrorCFCallBack.Value, Native.Library, "kSpeechErrorCFCallBack");
     private static class Cache_kSpeechWordCFCallBack { internal static nint Value; }
-    public static void* kSpeechWordCFCallBack => *(void**)ObjCRuntime.Export(ref Cache_kSpeechWordCFCallBack.Value, Native.Library, "kSpeechWordCFCallBack");
+    public static CoreFoundation.CFStringRef kSpeechWordCFCallBack => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSpeechWordCFCallBack.Value, Native.Library, "kSpeechWordCFCallBack");
     private static class Cache_kSpeechPhonemeOptionsProperty { internal static nint Value; }
-    public static void* kSpeechPhonemeOptionsProperty => *(void**)ObjCRuntime.Export(ref Cache_kSpeechPhonemeOptionsProperty.Value, Native.Library, "kSpeechPhonemeOptionsProperty");
+    public static CoreFoundation.CFStringRef kSpeechPhonemeOptionsProperty => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSpeechPhonemeOptionsProperty.Value, Native.Library, "kSpeechPhonemeOptionsProperty");
     private static class Cache_kSpeechAudioUnitProperty { internal static nint Value; }
-    public static void* kSpeechAudioUnitProperty => *(void**)ObjCRuntime.Export(ref Cache_kSpeechAudioUnitProperty.Value, Native.Library, "kSpeechAudioUnitProperty");
+    public static CoreFoundation.CFStringRef kSpeechAudioUnitProperty => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSpeechAudioUnitProperty.Value, Native.Library, "kSpeechAudioUnitProperty");
     private static class Cache_kSpeechAudioGraphProperty { internal static nint Value; }
-    public static void* kSpeechAudioGraphProperty => *(void**)ObjCRuntime.Export(ref Cache_kSpeechAudioGraphProperty.Value, Native.Library, "kSpeechAudioGraphProperty");
+    public static CoreFoundation.CFStringRef kSpeechAudioGraphProperty => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSpeechAudioGraphProperty.Value, Native.Library, "kSpeechAudioGraphProperty");
     private static class Cache_kSpeechSynthExtensionProperty { internal static nint Value; }
-    public static void* kSpeechSynthExtensionProperty => *(void**)ObjCRuntime.Export(ref Cache_kSpeechSynthExtensionProperty.Value, Native.Library, "kSpeechSynthExtensionProperty");
+    public static CoreFoundation.CFStringRef kSpeechSynthExtensionProperty => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSpeechSynthExtensionProperty.Value, Native.Library, "kSpeechSynthExtensionProperty");
     private static class Cache_kSpeechModeText { internal static nint Value; }
-    public static void* kSpeechModeText => *(void**)ObjCRuntime.Export(ref Cache_kSpeechModeText.Value, Native.Library, "kSpeechModeText");
+    public static CoreFoundation.CFStringRef kSpeechModeText => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSpeechModeText.Value, Native.Library, "kSpeechModeText");
     private static class Cache_kSpeechModePhoneme { internal static nint Value; }
-    public static void* kSpeechModePhoneme => *(void**)ObjCRuntime.Export(ref Cache_kSpeechModePhoneme.Value, Native.Library, "kSpeechModePhoneme");
+    public static CoreFoundation.CFStringRef kSpeechModePhoneme => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSpeechModePhoneme.Value, Native.Library, "kSpeechModePhoneme");
     private static class Cache_kSpeechModeTune { internal static nint Value; }
-    public static void* kSpeechModeTune => *(void**)ObjCRuntime.Export(ref Cache_kSpeechModeTune.Value, Native.Library, "kSpeechModeTune");
+    public static CoreFoundation.CFStringRef kSpeechModeTune => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSpeechModeTune.Value, Native.Library, "kSpeechModeTune");
     private static class Cache_kSpeechModeNormal { internal static nint Value; }
-    public static void* kSpeechModeNormal => *(void**)ObjCRuntime.Export(ref Cache_kSpeechModeNormal.Value, Native.Library, "kSpeechModeNormal");
+    public static CoreFoundation.CFStringRef kSpeechModeNormal => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSpeechModeNormal.Value, Native.Library, "kSpeechModeNormal");
     private static class Cache_kSpeechModeLiteral { internal static nint Value; }
-    public static void* kSpeechModeLiteral => *(void**)ObjCRuntime.Export(ref Cache_kSpeechModeLiteral.Value, Native.Library, "kSpeechModeLiteral");
+    public static CoreFoundation.CFStringRef kSpeechModeLiteral => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSpeechModeLiteral.Value, Native.Library, "kSpeechModeLiteral");
     private static class Cache_kSpeechNoEndingProsody { internal static nint Value; }
-    public static void* kSpeechNoEndingProsody => *(void**)ObjCRuntime.Export(ref Cache_kSpeechNoEndingProsody.Value, Native.Library, "kSpeechNoEndingProsody");
+    public static CoreFoundation.CFStringRef kSpeechNoEndingProsody => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSpeechNoEndingProsody.Value, Native.Library, "kSpeechNoEndingProsody");
     private static class Cache_kSpeechNoSpeechInterrupt { internal static nint Value; }
-    public static void* kSpeechNoSpeechInterrupt => *(void**)ObjCRuntime.Export(ref Cache_kSpeechNoSpeechInterrupt.Value, Native.Library, "kSpeechNoSpeechInterrupt");
+    public static CoreFoundation.CFStringRef kSpeechNoSpeechInterrupt => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSpeechNoSpeechInterrupt.Value, Native.Library, "kSpeechNoSpeechInterrupt");
     private static class Cache_kSpeechPreflightThenPause { internal static nint Value; }
-    public static void* kSpeechPreflightThenPause => *(void**)ObjCRuntime.Export(ref Cache_kSpeechPreflightThenPause.Value, Native.Library, "kSpeechPreflightThenPause");
+    public static CoreFoundation.CFStringRef kSpeechPreflightThenPause => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSpeechPreflightThenPause.Value, Native.Library, "kSpeechPreflightThenPause");
     private static class Cache_kSpeechStatusOutputBusy { internal static nint Value; }
-    public static void* kSpeechStatusOutputBusy => *(void**)ObjCRuntime.Export(ref Cache_kSpeechStatusOutputBusy.Value, Native.Library, "kSpeechStatusOutputBusy");
+    public static CoreFoundation.CFStringRef kSpeechStatusOutputBusy => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSpeechStatusOutputBusy.Value, Native.Library, "kSpeechStatusOutputBusy");
     private static class Cache_kSpeechStatusOutputPaused { internal static nint Value; }
-    public static void* kSpeechStatusOutputPaused => *(void**)ObjCRuntime.Export(ref Cache_kSpeechStatusOutputPaused.Value, Native.Library, "kSpeechStatusOutputPaused");
+    public static CoreFoundation.CFStringRef kSpeechStatusOutputPaused => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSpeechStatusOutputPaused.Value, Native.Library, "kSpeechStatusOutputPaused");
     private static class Cache_kSpeechStatusNumberOfCharactersLeft { internal static nint Value; }
-    public static void* kSpeechStatusNumberOfCharactersLeft => *(void**)ObjCRuntime.Export(ref Cache_kSpeechStatusNumberOfCharactersLeft.Value, Native.Library, "kSpeechStatusNumberOfCharactersLeft");
+    public static CoreFoundation.CFStringRef kSpeechStatusNumberOfCharactersLeft => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSpeechStatusNumberOfCharactersLeft.Value, Native.Library, "kSpeechStatusNumberOfCharactersLeft");
     private static class Cache_kSpeechStatusPhonemeCode { internal static nint Value; }
-    public static void* kSpeechStatusPhonemeCode => *(void**)ObjCRuntime.Export(ref Cache_kSpeechStatusPhonemeCode.Value, Native.Library, "kSpeechStatusPhonemeCode");
+    public static CoreFoundation.CFStringRef kSpeechStatusPhonemeCode => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSpeechStatusPhonemeCode.Value, Native.Library, "kSpeechStatusPhonemeCode");
     private static class Cache_kSpeechErrorCount { internal static nint Value; }
-    public static void* kSpeechErrorCount => *(void**)ObjCRuntime.Export(ref Cache_kSpeechErrorCount.Value, Native.Library, "kSpeechErrorCount");
+    public static CoreFoundation.CFStringRef kSpeechErrorCount => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSpeechErrorCount.Value, Native.Library, "kSpeechErrorCount");
     private static class Cache_kSpeechErrorOldest { internal static nint Value; }
-    public static void* kSpeechErrorOldest => *(void**)ObjCRuntime.Export(ref Cache_kSpeechErrorOldest.Value, Native.Library, "kSpeechErrorOldest");
+    public static CoreFoundation.CFStringRef kSpeechErrorOldest => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSpeechErrorOldest.Value, Native.Library, "kSpeechErrorOldest");
     private static class Cache_kSpeechErrorOldestCharacterOffset { internal static nint Value; }
-    public static void* kSpeechErrorOldestCharacterOffset => *(void**)ObjCRuntime.Export(ref Cache_kSpeechErrorOldestCharacterOffset.Value, Native.Library, "kSpeechErrorOldestCharacterOffset");
+    public static CoreFoundation.CFStringRef kSpeechErrorOldestCharacterOffset => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSpeechErrorOldestCharacterOffset.Value, Native.Library, "kSpeechErrorOldestCharacterOffset");
     private static class Cache_kSpeechErrorNewest { internal static nint Value; }
-    public static void* kSpeechErrorNewest => *(void**)ObjCRuntime.Export(ref Cache_kSpeechErrorNewest.Value, Native.Library, "kSpeechErrorNewest");
+    public static CoreFoundation.CFStringRef kSpeechErrorNewest => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSpeechErrorNewest.Value, Native.Library, "kSpeechErrorNewest");
     private static class Cache_kSpeechErrorNewestCharacterOffset { internal static nint Value; }
-    public static void* kSpeechErrorNewestCharacterOffset => *(void**)ObjCRuntime.Export(ref Cache_kSpeechErrorNewestCharacterOffset.Value, Native.Library, "kSpeechErrorNewestCharacterOffset");
+    public static CoreFoundation.CFStringRef kSpeechErrorNewestCharacterOffset => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSpeechErrorNewestCharacterOffset.Value, Native.Library, "kSpeechErrorNewestCharacterOffset");
     private static class Cache_kSpeechSynthesizerInfoIdentifier { internal static nint Value; }
-    public static void* kSpeechSynthesizerInfoIdentifier => *(void**)ObjCRuntime.Export(ref Cache_kSpeechSynthesizerInfoIdentifier.Value, Native.Library, "kSpeechSynthesizerInfoIdentifier");
+    public static CoreFoundation.CFStringRef kSpeechSynthesizerInfoIdentifier => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSpeechSynthesizerInfoIdentifier.Value, Native.Library, "kSpeechSynthesizerInfoIdentifier");
     private static class Cache_kSpeechSynthesizerInfoManufacturer { internal static nint Value; }
-    public static void* kSpeechSynthesizerInfoManufacturer => *(void**)ObjCRuntime.Export(ref Cache_kSpeechSynthesizerInfoManufacturer.Value, Native.Library, "kSpeechSynthesizerInfoManufacturer");
+    public static CoreFoundation.CFStringRef kSpeechSynthesizerInfoManufacturer => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSpeechSynthesizerInfoManufacturer.Value, Native.Library, "kSpeechSynthesizerInfoManufacturer");
     private static class Cache_kSpeechSynthesizerInfoVersion { internal static nint Value; }
-    public static void* kSpeechSynthesizerInfoVersion => *(void**)ObjCRuntime.Export(ref Cache_kSpeechSynthesizerInfoVersion.Value, Native.Library, "kSpeechSynthesizerInfoVersion");
+    public static CoreFoundation.CFStringRef kSpeechSynthesizerInfoVersion => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSpeechSynthesizerInfoVersion.Value, Native.Library, "kSpeechSynthesizerInfoVersion");
     private static class Cache_kSpeechPhonemeInfoOpcode { internal static nint Value; }
-    public static void* kSpeechPhonemeInfoOpcode => *(void**)ObjCRuntime.Export(ref Cache_kSpeechPhonemeInfoOpcode.Value, Native.Library, "kSpeechPhonemeInfoOpcode");
+    public static CoreFoundation.CFStringRef kSpeechPhonemeInfoOpcode => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSpeechPhonemeInfoOpcode.Value, Native.Library, "kSpeechPhonemeInfoOpcode");
     private static class Cache_kSpeechPhonemeInfoSymbol { internal static nint Value; }
-    public static void* kSpeechPhonemeInfoSymbol => *(void**)ObjCRuntime.Export(ref Cache_kSpeechPhonemeInfoSymbol.Value, Native.Library, "kSpeechPhonemeInfoSymbol");
+    public static CoreFoundation.CFStringRef kSpeechPhonemeInfoSymbol => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSpeechPhonemeInfoSymbol.Value, Native.Library, "kSpeechPhonemeInfoSymbol");
     private static class Cache_kSpeechPhonemeInfoExample { internal static nint Value; }
-    public static void* kSpeechPhonemeInfoExample => *(void**)ObjCRuntime.Export(ref Cache_kSpeechPhonemeInfoExample.Value, Native.Library, "kSpeechPhonemeInfoExample");
+    public static CoreFoundation.CFStringRef kSpeechPhonemeInfoExample => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSpeechPhonemeInfoExample.Value, Native.Library, "kSpeechPhonemeInfoExample");
     private static class Cache_kSpeechPhonemeInfoHiliteStart { internal static nint Value; }
-    public static void* kSpeechPhonemeInfoHiliteStart => *(void**)ObjCRuntime.Export(ref Cache_kSpeechPhonemeInfoHiliteStart.Value, Native.Library, "kSpeechPhonemeInfoHiliteStart");
+    public static CoreFoundation.CFStringRef kSpeechPhonemeInfoHiliteStart => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSpeechPhonemeInfoHiliteStart.Value, Native.Library, "kSpeechPhonemeInfoHiliteStart");
     private static class Cache_kSpeechPhonemeInfoHiliteEnd { internal static nint Value; }
-    public static void* kSpeechPhonemeInfoHiliteEnd => *(void**)ObjCRuntime.Export(ref Cache_kSpeechPhonemeInfoHiliteEnd.Value, Native.Library, "kSpeechPhonemeInfoHiliteEnd");
+    public static CoreFoundation.CFStringRef kSpeechPhonemeInfoHiliteEnd => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSpeechPhonemeInfoHiliteEnd.Value, Native.Library, "kSpeechPhonemeInfoHiliteEnd");
     private static class Cache_kSpeechVoiceCreator { internal static nint Value; }
-    public static void* kSpeechVoiceCreator => *(void**)ObjCRuntime.Export(ref Cache_kSpeechVoiceCreator.Value, Native.Library, "kSpeechVoiceCreator");
+    public static CoreFoundation.CFStringRef kSpeechVoiceCreator => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSpeechVoiceCreator.Value, Native.Library, "kSpeechVoiceCreator");
     private static class Cache_kSpeechVoiceID { internal static nint Value; }
-    public static void* kSpeechVoiceID => *(void**)ObjCRuntime.Export(ref Cache_kSpeechVoiceID.Value, Native.Library, "kSpeechVoiceID");
+    public static CoreFoundation.CFStringRef kSpeechVoiceID => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSpeechVoiceID.Value, Native.Library, "kSpeechVoiceID");
     private static class Cache_kSpeechCommandPrefix { internal static nint Value; }
-    public static void* kSpeechCommandPrefix => *(void**)ObjCRuntime.Export(ref Cache_kSpeechCommandPrefix.Value, Native.Library, "kSpeechCommandPrefix");
+    public static CoreFoundation.CFStringRef kSpeechCommandPrefix => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSpeechCommandPrefix.Value, Native.Library, "kSpeechCommandPrefix");
     private static class Cache_kSpeechCommandSuffix { internal static nint Value; }
-    public static void* kSpeechCommandSuffix => *(void**)ObjCRuntime.Export(ref Cache_kSpeechCommandSuffix.Value, Native.Library, "kSpeechCommandSuffix");
+    public static CoreFoundation.CFStringRef kSpeechCommandSuffix => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSpeechCommandSuffix.Value, Native.Library, "kSpeechCommandSuffix");
     private static class Cache_kSpeechDictionaryLocaleIdentifier { internal static nint Value; }
-    public static void* kSpeechDictionaryLocaleIdentifier => *(void**)ObjCRuntime.Export(ref Cache_kSpeechDictionaryLocaleIdentifier.Value, Native.Library, "kSpeechDictionaryLocaleIdentifier");
+    public static CoreFoundation.CFStringRef kSpeechDictionaryLocaleIdentifier => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSpeechDictionaryLocaleIdentifier.Value, Native.Library, "kSpeechDictionaryLocaleIdentifier");
     private static class Cache_kSpeechDictionaryModificationDate { internal static nint Value; }
-    public static void* kSpeechDictionaryModificationDate => *(void**)ObjCRuntime.Export(ref Cache_kSpeechDictionaryModificationDate.Value, Native.Library, "kSpeechDictionaryModificationDate");
+    public static CoreFoundation.CFStringRef kSpeechDictionaryModificationDate => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSpeechDictionaryModificationDate.Value, Native.Library, "kSpeechDictionaryModificationDate");
     private static class Cache_kSpeechDictionaryPronunciations { internal static nint Value; }
-    public static void* kSpeechDictionaryPronunciations => *(void**)ObjCRuntime.Export(ref Cache_kSpeechDictionaryPronunciations.Value, Native.Library, "kSpeechDictionaryPronunciations");
+    public static CoreFoundation.CFStringRef kSpeechDictionaryPronunciations => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSpeechDictionaryPronunciations.Value, Native.Library, "kSpeechDictionaryPronunciations");
     private static class Cache_kSpeechDictionaryAbbreviations { internal static nint Value; }
-    public static void* kSpeechDictionaryAbbreviations => *(void**)ObjCRuntime.Export(ref Cache_kSpeechDictionaryAbbreviations.Value, Native.Library, "kSpeechDictionaryAbbreviations");
+    public static CoreFoundation.CFStringRef kSpeechDictionaryAbbreviations => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSpeechDictionaryAbbreviations.Value, Native.Library, "kSpeechDictionaryAbbreviations");
     private static class Cache_kSpeechDictionaryEntrySpelling { internal static nint Value; }
-    public static void* kSpeechDictionaryEntrySpelling => *(void**)ObjCRuntime.Export(ref Cache_kSpeechDictionaryEntrySpelling.Value, Native.Library, "kSpeechDictionaryEntrySpelling");
+    public static CoreFoundation.CFStringRef kSpeechDictionaryEntrySpelling => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSpeechDictionaryEntrySpelling.Value, Native.Library, "kSpeechDictionaryEntrySpelling");
     private static class Cache_kSpeechDictionaryEntryPhonemes { internal static nint Value; }
-    public static void* kSpeechDictionaryEntryPhonemes => *(void**)ObjCRuntime.Export(ref Cache_kSpeechDictionaryEntryPhonemes.Value, Native.Library, "kSpeechDictionaryEntryPhonemes");
+    public static CoreFoundation.CFStringRef kSpeechDictionaryEntryPhonemes => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSpeechDictionaryEntryPhonemes.Value, Native.Library, "kSpeechDictionaryEntryPhonemes");
     private static class Cache_kSpeechErrorCallbackSpokenString { internal static nint Value; }
-    public static void* kSpeechErrorCallbackSpokenString => *(void**)ObjCRuntime.Export(ref Cache_kSpeechErrorCallbackSpokenString.Value, Native.Library, "kSpeechErrorCallbackSpokenString");
+    public static CoreFoundation.CFStringRef kSpeechErrorCallbackSpokenString => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSpeechErrorCallbackSpokenString.Value, Native.Library, "kSpeechErrorCallbackSpokenString");
     private static class Cache_kSpeechErrorCallbackCharacterOffset { internal static nint Value; }
-    public static void* kSpeechErrorCallbackCharacterOffset => *(void**)ObjCRuntime.Export(ref Cache_kSpeechErrorCallbackCharacterOffset.Value, Native.Library, "kSpeechErrorCallbackCharacterOffset");
+    public static CoreFoundation.CFStringRef kSpeechErrorCallbackCharacterOffset => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSpeechErrorCallbackCharacterOffset.Value, Native.Library, "kSpeechErrorCallbackCharacterOffset");
 }

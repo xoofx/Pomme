@@ -54,6 +54,7 @@ internal sealed partial class GeneratorApp(CppCompilation compilation, string sd
             }
         }
 
+        IndexReferences(declarations);
         ReadExports(declarations);
         foreach (var (type, name) in _types) _declarations.Add(name, type);
         foreach (var group in declarations.GroupBy(Framework).OrderBy(g => g.Key, StringComparer.Ordinal))
@@ -100,7 +101,7 @@ internal sealed partial class GeneratorApp(CppCompilation compilation, string sd
                             var local = (_categories.GetValueOrDefault(c) ?? []).Where(category => Framework(category) == framework);
                             WriteObject(c, name, [c, .. local], false);
                             break;
-                        case CppTypedef: WriteOpaqueReference(name); break;
+                        case CppTypedef reference: WriteOpaqueReference(reference, name); break;
                         case CppClass s: WriteStruct(s, name); break;
                         case CppEnum e: WriteEnum(e, name); break;
                     }
@@ -153,7 +154,7 @@ internal sealed partial class GeneratorApp(CppCompilation compilation, string sd
                 }
                 if (field.StorageQualifier != CppStorageQualifier.Extern || !PublicSymbol(field.Name) || !names.Add(field.Name))
                     continue;
-                var type = Map(field.Type);
+                var type = MapGlobal(field.Type);
                 if (type is null or "void" || field.Type.GetCanonicalType() is CppArrayType)
                 {
                     Skip(field, field.Name, "unsupported global");

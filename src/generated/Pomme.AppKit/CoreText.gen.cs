@@ -1172,98 +1172,98 @@ public static unsafe partial class CoreText
         kCTUnderlinePatternDashDotDot = unchecked((int)1024),
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct CTFontDescriptorRef(nint Handle)
+    public readonly partial record struct CTFontDescriptorRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(CTFontDescriptorRef value) => (void*)value.Handle;
         public static explicit operator CTFontDescriptorRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct CTFontRef(nint Handle)
+    public readonly partial record struct CTFontRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(CTFontRef value) => (void*)value.Handle;
         public static explicit operator CTFontRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct CTFontCollectionRef(nint Handle)
+    public readonly partial record struct CTFontCollectionRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(CTFontCollectionRef value) => (void*)value.Handle;
         public static explicit operator CTFontCollectionRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct CTMutableFontCollectionRef(nint Handle)
+    public readonly partial record struct CTMutableFontCollectionRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(CTMutableFontCollectionRef value) => (void*)value.Handle;
         public static explicit operator CTMutableFontCollectionRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct CTFrameRef(nint Handle)
+    public readonly partial record struct CTFrameRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(CTFrameRef value) => (void*)value.Handle;
         public static explicit operator CTFrameRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct CTLineRef(nint Handle)
+    public readonly partial record struct CTLineRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(CTLineRef value) => (void*)value.Handle;
         public static explicit operator CTLineRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct CTTypesetterRef(nint Handle)
+    public readonly partial record struct CTTypesetterRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(CTTypesetterRef value) => (void*)value.Handle;
         public static explicit operator CTTypesetterRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct CTFramesetterRef(nint Handle)
+    public readonly partial record struct CTFramesetterRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(CTFramesetterRef value) => (void*)value.Handle;
         public static explicit operator CTFramesetterRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct CTGlyphInfoRef(nint Handle)
+    public readonly partial record struct CTGlyphInfoRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(CTGlyphInfoRef value) => (void*)value.Handle;
         public static explicit operator CTGlyphInfoRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct CTParagraphStyleRef(nint Handle)
+    public readonly partial record struct CTParagraphStyleRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(CTParagraphStyleRef value) => (void*)value.Handle;
         public static explicit operator CTParagraphStyleRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct CTRubyAnnotationRef(nint Handle)
+    public readonly partial record struct CTRubyAnnotationRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(CTRubyAnnotationRef value) => (void*)value.Handle;
         public static explicit operator CTRubyAnnotationRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct CTRunRef(nint Handle)
+    public readonly partial record struct CTRunRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(CTRunRef value) => (void*)value.Handle;
         public static explicit operator CTRunRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct CTRunDelegateRef(nint Handle)
+    public readonly partial record struct CTRunDelegateRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(CTRunDelegateRef value) => (void*)value.Handle;
         public static explicit operator CTRunDelegateRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct CTTextTabRef(nint Handle)
+    public readonly partial record struct CTTextTabRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(CTTextTabRef value) => (void*)value.Handle;
@@ -2826,15 +2826,15 @@ public static unsafe partial class CoreText
     private static class Cache_kCTFontCollectionRemoveDuplicatesOption { internal static nint Value; }
     public static CoreFoundation.CFStringRef kCTFontCollectionRemoveDuplicatesOption => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCTFontCollectionRemoveDuplicatesOption.Value, Native.Library, "kCTFontCollectionRemoveDuplicatesOption");
     private static class Cache_kCTFontCollectionIncludeDisabledFontsOption { internal static nint Value; }
-    public static void* kCTFontCollectionIncludeDisabledFontsOption => *(void**)ObjCRuntime.Export(ref Cache_kCTFontCollectionIncludeDisabledFontsOption.Value, Native.Library, "kCTFontCollectionIncludeDisabledFontsOption");
+    public static CoreFoundation.CFStringRef kCTFontCollectionIncludeDisabledFontsOption => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCTFontCollectionIncludeDisabledFontsOption.Value, Native.Library, "kCTFontCollectionIncludeDisabledFontsOption");
     private static class Cache_kCTFontCollectionDisallowAutoActivationOption { internal static nint Value; }
-    public static void* kCTFontCollectionDisallowAutoActivationOption => *(void**)ObjCRuntime.Export(ref Cache_kCTFontCollectionDisallowAutoActivationOption.Value, Native.Library, "kCTFontCollectionDisallowAutoActivationOption");
+    public static CoreFoundation.CFStringRef kCTFontCollectionDisallowAutoActivationOption => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCTFontCollectionDisallowAutoActivationOption.Value, Native.Library, "kCTFontCollectionDisallowAutoActivationOption");
     private static class Cache_kCTFontManagerErrorDomain { internal static nint Value; }
     public static CoreFoundation.CFStringRef kCTFontManagerErrorDomain => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCTFontManagerErrorDomain.Value, Native.Library, "kCTFontManagerErrorDomain");
     private static class Cache_kCTFontManagerErrorFontURLsKey { internal static nint Value; }
     public static CoreFoundation.CFStringRef kCTFontManagerErrorFontURLsKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCTFontManagerErrorFontURLsKey.Value, Native.Library, "kCTFontManagerErrorFontURLsKey");
     private static class Cache_kCTFontManagerBundleIdentifier { internal static nint Value; }
-    public static void* kCTFontManagerBundleIdentifier => *(void**)ObjCRuntime.Export(ref Cache_kCTFontManagerBundleIdentifier.Value, Native.Library, "kCTFontManagerBundleIdentifier");
+    public static CoreFoundation.CFStringRef kCTFontManagerBundleIdentifier => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCTFontManagerBundleIdentifier.Value, Native.Library, "kCTFontManagerBundleIdentifier");
     private static class Cache_kCTFontManagerRegisteredFontsChangedNotification { internal static nint Value; }
     public static CoreFoundation.CFStringRef kCTFontManagerRegisteredFontsChangedNotification => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCTFontManagerRegisteredFontsChangedNotification.Value, Native.Library, "kCTFontManagerRegisteredFontsChangedNotification");
     private static class Cache_kCTFrameProgressionAttributeName { internal static nint Value; }

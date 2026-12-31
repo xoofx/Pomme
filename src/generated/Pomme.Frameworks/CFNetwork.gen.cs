@@ -168,42 +168,42 @@ public static unsafe partial class CFNetwork
         kCFNetDiagnosticConnectionDown = unchecked((int)-66557),
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct CFHostRef(nint Handle)
+    public readonly partial record struct CFHostRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(CFHostRef value) => (void*)value.Handle;
         public static explicit operator CFHostRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct CFNetServiceRef(nint Handle)
+    public readonly partial record struct CFNetServiceRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(CFNetServiceRef value) => (void*)value.Handle;
         public static explicit operator CFNetServiceRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct CFNetServiceMonitorRef(nint Handle)
+    public readonly partial record struct CFNetServiceMonitorRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(CFNetServiceMonitorRef value) => (void*)value.Handle;
         public static explicit operator CFNetServiceMonitorRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct CFNetServiceBrowserRef(nint Handle)
+    public readonly partial record struct CFNetServiceBrowserRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(CFNetServiceBrowserRef value) => (void*)value.Handle;
         public static explicit operator CFNetServiceBrowserRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct CFHTTPMessageRef(nint Handle)
+    public readonly partial record struct CFHTTPMessageRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(CFHTTPMessageRef value) => (void*)value.Handle;
         public static explicit operator CFHTTPMessageRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct CFHTTPAuthenticationRef(nint Handle)
+    public readonly partial record struct CFHTTPAuthenticationRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(CFHTTPAuthenticationRef value) => (void*)value.Handle;
@@ -521,25 +521,25 @@ public static unsafe partial class CFNetwork
     public static CoreFoundation.CFRunLoopSourceRef CFNetworkExecuteProxyAutoConfigurationURL(CoreFoundation.CFURLRef proxyAutoConfigURL, CoreFoundation.CFURLRef targetURL, void* cb, CoreFoundation.CFStreamClientContext* clientContext) =>
         (CoreFoundation.CFRunLoopSourceRef)PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CFNetworkExecuteProxyAutoConfigurationURL.Value, Native.Library, "CFNetworkExecuteProxyAutoConfigurationURL"), proxyAutoConfigURL, targetURL, cb, clientContext, "CFNetworkExecuteProxyAutoConfigurationURL");
     private static class Cache_kCFErrorDomainCFNetwork { internal static nint Value; }
-    public static void* kCFErrorDomainCFNetwork => *(void**)ObjCRuntime.Export(ref Cache_kCFErrorDomainCFNetwork.Value, Native.Library, "kCFErrorDomainCFNetwork");
+    public static CoreFoundation.CFStringRef kCFErrorDomainCFNetwork => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFErrorDomainCFNetwork.Value, Native.Library, "kCFErrorDomainCFNetwork");
     private static class Cache_kCFErrorDomainWinSock { internal static nint Value; }
-    public static void* kCFErrorDomainWinSock => *(void**)ObjCRuntime.Export(ref Cache_kCFErrorDomainWinSock.Value, Native.Library, "kCFErrorDomainWinSock");
+    public static CoreFoundation.CFStringRef kCFErrorDomainWinSock => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFErrorDomainWinSock.Value, Native.Library, "kCFErrorDomainWinSock");
     private static class Cache_kCFURLErrorFailingURLErrorKey { internal static nint Value; }
-    public static void* kCFURLErrorFailingURLErrorKey => *(void**)ObjCRuntime.Export(ref Cache_kCFURLErrorFailingURLErrorKey.Value, Native.Library, "kCFURLErrorFailingURLErrorKey");
+    public static CoreFoundation.CFStringRef kCFURLErrorFailingURLErrorKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFURLErrorFailingURLErrorKey.Value, Native.Library, "kCFURLErrorFailingURLErrorKey");
     private static class Cache_kCFURLErrorFailingURLStringErrorKey { internal static nint Value; }
-    public static void* kCFURLErrorFailingURLStringErrorKey => *(void**)ObjCRuntime.Export(ref Cache_kCFURLErrorFailingURLStringErrorKey.Value, Native.Library, "kCFURLErrorFailingURLStringErrorKey");
+    public static CoreFoundation.CFStringRef kCFURLErrorFailingURLStringErrorKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFURLErrorFailingURLStringErrorKey.Value, Native.Library, "kCFURLErrorFailingURLStringErrorKey");
     private static class Cache_kCFGetAddrInfoFailureKey { internal static nint Value; }
-    public static void* kCFGetAddrInfoFailureKey => *(void**)ObjCRuntime.Export(ref Cache_kCFGetAddrInfoFailureKey.Value, Native.Library, "kCFGetAddrInfoFailureKey");
+    public static CoreFoundation.CFStringRef kCFGetAddrInfoFailureKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFGetAddrInfoFailureKey.Value, Native.Library, "kCFGetAddrInfoFailureKey");
     private static class Cache_kCFSOCKSStatusCodeKey { internal static nint Value; }
-    public static void* kCFSOCKSStatusCodeKey => *(void**)ObjCRuntime.Export(ref Cache_kCFSOCKSStatusCodeKey.Value, Native.Library, "kCFSOCKSStatusCodeKey");
+    public static CoreFoundation.CFStringRef kCFSOCKSStatusCodeKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFSOCKSStatusCodeKey.Value, Native.Library, "kCFSOCKSStatusCodeKey");
     private static class Cache_kCFSOCKSVersionKey { internal static nint Value; }
-    public static void* kCFSOCKSVersionKey => *(void**)ObjCRuntime.Export(ref Cache_kCFSOCKSVersionKey.Value, Native.Library, "kCFSOCKSVersionKey");
+    public static CoreFoundation.CFStringRef kCFSOCKSVersionKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFSOCKSVersionKey.Value, Native.Library, "kCFSOCKSVersionKey");
     private static class Cache_kCFSOCKSNegotiationMethodKey { internal static nint Value; }
-    public static void* kCFSOCKSNegotiationMethodKey => *(void**)ObjCRuntime.Export(ref Cache_kCFSOCKSNegotiationMethodKey.Value, Native.Library, "kCFSOCKSNegotiationMethodKey");
+    public static CoreFoundation.CFStringRef kCFSOCKSNegotiationMethodKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFSOCKSNegotiationMethodKey.Value, Native.Library, "kCFSOCKSNegotiationMethodKey");
     private static class Cache_kCFDNSServiceFailureKey { internal static nint Value; }
-    public static void* kCFDNSServiceFailureKey => *(void**)ObjCRuntime.Export(ref Cache_kCFDNSServiceFailureKey.Value, Native.Library, "kCFDNSServiceFailureKey");
+    public static CoreFoundation.CFStringRef kCFDNSServiceFailureKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFDNSServiceFailureKey.Value, Native.Library, "kCFDNSServiceFailureKey");
     private static class Cache_kCFFTPStatusCodeKey { internal static nint Value; }
-    public static void* kCFFTPStatusCodeKey => *(void**)ObjCRuntime.Export(ref Cache_kCFFTPStatusCodeKey.Value, Native.Library, "kCFFTPStatusCodeKey");
+    public static CoreFoundation.CFStringRef kCFFTPStatusCodeKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFFTPStatusCodeKey.Value, Native.Library, "kCFFTPStatusCodeKey");
     private static class Cache_kCFStreamErrorDomainNetDB { internal static nint Value; }
     public static int kCFStreamErrorDomainNetDB => *(int*)ObjCRuntime.Export(ref Cache_kCFStreamErrorDomainNetDB.Value, Native.Library, "kCFStreamErrorDomainNetDB");
     private static class Cache_kCFStreamErrorDomainSystemConfiguration { internal static nint Value; }
@@ -549,43 +549,43 @@ public static unsafe partial class CFNetwork
     private static class Cache_kCFStreamErrorDomainNetServices { internal static nint Value; }
     public static int kCFStreamErrorDomainNetServices => *(int*)ObjCRuntime.Export(ref Cache_kCFStreamErrorDomainNetServices.Value, Native.Library, "kCFStreamErrorDomainNetServices");
     private static class Cache_kCFStreamPropertySSLContext { internal static nint Value; }
-    public static void* kCFStreamPropertySSLContext => *(void**)ObjCRuntime.Export(ref Cache_kCFStreamPropertySSLContext.Value, Native.Library, "kCFStreamPropertySSLContext");
+    public static CoreFoundation.CFStringRef kCFStreamPropertySSLContext => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFStreamPropertySSLContext.Value, Native.Library, "kCFStreamPropertySSLContext");
     private static class Cache_kCFStreamPropertySSLPeerTrust { internal static nint Value; }
-    public static void* kCFStreamPropertySSLPeerTrust => *(void**)ObjCRuntime.Export(ref Cache_kCFStreamPropertySSLPeerTrust.Value, Native.Library, "kCFStreamPropertySSLPeerTrust");
+    public static CoreFoundation.CFStringRef kCFStreamPropertySSLPeerTrust => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFStreamPropertySSLPeerTrust.Value, Native.Library, "kCFStreamPropertySSLPeerTrust");
     private static class Cache_kCFStreamSSLValidatesCertificateChain { internal static nint Value; }
-    public static void* kCFStreamSSLValidatesCertificateChain => *(void**)ObjCRuntime.Export(ref Cache_kCFStreamSSLValidatesCertificateChain.Value, Native.Library, "kCFStreamSSLValidatesCertificateChain");
+    public static CoreFoundation.CFStringRef kCFStreamSSLValidatesCertificateChain => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFStreamSSLValidatesCertificateChain.Value, Native.Library, "kCFStreamSSLValidatesCertificateChain");
     private static class Cache_kCFStreamPropertySSLSettings { internal static nint Value; }
-    public static void* kCFStreamPropertySSLSettings => *(void**)ObjCRuntime.Export(ref Cache_kCFStreamPropertySSLSettings.Value, Native.Library, "kCFStreamPropertySSLSettings");
+    public static CoreFoundation.CFStringRef kCFStreamPropertySSLSettings => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFStreamPropertySSLSettings.Value, Native.Library, "kCFStreamPropertySSLSettings");
     private static class Cache_kCFStreamSSLLevel { internal static nint Value; }
-    public static void* kCFStreamSSLLevel => *(void**)ObjCRuntime.Export(ref Cache_kCFStreamSSLLevel.Value, Native.Library, "kCFStreamSSLLevel");
+    public static CoreFoundation.CFStringRef kCFStreamSSLLevel => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFStreamSSLLevel.Value, Native.Library, "kCFStreamSSLLevel");
     private static class Cache_kCFStreamSSLPeerName { internal static nint Value; }
-    public static void* kCFStreamSSLPeerName => *(void**)ObjCRuntime.Export(ref Cache_kCFStreamSSLPeerName.Value, Native.Library, "kCFStreamSSLPeerName");
+    public static CoreFoundation.CFStringRef kCFStreamSSLPeerName => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFStreamSSLPeerName.Value, Native.Library, "kCFStreamSSLPeerName");
     private static class Cache_kCFStreamSSLCertificates { internal static nint Value; }
-    public static void* kCFStreamSSLCertificates => *(void**)ObjCRuntime.Export(ref Cache_kCFStreamSSLCertificates.Value, Native.Library, "kCFStreamSSLCertificates");
+    public static CoreFoundation.CFStringRef kCFStreamSSLCertificates => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFStreamSSLCertificates.Value, Native.Library, "kCFStreamSSLCertificates");
     private static class Cache_kCFStreamSSLIsServer { internal static nint Value; }
-    public static void* kCFStreamSSLIsServer => *(void**)ObjCRuntime.Export(ref Cache_kCFStreamSSLIsServer.Value, Native.Library, "kCFStreamSSLIsServer");
+    public static CoreFoundation.CFStringRef kCFStreamSSLIsServer => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFStreamSSLIsServer.Value, Native.Library, "kCFStreamSSLIsServer");
     private static class Cache_kCFStreamNetworkServiceType { internal static nint Value; }
-    public static void* kCFStreamNetworkServiceType => *(void**)ObjCRuntime.Export(ref Cache_kCFStreamNetworkServiceType.Value, Native.Library, "kCFStreamNetworkServiceType");
+    public static CoreFoundation.CFStringRef kCFStreamNetworkServiceType => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFStreamNetworkServiceType.Value, Native.Library, "kCFStreamNetworkServiceType");
     private static class Cache_kCFStreamNetworkServiceTypeVideo { internal static nint Value; }
-    public static void* kCFStreamNetworkServiceTypeVideo => *(void**)ObjCRuntime.Export(ref Cache_kCFStreamNetworkServiceTypeVideo.Value, Native.Library, "kCFStreamNetworkServiceTypeVideo");
+    public static CoreFoundation.CFStringRef kCFStreamNetworkServiceTypeVideo => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFStreamNetworkServiceTypeVideo.Value, Native.Library, "kCFStreamNetworkServiceTypeVideo");
     private static class Cache_kCFStreamNetworkServiceTypeVoice { internal static nint Value; }
-    public static void* kCFStreamNetworkServiceTypeVoice => *(void**)ObjCRuntime.Export(ref Cache_kCFStreamNetworkServiceTypeVoice.Value, Native.Library, "kCFStreamNetworkServiceTypeVoice");
+    public static CoreFoundation.CFStringRef kCFStreamNetworkServiceTypeVoice => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFStreamNetworkServiceTypeVoice.Value, Native.Library, "kCFStreamNetworkServiceTypeVoice");
     private static class Cache_kCFStreamNetworkServiceTypeBackground { internal static nint Value; }
-    public static void* kCFStreamNetworkServiceTypeBackground => *(void**)ObjCRuntime.Export(ref Cache_kCFStreamNetworkServiceTypeBackground.Value, Native.Library, "kCFStreamNetworkServiceTypeBackground");
+    public static CoreFoundation.CFStringRef kCFStreamNetworkServiceTypeBackground => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFStreamNetworkServiceTypeBackground.Value, Native.Library, "kCFStreamNetworkServiceTypeBackground");
     private static class Cache_kCFStreamNetworkServiceTypeResponsiveData { internal static nint Value; }
-    public static void* kCFStreamNetworkServiceTypeResponsiveData => *(void**)ObjCRuntime.Export(ref Cache_kCFStreamNetworkServiceTypeResponsiveData.Value, Native.Library, "kCFStreamNetworkServiceTypeResponsiveData");
+    public static CoreFoundation.CFStringRef kCFStreamNetworkServiceTypeResponsiveData => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFStreamNetworkServiceTypeResponsiveData.Value, Native.Library, "kCFStreamNetworkServiceTypeResponsiveData");
     private static class Cache_kCFStreamNetworkServiceTypeCallSignaling { internal static nint Value; }
-    public static void* kCFStreamNetworkServiceTypeCallSignaling => *(void**)ObjCRuntime.Export(ref Cache_kCFStreamNetworkServiceTypeCallSignaling.Value, Native.Library, "kCFStreamNetworkServiceTypeCallSignaling");
+    public static CoreFoundation.CFStringRef kCFStreamNetworkServiceTypeCallSignaling => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFStreamNetworkServiceTypeCallSignaling.Value, Native.Library, "kCFStreamNetworkServiceTypeCallSignaling");
     private static class Cache_kCFStreamNetworkServiceTypeAVStreaming { internal static nint Value; }
-    public static void* kCFStreamNetworkServiceTypeAVStreaming => *(void**)ObjCRuntime.Export(ref Cache_kCFStreamNetworkServiceTypeAVStreaming.Value, Native.Library, "kCFStreamNetworkServiceTypeAVStreaming");
+    public static CoreFoundation.CFStringRef kCFStreamNetworkServiceTypeAVStreaming => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFStreamNetworkServiceTypeAVStreaming.Value, Native.Library, "kCFStreamNetworkServiceTypeAVStreaming");
     private static class Cache_kCFStreamNetworkServiceTypeResponsiveAV { internal static nint Value; }
-    public static void* kCFStreamNetworkServiceTypeResponsiveAV => *(void**)ObjCRuntime.Export(ref Cache_kCFStreamNetworkServiceTypeResponsiveAV.Value, Native.Library, "kCFStreamNetworkServiceTypeResponsiveAV");
+    public static CoreFoundation.CFStringRef kCFStreamNetworkServiceTypeResponsiveAV => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFStreamNetworkServiceTypeResponsiveAV.Value, Native.Library, "kCFStreamNetworkServiceTypeResponsiveAV");
     private static class Cache_kCFStreamNetworkServiceTypeVoIP { internal static nint Value; }
-    public static void* kCFStreamNetworkServiceTypeVoIP => *(void**)ObjCRuntime.Export(ref Cache_kCFStreamNetworkServiceTypeVoIP.Value, Native.Library, "kCFStreamNetworkServiceTypeVoIP");
+    public static CoreFoundation.CFStringRef kCFStreamNetworkServiceTypeVoIP => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFStreamNetworkServiceTypeVoIP.Value, Native.Library, "kCFStreamNetworkServiceTypeVoIP");
     private static class Cache_kCFStreamPropertyNoCellular { internal static nint Value; }
-    public static void* kCFStreamPropertyNoCellular => *(void**)ObjCRuntime.Export(ref Cache_kCFStreamPropertyNoCellular.Value, Native.Library, "kCFStreamPropertyNoCellular");
+    public static CoreFoundation.CFStringRef kCFStreamPropertyNoCellular => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFStreamPropertyNoCellular.Value, Native.Library, "kCFStreamPropertyNoCellular");
     private static class Cache_kCFStreamPropertyConnectionIsCellular { internal static nint Value; }
-    public static void* kCFStreamPropertyConnectionIsCellular => *(void**)ObjCRuntime.Export(ref Cache_kCFStreamPropertyConnectionIsCellular.Value, Native.Library, "kCFStreamPropertyConnectionIsCellular");
+    public static CoreFoundation.CFStringRef kCFStreamPropertyConnectionIsCellular => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFStreamPropertyConnectionIsCellular.Value, Native.Library, "kCFStreamPropertyConnectionIsCellular");
     private static class Cache_kCFStreamPropertyAllowExpensiveNetworkAccess { internal static nint Value; }
     public static CoreFoundation.CFStringRef kCFStreamPropertyAllowExpensiveNetworkAccess => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFStreamPropertyAllowExpensiveNetworkAccess.Value, Native.Library, "kCFStreamPropertyAllowExpensiveNetworkAccess");
     private static class Cache_kCFStreamPropertyConnectionIsExpensive { internal static nint Value; }
@@ -595,193 +595,193 @@ public static unsafe partial class CFNetwork
     private static class Cache_kCFStreamErrorDomainWinSock { internal static nint Value; }
     public static long kCFStreamErrorDomainWinSock => *(long*)ObjCRuntime.Export(ref Cache_kCFStreamErrorDomainWinSock.Value, Native.Library, "kCFStreamErrorDomainWinSock");
     private static class Cache_kCFStreamPropertyProxyLocalBypass { internal static nint Value; }
-    public static void* kCFStreamPropertyProxyLocalBypass => *(void**)ObjCRuntime.Export(ref Cache_kCFStreamPropertyProxyLocalBypass.Value, Native.Library, "kCFStreamPropertyProxyLocalBypass");
+    public static CoreFoundation.CFStringRef kCFStreamPropertyProxyLocalBypass => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFStreamPropertyProxyLocalBypass.Value, Native.Library, "kCFStreamPropertyProxyLocalBypass");
     private static class Cache_kCFStreamPropertySocketRemoteHost { internal static nint Value; }
-    public static void* kCFStreamPropertySocketRemoteHost => *(void**)ObjCRuntime.Export(ref Cache_kCFStreamPropertySocketRemoteHost.Value, Native.Library, "kCFStreamPropertySocketRemoteHost");
+    public static CoreFoundation.CFStringRef kCFStreamPropertySocketRemoteHost => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFStreamPropertySocketRemoteHost.Value, Native.Library, "kCFStreamPropertySocketRemoteHost");
     private static class Cache_kCFStreamPropertySocketRemoteNetService { internal static nint Value; }
-    public static void* kCFStreamPropertySocketRemoteNetService => *(void**)ObjCRuntime.Export(ref Cache_kCFStreamPropertySocketRemoteNetService.Value, Native.Library, "kCFStreamPropertySocketRemoteNetService");
+    public static CoreFoundation.CFStringRef kCFStreamPropertySocketRemoteNetService => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFStreamPropertySocketRemoteNetService.Value, Native.Library, "kCFStreamPropertySocketRemoteNetService");
     private static class Cache_kCFStreamPropertySocketExtendedBackgroundIdleMode { internal static nint Value; }
-    public static void* kCFStreamPropertySocketExtendedBackgroundIdleMode => *(void**)ObjCRuntime.Export(ref Cache_kCFStreamPropertySocketExtendedBackgroundIdleMode.Value, Native.Library, "kCFStreamPropertySocketExtendedBackgroundIdleMode");
+    public static CoreFoundation.CFStringRef kCFStreamPropertySocketExtendedBackgroundIdleMode => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFStreamPropertySocketExtendedBackgroundIdleMode.Value, Native.Library, "kCFStreamPropertySocketExtendedBackgroundIdleMode");
     private static class Cache_kCFStreamPropertySSLPeerCertificates { internal static nint Value; }
-    public static void* kCFStreamPropertySSLPeerCertificates => *(void**)ObjCRuntime.Export(ref Cache_kCFStreamPropertySSLPeerCertificates.Value, Native.Library, "kCFStreamPropertySSLPeerCertificates");
+    public static CoreFoundation.CFStringRef kCFStreamPropertySSLPeerCertificates => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFStreamPropertySSLPeerCertificates.Value, Native.Library, "kCFStreamPropertySSLPeerCertificates");
     private static class Cache_kCFStreamSSLAllowsExpiredCertificates { internal static nint Value; }
-    public static void* kCFStreamSSLAllowsExpiredCertificates => *(void**)ObjCRuntime.Export(ref Cache_kCFStreamSSLAllowsExpiredCertificates.Value, Native.Library, "kCFStreamSSLAllowsExpiredCertificates");
+    public static CoreFoundation.CFStringRef kCFStreamSSLAllowsExpiredCertificates => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFStreamSSLAllowsExpiredCertificates.Value, Native.Library, "kCFStreamSSLAllowsExpiredCertificates");
     private static class Cache_kCFStreamSSLAllowsExpiredRoots { internal static nint Value; }
-    public static void* kCFStreamSSLAllowsExpiredRoots => *(void**)ObjCRuntime.Export(ref Cache_kCFStreamSSLAllowsExpiredRoots.Value, Native.Library, "kCFStreamSSLAllowsExpiredRoots");
+    public static CoreFoundation.CFStringRef kCFStreamSSLAllowsExpiredRoots => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFStreamSSLAllowsExpiredRoots.Value, Native.Library, "kCFStreamSSLAllowsExpiredRoots");
     private static class Cache_kCFStreamSSLAllowsAnyRoot { internal static nint Value; }
-    public static void* kCFStreamSSLAllowsAnyRoot => *(void**)ObjCRuntime.Export(ref Cache_kCFStreamSSLAllowsAnyRoot.Value, Native.Library, "kCFStreamSSLAllowsAnyRoot");
+    public static CoreFoundation.CFStringRef kCFStreamSSLAllowsAnyRoot => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFStreamSSLAllowsAnyRoot.Value, Native.Library, "kCFStreamSSLAllowsAnyRoot");
     private static class Cache_kCFStreamErrorDomainFTP { internal static nint Value; }
     public static int kCFStreamErrorDomainFTP => *(int*)ObjCRuntime.Export(ref Cache_kCFStreamErrorDomainFTP.Value, Native.Library, "kCFStreamErrorDomainFTP");
     private static class Cache_kCFStreamPropertyFTPUserName { internal static nint Value; }
-    public static void* kCFStreamPropertyFTPUserName => *(void**)ObjCRuntime.Export(ref Cache_kCFStreamPropertyFTPUserName.Value, Native.Library, "kCFStreamPropertyFTPUserName");
+    public static CoreFoundation.CFStringRef kCFStreamPropertyFTPUserName => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFStreamPropertyFTPUserName.Value, Native.Library, "kCFStreamPropertyFTPUserName");
     private static class Cache_kCFStreamPropertyFTPPassword { internal static nint Value; }
-    public static void* kCFStreamPropertyFTPPassword => *(void**)ObjCRuntime.Export(ref Cache_kCFStreamPropertyFTPPassword.Value, Native.Library, "kCFStreamPropertyFTPPassword");
+    public static CoreFoundation.CFStringRef kCFStreamPropertyFTPPassword => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFStreamPropertyFTPPassword.Value, Native.Library, "kCFStreamPropertyFTPPassword");
     private static class Cache_kCFStreamPropertyFTPUsePassiveMode { internal static nint Value; }
-    public static void* kCFStreamPropertyFTPUsePassiveMode => *(void**)ObjCRuntime.Export(ref Cache_kCFStreamPropertyFTPUsePassiveMode.Value, Native.Library, "kCFStreamPropertyFTPUsePassiveMode");
+    public static CoreFoundation.CFStringRef kCFStreamPropertyFTPUsePassiveMode => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFStreamPropertyFTPUsePassiveMode.Value, Native.Library, "kCFStreamPropertyFTPUsePassiveMode");
     private static class Cache_kCFStreamPropertyFTPResourceSize { internal static nint Value; }
-    public static void* kCFStreamPropertyFTPResourceSize => *(void**)ObjCRuntime.Export(ref Cache_kCFStreamPropertyFTPResourceSize.Value, Native.Library, "kCFStreamPropertyFTPResourceSize");
+    public static CoreFoundation.CFStringRef kCFStreamPropertyFTPResourceSize => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFStreamPropertyFTPResourceSize.Value, Native.Library, "kCFStreamPropertyFTPResourceSize");
     private static class Cache_kCFStreamPropertyFTPFetchResourceInfo { internal static nint Value; }
-    public static void* kCFStreamPropertyFTPFetchResourceInfo => *(void**)ObjCRuntime.Export(ref Cache_kCFStreamPropertyFTPFetchResourceInfo.Value, Native.Library, "kCFStreamPropertyFTPFetchResourceInfo");
+    public static CoreFoundation.CFStringRef kCFStreamPropertyFTPFetchResourceInfo => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFStreamPropertyFTPFetchResourceInfo.Value, Native.Library, "kCFStreamPropertyFTPFetchResourceInfo");
     private static class Cache_kCFStreamPropertyFTPFileTransferOffset { internal static nint Value; }
-    public static void* kCFStreamPropertyFTPFileTransferOffset => *(void**)ObjCRuntime.Export(ref Cache_kCFStreamPropertyFTPFileTransferOffset.Value, Native.Library, "kCFStreamPropertyFTPFileTransferOffset");
+    public static CoreFoundation.CFStringRef kCFStreamPropertyFTPFileTransferOffset => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFStreamPropertyFTPFileTransferOffset.Value, Native.Library, "kCFStreamPropertyFTPFileTransferOffset");
     private static class Cache_kCFStreamPropertyFTPAttemptPersistentConnection { internal static nint Value; }
-    public static void* kCFStreamPropertyFTPAttemptPersistentConnection => *(void**)ObjCRuntime.Export(ref Cache_kCFStreamPropertyFTPAttemptPersistentConnection.Value, Native.Library, "kCFStreamPropertyFTPAttemptPersistentConnection");
+    public static CoreFoundation.CFStringRef kCFStreamPropertyFTPAttemptPersistentConnection => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFStreamPropertyFTPAttemptPersistentConnection.Value, Native.Library, "kCFStreamPropertyFTPAttemptPersistentConnection");
     private static class Cache_kCFStreamPropertyFTPProxy { internal static nint Value; }
-    public static void* kCFStreamPropertyFTPProxy => *(void**)ObjCRuntime.Export(ref Cache_kCFStreamPropertyFTPProxy.Value, Native.Library, "kCFStreamPropertyFTPProxy");
+    public static CoreFoundation.CFStringRef kCFStreamPropertyFTPProxy => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFStreamPropertyFTPProxy.Value, Native.Library, "kCFStreamPropertyFTPProxy");
     private static class Cache_kCFStreamPropertyFTPProxyHost { internal static nint Value; }
-    public static void* kCFStreamPropertyFTPProxyHost => *(void**)ObjCRuntime.Export(ref Cache_kCFStreamPropertyFTPProxyHost.Value, Native.Library, "kCFStreamPropertyFTPProxyHost");
+    public static CoreFoundation.CFStringRef kCFStreamPropertyFTPProxyHost => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFStreamPropertyFTPProxyHost.Value, Native.Library, "kCFStreamPropertyFTPProxyHost");
     private static class Cache_kCFStreamPropertyFTPProxyPort { internal static nint Value; }
-    public static void* kCFStreamPropertyFTPProxyPort => *(void**)ObjCRuntime.Export(ref Cache_kCFStreamPropertyFTPProxyPort.Value, Native.Library, "kCFStreamPropertyFTPProxyPort");
+    public static CoreFoundation.CFStringRef kCFStreamPropertyFTPProxyPort => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFStreamPropertyFTPProxyPort.Value, Native.Library, "kCFStreamPropertyFTPProxyPort");
     private static class Cache_kCFStreamPropertyFTPProxyUser { internal static nint Value; }
-    public static void* kCFStreamPropertyFTPProxyUser => *(void**)ObjCRuntime.Export(ref Cache_kCFStreamPropertyFTPProxyUser.Value, Native.Library, "kCFStreamPropertyFTPProxyUser");
+    public static CoreFoundation.CFStringRef kCFStreamPropertyFTPProxyUser => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFStreamPropertyFTPProxyUser.Value, Native.Library, "kCFStreamPropertyFTPProxyUser");
     private static class Cache_kCFStreamPropertyFTPProxyPassword { internal static nint Value; }
-    public static void* kCFStreamPropertyFTPProxyPassword => *(void**)ObjCRuntime.Export(ref Cache_kCFStreamPropertyFTPProxyPassword.Value, Native.Library, "kCFStreamPropertyFTPProxyPassword");
+    public static CoreFoundation.CFStringRef kCFStreamPropertyFTPProxyPassword => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFStreamPropertyFTPProxyPassword.Value, Native.Library, "kCFStreamPropertyFTPProxyPassword");
     private static class Cache_kCFFTPResourceMode { internal static nint Value; }
-    public static void* kCFFTPResourceMode => *(void**)ObjCRuntime.Export(ref Cache_kCFFTPResourceMode.Value, Native.Library, "kCFFTPResourceMode");
+    public static CoreFoundation.CFStringRef kCFFTPResourceMode => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFFTPResourceMode.Value, Native.Library, "kCFFTPResourceMode");
     private static class Cache_kCFFTPResourceName { internal static nint Value; }
-    public static void* kCFFTPResourceName => *(void**)ObjCRuntime.Export(ref Cache_kCFFTPResourceName.Value, Native.Library, "kCFFTPResourceName");
+    public static CoreFoundation.CFStringRef kCFFTPResourceName => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFFTPResourceName.Value, Native.Library, "kCFFTPResourceName");
     private static class Cache_kCFFTPResourceOwner { internal static nint Value; }
-    public static void* kCFFTPResourceOwner => *(void**)ObjCRuntime.Export(ref Cache_kCFFTPResourceOwner.Value, Native.Library, "kCFFTPResourceOwner");
+    public static CoreFoundation.CFStringRef kCFFTPResourceOwner => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFFTPResourceOwner.Value, Native.Library, "kCFFTPResourceOwner");
     private static class Cache_kCFFTPResourceGroup { internal static nint Value; }
-    public static void* kCFFTPResourceGroup => *(void**)ObjCRuntime.Export(ref Cache_kCFFTPResourceGroup.Value, Native.Library, "kCFFTPResourceGroup");
+    public static CoreFoundation.CFStringRef kCFFTPResourceGroup => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFFTPResourceGroup.Value, Native.Library, "kCFFTPResourceGroup");
     private static class Cache_kCFFTPResourceLink { internal static nint Value; }
-    public static void* kCFFTPResourceLink => *(void**)ObjCRuntime.Export(ref Cache_kCFFTPResourceLink.Value, Native.Library, "kCFFTPResourceLink");
+    public static CoreFoundation.CFStringRef kCFFTPResourceLink => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFFTPResourceLink.Value, Native.Library, "kCFFTPResourceLink");
     private static class Cache_kCFFTPResourceSize { internal static nint Value; }
-    public static void* kCFFTPResourceSize => *(void**)ObjCRuntime.Export(ref Cache_kCFFTPResourceSize.Value, Native.Library, "kCFFTPResourceSize");
+    public static CoreFoundation.CFStringRef kCFFTPResourceSize => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFFTPResourceSize.Value, Native.Library, "kCFFTPResourceSize");
     private static class Cache_kCFFTPResourceType { internal static nint Value; }
-    public static void* kCFFTPResourceType => *(void**)ObjCRuntime.Export(ref Cache_kCFFTPResourceType.Value, Native.Library, "kCFFTPResourceType");
+    public static CoreFoundation.CFStringRef kCFFTPResourceType => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFFTPResourceType.Value, Native.Library, "kCFFTPResourceType");
     private static class Cache_kCFFTPResourceModDate { internal static nint Value; }
-    public static void* kCFFTPResourceModDate => *(void**)ObjCRuntime.Export(ref Cache_kCFFTPResourceModDate.Value, Native.Library, "kCFFTPResourceModDate");
+    public static CoreFoundation.CFStringRef kCFFTPResourceModDate => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFFTPResourceModDate.Value, Native.Library, "kCFFTPResourceModDate");
     private static class Cache_kCFHTTPVersion1_0 { internal static nint Value; }
-    public static void* kCFHTTPVersion1_0 => *(void**)ObjCRuntime.Export(ref Cache_kCFHTTPVersion1_0.Value, Native.Library, "kCFHTTPVersion1_0");
+    public static CoreFoundation.CFStringRef kCFHTTPVersion1_0 => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFHTTPVersion1_0.Value, Native.Library, "kCFHTTPVersion1_0");
     private static class Cache_kCFHTTPVersion1_1 { internal static nint Value; }
-    public static void* kCFHTTPVersion1_1 => *(void**)ObjCRuntime.Export(ref Cache_kCFHTTPVersion1_1.Value, Native.Library, "kCFHTTPVersion1_1");
+    public static CoreFoundation.CFStringRef kCFHTTPVersion1_1 => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFHTTPVersion1_1.Value, Native.Library, "kCFHTTPVersion1_1");
     private static class Cache_kCFHTTPVersion2_0 { internal static nint Value; }
-    public static void* kCFHTTPVersion2_0 => *(void**)ObjCRuntime.Export(ref Cache_kCFHTTPVersion2_0.Value, Native.Library, "kCFHTTPVersion2_0");
+    public static CoreFoundation.CFStringRef kCFHTTPVersion2_0 => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFHTTPVersion2_0.Value, Native.Library, "kCFHTTPVersion2_0");
     private static class Cache_kCFHTTPVersion3_0 { internal static nint Value; }
-    public static void* kCFHTTPVersion3_0 => *(void**)ObjCRuntime.Export(ref Cache_kCFHTTPVersion3_0.Value, Native.Library, "kCFHTTPVersion3_0");
+    public static CoreFoundation.CFStringRef kCFHTTPVersion3_0 => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFHTTPVersion3_0.Value, Native.Library, "kCFHTTPVersion3_0");
     private static class Cache_kCFHTTPAuthenticationSchemeBasic { internal static nint Value; }
-    public static void* kCFHTTPAuthenticationSchemeBasic => *(void**)ObjCRuntime.Export(ref Cache_kCFHTTPAuthenticationSchemeBasic.Value, Native.Library, "kCFHTTPAuthenticationSchemeBasic");
+    public static CoreFoundation.CFStringRef kCFHTTPAuthenticationSchemeBasic => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFHTTPAuthenticationSchemeBasic.Value, Native.Library, "kCFHTTPAuthenticationSchemeBasic");
     private static class Cache_kCFHTTPAuthenticationSchemeDigest { internal static nint Value; }
-    public static void* kCFHTTPAuthenticationSchemeDigest => *(void**)ObjCRuntime.Export(ref Cache_kCFHTTPAuthenticationSchemeDigest.Value, Native.Library, "kCFHTTPAuthenticationSchemeDigest");
+    public static CoreFoundation.CFStringRef kCFHTTPAuthenticationSchemeDigest => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFHTTPAuthenticationSchemeDigest.Value, Native.Library, "kCFHTTPAuthenticationSchemeDigest");
     private static class Cache_kCFHTTPAuthenticationSchemeNTLM { internal static nint Value; }
-    public static void* kCFHTTPAuthenticationSchemeNTLM => *(void**)ObjCRuntime.Export(ref Cache_kCFHTTPAuthenticationSchemeNTLM.Value, Native.Library, "kCFHTTPAuthenticationSchemeNTLM");
+    public static CoreFoundation.CFStringRef kCFHTTPAuthenticationSchemeNTLM => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFHTTPAuthenticationSchemeNTLM.Value, Native.Library, "kCFHTTPAuthenticationSchemeNTLM");
     private static class Cache_kCFHTTPAuthenticationSchemeKerberos { internal static nint Value; }
-    public static void* kCFHTTPAuthenticationSchemeKerberos => *(void**)ObjCRuntime.Export(ref Cache_kCFHTTPAuthenticationSchemeKerberos.Value, Native.Library, "kCFHTTPAuthenticationSchemeKerberos");
+    public static CoreFoundation.CFStringRef kCFHTTPAuthenticationSchemeKerberos => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFHTTPAuthenticationSchemeKerberos.Value, Native.Library, "kCFHTTPAuthenticationSchemeKerberos");
     private static class Cache_kCFHTTPAuthenticationSchemeNegotiate { internal static nint Value; }
-    public static void* kCFHTTPAuthenticationSchemeNegotiate => *(void**)ObjCRuntime.Export(ref Cache_kCFHTTPAuthenticationSchemeNegotiate.Value, Native.Library, "kCFHTTPAuthenticationSchemeNegotiate");
+    public static CoreFoundation.CFStringRef kCFHTTPAuthenticationSchemeNegotiate => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFHTTPAuthenticationSchemeNegotiate.Value, Native.Library, "kCFHTTPAuthenticationSchemeNegotiate");
     private static class Cache_kCFHTTPAuthenticationSchemeNegotiate2 { internal static nint Value; }
-    public static void* kCFHTTPAuthenticationSchemeNegotiate2 => *(void**)ObjCRuntime.Export(ref Cache_kCFHTTPAuthenticationSchemeNegotiate2.Value, Native.Library, "kCFHTTPAuthenticationSchemeNegotiate2");
+    public static CoreFoundation.CFStringRef kCFHTTPAuthenticationSchemeNegotiate2 => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFHTTPAuthenticationSchemeNegotiate2.Value, Native.Library, "kCFHTTPAuthenticationSchemeNegotiate2");
     private static class Cache_kCFHTTPAuthenticationSchemeXMobileMeAuthToken { internal static nint Value; }
-    public static void* kCFHTTPAuthenticationSchemeXMobileMeAuthToken => *(void**)ObjCRuntime.Export(ref Cache_kCFHTTPAuthenticationSchemeXMobileMeAuthToken.Value, Native.Library, "kCFHTTPAuthenticationSchemeXMobileMeAuthToken");
+    public static CoreFoundation.CFStringRef kCFHTTPAuthenticationSchemeXMobileMeAuthToken => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFHTTPAuthenticationSchemeXMobileMeAuthToken.Value, Native.Library, "kCFHTTPAuthenticationSchemeXMobileMeAuthToken");
     private static class Cache_kCFStreamErrorDomainHTTP { internal static nint Value; }
     public static int kCFStreamErrorDomainHTTP => *(int*)ObjCRuntime.Export(ref Cache_kCFStreamErrorDomainHTTP.Value, Native.Library, "kCFStreamErrorDomainHTTP");
     private static class Cache_kCFStreamPropertyHTTPResponseHeader { internal static nint Value; }
-    public static void* kCFStreamPropertyHTTPResponseHeader => *(void**)ObjCRuntime.Export(ref Cache_kCFStreamPropertyHTTPResponseHeader.Value, Native.Library, "kCFStreamPropertyHTTPResponseHeader");
+    public static CoreFoundation.CFStringRef kCFStreamPropertyHTTPResponseHeader => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFStreamPropertyHTTPResponseHeader.Value, Native.Library, "kCFStreamPropertyHTTPResponseHeader");
     private static class Cache_kCFStreamPropertyHTTPFinalURL { internal static nint Value; }
-    public static void* kCFStreamPropertyHTTPFinalURL => *(void**)ObjCRuntime.Export(ref Cache_kCFStreamPropertyHTTPFinalURL.Value, Native.Library, "kCFStreamPropertyHTTPFinalURL");
+    public static CoreFoundation.CFStringRef kCFStreamPropertyHTTPFinalURL => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFStreamPropertyHTTPFinalURL.Value, Native.Library, "kCFStreamPropertyHTTPFinalURL");
     private static class Cache_kCFStreamPropertyHTTPFinalRequest { internal static nint Value; }
-    public static void* kCFStreamPropertyHTTPFinalRequest => *(void**)ObjCRuntime.Export(ref Cache_kCFStreamPropertyHTTPFinalRequest.Value, Native.Library, "kCFStreamPropertyHTTPFinalRequest");
+    public static CoreFoundation.CFStringRef kCFStreamPropertyHTTPFinalRequest => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFStreamPropertyHTTPFinalRequest.Value, Native.Library, "kCFStreamPropertyHTTPFinalRequest");
     private static class Cache_kCFStreamPropertyHTTPProxy { internal static nint Value; }
-    public static void* kCFStreamPropertyHTTPProxy => *(void**)ObjCRuntime.Export(ref Cache_kCFStreamPropertyHTTPProxy.Value, Native.Library, "kCFStreamPropertyHTTPProxy");
+    public static CoreFoundation.CFStringRef kCFStreamPropertyHTTPProxy => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFStreamPropertyHTTPProxy.Value, Native.Library, "kCFStreamPropertyHTTPProxy");
     private static class Cache_kCFStreamPropertyHTTPProxyHost { internal static nint Value; }
-    public static void* kCFStreamPropertyHTTPProxyHost => *(void**)ObjCRuntime.Export(ref Cache_kCFStreamPropertyHTTPProxyHost.Value, Native.Library, "kCFStreamPropertyHTTPProxyHost");
+    public static CoreFoundation.CFStringRef kCFStreamPropertyHTTPProxyHost => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFStreamPropertyHTTPProxyHost.Value, Native.Library, "kCFStreamPropertyHTTPProxyHost");
     private static class Cache_kCFStreamPropertyHTTPProxyPort { internal static nint Value; }
-    public static void* kCFStreamPropertyHTTPProxyPort => *(void**)ObjCRuntime.Export(ref Cache_kCFStreamPropertyHTTPProxyPort.Value, Native.Library, "kCFStreamPropertyHTTPProxyPort");
+    public static CoreFoundation.CFStringRef kCFStreamPropertyHTTPProxyPort => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFStreamPropertyHTTPProxyPort.Value, Native.Library, "kCFStreamPropertyHTTPProxyPort");
     private static class Cache_kCFStreamPropertyHTTPSProxyHost { internal static nint Value; }
-    public static void* kCFStreamPropertyHTTPSProxyHost => *(void**)ObjCRuntime.Export(ref Cache_kCFStreamPropertyHTTPSProxyHost.Value, Native.Library, "kCFStreamPropertyHTTPSProxyHost");
+    public static CoreFoundation.CFStringRef kCFStreamPropertyHTTPSProxyHost => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFStreamPropertyHTTPSProxyHost.Value, Native.Library, "kCFStreamPropertyHTTPSProxyHost");
     private static class Cache_kCFStreamPropertyHTTPSProxyPort { internal static nint Value; }
-    public static void* kCFStreamPropertyHTTPSProxyPort => *(void**)ObjCRuntime.Export(ref Cache_kCFStreamPropertyHTTPSProxyPort.Value, Native.Library, "kCFStreamPropertyHTTPSProxyPort");
+    public static CoreFoundation.CFStringRef kCFStreamPropertyHTTPSProxyPort => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFStreamPropertyHTTPSProxyPort.Value, Native.Library, "kCFStreamPropertyHTTPSProxyPort");
     private static class Cache_kCFStreamPropertyHTTPShouldAutoredirect { internal static nint Value; }
-    public static void* kCFStreamPropertyHTTPShouldAutoredirect => *(void**)ObjCRuntime.Export(ref Cache_kCFStreamPropertyHTTPShouldAutoredirect.Value, Native.Library, "kCFStreamPropertyHTTPShouldAutoredirect");
+    public static CoreFoundation.CFStringRef kCFStreamPropertyHTTPShouldAutoredirect => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFStreamPropertyHTTPShouldAutoredirect.Value, Native.Library, "kCFStreamPropertyHTTPShouldAutoredirect");
     private static class Cache_kCFStreamPropertyHTTPAttemptPersistentConnection { internal static nint Value; }
-    public static void* kCFStreamPropertyHTTPAttemptPersistentConnection => *(void**)ObjCRuntime.Export(ref Cache_kCFStreamPropertyHTTPAttemptPersistentConnection.Value, Native.Library, "kCFStreamPropertyHTTPAttemptPersistentConnection");
+    public static CoreFoundation.CFStringRef kCFStreamPropertyHTTPAttemptPersistentConnection => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFStreamPropertyHTTPAttemptPersistentConnection.Value, Native.Library, "kCFStreamPropertyHTTPAttemptPersistentConnection");
     private static class Cache_kCFStreamPropertyHTTPRequestBytesWrittenCount { internal static nint Value; }
-    public static void* kCFStreamPropertyHTTPRequestBytesWrittenCount => *(void**)ObjCRuntime.Export(ref Cache_kCFStreamPropertyHTTPRequestBytesWrittenCount.Value, Native.Library, "kCFStreamPropertyHTTPRequestBytesWrittenCount");
+    public static CoreFoundation.CFStringRef kCFStreamPropertyHTTPRequestBytesWrittenCount => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFStreamPropertyHTTPRequestBytesWrittenCount.Value, Native.Library, "kCFStreamPropertyHTTPRequestBytesWrittenCount");
     private static class Cache_kCFHTTPAuthenticationUsername { internal static nint Value; }
-    public static void* kCFHTTPAuthenticationUsername => *(void**)ObjCRuntime.Export(ref Cache_kCFHTTPAuthenticationUsername.Value, Native.Library, "kCFHTTPAuthenticationUsername");
+    public static CoreFoundation.CFStringRef kCFHTTPAuthenticationUsername => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFHTTPAuthenticationUsername.Value, Native.Library, "kCFHTTPAuthenticationUsername");
     private static class Cache_kCFHTTPAuthenticationPassword { internal static nint Value; }
-    public static void* kCFHTTPAuthenticationPassword => *(void**)ObjCRuntime.Export(ref Cache_kCFHTTPAuthenticationPassword.Value, Native.Library, "kCFHTTPAuthenticationPassword");
+    public static CoreFoundation.CFStringRef kCFHTTPAuthenticationPassword => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFHTTPAuthenticationPassword.Value, Native.Library, "kCFHTTPAuthenticationPassword");
     private static class Cache_kCFHTTPAuthenticationAccountDomain { internal static nint Value; }
-    public static void* kCFHTTPAuthenticationAccountDomain => *(void**)ObjCRuntime.Export(ref Cache_kCFHTTPAuthenticationAccountDomain.Value, Native.Library, "kCFHTTPAuthenticationAccountDomain");
+    public static CoreFoundation.CFStringRef kCFHTTPAuthenticationAccountDomain => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFHTTPAuthenticationAccountDomain.Value, Native.Library, "kCFHTTPAuthenticationAccountDomain");
     private static class Cache_kCFProxyTypeKey { internal static nint Value; }
-    public static void* kCFProxyTypeKey => *(void**)ObjCRuntime.Export(ref Cache_kCFProxyTypeKey.Value, Native.Library, "kCFProxyTypeKey");
+    public static CoreFoundation.CFStringRef kCFProxyTypeKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFProxyTypeKey.Value, Native.Library, "kCFProxyTypeKey");
     private static class Cache_kCFProxyHostNameKey { internal static nint Value; }
-    public static void* kCFProxyHostNameKey => *(void**)ObjCRuntime.Export(ref Cache_kCFProxyHostNameKey.Value, Native.Library, "kCFProxyHostNameKey");
+    public static CoreFoundation.CFStringRef kCFProxyHostNameKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFProxyHostNameKey.Value, Native.Library, "kCFProxyHostNameKey");
     private static class Cache_kCFProxyPortNumberKey { internal static nint Value; }
-    public static void* kCFProxyPortNumberKey => *(void**)ObjCRuntime.Export(ref Cache_kCFProxyPortNumberKey.Value, Native.Library, "kCFProxyPortNumberKey");
+    public static CoreFoundation.CFStringRef kCFProxyPortNumberKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFProxyPortNumberKey.Value, Native.Library, "kCFProxyPortNumberKey");
     private static class Cache_kCFProxyAutoConfigurationURLKey { internal static nint Value; }
-    public static void* kCFProxyAutoConfigurationURLKey => *(void**)ObjCRuntime.Export(ref Cache_kCFProxyAutoConfigurationURLKey.Value, Native.Library, "kCFProxyAutoConfigurationURLKey");
+    public static CoreFoundation.CFStringRef kCFProxyAutoConfigurationURLKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFProxyAutoConfigurationURLKey.Value, Native.Library, "kCFProxyAutoConfigurationURLKey");
     private static class Cache_kCFProxyAutoConfigurationJavaScriptKey { internal static nint Value; }
-    public static void* kCFProxyAutoConfigurationJavaScriptKey => *(void**)ObjCRuntime.Export(ref Cache_kCFProxyAutoConfigurationJavaScriptKey.Value, Native.Library, "kCFProxyAutoConfigurationJavaScriptKey");
+    public static CoreFoundation.CFStringRef kCFProxyAutoConfigurationJavaScriptKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFProxyAutoConfigurationJavaScriptKey.Value, Native.Library, "kCFProxyAutoConfigurationJavaScriptKey");
     private static class Cache_kCFProxyUsernameKey { internal static nint Value; }
-    public static void* kCFProxyUsernameKey => *(void**)ObjCRuntime.Export(ref Cache_kCFProxyUsernameKey.Value, Native.Library, "kCFProxyUsernameKey");
+    public static CoreFoundation.CFStringRef kCFProxyUsernameKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFProxyUsernameKey.Value, Native.Library, "kCFProxyUsernameKey");
     private static class Cache_kCFProxyPasswordKey { internal static nint Value; }
-    public static void* kCFProxyPasswordKey => *(void**)ObjCRuntime.Export(ref Cache_kCFProxyPasswordKey.Value, Native.Library, "kCFProxyPasswordKey");
+    public static CoreFoundation.CFStringRef kCFProxyPasswordKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFProxyPasswordKey.Value, Native.Library, "kCFProxyPasswordKey");
     private static class Cache_kCFProxyTypeNone { internal static nint Value; }
-    public static void* kCFProxyTypeNone => *(void**)ObjCRuntime.Export(ref Cache_kCFProxyTypeNone.Value, Native.Library, "kCFProxyTypeNone");
+    public static CoreFoundation.CFStringRef kCFProxyTypeNone => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFProxyTypeNone.Value, Native.Library, "kCFProxyTypeNone");
     private static class Cache_kCFProxyTypeHTTP { internal static nint Value; }
-    public static void* kCFProxyTypeHTTP => *(void**)ObjCRuntime.Export(ref Cache_kCFProxyTypeHTTP.Value, Native.Library, "kCFProxyTypeHTTP");
+    public static CoreFoundation.CFStringRef kCFProxyTypeHTTP => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFProxyTypeHTTP.Value, Native.Library, "kCFProxyTypeHTTP");
     private static class Cache_kCFProxyTypeHTTPS { internal static nint Value; }
-    public static void* kCFProxyTypeHTTPS => *(void**)ObjCRuntime.Export(ref Cache_kCFProxyTypeHTTPS.Value, Native.Library, "kCFProxyTypeHTTPS");
+    public static CoreFoundation.CFStringRef kCFProxyTypeHTTPS => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFProxyTypeHTTPS.Value, Native.Library, "kCFProxyTypeHTTPS");
     private static class Cache_kCFProxyTypeSOCKS { internal static nint Value; }
-    public static void* kCFProxyTypeSOCKS => *(void**)ObjCRuntime.Export(ref Cache_kCFProxyTypeSOCKS.Value, Native.Library, "kCFProxyTypeSOCKS");
+    public static CoreFoundation.CFStringRef kCFProxyTypeSOCKS => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFProxyTypeSOCKS.Value, Native.Library, "kCFProxyTypeSOCKS");
     private static class Cache_kCFProxyTypeFTP { internal static nint Value; }
-    public static void* kCFProxyTypeFTP => *(void**)ObjCRuntime.Export(ref Cache_kCFProxyTypeFTP.Value, Native.Library, "kCFProxyTypeFTP");
+    public static CoreFoundation.CFStringRef kCFProxyTypeFTP => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFProxyTypeFTP.Value, Native.Library, "kCFProxyTypeFTP");
     private static class Cache_kCFProxyTypeAutoConfigurationURL { internal static nint Value; }
-    public static void* kCFProxyTypeAutoConfigurationURL => *(void**)ObjCRuntime.Export(ref Cache_kCFProxyTypeAutoConfigurationURL.Value, Native.Library, "kCFProxyTypeAutoConfigurationURL");
+    public static CoreFoundation.CFStringRef kCFProxyTypeAutoConfigurationURL => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFProxyTypeAutoConfigurationURL.Value, Native.Library, "kCFProxyTypeAutoConfigurationURL");
     private static class Cache_kCFProxyTypeAutoConfigurationJavaScript { internal static nint Value; }
-    public static void* kCFProxyTypeAutoConfigurationJavaScript => *(void**)ObjCRuntime.Export(ref Cache_kCFProxyTypeAutoConfigurationJavaScript.Value, Native.Library, "kCFProxyTypeAutoConfigurationJavaScript");
+    public static CoreFoundation.CFStringRef kCFProxyTypeAutoConfigurationJavaScript => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFProxyTypeAutoConfigurationJavaScript.Value, Native.Library, "kCFProxyTypeAutoConfigurationJavaScript");
     private static class Cache_kCFProxyAutoConfigurationHTTPResponseKey { internal static nint Value; }
-    public static void* kCFProxyAutoConfigurationHTTPResponseKey => *(void**)ObjCRuntime.Export(ref Cache_kCFProxyAutoConfigurationHTTPResponseKey.Value, Native.Library, "kCFProxyAutoConfigurationHTTPResponseKey");
+    public static CoreFoundation.CFStringRef kCFProxyAutoConfigurationHTTPResponseKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFProxyAutoConfigurationHTTPResponseKey.Value, Native.Library, "kCFProxyAutoConfigurationHTTPResponseKey");
     private static class Cache_kCFNetworkProxiesExceptionsList { internal static nint Value; }
-    public static void* kCFNetworkProxiesExceptionsList => *(void**)ObjCRuntime.Export(ref Cache_kCFNetworkProxiesExceptionsList.Value, Native.Library, "kCFNetworkProxiesExceptionsList");
+    public static CoreFoundation.CFStringRef kCFNetworkProxiesExceptionsList => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFNetworkProxiesExceptionsList.Value, Native.Library, "kCFNetworkProxiesExceptionsList");
     private static class Cache_kCFNetworkProxiesExcludeSimpleHostnames { internal static nint Value; }
-    public static void* kCFNetworkProxiesExcludeSimpleHostnames => *(void**)ObjCRuntime.Export(ref Cache_kCFNetworkProxiesExcludeSimpleHostnames.Value, Native.Library, "kCFNetworkProxiesExcludeSimpleHostnames");
+    public static CoreFoundation.CFStringRef kCFNetworkProxiesExcludeSimpleHostnames => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFNetworkProxiesExcludeSimpleHostnames.Value, Native.Library, "kCFNetworkProxiesExcludeSimpleHostnames");
     private static class Cache_kCFNetworkProxiesFTPEnable { internal static nint Value; }
-    public static void* kCFNetworkProxiesFTPEnable => *(void**)ObjCRuntime.Export(ref Cache_kCFNetworkProxiesFTPEnable.Value, Native.Library, "kCFNetworkProxiesFTPEnable");
+    public static CoreFoundation.CFStringRef kCFNetworkProxiesFTPEnable => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFNetworkProxiesFTPEnable.Value, Native.Library, "kCFNetworkProxiesFTPEnable");
     private static class Cache_kCFNetworkProxiesFTPPassive { internal static nint Value; }
-    public static void* kCFNetworkProxiesFTPPassive => *(void**)ObjCRuntime.Export(ref Cache_kCFNetworkProxiesFTPPassive.Value, Native.Library, "kCFNetworkProxiesFTPPassive");
+    public static CoreFoundation.CFStringRef kCFNetworkProxiesFTPPassive => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFNetworkProxiesFTPPassive.Value, Native.Library, "kCFNetworkProxiesFTPPassive");
     private static class Cache_kCFNetworkProxiesFTPPort { internal static nint Value; }
-    public static void* kCFNetworkProxiesFTPPort => *(void**)ObjCRuntime.Export(ref Cache_kCFNetworkProxiesFTPPort.Value, Native.Library, "kCFNetworkProxiesFTPPort");
+    public static CoreFoundation.CFStringRef kCFNetworkProxiesFTPPort => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFNetworkProxiesFTPPort.Value, Native.Library, "kCFNetworkProxiesFTPPort");
     private static class Cache_kCFNetworkProxiesFTPProxy { internal static nint Value; }
-    public static void* kCFNetworkProxiesFTPProxy => *(void**)ObjCRuntime.Export(ref Cache_kCFNetworkProxiesFTPProxy.Value, Native.Library, "kCFNetworkProxiesFTPProxy");
+    public static CoreFoundation.CFStringRef kCFNetworkProxiesFTPProxy => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFNetworkProxiesFTPProxy.Value, Native.Library, "kCFNetworkProxiesFTPProxy");
     private static class Cache_kCFNetworkProxiesGopherEnable { internal static nint Value; }
-    public static void* kCFNetworkProxiesGopherEnable => *(void**)ObjCRuntime.Export(ref Cache_kCFNetworkProxiesGopherEnable.Value, Native.Library, "kCFNetworkProxiesGopherEnable");
+    public static CoreFoundation.CFStringRef kCFNetworkProxiesGopherEnable => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFNetworkProxiesGopherEnable.Value, Native.Library, "kCFNetworkProxiesGopherEnable");
     private static class Cache_kCFNetworkProxiesGopherPort { internal static nint Value; }
-    public static void* kCFNetworkProxiesGopherPort => *(void**)ObjCRuntime.Export(ref Cache_kCFNetworkProxiesGopherPort.Value, Native.Library, "kCFNetworkProxiesGopherPort");
+    public static CoreFoundation.CFStringRef kCFNetworkProxiesGopherPort => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFNetworkProxiesGopherPort.Value, Native.Library, "kCFNetworkProxiesGopherPort");
     private static class Cache_kCFNetworkProxiesGopherProxy { internal static nint Value; }
-    public static void* kCFNetworkProxiesGopherProxy => *(void**)ObjCRuntime.Export(ref Cache_kCFNetworkProxiesGopherProxy.Value, Native.Library, "kCFNetworkProxiesGopherProxy");
+    public static CoreFoundation.CFStringRef kCFNetworkProxiesGopherProxy => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFNetworkProxiesGopherProxy.Value, Native.Library, "kCFNetworkProxiesGopherProxy");
     private static class Cache_kCFNetworkProxiesHTTPEnable { internal static nint Value; }
-    public static void* kCFNetworkProxiesHTTPEnable => *(void**)ObjCRuntime.Export(ref Cache_kCFNetworkProxiesHTTPEnable.Value, Native.Library, "kCFNetworkProxiesHTTPEnable");
+    public static CoreFoundation.CFStringRef kCFNetworkProxiesHTTPEnable => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFNetworkProxiesHTTPEnable.Value, Native.Library, "kCFNetworkProxiesHTTPEnable");
     private static class Cache_kCFNetworkProxiesHTTPPort { internal static nint Value; }
-    public static void* kCFNetworkProxiesHTTPPort => *(void**)ObjCRuntime.Export(ref Cache_kCFNetworkProxiesHTTPPort.Value, Native.Library, "kCFNetworkProxiesHTTPPort");
+    public static CoreFoundation.CFStringRef kCFNetworkProxiesHTTPPort => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFNetworkProxiesHTTPPort.Value, Native.Library, "kCFNetworkProxiesHTTPPort");
     private static class Cache_kCFNetworkProxiesHTTPProxy { internal static nint Value; }
-    public static void* kCFNetworkProxiesHTTPProxy => *(void**)ObjCRuntime.Export(ref Cache_kCFNetworkProxiesHTTPProxy.Value, Native.Library, "kCFNetworkProxiesHTTPProxy");
+    public static CoreFoundation.CFStringRef kCFNetworkProxiesHTTPProxy => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFNetworkProxiesHTTPProxy.Value, Native.Library, "kCFNetworkProxiesHTTPProxy");
     private static class Cache_kCFNetworkProxiesHTTPSEnable { internal static nint Value; }
-    public static void* kCFNetworkProxiesHTTPSEnable => *(void**)ObjCRuntime.Export(ref Cache_kCFNetworkProxiesHTTPSEnable.Value, Native.Library, "kCFNetworkProxiesHTTPSEnable");
+    public static CoreFoundation.CFStringRef kCFNetworkProxiesHTTPSEnable => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFNetworkProxiesHTTPSEnable.Value, Native.Library, "kCFNetworkProxiesHTTPSEnable");
     private static class Cache_kCFNetworkProxiesHTTPSPort { internal static nint Value; }
-    public static void* kCFNetworkProxiesHTTPSPort => *(void**)ObjCRuntime.Export(ref Cache_kCFNetworkProxiesHTTPSPort.Value, Native.Library, "kCFNetworkProxiesHTTPSPort");
+    public static CoreFoundation.CFStringRef kCFNetworkProxiesHTTPSPort => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFNetworkProxiesHTTPSPort.Value, Native.Library, "kCFNetworkProxiesHTTPSPort");
     private static class Cache_kCFNetworkProxiesHTTPSProxy { internal static nint Value; }
-    public static void* kCFNetworkProxiesHTTPSProxy => *(void**)ObjCRuntime.Export(ref Cache_kCFNetworkProxiesHTTPSProxy.Value, Native.Library, "kCFNetworkProxiesHTTPSProxy");
+    public static CoreFoundation.CFStringRef kCFNetworkProxiesHTTPSProxy => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFNetworkProxiesHTTPSProxy.Value, Native.Library, "kCFNetworkProxiesHTTPSProxy");
     private static class Cache_kCFNetworkProxiesRTSPEnable { internal static nint Value; }
-    public static void* kCFNetworkProxiesRTSPEnable => *(void**)ObjCRuntime.Export(ref Cache_kCFNetworkProxiesRTSPEnable.Value, Native.Library, "kCFNetworkProxiesRTSPEnable");
+    public static CoreFoundation.CFStringRef kCFNetworkProxiesRTSPEnable => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFNetworkProxiesRTSPEnable.Value, Native.Library, "kCFNetworkProxiesRTSPEnable");
     private static class Cache_kCFNetworkProxiesRTSPPort { internal static nint Value; }
-    public static void* kCFNetworkProxiesRTSPPort => *(void**)ObjCRuntime.Export(ref Cache_kCFNetworkProxiesRTSPPort.Value, Native.Library, "kCFNetworkProxiesRTSPPort");
+    public static CoreFoundation.CFStringRef kCFNetworkProxiesRTSPPort => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFNetworkProxiesRTSPPort.Value, Native.Library, "kCFNetworkProxiesRTSPPort");
     private static class Cache_kCFNetworkProxiesRTSPProxy { internal static nint Value; }
-    public static void* kCFNetworkProxiesRTSPProxy => *(void**)ObjCRuntime.Export(ref Cache_kCFNetworkProxiesRTSPProxy.Value, Native.Library, "kCFNetworkProxiesRTSPProxy");
+    public static CoreFoundation.CFStringRef kCFNetworkProxiesRTSPProxy => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFNetworkProxiesRTSPProxy.Value, Native.Library, "kCFNetworkProxiesRTSPProxy");
     private static class Cache_kCFNetworkProxiesSOCKSEnable { internal static nint Value; }
-    public static void* kCFNetworkProxiesSOCKSEnable => *(void**)ObjCRuntime.Export(ref Cache_kCFNetworkProxiesSOCKSEnable.Value, Native.Library, "kCFNetworkProxiesSOCKSEnable");
+    public static CoreFoundation.CFStringRef kCFNetworkProxiesSOCKSEnable => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFNetworkProxiesSOCKSEnable.Value, Native.Library, "kCFNetworkProxiesSOCKSEnable");
     private static class Cache_kCFNetworkProxiesSOCKSPort { internal static nint Value; }
-    public static void* kCFNetworkProxiesSOCKSPort => *(void**)ObjCRuntime.Export(ref Cache_kCFNetworkProxiesSOCKSPort.Value, Native.Library, "kCFNetworkProxiesSOCKSPort");
+    public static CoreFoundation.CFStringRef kCFNetworkProxiesSOCKSPort => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFNetworkProxiesSOCKSPort.Value, Native.Library, "kCFNetworkProxiesSOCKSPort");
     private static class Cache_kCFNetworkProxiesSOCKSProxy { internal static nint Value; }
-    public static void* kCFNetworkProxiesSOCKSProxy => *(void**)ObjCRuntime.Export(ref Cache_kCFNetworkProxiesSOCKSProxy.Value, Native.Library, "kCFNetworkProxiesSOCKSProxy");
+    public static CoreFoundation.CFStringRef kCFNetworkProxiesSOCKSProxy => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFNetworkProxiesSOCKSProxy.Value, Native.Library, "kCFNetworkProxiesSOCKSProxy");
     private static class Cache_kCFNetworkProxiesProxyAutoConfigEnable { internal static nint Value; }
-    public static void* kCFNetworkProxiesProxyAutoConfigEnable => *(void**)ObjCRuntime.Export(ref Cache_kCFNetworkProxiesProxyAutoConfigEnable.Value, Native.Library, "kCFNetworkProxiesProxyAutoConfigEnable");
+    public static CoreFoundation.CFStringRef kCFNetworkProxiesProxyAutoConfigEnable => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFNetworkProxiesProxyAutoConfigEnable.Value, Native.Library, "kCFNetworkProxiesProxyAutoConfigEnable");
     private static class Cache_kCFNetworkProxiesProxyAutoConfigURLString { internal static nint Value; }
-    public static void* kCFNetworkProxiesProxyAutoConfigURLString => *(void**)ObjCRuntime.Export(ref Cache_kCFNetworkProxiesProxyAutoConfigURLString.Value, Native.Library, "kCFNetworkProxiesProxyAutoConfigURLString");
+    public static CoreFoundation.CFStringRef kCFNetworkProxiesProxyAutoConfigURLString => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFNetworkProxiesProxyAutoConfigURLString.Value, Native.Library, "kCFNetworkProxiesProxyAutoConfigURLString");
     private static class Cache_kCFNetworkProxiesProxyAutoConfigJavaScript { internal static nint Value; }
-    public static void* kCFNetworkProxiesProxyAutoConfigJavaScript => *(void**)ObjCRuntime.Export(ref Cache_kCFNetworkProxiesProxyAutoConfigJavaScript.Value, Native.Library, "kCFNetworkProxiesProxyAutoConfigJavaScript");
+    public static CoreFoundation.CFStringRef kCFNetworkProxiesProxyAutoConfigJavaScript => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFNetworkProxiesProxyAutoConfigJavaScript.Value, Native.Library, "kCFNetworkProxiesProxyAutoConfigJavaScript");
     private static class Cache_kCFNetworkProxiesProxyAutoDiscoveryEnable { internal static nint Value; }
-    public static void* kCFNetworkProxiesProxyAutoDiscoveryEnable => *(void**)ObjCRuntime.Export(ref Cache_kCFNetworkProxiesProxyAutoDiscoveryEnable.Value, Native.Library, "kCFNetworkProxiesProxyAutoDiscoveryEnable");
+    public static CoreFoundation.CFStringRef kCFNetworkProxiesProxyAutoDiscoveryEnable => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFNetworkProxiesProxyAutoDiscoveryEnable.Value, Native.Library, "kCFNetworkProxiesProxyAutoDiscoveryEnable");
 }

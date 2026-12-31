@@ -1400,5 +1400,5 @@ public static unsafe partial class ARKit
     public static ARKit.ar_authorization_type_t ar_world_tracking_provider_get_required_authorization_type() =>
         (ARKit.ar_authorization_type_t)PommeFrameworksDispatch.call_ulong(ObjCRuntime.Export(ref Cache_ar_world_tracking_provider_get_required_authorization_type.Value, Native.Library, "ar_world_tracking_provider_get_required_authorization_type"), "ar_world_tracking_provider_get_required_authorization_type");
     private static class Cache_ar_error_domain { internal static nint Value; }
-    public static void* ar_error_domain => *(void**)ObjCRuntime.Export(ref Cache_ar_error_domain.Value, Native.Library, "ar_error_domain");
+    public static CoreFoundation.CFStringRef ar_error_domain => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_ar_error_domain.Value, Native.Library, "ar_error_domain");
 }

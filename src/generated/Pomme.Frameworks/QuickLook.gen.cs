@@ -27,21 +27,21 @@ public static unsafe partial class QuickLook
         kQLPreviewPDFPagesWithThumbnailsOnLeftStyle = unchecked((uint)4),
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct QLThumbnailRequestRef(nint Handle)
+    public readonly partial record struct QLThumbnailRequestRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(QLThumbnailRequestRef value) => (void*)value.Handle;
         public static explicit operator QLThumbnailRequestRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct QLPreviewRequestRef(nint Handle)
+    public readonly partial record struct QLPreviewRequestRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(QLPreviewRequestRef value) => (void*)value.Handle;
         public static explicit operator QLPreviewRequestRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct QLThumbnailRef(nint Handle)
+    public readonly partial record struct QLThumbnailRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(QLThumbnailRef value) => (void*)value.Handle;

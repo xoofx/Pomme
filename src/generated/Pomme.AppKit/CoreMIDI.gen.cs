@@ -1655,11 +1655,11 @@ public static unsafe partial class CoreMIDI
     private static class Cache_kMIDIPropertyDriverOwner { internal static nint Value; }
     public static CoreFoundation.CFStringRef kMIDIPropertyDriverOwner => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kMIDIPropertyDriverOwner.Value, Native.Library, "kMIDIPropertyDriverOwner");
     private static class Cache_kMIDIPropertyFactoryPatchNameFile { internal static nint Value; }
-    public static void* kMIDIPropertyFactoryPatchNameFile => *(void**)ObjCRuntime.Export(ref Cache_kMIDIPropertyFactoryPatchNameFile.Value, Native.Library, "kMIDIPropertyFactoryPatchNameFile");
+    public static CoreFoundation.CFStringRef kMIDIPropertyFactoryPatchNameFile => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kMIDIPropertyFactoryPatchNameFile.Value, Native.Library, "kMIDIPropertyFactoryPatchNameFile");
     private static class Cache_kMIDIPropertyUserPatchNameFile { internal static nint Value; }
-    public static void* kMIDIPropertyUserPatchNameFile => *(void**)ObjCRuntime.Export(ref Cache_kMIDIPropertyUserPatchNameFile.Value, Native.Library, "kMIDIPropertyUserPatchNameFile");
+    public static CoreFoundation.CFStringRef kMIDIPropertyUserPatchNameFile => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kMIDIPropertyUserPatchNameFile.Value, Native.Library, "kMIDIPropertyUserPatchNameFile");
     private static class Cache_kMIDIPropertyNameConfiguration { internal static nint Value; }
-    public static void* kMIDIPropertyNameConfiguration => *(void**)ObjCRuntime.Export(ref Cache_kMIDIPropertyNameConfiguration.Value, Native.Library, "kMIDIPropertyNameConfiguration");
+    public static CoreFoundation.CFStringRef kMIDIPropertyNameConfiguration => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kMIDIPropertyNameConfiguration.Value, Native.Library, "kMIDIPropertyNameConfiguration");
     private static class Cache_kMIDIPropertyNameConfigurationDictionary { internal static nint Value; }
     public static CoreFoundation.CFStringRef kMIDIPropertyNameConfigurationDictionary => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kMIDIPropertyNameConfigurationDictionary.Value, Native.Library, "kMIDIPropertyNameConfigurationDictionary");
     private static class Cache_kMIDIPropertyImage { internal static nint Value; }
@@ -1725,7 +1725,7 @@ public static unsafe partial class CoreMIDI
     private static class Cache_kMIDIPropertyAssociatedEndpoint { internal static nint Value; }
     public static CoreFoundation.CFStringRef kMIDIPropertyAssociatedEndpoint => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kMIDIPropertyAssociatedEndpoint.Value, Native.Library, "kMIDIPropertyAssociatedEndpoint");
     private static class Cache_kMIDIDriverPropertyUsesSerial { internal static nint Value; }
-    public static void* kMIDIDriverPropertyUsesSerial => *(void**)ObjCRuntime.Export(ref Cache_kMIDIDriverPropertyUsesSerial.Value, Native.Library, "kMIDIDriverPropertyUsesSerial");
+    public static CoreFoundation.CFStringRef kMIDIDriverPropertyUsesSerial => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kMIDIDriverPropertyUsesSerial.Value, Native.Library, "kMIDIDriverPropertyUsesSerial");
     private static class Cache_MIDINetworkBonjourServiceType { internal static nint Value; }
     public static Foundation.NSString MIDINetworkBonjourServiceType => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_MIDINetworkBonjourServiceType.Value, Native.Library, "MIDINetworkBonjourServiceType");
     private static class Cache_MIDINetworkNotificationContactsDidChange { internal static nint Value; }

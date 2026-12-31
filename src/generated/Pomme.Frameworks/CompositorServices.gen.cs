@@ -467,5 +467,5 @@ public static unsafe partial class CompositorServices
     public static void cp_layer_renderer_set_render_quality(CompositorServices.CP_OBJECT_cp_layer_renderer layer_renderer, float render_quality) =>
         PommeFrameworksDispatch.call_nint_float_void(ObjCRuntime.Export(ref Cache_cp_layer_renderer_set_render_quality.Value, Native.Library, "cp_layer_renderer_set_render_quality"), layer_renderer.Handle, render_quality, "cp_layer_renderer_set_render_quality");
     private static class Cache_cp_layer_renderer_configuration_error_domain { internal static nint Value; }
-    public static void* cp_layer_renderer_configuration_error_domain => *(void**)ObjCRuntime.Export(ref Cache_cp_layer_renderer_configuration_error_domain.Value, Native.Library, "cp_layer_renderer_configuration_error_domain");
+    public static CoreFoundation.CFStringRef cp_layer_renderer_configuration_error_domain => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_cp_layer_renderer_configuration_error_domain.Value, Native.Library, "cp_layer_renderer_configuration_error_domain");
 }

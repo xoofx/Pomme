@@ -220,15 +220,15 @@ public static unsafe partial class MediaAccessibility
     private static class Cache_kMACaptionAppearanceSettingsChangedNotification { internal static nint Value; }
     public static CoreFoundation.CFStringRef kMACaptionAppearanceSettingsChangedNotification => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kMACaptionAppearanceSettingsChangedNotification.Value, Native.Library, "kMACaptionAppearanceSettingsChangedNotification");
     private static class Cache_MAMediaCharacteristicDescribesMusicAndSoundForAccessibility { internal static nint Value; }
-    public static void* MAMediaCharacteristicDescribesMusicAndSoundForAccessibility => *(void**)ObjCRuntime.Export(ref Cache_MAMediaCharacteristicDescribesMusicAndSoundForAccessibility.Value, Native.Library, "MAMediaCharacteristicDescribesMusicAndSoundForAccessibility");
+    public static CoreFoundation.CFStringRef MAMediaCharacteristicDescribesMusicAndSoundForAccessibility => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_MAMediaCharacteristicDescribesMusicAndSoundForAccessibility.Value, Native.Library, "MAMediaCharacteristicDescribesMusicAndSoundForAccessibility");
     private static class Cache_MAMediaCharacteristicTranscribesSpokenDialogForAccessibility { internal static nint Value; }
-    public static void* MAMediaCharacteristicTranscribesSpokenDialogForAccessibility => *(void**)ObjCRuntime.Export(ref Cache_MAMediaCharacteristicTranscribesSpokenDialogForAccessibility.Value, Native.Library, "MAMediaCharacteristicTranscribesSpokenDialogForAccessibility");
+    public static CoreFoundation.CFStringRef MAMediaCharacteristicTranscribesSpokenDialogForAccessibility => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_MAMediaCharacteristicTranscribesSpokenDialogForAccessibility.Value, Native.Library, "MAMediaCharacteristicTranscribesSpokenDialogForAccessibility");
     private static class Cache_kMAAudibleMediaSettingsChangedNotification { internal static nint Value; }
     public static CoreFoundation.CFStringRef kMAAudibleMediaSettingsChangedNotification => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kMAAudibleMediaSettingsChangedNotification.Value, Native.Library, "kMAAudibleMediaSettingsChangedNotification");
     private static class Cache_MAMediaCharacteristicDescribesVideoForAccessibility { internal static nint Value; }
-    public static void* MAMediaCharacteristicDescribesVideoForAccessibility => *(void**)ObjCRuntime.Export(ref Cache_MAMediaCharacteristicDescribesVideoForAccessibility.Value, Native.Library, "MAMediaCharacteristicDescribesVideoForAccessibility");
+    public static CoreFoundation.CFStringRef MAMediaCharacteristicDescribesVideoForAccessibility => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_MAMediaCharacteristicDescribesVideoForAccessibility.Value, Native.Library, "MAMediaCharacteristicDescribesVideoForAccessibility");
     private static class Cache_kMADimFlashingLightsChangedNotification { internal static nint Value; }
-    public static void* kMADimFlashingLightsChangedNotification => *(void**)ObjCRuntime.Export(ref Cache_kMADimFlashingLightsChangedNotification.Value, Native.Library, "kMADimFlashingLightsChangedNotification");
+    public static CoreFoundation.CFStringRef kMADimFlashingLightsChangedNotification => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kMADimFlashingLightsChangedNotification.Value, Native.Library, "kMADimFlashingLightsChangedNotification");
     private static class Cache_MAMusicHapticsManagerActiveStatusDidChangeNotification { internal static nint Value; }
     public static Foundation.NSString MAMusicHapticsManagerActiveStatusDidChangeNotification => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_MAMusicHapticsManagerActiveStatusDidChangeNotification.Value, Native.Library, "MAMusicHapticsManagerActiveStatusDidChangeNotification");
 }

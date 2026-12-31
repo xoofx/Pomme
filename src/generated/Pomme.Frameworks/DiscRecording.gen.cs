@@ -776,56 +776,56 @@ public static unsafe partial class DiscRecording
             PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RemoveObserverNameObject.Value, Native.Library, "removeObserver:name:object:"u8), observer.Handle, aName.Handle, anObject.Handle);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct DRDeviceRef(nint Handle)
+    public readonly partial record struct DRDeviceRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(DRDeviceRef value) => (void*)value.Handle;
         public static explicit operator DRDeviceRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct DRTrackRef(nint Handle)
+    public readonly partial record struct DRTrackRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(DRTrackRef value) => (void*)value.Handle;
         public static explicit operator DRTrackRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct DRBurnRef(nint Handle)
+    public readonly partial record struct DRBurnRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(DRBurnRef value) => (void*)value.Handle;
         public static explicit operator DRBurnRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct DRCDTextBlockRef(nint Handle)
+    public readonly partial record struct DRCDTextBlockRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(DRCDTextBlockRef value) => (void*)value.Handle;
         public static explicit operator DRCDTextBlockRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct DREraseRef(nint Handle)
+    public readonly partial record struct DREraseRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(DREraseRef value) => (void*)value.Handle;
         public static explicit operator DREraseRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct DRNotificationCenterRef(nint Handle)
+    public readonly partial record struct DRNotificationCenterRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(DRNotificationCenterRef value) => (void*)value.Handle;
         public static explicit operator DRNotificationCenterRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct DRFileRef(nint Handle)
+    public readonly partial record struct DRFileRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(DRFileRef value) => (void*)value.Handle;
         public static explicit operator DRFileRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct DRFolderRef(nint Handle)
+    public readonly partial record struct DRFolderRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(DRFolderRef value) => (void*)value.Handle;

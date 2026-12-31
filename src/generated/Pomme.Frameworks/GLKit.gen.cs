@@ -778,7 +778,7 @@ public static unsafe partial class GLKit
         GLKTextureInfoOriginBottomLeft = unchecked((int)2),
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct GLKMatrixStackRef(nint Handle)
+    public readonly partial record struct GLKMatrixStackRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(GLKMatrixStackRef value) => (void*)value.Handle;

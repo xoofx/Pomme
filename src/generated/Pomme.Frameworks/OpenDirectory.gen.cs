@@ -836,35 +836,35 @@ public static unsafe partial class OpenDirectory
         kODErrorPluginOperationTimeout = unchecked((uint)10003),
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct ODContextRef(nint Handle)
+    public readonly partial record struct ODContextRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(ODContextRef value) => (void*)value.Handle;
         public static explicit operator ODContextRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct ODNodeRef(nint Handle)
+    public readonly partial record struct ODNodeRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(ODNodeRef value) => (void*)value.Handle;
         public static explicit operator ODNodeRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct ODQueryRef(nint Handle)
+    public readonly partial record struct ODQueryRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(ODQueryRef value) => (void*)value.Handle;
         public static explicit operator ODQueryRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct ODRecordRef(nint Handle)
+    public readonly partial record struct ODRecordRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(ODRecordRef value) => (void*)value.Handle;
         public static explicit operator ODRecordRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct ODSessionRef(nint Handle)
+    public readonly partial record struct ODSessionRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(ODSessionRef value) => (void*)value.Handle;

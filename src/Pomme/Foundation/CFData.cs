@@ -9,7 +9,7 @@ public static unsafe partial class CoreFoundation
     /// <summary>A Core Foundation data pointer. Copying it does not retain the data.</summary>
     public readonly partial record struct CFDataRef
     {
-        /// <summary>Copy bytes into native storage. Balance a non-null result with one <see cref="CFRelease"/>.</summary>
+        /// <summary>Copy bytes into native storage. Balance a non-null result with one <see cref="CFRelease{T}(T)"/>.</summary>
         public static CFDataRef Create(ReadOnlySpan<byte> bytes)
         {
             byte empty = 0;

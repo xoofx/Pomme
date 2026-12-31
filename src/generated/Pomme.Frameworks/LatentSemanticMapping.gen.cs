@@ -9,21 +9,21 @@ public static unsafe partial class LatentSemanticMapping
     internal const string LatentSemanticMappingLibraryName = "/System/Library/Frameworks/LatentSemanticMapping.framework/LatentSemanticMapping";
     internal static class Native { internal static readonly nint Library = ObjCRuntime.LoadLibrary(LatentSemanticMappingLibraryName); }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct LSMMapRef(nint Handle)
+    public readonly partial record struct LSMMapRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(LSMMapRef value) => (void*)value.Handle;
         public static explicit operator LSMMapRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct LSMTextRef(nint Handle)
+    public readonly partial record struct LSMTextRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(LSMTextRef value) => (void*)value.Handle;
         public static explicit operator LSMTextRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct LSMResultRef(nint Handle)
+    public readonly partial record struct LSMResultRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(LSMResultRef value) => (void*)value.Handle;

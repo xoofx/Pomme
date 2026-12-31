@@ -2117,77 +2117,77 @@ public static unsafe partial class Security
         kAuthorizationResultUserCanceled = unchecked((uint)3),
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct SecCertificateRef(nint Handle)
+    public readonly partial record struct SecCertificateRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(SecCertificateRef value) => (void*)value.Handle;
         public static explicit operator SecCertificateRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct SecIdentityRef(nint Handle)
+    public readonly partial record struct SecIdentityRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(SecIdentityRef value) => (void*)value.Handle;
         public static explicit operator SecIdentityRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct SecKeyRef(nint Handle)
+    public readonly partial record struct SecKeyRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(SecKeyRef value) => (void*)value.Handle;
         public static explicit operator SecKeyRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct SecPolicyRef(nint Handle)
+    public readonly partial record struct SecPolicyRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(SecPolicyRef value) => (void*)value.Handle;
         public static explicit operator SecPolicyRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct SecAccessControlRef(nint Handle)
+    public readonly partial record struct SecAccessControlRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(SecAccessControlRef value) => (void*)value.Handle;
         public static explicit operator SecAccessControlRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct SecKeychainRef(nint Handle)
+    public readonly partial record struct SecKeychainRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(SecKeychainRef value) => (void*)value.Handle;
         public static explicit operator SecKeychainRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct SecKeychainItemRef(nint Handle)
+    public readonly partial record struct SecKeychainItemRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(SecKeychainItemRef value) => (void*)value.Handle;
         public static explicit operator SecKeychainItemRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct SecKeychainSearchRef(nint Handle)
+    public readonly partial record struct SecKeychainSearchRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(SecKeychainSearchRef value) => (void*)value.Handle;
         public static explicit operator SecKeychainSearchRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct SecTrustedApplicationRef(nint Handle)
+    public readonly partial record struct SecTrustedApplicationRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(SecTrustedApplicationRef value) => (void*)value.Handle;
         public static explicit operator SecTrustedApplicationRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct SecAccessRef(nint Handle)
+    public readonly partial record struct SecAccessRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(SecAccessRef value) => (void*)value.Handle;
         public static explicit operator SecAccessRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct SecACLRef(nint Handle)
+    public readonly partial record struct SecACLRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(SecACLRef value) => (void*)value.Handle;
@@ -2208,7 +2208,7 @@ public static unsafe partial class Security
         public static explicit operator SecRandomRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct SecTrustRef(nint Handle)
+    public readonly partial record struct SecTrustRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(SecTrustRef value) => (void*)value.Handle;
@@ -2222,63 +2222,63 @@ public static unsafe partial class Security
         public static explicit operator AuthorizationRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct SecIdentitySearchRef(nint Handle)
+    public readonly partial record struct SecIdentitySearchRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(SecIdentitySearchRef value) => (void*)value.Handle;
         public static explicit operator SecIdentitySearchRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct SecPolicySearchRef(nint Handle)
+    public readonly partial record struct SecPolicySearchRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(SecPolicySearchRef value) => (void*)value.Handle;
         public static explicit operator SecPolicySearchRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct SecCodeRef(nint Handle)
+    public readonly partial record struct SecCodeRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(SecCodeRef value) => (void*)value.Handle;
         public static explicit operator SecCodeRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct SecStaticCodeRef(nint Handle)
+    public readonly partial record struct SecStaticCodeRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(SecStaticCodeRef value) => (void*)value.Handle;
         public static explicit operator SecStaticCodeRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct SecRequirementRef(nint Handle)
+    public readonly partial record struct SecRequirementRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(SecRequirementRef value) => (void*)value.Handle;
         public static explicit operator SecRequirementRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct SecTaskRef(nint Handle)
+    public readonly partial record struct SecTaskRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(SecTaskRef value) => (void*)value.Handle;
         public static explicit operator SecTaskRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct CMSDecoderRef(nint Handle)
+    public readonly partial record struct CMSDecoderRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(CMSDecoderRef value) => (void*)value.Handle;
         public static explicit operator CMSDecoderRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct CMSEncoderRef(nint Handle)
+    public readonly partial record struct CMSEncoderRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(CMSEncoderRef value) => (void*)value.Handle;
         public static explicit operator CMSEncoderRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct SSLContextRef(nint Handle)
+    public readonly partial record struct SSLContextRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(SSLContextRef value) => (void*)value.Handle;
@@ -6774,35 +6774,35 @@ public static unsafe partial class Security
     public static void* SecTransformCreateReadTransformWithReadStream(CoreFoundation.CFReadStreamRef inputStream) =>
         PommeDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SecTransformCreateReadTransformWithReadStream.Value, Native.Library, "SecTransformCreateReadTransformWithReadStream"), inputStream, "SecTransformCreateReadTransformWithReadStream");
     private static class Cache_kSecPropertyKeyType { internal static nint Value; }
-    public static void* kSecPropertyKeyType => *(void**)ObjCRuntime.Export(ref Cache_kSecPropertyKeyType.Value, Native.Library, "kSecPropertyKeyType");
+    public static CoreFoundation.CFStringRef kSecPropertyKeyType => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecPropertyKeyType.Value, Native.Library, "kSecPropertyKeyType");
     private static class Cache_kSecPropertyKeyLabel { internal static nint Value; }
-    public static void* kSecPropertyKeyLabel => *(void**)ObjCRuntime.Export(ref Cache_kSecPropertyKeyLabel.Value, Native.Library, "kSecPropertyKeyLabel");
+    public static CoreFoundation.CFStringRef kSecPropertyKeyLabel => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecPropertyKeyLabel.Value, Native.Library, "kSecPropertyKeyLabel");
     private static class Cache_kSecPropertyKeyLocalizedLabel { internal static nint Value; }
-    public static void* kSecPropertyKeyLocalizedLabel => *(void**)ObjCRuntime.Export(ref Cache_kSecPropertyKeyLocalizedLabel.Value, Native.Library, "kSecPropertyKeyLocalizedLabel");
+    public static CoreFoundation.CFStringRef kSecPropertyKeyLocalizedLabel => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecPropertyKeyLocalizedLabel.Value, Native.Library, "kSecPropertyKeyLocalizedLabel");
     private static class Cache_kSecPropertyKeyValue { internal static nint Value; }
-    public static void* kSecPropertyKeyValue => *(void**)ObjCRuntime.Export(ref Cache_kSecPropertyKeyValue.Value, Native.Library, "kSecPropertyKeyValue");
+    public static CoreFoundation.CFStringRef kSecPropertyKeyValue => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecPropertyKeyValue.Value, Native.Library, "kSecPropertyKeyValue");
     private static class Cache_kSecPropertyTypeWarning { internal static nint Value; }
-    public static void* kSecPropertyTypeWarning => *(void**)ObjCRuntime.Export(ref Cache_kSecPropertyTypeWarning.Value, Native.Library, "kSecPropertyTypeWarning");
+    public static CoreFoundation.CFStringRef kSecPropertyTypeWarning => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecPropertyTypeWarning.Value, Native.Library, "kSecPropertyTypeWarning");
     private static class Cache_kSecPropertyTypeSuccess { internal static nint Value; }
-    public static void* kSecPropertyTypeSuccess => *(void**)ObjCRuntime.Export(ref Cache_kSecPropertyTypeSuccess.Value, Native.Library, "kSecPropertyTypeSuccess");
+    public static CoreFoundation.CFStringRef kSecPropertyTypeSuccess => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecPropertyTypeSuccess.Value, Native.Library, "kSecPropertyTypeSuccess");
     private static class Cache_kSecPropertyTypeSection { internal static nint Value; }
-    public static void* kSecPropertyTypeSection => *(void**)ObjCRuntime.Export(ref Cache_kSecPropertyTypeSection.Value, Native.Library, "kSecPropertyTypeSection");
+    public static CoreFoundation.CFStringRef kSecPropertyTypeSection => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecPropertyTypeSection.Value, Native.Library, "kSecPropertyTypeSection");
     private static class Cache_kSecPropertyTypeData { internal static nint Value; }
-    public static void* kSecPropertyTypeData => *(void**)ObjCRuntime.Export(ref Cache_kSecPropertyTypeData.Value, Native.Library, "kSecPropertyTypeData");
+    public static CoreFoundation.CFStringRef kSecPropertyTypeData => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecPropertyTypeData.Value, Native.Library, "kSecPropertyTypeData");
     private static class Cache_kSecPropertyTypeString { internal static nint Value; }
-    public static void* kSecPropertyTypeString => *(void**)ObjCRuntime.Export(ref Cache_kSecPropertyTypeString.Value, Native.Library, "kSecPropertyTypeString");
+    public static CoreFoundation.CFStringRef kSecPropertyTypeString => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecPropertyTypeString.Value, Native.Library, "kSecPropertyTypeString");
     private static class Cache_kSecPropertyTypeURL { internal static nint Value; }
-    public static void* kSecPropertyTypeURL => *(void**)ObjCRuntime.Export(ref Cache_kSecPropertyTypeURL.Value, Native.Library, "kSecPropertyTypeURL");
+    public static CoreFoundation.CFStringRef kSecPropertyTypeURL => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecPropertyTypeURL.Value, Native.Library, "kSecPropertyTypeURL");
     private static class Cache_kSecPropertyTypeDate { internal static nint Value; }
-    public static void* kSecPropertyTypeDate => *(void**)ObjCRuntime.Export(ref Cache_kSecPropertyTypeDate.Value, Native.Library, "kSecPropertyTypeDate");
+    public static CoreFoundation.CFStringRef kSecPropertyTypeDate => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecPropertyTypeDate.Value, Native.Library, "kSecPropertyTypeDate");
     private static class Cache_kSecPropertyTypeArray { internal static nint Value; }
-    public static void* kSecPropertyTypeArray => *(void**)ObjCRuntime.Export(ref Cache_kSecPropertyTypeArray.Value, Native.Library, "kSecPropertyTypeArray");
+    public static CoreFoundation.CFStringRef kSecPropertyTypeArray => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecPropertyTypeArray.Value, Native.Library, "kSecPropertyTypeArray");
     private static class Cache_kSecPropertyTypeNumber { internal static nint Value; }
-    public static void* kSecPropertyTypeNumber => *(void**)ObjCRuntime.Export(ref Cache_kSecPropertyTypeNumber.Value, Native.Library, "kSecPropertyTypeNumber");
+    public static CoreFoundation.CFStringRef kSecPropertyTypeNumber => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecPropertyTypeNumber.Value, Native.Library, "kSecPropertyTypeNumber");
     private static class Cache_kSecIdentityDomainDefault { internal static nint Value; }
-    public static void* kSecIdentityDomainDefault => *(void**)ObjCRuntime.Export(ref Cache_kSecIdentityDomainDefault.Value, Native.Library, "kSecIdentityDomainDefault");
+    public static CoreFoundation.CFStringRef kSecIdentityDomainDefault => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecIdentityDomainDefault.Value, Native.Library, "kSecIdentityDomainDefault");
     private static class Cache_kSecIdentityDomainKerberosKDC { internal static nint Value; }
-    public static void* kSecIdentityDomainKerberosKDC => *(void**)ObjCRuntime.Export(ref Cache_kSecIdentityDomainKerberosKDC.Value, Native.Library, "kSecIdentityDomainKerberosKDC");
+    public static CoreFoundation.CFStringRef kSecIdentityDomainKerberosKDC => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecIdentityDomainKerberosKDC.Value, Native.Library, "kSecIdentityDomainKerberosKDC");
     private static class Cache_kSecClass { internal static nint Value; }
     public static CoreFoundation.CFStringRef kSecClass => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecClass.Value, Native.Library, "kSecClass");
     private static class Cache_kSecClassInternetPassword { internal static nint Value; }
@@ -7104,7 +7104,7 @@ public static unsafe partial class Security
     private static class Cache_kSecValuePersistentRef { internal static nint Value; }
     public static CoreFoundation.CFStringRef kSecValuePersistentRef => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecValuePersistentRef.Value, Native.Library, "kSecValuePersistentRef");
     private static class Cache_kSecUseItemList { internal static nint Value; }
-    public static void* kSecUseItemList => *(void**)ObjCRuntime.Export(ref Cache_kSecUseItemList.Value, Native.Library, "kSecUseItemList");
+    public static CoreFoundation.CFStringRef kSecUseItemList => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecUseItemList.Value, Native.Library, "kSecUseItemList");
     private static class Cache_kSecUseKeychain { internal static nint Value; }
     public static CoreFoundation.CFStringRef kSecUseKeychain => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecUseKeychain.Value, Native.Library, "kSecUseKeychain");
     private static class Cache_kSecUseOperationPrompt { internal static nint Value; }
@@ -7128,51 +7128,51 @@ public static unsafe partial class Security
     private static class Cache_kSecAttrAccessGroupToken { internal static nint Value; }
     public static CoreFoundation.CFStringRef kSecAttrAccessGroupToken => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecAttrAccessGroupToken.Value, Native.Library, "kSecAttrAccessGroupToken");
     private static class Cache_kSecACLAuthorizationAny { internal static nint Value; }
-    public static void* kSecACLAuthorizationAny => *(void**)ObjCRuntime.Export(ref Cache_kSecACLAuthorizationAny.Value, Native.Library, "kSecACLAuthorizationAny");
+    public static CoreFoundation.CFStringRef kSecACLAuthorizationAny => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecACLAuthorizationAny.Value, Native.Library, "kSecACLAuthorizationAny");
     private static class Cache_kSecACLAuthorizationLogin { internal static nint Value; }
-    public static void* kSecACLAuthorizationLogin => *(void**)ObjCRuntime.Export(ref Cache_kSecACLAuthorizationLogin.Value, Native.Library, "kSecACLAuthorizationLogin");
+    public static CoreFoundation.CFStringRef kSecACLAuthorizationLogin => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecACLAuthorizationLogin.Value, Native.Library, "kSecACLAuthorizationLogin");
     private static class Cache_kSecACLAuthorizationGenKey { internal static nint Value; }
-    public static void* kSecACLAuthorizationGenKey => *(void**)ObjCRuntime.Export(ref Cache_kSecACLAuthorizationGenKey.Value, Native.Library, "kSecACLAuthorizationGenKey");
+    public static CoreFoundation.CFStringRef kSecACLAuthorizationGenKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecACLAuthorizationGenKey.Value, Native.Library, "kSecACLAuthorizationGenKey");
     private static class Cache_kSecACLAuthorizationDelete { internal static nint Value; }
-    public static void* kSecACLAuthorizationDelete => *(void**)ObjCRuntime.Export(ref Cache_kSecACLAuthorizationDelete.Value, Native.Library, "kSecACLAuthorizationDelete");
+    public static CoreFoundation.CFStringRef kSecACLAuthorizationDelete => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecACLAuthorizationDelete.Value, Native.Library, "kSecACLAuthorizationDelete");
     private static class Cache_kSecACLAuthorizationExportWrapped { internal static nint Value; }
-    public static void* kSecACLAuthorizationExportWrapped => *(void**)ObjCRuntime.Export(ref Cache_kSecACLAuthorizationExportWrapped.Value, Native.Library, "kSecACLAuthorizationExportWrapped");
+    public static CoreFoundation.CFStringRef kSecACLAuthorizationExportWrapped => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecACLAuthorizationExportWrapped.Value, Native.Library, "kSecACLAuthorizationExportWrapped");
     private static class Cache_kSecACLAuthorizationExportClear { internal static nint Value; }
-    public static void* kSecACLAuthorizationExportClear => *(void**)ObjCRuntime.Export(ref Cache_kSecACLAuthorizationExportClear.Value, Native.Library, "kSecACLAuthorizationExportClear");
+    public static CoreFoundation.CFStringRef kSecACLAuthorizationExportClear => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecACLAuthorizationExportClear.Value, Native.Library, "kSecACLAuthorizationExportClear");
     private static class Cache_kSecACLAuthorizationImportWrapped { internal static nint Value; }
-    public static void* kSecACLAuthorizationImportWrapped => *(void**)ObjCRuntime.Export(ref Cache_kSecACLAuthorizationImportWrapped.Value, Native.Library, "kSecACLAuthorizationImportWrapped");
+    public static CoreFoundation.CFStringRef kSecACLAuthorizationImportWrapped => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecACLAuthorizationImportWrapped.Value, Native.Library, "kSecACLAuthorizationImportWrapped");
     private static class Cache_kSecACLAuthorizationImportClear { internal static nint Value; }
-    public static void* kSecACLAuthorizationImportClear => *(void**)ObjCRuntime.Export(ref Cache_kSecACLAuthorizationImportClear.Value, Native.Library, "kSecACLAuthorizationImportClear");
+    public static CoreFoundation.CFStringRef kSecACLAuthorizationImportClear => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecACLAuthorizationImportClear.Value, Native.Library, "kSecACLAuthorizationImportClear");
     private static class Cache_kSecACLAuthorizationSign { internal static nint Value; }
-    public static void* kSecACLAuthorizationSign => *(void**)ObjCRuntime.Export(ref Cache_kSecACLAuthorizationSign.Value, Native.Library, "kSecACLAuthorizationSign");
+    public static CoreFoundation.CFStringRef kSecACLAuthorizationSign => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecACLAuthorizationSign.Value, Native.Library, "kSecACLAuthorizationSign");
     private static class Cache_kSecACLAuthorizationEncrypt { internal static nint Value; }
-    public static void* kSecACLAuthorizationEncrypt => *(void**)ObjCRuntime.Export(ref Cache_kSecACLAuthorizationEncrypt.Value, Native.Library, "kSecACLAuthorizationEncrypt");
+    public static CoreFoundation.CFStringRef kSecACLAuthorizationEncrypt => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecACLAuthorizationEncrypt.Value, Native.Library, "kSecACLAuthorizationEncrypt");
     private static class Cache_kSecACLAuthorizationDecrypt { internal static nint Value; }
-    public static void* kSecACLAuthorizationDecrypt => *(void**)ObjCRuntime.Export(ref Cache_kSecACLAuthorizationDecrypt.Value, Native.Library, "kSecACLAuthorizationDecrypt");
+    public static CoreFoundation.CFStringRef kSecACLAuthorizationDecrypt => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecACLAuthorizationDecrypt.Value, Native.Library, "kSecACLAuthorizationDecrypt");
     private static class Cache_kSecACLAuthorizationMAC { internal static nint Value; }
-    public static void* kSecACLAuthorizationMAC => *(void**)ObjCRuntime.Export(ref Cache_kSecACLAuthorizationMAC.Value, Native.Library, "kSecACLAuthorizationMAC");
+    public static CoreFoundation.CFStringRef kSecACLAuthorizationMAC => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecACLAuthorizationMAC.Value, Native.Library, "kSecACLAuthorizationMAC");
     private static class Cache_kSecACLAuthorizationDerive { internal static nint Value; }
-    public static void* kSecACLAuthorizationDerive => *(void**)ObjCRuntime.Export(ref Cache_kSecACLAuthorizationDerive.Value, Native.Library, "kSecACLAuthorizationDerive");
+    public static CoreFoundation.CFStringRef kSecACLAuthorizationDerive => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecACLAuthorizationDerive.Value, Native.Library, "kSecACLAuthorizationDerive");
     private static class Cache_kSecACLAuthorizationKeychainCreate { internal static nint Value; }
-    public static void* kSecACLAuthorizationKeychainCreate => *(void**)ObjCRuntime.Export(ref Cache_kSecACLAuthorizationKeychainCreate.Value, Native.Library, "kSecACLAuthorizationKeychainCreate");
+    public static CoreFoundation.CFStringRef kSecACLAuthorizationKeychainCreate => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecACLAuthorizationKeychainCreate.Value, Native.Library, "kSecACLAuthorizationKeychainCreate");
     private static class Cache_kSecACLAuthorizationKeychainDelete { internal static nint Value; }
-    public static void* kSecACLAuthorizationKeychainDelete => *(void**)ObjCRuntime.Export(ref Cache_kSecACLAuthorizationKeychainDelete.Value, Native.Library, "kSecACLAuthorizationKeychainDelete");
+    public static CoreFoundation.CFStringRef kSecACLAuthorizationKeychainDelete => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecACLAuthorizationKeychainDelete.Value, Native.Library, "kSecACLAuthorizationKeychainDelete");
     private static class Cache_kSecACLAuthorizationKeychainItemRead { internal static nint Value; }
-    public static void* kSecACLAuthorizationKeychainItemRead => *(void**)ObjCRuntime.Export(ref Cache_kSecACLAuthorizationKeychainItemRead.Value, Native.Library, "kSecACLAuthorizationKeychainItemRead");
+    public static CoreFoundation.CFStringRef kSecACLAuthorizationKeychainItemRead => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecACLAuthorizationKeychainItemRead.Value, Native.Library, "kSecACLAuthorizationKeychainItemRead");
     private static class Cache_kSecACLAuthorizationKeychainItemInsert { internal static nint Value; }
-    public static void* kSecACLAuthorizationKeychainItemInsert => *(void**)ObjCRuntime.Export(ref Cache_kSecACLAuthorizationKeychainItemInsert.Value, Native.Library, "kSecACLAuthorizationKeychainItemInsert");
+    public static CoreFoundation.CFStringRef kSecACLAuthorizationKeychainItemInsert => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecACLAuthorizationKeychainItemInsert.Value, Native.Library, "kSecACLAuthorizationKeychainItemInsert");
     private static class Cache_kSecACLAuthorizationKeychainItemModify { internal static nint Value; }
-    public static void* kSecACLAuthorizationKeychainItemModify => *(void**)ObjCRuntime.Export(ref Cache_kSecACLAuthorizationKeychainItemModify.Value, Native.Library, "kSecACLAuthorizationKeychainItemModify");
+    public static CoreFoundation.CFStringRef kSecACLAuthorizationKeychainItemModify => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecACLAuthorizationKeychainItemModify.Value, Native.Library, "kSecACLAuthorizationKeychainItemModify");
     private static class Cache_kSecACLAuthorizationKeychainItemDelete { internal static nint Value; }
-    public static void* kSecACLAuthorizationKeychainItemDelete => *(void**)ObjCRuntime.Export(ref Cache_kSecACLAuthorizationKeychainItemDelete.Value, Native.Library, "kSecACLAuthorizationKeychainItemDelete");
+    public static CoreFoundation.CFStringRef kSecACLAuthorizationKeychainItemDelete => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecACLAuthorizationKeychainItemDelete.Value, Native.Library, "kSecACLAuthorizationKeychainItemDelete");
     private static class Cache_kSecACLAuthorizationChangeACL { internal static nint Value; }
-    public static void* kSecACLAuthorizationChangeACL => *(void**)ObjCRuntime.Export(ref Cache_kSecACLAuthorizationChangeACL.Value, Native.Library, "kSecACLAuthorizationChangeACL");
+    public static CoreFoundation.CFStringRef kSecACLAuthorizationChangeACL => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecACLAuthorizationChangeACL.Value, Native.Library, "kSecACLAuthorizationChangeACL");
     private static class Cache_kSecACLAuthorizationChangeOwner { internal static nint Value; }
-    public static void* kSecACLAuthorizationChangeOwner => *(void**)ObjCRuntime.Export(ref Cache_kSecACLAuthorizationChangeOwner.Value, Native.Library, "kSecACLAuthorizationChangeOwner");
+    public static CoreFoundation.CFStringRef kSecACLAuthorizationChangeOwner => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecACLAuthorizationChangeOwner.Value, Native.Library, "kSecACLAuthorizationChangeOwner");
     private static class Cache_kSecACLAuthorizationPartitionID { internal static nint Value; }
-    public static void* kSecACLAuthorizationPartitionID => *(void**)ObjCRuntime.Export(ref Cache_kSecACLAuthorizationPartitionID.Value, Native.Library, "kSecACLAuthorizationPartitionID");
+    public static CoreFoundation.CFStringRef kSecACLAuthorizationPartitionID => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecACLAuthorizationPartitionID.Value, Native.Library, "kSecACLAuthorizationPartitionID");
     private static class Cache_kSecACLAuthorizationIntegrity { internal static nint Value; }
-    public static void* kSecACLAuthorizationIntegrity => *(void**)ObjCRuntime.Export(ref Cache_kSecACLAuthorizationIntegrity.Value, Native.Library, "kSecACLAuthorizationIntegrity");
+    public static CoreFoundation.CFStringRef kSecACLAuthorizationIntegrity => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecACLAuthorizationIntegrity.Value, Native.Library, "kSecACLAuthorizationIntegrity");
     private static class Cache_kSecPrivateKeyAttrs { internal static nint Value; }
     public static CoreFoundation.CFStringRef kSecPrivateKeyAttrs => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecPrivateKeyAttrs.Value, Native.Library, "kSecPrivateKeyAttrs");
     private static class Cache_kSecPublicKeyAttrs { internal static nint Value; }
@@ -7356,35 +7356,35 @@ public static unsafe partial class Security
     private static class Cache_kSecKeyKeyExchangeParameterSharedInfo { internal static nint Value; }
     public static CoreFoundation.CFStringRef kSecKeyKeyExchangeParameterSharedInfo => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecKeyKeyExchangeParameterSharedInfo.Value, Native.Library, "kSecKeyKeyExchangeParameterSharedInfo");
     private static class Cache_kSecPolicyAppleX509Basic { internal static nint Value; }
-    public static void* kSecPolicyAppleX509Basic => *(void**)ObjCRuntime.Export(ref Cache_kSecPolicyAppleX509Basic.Value, Native.Library, "kSecPolicyAppleX509Basic");
+    public static CoreFoundation.CFStringRef kSecPolicyAppleX509Basic => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecPolicyAppleX509Basic.Value, Native.Library, "kSecPolicyAppleX509Basic");
     private static class Cache_kSecPolicyAppleSSL { internal static nint Value; }
-    public static void* kSecPolicyAppleSSL => *(void**)ObjCRuntime.Export(ref Cache_kSecPolicyAppleSSL.Value, Native.Library, "kSecPolicyAppleSSL");
+    public static CoreFoundation.CFStringRef kSecPolicyAppleSSL => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecPolicyAppleSSL.Value, Native.Library, "kSecPolicyAppleSSL");
     private static class Cache_kSecPolicyAppleSMIME { internal static nint Value; }
-    public static void* kSecPolicyAppleSMIME => *(void**)ObjCRuntime.Export(ref Cache_kSecPolicyAppleSMIME.Value, Native.Library, "kSecPolicyAppleSMIME");
+    public static CoreFoundation.CFStringRef kSecPolicyAppleSMIME => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecPolicyAppleSMIME.Value, Native.Library, "kSecPolicyAppleSMIME");
     private static class Cache_kSecPolicyAppleEAP { internal static nint Value; }
-    public static void* kSecPolicyAppleEAP => *(void**)ObjCRuntime.Export(ref Cache_kSecPolicyAppleEAP.Value, Native.Library, "kSecPolicyAppleEAP");
+    public static CoreFoundation.CFStringRef kSecPolicyAppleEAP => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecPolicyAppleEAP.Value, Native.Library, "kSecPolicyAppleEAP");
     private static class Cache_kSecPolicyAppleIPsec { internal static nint Value; }
-    public static void* kSecPolicyAppleIPsec => *(void**)ObjCRuntime.Export(ref Cache_kSecPolicyAppleIPsec.Value, Native.Library, "kSecPolicyAppleIPsec");
+    public static CoreFoundation.CFStringRef kSecPolicyAppleIPsec => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecPolicyAppleIPsec.Value, Native.Library, "kSecPolicyAppleIPsec");
     private static class Cache_kSecPolicyAppleiChat { internal static nint Value; }
-    public static void* kSecPolicyAppleiChat => *(void**)ObjCRuntime.Export(ref Cache_kSecPolicyAppleiChat.Value, Native.Library, "kSecPolicyAppleiChat");
+    public static CoreFoundation.CFStringRef kSecPolicyAppleiChat => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecPolicyAppleiChat.Value, Native.Library, "kSecPolicyAppleiChat");
     private static class Cache_kSecPolicyApplePKINITClient { internal static nint Value; }
-    public static void* kSecPolicyApplePKINITClient => *(void**)ObjCRuntime.Export(ref Cache_kSecPolicyApplePKINITClient.Value, Native.Library, "kSecPolicyApplePKINITClient");
+    public static CoreFoundation.CFStringRef kSecPolicyApplePKINITClient => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecPolicyApplePKINITClient.Value, Native.Library, "kSecPolicyApplePKINITClient");
     private static class Cache_kSecPolicyApplePKINITServer { internal static nint Value; }
-    public static void* kSecPolicyApplePKINITServer => *(void**)ObjCRuntime.Export(ref Cache_kSecPolicyApplePKINITServer.Value, Native.Library, "kSecPolicyApplePKINITServer");
+    public static CoreFoundation.CFStringRef kSecPolicyApplePKINITServer => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecPolicyApplePKINITServer.Value, Native.Library, "kSecPolicyApplePKINITServer");
     private static class Cache_kSecPolicyAppleCodeSigning { internal static nint Value; }
-    public static void* kSecPolicyAppleCodeSigning => *(void**)ObjCRuntime.Export(ref Cache_kSecPolicyAppleCodeSigning.Value, Native.Library, "kSecPolicyAppleCodeSigning");
+    public static CoreFoundation.CFStringRef kSecPolicyAppleCodeSigning => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecPolicyAppleCodeSigning.Value, Native.Library, "kSecPolicyAppleCodeSigning");
     private static class Cache_kSecPolicyMacAppStoreReceipt { internal static nint Value; }
-    public static void* kSecPolicyMacAppStoreReceipt => *(void**)ObjCRuntime.Export(ref Cache_kSecPolicyMacAppStoreReceipt.Value, Native.Library, "kSecPolicyMacAppStoreReceipt");
+    public static CoreFoundation.CFStringRef kSecPolicyMacAppStoreReceipt => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecPolicyMacAppStoreReceipt.Value, Native.Library, "kSecPolicyMacAppStoreReceipt");
     private static class Cache_kSecPolicyAppleIDValidation { internal static nint Value; }
-    public static void* kSecPolicyAppleIDValidation => *(void**)ObjCRuntime.Export(ref Cache_kSecPolicyAppleIDValidation.Value, Native.Library, "kSecPolicyAppleIDValidation");
+    public static CoreFoundation.CFStringRef kSecPolicyAppleIDValidation => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecPolicyAppleIDValidation.Value, Native.Library, "kSecPolicyAppleIDValidation");
     private static class Cache_kSecPolicyAppleTimeStamping { internal static nint Value; }
-    public static void* kSecPolicyAppleTimeStamping => *(void**)ObjCRuntime.Export(ref Cache_kSecPolicyAppleTimeStamping.Value, Native.Library, "kSecPolicyAppleTimeStamping");
+    public static CoreFoundation.CFStringRef kSecPolicyAppleTimeStamping => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecPolicyAppleTimeStamping.Value, Native.Library, "kSecPolicyAppleTimeStamping");
     private static class Cache_kSecPolicyAppleRevocation { internal static nint Value; }
-    public static void* kSecPolicyAppleRevocation => *(void**)ObjCRuntime.Export(ref Cache_kSecPolicyAppleRevocation.Value, Native.Library, "kSecPolicyAppleRevocation");
+    public static CoreFoundation.CFStringRef kSecPolicyAppleRevocation => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecPolicyAppleRevocation.Value, Native.Library, "kSecPolicyAppleRevocation");
     private static class Cache_kSecPolicyApplePassbookSigning { internal static nint Value; }
-    public static void* kSecPolicyApplePassbookSigning => *(void**)ObjCRuntime.Export(ref Cache_kSecPolicyApplePassbookSigning.Value, Native.Library, "kSecPolicyApplePassbookSigning");
+    public static CoreFoundation.CFStringRef kSecPolicyApplePassbookSigning => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecPolicyApplePassbookSigning.Value, Native.Library, "kSecPolicyApplePassbookSigning");
     private static class Cache_kSecPolicyApplePayIssuerEncryption { internal static nint Value; }
-    public static void* kSecPolicyApplePayIssuerEncryption => *(void**)ObjCRuntime.Export(ref Cache_kSecPolicyApplePayIssuerEncryption.Value, Native.Library, "kSecPolicyApplePayIssuerEncryption");
+    public static CoreFoundation.CFStringRef kSecPolicyApplePayIssuerEncryption => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecPolicyApplePayIssuerEncryption.Value, Native.Library, "kSecPolicyApplePayIssuerEncryption");
     private static class Cache_kSecPolicyAppleSSLServer { internal static nint Value; }
     public static CoreFoundation.CFStringRef kSecPolicyAppleSSLServer => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecPolicyAppleSSLServer.Value, Native.Library, "kSecPolicyAppleSSLServer");
     private static class Cache_kSecPolicyAppleSSLClient { internal static nint Value; }
@@ -7398,35 +7398,35 @@ public static unsafe partial class Security
     private static class Cache_kSecPolicyAppleIPSecClient { internal static nint Value; }
     public static CoreFoundation.CFStringRef kSecPolicyAppleIPSecClient => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecPolicyAppleIPSecClient.Value, Native.Library, "kSecPolicyAppleIPSecClient");
     private static class Cache_kSecPolicyOid { internal static nint Value; }
-    public static void* kSecPolicyOid => *(void**)ObjCRuntime.Export(ref Cache_kSecPolicyOid.Value, Native.Library, "kSecPolicyOid");
+    public static CoreFoundation.CFStringRef kSecPolicyOid => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecPolicyOid.Value, Native.Library, "kSecPolicyOid");
     private static class Cache_kSecPolicyName { internal static nint Value; }
-    public static void* kSecPolicyName => *(void**)ObjCRuntime.Export(ref Cache_kSecPolicyName.Value, Native.Library, "kSecPolicyName");
+    public static CoreFoundation.CFStringRef kSecPolicyName => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecPolicyName.Value, Native.Library, "kSecPolicyName");
     private static class Cache_kSecPolicyClient { internal static nint Value; }
-    public static void* kSecPolicyClient => *(void**)ObjCRuntime.Export(ref Cache_kSecPolicyClient.Value, Native.Library, "kSecPolicyClient");
+    public static CoreFoundation.CFStringRef kSecPolicyClient => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecPolicyClient.Value, Native.Library, "kSecPolicyClient");
     private static class Cache_kSecPolicyRevocationFlags { internal static nint Value; }
-    public static void* kSecPolicyRevocationFlags => *(void**)ObjCRuntime.Export(ref Cache_kSecPolicyRevocationFlags.Value, Native.Library, "kSecPolicyRevocationFlags");
+    public static CoreFoundation.CFStringRef kSecPolicyRevocationFlags => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecPolicyRevocationFlags.Value, Native.Library, "kSecPolicyRevocationFlags");
     private static class Cache_kSecPolicyTeamIdentifier { internal static nint Value; }
-    public static void* kSecPolicyTeamIdentifier => *(void**)ObjCRuntime.Export(ref Cache_kSecPolicyTeamIdentifier.Value, Native.Library, "kSecPolicyTeamIdentifier");
+    public static CoreFoundation.CFStringRef kSecPolicyTeamIdentifier => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecPolicyTeamIdentifier.Value, Native.Library, "kSecPolicyTeamIdentifier");
     private static class Cache_kSecPolicyKU_DigitalSignature { internal static nint Value; }
-    public static void* kSecPolicyKU_DigitalSignature => *(void**)ObjCRuntime.Export(ref Cache_kSecPolicyKU_DigitalSignature.Value, Native.Library, "kSecPolicyKU_DigitalSignature");
+    public static CoreFoundation.CFStringRef kSecPolicyKU_DigitalSignature => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecPolicyKU_DigitalSignature.Value, Native.Library, "kSecPolicyKU_DigitalSignature");
     private static class Cache_kSecPolicyKU_NonRepudiation { internal static nint Value; }
-    public static void* kSecPolicyKU_NonRepudiation => *(void**)ObjCRuntime.Export(ref Cache_kSecPolicyKU_NonRepudiation.Value, Native.Library, "kSecPolicyKU_NonRepudiation");
+    public static CoreFoundation.CFStringRef kSecPolicyKU_NonRepudiation => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecPolicyKU_NonRepudiation.Value, Native.Library, "kSecPolicyKU_NonRepudiation");
     private static class Cache_kSecPolicyKU_KeyEncipherment { internal static nint Value; }
-    public static void* kSecPolicyKU_KeyEncipherment => *(void**)ObjCRuntime.Export(ref Cache_kSecPolicyKU_KeyEncipherment.Value, Native.Library, "kSecPolicyKU_KeyEncipherment");
+    public static CoreFoundation.CFStringRef kSecPolicyKU_KeyEncipherment => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecPolicyKU_KeyEncipherment.Value, Native.Library, "kSecPolicyKU_KeyEncipherment");
     private static class Cache_kSecPolicyKU_DataEncipherment { internal static nint Value; }
-    public static void* kSecPolicyKU_DataEncipherment => *(void**)ObjCRuntime.Export(ref Cache_kSecPolicyKU_DataEncipherment.Value, Native.Library, "kSecPolicyKU_DataEncipherment");
+    public static CoreFoundation.CFStringRef kSecPolicyKU_DataEncipherment => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecPolicyKU_DataEncipherment.Value, Native.Library, "kSecPolicyKU_DataEncipherment");
     private static class Cache_kSecPolicyKU_KeyAgreement { internal static nint Value; }
-    public static void* kSecPolicyKU_KeyAgreement => *(void**)ObjCRuntime.Export(ref Cache_kSecPolicyKU_KeyAgreement.Value, Native.Library, "kSecPolicyKU_KeyAgreement");
+    public static CoreFoundation.CFStringRef kSecPolicyKU_KeyAgreement => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecPolicyKU_KeyAgreement.Value, Native.Library, "kSecPolicyKU_KeyAgreement");
     private static class Cache_kSecPolicyKU_KeyCertSign { internal static nint Value; }
-    public static void* kSecPolicyKU_KeyCertSign => *(void**)ObjCRuntime.Export(ref Cache_kSecPolicyKU_KeyCertSign.Value, Native.Library, "kSecPolicyKU_KeyCertSign");
+    public static CoreFoundation.CFStringRef kSecPolicyKU_KeyCertSign => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecPolicyKU_KeyCertSign.Value, Native.Library, "kSecPolicyKU_KeyCertSign");
     private static class Cache_kSecPolicyKU_CRLSign { internal static nint Value; }
-    public static void* kSecPolicyKU_CRLSign => *(void**)ObjCRuntime.Export(ref Cache_kSecPolicyKU_CRLSign.Value, Native.Library, "kSecPolicyKU_CRLSign");
+    public static CoreFoundation.CFStringRef kSecPolicyKU_CRLSign => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecPolicyKU_CRLSign.Value, Native.Library, "kSecPolicyKU_CRLSign");
     private static class Cache_kSecPolicyKU_EncipherOnly { internal static nint Value; }
-    public static void* kSecPolicyKU_EncipherOnly => *(void**)ObjCRuntime.Export(ref Cache_kSecPolicyKU_EncipherOnly.Value, Native.Library, "kSecPolicyKU_EncipherOnly");
+    public static CoreFoundation.CFStringRef kSecPolicyKU_EncipherOnly => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecPolicyKU_EncipherOnly.Value, Native.Library, "kSecPolicyKU_EncipherOnly");
     private static class Cache_kSecPolicyKU_DecipherOnly { internal static nint Value; }
-    public static void* kSecPolicyKU_DecipherOnly => *(void**)ObjCRuntime.Export(ref Cache_kSecPolicyKU_DecipherOnly.Value, Native.Library, "kSecPolicyKU_DecipherOnly");
+    public static CoreFoundation.CFStringRef kSecPolicyKU_DecipherOnly => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecPolicyKU_DecipherOnly.Value, Native.Library, "kSecPolicyKU_DecipherOnly");
     private static class Cache_kSecRandomDefault { internal static nint Value; }
-    public static void* kSecRandomDefault => *(void**)ObjCRuntime.Export(ref Cache_kSecRandomDefault.Value, Native.Library, "kSecRandomDefault");
+    public static Security.SecRandomRef kSecRandomDefault => *(Security.SecRandomRef*)ObjCRuntime.Export(ref Cache_kSecRandomDefault.Value, Native.Library, "kSecRandomDefault");
     private static class Cache_gGuidCssm { internal static nint Value; }
     public static Security.cssm_guid gGuidCssm => *(Security.cssm_guid*)ObjCRuntime.Export(ref Cache_gGuidCssm.Value, Native.Library, "gGuidCssm");
     private static class Cache_gGuidAppleFileDL { internal static nint Value; }
@@ -7466,25 +7466,25 @@ public static unsafe partial class Security
     private static class Cache_kSecImportItemIdentity { internal static nint Value; }
     public static CoreFoundation.CFStringRef kSecImportItemIdentity => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecImportItemIdentity.Value, Native.Library, "kSecImportItemIdentity");
     private static class Cache_kSecPropertyTypeTitle { internal static nint Value; }
-    public static void* kSecPropertyTypeTitle => *(void**)ObjCRuntime.Export(ref Cache_kSecPropertyTypeTitle.Value, Native.Library, "kSecPropertyTypeTitle");
+    public static CoreFoundation.CFStringRef kSecPropertyTypeTitle => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecPropertyTypeTitle.Value, Native.Library, "kSecPropertyTypeTitle");
     private static class Cache_kSecPropertyTypeError { internal static nint Value; }
-    public static void* kSecPropertyTypeError => *(void**)ObjCRuntime.Export(ref Cache_kSecPropertyTypeError.Value, Native.Library, "kSecPropertyTypeError");
+    public static CoreFoundation.CFStringRef kSecPropertyTypeError => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecPropertyTypeError.Value, Native.Library, "kSecPropertyTypeError");
     private static class Cache_kSecTrustEvaluationDate { internal static nint Value; }
-    public static void* kSecTrustEvaluationDate => *(void**)ObjCRuntime.Export(ref Cache_kSecTrustEvaluationDate.Value, Native.Library, "kSecTrustEvaluationDate");
+    public static CoreFoundation.CFStringRef kSecTrustEvaluationDate => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecTrustEvaluationDate.Value, Native.Library, "kSecTrustEvaluationDate");
     private static class Cache_kSecTrustExtendedValidation { internal static nint Value; }
-    public static void* kSecTrustExtendedValidation => *(void**)ObjCRuntime.Export(ref Cache_kSecTrustExtendedValidation.Value, Native.Library, "kSecTrustExtendedValidation");
+    public static CoreFoundation.CFStringRef kSecTrustExtendedValidation => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecTrustExtendedValidation.Value, Native.Library, "kSecTrustExtendedValidation");
     private static class Cache_kSecTrustOrganizationName { internal static nint Value; }
-    public static void* kSecTrustOrganizationName => *(void**)ObjCRuntime.Export(ref Cache_kSecTrustOrganizationName.Value, Native.Library, "kSecTrustOrganizationName");
+    public static CoreFoundation.CFStringRef kSecTrustOrganizationName => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecTrustOrganizationName.Value, Native.Library, "kSecTrustOrganizationName");
     private static class Cache_kSecTrustResultValue { internal static nint Value; }
-    public static void* kSecTrustResultValue => *(void**)ObjCRuntime.Export(ref Cache_kSecTrustResultValue.Value, Native.Library, "kSecTrustResultValue");
+    public static CoreFoundation.CFStringRef kSecTrustResultValue => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecTrustResultValue.Value, Native.Library, "kSecTrustResultValue");
     private static class Cache_kSecTrustRevocationChecked { internal static nint Value; }
-    public static void* kSecTrustRevocationChecked => *(void**)ObjCRuntime.Export(ref Cache_kSecTrustRevocationChecked.Value, Native.Library, "kSecTrustRevocationChecked");
+    public static CoreFoundation.CFStringRef kSecTrustRevocationChecked => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecTrustRevocationChecked.Value, Native.Library, "kSecTrustRevocationChecked");
     private static class Cache_kSecTrustRevocationValidUntilDate { internal static nint Value; }
-    public static void* kSecTrustRevocationValidUntilDate => *(void**)ObjCRuntime.Export(ref Cache_kSecTrustRevocationValidUntilDate.Value, Native.Library, "kSecTrustRevocationValidUntilDate");
+    public static CoreFoundation.CFStringRef kSecTrustRevocationValidUntilDate => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecTrustRevocationValidUntilDate.Value, Native.Library, "kSecTrustRevocationValidUntilDate");
     private static class Cache_kSecTrustCertificateTransparency { internal static nint Value; }
-    public static void* kSecTrustCertificateTransparency => *(void**)ObjCRuntime.Export(ref Cache_kSecTrustCertificateTransparency.Value, Native.Library, "kSecTrustCertificateTransparency");
+    public static CoreFoundation.CFStringRef kSecTrustCertificateTransparency => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecTrustCertificateTransparency.Value, Native.Library, "kSecTrustCertificateTransparency");
     private static class Cache_kSecTrustCertificateTransparencyWhiteList { internal static nint Value; }
-    public static void* kSecTrustCertificateTransparencyWhiteList => *(void**)ObjCRuntime.Export(ref Cache_kSecTrustCertificateTransparencyWhiteList.Value, Native.Library, "kSecTrustCertificateTransparencyWhiteList");
+    public static CoreFoundation.CFStringRef kSecTrustCertificateTransparencyWhiteList => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecTrustCertificateTransparencyWhiteList.Value, Native.Library, "kSecTrustCertificateTransparencyWhiteList");
     private static class Cache_kSecTrustQCStatements { internal static nint Value; }
     public static CoreFoundation.CFStringRef kSecTrustQCStatements => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecTrustQCStatements.Value, Native.Library, "kSecTrustQCStatements");
     private static class Cache_kSecTrustQWACValidation { internal static nint Value; }
@@ -8398,249 +8398,249 @@ public static unsafe partial class Security
     private static class Cache_CSSMOID_PKIX_OCSP_SERVICE_LOCATOR { internal static nint Value; }
     public static Security.cssm_data CSSMOID_PKIX_OCSP_SERVICE_LOCATOR => *(Security.cssm_data*)ObjCRuntime.Export(ref Cache_CSSMOID_PKIX_OCSP_SERVICE_LOCATOR.Value, Native.Library, "CSSMOID_PKIX_OCSP_SERVICE_LOCATOR");
     private static class Cache_kSecOIDADC_CERT_POLICY { internal static nint Value; }
-    public static void* kSecOIDADC_CERT_POLICY => *(void**)ObjCRuntime.Export(ref Cache_kSecOIDADC_CERT_POLICY.Value, Native.Library, "kSecOIDADC_CERT_POLICY");
+    public static CoreFoundation.CFStringRef kSecOIDADC_CERT_POLICY => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOIDADC_CERT_POLICY.Value, Native.Library, "kSecOIDADC_CERT_POLICY");
     private static class Cache_kSecOIDAPPLE_CERT_POLICY { internal static nint Value; }
-    public static void* kSecOIDAPPLE_CERT_POLICY => *(void**)ObjCRuntime.Export(ref Cache_kSecOIDAPPLE_CERT_POLICY.Value, Native.Library, "kSecOIDAPPLE_CERT_POLICY");
+    public static CoreFoundation.CFStringRef kSecOIDAPPLE_CERT_POLICY => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOIDAPPLE_CERT_POLICY.Value, Native.Library, "kSecOIDAPPLE_CERT_POLICY");
     private static class Cache_kSecOIDAPPLE_EKU_CODE_SIGNING { internal static nint Value; }
-    public static void* kSecOIDAPPLE_EKU_CODE_SIGNING => *(void**)ObjCRuntime.Export(ref Cache_kSecOIDAPPLE_EKU_CODE_SIGNING.Value, Native.Library, "kSecOIDAPPLE_EKU_CODE_SIGNING");
+    public static CoreFoundation.CFStringRef kSecOIDAPPLE_EKU_CODE_SIGNING => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOIDAPPLE_EKU_CODE_SIGNING.Value, Native.Library, "kSecOIDAPPLE_EKU_CODE_SIGNING");
     private static class Cache_kSecOIDAPPLE_EKU_CODE_SIGNING_DEV { internal static nint Value; }
-    public static void* kSecOIDAPPLE_EKU_CODE_SIGNING_DEV => *(void**)ObjCRuntime.Export(ref Cache_kSecOIDAPPLE_EKU_CODE_SIGNING_DEV.Value, Native.Library, "kSecOIDAPPLE_EKU_CODE_SIGNING_DEV");
+    public static CoreFoundation.CFStringRef kSecOIDAPPLE_EKU_CODE_SIGNING_DEV => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOIDAPPLE_EKU_CODE_SIGNING_DEV.Value, Native.Library, "kSecOIDAPPLE_EKU_CODE_SIGNING_DEV");
     private static class Cache_kSecOIDAPPLE_EKU_ICHAT_ENCRYPTION { internal static nint Value; }
-    public static void* kSecOIDAPPLE_EKU_ICHAT_ENCRYPTION => *(void**)ObjCRuntime.Export(ref Cache_kSecOIDAPPLE_EKU_ICHAT_ENCRYPTION.Value, Native.Library, "kSecOIDAPPLE_EKU_ICHAT_ENCRYPTION");
+    public static CoreFoundation.CFStringRef kSecOIDAPPLE_EKU_ICHAT_ENCRYPTION => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOIDAPPLE_EKU_ICHAT_ENCRYPTION.Value, Native.Library, "kSecOIDAPPLE_EKU_ICHAT_ENCRYPTION");
     private static class Cache_kSecOIDAPPLE_EKU_ICHAT_SIGNING { internal static nint Value; }
-    public static void* kSecOIDAPPLE_EKU_ICHAT_SIGNING => *(void**)ObjCRuntime.Export(ref Cache_kSecOIDAPPLE_EKU_ICHAT_SIGNING.Value, Native.Library, "kSecOIDAPPLE_EKU_ICHAT_SIGNING");
+    public static CoreFoundation.CFStringRef kSecOIDAPPLE_EKU_ICHAT_SIGNING => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOIDAPPLE_EKU_ICHAT_SIGNING.Value, Native.Library, "kSecOIDAPPLE_EKU_ICHAT_SIGNING");
     private static class Cache_kSecOIDAPPLE_EKU_RESOURCE_SIGNING { internal static nint Value; }
-    public static void* kSecOIDAPPLE_EKU_RESOURCE_SIGNING => *(void**)ObjCRuntime.Export(ref Cache_kSecOIDAPPLE_EKU_RESOURCE_SIGNING.Value, Native.Library, "kSecOIDAPPLE_EKU_RESOURCE_SIGNING");
+    public static CoreFoundation.CFStringRef kSecOIDAPPLE_EKU_RESOURCE_SIGNING => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOIDAPPLE_EKU_RESOURCE_SIGNING.Value, Native.Library, "kSecOIDAPPLE_EKU_RESOURCE_SIGNING");
     private static class Cache_kSecOIDAPPLE_EKU_SYSTEM_IDENTITY { internal static nint Value; }
-    public static void* kSecOIDAPPLE_EKU_SYSTEM_IDENTITY => *(void**)ObjCRuntime.Export(ref Cache_kSecOIDAPPLE_EKU_SYSTEM_IDENTITY.Value, Native.Library, "kSecOIDAPPLE_EKU_SYSTEM_IDENTITY");
+    public static CoreFoundation.CFStringRef kSecOIDAPPLE_EKU_SYSTEM_IDENTITY => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOIDAPPLE_EKU_SYSTEM_IDENTITY.Value, Native.Library, "kSecOIDAPPLE_EKU_SYSTEM_IDENTITY");
     private static class Cache_kSecOIDAPPLE_EXTENSION { internal static nint Value; }
-    public static void* kSecOIDAPPLE_EXTENSION => *(void**)ObjCRuntime.Export(ref Cache_kSecOIDAPPLE_EXTENSION.Value, Native.Library, "kSecOIDAPPLE_EXTENSION");
+    public static CoreFoundation.CFStringRef kSecOIDAPPLE_EXTENSION => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOIDAPPLE_EXTENSION.Value, Native.Library, "kSecOIDAPPLE_EXTENSION");
     private static class Cache_kSecOIDAPPLE_EXTENSION_ADC_APPLE_SIGNING { internal static nint Value; }
-    public static void* kSecOIDAPPLE_EXTENSION_ADC_APPLE_SIGNING => *(void**)ObjCRuntime.Export(ref Cache_kSecOIDAPPLE_EXTENSION_ADC_APPLE_SIGNING.Value, Native.Library, "kSecOIDAPPLE_EXTENSION_ADC_APPLE_SIGNING");
+    public static CoreFoundation.CFStringRef kSecOIDAPPLE_EXTENSION_ADC_APPLE_SIGNING => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOIDAPPLE_EXTENSION_ADC_APPLE_SIGNING.Value, Native.Library, "kSecOIDAPPLE_EXTENSION_ADC_APPLE_SIGNING");
     private static class Cache_kSecOIDAPPLE_EXTENSION_ADC_DEV_SIGNING { internal static nint Value; }
-    public static void* kSecOIDAPPLE_EXTENSION_ADC_DEV_SIGNING => *(void**)ObjCRuntime.Export(ref Cache_kSecOIDAPPLE_EXTENSION_ADC_DEV_SIGNING.Value, Native.Library, "kSecOIDAPPLE_EXTENSION_ADC_DEV_SIGNING");
+    public static CoreFoundation.CFStringRef kSecOIDAPPLE_EXTENSION_ADC_DEV_SIGNING => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOIDAPPLE_EXTENSION_ADC_DEV_SIGNING.Value, Native.Library, "kSecOIDAPPLE_EXTENSION_ADC_DEV_SIGNING");
     private static class Cache_kSecOIDAPPLE_EXTENSION_APPLE_SIGNING { internal static nint Value; }
-    public static void* kSecOIDAPPLE_EXTENSION_APPLE_SIGNING => *(void**)ObjCRuntime.Export(ref Cache_kSecOIDAPPLE_EXTENSION_APPLE_SIGNING.Value, Native.Library, "kSecOIDAPPLE_EXTENSION_APPLE_SIGNING");
+    public static CoreFoundation.CFStringRef kSecOIDAPPLE_EXTENSION_APPLE_SIGNING => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOIDAPPLE_EXTENSION_APPLE_SIGNING.Value, Native.Library, "kSecOIDAPPLE_EXTENSION_APPLE_SIGNING");
     private static class Cache_kSecOIDAPPLE_EXTENSION_CODE_SIGNING { internal static nint Value; }
-    public static void* kSecOIDAPPLE_EXTENSION_CODE_SIGNING => *(void**)ObjCRuntime.Export(ref Cache_kSecOIDAPPLE_EXTENSION_CODE_SIGNING.Value, Native.Library, "kSecOIDAPPLE_EXTENSION_CODE_SIGNING");
+    public static CoreFoundation.CFStringRef kSecOIDAPPLE_EXTENSION_CODE_SIGNING => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOIDAPPLE_EXTENSION_CODE_SIGNING.Value, Native.Library, "kSecOIDAPPLE_EXTENSION_CODE_SIGNING");
     private static class Cache_kSecOIDAPPLE_EXTENSION_INTERMEDIATE_MARKER { internal static nint Value; }
-    public static void* kSecOIDAPPLE_EXTENSION_INTERMEDIATE_MARKER => *(void**)ObjCRuntime.Export(ref Cache_kSecOIDAPPLE_EXTENSION_INTERMEDIATE_MARKER.Value, Native.Library, "kSecOIDAPPLE_EXTENSION_INTERMEDIATE_MARKER");
+    public static CoreFoundation.CFStringRef kSecOIDAPPLE_EXTENSION_INTERMEDIATE_MARKER => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOIDAPPLE_EXTENSION_INTERMEDIATE_MARKER.Value, Native.Library, "kSecOIDAPPLE_EXTENSION_INTERMEDIATE_MARKER");
     private static class Cache_kSecOIDAPPLE_EXTENSION_WWDR_INTERMEDIATE { internal static nint Value; }
-    public static void* kSecOIDAPPLE_EXTENSION_WWDR_INTERMEDIATE => *(void**)ObjCRuntime.Export(ref Cache_kSecOIDAPPLE_EXTENSION_WWDR_INTERMEDIATE.Value, Native.Library, "kSecOIDAPPLE_EXTENSION_WWDR_INTERMEDIATE");
+    public static CoreFoundation.CFStringRef kSecOIDAPPLE_EXTENSION_WWDR_INTERMEDIATE => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOIDAPPLE_EXTENSION_WWDR_INTERMEDIATE.Value, Native.Library, "kSecOIDAPPLE_EXTENSION_WWDR_INTERMEDIATE");
     private static class Cache_kSecOIDAPPLE_EXTENSION_ITMS_INTERMEDIATE { internal static nint Value; }
-    public static void* kSecOIDAPPLE_EXTENSION_ITMS_INTERMEDIATE => *(void**)ObjCRuntime.Export(ref Cache_kSecOIDAPPLE_EXTENSION_ITMS_INTERMEDIATE.Value, Native.Library, "kSecOIDAPPLE_EXTENSION_ITMS_INTERMEDIATE");
+    public static CoreFoundation.CFStringRef kSecOIDAPPLE_EXTENSION_ITMS_INTERMEDIATE => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOIDAPPLE_EXTENSION_ITMS_INTERMEDIATE.Value, Native.Library, "kSecOIDAPPLE_EXTENSION_ITMS_INTERMEDIATE");
     private static class Cache_kSecOIDAPPLE_EXTENSION_AAI_INTERMEDIATE { internal static nint Value; }
-    public static void* kSecOIDAPPLE_EXTENSION_AAI_INTERMEDIATE => *(void**)ObjCRuntime.Export(ref Cache_kSecOIDAPPLE_EXTENSION_AAI_INTERMEDIATE.Value, Native.Library, "kSecOIDAPPLE_EXTENSION_AAI_INTERMEDIATE");
+    public static CoreFoundation.CFStringRef kSecOIDAPPLE_EXTENSION_AAI_INTERMEDIATE => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOIDAPPLE_EXTENSION_AAI_INTERMEDIATE.Value, Native.Library, "kSecOIDAPPLE_EXTENSION_AAI_INTERMEDIATE");
     private static class Cache_kSecOIDAPPLE_EXTENSION_APPLEID_INTERMEDIATE { internal static nint Value; }
-    public static void* kSecOIDAPPLE_EXTENSION_APPLEID_INTERMEDIATE => *(void**)ObjCRuntime.Export(ref Cache_kSecOIDAPPLE_EXTENSION_APPLEID_INTERMEDIATE.Value, Native.Library, "kSecOIDAPPLE_EXTENSION_APPLEID_INTERMEDIATE");
+    public static CoreFoundation.CFStringRef kSecOIDAPPLE_EXTENSION_APPLEID_INTERMEDIATE => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOIDAPPLE_EXTENSION_APPLEID_INTERMEDIATE.Value, Native.Library, "kSecOIDAPPLE_EXTENSION_APPLEID_INTERMEDIATE");
     private static class Cache_kSecOIDAuthorityInfoAccess { internal static nint Value; }
-    public static void* kSecOIDAuthorityInfoAccess => *(void**)ObjCRuntime.Export(ref Cache_kSecOIDAuthorityInfoAccess.Value, Native.Library, "kSecOIDAuthorityInfoAccess");
+    public static CoreFoundation.CFStringRef kSecOIDAuthorityInfoAccess => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOIDAuthorityInfoAccess.Value, Native.Library, "kSecOIDAuthorityInfoAccess");
     private static class Cache_kSecOIDAuthorityKeyIdentifier { internal static nint Value; }
-    public static void* kSecOIDAuthorityKeyIdentifier => *(void**)ObjCRuntime.Export(ref Cache_kSecOIDAuthorityKeyIdentifier.Value, Native.Library, "kSecOIDAuthorityKeyIdentifier");
+    public static CoreFoundation.CFStringRef kSecOIDAuthorityKeyIdentifier => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOIDAuthorityKeyIdentifier.Value, Native.Library, "kSecOIDAuthorityKeyIdentifier");
     private static class Cache_kSecOIDBasicConstraints { internal static nint Value; }
-    public static void* kSecOIDBasicConstraints => *(void**)ObjCRuntime.Export(ref Cache_kSecOIDBasicConstraints.Value, Native.Library, "kSecOIDBasicConstraints");
+    public static CoreFoundation.CFStringRef kSecOIDBasicConstraints => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOIDBasicConstraints.Value, Native.Library, "kSecOIDBasicConstraints");
     private static class Cache_kSecOIDBiometricInfo { internal static nint Value; }
-    public static void* kSecOIDBiometricInfo => *(void**)ObjCRuntime.Export(ref Cache_kSecOIDBiometricInfo.Value, Native.Library, "kSecOIDBiometricInfo");
+    public static CoreFoundation.CFStringRef kSecOIDBiometricInfo => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOIDBiometricInfo.Value, Native.Library, "kSecOIDBiometricInfo");
     private static class Cache_kSecOIDCSSMKeyStruct { internal static nint Value; }
-    public static void* kSecOIDCSSMKeyStruct => *(void**)ObjCRuntime.Export(ref Cache_kSecOIDCSSMKeyStruct.Value, Native.Library, "kSecOIDCSSMKeyStruct");
+    public static CoreFoundation.CFStringRef kSecOIDCSSMKeyStruct => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOIDCSSMKeyStruct.Value, Native.Library, "kSecOIDCSSMKeyStruct");
     private static class Cache_kSecOIDCertIssuer { internal static nint Value; }
-    public static void* kSecOIDCertIssuer => *(void**)ObjCRuntime.Export(ref Cache_kSecOIDCertIssuer.Value, Native.Library, "kSecOIDCertIssuer");
+    public static CoreFoundation.CFStringRef kSecOIDCertIssuer => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOIDCertIssuer.Value, Native.Library, "kSecOIDCertIssuer");
     private static class Cache_kSecOIDCertificatePolicies { internal static nint Value; }
-    public static void* kSecOIDCertificatePolicies => *(void**)ObjCRuntime.Export(ref Cache_kSecOIDCertificatePolicies.Value, Native.Library, "kSecOIDCertificatePolicies");
+    public static CoreFoundation.CFStringRef kSecOIDCertificatePolicies => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOIDCertificatePolicies.Value, Native.Library, "kSecOIDCertificatePolicies");
     private static class Cache_kSecOIDClientAuth { internal static nint Value; }
-    public static void* kSecOIDClientAuth => *(void**)ObjCRuntime.Export(ref Cache_kSecOIDClientAuth.Value, Native.Library, "kSecOIDClientAuth");
+    public static CoreFoundation.CFStringRef kSecOIDClientAuth => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOIDClientAuth.Value, Native.Library, "kSecOIDClientAuth");
     private static class Cache_kSecOIDCollectiveStateProvinceName { internal static nint Value; }
-    public static void* kSecOIDCollectiveStateProvinceName => *(void**)ObjCRuntime.Export(ref Cache_kSecOIDCollectiveStateProvinceName.Value, Native.Library, "kSecOIDCollectiveStateProvinceName");
+    public static CoreFoundation.CFStringRef kSecOIDCollectiveStateProvinceName => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOIDCollectiveStateProvinceName.Value, Native.Library, "kSecOIDCollectiveStateProvinceName");
     private static class Cache_kSecOIDCollectiveStreetAddress { internal static nint Value; }
-    public static void* kSecOIDCollectiveStreetAddress => *(void**)ObjCRuntime.Export(ref Cache_kSecOIDCollectiveStreetAddress.Value, Native.Library, "kSecOIDCollectiveStreetAddress");
+    public static CoreFoundation.CFStringRef kSecOIDCollectiveStreetAddress => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOIDCollectiveStreetAddress.Value, Native.Library, "kSecOIDCollectiveStreetAddress");
     private static class Cache_kSecOIDCommonName { internal static nint Value; }
-    public static void* kSecOIDCommonName => *(void**)ObjCRuntime.Export(ref Cache_kSecOIDCommonName.Value, Native.Library, "kSecOIDCommonName");
+    public static CoreFoundation.CFStringRef kSecOIDCommonName => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOIDCommonName.Value, Native.Library, "kSecOIDCommonName");
     private static class Cache_kSecOIDCountryName { internal static nint Value; }
-    public static void* kSecOIDCountryName => *(void**)ObjCRuntime.Export(ref Cache_kSecOIDCountryName.Value, Native.Library, "kSecOIDCountryName");
+    public static CoreFoundation.CFStringRef kSecOIDCountryName => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOIDCountryName.Value, Native.Library, "kSecOIDCountryName");
     private static class Cache_kSecOIDCrlDistributionPoints { internal static nint Value; }
-    public static void* kSecOIDCrlDistributionPoints => *(void**)ObjCRuntime.Export(ref Cache_kSecOIDCrlDistributionPoints.Value, Native.Library, "kSecOIDCrlDistributionPoints");
+    public static CoreFoundation.CFStringRef kSecOIDCrlDistributionPoints => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOIDCrlDistributionPoints.Value, Native.Library, "kSecOIDCrlDistributionPoints");
     private static class Cache_kSecOIDCrlNumber { internal static nint Value; }
-    public static void* kSecOIDCrlNumber => *(void**)ObjCRuntime.Export(ref Cache_kSecOIDCrlNumber.Value, Native.Library, "kSecOIDCrlNumber");
+    public static CoreFoundation.CFStringRef kSecOIDCrlNumber => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOIDCrlNumber.Value, Native.Library, "kSecOIDCrlNumber");
     private static class Cache_kSecOIDCrlReason { internal static nint Value; }
-    public static void* kSecOIDCrlReason => *(void**)ObjCRuntime.Export(ref Cache_kSecOIDCrlReason.Value, Native.Library, "kSecOIDCrlReason");
+    public static CoreFoundation.CFStringRef kSecOIDCrlReason => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOIDCrlReason.Value, Native.Library, "kSecOIDCrlReason");
     private static class Cache_kSecOIDDOTMAC_CERT_EMAIL_ENCRYPT { internal static nint Value; }
-    public static void* kSecOIDDOTMAC_CERT_EMAIL_ENCRYPT => *(void**)ObjCRuntime.Export(ref Cache_kSecOIDDOTMAC_CERT_EMAIL_ENCRYPT.Value, Native.Library, "kSecOIDDOTMAC_CERT_EMAIL_ENCRYPT");
+    public static CoreFoundation.CFStringRef kSecOIDDOTMAC_CERT_EMAIL_ENCRYPT => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOIDDOTMAC_CERT_EMAIL_ENCRYPT.Value, Native.Library, "kSecOIDDOTMAC_CERT_EMAIL_ENCRYPT");
     private static class Cache_kSecOIDDOTMAC_CERT_EMAIL_SIGN { internal static nint Value; }
-    public static void* kSecOIDDOTMAC_CERT_EMAIL_SIGN => *(void**)ObjCRuntime.Export(ref Cache_kSecOIDDOTMAC_CERT_EMAIL_SIGN.Value, Native.Library, "kSecOIDDOTMAC_CERT_EMAIL_SIGN");
+    public static CoreFoundation.CFStringRef kSecOIDDOTMAC_CERT_EMAIL_SIGN => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOIDDOTMAC_CERT_EMAIL_SIGN.Value, Native.Library, "kSecOIDDOTMAC_CERT_EMAIL_SIGN");
     private static class Cache_kSecOIDDOTMAC_CERT_EXTENSION { internal static nint Value; }
-    public static void* kSecOIDDOTMAC_CERT_EXTENSION => *(void**)ObjCRuntime.Export(ref Cache_kSecOIDDOTMAC_CERT_EXTENSION.Value, Native.Library, "kSecOIDDOTMAC_CERT_EXTENSION");
+    public static CoreFoundation.CFStringRef kSecOIDDOTMAC_CERT_EXTENSION => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOIDDOTMAC_CERT_EXTENSION.Value, Native.Library, "kSecOIDDOTMAC_CERT_EXTENSION");
     private static class Cache_kSecOIDDOTMAC_CERT_IDENTITY { internal static nint Value; }
-    public static void* kSecOIDDOTMAC_CERT_IDENTITY => *(void**)ObjCRuntime.Export(ref Cache_kSecOIDDOTMAC_CERT_IDENTITY.Value, Native.Library, "kSecOIDDOTMAC_CERT_IDENTITY");
+    public static CoreFoundation.CFStringRef kSecOIDDOTMAC_CERT_IDENTITY => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOIDDOTMAC_CERT_IDENTITY.Value, Native.Library, "kSecOIDDOTMAC_CERT_IDENTITY");
     private static class Cache_kSecOIDDOTMAC_CERT_POLICY { internal static nint Value; }
-    public static void* kSecOIDDOTMAC_CERT_POLICY => *(void**)ObjCRuntime.Export(ref Cache_kSecOIDDOTMAC_CERT_POLICY.Value, Native.Library, "kSecOIDDOTMAC_CERT_POLICY");
+    public static CoreFoundation.CFStringRef kSecOIDDOTMAC_CERT_POLICY => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOIDDOTMAC_CERT_POLICY.Value, Native.Library, "kSecOIDDOTMAC_CERT_POLICY");
     private static class Cache_kSecOIDDeltaCrlIndicator { internal static nint Value; }
-    public static void* kSecOIDDeltaCrlIndicator => *(void**)ObjCRuntime.Export(ref Cache_kSecOIDDeltaCrlIndicator.Value, Native.Library, "kSecOIDDeltaCrlIndicator");
+    public static CoreFoundation.CFStringRef kSecOIDDeltaCrlIndicator => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOIDDeltaCrlIndicator.Value, Native.Library, "kSecOIDDeltaCrlIndicator");
     private static class Cache_kSecOIDDescription { internal static nint Value; }
-    public static void* kSecOIDDescription => *(void**)ObjCRuntime.Export(ref Cache_kSecOIDDescription.Value, Native.Library, "kSecOIDDescription");
+    public static CoreFoundation.CFStringRef kSecOIDDescription => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOIDDescription.Value, Native.Library, "kSecOIDDescription");
     private static class Cache_kSecOIDEKU_IPSec { internal static nint Value; }
-    public static void* kSecOIDEKU_IPSec => *(void**)ObjCRuntime.Export(ref Cache_kSecOIDEKU_IPSec.Value, Native.Library, "kSecOIDEKU_IPSec");
+    public static CoreFoundation.CFStringRef kSecOIDEKU_IPSec => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOIDEKU_IPSec.Value, Native.Library, "kSecOIDEKU_IPSec");
     private static class Cache_kSecOIDEmailAddress { internal static nint Value; }
-    public static void* kSecOIDEmailAddress => *(void**)ObjCRuntime.Export(ref Cache_kSecOIDEmailAddress.Value, Native.Library, "kSecOIDEmailAddress");
+    public static CoreFoundation.CFStringRef kSecOIDEmailAddress => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOIDEmailAddress.Value, Native.Library, "kSecOIDEmailAddress");
     private static class Cache_kSecOIDEmailProtection { internal static nint Value; }
-    public static void* kSecOIDEmailProtection => *(void**)ObjCRuntime.Export(ref Cache_kSecOIDEmailProtection.Value, Native.Library, "kSecOIDEmailProtection");
+    public static CoreFoundation.CFStringRef kSecOIDEmailProtection => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOIDEmailProtection.Value, Native.Library, "kSecOIDEmailProtection");
     private static class Cache_kSecOIDExtendedKeyUsage { internal static nint Value; }
-    public static void* kSecOIDExtendedKeyUsage => *(void**)ObjCRuntime.Export(ref Cache_kSecOIDExtendedKeyUsage.Value, Native.Library, "kSecOIDExtendedKeyUsage");
+    public static CoreFoundation.CFStringRef kSecOIDExtendedKeyUsage => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOIDExtendedKeyUsage.Value, Native.Library, "kSecOIDExtendedKeyUsage");
     private static class Cache_kSecOIDExtendedKeyUsageAny { internal static nint Value; }
-    public static void* kSecOIDExtendedKeyUsageAny => *(void**)ObjCRuntime.Export(ref Cache_kSecOIDExtendedKeyUsageAny.Value, Native.Library, "kSecOIDExtendedKeyUsageAny");
+    public static CoreFoundation.CFStringRef kSecOIDExtendedKeyUsageAny => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOIDExtendedKeyUsageAny.Value, Native.Library, "kSecOIDExtendedKeyUsageAny");
     private static class Cache_kSecOIDExtendedUseCodeSigning { internal static nint Value; }
-    public static void* kSecOIDExtendedUseCodeSigning => *(void**)ObjCRuntime.Export(ref Cache_kSecOIDExtendedUseCodeSigning.Value, Native.Library, "kSecOIDExtendedUseCodeSigning");
+    public static CoreFoundation.CFStringRef kSecOIDExtendedUseCodeSigning => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOIDExtendedUseCodeSigning.Value, Native.Library, "kSecOIDExtendedUseCodeSigning");
     private static class Cache_kSecOIDGivenName { internal static nint Value; }
-    public static void* kSecOIDGivenName => *(void**)ObjCRuntime.Export(ref Cache_kSecOIDGivenName.Value, Native.Library, "kSecOIDGivenName");
+    public static CoreFoundation.CFStringRef kSecOIDGivenName => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOIDGivenName.Value, Native.Library, "kSecOIDGivenName");
     private static class Cache_kSecOIDHoldInstructionCode { internal static nint Value; }
-    public static void* kSecOIDHoldInstructionCode => *(void**)ObjCRuntime.Export(ref Cache_kSecOIDHoldInstructionCode.Value, Native.Library, "kSecOIDHoldInstructionCode");
+    public static CoreFoundation.CFStringRef kSecOIDHoldInstructionCode => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOIDHoldInstructionCode.Value, Native.Library, "kSecOIDHoldInstructionCode");
     private static class Cache_kSecOIDInvalidityDate { internal static nint Value; }
-    public static void* kSecOIDInvalidityDate => *(void**)ObjCRuntime.Export(ref Cache_kSecOIDInvalidityDate.Value, Native.Library, "kSecOIDInvalidityDate");
+    public static CoreFoundation.CFStringRef kSecOIDInvalidityDate => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOIDInvalidityDate.Value, Native.Library, "kSecOIDInvalidityDate");
     private static class Cache_kSecOIDIssuerAltName { internal static nint Value; }
-    public static void* kSecOIDIssuerAltName => *(void**)ObjCRuntime.Export(ref Cache_kSecOIDIssuerAltName.Value, Native.Library, "kSecOIDIssuerAltName");
+    public static CoreFoundation.CFStringRef kSecOIDIssuerAltName => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOIDIssuerAltName.Value, Native.Library, "kSecOIDIssuerAltName");
     private static class Cache_kSecOIDIssuingDistributionPoint { internal static nint Value; }
-    public static void* kSecOIDIssuingDistributionPoint => *(void**)ObjCRuntime.Export(ref Cache_kSecOIDIssuingDistributionPoint.Value, Native.Library, "kSecOIDIssuingDistributionPoint");
+    public static CoreFoundation.CFStringRef kSecOIDIssuingDistributionPoint => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOIDIssuingDistributionPoint.Value, Native.Library, "kSecOIDIssuingDistributionPoint");
     private static class Cache_kSecOIDIssuingDistributionPoints { internal static nint Value; }
-    public static void* kSecOIDIssuingDistributionPoints => *(void**)ObjCRuntime.Export(ref Cache_kSecOIDIssuingDistributionPoints.Value, Native.Library, "kSecOIDIssuingDistributionPoints");
+    public static CoreFoundation.CFStringRef kSecOIDIssuingDistributionPoints => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOIDIssuingDistributionPoints.Value, Native.Library, "kSecOIDIssuingDistributionPoints");
     private static class Cache_kSecOIDKERBv5_PKINIT_KP_CLIENT_AUTH { internal static nint Value; }
-    public static void* kSecOIDKERBv5_PKINIT_KP_CLIENT_AUTH => *(void**)ObjCRuntime.Export(ref Cache_kSecOIDKERBv5_PKINIT_KP_CLIENT_AUTH.Value, Native.Library, "kSecOIDKERBv5_PKINIT_KP_CLIENT_AUTH");
+    public static CoreFoundation.CFStringRef kSecOIDKERBv5_PKINIT_KP_CLIENT_AUTH => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOIDKERBv5_PKINIT_KP_CLIENT_AUTH.Value, Native.Library, "kSecOIDKERBv5_PKINIT_KP_CLIENT_AUTH");
     private static class Cache_kSecOIDKERBv5_PKINIT_KP_KDC { internal static nint Value; }
-    public static void* kSecOIDKERBv5_PKINIT_KP_KDC => *(void**)ObjCRuntime.Export(ref Cache_kSecOIDKERBv5_PKINIT_KP_KDC.Value, Native.Library, "kSecOIDKERBv5_PKINIT_KP_KDC");
+    public static CoreFoundation.CFStringRef kSecOIDKERBv5_PKINIT_KP_KDC => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOIDKERBv5_PKINIT_KP_KDC.Value, Native.Library, "kSecOIDKERBv5_PKINIT_KP_KDC");
     private static class Cache_kSecOIDKeyUsage { internal static nint Value; }
-    public static void* kSecOIDKeyUsage => *(void**)ObjCRuntime.Export(ref Cache_kSecOIDKeyUsage.Value, Native.Library, "kSecOIDKeyUsage");
+    public static CoreFoundation.CFStringRef kSecOIDKeyUsage => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOIDKeyUsage.Value, Native.Library, "kSecOIDKeyUsage");
     private static class Cache_kSecOIDLocalityName { internal static nint Value; }
-    public static void* kSecOIDLocalityName => *(void**)ObjCRuntime.Export(ref Cache_kSecOIDLocalityName.Value, Native.Library, "kSecOIDLocalityName");
+    public static CoreFoundation.CFStringRef kSecOIDLocalityName => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOIDLocalityName.Value, Native.Library, "kSecOIDLocalityName");
     private static class Cache_kSecOIDMS_NTPrincipalName { internal static nint Value; }
-    public static void* kSecOIDMS_NTPrincipalName => *(void**)ObjCRuntime.Export(ref Cache_kSecOIDMS_NTPrincipalName.Value, Native.Library, "kSecOIDMS_NTPrincipalName");
+    public static CoreFoundation.CFStringRef kSecOIDMS_NTPrincipalName => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOIDMS_NTPrincipalName.Value, Native.Library, "kSecOIDMS_NTPrincipalName");
     private static class Cache_kSecOIDMicrosoftSGC { internal static nint Value; }
-    public static void* kSecOIDMicrosoftSGC => *(void**)ObjCRuntime.Export(ref Cache_kSecOIDMicrosoftSGC.Value, Native.Library, "kSecOIDMicrosoftSGC");
+    public static CoreFoundation.CFStringRef kSecOIDMicrosoftSGC => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOIDMicrosoftSGC.Value, Native.Library, "kSecOIDMicrosoftSGC");
     private static class Cache_kSecOIDNameConstraints { internal static nint Value; }
-    public static void* kSecOIDNameConstraints => *(void**)ObjCRuntime.Export(ref Cache_kSecOIDNameConstraints.Value, Native.Library, "kSecOIDNameConstraints");
+    public static CoreFoundation.CFStringRef kSecOIDNameConstraints => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOIDNameConstraints.Value, Native.Library, "kSecOIDNameConstraints");
     private static class Cache_kSecOIDNetscapeCertSequence { internal static nint Value; }
-    public static void* kSecOIDNetscapeCertSequence => *(void**)ObjCRuntime.Export(ref Cache_kSecOIDNetscapeCertSequence.Value, Native.Library, "kSecOIDNetscapeCertSequence");
+    public static CoreFoundation.CFStringRef kSecOIDNetscapeCertSequence => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOIDNetscapeCertSequence.Value, Native.Library, "kSecOIDNetscapeCertSequence");
     private static class Cache_kSecOIDNetscapeCertType { internal static nint Value; }
-    public static void* kSecOIDNetscapeCertType => *(void**)ObjCRuntime.Export(ref Cache_kSecOIDNetscapeCertType.Value, Native.Library, "kSecOIDNetscapeCertType");
+    public static CoreFoundation.CFStringRef kSecOIDNetscapeCertType => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOIDNetscapeCertType.Value, Native.Library, "kSecOIDNetscapeCertType");
     private static class Cache_kSecOIDNetscapeSGC { internal static nint Value; }
-    public static void* kSecOIDNetscapeSGC => *(void**)ObjCRuntime.Export(ref Cache_kSecOIDNetscapeSGC.Value, Native.Library, "kSecOIDNetscapeSGC");
+    public static CoreFoundation.CFStringRef kSecOIDNetscapeSGC => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOIDNetscapeSGC.Value, Native.Library, "kSecOIDNetscapeSGC");
     private static class Cache_kSecOIDOCSPSigning { internal static nint Value; }
-    public static void* kSecOIDOCSPSigning => *(void**)ObjCRuntime.Export(ref Cache_kSecOIDOCSPSigning.Value, Native.Library, "kSecOIDOCSPSigning");
+    public static CoreFoundation.CFStringRef kSecOIDOCSPSigning => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOIDOCSPSigning.Value, Native.Library, "kSecOIDOCSPSigning");
     private static class Cache_kSecOIDOrganizationName { internal static nint Value; }
-    public static void* kSecOIDOrganizationName => *(void**)ObjCRuntime.Export(ref Cache_kSecOIDOrganizationName.Value, Native.Library, "kSecOIDOrganizationName");
+    public static CoreFoundation.CFStringRef kSecOIDOrganizationName => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOIDOrganizationName.Value, Native.Library, "kSecOIDOrganizationName");
     private static class Cache_kSecOIDOrganizationalUnitName { internal static nint Value; }
-    public static void* kSecOIDOrganizationalUnitName => *(void**)ObjCRuntime.Export(ref Cache_kSecOIDOrganizationalUnitName.Value, Native.Library, "kSecOIDOrganizationalUnitName");
+    public static CoreFoundation.CFStringRef kSecOIDOrganizationalUnitName => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOIDOrganizationalUnitName.Value, Native.Library, "kSecOIDOrganizationalUnitName");
     private static class Cache_kSecOIDPolicyConstraints { internal static nint Value; }
-    public static void* kSecOIDPolicyConstraints => *(void**)ObjCRuntime.Export(ref Cache_kSecOIDPolicyConstraints.Value, Native.Library, "kSecOIDPolicyConstraints");
+    public static CoreFoundation.CFStringRef kSecOIDPolicyConstraints => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOIDPolicyConstraints.Value, Native.Library, "kSecOIDPolicyConstraints");
     private static class Cache_kSecOIDPolicyMappings { internal static nint Value; }
-    public static void* kSecOIDPolicyMappings => *(void**)ObjCRuntime.Export(ref Cache_kSecOIDPolicyMappings.Value, Native.Library, "kSecOIDPolicyMappings");
+    public static CoreFoundation.CFStringRef kSecOIDPolicyMappings => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOIDPolicyMappings.Value, Native.Library, "kSecOIDPolicyMappings");
     private static class Cache_kSecOIDPrivateKeyUsagePeriod { internal static nint Value; }
-    public static void* kSecOIDPrivateKeyUsagePeriod => *(void**)ObjCRuntime.Export(ref Cache_kSecOIDPrivateKeyUsagePeriod.Value, Native.Library, "kSecOIDPrivateKeyUsagePeriod");
+    public static CoreFoundation.CFStringRef kSecOIDPrivateKeyUsagePeriod => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOIDPrivateKeyUsagePeriod.Value, Native.Library, "kSecOIDPrivateKeyUsagePeriod");
     private static class Cache_kSecOIDQC_Statements { internal static nint Value; }
-    public static void* kSecOIDQC_Statements => *(void**)ObjCRuntime.Export(ref Cache_kSecOIDQC_Statements.Value, Native.Library, "kSecOIDQC_Statements");
+    public static CoreFoundation.CFStringRef kSecOIDQC_Statements => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOIDQC_Statements.Value, Native.Library, "kSecOIDQC_Statements");
     private static class Cache_kSecOIDSerialNumber { internal static nint Value; }
-    public static void* kSecOIDSerialNumber => *(void**)ObjCRuntime.Export(ref Cache_kSecOIDSerialNumber.Value, Native.Library, "kSecOIDSerialNumber");
+    public static CoreFoundation.CFStringRef kSecOIDSerialNumber => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOIDSerialNumber.Value, Native.Library, "kSecOIDSerialNumber");
     private static class Cache_kSecOIDServerAuth { internal static nint Value; }
-    public static void* kSecOIDServerAuth => *(void**)ObjCRuntime.Export(ref Cache_kSecOIDServerAuth.Value, Native.Library, "kSecOIDServerAuth");
+    public static CoreFoundation.CFStringRef kSecOIDServerAuth => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOIDServerAuth.Value, Native.Library, "kSecOIDServerAuth");
     private static class Cache_kSecOIDStateProvinceName { internal static nint Value; }
-    public static void* kSecOIDStateProvinceName => *(void**)ObjCRuntime.Export(ref Cache_kSecOIDStateProvinceName.Value, Native.Library, "kSecOIDStateProvinceName");
+    public static CoreFoundation.CFStringRef kSecOIDStateProvinceName => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOIDStateProvinceName.Value, Native.Library, "kSecOIDStateProvinceName");
     private static class Cache_kSecOIDStreetAddress { internal static nint Value; }
-    public static void* kSecOIDStreetAddress => *(void**)ObjCRuntime.Export(ref Cache_kSecOIDStreetAddress.Value, Native.Library, "kSecOIDStreetAddress");
+    public static CoreFoundation.CFStringRef kSecOIDStreetAddress => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOIDStreetAddress.Value, Native.Library, "kSecOIDStreetAddress");
     private static class Cache_kSecOIDSubjectAltName { internal static nint Value; }
-    public static void* kSecOIDSubjectAltName => *(void**)ObjCRuntime.Export(ref Cache_kSecOIDSubjectAltName.Value, Native.Library, "kSecOIDSubjectAltName");
+    public static CoreFoundation.CFStringRef kSecOIDSubjectAltName => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOIDSubjectAltName.Value, Native.Library, "kSecOIDSubjectAltName");
     private static class Cache_kSecOIDSubjectDirectoryAttributes { internal static nint Value; }
-    public static void* kSecOIDSubjectDirectoryAttributes => *(void**)ObjCRuntime.Export(ref Cache_kSecOIDSubjectDirectoryAttributes.Value, Native.Library, "kSecOIDSubjectDirectoryAttributes");
+    public static CoreFoundation.CFStringRef kSecOIDSubjectDirectoryAttributes => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOIDSubjectDirectoryAttributes.Value, Native.Library, "kSecOIDSubjectDirectoryAttributes");
     private static class Cache_kSecOIDSubjectEmailAddress { internal static nint Value; }
-    public static void* kSecOIDSubjectEmailAddress => *(void**)ObjCRuntime.Export(ref Cache_kSecOIDSubjectEmailAddress.Value, Native.Library, "kSecOIDSubjectEmailAddress");
+    public static CoreFoundation.CFStringRef kSecOIDSubjectEmailAddress => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOIDSubjectEmailAddress.Value, Native.Library, "kSecOIDSubjectEmailAddress");
     private static class Cache_kSecOIDSubjectInfoAccess { internal static nint Value; }
-    public static void* kSecOIDSubjectInfoAccess => *(void**)ObjCRuntime.Export(ref Cache_kSecOIDSubjectInfoAccess.Value, Native.Library, "kSecOIDSubjectInfoAccess");
+    public static CoreFoundation.CFStringRef kSecOIDSubjectInfoAccess => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOIDSubjectInfoAccess.Value, Native.Library, "kSecOIDSubjectInfoAccess");
     private static class Cache_kSecOIDSubjectKeyIdentifier { internal static nint Value; }
-    public static void* kSecOIDSubjectKeyIdentifier => *(void**)ObjCRuntime.Export(ref Cache_kSecOIDSubjectKeyIdentifier.Value, Native.Library, "kSecOIDSubjectKeyIdentifier");
+    public static CoreFoundation.CFStringRef kSecOIDSubjectKeyIdentifier => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOIDSubjectKeyIdentifier.Value, Native.Library, "kSecOIDSubjectKeyIdentifier");
     private static class Cache_kSecOIDSubjectPicture { internal static nint Value; }
-    public static void* kSecOIDSubjectPicture => *(void**)ObjCRuntime.Export(ref Cache_kSecOIDSubjectPicture.Value, Native.Library, "kSecOIDSubjectPicture");
+    public static CoreFoundation.CFStringRef kSecOIDSubjectPicture => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOIDSubjectPicture.Value, Native.Library, "kSecOIDSubjectPicture");
     private static class Cache_kSecOIDSubjectSignatureBitmap { internal static nint Value; }
-    public static void* kSecOIDSubjectSignatureBitmap => *(void**)ObjCRuntime.Export(ref Cache_kSecOIDSubjectSignatureBitmap.Value, Native.Library, "kSecOIDSubjectSignatureBitmap");
+    public static CoreFoundation.CFStringRef kSecOIDSubjectSignatureBitmap => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOIDSubjectSignatureBitmap.Value, Native.Library, "kSecOIDSubjectSignatureBitmap");
     private static class Cache_kSecOIDSurname { internal static nint Value; }
-    public static void* kSecOIDSurname => *(void**)ObjCRuntime.Export(ref Cache_kSecOIDSurname.Value, Native.Library, "kSecOIDSurname");
+    public static CoreFoundation.CFStringRef kSecOIDSurname => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOIDSurname.Value, Native.Library, "kSecOIDSurname");
     private static class Cache_kSecOIDTimeStamping { internal static nint Value; }
-    public static void* kSecOIDTimeStamping => *(void**)ObjCRuntime.Export(ref Cache_kSecOIDTimeStamping.Value, Native.Library, "kSecOIDTimeStamping");
+    public static CoreFoundation.CFStringRef kSecOIDTimeStamping => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOIDTimeStamping.Value, Native.Library, "kSecOIDTimeStamping");
     private static class Cache_kSecOIDTitle { internal static nint Value; }
-    public static void* kSecOIDTitle => *(void**)ObjCRuntime.Export(ref Cache_kSecOIDTitle.Value, Native.Library, "kSecOIDTitle");
+    public static CoreFoundation.CFStringRef kSecOIDTitle => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOIDTitle.Value, Native.Library, "kSecOIDTitle");
     private static class Cache_kSecOIDUseExemptions { internal static nint Value; }
-    public static void* kSecOIDUseExemptions => *(void**)ObjCRuntime.Export(ref Cache_kSecOIDUseExemptions.Value, Native.Library, "kSecOIDUseExemptions");
+    public static CoreFoundation.CFStringRef kSecOIDUseExemptions => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOIDUseExemptions.Value, Native.Library, "kSecOIDUseExemptions");
     private static class Cache_kSecOIDX509V1CertificateIssuerUniqueId { internal static nint Value; }
-    public static void* kSecOIDX509V1CertificateIssuerUniqueId => *(void**)ObjCRuntime.Export(ref Cache_kSecOIDX509V1CertificateIssuerUniqueId.Value, Native.Library, "kSecOIDX509V1CertificateIssuerUniqueId");
+    public static CoreFoundation.CFStringRef kSecOIDX509V1CertificateIssuerUniqueId => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOIDX509V1CertificateIssuerUniqueId.Value, Native.Library, "kSecOIDX509V1CertificateIssuerUniqueId");
     private static class Cache_kSecOIDX509V1CertificateSubjectUniqueId { internal static nint Value; }
-    public static void* kSecOIDX509V1CertificateSubjectUniqueId => *(void**)ObjCRuntime.Export(ref Cache_kSecOIDX509V1CertificateSubjectUniqueId.Value, Native.Library, "kSecOIDX509V1CertificateSubjectUniqueId");
+    public static CoreFoundation.CFStringRef kSecOIDX509V1CertificateSubjectUniqueId => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOIDX509V1CertificateSubjectUniqueId.Value, Native.Library, "kSecOIDX509V1CertificateSubjectUniqueId");
     private static class Cache_kSecOIDX509V1IssuerName { internal static nint Value; }
-    public static void* kSecOIDX509V1IssuerName => *(void**)ObjCRuntime.Export(ref Cache_kSecOIDX509V1IssuerName.Value, Native.Library, "kSecOIDX509V1IssuerName");
+    public static CoreFoundation.CFStringRef kSecOIDX509V1IssuerName => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOIDX509V1IssuerName.Value, Native.Library, "kSecOIDX509V1IssuerName");
     private static class Cache_kSecOIDX509V1IssuerNameCStruct { internal static nint Value; }
-    public static void* kSecOIDX509V1IssuerNameCStruct => *(void**)ObjCRuntime.Export(ref Cache_kSecOIDX509V1IssuerNameCStruct.Value, Native.Library, "kSecOIDX509V1IssuerNameCStruct");
+    public static CoreFoundation.CFStringRef kSecOIDX509V1IssuerNameCStruct => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOIDX509V1IssuerNameCStruct.Value, Native.Library, "kSecOIDX509V1IssuerNameCStruct");
     private static class Cache_kSecOIDX509V1IssuerNameLDAP { internal static nint Value; }
-    public static void* kSecOIDX509V1IssuerNameLDAP => *(void**)ObjCRuntime.Export(ref Cache_kSecOIDX509V1IssuerNameLDAP.Value, Native.Library, "kSecOIDX509V1IssuerNameLDAP");
+    public static CoreFoundation.CFStringRef kSecOIDX509V1IssuerNameLDAP => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOIDX509V1IssuerNameLDAP.Value, Native.Library, "kSecOIDX509V1IssuerNameLDAP");
     private static class Cache_kSecOIDX509V1IssuerNameStd { internal static nint Value; }
-    public static void* kSecOIDX509V1IssuerNameStd => *(void**)ObjCRuntime.Export(ref Cache_kSecOIDX509V1IssuerNameStd.Value, Native.Library, "kSecOIDX509V1IssuerNameStd");
+    public static CoreFoundation.CFStringRef kSecOIDX509V1IssuerNameStd => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOIDX509V1IssuerNameStd.Value, Native.Library, "kSecOIDX509V1IssuerNameStd");
     private static class Cache_kSecOIDX509V1SerialNumber { internal static nint Value; }
-    public static void* kSecOIDX509V1SerialNumber => *(void**)ObjCRuntime.Export(ref Cache_kSecOIDX509V1SerialNumber.Value, Native.Library, "kSecOIDX509V1SerialNumber");
+    public static CoreFoundation.CFStringRef kSecOIDX509V1SerialNumber => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOIDX509V1SerialNumber.Value, Native.Library, "kSecOIDX509V1SerialNumber");
     private static class Cache_kSecOIDX509V1Signature { internal static nint Value; }
-    public static void* kSecOIDX509V1Signature => *(void**)ObjCRuntime.Export(ref Cache_kSecOIDX509V1Signature.Value, Native.Library, "kSecOIDX509V1Signature");
+    public static CoreFoundation.CFStringRef kSecOIDX509V1Signature => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOIDX509V1Signature.Value, Native.Library, "kSecOIDX509V1Signature");
     private static class Cache_kSecOIDX509V1SignatureAlgorithm { internal static nint Value; }
-    public static void* kSecOIDX509V1SignatureAlgorithm => *(void**)ObjCRuntime.Export(ref Cache_kSecOIDX509V1SignatureAlgorithm.Value, Native.Library, "kSecOIDX509V1SignatureAlgorithm");
+    public static CoreFoundation.CFStringRef kSecOIDX509V1SignatureAlgorithm => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOIDX509V1SignatureAlgorithm.Value, Native.Library, "kSecOIDX509V1SignatureAlgorithm");
     private static class Cache_kSecOIDX509V1SignatureAlgorithmParameters { internal static nint Value; }
-    public static void* kSecOIDX509V1SignatureAlgorithmParameters => *(void**)ObjCRuntime.Export(ref Cache_kSecOIDX509V1SignatureAlgorithmParameters.Value, Native.Library, "kSecOIDX509V1SignatureAlgorithmParameters");
+    public static CoreFoundation.CFStringRef kSecOIDX509V1SignatureAlgorithmParameters => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOIDX509V1SignatureAlgorithmParameters.Value, Native.Library, "kSecOIDX509V1SignatureAlgorithmParameters");
     private static class Cache_kSecOIDX509V1SignatureAlgorithmTBS { internal static nint Value; }
-    public static void* kSecOIDX509V1SignatureAlgorithmTBS => *(void**)ObjCRuntime.Export(ref Cache_kSecOIDX509V1SignatureAlgorithmTBS.Value, Native.Library, "kSecOIDX509V1SignatureAlgorithmTBS");
+    public static CoreFoundation.CFStringRef kSecOIDX509V1SignatureAlgorithmTBS => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOIDX509V1SignatureAlgorithmTBS.Value, Native.Library, "kSecOIDX509V1SignatureAlgorithmTBS");
     private static class Cache_kSecOIDX509V1SignatureCStruct { internal static nint Value; }
-    public static void* kSecOIDX509V1SignatureCStruct => *(void**)ObjCRuntime.Export(ref Cache_kSecOIDX509V1SignatureCStruct.Value, Native.Library, "kSecOIDX509V1SignatureCStruct");
+    public static CoreFoundation.CFStringRef kSecOIDX509V1SignatureCStruct => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOIDX509V1SignatureCStruct.Value, Native.Library, "kSecOIDX509V1SignatureCStruct");
     private static class Cache_kSecOIDX509V1SignatureStruct { internal static nint Value; }
-    public static void* kSecOIDX509V1SignatureStruct => *(void**)ObjCRuntime.Export(ref Cache_kSecOIDX509V1SignatureStruct.Value, Native.Library, "kSecOIDX509V1SignatureStruct");
+    public static CoreFoundation.CFStringRef kSecOIDX509V1SignatureStruct => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOIDX509V1SignatureStruct.Value, Native.Library, "kSecOIDX509V1SignatureStruct");
     private static class Cache_kSecOIDX509V1SubjectName { internal static nint Value; }
-    public static void* kSecOIDX509V1SubjectName => *(void**)ObjCRuntime.Export(ref Cache_kSecOIDX509V1SubjectName.Value, Native.Library, "kSecOIDX509V1SubjectName");
+    public static CoreFoundation.CFStringRef kSecOIDX509V1SubjectName => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOIDX509V1SubjectName.Value, Native.Library, "kSecOIDX509V1SubjectName");
     private static class Cache_kSecOIDX509V1SubjectNameCStruct { internal static nint Value; }
-    public static void* kSecOIDX509V1SubjectNameCStruct => *(void**)ObjCRuntime.Export(ref Cache_kSecOIDX509V1SubjectNameCStruct.Value, Native.Library, "kSecOIDX509V1SubjectNameCStruct");
+    public static CoreFoundation.CFStringRef kSecOIDX509V1SubjectNameCStruct => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOIDX509V1SubjectNameCStruct.Value, Native.Library, "kSecOIDX509V1SubjectNameCStruct");
     private static class Cache_kSecOIDX509V1SubjectNameLDAP { internal static nint Value; }
-    public static void* kSecOIDX509V1SubjectNameLDAP => *(void**)ObjCRuntime.Export(ref Cache_kSecOIDX509V1SubjectNameLDAP.Value, Native.Library, "kSecOIDX509V1SubjectNameLDAP");
+    public static CoreFoundation.CFStringRef kSecOIDX509V1SubjectNameLDAP => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOIDX509V1SubjectNameLDAP.Value, Native.Library, "kSecOIDX509V1SubjectNameLDAP");
     private static class Cache_kSecOIDX509V1SubjectNameStd { internal static nint Value; }
-    public static void* kSecOIDX509V1SubjectNameStd => *(void**)ObjCRuntime.Export(ref Cache_kSecOIDX509V1SubjectNameStd.Value, Native.Library, "kSecOIDX509V1SubjectNameStd");
+    public static CoreFoundation.CFStringRef kSecOIDX509V1SubjectNameStd => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOIDX509V1SubjectNameStd.Value, Native.Library, "kSecOIDX509V1SubjectNameStd");
     private static class Cache_kSecOIDX509V1SubjectPublicKey { internal static nint Value; }
-    public static void* kSecOIDX509V1SubjectPublicKey => *(void**)ObjCRuntime.Export(ref Cache_kSecOIDX509V1SubjectPublicKey.Value, Native.Library, "kSecOIDX509V1SubjectPublicKey");
+    public static CoreFoundation.CFStringRef kSecOIDX509V1SubjectPublicKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOIDX509V1SubjectPublicKey.Value, Native.Library, "kSecOIDX509V1SubjectPublicKey");
     private static class Cache_kSecOIDX509V1SubjectPublicKeyAlgorithm { internal static nint Value; }
-    public static void* kSecOIDX509V1SubjectPublicKeyAlgorithm => *(void**)ObjCRuntime.Export(ref Cache_kSecOIDX509V1SubjectPublicKeyAlgorithm.Value, Native.Library, "kSecOIDX509V1SubjectPublicKeyAlgorithm");
+    public static CoreFoundation.CFStringRef kSecOIDX509V1SubjectPublicKeyAlgorithm => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOIDX509V1SubjectPublicKeyAlgorithm.Value, Native.Library, "kSecOIDX509V1SubjectPublicKeyAlgorithm");
     private static class Cache_kSecOIDX509V1SubjectPublicKeyAlgorithmParameters { internal static nint Value; }
-    public static void* kSecOIDX509V1SubjectPublicKeyAlgorithmParameters => *(void**)ObjCRuntime.Export(ref Cache_kSecOIDX509V1SubjectPublicKeyAlgorithmParameters.Value, Native.Library, "kSecOIDX509V1SubjectPublicKeyAlgorithmParameters");
+    public static CoreFoundation.CFStringRef kSecOIDX509V1SubjectPublicKeyAlgorithmParameters => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOIDX509V1SubjectPublicKeyAlgorithmParameters.Value, Native.Library, "kSecOIDX509V1SubjectPublicKeyAlgorithmParameters");
     private static class Cache_kSecOIDX509V1SubjectPublicKeyCStruct { internal static nint Value; }
-    public static void* kSecOIDX509V1SubjectPublicKeyCStruct => *(void**)ObjCRuntime.Export(ref Cache_kSecOIDX509V1SubjectPublicKeyCStruct.Value, Native.Library, "kSecOIDX509V1SubjectPublicKeyCStruct");
+    public static CoreFoundation.CFStringRef kSecOIDX509V1SubjectPublicKeyCStruct => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOIDX509V1SubjectPublicKeyCStruct.Value, Native.Library, "kSecOIDX509V1SubjectPublicKeyCStruct");
     private static class Cache_kSecOIDX509V1ValidityNotAfter { internal static nint Value; }
-    public static void* kSecOIDX509V1ValidityNotAfter => *(void**)ObjCRuntime.Export(ref Cache_kSecOIDX509V1ValidityNotAfter.Value, Native.Library, "kSecOIDX509V1ValidityNotAfter");
+    public static CoreFoundation.CFStringRef kSecOIDX509V1ValidityNotAfter => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOIDX509V1ValidityNotAfter.Value, Native.Library, "kSecOIDX509V1ValidityNotAfter");
     private static class Cache_kSecOIDX509V1ValidityNotBefore { internal static nint Value; }
-    public static void* kSecOIDX509V1ValidityNotBefore => *(void**)ObjCRuntime.Export(ref Cache_kSecOIDX509V1ValidityNotBefore.Value, Native.Library, "kSecOIDX509V1ValidityNotBefore");
+    public static CoreFoundation.CFStringRef kSecOIDX509V1ValidityNotBefore => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOIDX509V1ValidityNotBefore.Value, Native.Library, "kSecOIDX509V1ValidityNotBefore");
     private static class Cache_kSecOIDX509V1Version { internal static nint Value; }
-    public static void* kSecOIDX509V1Version => *(void**)ObjCRuntime.Export(ref Cache_kSecOIDX509V1Version.Value, Native.Library, "kSecOIDX509V1Version");
+    public static CoreFoundation.CFStringRef kSecOIDX509V1Version => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOIDX509V1Version.Value, Native.Library, "kSecOIDX509V1Version");
     private static class Cache_kSecOIDX509V3Certificate { internal static nint Value; }
-    public static void* kSecOIDX509V3Certificate => *(void**)ObjCRuntime.Export(ref Cache_kSecOIDX509V3Certificate.Value, Native.Library, "kSecOIDX509V3Certificate");
+    public static CoreFoundation.CFStringRef kSecOIDX509V3Certificate => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOIDX509V3Certificate.Value, Native.Library, "kSecOIDX509V3Certificate");
     private static class Cache_kSecOIDX509V3CertificateCStruct { internal static nint Value; }
-    public static void* kSecOIDX509V3CertificateCStruct => *(void**)ObjCRuntime.Export(ref Cache_kSecOIDX509V3CertificateCStruct.Value, Native.Library, "kSecOIDX509V3CertificateCStruct");
+    public static CoreFoundation.CFStringRef kSecOIDX509V3CertificateCStruct => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOIDX509V3CertificateCStruct.Value, Native.Library, "kSecOIDX509V3CertificateCStruct");
     private static class Cache_kSecOIDX509V3CertificateExtensionCStruct { internal static nint Value; }
-    public static void* kSecOIDX509V3CertificateExtensionCStruct => *(void**)ObjCRuntime.Export(ref Cache_kSecOIDX509V3CertificateExtensionCStruct.Value, Native.Library, "kSecOIDX509V3CertificateExtensionCStruct");
+    public static CoreFoundation.CFStringRef kSecOIDX509V3CertificateExtensionCStruct => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOIDX509V3CertificateExtensionCStruct.Value, Native.Library, "kSecOIDX509V3CertificateExtensionCStruct");
     private static class Cache_kSecOIDX509V3CertificateExtensionCritical { internal static nint Value; }
-    public static void* kSecOIDX509V3CertificateExtensionCritical => *(void**)ObjCRuntime.Export(ref Cache_kSecOIDX509V3CertificateExtensionCritical.Value, Native.Library, "kSecOIDX509V3CertificateExtensionCritical");
+    public static CoreFoundation.CFStringRef kSecOIDX509V3CertificateExtensionCritical => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOIDX509V3CertificateExtensionCritical.Value, Native.Library, "kSecOIDX509V3CertificateExtensionCritical");
     private static class Cache_kSecOIDX509V3CertificateExtensionId { internal static nint Value; }
-    public static void* kSecOIDX509V3CertificateExtensionId => *(void**)ObjCRuntime.Export(ref Cache_kSecOIDX509V3CertificateExtensionId.Value, Native.Library, "kSecOIDX509V3CertificateExtensionId");
+    public static CoreFoundation.CFStringRef kSecOIDX509V3CertificateExtensionId => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOIDX509V3CertificateExtensionId.Value, Native.Library, "kSecOIDX509V3CertificateExtensionId");
     private static class Cache_kSecOIDX509V3CertificateExtensionStruct { internal static nint Value; }
-    public static void* kSecOIDX509V3CertificateExtensionStruct => *(void**)ObjCRuntime.Export(ref Cache_kSecOIDX509V3CertificateExtensionStruct.Value, Native.Library, "kSecOIDX509V3CertificateExtensionStruct");
+    public static CoreFoundation.CFStringRef kSecOIDX509V3CertificateExtensionStruct => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOIDX509V3CertificateExtensionStruct.Value, Native.Library, "kSecOIDX509V3CertificateExtensionStruct");
     private static class Cache_kSecOIDX509V3CertificateExtensionType { internal static nint Value; }
-    public static void* kSecOIDX509V3CertificateExtensionType => *(void**)ObjCRuntime.Export(ref Cache_kSecOIDX509V3CertificateExtensionType.Value, Native.Library, "kSecOIDX509V3CertificateExtensionType");
+    public static CoreFoundation.CFStringRef kSecOIDX509V3CertificateExtensionType => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOIDX509V3CertificateExtensionType.Value, Native.Library, "kSecOIDX509V3CertificateExtensionType");
     private static class Cache_kSecOIDX509V3CertificateExtensionValue { internal static nint Value; }
-    public static void* kSecOIDX509V3CertificateExtensionValue => *(void**)ObjCRuntime.Export(ref Cache_kSecOIDX509V3CertificateExtensionValue.Value, Native.Library, "kSecOIDX509V3CertificateExtensionValue");
+    public static CoreFoundation.CFStringRef kSecOIDX509V3CertificateExtensionValue => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOIDX509V3CertificateExtensionValue.Value, Native.Library, "kSecOIDX509V3CertificateExtensionValue");
     private static class Cache_kSecOIDX509V3CertificateExtensionsCStruct { internal static nint Value; }
-    public static void* kSecOIDX509V3CertificateExtensionsCStruct => *(void**)ObjCRuntime.Export(ref Cache_kSecOIDX509V3CertificateExtensionsCStruct.Value, Native.Library, "kSecOIDX509V3CertificateExtensionsCStruct");
+    public static CoreFoundation.CFStringRef kSecOIDX509V3CertificateExtensionsCStruct => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOIDX509V3CertificateExtensionsCStruct.Value, Native.Library, "kSecOIDX509V3CertificateExtensionsCStruct");
     private static class Cache_kSecOIDX509V3CertificateExtensionsStruct { internal static nint Value; }
-    public static void* kSecOIDX509V3CertificateExtensionsStruct => *(void**)ObjCRuntime.Export(ref Cache_kSecOIDX509V3CertificateExtensionsStruct.Value, Native.Library, "kSecOIDX509V3CertificateExtensionsStruct");
+    public static CoreFoundation.CFStringRef kSecOIDX509V3CertificateExtensionsStruct => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOIDX509V3CertificateExtensionsStruct.Value, Native.Library, "kSecOIDX509V3CertificateExtensionsStruct");
     private static class Cache_kSecOIDX509V3CertificateNumberOfExtensions { internal static nint Value; }
-    public static void* kSecOIDX509V3CertificateNumberOfExtensions => *(void**)ObjCRuntime.Export(ref Cache_kSecOIDX509V3CertificateNumberOfExtensions.Value, Native.Library, "kSecOIDX509V3CertificateNumberOfExtensions");
+    public static CoreFoundation.CFStringRef kSecOIDX509V3CertificateNumberOfExtensions => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOIDX509V3CertificateNumberOfExtensions.Value, Native.Library, "kSecOIDX509V3CertificateNumberOfExtensions");
     private static class Cache_kSecOIDX509V3SignedCertificate { internal static nint Value; }
-    public static void* kSecOIDX509V3SignedCertificate => *(void**)ObjCRuntime.Export(ref Cache_kSecOIDX509V3SignedCertificate.Value, Native.Library, "kSecOIDX509V3SignedCertificate");
+    public static CoreFoundation.CFStringRef kSecOIDX509V3SignedCertificate => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOIDX509V3SignedCertificate.Value, Native.Library, "kSecOIDX509V3SignedCertificate");
     private static class Cache_kSecOIDX509V3SignedCertificateCStruct { internal static nint Value; }
-    public static void* kSecOIDX509V3SignedCertificateCStruct => *(void**)ObjCRuntime.Export(ref Cache_kSecOIDX509V3SignedCertificateCStruct.Value, Native.Library, "kSecOIDX509V3SignedCertificateCStruct");
+    public static CoreFoundation.CFStringRef kSecOIDX509V3SignedCertificateCStruct => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOIDX509V3SignedCertificateCStruct.Value, Native.Library, "kSecOIDX509V3SignedCertificateCStruct");
     private static class Cache_kSecOIDSRVName { internal static nint Value; }
-    public static void* kSecOIDSRVName => *(void**)ObjCRuntime.Export(ref Cache_kSecOIDSRVName.Value, Native.Library, "kSecOIDSRVName");
+    public static CoreFoundation.CFStringRef kSecOIDSRVName => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOIDSRVName.Value, Native.Library, "kSecOIDSRVName");
     private static class Cache_kSecCFErrorArchitecture { internal static nint Value; }
     public static CoreFoundation.CFStringRef kSecCFErrorArchitecture => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecCFErrorArchitecture.Value, Native.Library, "kSecCFErrorArchitecture");
     private static class Cache_kSecCFErrorPattern { internal static nint Value; }
@@ -8782,115 +8782,115 @@ public static unsafe partial class Security
     private static class Cache_kSecTransformAbortOriginatorKey { internal static nint Value; }
     public static CoreFoundation.CFStringRef kSecTransformAbortOriginatorKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecTransformAbortOriginatorKey.Value, Native.Library, "kSecTransformAbortOriginatorKey");
     private static class Cache_kSecTransformInputAttributeName { internal static nint Value; }
-    public static void* kSecTransformInputAttributeName => *(void**)ObjCRuntime.Export(ref Cache_kSecTransformInputAttributeName.Value, Native.Library, "kSecTransformInputAttributeName");
+    public static CoreFoundation.CFStringRef kSecTransformInputAttributeName => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecTransformInputAttributeName.Value, Native.Library, "kSecTransformInputAttributeName");
     private static class Cache_kSecTransformOutputAttributeName { internal static nint Value; }
-    public static void* kSecTransformOutputAttributeName => *(void**)ObjCRuntime.Export(ref Cache_kSecTransformOutputAttributeName.Value, Native.Library, "kSecTransformOutputAttributeName");
+    public static CoreFoundation.CFStringRef kSecTransformOutputAttributeName => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecTransformOutputAttributeName.Value, Native.Library, "kSecTransformOutputAttributeName");
     private static class Cache_kSecTransformDebugAttributeName { internal static nint Value; }
-    public static void* kSecTransformDebugAttributeName => *(void**)ObjCRuntime.Export(ref Cache_kSecTransformDebugAttributeName.Value, Native.Library, "kSecTransformDebugAttributeName");
+    public static CoreFoundation.CFStringRef kSecTransformDebugAttributeName => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecTransformDebugAttributeName.Value, Native.Library, "kSecTransformDebugAttributeName");
     private static class Cache_kSecTransformTransformName { internal static nint Value; }
-    public static void* kSecTransformTransformName => *(void**)ObjCRuntime.Export(ref Cache_kSecTransformTransformName.Value, Native.Library, "kSecTransformTransformName");
+    public static CoreFoundation.CFStringRef kSecTransformTransformName => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecTransformTransformName.Value, Native.Library, "kSecTransformTransformName");
     private static class Cache_kSecTransformAbortAttributeName { internal static nint Value; }
-    public static void* kSecTransformAbortAttributeName => *(void**)ObjCRuntime.Export(ref Cache_kSecTransformAbortAttributeName.Value, Native.Library, "kSecTransformAbortAttributeName");
+    public static CoreFoundation.CFStringRef kSecTransformAbortAttributeName => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecTransformAbortAttributeName.Value, Native.Library, "kSecTransformAbortAttributeName");
     private static class Cache_kSecTransformActionCanExecute { internal static nint Value; }
-    public static void* kSecTransformActionCanExecute => *(void**)ObjCRuntime.Export(ref Cache_kSecTransformActionCanExecute.Value, Native.Library, "kSecTransformActionCanExecute");
+    public static CoreFoundation.CFStringRef kSecTransformActionCanExecute => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecTransformActionCanExecute.Value, Native.Library, "kSecTransformActionCanExecute");
     private static class Cache_kSecTransformActionStartingExecution { internal static nint Value; }
-    public static void* kSecTransformActionStartingExecution => *(void**)ObjCRuntime.Export(ref Cache_kSecTransformActionStartingExecution.Value, Native.Library, "kSecTransformActionStartingExecution");
+    public static CoreFoundation.CFStringRef kSecTransformActionStartingExecution => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecTransformActionStartingExecution.Value, Native.Library, "kSecTransformActionStartingExecution");
     private static class Cache_kSecTransformActionFinalize { internal static nint Value; }
-    public static void* kSecTransformActionFinalize => *(void**)ObjCRuntime.Export(ref Cache_kSecTransformActionFinalize.Value, Native.Library, "kSecTransformActionFinalize");
+    public static CoreFoundation.CFStringRef kSecTransformActionFinalize => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecTransformActionFinalize.Value, Native.Library, "kSecTransformActionFinalize");
     private static class Cache_kSecTransformActionExternalizeExtraData { internal static nint Value; }
-    public static void* kSecTransformActionExternalizeExtraData => *(void**)ObjCRuntime.Export(ref Cache_kSecTransformActionExternalizeExtraData.Value, Native.Library, "kSecTransformActionExternalizeExtraData");
+    public static CoreFoundation.CFStringRef kSecTransformActionExternalizeExtraData => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecTransformActionExternalizeExtraData.Value, Native.Library, "kSecTransformActionExternalizeExtraData");
     private static class Cache_kSecTransformActionProcessData { internal static nint Value; }
-    public static void* kSecTransformActionProcessData => *(void**)ObjCRuntime.Export(ref Cache_kSecTransformActionProcessData.Value, Native.Library, "kSecTransformActionProcessData");
+    public static CoreFoundation.CFStringRef kSecTransformActionProcessData => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecTransformActionProcessData.Value, Native.Library, "kSecTransformActionProcessData");
     private static class Cache_kSecTransformActionInternalizeExtraData { internal static nint Value; }
-    public static void* kSecTransformActionInternalizeExtraData => *(void**)ObjCRuntime.Export(ref Cache_kSecTransformActionInternalizeExtraData.Value, Native.Library, "kSecTransformActionInternalizeExtraData");
+    public static CoreFoundation.CFStringRef kSecTransformActionInternalizeExtraData => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecTransformActionInternalizeExtraData.Value, Native.Library, "kSecTransformActionInternalizeExtraData");
     private static class Cache_kSecTransformActionAttributeNotification { internal static nint Value; }
-    public static void* kSecTransformActionAttributeNotification => *(void**)ObjCRuntime.Export(ref Cache_kSecTransformActionAttributeNotification.Value, Native.Library, "kSecTransformActionAttributeNotification");
+    public static CoreFoundation.CFStringRef kSecTransformActionAttributeNotification => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecTransformActionAttributeNotification.Value, Native.Library, "kSecTransformActionAttributeNotification");
     private static class Cache_kSecTransformActionAttributeValidation { internal static nint Value; }
-    public static void* kSecTransformActionAttributeValidation => *(void**)ObjCRuntime.Export(ref Cache_kSecTransformActionAttributeValidation.Value, Native.Library, "kSecTransformActionAttributeValidation");
+    public static CoreFoundation.CFStringRef kSecTransformActionAttributeValidation => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecTransformActionAttributeValidation.Value, Native.Library, "kSecTransformActionAttributeValidation");
     private static class Cache_kSecBase64Encoding { internal static nint Value; }
-    public static void* kSecBase64Encoding => *(void**)ObjCRuntime.Export(ref Cache_kSecBase64Encoding.Value, Native.Library, "kSecBase64Encoding");
+    public static CoreFoundation.CFStringRef kSecBase64Encoding => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecBase64Encoding.Value, Native.Library, "kSecBase64Encoding");
     private static class Cache_kSecBase32Encoding { internal static nint Value; }
-    public static void* kSecBase32Encoding => *(void**)ObjCRuntime.Export(ref Cache_kSecBase32Encoding.Value, Native.Library, "kSecBase32Encoding");
+    public static CoreFoundation.CFStringRef kSecBase32Encoding => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecBase32Encoding.Value, Native.Library, "kSecBase32Encoding");
     private static class Cache_kSecZLibEncoding { internal static nint Value; }
-    public static void* kSecZLibEncoding => *(void**)ObjCRuntime.Export(ref Cache_kSecZLibEncoding.Value, Native.Library, "kSecZLibEncoding");
+    public static CoreFoundation.CFStringRef kSecZLibEncoding => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecZLibEncoding.Value, Native.Library, "kSecZLibEncoding");
     private static class Cache_kSecEncodeTypeAttribute { internal static nint Value; }
-    public static void* kSecEncodeTypeAttribute => *(void**)ObjCRuntime.Export(ref Cache_kSecEncodeTypeAttribute.Value, Native.Library, "kSecEncodeTypeAttribute");
+    public static CoreFoundation.CFStringRef kSecEncodeTypeAttribute => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecEncodeTypeAttribute.Value, Native.Library, "kSecEncodeTypeAttribute");
     private static class Cache_kSecLineLength64 { internal static nint Value; }
-    public static void* kSecLineLength64 => *(void**)ObjCRuntime.Export(ref Cache_kSecLineLength64.Value, Native.Library, "kSecLineLength64");
+    public static CoreFoundation.CFStringRef kSecLineLength64 => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecLineLength64.Value, Native.Library, "kSecLineLength64");
     private static class Cache_kSecLineLength76 { internal static nint Value; }
-    public static void* kSecLineLength76 => *(void**)ObjCRuntime.Export(ref Cache_kSecLineLength76.Value, Native.Library, "kSecLineLength76");
+    public static CoreFoundation.CFStringRef kSecLineLength76 => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecLineLength76.Value, Native.Library, "kSecLineLength76");
     private static class Cache_kSecEncodeLineLengthAttribute { internal static nint Value; }
-    public static void* kSecEncodeLineLengthAttribute => *(void**)ObjCRuntime.Export(ref Cache_kSecEncodeLineLengthAttribute.Value, Native.Library, "kSecEncodeLineLengthAttribute");
+    public static CoreFoundation.CFStringRef kSecEncodeLineLengthAttribute => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecEncodeLineLengthAttribute.Value, Native.Library, "kSecEncodeLineLengthAttribute");
     private static class Cache_kSecCompressionRatio { internal static nint Value; }
-    public static void* kSecCompressionRatio => *(void**)ObjCRuntime.Export(ref Cache_kSecCompressionRatio.Value, Native.Library, "kSecCompressionRatio");
+    public static CoreFoundation.CFStringRef kSecCompressionRatio => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecCompressionRatio.Value, Native.Library, "kSecCompressionRatio");
     private static class Cache_kSecDecodeTypeAttribute { internal static nint Value; }
     public static CoreFoundation.CFStringRef kSecDecodeTypeAttribute => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecDecodeTypeAttribute.Value, Native.Library, "kSecDecodeTypeAttribute");
     private static class Cache_kSecDigestMD2 { internal static nint Value; }
-    public static void* kSecDigestMD2 => *(void**)ObjCRuntime.Export(ref Cache_kSecDigestMD2.Value, Native.Library, "kSecDigestMD2");
+    public static CoreFoundation.CFStringRef kSecDigestMD2 => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecDigestMD2.Value, Native.Library, "kSecDigestMD2");
     private static class Cache_kSecDigestMD4 { internal static nint Value; }
-    public static void* kSecDigestMD4 => *(void**)ObjCRuntime.Export(ref Cache_kSecDigestMD4.Value, Native.Library, "kSecDigestMD4");
+    public static CoreFoundation.CFStringRef kSecDigestMD4 => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecDigestMD4.Value, Native.Library, "kSecDigestMD4");
     private static class Cache_kSecDigestMD5 { internal static nint Value; }
-    public static void* kSecDigestMD5 => *(void**)ObjCRuntime.Export(ref Cache_kSecDigestMD5.Value, Native.Library, "kSecDigestMD5");
+    public static CoreFoundation.CFStringRef kSecDigestMD5 => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecDigestMD5.Value, Native.Library, "kSecDigestMD5");
     private static class Cache_kSecDigestSHA1 { internal static nint Value; }
-    public static void* kSecDigestSHA1 => *(void**)ObjCRuntime.Export(ref Cache_kSecDigestSHA1.Value, Native.Library, "kSecDigestSHA1");
+    public static CoreFoundation.CFStringRef kSecDigestSHA1 => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecDigestSHA1.Value, Native.Library, "kSecDigestSHA1");
     private static class Cache_kSecDigestSHA2 { internal static nint Value; }
-    public static void* kSecDigestSHA2 => *(void**)ObjCRuntime.Export(ref Cache_kSecDigestSHA2.Value, Native.Library, "kSecDigestSHA2");
+    public static CoreFoundation.CFStringRef kSecDigestSHA2 => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecDigestSHA2.Value, Native.Library, "kSecDigestSHA2");
     private static class Cache_kSecDigestHMACMD5 { internal static nint Value; }
-    public static void* kSecDigestHMACMD5 => *(void**)ObjCRuntime.Export(ref Cache_kSecDigestHMACMD5.Value, Native.Library, "kSecDigestHMACMD5");
+    public static CoreFoundation.CFStringRef kSecDigestHMACMD5 => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecDigestHMACMD5.Value, Native.Library, "kSecDigestHMACMD5");
     private static class Cache_kSecDigestHMACSHA1 { internal static nint Value; }
-    public static void* kSecDigestHMACSHA1 => *(void**)ObjCRuntime.Export(ref Cache_kSecDigestHMACSHA1.Value, Native.Library, "kSecDigestHMACSHA1");
+    public static CoreFoundation.CFStringRef kSecDigestHMACSHA1 => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecDigestHMACSHA1.Value, Native.Library, "kSecDigestHMACSHA1");
     private static class Cache_kSecDigestHMACSHA2 { internal static nint Value; }
-    public static void* kSecDigestHMACSHA2 => *(void**)ObjCRuntime.Export(ref Cache_kSecDigestHMACSHA2.Value, Native.Library, "kSecDigestHMACSHA2");
+    public static CoreFoundation.CFStringRef kSecDigestHMACSHA2 => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecDigestHMACSHA2.Value, Native.Library, "kSecDigestHMACSHA2");
     private static class Cache_kSecDigestTypeAttribute { internal static nint Value; }
-    public static void* kSecDigestTypeAttribute => *(void**)ObjCRuntime.Export(ref Cache_kSecDigestTypeAttribute.Value, Native.Library, "kSecDigestTypeAttribute");
+    public static CoreFoundation.CFStringRef kSecDigestTypeAttribute => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecDigestTypeAttribute.Value, Native.Library, "kSecDigestTypeAttribute");
     private static class Cache_kSecDigestLengthAttribute { internal static nint Value; }
-    public static void* kSecDigestLengthAttribute => *(void**)ObjCRuntime.Export(ref Cache_kSecDigestLengthAttribute.Value, Native.Library, "kSecDigestLengthAttribute");
+    public static CoreFoundation.CFStringRef kSecDigestLengthAttribute => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecDigestLengthAttribute.Value, Native.Library, "kSecDigestLengthAttribute");
     private static class Cache_kSecDigestHMACKeyAttribute { internal static nint Value; }
-    public static void* kSecDigestHMACKeyAttribute => *(void**)ObjCRuntime.Export(ref Cache_kSecDigestHMACKeyAttribute.Value, Native.Library, "kSecDigestHMACKeyAttribute");
+    public static CoreFoundation.CFStringRef kSecDigestHMACKeyAttribute => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecDigestHMACKeyAttribute.Value, Native.Library, "kSecDigestHMACKeyAttribute");
     private static class Cache_kSecPaddingNoneKey { internal static nint Value; }
-    public static void* kSecPaddingNoneKey => *(void**)ObjCRuntime.Export(ref Cache_kSecPaddingNoneKey.Value, Native.Library, "kSecPaddingNoneKey");
+    public static CoreFoundation.CFStringRef kSecPaddingNoneKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecPaddingNoneKey.Value, Native.Library, "kSecPaddingNoneKey");
     private static class Cache_kSecPaddingPKCS1Key { internal static nint Value; }
-    public static void* kSecPaddingPKCS1Key => *(void**)ObjCRuntime.Export(ref Cache_kSecPaddingPKCS1Key.Value, Native.Library, "kSecPaddingPKCS1Key");
+    public static CoreFoundation.CFStringRef kSecPaddingPKCS1Key => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecPaddingPKCS1Key.Value, Native.Library, "kSecPaddingPKCS1Key");
     private static class Cache_kSecPaddingPKCS5Key { internal static nint Value; }
-    public static void* kSecPaddingPKCS5Key => *(void**)ObjCRuntime.Export(ref Cache_kSecPaddingPKCS5Key.Value, Native.Library, "kSecPaddingPKCS5Key");
+    public static CoreFoundation.CFStringRef kSecPaddingPKCS5Key => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecPaddingPKCS5Key.Value, Native.Library, "kSecPaddingPKCS5Key");
     private static class Cache_kSecPaddingPKCS7Key { internal static nint Value; }
-    public static void* kSecPaddingPKCS7Key => *(void**)ObjCRuntime.Export(ref Cache_kSecPaddingPKCS7Key.Value, Native.Library, "kSecPaddingPKCS7Key");
+    public static CoreFoundation.CFStringRef kSecPaddingPKCS7Key => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecPaddingPKCS7Key.Value, Native.Library, "kSecPaddingPKCS7Key");
     private static class Cache_kSecPaddingOAEPKey { internal static nint Value; }
-    public static void* kSecPaddingOAEPKey => *(void**)ObjCRuntime.Export(ref Cache_kSecPaddingOAEPKey.Value, Native.Library, "kSecPaddingOAEPKey");
+    public static CoreFoundation.CFStringRef kSecPaddingOAEPKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecPaddingOAEPKey.Value, Native.Library, "kSecPaddingOAEPKey");
     private static class Cache_kSecModeNoneKey { internal static nint Value; }
-    public static void* kSecModeNoneKey => *(void**)ObjCRuntime.Export(ref Cache_kSecModeNoneKey.Value, Native.Library, "kSecModeNoneKey");
+    public static CoreFoundation.CFStringRef kSecModeNoneKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecModeNoneKey.Value, Native.Library, "kSecModeNoneKey");
     private static class Cache_kSecModeECBKey { internal static nint Value; }
-    public static void* kSecModeECBKey => *(void**)ObjCRuntime.Export(ref Cache_kSecModeECBKey.Value, Native.Library, "kSecModeECBKey");
+    public static CoreFoundation.CFStringRef kSecModeECBKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecModeECBKey.Value, Native.Library, "kSecModeECBKey");
     private static class Cache_kSecModeCBCKey { internal static nint Value; }
-    public static void* kSecModeCBCKey => *(void**)ObjCRuntime.Export(ref Cache_kSecModeCBCKey.Value, Native.Library, "kSecModeCBCKey");
+    public static CoreFoundation.CFStringRef kSecModeCBCKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecModeCBCKey.Value, Native.Library, "kSecModeCBCKey");
     private static class Cache_kSecModeCFBKey { internal static nint Value; }
-    public static void* kSecModeCFBKey => *(void**)ObjCRuntime.Export(ref Cache_kSecModeCFBKey.Value, Native.Library, "kSecModeCFBKey");
+    public static CoreFoundation.CFStringRef kSecModeCFBKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecModeCFBKey.Value, Native.Library, "kSecModeCFBKey");
     private static class Cache_kSecModeOFBKey { internal static nint Value; }
-    public static void* kSecModeOFBKey => *(void**)ObjCRuntime.Export(ref Cache_kSecModeOFBKey.Value, Native.Library, "kSecModeOFBKey");
+    public static CoreFoundation.CFStringRef kSecModeOFBKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecModeOFBKey.Value, Native.Library, "kSecModeOFBKey");
     private static class Cache_kSecEncryptKey { internal static nint Value; }
-    public static void* kSecEncryptKey => *(void**)ObjCRuntime.Export(ref Cache_kSecEncryptKey.Value, Native.Library, "kSecEncryptKey");
+    public static CoreFoundation.CFStringRef kSecEncryptKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecEncryptKey.Value, Native.Library, "kSecEncryptKey");
     private static class Cache_kSecPaddingKey { internal static nint Value; }
-    public static void* kSecPaddingKey => *(void**)ObjCRuntime.Export(ref Cache_kSecPaddingKey.Value, Native.Library, "kSecPaddingKey");
+    public static CoreFoundation.CFStringRef kSecPaddingKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecPaddingKey.Value, Native.Library, "kSecPaddingKey");
     private static class Cache_kSecIVKey { internal static nint Value; }
-    public static void* kSecIVKey => *(void**)ObjCRuntime.Export(ref Cache_kSecIVKey.Value, Native.Library, "kSecIVKey");
+    public static CoreFoundation.CFStringRef kSecIVKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecIVKey.Value, Native.Library, "kSecIVKey");
     private static class Cache_kSecEncryptionMode { internal static nint Value; }
-    public static void* kSecEncryptionMode => *(void**)ObjCRuntime.Export(ref Cache_kSecEncryptionMode.Value, Native.Library, "kSecEncryptionMode");
+    public static CoreFoundation.CFStringRef kSecEncryptionMode => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecEncryptionMode.Value, Native.Library, "kSecEncryptionMode");
     private static class Cache_kSecOAEPMessageLengthAttributeName { internal static nint Value; }
-    public static void* kSecOAEPMessageLengthAttributeName => *(void**)ObjCRuntime.Export(ref Cache_kSecOAEPMessageLengthAttributeName.Value, Native.Library, "kSecOAEPMessageLengthAttributeName");
+    public static CoreFoundation.CFStringRef kSecOAEPMessageLengthAttributeName => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOAEPMessageLengthAttributeName.Value, Native.Library, "kSecOAEPMessageLengthAttributeName");
     private static class Cache_kSecOAEPEncodingParametersAttributeName { internal static nint Value; }
-    public static void* kSecOAEPEncodingParametersAttributeName => *(void**)ObjCRuntime.Export(ref Cache_kSecOAEPEncodingParametersAttributeName.Value, Native.Library, "kSecOAEPEncodingParametersAttributeName");
+    public static CoreFoundation.CFStringRef kSecOAEPEncodingParametersAttributeName => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOAEPEncodingParametersAttributeName.Value, Native.Library, "kSecOAEPEncodingParametersAttributeName");
     private static class Cache_kSecOAEPMGF1DigestAlgorithmAttributeName { internal static nint Value; }
-    public static void* kSecOAEPMGF1DigestAlgorithmAttributeName => *(void**)ObjCRuntime.Export(ref Cache_kSecOAEPMGF1DigestAlgorithmAttributeName.Value, Native.Library, "kSecOAEPMGF1DigestAlgorithmAttributeName");
+    public static CoreFoundation.CFStringRef kSecOAEPMGF1DigestAlgorithmAttributeName => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecOAEPMGF1DigestAlgorithmAttributeName.Value, Native.Library, "kSecOAEPMGF1DigestAlgorithmAttributeName");
     private static class Cache_kSecKeyAttributeName { internal static nint Value; }
     public static CoreFoundation.CFStringRef kSecKeyAttributeName => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecKeyAttributeName.Value, Native.Library, "kSecKeyAttributeName");
     private static class Cache_kSecSignatureAttributeName { internal static nint Value; }
     public static CoreFoundation.CFStringRef kSecSignatureAttributeName => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecSignatureAttributeName.Value, Native.Library, "kSecSignatureAttributeName");
     private static class Cache_kSecInputIsAttributeName { internal static nint Value; }
-    public static void* kSecInputIsAttributeName => *(void**)ObjCRuntime.Export(ref Cache_kSecInputIsAttributeName.Value, Native.Library, "kSecInputIsAttributeName");
+    public static CoreFoundation.CFStringRef kSecInputIsAttributeName => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecInputIsAttributeName.Value, Native.Library, "kSecInputIsAttributeName");
     private static class Cache_kSecInputIsPlainText { internal static nint Value; }
     public static CoreFoundation.CFStringRef kSecInputIsPlainText => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecInputIsPlainText.Value, Native.Library, "kSecInputIsPlainText");
     private static class Cache_kSecInputIsDigest { internal static nint Value; }
     public static CoreFoundation.CFStringRef kSecInputIsDigest => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecInputIsDigest.Value, Native.Library, "kSecInputIsDigest");
     private static class Cache_kSecInputIsRaw { internal static nint Value; }
-    public static void* kSecInputIsRaw => *(void**)ObjCRuntime.Export(ref Cache_kSecInputIsRaw.Value, Native.Library, "kSecInputIsRaw");
+    public static CoreFoundation.CFStringRef kSecInputIsRaw => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSecInputIsRaw.Value, Native.Library, "kSecInputIsRaw");
 }

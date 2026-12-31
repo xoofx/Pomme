@@ -20,7 +20,7 @@ public static unsafe partial class MediaToolbox
         [FieldOffset(44)] public void* process;
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct MTAudioProcessingTapRef(nint Handle)
+    public readonly partial record struct MTAudioProcessingTapRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(MTAudioProcessingTapRef value) => (void*)value.Handle;

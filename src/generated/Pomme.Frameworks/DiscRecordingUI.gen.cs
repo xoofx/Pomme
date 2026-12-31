@@ -297,14 +297,14 @@ public static unsafe partial class DiscRecordingUI
             new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Description.Value, Native.Library, "description"u8)));
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct DRBurnSessionRef(nint Handle)
+    public readonly partial record struct DRBurnSessionRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(DRBurnSessionRef value) => (void*)value.Handle;
         public static explicit operator DRBurnSessionRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct DREraseSessionRef(nint Handle)
+    public readonly partial record struct DREraseSessionRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(DREraseSessionRef value) => (void*)value.Handle;

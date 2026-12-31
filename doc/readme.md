@@ -15,21 +15,36 @@ Use `NSOperationQueue.New()` for an owned, default-initialized queue. For classe
 
 ### Opaque C pointers
 
-A typed C reference such as `CFDataRef` stores a pointer, not the contents of the private struct. Pass `default` for a null reference. The following example needs `AllowUnsafeBlocks` because `CFRelease` accepts a raw pointer:
+A typed C reference such as `CFDataRef` stores a pointer, not the contents of the private struct. For handles implementing `CoreFoundation.ICFTypeRef`, `CFRetain` returns the same handle type and `CFRelease` balances one owned reference. Neither needs an unsafe context. Both reject a null handle. The dedicated `CoreGraphics.CGColorSpaceRelease` overload also accepts a null color space.
 
 ```csharp
 using static Pomme.CoreFoundation;
 
-unsafe
-{
-    var data = CFDataRef.Create("Pomme"u8); // Copies the input; caller owns the result.
-    if (data.IsNull) throw new InvalidOperationException();
-    try { Console.WriteLine(data.AsSpan().Length); } // Borrowed, no copy.
-    finally { CFRelease(data); }
-}
+var data = CFDataRef.Create("Pomme"u8); // Copies the input; caller owns the result.
+if (data.IsNull) throw new InvalidOperationException();
+try { Console.WriteLine(data.AsSpan().Length); } // Borrowed, no copy.
+finally { CFRelease(data); }
 ```
 
 A span over mutable data becomes invalid on mutation or release. A cast from `void*` does not validate the pointer. See [Landscape](../samples/Solstice/Landscape.cs) for a full Core Graphics and ImageIO round trip.
+
+Core Video keys and string values such as `CoreVideo.kCVImageBufferYCbCrMatrixKey` and `CoreVideo.kCVImageBufferYCbCrMatrix_ITU_R_709_2` are borrowed `CFStringRef` values. Do not release them. When upgrading from 0.1.0, rebuild consumers of the corrected globals and replace manual pointer casts with the typed handles.
+
+### Objective-C weak references
+
+Use `ObjCWeakReference` to observe a live object without retaining it. Keep the target alive until the constructor returns. Each successful load gives you a **separate owned reference**, even if another thread immediately disposes the weak slot:
+
+```csharp
+using var weak = new ObjCWeakReference(target);
+// Later, on a thread where you may use the target:
+if (weak.TryGetRetained(out var value))
+{
+    try { Console.WriteLine(new ObjCRuntime.NSObjectProtocol(value.Handle).Class()); }
+    finally { ObjCRuntime.objc_release(value); }
+}
+```
+
+A deallocated target returns false and nil. Loading after disposal throws `ObjectDisposedException`. The helper owns stable native storage and unregisters it before freeing it. For caller-owned storage, pair `objc_initWeak` with `objc_destroyWeak` at the same address. Never copy or relocate the slot. Unlike `objc_loadWeak`, `objc_loadWeakRetained` does not autorelease its result.
 
 ## Native exceptions
 

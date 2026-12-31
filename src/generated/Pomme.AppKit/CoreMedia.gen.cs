@@ -161,77 +161,77 @@ public static unsafe partial class CoreMedia
         kCMTaggedBufferGroupError_InternalError = unchecked((int)-15782),
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct CMFormatDescriptionRef(nint Handle)
+    public readonly partial record struct CMFormatDescriptionRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(CMFormatDescriptionRef value) => (void*)value.Handle;
         public static explicit operator CMFormatDescriptionRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct CMBlockBufferRef(nint Handle)
+    public readonly partial record struct CMBlockBufferRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(CMBlockBufferRef value) => (void*)value.Handle;
         public static explicit operator CMBlockBufferRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct CMSampleBufferRef(nint Handle)
+    public readonly partial record struct CMSampleBufferRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(CMSampleBufferRef value) => (void*)value.Handle;
         public static explicit operator CMSampleBufferRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct CMTagCollectionRef(nint Handle)
+    public readonly partial record struct CMTagCollectionRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(CMTagCollectionRef value) => (void*)value.Handle;
         public static explicit operator CMTagCollectionRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct CMMutableTagCollectionRef(nint Handle)
+    public readonly partial record struct CMMutableTagCollectionRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(CMMutableTagCollectionRef value) => (void*)value.Handle;
         public static explicit operator CMMutableTagCollectionRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct CMTaggedBufferGroupRef(nint Handle)
+    public readonly partial record struct CMTaggedBufferGroupRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(CMTaggedBufferGroupRef value) => (void*)value.Handle;
         public static explicit operator CMTaggedBufferGroupRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct CMClockRef(nint Handle)
+    public readonly partial record struct CMClockRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(CMClockRef value) => (void*)value.Handle;
         public static explicit operator CMClockRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct CMTimebaseRef(nint Handle)
+    public readonly partial record struct CMTimebaseRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(CMTimebaseRef value) => (void*)value.Handle;
         public static explicit operator CMTimebaseRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct CMBufferQueueRef(nint Handle)
+    public readonly partial record struct CMBufferQueueRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(CMBufferQueueRef value) => (void*)value.Handle;
         public static explicit operator CMBufferQueueRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct CMSimpleQueueRef(nint Handle)
+    public readonly partial record struct CMSimpleQueueRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(CMSimpleQueueRef value) => (void*)value.Handle;
         public static explicit operator CMSimpleQueueRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct CMMemoryPoolRef(nint Handle)
+    public readonly partial record struct CMMemoryPoolRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(CMMemoryPoolRef value) => (void*)value.Handle;
@@ -2064,7 +2064,7 @@ public static unsafe partial class CoreMedia
     private static class Cache_kCMSampleAttachmentKey_HDR10PlusPerFrameData { internal static nint Value; }
     public static CoreFoundation.CFStringRef kCMSampleAttachmentKey_HDR10PlusPerFrameData => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMSampleAttachmentKey_HDR10PlusPerFrameData.Value, Native.Library, "kCMSampleAttachmentKey_HDR10PlusPerFrameData");
     private static class Cache_kCMSampleAttachmentKey_PostDecodeProcessingMetadata { internal static nint Value; }
-    public static void* kCMSampleAttachmentKey_PostDecodeProcessingMetadata => *(void**)ObjCRuntime.Export(ref Cache_kCMSampleAttachmentKey_PostDecodeProcessingMetadata.Value, Native.Library, "kCMSampleAttachmentKey_PostDecodeProcessingMetadata");
+    public static CoreFoundation.CFStringRef kCMSampleAttachmentKey_PostDecodeProcessingMetadata => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMSampleAttachmentKey_PostDecodeProcessingMetadata.Value, Native.Library, "kCMSampleAttachmentKey_PostDecodeProcessingMetadata");
     private static class Cache_kCMTagInvalid { internal static nint Value; }
     public static CoreMedia.CMTag kCMTagInvalid => *(CoreMedia.CMTag*)ObjCRuntime.Export(ref Cache_kCMTagInvalid.Value, Native.Library, "kCMTagInvalid");
     private static class Cache_kCMTagMediaTypeVideo { internal static nint Value; }
@@ -2102,11 +2102,11 @@ public static unsafe partial class CoreMedia
     private static class Cache_kCMTagPackingTypeOverUnder { internal static nint Value; }
     public static CoreMedia.CMTag kCMTagPackingTypeOverUnder => *(CoreMedia.CMTag*)ObjCRuntime.Export(ref Cache_kCMTagPackingTypeOverUnder.Value, Native.Library, "kCMTagPackingTypeOverUnder");
     private static class Cache_kCMTagValueKey { internal static nint Value; }
-    public static void* kCMTagValueKey => *(void**)ObjCRuntime.Export(ref Cache_kCMTagValueKey.Value, Native.Library, "kCMTagValueKey");
+    public static CoreFoundation.CFStringRef kCMTagValueKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMTagValueKey.Value, Native.Library, "kCMTagValueKey");
     private static class Cache_kCMTagCategoryKey { internal static nint Value; }
-    public static void* kCMTagCategoryKey => *(void**)ObjCRuntime.Export(ref Cache_kCMTagCategoryKey.Value, Native.Library, "kCMTagCategoryKey");
+    public static CoreFoundation.CFStringRef kCMTagCategoryKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMTagCategoryKey.Value, Native.Library, "kCMTagCategoryKey");
     private static class Cache_kCMTagDataTypeKey { internal static nint Value; }
-    public static void* kCMTagDataTypeKey => *(void**)ObjCRuntime.Export(ref Cache_kCMTagDataTypeKey.Value, Native.Library, "kCMTagDataTypeKey");
+    public static CoreFoundation.CFStringRef kCMTagDataTypeKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMTagDataTypeKey.Value, Native.Library, "kCMTagDataTypeKey");
     private static class Cache_kCMTimeRangeZero { internal static nint Value; }
     public static CoreMedia.CMTimeRange kCMTimeRangeZero => *(CoreMedia.CMTimeRange*)ObjCRuntime.Export(ref Cache_kCMTimeRangeZero.Value, Native.Library, "kCMTimeRangeZero");
     private static class Cache_kCMTimeRangeInvalid { internal static nint Value; }
@@ -2122,7 +2122,7 @@ public static unsafe partial class CoreMedia
     private static class Cache_kCMTimeMappingTargetKey { internal static nint Value; }
     public static CoreFoundation.CFStringRef kCMTimeMappingTargetKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMTimeMappingTargetKey.Value, Native.Library, "kCMTimeMappingTargetKey");
     private static class Cache_kCMTagCollectionTagsArrayKey { internal static nint Value; }
-    public static void* kCMTagCollectionTagsArrayKey => *(void**)ObjCRuntime.Export(ref Cache_kCMTagCollectionTagsArrayKey.Value, Native.Library, "kCMTagCollectionTagsArrayKey");
+    public static CoreFoundation.CFStringRef kCMTagCollectionTagsArrayKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMTagCollectionTagsArrayKey.Value, Native.Library, "kCMTagCollectionTagsArrayKey");
     private static class Cache_kCMTimebaseNotification_EffectiveRateChanged { internal static nint Value; }
     public static CoreFoundation.CFStringRef kCMTimebaseNotification_EffectiveRateChanged => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMTimebaseNotification_EffectiveRateChanged.Value, Native.Library, "kCMTimebaseNotification_EffectiveRateChanged");
     private static class Cache_kCMTimebaseNotification_TimeJumped { internal static nint Value; }

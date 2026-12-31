@@ -964,371 +964,371 @@ public static unsafe partial class CoreFoundation
         kCFXMLErrorNoData = unchecked((long)15),
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct CFStringRef(nint Handle)
+    public readonly partial record struct CFStringRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(CFStringRef value) => (void*)value.Handle;
         public static explicit operator CFStringRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct CFMutableStringRef(nint Handle)
+    public readonly partial record struct CFMutableStringRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(CFMutableStringRef value) => (void*)value.Handle;
         public static explicit operator CFMutableStringRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct CFNullRef(nint Handle)
+    public readonly partial record struct CFNullRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(CFNullRef value) => (void*)value.Handle;
         public static explicit operator CFNullRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct CFAllocatorRef(nint Handle)
+    public readonly partial record struct CFAllocatorRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(CFAllocatorRef value) => (void*)value.Handle;
         public static explicit operator CFAllocatorRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct CFArrayRef(nint Handle)
+    public readonly partial record struct CFArrayRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(CFArrayRef value) => (void*)value.Handle;
         public static explicit operator CFArrayRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct CFMutableArrayRef(nint Handle)
+    public readonly partial record struct CFMutableArrayRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(CFMutableArrayRef value) => (void*)value.Handle;
         public static explicit operator CFMutableArrayRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct CFBagRef(nint Handle)
+    public readonly partial record struct CFBagRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(CFBagRef value) => (void*)value.Handle;
         public static explicit operator CFBagRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct CFMutableBagRef(nint Handle)
+    public readonly partial record struct CFMutableBagRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(CFMutableBagRef value) => (void*)value.Handle;
         public static explicit operator CFMutableBagRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct CFBinaryHeapRef(nint Handle)
+    public readonly partial record struct CFBinaryHeapRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(CFBinaryHeapRef value) => (void*)value.Handle;
         public static explicit operator CFBinaryHeapRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct CFBitVectorRef(nint Handle)
+    public readonly partial record struct CFBitVectorRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(CFBitVectorRef value) => (void*)value.Handle;
         public static explicit operator CFBitVectorRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct CFMutableBitVectorRef(nint Handle)
+    public readonly partial record struct CFMutableBitVectorRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(CFMutableBitVectorRef value) => (void*)value.Handle;
         public static explicit operator CFMutableBitVectorRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct CFDictionaryRef(nint Handle)
+    public readonly partial record struct CFDictionaryRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(CFDictionaryRef value) => (void*)value.Handle;
         public static explicit operator CFDictionaryRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct CFMutableDictionaryRef(nint Handle)
+    public readonly partial record struct CFMutableDictionaryRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(CFMutableDictionaryRef value) => (void*)value.Handle;
         public static explicit operator CFMutableDictionaryRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct CFNotificationCenterRef(nint Handle)
+    public readonly partial record struct CFNotificationCenterRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(CFNotificationCenterRef value) => (void*)value.Handle;
         public static explicit operator CFNotificationCenterRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct CFLocaleRef(nint Handle)
+    public readonly partial record struct CFLocaleRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(CFLocaleRef value) => (void*)value.Handle;
         public static explicit operator CFLocaleRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct CFDateRef(nint Handle)
+    public readonly partial record struct CFDateRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(CFDateRef value) => (void*)value.Handle;
         public static explicit operator CFDateRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct CFTimeZoneRef(nint Handle)
+    public readonly partial record struct CFTimeZoneRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(CFTimeZoneRef value) => (void*)value.Handle;
         public static explicit operator CFTimeZoneRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct CFDataRef(nint Handle)
+    public readonly partial record struct CFDataRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(CFDataRef value) => (void*)value.Handle;
         public static explicit operator CFDataRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct CFMutableDataRef(nint Handle)
+    public readonly partial record struct CFMutableDataRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(CFMutableDataRef value) => (void*)value.Handle;
         public static explicit operator CFMutableDataRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct CFCharacterSetRef(nint Handle)
+    public readonly partial record struct CFCharacterSetRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(CFCharacterSetRef value) => (void*)value.Handle;
         public static explicit operator CFCharacterSetRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct CFMutableCharacterSetRef(nint Handle)
+    public readonly partial record struct CFMutableCharacterSetRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(CFMutableCharacterSetRef value) => (void*)value.Handle;
         public static explicit operator CFMutableCharacterSetRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct CFErrorRef(nint Handle)
+    public readonly partial record struct CFErrorRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(CFErrorRef value) => (void*)value.Handle;
         public static explicit operator CFErrorRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct CFCalendarRef(nint Handle)
+    public readonly partial record struct CFCalendarRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(CFCalendarRef value) => (void*)value.Handle;
         public static explicit operator CFCalendarRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct CFDateFormatterRef(nint Handle)
+    public readonly partial record struct CFDateFormatterRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(CFDateFormatterRef value) => (void*)value.Handle;
         public static explicit operator CFDateFormatterRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct CFBooleanRef(nint Handle)
+    public readonly partial record struct CFBooleanRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(CFBooleanRef value) => (void*)value.Handle;
         public static explicit operator CFBooleanRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct CFNumberRef(nint Handle)
+    public readonly partial record struct CFNumberRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(CFNumberRef value) => (void*)value.Handle;
         public static explicit operator CFNumberRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct CFNumberFormatterRef(nint Handle)
+    public readonly partial record struct CFNumberFormatterRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(CFNumberFormatterRef value) => (void*)value.Handle;
         public static explicit operator CFNumberFormatterRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct CFURLRef(nint Handle)
+    public readonly partial record struct CFURLRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(CFURLRef value) => (void*)value.Handle;
         public static explicit operator CFURLRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct CFRunLoopRef(nint Handle)
+    public readonly partial record struct CFRunLoopRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(CFRunLoopRef value) => (void*)value.Handle;
         public static explicit operator CFRunLoopRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct CFRunLoopSourceRef(nint Handle)
+    public readonly partial record struct CFRunLoopSourceRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(CFRunLoopSourceRef value) => (void*)value.Handle;
         public static explicit operator CFRunLoopSourceRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct CFRunLoopObserverRef(nint Handle)
+    public readonly partial record struct CFRunLoopObserverRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(CFRunLoopObserverRef value) => (void*)value.Handle;
         public static explicit operator CFRunLoopObserverRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct CFRunLoopTimerRef(nint Handle)
+    public readonly partial record struct CFRunLoopTimerRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(CFRunLoopTimerRef value) => (void*)value.Handle;
         public static explicit operator CFRunLoopTimerRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct CFSocketRef(nint Handle)
+    public readonly partial record struct CFSocketRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(CFSocketRef value) => (void*)value.Handle;
         public static explicit operator CFSocketRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct CFReadStreamRef(nint Handle)
+    public readonly partial record struct CFReadStreamRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(CFReadStreamRef value) => (void*)value.Handle;
         public static explicit operator CFReadStreamRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct CFWriteStreamRef(nint Handle)
+    public readonly partial record struct CFWriteStreamRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(CFWriteStreamRef value) => (void*)value.Handle;
         public static explicit operator CFWriteStreamRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct CFSetRef(nint Handle)
+    public readonly partial record struct CFSetRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(CFSetRef value) => (void*)value.Handle;
         public static explicit operator CFSetRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct CFMutableSetRef(nint Handle)
+    public readonly partial record struct CFMutableSetRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(CFMutableSetRef value) => (void*)value.Handle;
         public static explicit operator CFMutableSetRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct CFTreeRef(nint Handle)
+    public readonly partial record struct CFTreeRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(CFTreeRef value) => (void*)value.Handle;
         public static explicit operator CFTreeRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct CFUUIDRef(nint Handle)
+    public readonly partial record struct CFUUIDRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(CFUUIDRef value) => (void*)value.Handle;
         public static explicit operator CFUUIDRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct CFBundleRef(nint Handle)
+    public readonly partial record struct CFBundleRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(CFBundleRef value) => (void*)value.Handle;
         public static explicit operator CFBundleRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct CFPlugInRef(nint Handle)
+    public readonly partial record struct CFPlugInRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(CFPlugInRef value) => (void*)value.Handle;
         public static explicit operator CFPlugInRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct CFMessagePortRef(nint Handle)
+    public readonly partial record struct CFMessagePortRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(CFMessagePortRef value) => (void*)value.Handle;
         public static explicit operator CFMessagePortRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct CFPlugInInstanceRef(nint Handle)
+    public readonly partial record struct CFPlugInInstanceRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(CFPlugInInstanceRef value) => (void*)value.Handle;
         public static explicit operator CFPlugInInstanceRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct CFMachPortRef(nint Handle)
+    public readonly partial record struct CFMachPortRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(CFMachPortRef value) => (void*)value.Handle;
         public static explicit operator CFMachPortRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct CFAttributedStringRef(nint Handle)
+    public readonly partial record struct CFAttributedStringRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(CFAttributedStringRef value) => (void*)value.Handle;
         public static explicit operator CFAttributedStringRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct CFMutableAttributedStringRef(nint Handle)
+    public readonly partial record struct CFMutableAttributedStringRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(CFMutableAttributedStringRef value) => (void*)value.Handle;
         public static explicit operator CFMutableAttributedStringRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct CFURLEnumeratorRef(nint Handle)
+    public readonly partial record struct CFURLEnumeratorRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(CFURLEnumeratorRef value) => (void*)value.Handle;
         public static explicit operator CFURLEnumeratorRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct CFFileSecurityRef(nint Handle)
+    public readonly partial record struct CFFileSecurityRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(CFFileSecurityRef value) => (void*)value.Handle;
         public static explicit operator CFFileSecurityRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct CFStringTokenizerRef(nint Handle)
+    public readonly partial record struct CFStringTokenizerRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(CFStringTokenizerRef value) => (void*)value.Handle;
         public static explicit operator CFStringTokenizerRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct CFFileDescriptorRef(nint Handle)
+    public readonly partial record struct CFFileDescriptorRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(CFFileDescriptorRef value) => (void*)value.Handle;
         public static explicit operator CFFileDescriptorRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct CFUserNotificationRef(nint Handle)
+    public readonly partial record struct CFUserNotificationRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(CFUserNotificationRef value) => (void*)value.Handle;
         public static explicit operator CFUserNotificationRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct CFXMLNodeRef(nint Handle)
+    public readonly partial record struct CFXMLNodeRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(CFXMLNodeRef value) => (void*)value.Handle;
         public static explicit operator CFXMLNodeRef(void* pointer) => new((nint)pointer);
     }
     /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
-    public readonly partial record struct CFXMLParserRef(nint Handle)
+    public readonly partial record struct CFXMLParserRef(nint Handle) : CoreFoundation.ICFTypeRef
     {
         public bool IsNull => Handle == 0;
         public static implicit operator void*(CFXMLParserRef value) => (void*)value.Handle;
@@ -4450,37 +4450,37 @@ public static unsafe partial class CoreFoundation
     private static class Cache_kCFStreamErrorDomainSOCKS { internal static nint Value; }
     public static int kCFStreamErrorDomainSOCKS => *(int*)ObjCRuntime.Export(ref Cache_kCFStreamErrorDomainSOCKS.Value, Native.Library, "kCFStreamErrorDomainSOCKS");
     private static class Cache_kCFStreamPropertySOCKSProxy { internal static nint Value; }
-    public static void* kCFStreamPropertySOCKSProxy => *(void**)ObjCRuntime.Export(ref Cache_kCFStreamPropertySOCKSProxy.Value, Native.Library, "kCFStreamPropertySOCKSProxy");
+    public static CoreFoundation.CFStringRef kCFStreamPropertySOCKSProxy => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFStreamPropertySOCKSProxy.Value, Native.Library, "kCFStreamPropertySOCKSProxy");
     private static class Cache_kCFStreamPropertySOCKSProxyHost { internal static nint Value; }
-    public static void* kCFStreamPropertySOCKSProxyHost => *(void**)ObjCRuntime.Export(ref Cache_kCFStreamPropertySOCKSProxyHost.Value, Native.Library, "kCFStreamPropertySOCKSProxyHost");
+    public static CoreFoundation.CFStringRef kCFStreamPropertySOCKSProxyHost => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFStreamPropertySOCKSProxyHost.Value, Native.Library, "kCFStreamPropertySOCKSProxyHost");
     private static class Cache_kCFStreamPropertySOCKSProxyPort { internal static nint Value; }
-    public static void* kCFStreamPropertySOCKSProxyPort => *(void**)ObjCRuntime.Export(ref Cache_kCFStreamPropertySOCKSProxyPort.Value, Native.Library, "kCFStreamPropertySOCKSProxyPort");
+    public static CoreFoundation.CFStringRef kCFStreamPropertySOCKSProxyPort => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFStreamPropertySOCKSProxyPort.Value, Native.Library, "kCFStreamPropertySOCKSProxyPort");
     private static class Cache_kCFStreamPropertySOCKSVersion { internal static nint Value; }
-    public static void* kCFStreamPropertySOCKSVersion => *(void**)ObjCRuntime.Export(ref Cache_kCFStreamPropertySOCKSVersion.Value, Native.Library, "kCFStreamPropertySOCKSVersion");
+    public static CoreFoundation.CFStringRef kCFStreamPropertySOCKSVersion => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFStreamPropertySOCKSVersion.Value, Native.Library, "kCFStreamPropertySOCKSVersion");
     private static class Cache_kCFStreamSocketSOCKSVersion4 { internal static nint Value; }
-    public static void* kCFStreamSocketSOCKSVersion4 => *(void**)ObjCRuntime.Export(ref Cache_kCFStreamSocketSOCKSVersion4.Value, Native.Library, "kCFStreamSocketSOCKSVersion4");
+    public static CoreFoundation.CFStringRef kCFStreamSocketSOCKSVersion4 => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFStreamSocketSOCKSVersion4.Value, Native.Library, "kCFStreamSocketSOCKSVersion4");
     private static class Cache_kCFStreamSocketSOCKSVersion5 { internal static nint Value; }
-    public static void* kCFStreamSocketSOCKSVersion5 => *(void**)ObjCRuntime.Export(ref Cache_kCFStreamSocketSOCKSVersion5.Value, Native.Library, "kCFStreamSocketSOCKSVersion5");
+    public static CoreFoundation.CFStringRef kCFStreamSocketSOCKSVersion5 => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFStreamSocketSOCKSVersion5.Value, Native.Library, "kCFStreamSocketSOCKSVersion5");
     private static class Cache_kCFStreamPropertySOCKSUser { internal static nint Value; }
-    public static void* kCFStreamPropertySOCKSUser => *(void**)ObjCRuntime.Export(ref Cache_kCFStreamPropertySOCKSUser.Value, Native.Library, "kCFStreamPropertySOCKSUser");
+    public static CoreFoundation.CFStringRef kCFStreamPropertySOCKSUser => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFStreamPropertySOCKSUser.Value, Native.Library, "kCFStreamPropertySOCKSUser");
     private static class Cache_kCFStreamPropertySOCKSPassword { internal static nint Value; }
-    public static void* kCFStreamPropertySOCKSPassword => *(void**)ObjCRuntime.Export(ref Cache_kCFStreamPropertySOCKSPassword.Value, Native.Library, "kCFStreamPropertySOCKSPassword");
+    public static CoreFoundation.CFStringRef kCFStreamPropertySOCKSPassword => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFStreamPropertySOCKSPassword.Value, Native.Library, "kCFStreamPropertySOCKSPassword");
     private static class Cache_kCFStreamErrorDomainSSL { internal static nint Value; }
     public static int kCFStreamErrorDomainSSL => *(int*)ObjCRuntime.Export(ref Cache_kCFStreamErrorDomainSSL.Value, Native.Library, "kCFStreamErrorDomainSSL");
     private static class Cache_kCFStreamPropertySocketSecurityLevel { internal static nint Value; }
-    public static void* kCFStreamPropertySocketSecurityLevel => *(void**)ObjCRuntime.Export(ref Cache_kCFStreamPropertySocketSecurityLevel.Value, Native.Library, "kCFStreamPropertySocketSecurityLevel");
+    public static CoreFoundation.CFStringRef kCFStreamPropertySocketSecurityLevel => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFStreamPropertySocketSecurityLevel.Value, Native.Library, "kCFStreamPropertySocketSecurityLevel");
     private static class Cache_kCFStreamSocketSecurityLevelNone { internal static nint Value; }
-    public static void* kCFStreamSocketSecurityLevelNone => *(void**)ObjCRuntime.Export(ref Cache_kCFStreamSocketSecurityLevelNone.Value, Native.Library, "kCFStreamSocketSecurityLevelNone");
+    public static CoreFoundation.CFStringRef kCFStreamSocketSecurityLevelNone => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFStreamSocketSecurityLevelNone.Value, Native.Library, "kCFStreamSocketSecurityLevelNone");
     private static class Cache_kCFStreamSocketSecurityLevelSSLv2 { internal static nint Value; }
-    public static void* kCFStreamSocketSecurityLevelSSLv2 => *(void**)ObjCRuntime.Export(ref Cache_kCFStreamSocketSecurityLevelSSLv2.Value, Native.Library, "kCFStreamSocketSecurityLevelSSLv2");
+    public static CoreFoundation.CFStringRef kCFStreamSocketSecurityLevelSSLv2 => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFStreamSocketSecurityLevelSSLv2.Value, Native.Library, "kCFStreamSocketSecurityLevelSSLv2");
     private static class Cache_kCFStreamSocketSecurityLevelSSLv3 { internal static nint Value; }
-    public static void* kCFStreamSocketSecurityLevelSSLv3 => *(void**)ObjCRuntime.Export(ref Cache_kCFStreamSocketSecurityLevelSSLv3.Value, Native.Library, "kCFStreamSocketSecurityLevelSSLv3");
+    public static CoreFoundation.CFStringRef kCFStreamSocketSecurityLevelSSLv3 => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFStreamSocketSecurityLevelSSLv3.Value, Native.Library, "kCFStreamSocketSecurityLevelSSLv3");
     private static class Cache_kCFStreamSocketSecurityLevelTLSv1 { internal static nint Value; }
-    public static void* kCFStreamSocketSecurityLevelTLSv1 => *(void**)ObjCRuntime.Export(ref Cache_kCFStreamSocketSecurityLevelTLSv1.Value, Native.Library, "kCFStreamSocketSecurityLevelTLSv1");
+    public static CoreFoundation.CFStringRef kCFStreamSocketSecurityLevelTLSv1 => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFStreamSocketSecurityLevelTLSv1.Value, Native.Library, "kCFStreamSocketSecurityLevelTLSv1");
     private static class Cache_kCFStreamSocketSecurityLevelNegotiatedSSL { internal static nint Value; }
-    public static void* kCFStreamSocketSecurityLevelNegotiatedSSL => *(void**)ObjCRuntime.Export(ref Cache_kCFStreamSocketSecurityLevelNegotiatedSSL.Value, Native.Library, "kCFStreamSocketSecurityLevelNegotiatedSSL");
+    public static CoreFoundation.CFStringRef kCFStreamSocketSecurityLevelNegotiatedSSL => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFStreamSocketSecurityLevelNegotiatedSSL.Value, Native.Library, "kCFStreamSocketSecurityLevelNegotiatedSSL");
     private static class Cache_kCFStreamPropertyShouldCloseNativeSocket { internal static nint Value; }
-    public static void* kCFStreamPropertyShouldCloseNativeSocket => *(void**)ObjCRuntime.Export(ref Cache_kCFStreamPropertyShouldCloseNativeSocket.Value, Native.Library, "kCFStreamPropertyShouldCloseNativeSocket");
+    public static CoreFoundation.CFStringRef kCFStreamPropertyShouldCloseNativeSocket => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFStreamPropertyShouldCloseNativeSocket.Value, Native.Library, "kCFStreamPropertyShouldCloseNativeSocket");
     private static class Cache_kCFTypeSetCallBacks { internal static nint Value; }
     public static CoreFoundation.CFSetCallBacks kCFTypeSetCallBacks => *(CoreFoundation.CFSetCallBacks*)ObjCRuntime.Export(ref Cache_kCFTypeSetCallBacks.Value, Native.Library, "kCFTypeSetCallBacks");
     private static class Cache_kCFCopyStringSetCallBacks { internal static nint Value; }

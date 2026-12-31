@@ -2,10 +2,16 @@
 #import <Foundation/Foundation.h>
 #import <Metal/Metal.h>
 #import <CoreAudioTypes/CoreAudioTypes.h>
+#import <CoreVideo/CoreVideo.h>
+#import <CoreGraphics/CoreGraphics.h>
 #include <stddef.h>
 
 #define CHECK_SIZE(T, n) _Static_assert(sizeof(T) == n, #T " size changed")
 CHECK_SIZE(id, 8);
+CHECK_SIZE(CVBufferRef, 8);
+CHECK_SIZE(CGColorSpaceRef, 8);
+_Static_assert(_Generic(kCVImageBufferCleanApertureKey, CFStringRef: 1, default: 0), "Clean aperture key");
+_Static_assert(_Generic(kCVImageBufferYCbCrMatrix_ITU_R_709_2, CFStringRef: 1, default: 0), "YCbCr value");
 CHECK_SIZE(NSUInteger, 8);
 CHECK_SIZE(BOOL, 1);
 CHECK_SIZE(BOOL *, 8);

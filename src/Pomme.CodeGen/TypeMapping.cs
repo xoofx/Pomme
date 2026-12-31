@@ -69,10 +69,60 @@ internal sealed partial class GeneratorApp
         type.ElementType is CppPointerType pointer &&
         Unwrap(pointer.ElementType) is CppClass { ClassKind: CppClassKind.Struct, IsDefinition: false };
 
-    private void WriteOpaqueReference(string name)
+    private readonly Dictionary<(CppClass Record, CppTypeQualifier? Qualifier), string?> _references = new();
+    private readonly HashSet<string> _cfReferences = new(StringComparer.Ordinal);
+
+    private void IndexReferences(CppElement[] declarations)
     {
+        // A Ref suffix alone does not grant CF ownership (e.g. CGPDFDictionaryRef).
+        // CVBuffer is the common base of the CVPixelBuffer and CVMetalTexture aliases.
+        _cfReferences.Add("CVBufferRef");
+        foreach (var function in declarations.OfType<CppFunction>())
+        {
+            const string suffix = "GetTypeID";
+            if (function.Parameters.Count == 0 && function.ReturnType is CppTypedef { Name: "CFTypeID" } &&
+                function.Name.EndsWith(suffix, StringComparison.Ordinal) && !Unavailable(function))
+                _cfReferences.Add(function.Name[..^suffix.Length] + "Ref");
+        }
+
+        foreach (var (type, name) in _types)
+        {
+            if (type is not CppTypedef reference || ReferenceKey(reference) is not { } key) continue;
+            // Do not guess if two opaque handles have the same qualified pointee.
+            if (!_references.TryAdd(key, name)) _references[key] = null;
+        }
+    }
+
+    private static (CppClass Record, CppTypeQualifier? Qualifier)? ReferenceKey(CppType type)
+    {
+        // Clang can expose an attributed declaration as its canonical pointer rather
+        // than the typedef. Ignore top-level const, but not const on the pointee:
+        // CFStringRef and CFMutableStringRef share the same record.
+        var canonical = type.GetCanonicalType();
+        if (canonical is CppQualifiedType outer) canonical = outer.ElementType;
+        if (canonical is not CppPointerType pointer) return null;
+        return pointer.ElementType switch
+        {
+            CppClass record => (record, null),
+            CppQualifiedType { ElementType: CppClass record } q => (record, q.Qualifier),
+            _ => null
+        };
+    }
+
+    private string? MapGlobal(CppType type)
+    {
+        var mapped = Map(type);
+        return mapped == "void*" && ReferenceKey(type) is { } key
+            ? _references.GetValueOrDefault(key) ?? mapped
+            : mapped;
+    }
+
+    private void WriteOpaqueReference(CppTypedef reference, string name)
+    {
+        var cfType = _cfReferences.Contains(reference.Name.Replace("Mutable", "", StringComparison.Ordinal));
+        var contract = cfType ? " : CoreFoundation.ICFTypeRef" : "";
         _writer.WriteLine("/// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>");
-        _writer.WriteLine($"public readonly partial record struct {name}(nint Handle)");
+        _writer.WriteLine($"public readonly partial record struct {name}(nint Handle){contract}");
         _writer.OpenBraceBlock();
         _writer.WriteLine("public bool IsNull => Handle == 0;");
         _writer.WriteLine($"public static implicit operator void*({name} value) => (void*)value.Handle;");
