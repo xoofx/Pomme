@@ -470,10 +470,7 @@ internal static unsafe class Program
         using var pool = new AutoreleasePool();
         var callerThread = Environment.CurrentManagedThreadId;
         var callbackThread = 0;
-        // +new returns an owned queue. NSObjectProtocol supplies an object-returning call
-        // without bypassing the generated protected dispatch.
-        var queueObject = new NSObjectProtocol(NSOperationQueue.ClassStatic.Handle)
-            .PerformSelector(NSSelectorFromString(NSString.FromUtf8("new"u8)));
+        var queueObject = new NSObject(objc_alloc(NSOperationQueue.ClassStatic).Handle).Init();
         Check(queueObject.Handle != 0, "Could not create NSOperationQueue.");
         try
         {

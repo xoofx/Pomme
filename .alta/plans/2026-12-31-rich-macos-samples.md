@@ -13,6 +13,6 @@ Use normal public APIs in standalone .NET 11 samples with deterministic native c
 Separate interactive requirements from automated checks, and iOS feasibility from verified support.
 
 ## Phases
-- [ ] 1. Exercise Foundation, blocks, JavaScriptCore and Metal with real data.
+- [x] 1. Exercise Foundation, blocks, JavaScriptCore and Metal with real data.
 - [ ] 2. Build an interactive AppKit application with Metal rendering and native controls.
 - [ ] 3. Verify both runtimes, document results, readiness and iOS requirements.

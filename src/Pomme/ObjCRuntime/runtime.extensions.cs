@@ -27,7 +27,14 @@ public static unsafe partial class ObjCRuntime
     internal static void objc_autoreleasePoolPop(nint token) =>
         PommeDispatch.call_nint_void(Export(ref s_pop, Native.Library, nameof(objc_autoreleasePoolPop)), token, nameof(objc_autoreleasePoolPop));
 
-    internal static ObjCObject objc_alloc(ObjCClass type) =>
+    /// <summary>Allocate an uninitialized instance of <paramref name="type"/> with one ownership reference.</summary>
+    /// <remarks>
+    /// Immediately call the appropriate initializer through the intended type's handle.
+    /// Use and eventually release only the initializer's result, which may be nil or replace
+    /// the allocated instance. Observe the class's thread and initialization requirements.
+    /// </remarks>
+    /// <exception cref="ObjCException">The native allocation raised an exception.</exception>
+    public static ObjCObject objc_alloc(ObjCClass type) =>
         new(PommeDispatch.call_nint_nint(Export(ref s_alloc, Native.Library, nameof(objc_alloc)), type.Handle, nameof(objc_alloc)));
 }
 

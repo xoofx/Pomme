@@ -80,7 +80,7 @@ public sealed unsafe class FrameworkTests
             objc_registerClassPair(type);
             Assert.IsTrue(class_conformsToProtocol(type, NSCopyingProtocol.Protocol));
             Assert.IsTrue(class_respondsToSelector(type, selector));
-            var instance = new NSObject(class_createInstance(type, 0).Handle).Init();
+            var instance = new NSObject(objc_alloc(type).Handle).Init();
             try
             {
                 Assert.AreNotEqual((nint)0, instance.Handle);

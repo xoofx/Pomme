@@ -1,0 +1,4 @@
+<Project>
+  <!-- Source checkouts only. NuGet consumers receive this target transitively. -->
+  <Import Project="../src/native/Pomme.targets" />
+</Project>

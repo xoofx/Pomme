@@ -1,14 +1,9 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>net11.0</TargetFramework>
-    <OutputType>Exe</OutputType>
     <PublishAot>true</PublishAot>
-    <InvariantGlobalization>true</InvariantGlobalization>
-    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <IlcGenerateMapFile>true</IlcGenerateMapFile>
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../../src/Pomme/Pomme.csproj" />
   </ItemGroup>
-  <Import Project="../../src/native/Pomme.targets" />
 </Project>
