@@ -14,12 +14,6 @@ if (args.Length is < 1 or > 2)
     return 2;
 }
 
-if (!GeneratorApp.HasDeclarationInfo)
-{
-    Console.Error.WriteLine("Regeneration requires -p:UseLocalCppAst=true until CppAst ships declaration metadata and linker names.");
-    return 2;
-}
-
 CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
 foreach (var variable in new[] { "CPATH", "C_INCLUDE_PATH", "CPLUS_INCLUDE_PATH", "OBJC_INCLUDE_PATH", "MACOSX_DEPLOYMENT_TARGET" })
     Environment.SetEnvironmentVariable(variable, null);
@@ -32,9 +26,7 @@ var options = new CppParserOptions
 {
     ParserKind = CppParserKind.ObjC,
     ParseMacros = false,
-#if CPPAST_DECLARATION_INFO
     ParseDeclarationInfo = true,
-#endif
     ParseSystemIncludes = true,
     ParseComments = false,
     AdditionalArguments =

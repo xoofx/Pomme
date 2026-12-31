@@ -130,12 +130,12 @@ The ABI file is a compile-only reference, not a runtime dependency. [Exception p
 
 ## Generation and coverage
 
-The checked-in output uses local changes in the sibling repositories `../CppAst.NET` and `../CppAst.CodeGen` (ClangSharp 23.1.5, .NET 10). The solution builds from an ordinary checkout using published generator dependencies. Until those dependencies ship declaration metadata and linker names, the NuGet-only build cannot regenerate bindings. Regeneration uses Ruby's standard YAML library to read the SDK's text stubs. Neither CppAst nor Ruby is a runtime dependency. **Regenerate in a clean temporary directory** and compare before replacing files.
+The generator restores CppAst.CodeGen 0.30.0, CppAst 0.27.0 and ClangSharp 23.1.5 from NuGet. No sibling checkout is required. Run `sh eng/check-generated.sh` to compare two clean generations and their manifests against the shipped bindings, or use these steps to keep an inventory. Regeneration uses Ruby's standard YAML library to read the SDK's text stubs. Neither CppAst nor Ruby is a runtime dependency. **Regenerate in a clean temporary directory** and compare before replacing files.
 
 ```sh
-export SDKROOT=/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk
+export SDKROOT="$(xcrun --sdk macosx26.5 --show-sdk-path)"
 mkdir -p tmp
-(cd src && dotnet run -c Release --project Pomme.CodeGen -p:UseLocalCppAst=true -- ../tmp/generated ../tmp/bindings.tsv)
+(cd src && dotnet run -c Release --project Pomme.CodeGen -- ../tmp/generated ../tmp/bindings.tsv)
 diff -qr src/generated tmp/generated
 dotnet run -c Release --project eng/SdkInventory -- --sdk "$SDKROOT" \
     --target arm64-apple-macos26.0 --framework Metal --framework Foundation \
@@ -146,4 +146,4 @@ The comparison intentionally returns **2** for unmatched declarations. See [SDK 
 
 The importer reads Objective-C runtime headers and same-name public framework umbrella headers, not every header. DriverKit requires C++, Kerberos conflicts with GSS, Tk needs X11 search paths, and CoreHaptics requires separate handling of unavailable AVAudioSession declarations. Nested frameworks are currently grouped under their outer framework. Swift-only interfaces, most macros, standalone Darwin headers, variadic calls, some inline functions, unions, bitfields and vector signatures remain incomplete. Some pointer types are opaque, protocol intersections lose specificity and lightweight generics are erased. Check availability and the framework exporting each symbol before depending on an untested call.
 
-[SDK audit and outstanding release gates](coverage.md) · [Runtime design and primary sources](runtime.md)
+[SDK audit and remaining coverage checks](coverage.md) · [Runtime design and primary sources](runtime.md)

@@ -1,6 +1,6 @@
 # Binding audit: macOS 26.5 SDK, arm64
 
-This is a development snapshot, **not a release certification**. The target is `arm64-apple-macos26.0`. Testing used macOS 27.3 on Apple silicon, .NET SDK 11.0.101, the local CppAst stack with ClangSharp 23.1.5, and Apple Clang 21 for independent symbol extraction. This does not establish compatibility on a Mac running 26.0.
+This is a development snapshot, **not a release certification**. The target is `arm64-apple-macos26.0`. Testing used macOS 27.3 on Apple silicon, .NET SDK 11.0.101, CppAst 0.27.0 and CppAst.CodeGen 0.30.0 from NuGet with ClangSharp 23.1.5, and Apple Clang 21 for independent symbol extraction. This does not establish compatibility on a Mac running 26.0.
 
 ## What was measured
 
@@ -54,9 +54,9 @@ dotnet run -c Release --project eng/SdkInventory -- --sdk "$SDKROOT" \
 
 The current all-framework check exits 1 because some bundles are unmeasurable. The JSON contains extraction diagnostics. `tmp/all-inventory.json.unmatched.tsv` contains differences for successful extractions only. Run with individual `--framework` selectors instead of `--all` for focused checks.
 
-## Release gates still open
+## Remaining coverage and 1.0 checks
 
 - Resolve extraction failures, inventory omitted public headers, Swift APIs and Darwin declarations, and account for every unmatched symbol. Distinguish aliases and unavailable declarations from missing bindings.
 - Verify export locations, optional protocols, ownership attributes, callback signatures, ABI layouts and exception boundaries beyond the tested subset. Do not treat compile success as native execution.
 - Test supported OS versions and actual hardware; do not enable Intel dispatch until its ABI is implemented and verified.
-- Validate other C generators and their regenerated bindings. Release CppAst first, then update and release CppAst.CodeGen. Update Pomme and XenoAtom.Interop to those published versions and reproduce the generation and package checks before releasing Pomme. Validate the package in an independent application first.
+- Exercise a real application before 1.0. The NuGet consumer probe and native samples cover specific scenarios. The independent XenoAtom.Interop zlib generator produced byte-identical C# for 45 functions with the old and new CppAst versions; this does not verify all C consumers.

@@ -19,7 +19,7 @@ verify the exposed surface independently. Push reviewed increments to main.
 - [x] 3. Typed construction, handles, geometry, strings and reproducible generation
 - [x] 4. Metal ownership, protocol views and typed callbacks
 - [x] 5. Continuous Metal presentation, delegates, accessibility and windows
-- [ ] 6. Publish dependencies; switch Pomme and XenoAtom.Interop to NuGet
+- [x] 6. Publish dependencies; switch Pomme and XenoAtom.Interop to NuGet
 - [x] Custom source output paths and NuGet conflict checks
 - [x] Typed opaque C references and Core Foundation spans
 - [ ] Foundation callback checks

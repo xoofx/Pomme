@@ -18,13 +18,9 @@ internal sealed partial class GeneratorApp
     // The source name can resolve to a *different* function, notably in Security.
     private string? ExportName(CppElement item)
     {
-#if CPPAST_DECLARATION_INFO
         var name = compilation.DeclarationInfo.GetValueOrDefault((ICppDeclaration)item).MangledName;
         if (string.IsNullOrEmpty(name) || !name.StartsWith('_') || name.Length == 1) return null;
         return name[1..];
-#else
-        return null;
-#endif
     }
 
     private void ReadExports(CppElement[] declarations)
@@ -49,7 +45,7 @@ internal sealed partial class GeneratorApp
         if (process.ExitCode != 0) throw new InvalidOperationException("Failed to read the SDK's arm64 export stubs.");
         foreach (var row in read.GetAwaiter().GetResult().Split('\n', StringSplitOptions.RemoveEmptyEntries))
             _exports.Add(row);
-        if (_exports.Count == 0) throw new InvalidOperationException("No matching exports. Check SDKROOT and use -p:UseLocalCppAst=true.");
+        if (_exports.Count == 0) throw new InvalidOperationException("No matching exports. Check SDKROOT and the SDK's arm64 text stubs.");
     }
 
     private bool TryExport(CppElement declaration, string name, out string export)

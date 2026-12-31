@@ -17,7 +17,7 @@ The NativeAOT bridge already uses [direct P/Invoke](../src/native/Pomme.targets#
 - **UI lifecycle.** Test text editing, assistive technologies, changes between display scales and application bundles. The samples use an explicit event pump, not a reusable app framework.
 - **Rendering.** Measure frame pacing, memory use and synchronization over long runs. The bounded window test checks for real callbacks, not deadlines or every frame reaching the display.
 - **API safety.** Raw C pointers, erased generic arguments and untyped block parameters put lifetime and signature decisions on callers. Disposing an owned Metal wrapper invalidates all copies, but callers must stop using borrowed protocol views and spans themselves. The protected bridge cannot repair an invalid pointer.
-- **Coverage and distribution.** The [export audit](coverage.md#c-and-data-exports) checks all generated C symbols. It does not validate Objective-C selector availability or ownership. Reproduce generation from released CppAst packages and test an independent application before publishing. See [SDK audit](coverage.md).
+- **Coverage and distribution.** The [export audit](coverage.md#c-and-data-exports) checks all generated C symbols. It does not validate Objective-C selector availability or ownership. The generator uses published CppAst packages. Validate the binding in an independent application before 1.0. See [SDK audit](coverage.md).
 
 ## iOS: port the binding system, not the macOS assemblies
 

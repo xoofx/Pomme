@@ -33,7 +33,14 @@ jobs:
       - run: sh ../eng/check-exceptions.sh
       - run: sh ../eng/check-package.sh
       - run: sh ../eng/check-samples.sh cpu
-      - run: dotnet run --project ../eng/SdkInventory -c Release -- --self-test
+      - name: Check SDK inventory and reproducible bindings
+        run: |
+          if sdk=$(xcrun --sdk macosx26.5 --show-sdk-path 2>/dev/null); then
+            SDKROOT="$sdk" sh ../eng/check-generated.sh
+          else
+            echo "::warning::macOS 26.5 SDK unavailable; running inventory fixtures only"
+            dotnet run --project ../eng/SdkInventory -c Release -- --self-test
+          fi
 
   release:
     needs: test
