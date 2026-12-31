@@ -132,6 +132,140 @@ public class MetalTests
         Assert.ThrowsExactly<InvalidOperationException>(() => command.WaitUntilCompleted());
     }
 
+    [TestMethod]
+    public void NullMetalHandlesAreRejected()
+    {
+        RequireMacOS();
+        using var pool = new AutoreleasePool();
+        using var device = GetDevice();
+        using var queue = device.CreateCommandQueue();
+        using var command = queue.CreateCommandBuffer();
+        using var encoder = command.CreateComputeCommandEncoder();
+        try
+        {
+            Assert.ThrowsExactly<InvalidOperationException>(() => default(MTLDevice).CreateCommandQueue());
+            Assert.ThrowsExactly<InvalidOperationException>(() => _ = default(MTLComputePipelineState).MaxTotalThreadsPerThreadgroup);
+            Assert.ThrowsExactly<InvalidOperationException>(() => _ = default(MTLComputePipelineState).ThreadExecutionWidth);
+            Assert.ThrowsExactly<InvalidOperationException>(() => _ = default(MTLBuffer).Length);
+            Assert.ThrowsExactly<InvalidOperationException>(() => { default(MTLBuffer).AsSpan<float>(); });
+            Assert.ThrowsExactly<InvalidOperationException>(() => default(MTLCommandQueue).CreateCommandBuffer());
+            Assert.ThrowsExactly<InvalidOperationException>(() => _ = default(MTLCommandBuffer).Status);
+            Assert.ThrowsExactly<InvalidOperationException>(() => _ = default(MTLCommandBuffer).Error);
+            Assert.ThrowsExactly<InvalidOperationException>(() => default(MTLCommandBuffer).CreateComputeCommandEncoder());
+            Assert.ThrowsExactly<InvalidOperationException>(() => default(MTLCommandBuffer).Commit());
+            Assert.ThrowsExactly<InvalidOperationException>(() => default(MTLCommandBuffer).WaitUntilCompleted());
+            Assert.ThrowsExactly<InvalidOperationException>(() => default(MTLComputeCommandEncoder).EndEncoding());
+            Assert.ThrowsExactly<InvalidOperationException>(() => encoder.SetBuffer(default, 0, 0));
+        }
+        finally
+        {
+            encoder.EndEncoding();
+        }
+    }
+
+    [TestMethod]
+    public void InvalidUtf8AndOutOfRangeArgumentsAreRejected()
+    {
+        RequireMacOS();
+        using var pool = new AutoreleasePool();
+        using var device = GetDevice();
+        Assert.ThrowsExactly<ArgumentException>(() =>
+        {
+            using var invalid = device.CreateLibrary([0xff], out _);
+        });
+        using var library = device.CreateLibrary("""
+            #include <metal_stdlib>
+            using namespace metal;
+            kernel void noop() {}
+            """u8, out _);
+        Assert.ThrowsExactly<ArgumentException>(() =>
+        {
+            using var invalid = library.CreateFunction([0xff]);
+        });
+        using var buffer = device.CreateSharedBuffer(16);
+        using var queue = device.CreateCommandQueue();
+        using var command = queue.CreateCommandBuffer();
+        using var encoder = command.CreateComputeCommandEncoder();
+        try
+        {
+            Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => encoder.SetBuffer(buffer, buffer.Length, 0));
+            Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => encoder.DispatchThreadgroups(new MTLSize(0, 1, 1), new MTLSize(1, 1, 1)));
+            Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => encoder.DispatchThreadgroups(new MTLSize(1, 1, 1), new MTLSize(1, 0, 1)));
+        }
+        finally
+        {
+            encoder.EndEncoding();
+        }
+    }
+
+    [TestMethod]
+    public void CommittedCommandBufferRejectsReuse()
+    {
+        RequireMacOS();
+        using var pool = new AutoreleasePool();
+        using var device = GetDevice();
+        using var queue = device.CreateCommandQueue();
+        using var command = queue.CreateCommandBuffer();
+        command.Commit();
+        command.WaitUntilCompleted();
+        Assert.ThrowsExactly<InvalidOperationException>(() => command.Commit());
+        Assert.ThrowsExactly<InvalidOperationException>(() => command.CreateComputeCommandEncoder());
+    }
+
+    [TestMethod]
+    public void WarmedComputeDispatchAllocatesNoManagedMemory()
+    {
+        RequireMacOS();
+        using var pool = new AutoreleasePool();
+        using var device = GetDevice();
+        using var library = device.CreateLibrary("""
+            #include <metal_stdlib>
+            using namespace metal;
+            kernel void increment(device int* data [[buffer(0)]],
+                                  uint index [[thread_position_in_grid]])
+            {
+                if (index < 64)
+                    data[index] += 1;
+            }
+            """u8, out _);
+        using var function = library.CreateFunction("increment"u8);
+        using var pipeline = device.CreateComputePipelineState(function);
+        using var buffer = device.CreateSharedBuffer(64 * sizeof(int));
+        using var queue = device.CreateCommandQueue();
+        buffer.AsSpan<int>().Clear();
+
+        var width = Math.Min(pipeline.ThreadExecutionWidth, pipeline.MaxTotalThreadsPerThreadgroup);
+        var grid = new MTLSize(((nuint)64 + width - 1) / width, 1, 1);
+        var group = new MTLSize(width, 1, 1);
+
+        // Warm up caches and selectors.
+        DispatchOnce(queue, pipeline, buffer, grid, group);
+
+        var before = GC.GetAllocatedBytesForCurrentThread();
+        for (var i = 0; i < 8; i++)
+            DispatchOnce(queue, pipeline, buffer, grid, group);
+        var bytes = GC.GetAllocatedBytesForCurrentThread() - before;
+
+        Assert.AreEqual(0L, bytes);
+        var values = buffer.AsSpan<int>();
+        for (var i = 0; i < values.Length; i++)
+            Assert.AreEqual(9, values[i], $"Element {i}");
+
+        static void DispatchOnce(MTLCommandQueue queue, MTLComputePipelineState pipeline, MTLBuffer buffer, MTLSize grid, MTLSize group)
+        {
+            using var command = queue.CreateCommandBuffer();
+            using (var encoder = command.CreateComputeCommandEncoder())
+            {
+                encoder.SetComputePipelineState(pipeline);
+                encoder.SetBuffer(buffer, 0, 0);
+                encoder.DispatchThreadgroups(grid, group);
+                encoder.EndEncoding();
+            }
+            command.Commit();
+            command.WaitUntilCompleted();
+        }
+    }
+
     private static void RequireMacOS()
     {
         if (!OperatingSystem.IsMacOS())

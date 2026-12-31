@@ -40,7 +40,15 @@ public static unsafe partial class Metal
             if (text.Handle == 0) throw new ArgumentException("Expected valid UTF-8.", nameof(source));
             Foundation.NSError error = default;
             var library = new MTLDeviceProtocol(Handle).NewLibraryWithSourceOptionsError(text, default, &error);
-            diagnostics = DescribeError(error);
+            try
+            {
+                diagnostics = DescribeError(error);
+            }
+            catch
+            {
+                Release(library.Handle);
+                throw;
+            }
             if (library.Handle == 0)
                 throw new InvalidOperationException(diagnostics ?? "Metal shader compilation failed without diagnostics.");
             return new MTLLibrary(library.Handle);
@@ -71,8 +79,11 @@ public static unsafe partial class Metal
         }
 
         /// <summary>Creates an owned command queue.</summary>
-        public MTLCommandQueue CreateCommandQueue() =>
-            new(RequireCreated(new MTLDeviceProtocol(Handle).NewCommandQueue().Handle, "command queue"));
+        public MTLCommandQueue CreateCommandQueue()
+        {
+            RequireHandle(Handle);
+            return new(RequireCreated(new MTLDeviceProtocol(Handle).NewCommandQueue().Handle, "command queue"));
+        }
 
         public void Dispose() => Release(Handle);
     }
@@ -107,8 +118,24 @@ public static unsafe partial class Metal
     public readonly record struct MTLComputePipelineState(nint Handle) : IDisposable
     {
         public bool IsNull => Handle == 0;
-        public nuint MaxTotalThreadsPerThreadgroup => new MTLComputePipelineStateProtocol(Handle).MaxTotalThreadsPerThreadgroup();
-        public nuint ThreadExecutionWidth => new MTLComputePipelineStateProtocol(Handle).ThreadExecutionWidth();
+        public nuint MaxTotalThreadsPerThreadgroup
+        {
+            get
+            {
+                RequireHandle(Handle);
+                return new MTLComputePipelineStateProtocol(Handle).MaxTotalThreadsPerThreadgroup();
+            }
+        }
+
+        public nuint ThreadExecutionWidth
+        {
+            get
+            {
+                RequireHandle(Handle);
+                return new MTLComputePipelineStateProtocol(Handle).ThreadExecutionWidth();
+            }
+        }
+
         public void Dispose() => Release(Handle);
     }
 
@@ -116,7 +143,14 @@ public static unsafe partial class Metal
     public readonly record struct MTLBuffer(nint Handle) : IDisposable
     {
         public bool IsNull => Handle == 0;
-        public nuint Length => new MTLBufferProtocol(Handle).Length();
+        public nuint Length
+        {
+            get
+            {
+                RequireHandle(Handle);
+                return new MTLBufferProtocol(Handle).Length();
+            }
+        }
 
         /// <summary>Returns a borrowed CPU view of the entire buffer, measured in elements of T.</summary>
         /// <remarks>
@@ -147,6 +181,7 @@ public static unsafe partial class Metal
         /// <summary>Creates an owned command buffer, retaining the native autoreleased result.</summary>
         public MTLCommandBuffer CreateCommandBuffer()
         {
+            RequireHandle(Handle);
             using var pool = new AutoreleasePool();
             var value = new MTLCommandQueueProtocol(Handle).CommandBuffer();
             return new(objc_retain(new ObjCObject(RequireCreated(value.Handle, "command buffer"))).Handle);
@@ -160,13 +195,21 @@ public static unsafe partial class Metal
     public readonly record struct MTLCommandBuffer(nint Handle) : IDisposable
     {
         public bool IsNull => Handle == 0;
-        public MTLCommandBufferStatus Status => new MTLCommandBufferProtocol(Handle).Status();
+        public MTLCommandBufferStatus Status
+        {
+            get
+            {
+                RequireHandle(Handle);
+                return new MTLCommandBufferProtocol(Handle).Status();
+            }
+        }
 
         /// <summary>The native error description, or null when no error is present.</summary>
         public string? Error
         {
             get
             {
+                RequireHandle(Handle);
                 using var pool = new AutoreleasePool();
                 return DescribeError(new MTLCommandBufferProtocol(Handle).Error());
             }
@@ -175,12 +218,19 @@ public static unsafe partial class Metal
         /// <summary>Creates an owned encoder, retaining the native autoreleased result.</summary>
         public MTLComputeCommandEncoder CreateComputeCommandEncoder()
         {
+            if (Status >= MTLCommandBufferStatus.MTLCommandBufferStatusCommitted)
+                throw new InvalidOperationException("Cannot create an encoder after the command buffer has been committed.");
             using var pool = new AutoreleasePool();
             var value = new MTLCommandBufferProtocol(Handle).ComputeCommandEncoder();
             return new(objc_retain(new ObjCObject(RequireCreated(value.Handle, "compute command encoder"))).Handle);
         }
 
-        public void Commit() => new MTLCommandBufferProtocol(Handle).Commit();
+        public void Commit()
+        {
+            if (Status >= MTLCommandBufferStatus.MTLCommandBufferStatusCommitted)
+                throw new InvalidOperationException("The command buffer has already been committed.");
+            new MTLCommandBufferProtocol(Handle).Commit();
+        }
 
         /// <summary>Blocks until previously committed work finishes; throws on GPU execution failure.</summary>
         public void WaitUntilCompleted()
@@ -230,7 +280,12 @@ public static unsafe partial class Metal
             new MTLComputeCommandEncoderProtocol(Handle).DispatchThreadgroupsThreadsPerThreadgroup(threadgroupsPerGrid, threadsPerThreadgroup);
         }
 
-        public void EndEncoding() => new MTLComputeCommandEncoderProtocol(Handle).AsMTLCommandEncoderProtocol.EndEncoding();
+        public void EndEncoding()
+        {
+            RequireHandle(Handle);
+            new MTLComputeCommandEncoderProtocol(Handle).AsMTLCommandEncoderProtocol.EndEncoding();
+        }
+
         public void Dispose() => Release(Handle);
     }
 

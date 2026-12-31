@@ -269,6 +269,67 @@ public sealed unsafe class BlockTests
         Assert.Throws<ArgumentNullException>(() => new ObjCBlock(null!));
         using var block = new ObjCBlock(static () => { });
         Assert.Throws<ArgumentNullException>(() => block.WithHandle(null!));
+        Assert.Throws<ArgumentNullException>(() => block.WithHandle(0, null!));
+    }
+
+    [TestMethod]
+    public void WarmedWithHandleStateAndDispatchAllocateNoManagedMemory()
+    {
+        var calls = new StrongBox<int>();
+        using var block = new ObjCBlock(new Capture(calls).Invoke);
+        var queue = CreateQueue();
+        try
+        {
+            Action<nint, nint> dispatch = static (pointer, q) => DispatchSync(q, pointer);
+            block.WithHandle(queue, dispatch);
+            var before = GC.GetAllocatedBytesForCurrentThread();
+            for (var i = 0; i < 1_000; i++)
+            {
+                block.WithHandle(queue, dispatch);
+            }
+            var bytes = GC.GetAllocatedBytesForCurrentThread() - before;
+            Assert.AreEqual(1_001, calls.Value);
+            Assert.AreEqual(0L, bytes);
+            Assert.IsNull(block.Exception);
+        }
+        finally
+        {
+            DispatchRelease(queue);
+        }
+    }
+
+    [TestMethod]
+    public void GeneratedFoundationOperationOwnsCopiedBlock()
+    {
+        if (!OperatingSystem.IsMacOSVersionAtLeast(26) || RuntimeInformation.ProcessArchitecture != Architecture.Arm64)
+        {
+            Assert.Inconclusive("Generated Foundation bindings target macOS 26 arm64.");
+        }
+
+        var calls = new StrongBox<int>();
+        var (block, capture) = CreateTrackedBlock(calls);
+        try
+        {
+            using (var pool = new AutoreleasePool())
+            {
+                Foundation.NSBlockOperation operation = default;
+                block.WithHandle(pointer => operation = Foundation.NSBlockOperation.BlockOperationWithBlock(pointer));
+                Assert.AreNotEqual((nint)0, operation.Handle);
+                block.Dispose();
+                Collect();
+                Assert.IsTrue(IsAlive(capture), "NSBlockOperation must retain its copied block after ObjCBlock disposal.");
+                operation.AsNSOperation.Start();
+                Assert.AreEqual(1, calls.Value);
+            }
+
+            Collect();
+            Assert.IsFalse(IsAlive(capture), "Draining the pool must release NSBlockOperation and its block copy.");
+            Assert.IsNull(block.Exception);
+        }
+        finally
+        {
+            block.Dispose();
+        }
     }
 
     private sealed class Capture(StrongBox<int>? counter)

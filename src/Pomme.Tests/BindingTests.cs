@@ -21,9 +21,13 @@ public sealed unsafe class BindingTests
         Assert.AreEqual(expected, value.ToString());
         Assert.AreEqual(expected, NSString.StringWithString(value).ToString());
         Assert.AreEqual((ushort)'ô', value.CharacterAtIndex(1));
-        Assert.AreEqual(string.Empty, NSString.FromUtf8([]).ToString());
+        var empty = NSString.FromUtf8([]);
+        Assert.AreNotEqual((nint)0, empty.Handle);
+        Assert.AreEqual((nuint)0, empty.Length());
+        Assert.AreEqual(string.Empty, empty.ToString());
         Assert.AreEqual((nint)0, NSString.FromUtf8([0xff]).Handle);
         Assert.AreEqual((nuint)0, default(NSString).Length());
+        Assert.AreEqual(string.Empty, default(NSString).ToString());
     }
 
     [TestMethod]
@@ -48,6 +52,8 @@ public sealed unsafe class BindingTests
         Assert.AreEqual(value.Handle, obj.Handle);
         Assert.AreEqual(value.Handle, value.AsNSSecureCodingProtocol.AsNSCodingProtocol.Handle);
         Assert.IsTrue(obj.ConformsToProtocol(NSCopyingProtocol.Protocol));
+        Assert.IsTrue(obj.CanInvoke_DebugDescription());
+        Assert.IsFalse(default(NSObjectProtocol).CanInvoke_DebugDescription());
         Assert.IsTrue(obj.RespondsToSelector(NSSelectorFromString(NSString.FromUtf8("length"u8))));
         Assert.IsFalse(obj.RespondsToSelector(NSSelectorFromString(NSString.FromUtf8("pommeMissingMethod:"u8))));
         var copy = value.AsNSCopyingProtocol.CopyWithZone(null);

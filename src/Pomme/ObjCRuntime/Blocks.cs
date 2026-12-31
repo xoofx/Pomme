@@ -23,7 +23,7 @@ namespace Pomme;
 /// Objective-C exception handling, and arm64e pointer authentication are not implemented.
 /// </remarks>
 [SupportedOSPlatform("macos")]
-public sealed unsafe class ObjCBlock : IDisposable
+public sealed unsafe partial class ObjCBlock : IDisposable
 {
     private const string SystemLibrary = "/usr/lib/libSystem.B.dylib";
     private readonly BlockHandle _handle;
@@ -67,6 +67,11 @@ public sealed unsafe class ObjCBlock : IDisposable
 
             _handle.Initialize(copy);
         }
+        catch
+        {
+            _handle.Dispose();
+            throw;
+        }
         finally
         {
             // Drop the temporary stack literal's root, not the native copy's root.
@@ -89,11 +94,25 @@ public sealed unsafe class ObjCBlock : IDisposable
     public void WithHandle(Action<nint> use)
     {
         ArgumentNullException.ThrowIfNull(use);
+        WithHandle(use, static (pointer, action) => action(pointer));
+    }
+
+    /// <summary>Calls <paramref name="use"/> with a borrowed native block pointer and caller state without closure allocations.</summary>
+    /// <remarks>
+    /// The pointer remains valid until <paramref name="use"/> returns, even if this owner is
+    /// concurrently or reentrantly disposed. Do not release it or retain the raw pointer.
+    /// A native API that uses it after returning must make its own Block_copy and eventually
+    /// Block_release it. Do not pass an async delegate: the lease ends at its first suspension.
+    /// Exceptions from <paramref name="use"/> propagate normally on the managed caller's stack.
+    /// </remarks>
+    public void WithHandle<TState>(TState state, Action<nint, TState> use)
+    {
+        ArgumentNullException.ThrowIfNull(use);
         var added = false;
         try
         {
             _handle.DangerousAddRef(ref added);
-            use(_handle.DangerousGetHandle());
+            use(_handle.DangerousGetHandle(), state);
         }
         finally
         {
@@ -166,9 +185,15 @@ public sealed unsafe class ObjCBlock : IDisposable
 
         internal void Release(nint context)
         {
-            if (Interlocked.Decrement(ref References) == 0)
+            var remaining = Interlocked.Decrement(ref References);
+            if (remaining < 0)
             {
-                Callback = null;
+                Environment.FailFast("Managed block reference count underflowed.");
+            }
+
+            if (remaining == 0)
+            {
+                Volatile.Write(ref Callback, null);
                 GCHandle.FromIntPtr(context).Free();
             }
         }
@@ -183,9 +208,11 @@ public sealed unsafe class ObjCBlock : IDisposable
         try
         {
             var state = GetState(block);
+            var callback = Volatile.Read(ref state.Callback)
+                ?? throw new InvalidOperationException("Managed block callback was already released.");
             try
             {
-                state.Callback!();
+                callback();
             }
             catch (Exception exception)
             {
@@ -248,9 +275,11 @@ public sealed unsafe class ObjCBlock : IDisposable
         }
     }
 
-    [DllImport(SystemLibrary, EntryPoint = "_Block_copy", CallingConvention = CallingConvention.Cdecl)]
-    private static extern nint BlockCopy(nint block);
+    [LibraryImport(SystemLibrary, EntryPoint = "_Block_copy")]
+    [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+    private static partial nint BlockCopy(nint block);
 
-    [DllImport(SystemLibrary, EntryPoint = "_Block_release", CallingConvention = CallingConvention.Cdecl)]
-    private static extern void BlockRelease(nint block);
+    [LibraryImport(SystemLibrary, EntryPoint = "_Block_release")]
+    [UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+    private static partial void BlockRelease(nint block);
 }
