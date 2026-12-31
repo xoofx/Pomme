@@ -1,6 +1,6 @@
 ---
 title: Consolidate Pomme for application use
-status: in-progress
+status: done
 created: 2026-12-31
 summary: Harden the public surface and validate real native consumers before release.
 ---
@@ -26,4 +26,4 @@ verify the exposed surface independently. Push reviewed increments to main.
 - [x] Inherited factories and hosted export verification
 - [x] Metal lifetime and release review findings
 - [x] 7. User guide, reviews, CI, consumer checks and reconciliation
-- [ ] 8. Release Pomme 0.1.0 and verify the tag workflow
+- [x] 8. Release Pomme 0.1.0 and verify the tag workflow and NuGet downloads
