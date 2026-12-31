@@ -120,11 +120,11 @@ public static unsafe partial class AppKit
         public static bool CanInitWithPasteboard(AppKit.NSPasteboard pasteboard) =>
             PommeAppKitDispatch.msg_nint_nint_nint_bool(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CanInitWithPasteboard.Value, Native.Library, "canInitWithPasteboard:"u8), pasteboard.Handle);
         private static class Cache_InitWithCGImageSize { internal static nint Value; }
-        public NSImage InitWithCGImageSize(void* cgImage, CoreFoundation.CGSize size) =>
+        public NSImage InitWithCGImageSize(CoreGraphics.CGImageRef cgImage, CoreFoundation.CGSize size) =>
             new NSImage(PommeAppKitDispatch.msg_nint_nint_ptr_CoreFoundation_CGSize_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithCGImageSize.Value, Native.Library, "initWithCGImage:size:"u8), cgImage, size));
         private static class Cache_CGImageForProposedRectContextHints { internal static nint Value; }
-        public void* CGImageForProposedRectContextHints(CoreFoundation.CGRect* proposedDestRect, AppKit.NSGraphicsContext referenceContext, Foundation.NSDictionary hints) =>
-            PommeAppKitDispatch.msg_nint_nint_ptr_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_CGImageForProposedRectContextHints.Value, Native.Library, "CGImageForProposedRect:context:hints:"u8), proposedDestRect, referenceContext.Handle, hints.Handle);
+        public CoreGraphics.CGImageRef CGImageForProposedRectContextHints(CoreFoundation.CGRect* proposedDestRect, AppKit.NSGraphicsContext referenceContext, Foundation.NSDictionary hints) =>
+            (CoreGraphics.CGImageRef)PommeAppKitDispatch.msg_nint_nint_ptr_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_CGImageForProposedRectContextHints.Value, Native.Library, "CGImageForProposedRect:context:hints:"u8), proposedDestRect, referenceContext.Handle, hints.Handle);
         private static class Cache_BestRepresentationForRectContextHints { internal static nint Value; }
         public AppKit.NSImageRep BestRepresentationForRectContextHints(CoreFoundation.CGRect rect, AppKit.NSGraphicsContext referenceContext, Foundation.NSDictionary hints) =>
             new AppKit.NSImageRep(PommeAppKitDispatch.msg_nint_nint_CoreFoundation_CGRect_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_BestRepresentationForRectContextHints.Value, Native.Library, "bestRepresentationForRect:context:hints:"u8), rect, referenceContext.Handle, hints.Handle));
@@ -255,7 +255,7 @@ public static unsafe partial class AppKit
         public static Foundation.NSArray ImagePasteboardTypes() =>
             new Foundation.NSArray(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ImagePasteboardTypes.Value, Native.Library, "imagePasteboardTypes"u8)));
         private static class Cache_InitWithIconRef { internal static nint Value; }
-        public NSImage InitWithIconRef(void* iconRef) =>
+        public NSImage InitWithIconRef(CoreServices.IconRef iconRef) =>
             new NSImage(PommeAppKitDispatch.msg_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithIconRef.Value, Native.Library, "initWithIconRef:"u8), iconRef));
         private static class Cache_BestRepresentationForDevice { internal static nint Value; }
         public AppKit.NSImageRep BestRepresentationForDevice(Foundation.NSDictionary deviceDescription) =>
@@ -748,7 +748,7 @@ public static unsafe partial class AppKit
         public void DrawSwatchInRect(CoreFoundation.CGRect rect) =>
             PommeAppKitDispatch.msg_nint_nint_CoreFoundation_CGRect_void(Handle, ObjCRuntime.Selector(ref Cache_DrawSwatchInRect.Value, Native.Library, "drawSwatchInRect:"u8), rect);
         private static class Cache_ColorWithCGColor { internal static nint Value; }
-        public static AppKit.NSColor ColorWithCGColor(void* cgColor) =>
+        public static AppKit.NSColor ColorWithCGColor(CoreGraphics.CGColorRef cgColor) =>
             new AppKit.NSColor(PommeAppKitDispatch.msg_nint_nint_ptr_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ColorWithCGColor.Value, Native.Library, "colorWithCGColor:"u8), cgColor));
         private static class Cache_Type { internal static nint Value; }
         public AppKit.NSColorType Type() =>
@@ -1119,7 +1119,7 @@ public static unsafe partial class AppKit
         public NSColorSpace InitWithColorSyncProfile(void* prof) =>
             new NSColorSpace(PommeAppKitDispatch.msg_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithColorSyncProfile.Value, Native.Library, "initWithColorSyncProfile:"u8), prof));
         private static class Cache_InitWithCGColorSpace { internal static nint Value; }
-        public NSColorSpace InitWithCGColorSpace(void* cgColorSpace) =>
+        public NSColorSpace InitWithCGColorSpace(CoreGraphics.CGColorSpaceRef cgColorSpace) =>
             new NSColorSpace(PommeAppKitDispatch.msg_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithCGColorSpace.Value, Native.Library, "initWithCGColorSpace:"u8), cgColorSpace));
         private static class Cache_AvailableColorSpacesWithModel { internal static nint Value; }
         public static Foundation.NSArray AvailableColorSpacesWithModel(AppKit.NSColorSpaceModel model) =>
@@ -1326,8 +1326,8 @@ public static unsafe partial class AppKit
         public static AppKit.NSImageRep ImageRepWithPasteboard(AppKit.NSPasteboard pasteboard) =>
             new AppKit.NSImageRep(PommeAppKitDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ImageRepWithPasteboard.Value, Native.Library, "imageRepWithPasteboard:"u8), pasteboard.Handle));
         private static class Cache_CGImageForProposedRectContextHints { internal static nint Value; }
-        public void* CGImageForProposedRectContextHints(CoreFoundation.CGRect* proposedDestRect, AppKit.NSGraphicsContext context, Foundation.NSDictionary hints) =>
-            PommeAppKitDispatch.msg_nint_nint_ptr_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_CGImageForProposedRectContextHints.Value, Native.Library, "CGImageForProposedRect:context:hints:"u8), proposedDestRect, context.Handle, hints.Handle);
+        public CoreGraphics.CGImageRef CGImageForProposedRectContextHints(CoreFoundation.CGRect* proposedDestRect, AppKit.NSGraphicsContext context, Foundation.NSDictionary hints) =>
+            (CoreGraphics.CGImageRef)PommeAppKitDispatch.msg_nint_nint_ptr_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_CGImageForProposedRectContextHints.Value, Native.Library, "CGImageForProposedRect:context:hints:"u8), proposedDestRect, context.Handle, hints.Handle);
         private static class Cache_Size { internal static nint Value; }
         public CoreFoundation.CGSize Size() =>
             PommeAppKitDispatch.msg_nint_nint_CoreFoundation_CGSize(Handle, ObjCRuntime.Selector(ref Cache_Size.Value, Native.Library, "size"u8));
@@ -1414,7 +1414,7 @@ public static unsafe partial class AppKit
         public static AppKit.NSGraphicsContext GraphicsContextWithBitmapImageRep(AppKit.NSBitmapImageRep bitmapRep) =>
             new AppKit.NSGraphicsContext(PommeAppKitDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_GraphicsContextWithBitmapImageRep.Value, Native.Library, "graphicsContextWithBitmapImageRep:"u8), bitmapRep.Handle));
         private static class Cache_GraphicsContextWithCGContextFlipped { internal static nint Value; }
-        public static AppKit.NSGraphicsContext GraphicsContextWithCGContextFlipped(void* graphicsPort, bool initialFlippedState) =>
+        public static AppKit.NSGraphicsContext GraphicsContextWithCGContextFlipped(CoreGraphics.CGContextRef graphicsPort, bool initialFlippedState) =>
             new AppKit.NSGraphicsContext(PommeAppKitDispatch.msg_nint_nint_ptr_bool_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_GraphicsContextWithCGContextFlipped.Value, Native.Library, "graphicsContextWithCGContext:flipped:"u8), graphicsPort, initialFlippedState));
         private static class Cache_CurrentContextDrawingToScreen { internal static nint Value; }
         public static bool CurrentContextDrawingToScreen() =>
@@ -1536,7 +1536,7 @@ public static unsafe partial class AppKit
         public NSBitmapImageRep InitWithBitmapDataPlanesPixelsWidePixelsHighBitsPerSampleSamplesPerPixelHasAlphaIsPlanarColorSpaceNameBitmapFormatBytesPerRowBitsPerPixel(byte** planes, nint width, nint height, nint bps, nint spp, bool alpha, bool isPlanar, Foundation.NSString colorSpaceName, AppKit.NSBitmapFormat bitmapFormat, nint rBytes, nint pBits) =>
             new NSBitmapImageRep(PommeAppKitDispatch.msg_nint_nint_ptr_nint_nint_nint_nint_bool_bool_nint_ulong_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithBitmapDataPlanesPixelsWidePixelsHighBitsPerSampleSamplesPerPixelHasAlphaIsPlanarColorSpaceNameBitmapFormatBytesPerRowBitsPerPixel.Value, Native.Library, "initWithBitmapDataPlanes:pixelsWide:pixelsHigh:bitsPerSample:samplesPerPixel:hasAlpha:isPlanar:colorSpaceName:bitmapFormat:bytesPerRow:bitsPerPixel:"u8), planes, width, height, bps, spp, alpha, isPlanar, colorSpaceName.Handle, (ulong)bitmapFormat, rBytes, pBits));
         private static class Cache_InitWithCGImage { internal static nint Value; }
-        public NSBitmapImageRep InitWithCGImage(void* cgImage) =>
+        public NSBitmapImageRep InitWithCGImage(CoreGraphics.CGImageRef cgImage) =>
             new NSBitmapImageRep(PommeAppKitDispatch.msg_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithCGImage.Value, Native.Library, "initWithCGImage:"u8), cgImage));
         private static class Cache_InitWithCIImage { internal static nint Value; }
         public NSBitmapImageRep InitWithCIImage(CoreImage.CIImage ciImage) =>
@@ -4093,7 +4093,7 @@ public static unsafe partial class AppKit
         public static AppKit.NSEvent EventWithEventRef(void* eventRef) =>
             new AppKit.NSEvent(PommeAppKitDispatch.msg_nint_nint_ptr_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_EventWithEventRef.Value, Native.Library, "eventWithEventRef:"u8), eventRef));
         private static class Cache_EventWithCGEvent { internal static nint Value; }
-        public static AppKit.NSEvent EventWithCGEvent(void* cgEvent) =>
+        public static AppKit.NSEvent EventWithCGEvent(CoreGraphics.CGEventRef cgEvent) =>
             new AppKit.NSEvent(PommeAppKitDispatch.msg_nint_nint_ptr_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_EventWithCGEvent.Value, Native.Library, "eventWithCGEvent:"u8), cgEvent));
         private static class Cache_TouchesMatchingPhaseInView { internal static nint Value; }
         public Foundation.NSSet TouchesMatchingPhaseInView(AppKit.NSTouchPhase phase, AppKit.NSView view) =>
@@ -11316,7 +11316,7 @@ public static unsafe partial class AppKit
         public void InvalidateLayout() =>
             PommeAppKitDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_InvalidateLayout.Value, Native.Library, "invalidateLayout"u8));
         private static class Cache_DrawAtPointInContext { internal static nint Value; }
-        public void DrawAtPointInContext(CoreFoundation.CGPoint point, void* context) =>
+        public void DrawAtPointInContext(CoreFoundation.CGPoint point, CoreGraphics.CGContextRef context) =>
             PommeAppKitDispatch.msg_nint_nint_CoreFoundation_CGPoint_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_DrawAtPointInContext.Value, Native.Library, "drawAtPoint:inContext:"u8), point, context);
         private static class Cache_FrameForTextAttachmentAtLocation { internal static nint Value; }
         public CoreFoundation.CGRect FrameForTextAttachmentAtLocation(AppKit.NSTextLocationProtocol location) =>
@@ -11391,7 +11391,7 @@ public static unsafe partial class AppKit
         public NSTextLineFragment InitWithStringAttributesRange(Foundation.NSString @string, Foundation.NSDictionary attributes, Foundation.NSRange range) =>
             new NSTextLineFragment(PommeAppKitDispatch.msg_nint_nint_nint_nint_Foundation_NSRange_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithStringAttributesRange.Value, Native.Library, "initWithString:attributes:range:"u8), @string.Handle, attributes.Handle, range));
         private static class Cache_DrawAtPointInContext { internal static nint Value; }
-        public void DrawAtPointInContext(CoreFoundation.CGPoint point, void* context) =>
+        public void DrawAtPointInContext(CoreFoundation.CGPoint point, CoreGraphics.CGContextRef context) =>
             PommeAppKitDispatch.msg_nint_nint_CoreFoundation_CGPoint_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_DrawAtPointInContext.Value, Native.Library, "drawAtPoint:inContext:"u8), point, context);
         private static class Cache_LocationForCharacterAtIndex { internal static nint Value; }
         public CoreFoundation.CGPoint LocationForCharacterAtIndex(nint index) =>
@@ -11970,7 +11970,7 @@ public static unsafe partial class AppKit
         public void DrawGlyphsForGlyphRangeAtPoint(Foundation.NSRange glyphsToShow, CoreFoundation.CGPoint origin) =>
             PommeAppKitDispatch.msg_nint_nint_Foundation_NSRange_CoreFoundation_CGPoint_void(Handle, ObjCRuntime.Selector(ref Cache_DrawGlyphsForGlyphRangeAtPoint.Value, Native.Library, "drawGlyphsForGlyphRange:atPoint:"u8), glyphsToShow, origin);
         private static class Cache_ShowCGGlyphsPositionsCountFontTextMatrixAttributesInContext { internal static nint Value; }
-        public void ShowCGGlyphsPositionsCountFontTextMatrixAttributesInContext(ushort* glyphs, CoreFoundation.CGPoint* positions, nint glyphCount, AppKit.NSFont font, CoreFoundation.CGAffineTransform textMatrix, Foundation.NSDictionary attributes, void* CGContext) =>
+        public void ShowCGGlyphsPositionsCountFontTextMatrixAttributesInContext(ushort* glyphs, CoreFoundation.CGPoint* positions, nint glyphCount, AppKit.NSFont font, CoreFoundation.CGAffineTransform textMatrix, Foundation.NSDictionary attributes, CoreGraphics.CGContextRef CGContext) =>
             PommeAppKitDispatch.msg_nint_nint_ptr_ptr_nint_nint_CoreFoundation_CGAffineTransform_nint_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_ShowCGGlyphsPositionsCountFontTextMatrixAttributesInContext.Value, Native.Library, "showCGGlyphs:positions:count:font:textMatrix:attributes:inContext:"u8), glyphs, positions, glyphCount, font.Handle, textMatrix, attributes.Handle, CGContext);
         private static class Cache_FillBackgroundRectArrayCountForCharacterRangeColor { internal static nint Value; }
         public void FillBackgroundRectArrayCountForCharacterRangeColor(CoreFoundation.CGRect* rectArray, nuint rectCount, Foundation.NSRange charRange, AppKit.NSColor color) =>
@@ -25902,7 +25902,7 @@ public static unsafe partial class AppKit
         public static AppKit.NSBezierPath BezierPathWithRoundedRectXRadiusYRadius(CoreFoundation.CGRect rect, double xRadius, double yRadius) =>
             new AppKit.NSBezierPath(PommeAppKitDispatch.msg_nint_nint_CoreFoundation_CGRect_double_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_BezierPathWithRoundedRectXRadiusYRadius.Value, Native.Library, "bezierPathWithRoundedRect:xRadius:yRadius:"u8), rect, xRadius, yRadius));
         private static class Cache_BezierPathWithCGPath { internal static nint Value; }
-        public static AppKit.NSBezierPath BezierPathWithCGPath(void* cgPath) =>
+        public static AppKit.NSBezierPath BezierPathWithCGPath(CoreGraphics.CGPathRef cgPath) =>
             new AppKit.NSBezierPath(PommeAppKitDispatch.msg_nint_nint_ptr_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_BezierPathWithCGPath.Value, Native.Library, "bezierPathWithCGPath:"u8), cgPath));
         private static class Cache_FillRect { internal static nint Value; }
         public static void FillRect(CoreFoundation.CGRect rect) =>
@@ -37990,14 +37990,14 @@ public static unsafe partial class AppKit
         public static NSTextPreview Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithSnapshotImagePresentationFrameCandidateRects { internal static nint Value; }
-        public NSTextPreview InitWithSnapshotImagePresentationFrameCandidateRects(void* snapshotImage, CoreFoundation.CGRect presentationFrame, Foundation.NSArray candidateRects) =>
+        public NSTextPreview InitWithSnapshotImagePresentationFrameCandidateRects(CoreGraphics.CGImageRef snapshotImage, CoreFoundation.CGRect presentationFrame, Foundation.NSArray candidateRects) =>
             new NSTextPreview(PommeAppKitDispatch.msg_nint_nint_ptr_CoreFoundation_CGRect_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithSnapshotImagePresentationFrameCandidateRects.Value, Native.Library, "initWithSnapshotImage:presentationFrame:candidateRects:"u8), snapshotImage, presentationFrame, candidateRects.Handle));
         private static class Cache_InitWithSnapshotImagePresentationFrame { internal static nint Value; }
-        public NSTextPreview InitWithSnapshotImagePresentationFrame(void* snapshotImage, CoreFoundation.CGRect presentationFrame) =>
+        public NSTextPreview InitWithSnapshotImagePresentationFrame(CoreGraphics.CGImageRef snapshotImage, CoreFoundation.CGRect presentationFrame) =>
             new NSTextPreview(PommeAppKitDispatch.msg_nint_nint_ptr_CoreFoundation_CGRect_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithSnapshotImagePresentationFrame.Value, Native.Library, "initWithSnapshotImage:presentationFrame:"u8), snapshotImage, presentationFrame));
         private static class Cache_PreviewImage { internal static nint Value; }
-        public void* PreviewImage() =>
-            PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_PreviewImage.Value, Native.Library, "previewImage"u8));
+        public CoreGraphics.CGImageRef PreviewImage() =>
+            (CoreGraphics.CGImageRef)PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_PreviewImage.Value, Native.Library, "previewImage"u8));
         private static class Cache_PresentationFrame { internal static nint Value; }
         public CoreFoundation.CGRect PresentationFrame() =>
             PommeAppKitDispatch.msg_nint_nint_CoreFoundation_CGRect(Handle, ObjCRuntime.Selector(ref Cache_PresentationFrame.Value, Native.Library, "presentationFrame"u8));

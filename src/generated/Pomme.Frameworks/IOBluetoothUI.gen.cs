@@ -194,11 +194,11 @@ public static unsafe partial class IOBluetoothUI
         public static int BrowseDevicesAsSheetForWindowOptionsWindow(IOBluetooth.IOBluetoothSDPServiceRecord* outRecord, uint inOptions, AppKit.NSWindow inWindow) =>
             PommeFrameworksDispatch.msg_nint_nint_ptr_uint_nint_int(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_BrowseDevicesAsSheetForWindowOptionsWindow.Value, Native.Library, "browseDevicesAsSheetForWindow:options:window:"u8), outRecord, inOptions, inWindow.Handle);
         private static class Cache_WithServiceBrowserControllerRef { internal static nint Value; }
-        public static IOBluetoothUI.IOBluetoothServiceBrowserController WithServiceBrowserControllerRef(void* serviceBrowserControllerRef) =>
+        public static IOBluetoothUI.IOBluetoothServiceBrowserController WithServiceBrowserControllerRef(IOBluetoothUI.IOBluetoothServiceBrowserControllerRef serviceBrowserControllerRef) =>
             new IOBluetoothUI.IOBluetoothServiceBrowserController(PommeFrameworksDispatch.msg_nint_nint_ptr_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_WithServiceBrowserControllerRef.Value, Native.Library, "withServiceBrowserControllerRef:"u8), serviceBrowserControllerRef));
         private static class Cache_GetServiceBrowserControllerRef { internal static nint Value; }
-        public void* GetServiceBrowserControllerRef() =>
-            PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_GetServiceBrowserControllerRef.Value, Native.Library, "getServiceBrowserControllerRef"u8));
+        public IOBluetoothUI.IOBluetoothServiceBrowserControllerRef GetServiceBrowserControllerRef() =>
+            (IOBluetoothUI.IOBluetoothServiceBrowserControllerRef)PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_GetServiceBrowserControllerRef.Value, Native.Library, "getServiceBrowserControllerRef"u8));
         private static class Cache_Discover { internal static nint Value; }
         public int Discover(IOBluetooth.IOBluetoothSDPServiceRecord* outRecord) =>
             PommeFrameworksDispatch.msg_nint_nint_ptr_int(Handle, ObjCRuntime.Selector(ref Cache_Discover.Value, Native.Library, "discover:"u8), outRecord);
@@ -454,18 +454,39 @@ public static unsafe partial class IOBluetoothUI
         kBluetoothKeyboardJISReturn = unchecked((uint)2),
         kBluetoothKeyboardNoReturn = unchecked((uint)3),
     }
+    /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
+    public readonly partial record struct IOBluetoothDeviceSelectorControllerRef(nint Handle)
+    {
+        public bool IsNull => Handle == 0;
+        public static implicit operator void*(IOBluetoothDeviceSelectorControllerRef value) => (void*)value.Handle;
+        public static explicit operator IOBluetoothDeviceSelectorControllerRef(void* pointer) => new((nint)pointer);
+    }
+    /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
+    public readonly partial record struct IOBluetoothPairingControllerRef(nint Handle)
+    {
+        public bool IsNull => Handle == 0;
+        public static implicit operator void*(IOBluetoothPairingControllerRef value) => (void*)value.Handle;
+        public static explicit operator IOBluetoothPairingControllerRef(void* pointer) => new((nint)pointer);
+    }
+    /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
+    public readonly partial record struct IOBluetoothServiceBrowserControllerRef(nint Handle)
+    {
+        public bool IsNull => Handle == 0;
+        public static implicit operator void*(IOBluetoothServiceBrowserControllerRef value) => (void*)value.Handle;
+        public static explicit operator IOBluetoothServiceBrowserControllerRef(void* pointer) => new((nint)pointer);
+    }
     public const uint kIOBluetoothServiceBrowserControllerOptionsNone = unchecked((uint)0);
     public const uint kIOBluetoothServiceBrowserControllerOptionsAutoStartInquiry = unchecked((uint)1);
     public const uint kIOBluetoothServiceBrowserControllerOptionsDisconnectWhenDone = unchecked((uint)2);
     public const int kIOBluetoothUISuccess = unchecked((int)-1000);
     public const int kIOBluetoothUIUserCanceledErr = unchecked((int)-1001);
     private static class Cache_IOBluetoothValidateHardwareWithDescription { internal static nint Value; }
-    public static int IOBluetoothValidateHardwareWithDescription(void* cancelButtonTitle, void* descriptionText) =>
+    public static int IOBluetoothValidateHardwareWithDescription(CoreFoundation.CFStringRef cancelButtonTitle, CoreFoundation.CFStringRef descriptionText) =>
         PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_IOBluetoothValidateHardwareWithDescription.Value, Native.Library, "IOBluetoothValidateHardwareWithDescription"), cancelButtonTitle, descriptionText, "IOBluetoothValidateHardwareWithDescription");
     private static class Cache_IOBluetoothGetPairingController { internal static nint Value; }
-    public static void* IOBluetoothGetPairingController() =>
-        PommeFrameworksDispatch.call_ptr(ObjCRuntime.Export(ref Cache_IOBluetoothGetPairingController.Value, Native.Library, "IOBluetoothGetPairingController"), "IOBluetoothGetPairingController");
+    public static IOBluetoothUI.IOBluetoothPairingControllerRef IOBluetoothGetPairingController() =>
+        (IOBluetoothUI.IOBluetoothPairingControllerRef)PommeFrameworksDispatch.call_ptr(ObjCRuntime.Export(ref Cache_IOBluetoothGetPairingController.Value, Native.Library, "IOBluetoothGetPairingController"), "IOBluetoothGetPairingController");
     private static class Cache_IOBluetoothGetDeviceSelectorController { internal static nint Value; }
-    public static void* IOBluetoothGetDeviceSelectorController() =>
-        PommeFrameworksDispatch.call_ptr(ObjCRuntime.Export(ref Cache_IOBluetoothGetDeviceSelectorController.Value, Native.Library, "IOBluetoothGetDeviceSelectorController"), "IOBluetoothGetDeviceSelectorController");
+    public static IOBluetoothUI.IOBluetoothDeviceSelectorControllerRef IOBluetoothGetDeviceSelectorController() =>
+        (IOBluetoothUI.IOBluetoothDeviceSelectorControllerRef)PommeFrameworksDispatch.call_ptr(ObjCRuntime.Export(ref Cache_IOBluetoothGetDeviceSelectorController.Value, Native.Library, "IOBluetoothGetDeviceSelectorController"), "IOBluetoothGetDeviceSelectorController");
 }

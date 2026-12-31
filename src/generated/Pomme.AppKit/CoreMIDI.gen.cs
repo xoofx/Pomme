@@ -152,7 +152,7 @@ public static unsafe partial class CoreMIDI
         [FieldOffset(4)] public uint messageSize;
         [FieldOffset(8)] public uint @object;
         [FieldOffset(12)] public CoreMIDI.MIDIObjectType objectType;
-        [FieldOffset(16)] public void* propertyName;
+        [FieldOffset(16)] public CoreFoundation.CFStringRef propertyName;
     }
     [StructLayout(LayoutKind.Explicit, Size = 16, Pack = 4)]
     public partial struct MIDIIOErrorNotification
@@ -1323,25 +1323,25 @@ public static unsafe partial class CoreMIDI
     public const int kMIDIInvalidUniqueID = unchecked((int)0);
     public const uint kMIDIThruConnection_MaxEndpoints = unchecked((uint)8);
     private static class Cache_MIDIClientCreate { internal static nint Value; }
-    public static int MIDIClientCreate(void* name, void* notifyProc, void* notifyRefCon, uint* outClient) =>
+    public static int MIDIClientCreate(CoreFoundation.CFStringRef name, void* notifyProc, void* notifyRefCon, uint* outClient) =>
         PommeAppKitDispatch.call_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_MIDIClientCreate.Value, Native.Library, "MIDIClientCreate"), name, notifyProc, notifyRefCon, outClient, "MIDIClientCreate");
     private static class Cache_MIDIClientCreateWithBlock { internal static nint Value; }
-    public static int MIDIClientCreateWithBlock(void* name, uint* outClient, nint notifyBlock) =>
+    public static int MIDIClientCreateWithBlock(CoreFoundation.CFStringRef name, uint* outClient, nint notifyBlock) =>
         PommeAppKitDispatch.call_ptr_ptr_nint_int(ObjCRuntime.Export(ref Cache_MIDIClientCreateWithBlock.Value, Native.Library, "MIDIClientCreateWithBlock"), name, outClient, notifyBlock, "MIDIClientCreateWithBlock");
     private static class Cache_MIDIClientDispose { internal static nint Value; }
     public static int MIDIClientDispose(uint client) =>
         PommeAppKitDispatch.call_uint_int(ObjCRuntime.Export(ref Cache_MIDIClientDispose.Value, Native.Library, "MIDIClientDispose"), client, "MIDIClientDispose");
     private static class Cache_MIDIInputPortCreateWithProtocol { internal static nint Value; }
-    public static int MIDIInputPortCreateWithProtocol(uint client, void* portName, CoreMIDI.MIDIProtocolID protocol, uint* outPort, nint receiveBlock) =>
+    public static int MIDIInputPortCreateWithProtocol(uint client, CoreFoundation.CFStringRef portName, CoreMIDI.MIDIProtocolID protocol, uint* outPort, nint receiveBlock) =>
         PommeAppKitDispatch.call_uint_ptr_int_ptr_nint_int(ObjCRuntime.Export(ref Cache_MIDIInputPortCreateWithProtocol.Value, Native.Library, "MIDIInputPortCreateWithProtocol"), client, portName, (int)protocol, outPort, receiveBlock, "MIDIInputPortCreateWithProtocol");
     private static class Cache_MIDIInputPortCreate { internal static nint Value; }
-    public static int MIDIInputPortCreate(uint client, void* portName, void* readProc, void* refCon, uint* outPort) =>
+    public static int MIDIInputPortCreate(uint client, CoreFoundation.CFStringRef portName, void* readProc, void* refCon, uint* outPort) =>
         PommeAppKitDispatch.call_uint_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_MIDIInputPortCreate.Value, Native.Library, "MIDIInputPortCreate"), client, portName, readProc, refCon, outPort, "MIDIInputPortCreate");
     private static class Cache_MIDIInputPortCreateWithBlock { internal static nint Value; }
-    public static int MIDIInputPortCreateWithBlock(uint client, void* portName, uint* outPort, nint readBlock) =>
+    public static int MIDIInputPortCreateWithBlock(uint client, CoreFoundation.CFStringRef portName, uint* outPort, nint readBlock) =>
         PommeAppKitDispatch.call_uint_ptr_ptr_nint_int(ObjCRuntime.Export(ref Cache_MIDIInputPortCreateWithBlock.Value, Native.Library, "MIDIInputPortCreateWithBlock"), client, portName, outPort, readBlock, "MIDIInputPortCreateWithBlock");
     private static class Cache_MIDIOutputPortCreate { internal static nint Value; }
-    public static int MIDIOutputPortCreate(uint client, void* portName, uint* outPort) =>
+    public static int MIDIOutputPortCreate(uint client, CoreFoundation.CFStringRef portName, uint* outPort) =>
         PommeAppKitDispatch.call_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_MIDIOutputPortCreate.Value, Native.Library, "MIDIOutputPortCreate"), client, portName, outPort, "MIDIOutputPortCreate");
     private static class Cache_MIDIPortDispose { internal static nint Value; }
     public static int MIDIPortDispose(uint port) =>
@@ -1395,19 +1395,19 @@ public static unsafe partial class CoreMIDI
     public static int MIDIEndpointGetEntity(uint inEndpoint, uint* outEntity) =>
         PommeAppKitDispatch.call_uint_ptr_int(ObjCRuntime.Export(ref Cache_MIDIEndpointGetEntity.Value, Native.Library, "MIDIEndpointGetEntity"), inEndpoint, outEntity, "MIDIEndpointGetEntity");
     private static class Cache_MIDIDestinationCreateWithProtocol { internal static nint Value; }
-    public static int MIDIDestinationCreateWithProtocol(uint client, void* name, CoreMIDI.MIDIProtocolID protocol, uint* outDest, nint readBlock) =>
+    public static int MIDIDestinationCreateWithProtocol(uint client, CoreFoundation.CFStringRef name, CoreMIDI.MIDIProtocolID protocol, uint* outDest, nint readBlock) =>
         PommeAppKitDispatch.call_uint_ptr_int_ptr_nint_int(ObjCRuntime.Export(ref Cache_MIDIDestinationCreateWithProtocol.Value, Native.Library, "MIDIDestinationCreateWithProtocol"), client, name, (int)protocol, outDest, readBlock, "MIDIDestinationCreateWithProtocol");
     private static class Cache_MIDIDestinationCreate { internal static nint Value; }
-    public static int MIDIDestinationCreate(uint client, void* name, void* readProc, void* refCon, uint* outDest) =>
+    public static int MIDIDestinationCreate(uint client, CoreFoundation.CFStringRef name, void* readProc, void* refCon, uint* outDest) =>
         PommeAppKitDispatch.call_uint_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_MIDIDestinationCreate.Value, Native.Library, "MIDIDestinationCreate"), client, name, readProc, refCon, outDest, "MIDIDestinationCreate");
     private static class Cache_MIDIDestinationCreateWithBlock { internal static nint Value; }
-    public static int MIDIDestinationCreateWithBlock(uint client, void* name, uint* outDest, nint readBlock) =>
+    public static int MIDIDestinationCreateWithBlock(uint client, CoreFoundation.CFStringRef name, uint* outDest, nint readBlock) =>
         PommeAppKitDispatch.call_uint_ptr_ptr_nint_int(ObjCRuntime.Export(ref Cache_MIDIDestinationCreateWithBlock.Value, Native.Library, "MIDIDestinationCreateWithBlock"), client, name, outDest, readBlock, "MIDIDestinationCreateWithBlock");
     private static class Cache_MIDISourceCreateWithProtocol { internal static nint Value; }
-    public static int MIDISourceCreateWithProtocol(uint client, void* name, CoreMIDI.MIDIProtocolID protocol, uint* outSrc) =>
+    public static int MIDISourceCreateWithProtocol(uint client, CoreFoundation.CFStringRef name, CoreMIDI.MIDIProtocolID protocol, uint* outSrc) =>
         PommeAppKitDispatch.call_uint_ptr_int_ptr_int(ObjCRuntime.Export(ref Cache_MIDISourceCreateWithProtocol.Value, Native.Library, "MIDISourceCreateWithProtocol"), client, name, (int)protocol, outSrc, "MIDISourceCreateWithProtocol");
     private static class Cache_MIDISourceCreate { internal static nint Value; }
-    public static int MIDISourceCreate(uint client, void* name, uint* outSrc) =>
+    public static int MIDISourceCreate(uint client, CoreFoundation.CFStringRef name, uint* outSrc) =>
         PommeAppKitDispatch.call_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_MIDISourceCreate.Value, Native.Library, "MIDISourceCreate"), client, name, outSrc, "MIDISourceCreate");
     private static class Cache_MIDIEndpointDispose { internal static nint Value; }
     public static int MIDIEndpointDispose(uint endpt) =>
@@ -1419,34 +1419,34 @@ public static unsafe partial class CoreMIDI
     public static uint MIDIGetExternalDevice(ulong deviceIndex0) =>
         PommeAppKitDispatch.call_ulong_uint(ObjCRuntime.Export(ref Cache_MIDIGetExternalDevice.Value, Native.Library, "MIDIGetExternalDevice"), deviceIndex0, "MIDIGetExternalDevice");
     private static class Cache_MIDIObjectGetIntegerProperty { internal static nint Value; }
-    public static int MIDIObjectGetIntegerProperty(uint obj, void* propertyID, int* outValue) =>
+    public static int MIDIObjectGetIntegerProperty(uint obj, CoreFoundation.CFStringRef propertyID, int* outValue) =>
         PommeAppKitDispatch.call_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_MIDIObjectGetIntegerProperty.Value, Native.Library, "MIDIObjectGetIntegerProperty"), obj, propertyID, outValue, "MIDIObjectGetIntegerProperty");
     private static class Cache_MIDIObjectSetIntegerProperty { internal static nint Value; }
-    public static int MIDIObjectSetIntegerProperty(uint obj, void* propertyID, int value) =>
+    public static int MIDIObjectSetIntegerProperty(uint obj, CoreFoundation.CFStringRef propertyID, int value) =>
         PommeAppKitDispatch.call_uint_ptr_int_int(ObjCRuntime.Export(ref Cache_MIDIObjectSetIntegerProperty.Value, Native.Library, "MIDIObjectSetIntegerProperty"), obj, propertyID, value, "MIDIObjectSetIntegerProperty");
     private static class Cache_MIDIObjectGetStringProperty { internal static nint Value; }
-    public static int MIDIObjectGetStringProperty(uint obj, void* propertyID, void** str) =>
+    public static int MIDIObjectGetStringProperty(uint obj, CoreFoundation.CFStringRef propertyID, CoreFoundation.CFStringRef* str) =>
         PommeAppKitDispatch.call_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_MIDIObjectGetStringProperty.Value, Native.Library, "MIDIObjectGetStringProperty"), obj, propertyID, str, "MIDIObjectGetStringProperty");
     private static class Cache_MIDIObjectSetStringProperty { internal static nint Value; }
-    public static int MIDIObjectSetStringProperty(uint obj, void* propertyID, void* str) =>
+    public static int MIDIObjectSetStringProperty(uint obj, CoreFoundation.CFStringRef propertyID, CoreFoundation.CFStringRef str) =>
         PommeAppKitDispatch.call_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_MIDIObjectSetStringProperty.Value, Native.Library, "MIDIObjectSetStringProperty"), obj, propertyID, str, "MIDIObjectSetStringProperty");
     private static class Cache_MIDIObjectGetDataProperty { internal static nint Value; }
-    public static int MIDIObjectGetDataProperty(uint obj, void* propertyID, void** outData) =>
+    public static int MIDIObjectGetDataProperty(uint obj, CoreFoundation.CFStringRef propertyID, CoreFoundation.CFDataRef* outData) =>
         PommeAppKitDispatch.call_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_MIDIObjectGetDataProperty.Value, Native.Library, "MIDIObjectGetDataProperty"), obj, propertyID, outData, "MIDIObjectGetDataProperty");
     private static class Cache_MIDIObjectSetDataProperty { internal static nint Value; }
-    public static int MIDIObjectSetDataProperty(uint obj, void* propertyID, void* data) =>
+    public static int MIDIObjectSetDataProperty(uint obj, CoreFoundation.CFStringRef propertyID, CoreFoundation.CFDataRef data) =>
         PommeAppKitDispatch.call_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_MIDIObjectSetDataProperty.Value, Native.Library, "MIDIObjectSetDataProperty"), obj, propertyID, data, "MIDIObjectSetDataProperty");
     private static class Cache_MIDIObjectGetDictionaryProperty { internal static nint Value; }
-    public static int MIDIObjectGetDictionaryProperty(uint obj, void* propertyID, void** outDict) =>
+    public static int MIDIObjectGetDictionaryProperty(uint obj, CoreFoundation.CFStringRef propertyID, CoreFoundation.CFDictionaryRef* outDict) =>
         PommeAppKitDispatch.call_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_MIDIObjectGetDictionaryProperty.Value, Native.Library, "MIDIObjectGetDictionaryProperty"), obj, propertyID, outDict, "MIDIObjectGetDictionaryProperty");
     private static class Cache_MIDIObjectSetDictionaryProperty { internal static nint Value; }
-    public static int MIDIObjectSetDictionaryProperty(uint obj, void* propertyID, void* dict) =>
+    public static int MIDIObjectSetDictionaryProperty(uint obj, CoreFoundation.CFStringRef propertyID, CoreFoundation.CFDictionaryRef dict) =>
         PommeAppKitDispatch.call_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_MIDIObjectSetDictionaryProperty.Value, Native.Library, "MIDIObjectSetDictionaryProperty"), obj, propertyID, dict, "MIDIObjectSetDictionaryProperty");
     private static class Cache_MIDIObjectGetProperties { internal static nint Value; }
     public static int MIDIObjectGetProperties(uint obj, void** outProperties, byte deep) =>
         PommeAppKitDispatch.call_uint_ptr_byte_int(ObjCRuntime.Export(ref Cache_MIDIObjectGetProperties.Value, Native.Library, "MIDIObjectGetProperties"), obj, outProperties, deep, "MIDIObjectGetProperties");
     private static class Cache_MIDIObjectRemoveProperty { internal static nint Value; }
-    public static int MIDIObjectRemoveProperty(uint obj, void* propertyID) =>
+    public static int MIDIObjectRemoveProperty(uint obj, CoreFoundation.CFStringRef propertyID) =>
         PommeAppKitDispatch.call_uint_ptr_int(ObjCRuntime.Export(ref Cache_MIDIObjectRemoveProperty.Value, Native.Library, "MIDIObjectRemoveProperty"), obj, propertyID, "MIDIObjectRemoveProperty");
     private static class Cache_MIDIObjectFindByUniqueID { internal static nint Value; }
     public static int MIDIObjectFindByUniqueID(int inUniqueID, uint* outObject, CoreMIDI.MIDIObjectType* outObjectType) =>
@@ -1467,7 +1467,7 @@ public static unsafe partial class CoreMIDI
     public static int MIDISendUMPSysex8(CoreMIDI.MIDISysexSendRequestUMP* umpRequest) =>
         PommeAppKitDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_MIDISendUMPSysex8.Value, Native.Library, "MIDISendUMPSysex8"), umpRequest, "MIDISendUMPSysex8");
     private static class Cache_MIDIEventPacketSysexBytesForGroup { internal static nint Value; }
-    public static int MIDIEventPacketSysexBytesForGroup(CoreMIDI.MIDIEventPacket* pkt, byte groupIndex, void** outData) =>
+    public static int MIDIEventPacketSysexBytesForGroup(CoreMIDI.MIDIEventPacket* pkt, byte groupIndex, CoreFoundation.CFDataRef* outData) =>
         PommeAppKitDispatch.call_ptr_byte_ptr_int(ObjCRuntime.Export(ref Cache_MIDIEventPacketSysexBytesForGroup.Value, Native.Library, "MIDIEventPacketSysexBytesForGroup"), pkt, groupIndex, outData, "MIDIEventPacketSysexBytesForGroup");
     private static class Cache_MIDIReceivedEventList { internal static nint Value; }
     public static int MIDIReceivedEventList(uint src, CoreMIDI.MIDIEventList* evtlist) =>
@@ -1506,16 +1506,16 @@ public static unsafe partial class CoreMIDI
     public static int MIDISetupGetCurrent(uint* outSetup) =>
         PommeAppKitDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_MIDISetupGetCurrent.Value, Native.Library, "MIDISetupGetCurrent"), outSetup, "MIDISetupGetCurrent");
     private static class Cache_MIDISetupToData { internal static nint Value; }
-    public static int MIDISetupToData(uint setup, void** outData) =>
+    public static int MIDISetupToData(uint setup, CoreFoundation.CFDataRef* outData) =>
         PommeAppKitDispatch.call_uint_ptr_int(ObjCRuntime.Export(ref Cache_MIDISetupToData.Value, Native.Library, "MIDISetupToData"), setup, outData, "MIDISetupToData");
     private static class Cache_MIDISetupFromData { internal static nint Value; }
-    public static int MIDISetupFromData(void* data, uint* outSetup) =>
+    public static int MIDISetupFromData(CoreFoundation.CFDataRef data, uint* outSetup) =>
         PommeAppKitDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_MIDISetupFromData.Value, Native.Library, "MIDISetupFromData"), data, outSetup, "MIDISetupFromData");
     private static class Cache_MIDIDeviceNewEntity { internal static nint Value; }
-    public static int MIDIDeviceNewEntity(uint device, void* name, CoreMIDI.MIDIProtocolID protocol, byte embedded, ulong numSourceEndpoints, ulong numDestinationEndpoints, uint* newEntity) =>
+    public static int MIDIDeviceNewEntity(uint device, CoreFoundation.CFStringRef name, CoreMIDI.MIDIProtocolID protocol, byte embedded, ulong numSourceEndpoints, ulong numDestinationEndpoints, uint* newEntity) =>
         PommeAppKitDispatch.call_uint_ptr_int_byte_ulong_ulong_ptr_int(ObjCRuntime.Export(ref Cache_MIDIDeviceNewEntity.Value, Native.Library, "MIDIDeviceNewEntity"), device, name, (int)protocol, embedded, numSourceEndpoints, numDestinationEndpoints, newEntity, "MIDIDeviceNewEntity");
     private static class Cache_MIDIDeviceAddEntity { internal static nint Value; }
-    public static int MIDIDeviceAddEntity(uint device, void* name, byte embedded, ulong numSourceEndpoints, ulong numDestinationEndpoints, uint* newEntity) =>
+    public static int MIDIDeviceAddEntity(uint device, CoreFoundation.CFStringRef name, byte embedded, ulong numSourceEndpoints, ulong numDestinationEndpoints, uint* newEntity) =>
         PommeAppKitDispatch.call_uint_ptr_byte_ulong_ulong_ptr_int(ObjCRuntime.Export(ref Cache_MIDIDeviceAddEntity.Value, Native.Library, "MIDIDeviceAddEntity"), device, name, embedded, numSourceEndpoints, numDestinationEndpoints, newEntity, "MIDIDeviceAddEntity");
     private static class Cache_MIDIDeviceRemoveEntity { internal static nint Value; }
     public static int MIDIDeviceRemoveEntity(uint device, uint entity) =>
@@ -1536,37 +1536,37 @@ public static unsafe partial class CoreMIDI
     public static int MIDISetupRemoveExternalDevice(uint device) =>
         PommeAppKitDispatch.call_uint_int(ObjCRuntime.Export(ref Cache_MIDISetupRemoveExternalDevice.Value, Native.Library, "MIDISetupRemoveExternalDevice"), device, "MIDISetupRemoveExternalDevice");
     private static class Cache_MIDIGetSerialPortOwner { internal static nint Value; }
-    public static int MIDIGetSerialPortOwner(void* portName, void** outDriverName) =>
+    public static int MIDIGetSerialPortOwner(CoreFoundation.CFStringRef portName, CoreFoundation.CFStringRef* outDriverName) =>
         PommeAppKitDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_MIDIGetSerialPortOwner.Value, Native.Library, "MIDIGetSerialPortOwner"), portName, outDriverName, "MIDIGetSerialPortOwner");
     private static class Cache_MIDISetSerialPortOwner { internal static nint Value; }
-    public static int MIDISetSerialPortOwner(void* portName, void* driverName) =>
+    public static int MIDISetSerialPortOwner(CoreFoundation.CFStringRef portName, CoreFoundation.CFStringRef driverName) =>
         PommeAppKitDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_MIDISetSerialPortOwner.Value, Native.Library, "MIDISetSerialPortOwner"), portName, driverName, "MIDISetSerialPortOwner");
     private static class Cache_MIDIGetSerialPortDrivers { internal static nint Value; }
-    public static int MIDIGetSerialPortDrivers(void** outDriverNames) =>
+    public static int MIDIGetSerialPortDrivers(CoreFoundation.CFArrayRef* outDriverNames) =>
         PommeAppKitDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_MIDIGetSerialPortDrivers.Value, Native.Library, "MIDIGetSerialPortDrivers"), outDriverNames, "MIDIGetSerialPortDrivers");
     private static class Cache_MIDIExternalDeviceCreate { internal static nint Value; }
-    public static int MIDIExternalDeviceCreate(void* name, void* manufacturer, void* model, uint* outDevice) =>
+    public static int MIDIExternalDeviceCreate(CoreFoundation.CFStringRef name, CoreFoundation.CFStringRef manufacturer, CoreFoundation.CFStringRef model, uint* outDevice) =>
         PommeAppKitDispatch.call_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_MIDIExternalDeviceCreate.Value, Native.Library, "MIDIExternalDeviceCreate"), name, manufacturer, model, outDevice, "MIDIExternalDeviceCreate");
     private static class Cache_MIDIThruConnectionParamsInitialize { internal static nint Value; }
     public static void MIDIThruConnectionParamsInitialize(CoreMIDI.MIDIThruConnectionParams* inConnectionParams) =>
         PommeAppKitDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_MIDIThruConnectionParamsInitialize.Value, Native.Library, "MIDIThruConnectionParamsInitialize"), inConnectionParams, "MIDIThruConnectionParamsInitialize");
     private static class Cache_MIDIThruConnectionCreate { internal static nint Value; }
-    public static int MIDIThruConnectionCreate(void* inPersistentOwnerID, void* inConnectionParams, uint* outConnection) =>
+    public static int MIDIThruConnectionCreate(CoreFoundation.CFStringRef inPersistentOwnerID, CoreFoundation.CFDataRef inConnectionParams, uint* outConnection) =>
         PommeAppKitDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_MIDIThruConnectionCreate.Value, Native.Library, "MIDIThruConnectionCreate"), inPersistentOwnerID, inConnectionParams, outConnection, "MIDIThruConnectionCreate");
     private static class Cache_MIDIThruConnectionDispose { internal static nint Value; }
     public static int MIDIThruConnectionDispose(uint connection) =>
         PommeAppKitDispatch.call_uint_int(ObjCRuntime.Export(ref Cache_MIDIThruConnectionDispose.Value, Native.Library, "MIDIThruConnectionDispose"), connection, "MIDIThruConnectionDispose");
     private static class Cache_MIDIThruConnectionGetParams { internal static nint Value; }
-    public static int MIDIThruConnectionGetParams(uint connection, void** outConnectionParams) =>
+    public static int MIDIThruConnectionGetParams(uint connection, CoreFoundation.CFDataRef* outConnectionParams) =>
         PommeAppKitDispatch.call_uint_ptr_int(ObjCRuntime.Export(ref Cache_MIDIThruConnectionGetParams.Value, Native.Library, "MIDIThruConnectionGetParams"), connection, outConnectionParams, "MIDIThruConnectionGetParams");
     private static class Cache_MIDIThruConnectionSetParams { internal static nint Value; }
-    public static int MIDIThruConnectionSetParams(uint connection, void* inConnectionParams) =>
+    public static int MIDIThruConnectionSetParams(uint connection, CoreFoundation.CFDataRef inConnectionParams) =>
         PommeAppKitDispatch.call_uint_ptr_int(ObjCRuntime.Export(ref Cache_MIDIThruConnectionSetParams.Value, Native.Library, "MIDIThruConnectionSetParams"), connection, inConnectionParams, "MIDIThruConnectionSetParams");
     private static class Cache_MIDIThruConnectionFind { internal static nint Value; }
-    public static int MIDIThruConnectionFind(void* inPersistentOwnerID, void** outConnectionList) =>
+    public static int MIDIThruConnectionFind(CoreFoundation.CFStringRef inPersistentOwnerID, CoreFoundation.CFDataRef* outConnectionList) =>
         PommeAppKitDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_MIDIThruConnectionFind.Value, Native.Library, "MIDIThruConnectionFind"), inPersistentOwnerID, outConnectionList, "MIDIThruConnectionFind");
     private static class Cache_MIDIDeviceCreate { internal static nint Value; }
-    public static int MIDIDeviceCreate(CoreMIDI.MIDIDriverInterface** owner, void* name, void* manufacturer, void* model, uint* outDevice) =>
+    public static int MIDIDeviceCreate(CoreMIDI.MIDIDriverInterface** owner, CoreFoundation.CFStringRef name, CoreFoundation.CFStringRef manufacturer, CoreFoundation.CFStringRef model, uint* outDevice) =>
         PommeAppKitDispatch.call_ptr_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_MIDIDeviceCreate.Value, Native.Library, "MIDIDeviceCreate"), owner, name, manufacturer, model, outDevice, "MIDIDeviceCreate");
     private static class Cache_MIDIDeviceDispose { internal static nint Value; }
     public static int MIDIDeviceDispose(uint device) =>
@@ -1590,8 +1590,8 @@ public static unsafe partial class CoreMIDI
     public static int MIDIEndpointGetRefCons(uint endpt, void** ref1, void** ref2) =>
         PommeAppKitDispatch.call_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_MIDIEndpointGetRefCons.Value, Native.Library, "MIDIEndpointGetRefCons"), endpt, ref1, ref2, "MIDIEndpointGetRefCons");
     private static class Cache_MIDIGetDriverIORunLoop { internal static nint Value; }
-    public static void* MIDIGetDriverIORunLoop() =>
-        PommeAppKitDispatch.call_ptr(ObjCRuntime.Export(ref Cache_MIDIGetDriverIORunLoop.Value, Native.Library, "MIDIGetDriverIORunLoop"), "MIDIGetDriverIORunLoop");
+    public static CoreFoundation.CFRunLoopRef MIDIGetDriverIORunLoop() =>
+        (CoreFoundation.CFRunLoopRef)PommeAppKitDispatch.call_ptr(ObjCRuntime.Export(ref Cache_MIDIGetDriverIORunLoop.Value, Native.Library, "MIDIGetDriverIORunLoop"), "MIDIGetDriverIORunLoop");
     private static class Cache_MIDIGetDriverDeviceList { internal static nint Value; }
     public static uint MIDIGetDriverDeviceList(CoreMIDI.MIDIDriverInterface** driver) =>
         PommeAppKitDispatch.call_ptr_uint(ObjCRuntime.Export(ref Cache_MIDIGetDriverDeviceList.Value, Native.Library, "MIDIGetDriverDeviceList"), driver, "MIDIGetDriverDeviceList");
@@ -1605,40 +1605,40 @@ public static unsafe partial class CoreMIDI
     public static int MIDIBluetoothDriverActivateAllConnections() =>
         PommeAppKitDispatch.call_int(ObjCRuntime.Export(ref Cache_MIDIBluetoothDriverActivateAllConnections.Value, Native.Library, "MIDIBluetoothDriverActivateAllConnections"), "MIDIBluetoothDriverActivateAllConnections");
     private static class Cache_MIDIBluetoothDriverDisconnect { internal static nint Value; }
-    public static int MIDIBluetoothDriverDisconnect(void* uuid) =>
+    public static int MIDIBluetoothDriverDisconnect(CoreFoundation.CFStringRef uuid) =>
         PommeAppKitDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_MIDIBluetoothDriverDisconnect.Value, Native.Library, "MIDIBluetoothDriverDisconnect"), uuid, "MIDIBluetoothDriverDisconnect");
     private static class Cache_kMIDIPropertyName { internal static nint Value; }
-    public static void* kMIDIPropertyName => *(void**)ObjCRuntime.Export(ref Cache_kMIDIPropertyName.Value, Native.Library, "kMIDIPropertyName");
+    public static CoreFoundation.CFStringRef kMIDIPropertyName => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kMIDIPropertyName.Value, Native.Library, "kMIDIPropertyName");
     private static class Cache_kMIDIPropertyManufacturer { internal static nint Value; }
-    public static void* kMIDIPropertyManufacturer => *(void**)ObjCRuntime.Export(ref Cache_kMIDIPropertyManufacturer.Value, Native.Library, "kMIDIPropertyManufacturer");
+    public static CoreFoundation.CFStringRef kMIDIPropertyManufacturer => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kMIDIPropertyManufacturer.Value, Native.Library, "kMIDIPropertyManufacturer");
     private static class Cache_kMIDIPropertyModel { internal static nint Value; }
-    public static void* kMIDIPropertyModel => *(void**)ObjCRuntime.Export(ref Cache_kMIDIPropertyModel.Value, Native.Library, "kMIDIPropertyModel");
+    public static CoreFoundation.CFStringRef kMIDIPropertyModel => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kMIDIPropertyModel.Value, Native.Library, "kMIDIPropertyModel");
     private static class Cache_kMIDIPropertyUniqueID { internal static nint Value; }
-    public static void* kMIDIPropertyUniqueID => *(void**)ObjCRuntime.Export(ref Cache_kMIDIPropertyUniqueID.Value, Native.Library, "kMIDIPropertyUniqueID");
+    public static CoreFoundation.CFStringRef kMIDIPropertyUniqueID => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kMIDIPropertyUniqueID.Value, Native.Library, "kMIDIPropertyUniqueID");
     private static class Cache_kMIDIPropertyDeviceID { internal static nint Value; }
-    public static void* kMIDIPropertyDeviceID => *(void**)ObjCRuntime.Export(ref Cache_kMIDIPropertyDeviceID.Value, Native.Library, "kMIDIPropertyDeviceID");
+    public static CoreFoundation.CFStringRef kMIDIPropertyDeviceID => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kMIDIPropertyDeviceID.Value, Native.Library, "kMIDIPropertyDeviceID");
     private static class Cache_kMIDIPropertyReceiveChannels { internal static nint Value; }
-    public static void* kMIDIPropertyReceiveChannels => *(void**)ObjCRuntime.Export(ref Cache_kMIDIPropertyReceiveChannels.Value, Native.Library, "kMIDIPropertyReceiveChannels");
+    public static CoreFoundation.CFStringRef kMIDIPropertyReceiveChannels => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kMIDIPropertyReceiveChannels.Value, Native.Library, "kMIDIPropertyReceiveChannels");
     private static class Cache_kMIDIPropertyTransmitChannels { internal static nint Value; }
-    public static void* kMIDIPropertyTransmitChannels => *(void**)ObjCRuntime.Export(ref Cache_kMIDIPropertyTransmitChannels.Value, Native.Library, "kMIDIPropertyTransmitChannels");
+    public static CoreFoundation.CFStringRef kMIDIPropertyTransmitChannels => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kMIDIPropertyTransmitChannels.Value, Native.Library, "kMIDIPropertyTransmitChannels");
     private static class Cache_kMIDIPropertyMaxSysExSpeed { internal static nint Value; }
-    public static void* kMIDIPropertyMaxSysExSpeed => *(void**)ObjCRuntime.Export(ref Cache_kMIDIPropertyMaxSysExSpeed.Value, Native.Library, "kMIDIPropertyMaxSysExSpeed");
+    public static CoreFoundation.CFStringRef kMIDIPropertyMaxSysExSpeed => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kMIDIPropertyMaxSysExSpeed.Value, Native.Library, "kMIDIPropertyMaxSysExSpeed");
     private static class Cache_kMIDIPropertyAdvanceScheduleTimeMuSec { internal static nint Value; }
-    public static void* kMIDIPropertyAdvanceScheduleTimeMuSec => *(void**)ObjCRuntime.Export(ref Cache_kMIDIPropertyAdvanceScheduleTimeMuSec.Value, Native.Library, "kMIDIPropertyAdvanceScheduleTimeMuSec");
+    public static CoreFoundation.CFStringRef kMIDIPropertyAdvanceScheduleTimeMuSec => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kMIDIPropertyAdvanceScheduleTimeMuSec.Value, Native.Library, "kMIDIPropertyAdvanceScheduleTimeMuSec");
     private static class Cache_kMIDIPropertyIsEmbeddedEntity { internal static nint Value; }
-    public static void* kMIDIPropertyIsEmbeddedEntity => *(void**)ObjCRuntime.Export(ref Cache_kMIDIPropertyIsEmbeddedEntity.Value, Native.Library, "kMIDIPropertyIsEmbeddedEntity");
+    public static CoreFoundation.CFStringRef kMIDIPropertyIsEmbeddedEntity => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kMIDIPropertyIsEmbeddedEntity.Value, Native.Library, "kMIDIPropertyIsEmbeddedEntity");
     private static class Cache_kMIDIPropertyIsBroadcast { internal static nint Value; }
-    public static void* kMIDIPropertyIsBroadcast => *(void**)ObjCRuntime.Export(ref Cache_kMIDIPropertyIsBroadcast.Value, Native.Library, "kMIDIPropertyIsBroadcast");
+    public static CoreFoundation.CFStringRef kMIDIPropertyIsBroadcast => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kMIDIPropertyIsBroadcast.Value, Native.Library, "kMIDIPropertyIsBroadcast");
     private static class Cache_kMIDIPropertySingleRealtimeEntity { internal static nint Value; }
-    public static void* kMIDIPropertySingleRealtimeEntity => *(void**)ObjCRuntime.Export(ref Cache_kMIDIPropertySingleRealtimeEntity.Value, Native.Library, "kMIDIPropertySingleRealtimeEntity");
+    public static CoreFoundation.CFStringRef kMIDIPropertySingleRealtimeEntity => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kMIDIPropertySingleRealtimeEntity.Value, Native.Library, "kMIDIPropertySingleRealtimeEntity");
     private static class Cache_kMIDIPropertyConnectionUniqueID { internal static nint Value; }
-    public static void* kMIDIPropertyConnectionUniqueID => *(void**)ObjCRuntime.Export(ref Cache_kMIDIPropertyConnectionUniqueID.Value, Native.Library, "kMIDIPropertyConnectionUniqueID");
+    public static CoreFoundation.CFStringRef kMIDIPropertyConnectionUniqueID => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kMIDIPropertyConnectionUniqueID.Value, Native.Library, "kMIDIPropertyConnectionUniqueID");
     private static class Cache_kMIDIPropertyOffline { internal static nint Value; }
-    public static void* kMIDIPropertyOffline => *(void**)ObjCRuntime.Export(ref Cache_kMIDIPropertyOffline.Value, Native.Library, "kMIDIPropertyOffline");
+    public static CoreFoundation.CFStringRef kMIDIPropertyOffline => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kMIDIPropertyOffline.Value, Native.Library, "kMIDIPropertyOffline");
     private static class Cache_kMIDIPropertyPrivate { internal static nint Value; }
-    public static void* kMIDIPropertyPrivate => *(void**)ObjCRuntime.Export(ref Cache_kMIDIPropertyPrivate.Value, Native.Library, "kMIDIPropertyPrivate");
+    public static CoreFoundation.CFStringRef kMIDIPropertyPrivate => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kMIDIPropertyPrivate.Value, Native.Library, "kMIDIPropertyPrivate");
     private static class Cache_kMIDIPropertyDriverOwner { internal static nint Value; }
-    public static void* kMIDIPropertyDriverOwner => *(void**)ObjCRuntime.Export(ref Cache_kMIDIPropertyDriverOwner.Value, Native.Library, "kMIDIPropertyDriverOwner");
+    public static CoreFoundation.CFStringRef kMIDIPropertyDriverOwner => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kMIDIPropertyDriverOwner.Value, Native.Library, "kMIDIPropertyDriverOwner");
     private static class Cache_kMIDIPropertyFactoryPatchNameFile { internal static nint Value; }
     public static void* kMIDIPropertyFactoryPatchNameFile => *(void**)ObjCRuntime.Export(ref Cache_kMIDIPropertyFactoryPatchNameFile.Value, Native.Library, "kMIDIPropertyFactoryPatchNameFile");
     private static class Cache_kMIDIPropertyUserPatchNameFile { internal static nint Value; }
@@ -1646,69 +1646,69 @@ public static unsafe partial class CoreMIDI
     private static class Cache_kMIDIPropertyNameConfiguration { internal static nint Value; }
     public static void* kMIDIPropertyNameConfiguration => *(void**)ObjCRuntime.Export(ref Cache_kMIDIPropertyNameConfiguration.Value, Native.Library, "kMIDIPropertyNameConfiguration");
     private static class Cache_kMIDIPropertyNameConfigurationDictionary { internal static nint Value; }
-    public static void* kMIDIPropertyNameConfigurationDictionary => *(void**)ObjCRuntime.Export(ref Cache_kMIDIPropertyNameConfigurationDictionary.Value, Native.Library, "kMIDIPropertyNameConfigurationDictionary");
+    public static CoreFoundation.CFStringRef kMIDIPropertyNameConfigurationDictionary => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kMIDIPropertyNameConfigurationDictionary.Value, Native.Library, "kMIDIPropertyNameConfigurationDictionary");
     private static class Cache_kMIDIPropertyImage { internal static nint Value; }
-    public static void* kMIDIPropertyImage => *(void**)ObjCRuntime.Export(ref Cache_kMIDIPropertyImage.Value, Native.Library, "kMIDIPropertyImage");
+    public static CoreFoundation.CFStringRef kMIDIPropertyImage => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kMIDIPropertyImage.Value, Native.Library, "kMIDIPropertyImage");
     private static class Cache_kMIDIPropertyDriverVersion { internal static nint Value; }
-    public static void* kMIDIPropertyDriverVersion => *(void**)ObjCRuntime.Export(ref Cache_kMIDIPropertyDriverVersion.Value, Native.Library, "kMIDIPropertyDriverVersion");
+    public static CoreFoundation.CFStringRef kMIDIPropertyDriverVersion => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kMIDIPropertyDriverVersion.Value, Native.Library, "kMIDIPropertyDriverVersion");
     private static class Cache_kMIDIPropertySupportsGeneralMIDI { internal static nint Value; }
-    public static void* kMIDIPropertySupportsGeneralMIDI => *(void**)ObjCRuntime.Export(ref Cache_kMIDIPropertySupportsGeneralMIDI.Value, Native.Library, "kMIDIPropertySupportsGeneralMIDI");
+    public static CoreFoundation.CFStringRef kMIDIPropertySupportsGeneralMIDI => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kMIDIPropertySupportsGeneralMIDI.Value, Native.Library, "kMIDIPropertySupportsGeneralMIDI");
     private static class Cache_kMIDIPropertySupportsMMC { internal static nint Value; }
-    public static void* kMIDIPropertySupportsMMC => *(void**)ObjCRuntime.Export(ref Cache_kMIDIPropertySupportsMMC.Value, Native.Library, "kMIDIPropertySupportsMMC");
+    public static CoreFoundation.CFStringRef kMIDIPropertySupportsMMC => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kMIDIPropertySupportsMMC.Value, Native.Library, "kMIDIPropertySupportsMMC");
     private static class Cache_kMIDIPropertyCanRoute { internal static nint Value; }
-    public static void* kMIDIPropertyCanRoute => *(void**)ObjCRuntime.Export(ref Cache_kMIDIPropertyCanRoute.Value, Native.Library, "kMIDIPropertyCanRoute");
+    public static CoreFoundation.CFStringRef kMIDIPropertyCanRoute => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kMIDIPropertyCanRoute.Value, Native.Library, "kMIDIPropertyCanRoute");
     private static class Cache_kMIDIPropertyReceivesClock { internal static nint Value; }
-    public static void* kMIDIPropertyReceivesClock => *(void**)ObjCRuntime.Export(ref Cache_kMIDIPropertyReceivesClock.Value, Native.Library, "kMIDIPropertyReceivesClock");
+    public static CoreFoundation.CFStringRef kMIDIPropertyReceivesClock => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kMIDIPropertyReceivesClock.Value, Native.Library, "kMIDIPropertyReceivesClock");
     private static class Cache_kMIDIPropertyReceivesMTC { internal static nint Value; }
-    public static void* kMIDIPropertyReceivesMTC => *(void**)ObjCRuntime.Export(ref Cache_kMIDIPropertyReceivesMTC.Value, Native.Library, "kMIDIPropertyReceivesMTC");
+    public static CoreFoundation.CFStringRef kMIDIPropertyReceivesMTC => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kMIDIPropertyReceivesMTC.Value, Native.Library, "kMIDIPropertyReceivesMTC");
     private static class Cache_kMIDIPropertyReceivesNotes { internal static nint Value; }
-    public static void* kMIDIPropertyReceivesNotes => *(void**)ObjCRuntime.Export(ref Cache_kMIDIPropertyReceivesNotes.Value, Native.Library, "kMIDIPropertyReceivesNotes");
+    public static CoreFoundation.CFStringRef kMIDIPropertyReceivesNotes => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kMIDIPropertyReceivesNotes.Value, Native.Library, "kMIDIPropertyReceivesNotes");
     private static class Cache_kMIDIPropertyReceivesProgramChanges { internal static nint Value; }
-    public static void* kMIDIPropertyReceivesProgramChanges => *(void**)ObjCRuntime.Export(ref Cache_kMIDIPropertyReceivesProgramChanges.Value, Native.Library, "kMIDIPropertyReceivesProgramChanges");
+    public static CoreFoundation.CFStringRef kMIDIPropertyReceivesProgramChanges => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kMIDIPropertyReceivesProgramChanges.Value, Native.Library, "kMIDIPropertyReceivesProgramChanges");
     private static class Cache_kMIDIPropertyReceivesBankSelectMSB { internal static nint Value; }
-    public static void* kMIDIPropertyReceivesBankSelectMSB => *(void**)ObjCRuntime.Export(ref Cache_kMIDIPropertyReceivesBankSelectMSB.Value, Native.Library, "kMIDIPropertyReceivesBankSelectMSB");
+    public static CoreFoundation.CFStringRef kMIDIPropertyReceivesBankSelectMSB => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kMIDIPropertyReceivesBankSelectMSB.Value, Native.Library, "kMIDIPropertyReceivesBankSelectMSB");
     private static class Cache_kMIDIPropertyReceivesBankSelectLSB { internal static nint Value; }
-    public static void* kMIDIPropertyReceivesBankSelectLSB => *(void**)ObjCRuntime.Export(ref Cache_kMIDIPropertyReceivesBankSelectLSB.Value, Native.Library, "kMIDIPropertyReceivesBankSelectLSB");
+    public static CoreFoundation.CFStringRef kMIDIPropertyReceivesBankSelectLSB => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kMIDIPropertyReceivesBankSelectLSB.Value, Native.Library, "kMIDIPropertyReceivesBankSelectLSB");
     private static class Cache_kMIDIPropertyTransmitsClock { internal static nint Value; }
-    public static void* kMIDIPropertyTransmitsClock => *(void**)ObjCRuntime.Export(ref Cache_kMIDIPropertyTransmitsClock.Value, Native.Library, "kMIDIPropertyTransmitsClock");
+    public static CoreFoundation.CFStringRef kMIDIPropertyTransmitsClock => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kMIDIPropertyTransmitsClock.Value, Native.Library, "kMIDIPropertyTransmitsClock");
     private static class Cache_kMIDIPropertyTransmitsMTC { internal static nint Value; }
-    public static void* kMIDIPropertyTransmitsMTC => *(void**)ObjCRuntime.Export(ref Cache_kMIDIPropertyTransmitsMTC.Value, Native.Library, "kMIDIPropertyTransmitsMTC");
+    public static CoreFoundation.CFStringRef kMIDIPropertyTransmitsMTC => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kMIDIPropertyTransmitsMTC.Value, Native.Library, "kMIDIPropertyTransmitsMTC");
     private static class Cache_kMIDIPropertyTransmitsNotes { internal static nint Value; }
-    public static void* kMIDIPropertyTransmitsNotes => *(void**)ObjCRuntime.Export(ref Cache_kMIDIPropertyTransmitsNotes.Value, Native.Library, "kMIDIPropertyTransmitsNotes");
+    public static CoreFoundation.CFStringRef kMIDIPropertyTransmitsNotes => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kMIDIPropertyTransmitsNotes.Value, Native.Library, "kMIDIPropertyTransmitsNotes");
     private static class Cache_kMIDIPropertyTransmitsProgramChanges { internal static nint Value; }
-    public static void* kMIDIPropertyTransmitsProgramChanges => *(void**)ObjCRuntime.Export(ref Cache_kMIDIPropertyTransmitsProgramChanges.Value, Native.Library, "kMIDIPropertyTransmitsProgramChanges");
+    public static CoreFoundation.CFStringRef kMIDIPropertyTransmitsProgramChanges => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kMIDIPropertyTransmitsProgramChanges.Value, Native.Library, "kMIDIPropertyTransmitsProgramChanges");
     private static class Cache_kMIDIPropertyTransmitsBankSelectMSB { internal static nint Value; }
-    public static void* kMIDIPropertyTransmitsBankSelectMSB => *(void**)ObjCRuntime.Export(ref Cache_kMIDIPropertyTransmitsBankSelectMSB.Value, Native.Library, "kMIDIPropertyTransmitsBankSelectMSB");
+    public static CoreFoundation.CFStringRef kMIDIPropertyTransmitsBankSelectMSB => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kMIDIPropertyTransmitsBankSelectMSB.Value, Native.Library, "kMIDIPropertyTransmitsBankSelectMSB");
     private static class Cache_kMIDIPropertyTransmitsBankSelectLSB { internal static nint Value; }
-    public static void* kMIDIPropertyTransmitsBankSelectLSB => *(void**)ObjCRuntime.Export(ref Cache_kMIDIPropertyTransmitsBankSelectLSB.Value, Native.Library, "kMIDIPropertyTransmitsBankSelectLSB");
+    public static CoreFoundation.CFStringRef kMIDIPropertyTransmitsBankSelectLSB => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kMIDIPropertyTransmitsBankSelectLSB.Value, Native.Library, "kMIDIPropertyTransmitsBankSelectLSB");
     private static class Cache_kMIDIPropertyPanDisruptsStereo { internal static nint Value; }
-    public static void* kMIDIPropertyPanDisruptsStereo => *(void**)ObjCRuntime.Export(ref Cache_kMIDIPropertyPanDisruptsStereo.Value, Native.Library, "kMIDIPropertyPanDisruptsStereo");
+    public static CoreFoundation.CFStringRef kMIDIPropertyPanDisruptsStereo => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kMIDIPropertyPanDisruptsStereo.Value, Native.Library, "kMIDIPropertyPanDisruptsStereo");
     private static class Cache_kMIDIPropertyIsSampler { internal static nint Value; }
-    public static void* kMIDIPropertyIsSampler => *(void**)ObjCRuntime.Export(ref Cache_kMIDIPropertyIsSampler.Value, Native.Library, "kMIDIPropertyIsSampler");
+    public static CoreFoundation.CFStringRef kMIDIPropertyIsSampler => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kMIDIPropertyIsSampler.Value, Native.Library, "kMIDIPropertyIsSampler");
     private static class Cache_kMIDIPropertyIsDrumMachine { internal static nint Value; }
-    public static void* kMIDIPropertyIsDrumMachine => *(void**)ObjCRuntime.Export(ref Cache_kMIDIPropertyIsDrumMachine.Value, Native.Library, "kMIDIPropertyIsDrumMachine");
+    public static CoreFoundation.CFStringRef kMIDIPropertyIsDrumMachine => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kMIDIPropertyIsDrumMachine.Value, Native.Library, "kMIDIPropertyIsDrumMachine");
     private static class Cache_kMIDIPropertyIsMixer { internal static nint Value; }
-    public static void* kMIDIPropertyIsMixer => *(void**)ObjCRuntime.Export(ref Cache_kMIDIPropertyIsMixer.Value, Native.Library, "kMIDIPropertyIsMixer");
+    public static CoreFoundation.CFStringRef kMIDIPropertyIsMixer => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kMIDIPropertyIsMixer.Value, Native.Library, "kMIDIPropertyIsMixer");
     private static class Cache_kMIDIPropertyIsEffectUnit { internal static nint Value; }
-    public static void* kMIDIPropertyIsEffectUnit => *(void**)ObjCRuntime.Export(ref Cache_kMIDIPropertyIsEffectUnit.Value, Native.Library, "kMIDIPropertyIsEffectUnit");
+    public static CoreFoundation.CFStringRef kMIDIPropertyIsEffectUnit => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kMIDIPropertyIsEffectUnit.Value, Native.Library, "kMIDIPropertyIsEffectUnit");
     private static class Cache_kMIDIPropertyMaxReceiveChannels { internal static nint Value; }
-    public static void* kMIDIPropertyMaxReceiveChannels => *(void**)ObjCRuntime.Export(ref Cache_kMIDIPropertyMaxReceiveChannels.Value, Native.Library, "kMIDIPropertyMaxReceiveChannels");
+    public static CoreFoundation.CFStringRef kMIDIPropertyMaxReceiveChannels => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kMIDIPropertyMaxReceiveChannels.Value, Native.Library, "kMIDIPropertyMaxReceiveChannels");
     private static class Cache_kMIDIPropertyMaxTransmitChannels { internal static nint Value; }
-    public static void* kMIDIPropertyMaxTransmitChannels => *(void**)ObjCRuntime.Export(ref Cache_kMIDIPropertyMaxTransmitChannels.Value, Native.Library, "kMIDIPropertyMaxTransmitChannels");
+    public static CoreFoundation.CFStringRef kMIDIPropertyMaxTransmitChannels => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kMIDIPropertyMaxTransmitChannels.Value, Native.Library, "kMIDIPropertyMaxTransmitChannels");
     private static class Cache_kMIDIPropertyDriverDeviceEditorApp { internal static nint Value; }
-    public static void* kMIDIPropertyDriverDeviceEditorApp => *(void**)ObjCRuntime.Export(ref Cache_kMIDIPropertyDriverDeviceEditorApp.Value, Native.Library, "kMIDIPropertyDriverDeviceEditorApp");
+    public static CoreFoundation.CFStringRef kMIDIPropertyDriverDeviceEditorApp => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kMIDIPropertyDriverDeviceEditorApp.Value, Native.Library, "kMIDIPropertyDriverDeviceEditorApp");
     private static class Cache_kMIDIPropertySupportsShowControl { internal static nint Value; }
-    public static void* kMIDIPropertySupportsShowControl => *(void**)ObjCRuntime.Export(ref Cache_kMIDIPropertySupportsShowControl.Value, Native.Library, "kMIDIPropertySupportsShowControl");
+    public static CoreFoundation.CFStringRef kMIDIPropertySupportsShowControl => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kMIDIPropertySupportsShowControl.Value, Native.Library, "kMIDIPropertySupportsShowControl");
     private static class Cache_kMIDIPropertyDisplayName { internal static nint Value; }
-    public static void* kMIDIPropertyDisplayName => *(void**)ObjCRuntime.Export(ref Cache_kMIDIPropertyDisplayName.Value, Native.Library, "kMIDIPropertyDisplayName");
+    public static CoreFoundation.CFStringRef kMIDIPropertyDisplayName => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kMIDIPropertyDisplayName.Value, Native.Library, "kMIDIPropertyDisplayName");
     private static class Cache_kMIDIPropertyProtocolID { internal static nint Value; }
-    public static void* kMIDIPropertyProtocolID => *(void**)ObjCRuntime.Export(ref Cache_kMIDIPropertyProtocolID.Value, Native.Library, "kMIDIPropertyProtocolID");
+    public static CoreFoundation.CFStringRef kMIDIPropertyProtocolID => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kMIDIPropertyProtocolID.Value, Native.Library, "kMIDIPropertyProtocolID");
     private static class Cache_kMIDIPropertyUMPActiveGroupBitmap { internal static nint Value; }
-    public static void* kMIDIPropertyUMPActiveGroupBitmap => *(void**)ObjCRuntime.Export(ref Cache_kMIDIPropertyUMPActiveGroupBitmap.Value, Native.Library, "kMIDIPropertyUMPActiveGroupBitmap");
+    public static CoreFoundation.CFStringRef kMIDIPropertyUMPActiveGroupBitmap => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kMIDIPropertyUMPActiveGroupBitmap.Value, Native.Library, "kMIDIPropertyUMPActiveGroupBitmap");
     private static class Cache_kMIDIPropertyUMPCanTransmitGroupless { internal static nint Value; }
-    public static void* kMIDIPropertyUMPCanTransmitGroupless => *(void**)ObjCRuntime.Export(ref Cache_kMIDIPropertyUMPCanTransmitGroupless.Value, Native.Library, "kMIDIPropertyUMPCanTransmitGroupless");
+    public static CoreFoundation.CFStringRef kMIDIPropertyUMPCanTransmitGroupless => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kMIDIPropertyUMPCanTransmitGroupless.Value, Native.Library, "kMIDIPropertyUMPCanTransmitGroupless");
     private static class Cache_kMIDIPropertyAssociatedEndpoint { internal static nint Value; }
-    public static void* kMIDIPropertyAssociatedEndpoint => *(void**)ObjCRuntime.Export(ref Cache_kMIDIPropertyAssociatedEndpoint.Value, Native.Library, "kMIDIPropertyAssociatedEndpoint");
+    public static CoreFoundation.CFStringRef kMIDIPropertyAssociatedEndpoint => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kMIDIPropertyAssociatedEndpoint.Value, Native.Library, "kMIDIPropertyAssociatedEndpoint");
     private static class Cache_kMIDIDriverPropertyUsesSerial { internal static nint Value; }
     public static void* kMIDIDriverPropertyUsesSerial => *(void**)ObjCRuntime.Export(ref Cache_kMIDIDriverPropertyUsesSerial.Value, Native.Library, "kMIDIDriverPropertyUsesSerial");
     private static class Cache_MIDINetworkBonjourServiceType { internal static nint Value; }

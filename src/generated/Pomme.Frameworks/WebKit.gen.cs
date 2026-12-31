@@ -398,8 +398,8 @@ public static unsafe partial class WebKit
         public bool HasOnlySecureContent() =>
             PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_HasOnlySecureContent.Value, Native.Library, "hasOnlySecureContent"u8));
         private static class Cache_ServerTrust { internal static nint Value; }
-        public void* ServerTrust() =>
-            PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_ServerTrust.Value, Native.Library, "serverTrust"u8));
+        public Security.SecTrustRef ServerTrust() =>
+            (Security.SecTrustRef)PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_ServerTrust.Value, Native.Library, "serverTrust"u8));
         private static class Cache_CanGoBack { internal static nint Value; }
         public bool CanGoBack() =>
             PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_CanGoBack.Value, Native.Library, "canGoBack"u8));
@@ -2944,8 +2944,8 @@ public static unsafe partial class WebKit
         public static bool ThrowException(Foundation.NSString exceptionMessage) =>
             PommeFrameworksDispatch.msg_nint_nint_nint_bool(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ThrowException.Value, Native.Library, "throwException:"u8), exceptionMessage.Handle);
         private static class Cache_JSObject { internal static nint Value; }
-        public void* JSObject() =>
-            PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_JSObject.Value, Native.Library, "JSObject"u8));
+        public JavaScriptCore.JSObjectRef JSObject() =>
+            (JavaScriptCore.JSObjectRef)PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_JSObject.Value, Native.Library, "JSObject"u8));
         private static class Cache_CallWebScriptMethodWithArguments { internal static nint Value; }
         public ObjCRuntime.ObjCObject CallWebScriptMethodWithArguments(Foundation.NSString name, Foundation.NSArray arguments) =>
             new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_CallWebScriptMethodWithArguments.Value, Native.Library, "callWebScriptMethod:withArguments:"u8), name.Handle, arguments.Handle));
@@ -9491,8 +9491,8 @@ public static unsafe partial class WebKit
         public WebKit.WebScriptObject WindowObject() =>
             new WebKit.WebScriptObject(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_WindowObject.Value, Native.Library, "windowObject"u8)));
         private static class Cache_GlobalContext { internal static nint Value; }
-        public void* GlobalContext() =>
-            PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_GlobalContext.Value, Native.Library, "globalContext"u8));
+        public JavaScriptCore.JSGlobalContextRef GlobalContext() =>
+            (JavaScriptCore.JSGlobalContextRef)PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_GlobalContext.Value, Native.Library, "globalContext"u8));
         private static class Cache_JavaScriptContext { internal static nint Value; }
         public JavaScriptCore.JSContext JavaScriptContext() =>
             new JavaScriptCore.JSContext(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_JavaScriptContext.Value, Native.Library, "javaScriptContext"u8)));

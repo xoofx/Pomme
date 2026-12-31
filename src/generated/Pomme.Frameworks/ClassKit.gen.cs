@@ -159,10 +159,10 @@ public static unsafe partial class ClassKit
         public void SetSummary(Foundation.NSString summary) =>
             PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetSummary.Value, Native.Library, "setSummary:"u8), summary.Handle);
         private static class Cache_Thumbnail { internal static nint Value; }
-        public void* Thumbnail() =>
-            PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_Thumbnail.Value, Native.Library, "thumbnail"u8));
+        public CoreGraphics.CGImageRef Thumbnail() =>
+            (CoreGraphics.CGImageRef)PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_Thumbnail.Value, Native.Library, "thumbnail"u8));
         private static class Cache_SetThumbnail { internal static nint Value; }
-        public void SetThumbnail(void* thumbnail) =>
+        public void SetThumbnail(CoreGraphics.CGImageRef thumbnail) =>
             PommeFrameworksDispatch.msg_nint_nint_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_SetThumbnail.Value, Native.Library, "setThumbnail:"u8), thumbnail);
         private static class Cache_IsActive { internal static nint Value; }
         public bool IsActive() =>

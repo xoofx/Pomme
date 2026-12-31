@@ -244,7 +244,7 @@ public static unsafe partial class MetalKit
         public void NewTextureWithDataOptionsCompletionHandler(Foundation.NSData data, Foundation.NSDictionary options, nint completionHandler) =>
             PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_NewTextureWithDataOptionsCompletionHandler.Value, Native.Library, "newTextureWithData:options:completionHandler:"u8), data.Handle, options.Handle, completionHandler);
         private static class Cache_NewTextureWithCGImageOptionsCompletionHandler { internal static nint Value; }
-        public void NewTextureWithCGImageOptionsCompletionHandler(void* cgImage, Foundation.NSDictionary options, nint completionHandler) =>
+        public void NewTextureWithCGImageOptionsCompletionHandler(CoreGraphics.CGImageRef cgImage, Foundation.NSDictionary options, nint completionHandler) =>
             PommeFrameworksDispatch.msg_nint_nint_ptr_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_NewTextureWithCGImageOptionsCompletionHandler.Value, Native.Library, "newTextureWithCGImage:options:completionHandler:"u8), cgImage, options.Handle, completionHandler);
         private static class Cache_NewTextureWithMDLTextureOptionsCompletionHandler { internal static nint Value; }
         public void NewTextureWithMDLTextureOptionsCompletionHandler(ModelIO.MDLTexture texture, Foundation.NSDictionary options, nint completionHandler) =>
@@ -259,7 +259,7 @@ public static unsafe partial class MetalKit
         public Metal.MTLTextureProtocol NewTextureWithDataOptionsError(Foundation.NSData data, Foundation.NSDictionary options, Foundation.NSError* error) =>
             new Metal.MTLTextureProtocol(PommeFrameworksDispatch.msg_nint_nint_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_NewTextureWithDataOptionsError.Value, Native.Library, "newTextureWithData:options:error:"u8), data.Handle, options.Handle, error));
         private static class Cache_NewTextureWithCGImageOptionsError { internal static nint Value; }
-        public Metal.MTLTextureProtocol NewTextureWithCGImageOptionsError(void* cgImage, Foundation.NSDictionary options, Foundation.NSError* error) =>
+        public Metal.MTLTextureProtocol NewTextureWithCGImageOptionsError(CoreGraphics.CGImageRef cgImage, Foundation.NSDictionary options, Foundation.NSError* error) =>
             new Metal.MTLTextureProtocol(PommeFrameworksDispatch.msg_nint_nint_ptr_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_NewTextureWithCGImageOptionsError.Value, Native.Library, "newTextureWithCGImage:options:error:"u8), cgImage, options.Handle, error));
         private static class Cache_NewTextureWithMDLTextureOptionsError { internal static nint Value; }
         public Metal.MTLTextureProtocol NewTextureWithMDLTextureOptionsError(ModelIO.MDLTexture texture, Foundation.NSDictionary options, Foundation.NSError* error) =>

@@ -298,7 +298,7 @@ public static unsafe partial class CompositorServices
     public static Metal.MTLTextureType cp_texture_topology_get_texture_type(void* texture_topology) =>
         (Metal.MTLTextureType)PommeFrameworksDispatch.call_ptr_ulong(ObjCRuntime.Export(ref Cache_cp_texture_topology_get_texture_type.Value, Native.Library, "cp_texture_topology_get_texture_type"), texture_topology, "cp_texture_topology_get_texture_type");
     private static class Cache_cp_layer_renderer_properties_create_using_configuration { internal static nint Value; }
-    public static CompositorServices.CP_OBJECT_cp_layer_renderer_properties cp_layer_renderer_properties_create_using_configuration(CompositorServices.CP_OBJECT_cp_layer_renderer_configuration configuration, void** error) =>
+    public static CompositorServices.CP_OBJECT_cp_layer_renderer_properties cp_layer_renderer_properties_create_using_configuration(CompositorServices.CP_OBJECT_cp_layer_renderer_configuration configuration, CoreFoundation.CFErrorRef* error) =>
         new CompositorServices.CP_OBJECT_cp_layer_renderer_properties(PommeFrameworksDispatch.call_nint_ptr_nint(ObjCRuntime.Export(ref Cache_cp_layer_renderer_properties_create_using_configuration.Value, Native.Library, "cp_layer_renderer_properties_create_using_configuration"), configuration.Handle, error, "cp_layer_renderer_properties_create_using_configuration"));
     private static class Cache_cp_layer_renderer_properties_get_texture_topology_count { internal static nint Value; }
     public static nuint cp_layer_renderer_properties_get_texture_topology_count(CompositorServices.CP_OBJECT_cp_layer_renderer_properties layer_properties) =>

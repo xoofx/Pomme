@@ -1341,7 +1341,7 @@ public static unsafe partial class GameController
         public static Foundation.NSArray Controllers() =>
             new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Controllers.Value, Native.Library, "controllers"u8)));
         private static class Cache_SupportsHIDDevice { internal static nint Value; }
-        public static bool SupportsHIDDevice(void* device) =>
+        public static bool SupportsHIDDevice(IOKit.IOHIDDeviceRef device) =>
             PommeFrameworksDispatch.msg_nint_nint_ptr_bool(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_SupportsHIDDevice.Value, Native.Library, "supportsHIDDevice:"u8), device);
         private static class Cache_Current { internal static nint Value; }
         public static GameController.GCController Current() =>

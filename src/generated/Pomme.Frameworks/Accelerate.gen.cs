@@ -87,7 +87,7 @@ public static unsafe partial class Accelerate
     {
         [FieldOffset(0)] public uint bitsPerComponent;
         [FieldOffset(4)] public uint bitsPerPixel;
-        [FieldOffset(8)] public void* colorSpace;
+        [FieldOffset(8)] public CoreGraphics.CGColorSpaceRef colorSpace;
         [FieldOffset(16)] public CoreGraphics.CGBitmapInfo bitmapInfo;
         [FieldOffset(20)] public uint version;
         [FieldOffset(24)] public double* decode;
@@ -162,6 +162,27 @@ public static unsafe partial class Accelerate
         kvImageNoInterpolation = unchecked((uint)0),
         kvImageFullInterpolation = unchecked((uint)1),
         kvImageHalfInterpolation = unchecked((uint)2),
+    }
+    /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
+    public readonly partial record struct vImageConverterRef(nint Handle)
+    {
+        public bool IsNull => Handle == 0;
+        public static implicit operator void*(vImageConverterRef value) => (void*)value.Handle;
+        public static explicit operator vImageConverterRef(void* pointer) => new((nint)pointer);
+    }
+    /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
+    public readonly partial record struct vImageCVImageFormatRef(nint Handle)
+    {
+        public bool IsNull => Handle == 0;
+        public static implicit operator void*(vImageCVImageFormatRef value) => (void*)value.Handle;
+        public static explicit operator vImageCVImageFormatRef(void* pointer) => new((nint)pointer);
+    }
+    /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
+    public readonly partial record struct vImageConstCVImageFormatRef(nint Handle)
+    {
+        public bool IsNull => Handle == 0;
+        public static implicit operator void*(vImageConstCVImageFormatRef value) => (void*)value.Handle;
+        public static explicit operator vImageConstCVImageFormatRef(void* pointer) => new((nint)pointer);
     }
     public const uint kvImageInterpolationNearest = unchecked((uint)0);
     public const uint kvImageInterpolationLinear = unchecked((uint)1);
@@ -1917,127 +1938,127 @@ public static unsafe partial class Accelerate
     public static byte vImageCGImageFormat_IsEqual(Accelerate.vImage_CGImageFormat* f1, Accelerate.vImage_CGImageFormat* f2) =>
         PommeFrameworksDispatch.call_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_vImageCGImageFormat_IsEqual.Value, Native.Library, "vImageCGImageFormat_IsEqual"), f1, f2, "vImageCGImageFormat_IsEqual");
     private static class Cache_vImageBuffer_InitWithCGImage { internal static nint Value; }
-    public static long vImageBuffer_InitWithCGImage(Accelerate.vImage_Buffer* buf, Accelerate.vImage_CGImageFormat* format, double* backgroundColor, void* image, uint flags) =>
+    public static long vImageBuffer_InitWithCGImage(Accelerate.vImage_Buffer* buf, Accelerate.vImage_CGImageFormat* format, double* backgroundColor, CoreGraphics.CGImageRef image, uint flags) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_uint_long(ObjCRuntime.Export(ref Cache_vImageBuffer_InitWithCGImage.Value, Native.Library, "vImageBuffer_InitWithCGImage"), buf, format, backgroundColor, image, flags, "vImageBuffer_InitWithCGImage");
     private static class Cache_vImageCreateCGImageFromBuffer { internal static nint Value; }
-    public static void* vImageCreateCGImageFromBuffer(Accelerate.vImage_Buffer* buf, Accelerate.vImage_CGImageFormat* format, void* callback, void* userData, uint flags, long* error) =>
-        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_uint_ptr_ptr(ObjCRuntime.Export(ref Cache_vImageCreateCGImageFromBuffer.Value, Native.Library, "vImageCreateCGImageFromBuffer"), buf, format, callback, userData, flags, error, "vImageCreateCGImageFromBuffer");
+    public static CoreGraphics.CGImageRef vImageCreateCGImageFromBuffer(Accelerate.vImage_Buffer* buf, Accelerate.vImage_CGImageFormat* format, void* callback, void* userData, uint flags, long* error) =>
+        (CoreGraphics.CGImageRef)PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_uint_ptr_ptr(ObjCRuntime.Export(ref Cache_vImageCreateCGImageFromBuffer.Value, Native.Library, "vImageCreateCGImageFromBuffer"), buf, format, callback, userData, flags, error, "vImageCreateCGImageFromBuffer");
     private static class Cache_vImageConverter_Retain { internal static nint Value; }
-    public static void vImageConverter_Retain(void* converter) =>
+    public static void vImageConverter_Retain(Accelerate.vImageConverterRef converter) =>
         PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_vImageConverter_Retain.Value, Native.Library, "vImageConverter_Retain"), converter, "vImageConverter_Retain");
     private static class Cache_vImageConverter_Release { internal static nint Value; }
-    public static void vImageConverter_Release(void* converter) =>
+    public static void vImageConverter_Release(Accelerate.vImageConverterRef converter) =>
         PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_vImageConverter_Release.Value, Native.Library, "vImageConverter_Release"), converter, "vImageConverter_Release");
     private static class Cache_vImageConverter_CreateWithCGImageFormat { internal static nint Value; }
-    public static void* vImageConverter_CreateWithCGImageFormat(Accelerate.vImage_CGImageFormat* srcFormat, Accelerate.vImage_CGImageFormat* destFormat, double* backgroundColor, uint flags, long* error) =>
-        PommeFrameworksDispatch.call_ptr_ptr_ptr_uint_ptr_ptr(ObjCRuntime.Export(ref Cache_vImageConverter_CreateWithCGImageFormat.Value, Native.Library, "vImageConverter_CreateWithCGImageFormat"), srcFormat, destFormat, backgroundColor, flags, error, "vImageConverter_CreateWithCGImageFormat");
+    public static Accelerate.vImageConverterRef vImageConverter_CreateWithCGImageFormat(Accelerate.vImage_CGImageFormat* srcFormat, Accelerate.vImage_CGImageFormat* destFormat, double* backgroundColor, uint flags, long* error) =>
+        (Accelerate.vImageConverterRef)PommeFrameworksDispatch.call_ptr_ptr_ptr_uint_ptr_ptr(ObjCRuntime.Export(ref Cache_vImageConverter_CreateWithCGImageFormat.Value, Native.Library, "vImageConverter_CreateWithCGImageFormat"), srcFormat, destFormat, backgroundColor, flags, error, "vImageConverter_CreateWithCGImageFormat");
     private static class Cache_vImageConverter_CreateWithColorSyncCodeFragment { internal static nint Value; }
-    public static void* vImageConverter_CreateWithColorSyncCodeFragment(void* codeFragment, Accelerate.vImage_CGImageFormat* srcFormat, Accelerate.vImage_CGImageFormat* destFormat, double* backgroundColor, uint flags, long* error) =>
-        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_uint_ptr_ptr(ObjCRuntime.Export(ref Cache_vImageConverter_CreateWithColorSyncCodeFragment.Value, Native.Library, "vImageConverter_CreateWithColorSyncCodeFragment"), codeFragment, srcFormat, destFormat, backgroundColor, flags, error, "vImageConverter_CreateWithColorSyncCodeFragment");
+    public static Accelerate.vImageConverterRef vImageConverter_CreateWithColorSyncCodeFragment(void* codeFragment, Accelerate.vImage_CGImageFormat* srcFormat, Accelerate.vImage_CGImageFormat* destFormat, double* backgroundColor, uint flags, long* error) =>
+        (Accelerate.vImageConverterRef)PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_uint_ptr_ptr(ObjCRuntime.Export(ref Cache_vImageConverter_CreateWithColorSyncCodeFragment.Value, Native.Library, "vImageConverter_CreateWithColorSyncCodeFragment"), codeFragment, srcFormat, destFormat, backgroundColor, flags, error, "vImageConverter_CreateWithColorSyncCodeFragment");
     private static class Cache_vImageConverter_CreateWithCGColorConversionInfo { internal static nint Value; }
-    public static void* vImageConverter_CreateWithCGColorConversionInfo(void* colorConversionInfoRef, Accelerate.vImage_CGImageFormat* sFormat, Accelerate.vImage_CGImageFormat* dFormat, double* bg, uint flags, long* error) =>
-        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_uint_ptr_ptr(ObjCRuntime.Export(ref Cache_vImageConverter_CreateWithCGColorConversionInfo.Value, Native.Library, "vImageConverter_CreateWithCGColorConversionInfo"), colorConversionInfoRef, sFormat, dFormat, bg, flags, error, "vImageConverter_CreateWithCGColorConversionInfo");
+    public static Accelerate.vImageConverterRef vImageConverter_CreateWithCGColorConversionInfo(CoreGraphics.CGColorConversionInfoRef colorConversionInfoRef, Accelerate.vImage_CGImageFormat* sFormat, Accelerate.vImage_CGImageFormat* dFormat, double* bg, uint flags, long* error) =>
+        (Accelerate.vImageConverterRef)PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_uint_ptr_ptr(ObjCRuntime.Export(ref Cache_vImageConverter_CreateWithCGColorConversionInfo.Value, Native.Library, "vImageConverter_CreateWithCGColorConversionInfo"), colorConversionInfoRef, sFormat, dFormat, bg, flags, error, "vImageConverter_CreateWithCGColorConversionInfo");
     private static class Cache_vImageConverter_MustOperateOutOfPlace { internal static nint Value; }
-    public static long vImageConverter_MustOperateOutOfPlace(void* converter, Accelerate.vImage_Buffer* srcs, Accelerate.vImage_Buffer* dests, uint flags) =>
+    public static long vImageConverter_MustOperateOutOfPlace(Accelerate.vImageConverterRef converter, Accelerate.vImage_Buffer* srcs, Accelerate.vImage_Buffer* dests, uint flags) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_uint_long(ObjCRuntime.Export(ref Cache_vImageConverter_MustOperateOutOfPlace.Value, Native.Library, "vImageConverter_MustOperateOutOfPlace"), converter, srcs, dests, flags, "vImageConverter_MustOperateOutOfPlace");
     private static class Cache_vImageConverter_GetNumberOfSourceBuffers { internal static nint Value; }
-    public static ulong vImageConverter_GetNumberOfSourceBuffers(void* converter) =>
+    public static ulong vImageConverter_GetNumberOfSourceBuffers(Accelerate.vImageConverterRef converter) =>
         PommeFrameworksDispatch.call_ptr_ulong(ObjCRuntime.Export(ref Cache_vImageConverter_GetNumberOfSourceBuffers.Value, Native.Library, "vImageConverter_GetNumberOfSourceBuffers"), converter, "vImageConverter_GetNumberOfSourceBuffers");
     private static class Cache_vImageConverter_GetNumberOfDestinationBuffers { internal static nint Value; }
-    public static ulong vImageConverter_GetNumberOfDestinationBuffers(void* converter) =>
+    public static ulong vImageConverter_GetNumberOfDestinationBuffers(Accelerate.vImageConverterRef converter) =>
         PommeFrameworksDispatch.call_ptr_ulong(ObjCRuntime.Export(ref Cache_vImageConverter_GetNumberOfDestinationBuffers.Value, Native.Library, "vImageConverter_GetNumberOfDestinationBuffers"), converter, "vImageConverter_GetNumberOfDestinationBuffers");
     private static class Cache_vImageConverter_GetSourceBufferOrder { internal static nint Value; }
-    public static uint* vImageConverter_GetSourceBufferOrder(void* converter) =>
+    public static uint* vImageConverter_GetSourceBufferOrder(Accelerate.vImageConverterRef converter) =>
         (uint*)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_vImageConverter_GetSourceBufferOrder.Value, Native.Library, "vImageConverter_GetSourceBufferOrder"), converter, "vImageConverter_GetSourceBufferOrder");
     private static class Cache_vImageConverter_GetDestinationBufferOrder { internal static nint Value; }
-    public static uint* vImageConverter_GetDestinationBufferOrder(void* converter) =>
+    public static uint* vImageConverter_GetDestinationBufferOrder(Accelerate.vImageConverterRef converter) =>
         (uint*)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_vImageConverter_GetDestinationBufferOrder.Value, Native.Library, "vImageConverter_GetDestinationBufferOrder"), converter, "vImageConverter_GetDestinationBufferOrder");
     private static class Cache_vImageConvert_AnyToAny { internal static nint Value; }
-    public static long vImageConvert_AnyToAny(void* converter, Accelerate.vImage_Buffer* srcs, Accelerate.vImage_Buffer* dests, void* tempBuffer, uint flags) =>
+    public static long vImageConvert_AnyToAny(Accelerate.vImageConverterRef converter, Accelerate.vImage_Buffer* srcs, Accelerate.vImage_Buffer* dests, void* tempBuffer, uint flags) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_uint_long(ObjCRuntime.Export(ref Cache_vImageConvert_AnyToAny.Value, Native.Library, "vImageConvert_AnyToAny"), converter, srcs, dests, tempBuffer, flags, "vImageConvert_AnyToAny");
     private static class Cache_vImageBuffer_InitWithCVPixelBuffer { internal static nint Value; }
-    public static long vImageBuffer_InitWithCVPixelBuffer(Accelerate.vImage_Buffer* buffer, Accelerate.vImage_CGImageFormat* desiredFormat, void* cvPixelBuffer, void* cvImageFormat, double* backgroundColor, uint flags) =>
+    public static long vImageBuffer_InitWithCVPixelBuffer(Accelerate.vImage_Buffer* buffer, Accelerate.vImage_CGImageFormat* desiredFormat, CoreVideo.CVBufferRef cvPixelBuffer, Accelerate.vImageCVImageFormatRef cvImageFormat, double* backgroundColor, uint flags) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_ptr_uint_long(ObjCRuntime.Export(ref Cache_vImageBuffer_InitWithCVPixelBuffer.Value, Native.Library, "vImageBuffer_InitWithCVPixelBuffer"), buffer, desiredFormat, cvPixelBuffer, cvImageFormat, backgroundColor, flags, "vImageBuffer_InitWithCVPixelBuffer");
     private static class Cache_vImageBuffer_CopyToCVPixelBuffer { internal static nint Value; }
-    public static long vImageBuffer_CopyToCVPixelBuffer(Accelerate.vImage_Buffer* buffer, Accelerate.vImage_CGImageFormat* bufferFormat, void* cvPixelBuffer, void* cvImageFormat, double* backgroundColor, uint flags) =>
+    public static long vImageBuffer_CopyToCVPixelBuffer(Accelerate.vImage_Buffer* buffer, Accelerate.vImage_CGImageFormat* bufferFormat, CoreVideo.CVBufferRef cvPixelBuffer, Accelerate.vImageCVImageFormatRef cvImageFormat, double* backgroundColor, uint flags) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_ptr_uint_long(ObjCRuntime.Export(ref Cache_vImageBuffer_CopyToCVPixelBuffer.Value, Native.Library, "vImageBuffer_CopyToCVPixelBuffer"), buffer, bufferFormat, cvPixelBuffer, cvImageFormat, backgroundColor, flags, "vImageBuffer_CopyToCVPixelBuffer");
     private static class Cache_vImageCVImageFormat_CreateWithCVPixelBuffer { internal static nint Value; }
-    public static void* vImageCVImageFormat_CreateWithCVPixelBuffer(void* buffer) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_vImageCVImageFormat_CreateWithCVPixelBuffer.Value, Native.Library, "vImageCVImageFormat_CreateWithCVPixelBuffer"), buffer, "vImageCVImageFormat_CreateWithCVPixelBuffer");
+    public static Accelerate.vImageCVImageFormatRef vImageCVImageFormat_CreateWithCVPixelBuffer(CoreVideo.CVBufferRef buffer) =>
+        (Accelerate.vImageCVImageFormatRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_vImageCVImageFormat_CreateWithCVPixelBuffer.Value, Native.Library, "vImageCVImageFormat_CreateWithCVPixelBuffer"), buffer, "vImageCVImageFormat_CreateWithCVPixelBuffer");
     private static class Cache_vImageCVImageFormat_Create { internal static nint Value; }
-    public static void* vImageCVImageFormat_Create(uint imageFormatType, Accelerate.vImage_ARGBToYpCbCrMatrix* matrix, void* cvImageBufferChromaLocation, void* baseColorspace, int alphaIsOneHint) =>
-        PommeFrameworksDispatch.call_uint_ptr_ptr_ptr_int_ptr(ObjCRuntime.Export(ref Cache_vImageCVImageFormat_Create.Value, Native.Library, "vImageCVImageFormat_Create"), imageFormatType, matrix, cvImageBufferChromaLocation, baseColorspace, alphaIsOneHint, "vImageCVImageFormat_Create");
+    public static Accelerate.vImageCVImageFormatRef vImageCVImageFormat_Create(uint imageFormatType, Accelerate.vImage_ARGBToYpCbCrMatrix* matrix, CoreFoundation.CFStringRef cvImageBufferChromaLocation, CoreGraphics.CGColorSpaceRef baseColorspace, int alphaIsOneHint) =>
+        (Accelerate.vImageCVImageFormatRef)PommeFrameworksDispatch.call_uint_ptr_ptr_ptr_int_ptr(ObjCRuntime.Export(ref Cache_vImageCVImageFormat_Create.Value, Native.Library, "vImageCVImageFormat_Create"), imageFormatType, matrix, cvImageBufferChromaLocation, baseColorspace, alphaIsOneHint, "vImageCVImageFormat_Create");
     private static class Cache_vImageCVImageFormat_Copy { internal static nint Value; }
-    public static void* vImageCVImageFormat_Copy(void* format) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_vImageCVImageFormat_Copy.Value, Native.Library, "vImageCVImageFormat_Copy"), format, "vImageCVImageFormat_Copy");
+    public static Accelerate.vImageCVImageFormatRef vImageCVImageFormat_Copy(Accelerate.vImageConstCVImageFormatRef format) =>
+        (Accelerate.vImageCVImageFormatRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_vImageCVImageFormat_Copy.Value, Native.Library, "vImageCVImageFormat_Copy"), format, "vImageCVImageFormat_Copy");
     private static class Cache_vImageCVImageFormat_Retain { internal static nint Value; }
-    public static void vImageCVImageFormat_Retain(void* fmt) =>
+    public static void vImageCVImageFormat_Retain(Accelerate.vImageCVImageFormatRef fmt) =>
         PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_vImageCVImageFormat_Retain.Value, Native.Library, "vImageCVImageFormat_Retain"), fmt, "vImageCVImageFormat_Retain");
     private static class Cache_vImageCVImageFormat_Release { internal static nint Value; }
-    public static void vImageCVImageFormat_Release(void* fmt) =>
+    public static void vImageCVImageFormat_Release(Accelerate.vImageCVImageFormatRef fmt) =>
         PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_vImageCVImageFormat_Release.Value, Native.Library, "vImageCVImageFormat_Release"), fmt, "vImageCVImageFormat_Release");
     private static class Cache_vImageCVImageFormat_GetFormatCode { internal static nint Value; }
-    public static uint vImageCVImageFormat_GetFormatCode(void* format) =>
+    public static uint vImageCVImageFormat_GetFormatCode(Accelerate.vImageConstCVImageFormatRef format) =>
         PommeFrameworksDispatch.call_ptr_uint(ObjCRuntime.Export(ref Cache_vImageCVImageFormat_GetFormatCode.Value, Native.Library, "vImageCVImageFormat_GetFormatCode"), format, "vImageCVImageFormat_GetFormatCode");
     private static class Cache_vImageCVImageFormat_GetChannelCount { internal static nint Value; }
-    public static uint vImageCVImageFormat_GetChannelCount(void* format) =>
+    public static uint vImageCVImageFormat_GetChannelCount(Accelerate.vImageConstCVImageFormatRef format) =>
         PommeFrameworksDispatch.call_ptr_uint(ObjCRuntime.Export(ref Cache_vImageCVImageFormat_GetChannelCount.Value, Native.Library, "vImageCVImageFormat_GetChannelCount"), format, "vImageCVImageFormat_GetChannelCount");
     private static class Cache_vImageCVImageFormat_GetChannelNames { internal static nint Value; }
-    public static uint* vImageCVImageFormat_GetChannelNames(void* format) =>
+    public static uint* vImageCVImageFormat_GetChannelNames(Accelerate.vImageConstCVImageFormatRef format) =>
         (uint*)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_vImageCVImageFormat_GetChannelNames.Value, Native.Library, "vImageCVImageFormat_GetChannelNames"), format, "vImageCVImageFormat_GetChannelNames");
     private static class Cache_vImageCVImageFormat_GetColorSpace { internal static nint Value; }
-    public static void* vImageCVImageFormat_GetColorSpace(void* format) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_vImageCVImageFormat_GetColorSpace.Value, Native.Library, "vImageCVImageFormat_GetColorSpace"), format, "vImageCVImageFormat_GetColorSpace");
+    public static CoreGraphics.CGColorSpaceRef vImageCVImageFormat_GetColorSpace(Accelerate.vImageConstCVImageFormatRef format) =>
+        (CoreGraphics.CGColorSpaceRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_vImageCVImageFormat_GetColorSpace.Value, Native.Library, "vImageCVImageFormat_GetColorSpace"), format, "vImageCVImageFormat_GetColorSpace");
     private static class Cache_vImageCVImageFormat_SetColorSpace { internal static nint Value; }
-    public static long vImageCVImageFormat_SetColorSpace(void* format, void* colorspace) =>
+    public static long vImageCVImageFormat_SetColorSpace(Accelerate.vImageCVImageFormatRef format, CoreGraphics.CGColorSpaceRef colorspace) =>
         PommeFrameworksDispatch.call_ptr_ptr_long(ObjCRuntime.Export(ref Cache_vImageCVImageFormat_SetColorSpace.Value, Native.Library, "vImageCVImageFormat_SetColorSpace"), format, colorspace, "vImageCVImageFormat_SetColorSpace");
     private static class Cache_vImageCVImageFormat_GetChromaSiting { internal static nint Value; }
-    public static void* vImageCVImageFormat_GetChromaSiting(void* format) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_vImageCVImageFormat_GetChromaSiting.Value, Native.Library, "vImageCVImageFormat_GetChromaSiting"), format, "vImageCVImageFormat_GetChromaSiting");
+    public static CoreFoundation.CFStringRef vImageCVImageFormat_GetChromaSiting(Accelerate.vImageConstCVImageFormatRef format) =>
+        (CoreFoundation.CFStringRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_vImageCVImageFormat_GetChromaSiting.Value, Native.Library, "vImageCVImageFormat_GetChromaSiting"), format, "vImageCVImageFormat_GetChromaSiting");
     private static class Cache_vImageCVImageFormat_SetChromaSiting { internal static nint Value; }
-    public static long vImageCVImageFormat_SetChromaSiting(void* format, void* siting) =>
+    public static long vImageCVImageFormat_SetChromaSiting(Accelerate.vImageCVImageFormatRef format, CoreFoundation.CFStringRef siting) =>
         PommeFrameworksDispatch.call_ptr_ptr_long(ObjCRuntime.Export(ref Cache_vImageCVImageFormat_SetChromaSiting.Value, Native.Library, "vImageCVImageFormat_SetChromaSiting"), format, siting, "vImageCVImageFormat_SetChromaSiting");
     private static class Cache_vImageCVImageFormat_GetConversionMatrix { internal static nint Value; }
-    public static void* vImageCVImageFormat_GetConversionMatrix(void* format, uint* outType) =>
+    public static void* vImageCVImageFormat_GetConversionMatrix(Accelerate.vImageConstCVImageFormatRef format, uint* outType) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_vImageCVImageFormat_GetConversionMatrix.Value, Native.Library, "vImageCVImageFormat_GetConversionMatrix"), format, outType, "vImageCVImageFormat_GetConversionMatrix");
     private static class Cache_vImageCVImageFormat_CopyConversionMatrix { internal static nint Value; }
-    public static long vImageCVImageFormat_CopyConversionMatrix(void* format, void* matrix, uint inType) =>
+    public static long vImageCVImageFormat_CopyConversionMatrix(Accelerate.vImageCVImageFormatRef format, void* matrix, uint inType) =>
         PommeFrameworksDispatch.call_ptr_ptr_uint_long(ObjCRuntime.Export(ref Cache_vImageCVImageFormat_CopyConversionMatrix.Value, Native.Library, "vImageCVImageFormat_CopyConversionMatrix"), format, matrix, inType, "vImageCVImageFormat_CopyConversionMatrix");
     private static class Cache_vImageCVImageFormat_GetAlphaHint { internal static nint Value; }
-    public static int vImageCVImageFormat_GetAlphaHint(void* format) =>
+    public static int vImageCVImageFormat_GetAlphaHint(Accelerate.vImageConstCVImageFormatRef format) =>
         PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_vImageCVImageFormat_GetAlphaHint.Value, Native.Library, "vImageCVImageFormat_GetAlphaHint"), format, "vImageCVImageFormat_GetAlphaHint");
     private static class Cache_vImageCVImageFormat_SetAlphaHint { internal static nint Value; }
-    public static long vImageCVImageFormat_SetAlphaHint(void* format, int alphaIsOne) =>
+    public static long vImageCVImageFormat_SetAlphaHint(Accelerate.vImageCVImageFormatRef format, int alphaIsOne) =>
         PommeFrameworksDispatch.call_ptr_int_long(ObjCRuntime.Export(ref Cache_vImageCVImageFormat_SetAlphaHint.Value, Native.Library, "vImageCVImageFormat_SetAlphaHint"), format, alphaIsOne, "vImageCVImageFormat_SetAlphaHint");
     private static class Cache_vImageCVImageFormat_GetChannelDescription { internal static nint Value; }
-    public static Accelerate.vImageChannelDescription* vImageCVImageFormat_GetChannelDescription(void* format, uint type) =>
+    public static Accelerate.vImageChannelDescription* vImageCVImageFormat_GetChannelDescription(Accelerate.vImageConstCVImageFormatRef format, uint type) =>
         (Accelerate.vImageChannelDescription*)PommeFrameworksDispatch.call_ptr_uint_ptr(ObjCRuntime.Export(ref Cache_vImageCVImageFormat_GetChannelDescription.Value, Native.Library, "vImageCVImageFormat_GetChannelDescription"), format, type, "vImageCVImageFormat_GetChannelDescription");
     private static class Cache_vImageCVImageFormat_CopyChannelDescription { internal static nint Value; }
-    public static long vImageCVImageFormat_CopyChannelDescription(void* format, Accelerate.vImageChannelDescription* desc, uint type) =>
+    public static long vImageCVImageFormat_CopyChannelDescription(Accelerate.vImageCVImageFormatRef format, Accelerate.vImageChannelDescription* desc, uint type) =>
         PommeFrameworksDispatch.call_ptr_ptr_uint_long(ObjCRuntime.Export(ref Cache_vImageCVImageFormat_CopyChannelDescription.Value, Native.Library, "vImageCVImageFormat_CopyChannelDescription"), format, desc, type, "vImageCVImageFormat_CopyChannelDescription");
     private static class Cache_vImageCVImageFormat_GetUserData { internal static nint Value; }
-    public static void* vImageCVImageFormat_GetUserData(void* format) =>
+    public static void* vImageCVImageFormat_GetUserData(Accelerate.vImageConstCVImageFormatRef format) =>
         PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_vImageCVImageFormat_GetUserData.Value, Native.Library, "vImageCVImageFormat_GetUserData"), format, "vImageCVImageFormat_GetUserData");
     private static class Cache_vImageCVImageFormat_SetUserData { internal static nint Value; }
-    public static long vImageCVImageFormat_SetUserData(void* format, void* userData, void* userDataReleaseCallback) =>
+    public static long vImageCVImageFormat_SetUserData(Accelerate.vImageCVImageFormatRef format, void* userData, void* userDataReleaseCallback) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_long(ObjCRuntime.Export(ref Cache_vImageCVImageFormat_SetUserData.Value, Native.Library, "vImageCVImageFormat_SetUserData"), format, userData, userDataReleaseCallback, "vImageCVImageFormat_SetUserData");
     private static class Cache_vImageCreateRGBColorSpaceWithPrimariesAndTransferFunction { internal static nint Value; }
-    public static void* vImageCreateRGBColorSpaceWithPrimariesAndTransferFunction(Accelerate.vImageRGBPrimaries* primaries, Accelerate.vImageTransferFunction* tf, CoreGraphics.CGColorRenderingIntent intent, uint flags, long* error) =>
-        PommeFrameworksDispatch.call_ptr_ptr_int_uint_ptr_ptr(ObjCRuntime.Export(ref Cache_vImageCreateRGBColorSpaceWithPrimariesAndTransferFunction.Value, Native.Library, "vImageCreateRGBColorSpaceWithPrimariesAndTransferFunction"), primaries, tf, (int)intent, flags, error, "vImageCreateRGBColorSpaceWithPrimariesAndTransferFunction");
+    public static CoreGraphics.CGColorSpaceRef vImageCreateRGBColorSpaceWithPrimariesAndTransferFunction(Accelerate.vImageRGBPrimaries* primaries, Accelerate.vImageTransferFunction* tf, CoreGraphics.CGColorRenderingIntent intent, uint flags, long* error) =>
+        (CoreGraphics.CGColorSpaceRef)PommeFrameworksDispatch.call_ptr_ptr_int_uint_ptr_ptr(ObjCRuntime.Export(ref Cache_vImageCreateRGBColorSpaceWithPrimariesAndTransferFunction.Value, Native.Library, "vImageCreateRGBColorSpaceWithPrimariesAndTransferFunction"), primaries, tf, (int)intent, flags, error, "vImageCreateRGBColorSpaceWithPrimariesAndTransferFunction");
     private static class Cache_vImageCreateMonochromeColorSpaceWithWhitePointAndTransferFunction { internal static nint Value; }
-    public static void* vImageCreateMonochromeColorSpaceWithWhitePointAndTransferFunction(Accelerate.vImageWhitePoint* whitePoint, Accelerate.vImageTransferFunction* tf, CoreGraphics.CGColorRenderingIntent intent, uint flags, long* error) =>
-        PommeFrameworksDispatch.call_ptr_ptr_int_uint_ptr_ptr(ObjCRuntime.Export(ref Cache_vImageCreateMonochromeColorSpaceWithWhitePointAndTransferFunction.Value, Native.Library, "vImageCreateMonochromeColorSpaceWithWhitePointAndTransferFunction"), whitePoint, tf, (int)intent, flags, error, "vImageCreateMonochromeColorSpaceWithWhitePointAndTransferFunction");
+    public static CoreGraphics.CGColorSpaceRef vImageCreateMonochromeColorSpaceWithWhitePointAndTransferFunction(Accelerate.vImageWhitePoint* whitePoint, Accelerate.vImageTransferFunction* tf, CoreGraphics.CGColorRenderingIntent intent, uint flags, long* error) =>
+        (CoreGraphics.CGColorSpaceRef)PommeFrameworksDispatch.call_ptr_ptr_int_uint_ptr_ptr(ObjCRuntime.Export(ref Cache_vImageCreateMonochromeColorSpaceWithWhitePointAndTransferFunction.Value, Native.Library, "vImageCreateMonochromeColorSpaceWithWhitePointAndTransferFunction"), whitePoint, tf, (int)intent, flags, error, "vImageCreateMonochromeColorSpaceWithWhitePointAndTransferFunction");
     private static class Cache_vImageConverter_CreateForCGToCVImageFormat { internal static nint Value; }
-    public static void* vImageConverter_CreateForCGToCVImageFormat(Accelerate.vImage_CGImageFormat* srcFormat, void* destFormat, double* backgroundColor, uint flags, long* error) =>
-        PommeFrameworksDispatch.call_ptr_ptr_ptr_uint_ptr_ptr(ObjCRuntime.Export(ref Cache_vImageConverter_CreateForCGToCVImageFormat.Value, Native.Library, "vImageConverter_CreateForCGToCVImageFormat"), srcFormat, destFormat, backgroundColor, flags, error, "vImageConverter_CreateForCGToCVImageFormat");
+    public static Accelerate.vImageConverterRef vImageConverter_CreateForCGToCVImageFormat(Accelerate.vImage_CGImageFormat* srcFormat, Accelerate.vImageCVImageFormatRef destFormat, double* backgroundColor, uint flags, long* error) =>
+        (Accelerate.vImageConverterRef)PommeFrameworksDispatch.call_ptr_ptr_ptr_uint_ptr_ptr(ObjCRuntime.Export(ref Cache_vImageConverter_CreateForCGToCVImageFormat.Value, Native.Library, "vImageConverter_CreateForCGToCVImageFormat"), srcFormat, destFormat, backgroundColor, flags, error, "vImageConverter_CreateForCGToCVImageFormat");
     private static class Cache_vImageConverter_CreateForCVToCGImageFormat { internal static nint Value; }
-    public static void* vImageConverter_CreateForCVToCGImageFormat(void* srcFormat, Accelerate.vImage_CGImageFormat* destFormat, double* backgroundColor, uint flags, long* error) =>
-        PommeFrameworksDispatch.call_ptr_ptr_ptr_uint_ptr_ptr(ObjCRuntime.Export(ref Cache_vImageConverter_CreateForCVToCGImageFormat.Value, Native.Library, "vImageConverter_CreateForCVToCGImageFormat"), srcFormat, destFormat, backgroundColor, flags, error, "vImageConverter_CreateForCVToCGImageFormat");
+    public static Accelerate.vImageConverterRef vImageConverter_CreateForCVToCGImageFormat(Accelerate.vImageCVImageFormatRef srcFormat, Accelerate.vImage_CGImageFormat* destFormat, double* backgroundColor, uint flags, long* error) =>
+        (Accelerate.vImageConverterRef)PommeFrameworksDispatch.call_ptr_ptr_ptr_uint_ptr_ptr(ObjCRuntime.Export(ref Cache_vImageConverter_CreateForCVToCGImageFormat.Value, Native.Library, "vImageConverter_CreateForCVToCGImageFormat"), srcFormat, destFormat, backgroundColor, flags, error, "vImageConverter_CreateForCVToCGImageFormat");
     private static class Cache_vImageBuffer_InitForCopyToCVPixelBuffer { internal static nint Value; }
-    public static long vImageBuffer_InitForCopyToCVPixelBuffer(Accelerate.vImage_Buffer* buffers, void* converter, void* pixelBuffer, uint flags) =>
+    public static long vImageBuffer_InitForCopyToCVPixelBuffer(Accelerate.vImage_Buffer* buffers, Accelerate.vImageConverterRef converter, CoreVideo.CVBufferRef pixelBuffer, uint flags) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_uint_long(ObjCRuntime.Export(ref Cache_vImageBuffer_InitForCopyToCVPixelBuffer.Value, Native.Library, "vImageBuffer_InitForCopyToCVPixelBuffer"), buffers, converter, pixelBuffer, flags, "vImageBuffer_InitForCopyToCVPixelBuffer");
     private static class Cache_vImageBuffer_InitForCopyFromCVPixelBuffer { internal static nint Value; }
-    public static long vImageBuffer_InitForCopyFromCVPixelBuffer(Accelerate.vImage_Buffer* buffers, void* converter, void* pixelBuffer, uint flags) =>
+    public static long vImageBuffer_InitForCopyFromCVPixelBuffer(Accelerate.vImage_Buffer* buffers, Accelerate.vImageConverterRef converter, CoreVideo.CVBufferRef pixelBuffer, uint flags) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_uint_long(ObjCRuntime.Export(ref Cache_vImageBuffer_InitForCopyFromCVPixelBuffer.Value, Native.Library, "vImageBuffer_InitForCopyFromCVPixelBuffer"), buffers, converter, pixelBuffer, flags, "vImageBuffer_InitForCopyFromCVPixelBuffer");
     private static class Cache_kvImage_YpCbCrToARGBMatrix_ITU_R_601_4 { internal static nint Value; }
     public static Accelerate.vImage_YpCbCrToARGBMatrix* kvImage_YpCbCrToARGBMatrix_ITU_R_601_4 => *(Accelerate.vImage_YpCbCrToARGBMatrix**)ObjCRuntime.Export(ref Cache_kvImage_YpCbCrToARGBMatrix_ITU_R_601_4.Value, Native.Library, "kvImage_YpCbCrToARGBMatrix_ITU_R_601_4");

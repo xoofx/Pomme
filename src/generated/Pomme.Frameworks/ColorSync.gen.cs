@@ -36,6 +36,34 @@ public static unsafe partial class ColorSync
         kColorSyncAlphaNoneSkipLast = unchecked((uint)5),
         kColorSyncAlphaNoneSkipFirst = unchecked((uint)6),
     }
+    /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
+    public readonly partial record struct ColorSyncProfileRef(nint Handle)
+    {
+        public bool IsNull => Handle == 0;
+        public static implicit operator void*(ColorSyncProfileRef value) => (void*)value.Handle;
+        public static explicit operator ColorSyncProfileRef(void* pointer) => new((nint)pointer);
+    }
+    /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
+    public readonly partial record struct ColorSyncMutableProfileRef(nint Handle)
+    {
+        public bool IsNull => Handle == 0;
+        public static implicit operator void*(ColorSyncMutableProfileRef value) => (void*)value.Handle;
+        public static explicit operator ColorSyncMutableProfileRef(void* pointer) => new((nint)pointer);
+    }
+    /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
+    public readonly partial record struct ColorSyncTransformRef(nint Handle)
+    {
+        public bool IsNull => Handle == 0;
+        public static implicit operator void*(ColorSyncTransformRef value) => (void*)value.Handle;
+        public static explicit operator ColorSyncTransformRef(void* pointer) => new((nint)pointer);
+    }
+    /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
+    public readonly partial record struct ColorSyncCMMRef(nint Handle)
+    {
+        public bool IsNull => Handle == 0;
+        public static implicit operator void*(ColorSyncCMMRef value) => (void*)value.Handle;
+        public static explicit operator ColorSyncCMMRef(void* pointer) => new((nint)pointer);
+    }
     public const uint kColorSyncAlphaInfoMask = unchecked((uint)31);
     public const uint kColorSyncByteOrderMask = unchecked((uint)28672);
     public const uint kColorSyncByteOrderDefault = unchecked((uint)0);
@@ -47,411 +75,411 @@ public static unsafe partial class ColorSync
     public static ulong ColorSyncProfileGetTypeID() =>
         PommeFrameworksDispatch.call_ulong(ObjCRuntime.Export(ref Cache_ColorSyncProfileGetTypeID.Value, Native.Library, "ColorSyncProfileGetTypeID"), "ColorSyncProfileGetTypeID");
     private static class Cache_ColorSyncProfileCreate { internal static nint Value; }
-    public static void* ColorSyncProfileCreate(void* data, void** error) =>
-        PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_ColorSyncProfileCreate.Value, Native.Library, "ColorSyncProfileCreate"), data, error, "ColorSyncProfileCreate");
+    public static ColorSync.ColorSyncProfileRef ColorSyncProfileCreate(CoreFoundation.CFDataRef data, CoreFoundation.CFErrorRef* error) =>
+        (ColorSync.ColorSyncProfileRef)PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_ColorSyncProfileCreate.Value, Native.Library, "ColorSyncProfileCreate"), data, error, "ColorSyncProfileCreate");
     private static class Cache_ColorSyncProfileCreateWithURL { internal static nint Value; }
-    public static void* ColorSyncProfileCreateWithURL(void* url, void** error) =>
-        PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_ColorSyncProfileCreateWithURL.Value, Native.Library, "ColorSyncProfileCreateWithURL"), url, error, "ColorSyncProfileCreateWithURL");
+    public static ColorSync.ColorSyncProfileRef ColorSyncProfileCreateWithURL(CoreFoundation.CFURLRef url, CoreFoundation.CFErrorRef* error) =>
+        (ColorSync.ColorSyncProfileRef)PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_ColorSyncProfileCreateWithURL.Value, Native.Library, "ColorSyncProfileCreateWithURL"), url, error, "ColorSyncProfileCreateWithURL");
     private static class Cache_ColorSyncProfileCreateWithURLAndOptions { internal static nint Value; }
-    public static void* ColorSyncProfileCreateWithURLAndOptions(void* url, void* options, void** error) =>
-        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_ColorSyncProfileCreateWithURLAndOptions.Value, Native.Library, "ColorSyncProfileCreateWithURLAndOptions"), url, options, error, "ColorSyncProfileCreateWithURLAndOptions");
+    public static ColorSync.ColorSyncProfileRef ColorSyncProfileCreateWithURLAndOptions(CoreFoundation.CFURLRef url, CoreFoundation.CFDictionaryRef options, CoreFoundation.CFErrorRef* error) =>
+        (ColorSync.ColorSyncProfileRef)PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_ColorSyncProfileCreateWithURLAndOptions.Value, Native.Library, "ColorSyncProfileCreateWithURLAndOptions"), url, options, error, "ColorSyncProfileCreateWithURLAndOptions");
     private static class Cache_ColorSyncProfileCreateWithName { internal static nint Value; }
-    public static void* ColorSyncProfileCreateWithName(void* name) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_ColorSyncProfileCreateWithName.Value, Native.Library, "ColorSyncProfileCreateWithName"), name, "ColorSyncProfileCreateWithName");
+    public static ColorSync.ColorSyncProfileRef ColorSyncProfileCreateWithName(CoreFoundation.CFStringRef name) =>
+        (ColorSync.ColorSyncProfileRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_ColorSyncProfileCreateWithName.Value, Native.Library, "ColorSyncProfileCreateWithName"), name, "ColorSyncProfileCreateWithName");
     private static class Cache_ColorSyncProfileCreateWithDisplayID { internal static nint Value; }
-    public static void* ColorSyncProfileCreateWithDisplayID(uint displayID) =>
-        PommeFrameworksDispatch.call_uint_ptr(ObjCRuntime.Export(ref Cache_ColorSyncProfileCreateWithDisplayID.Value, Native.Library, "ColorSyncProfileCreateWithDisplayID"), displayID, "ColorSyncProfileCreateWithDisplayID");
+    public static ColorSync.ColorSyncProfileRef ColorSyncProfileCreateWithDisplayID(uint displayID) =>
+        (ColorSync.ColorSyncProfileRef)PommeFrameworksDispatch.call_uint_ptr(ObjCRuntime.Export(ref Cache_ColorSyncProfileCreateWithDisplayID.Value, Native.Library, "ColorSyncProfileCreateWithDisplayID"), displayID, "ColorSyncProfileCreateWithDisplayID");
     private static class Cache_ColorSyncProfileCreateDeviceProfile { internal static nint Value; }
-    public static void* ColorSyncProfileCreateDeviceProfile(void* deviceClass, void* deviceID, void* profileID) =>
-        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_ColorSyncProfileCreateDeviceProfile.Value, Native.Library, "ColorSyncProfileCreateDeviceProfile"), deviceClass, deviceID, profileID, "ColorSyncProfileCreateDeviceProfile");
+    public static ColorSync.ColorSyncProfileRef ColorSyncProfileCreateDeviceProfile(CoreFoundation.CFStringRef deviceClass, CoreFoundation.CFUUIDRef deviceID, void* profileID) =>
+        (ColorSync.ColorSyncProfileRef)PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_ColorSyncProfileCreateDeviceProfile.Value, Native.Library, "ColorSyncProfileCreateDeviceProfile"), deviceClass, deviceID, profileID, "ColorSyncProfileCreateDeviceProfile");
     private static class Cache_ColorSyncProfileCreateMutable { internal static nint Value; }
-    public static void* ColorSyncProfileCreateMutable() =>
-        PommeFrameworksDispatch.call_ptr(ObjCRuntime.Export(ref Cache_ColorSyncProfileCreateMutable.Value, Native.Library, "ColorSyncProfileCreateMutable"), "ColorSyncProfileCreateMutable");
+    public static ColorSync.ColorSyncMutableProfileRef ColorSyncProfileCreateMutable() =>
+        (ColorSync.ColorSyncMutableProfileRef)PommeFrameworksDispatch.call_ptr(ObjCRuntime.Export(ref Cache_ColorSyncProfileCreateMutable.Value, Native.Library, "ColorSyncProfileCreateMutable"), "ColorSyncProfileCreateMutable");
     private static class Cache_ColorSyncProfileCreateMutableCopy { internal static nint Value; }
-    public static void* ColorSyncProfileCreateMutableCopy(void* prof) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_ColorSyncProfileCreateMutableCopy.Value, Native.Library, "ColorSyncProfileCreateMutableCopy"), prof, "ColorSyncProfileCreateMutableCopy");
+    public static ColorSync.ColorSyncMutableProfileRef ColorSyncProfileCreateMutableCopy(ColorSync.ColorSyncProfileRef prof) =>
+        (ColorSync.ColorSyncMutableProfileRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_ColorSyncProfileCreateMutableCopy.Value, Native.Library, "ColorSyncProfileCreateMutableCopy"), prof, "ColorSyncProfileCreateMutableCopy");
     private static class Cache_ColorSyncProfileCreateLink { internal static nint Value; }
-    public static void* ColorSyncProfileCreateLink(void* profileInfo, void* options) =>
-        PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_ColorSyncProfileCreateLink.Value, Native.Library, "ColorSyncProfileCreateLink"), profileInfo, options, "ColorSyncProfileCreateLink");
+    public static ColorSync.ColorSyncProfileRef ColorSyncProfileCreateLink(CoreFoundation.CFArrayRef profileInfo, CoreFoundation.CFDictionaryRef options) =>
+        (ColorSync.ColorSyncProfileRef)PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_ColorSyncProfileCreateLink.Value, Native.Library, "ColorSyncProfileCreateLink"), profileInfo, options, "ColorSyncProfileCreateLink");
     private static class Cache_ColorSyncProfileVerify { internal static nint Value; }
-    public static bool ColorSyncProfileVerify(void* prof, void** errors, void** warnings) =>
+    public static bool ColorSyncProfileVerify(ColorSync.ColorSyncProfileRef prof, CoreFoundation.CFErrorRef* errors, CoreFoundation.CFErrorRef* warnings) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_bool(ObjCRuntime.Export(ref Cache_ColorSyncProfileVerify.Value, Native.Library, "ColorSyncProfileVerify"), prof, errors, warnings, "ColorSyncProfileVerify");
     private static class Cache_ColorSyncProfileIsWideGamut { internal static nint Value; }
-    public static bool ColorSyncProfileIsWideGamut(void* arg0) =>
+    public static bool ColorSyncProfileIsWideGamut(ColorSync.ColorSyncProfileRef arg0) =>
         PommeFrameworksDispatch.call_ptr_bool(ObjCRuntime.Export(ref Cache_ColorSyncProfileIsWideGamut.Value, Native.Library, "ColorSyncProfileIsWideGamut"), arg0, "ColorSyncProfileIsWideGamut");
     private static class Cache_ColorSyncProfileIsMatrixBased { internal static nint Value; }
-    public static bool ColorSyncProfileIsMatrixBased(void* arg0) =>
+    public static bool ColorSyncProfileIsMatrixBased(ColorSync.ColorSyncProfileRef arg0) =>
         PommeFrameworksDispatch.call_ptr_bool(ObjCRuntime.Export(ref Cache_ColorSyncProfileIsMatrixBased.Value, Native.Library, "ColorSyncProfileIsMatrixBased"), arg0, "ColorSyncProfileIsMatrixBased");
     private static class Cache_ColorSyncProfileIsPQBased { internal static nint Value; }
-    public static bool ColorSyncProfileIsPQBased(void* arg0) =>
+    public static bool ColorSyncProfileIsPQBased(ColorSync.ColorSyncProfileRef arg0) =>
         PommeFrameworksDispatch.call_ptr_bool(ObjCRuntime.Export(ref Cache_ColorSyncProfileIsPQBased.Value, Native.Library, "ColorSyncProfileIsPQBased"), arg0, "ColorSyncProfileIsPQBased");
     private static class Cache_ColorSyncProfileIsHLGBased { internal static nint Value; }
-    public static bool ColorSyncProfileIsHLGBased(void* arg0) =>
+    public static bool ColorSyncProfileIsHLGBased(ColorSync.ColorSyncProfileRef arg0) =>
         PommeFrameworksDispatch.call_ptr_bool(ObjCRuntime.Export(ref Cache_ColorSyncProfileIsHLGBased.Value, Native.Library, "ColorSyncProfileIsHLGBased"), arg0, "ColorSyncProfileIsHLGBased");
     private static class Cache_ColorSyncProfileEstimateGammaWithDisplayID { internal static nint Value; }
-    public static float ColorSyncProfileEstimateGammaWithDisplayID(int displayID, void** error) =>
+    public static float ColorSyncProfileEstimateGammaWithDisplayID(int displayID, CoreFoundation.CFErrorRef* error) =>
         PommeFrameworksDispatch.call_int_ptr_float(ObjCRuntime.Export(ref Cache_ColorSyncProfileEstimateGammaWithDisplayID.Value, Native.Library, "ColorSyncProfileEstimateGammaWithDisplayID"), displayID, error, "ColorSyncProfileEstimateGammaWithDisplayID");
     private static class Cache_ColorSyncProfileGetDisplayTransferFormulaFromVCGT { internal static nint Value; }
-    public static bool ColorSyncProfileGetDisplayTransferFormulaFromVCGT(void* profile, float* redMin, float* redMax, float* redGamma, float* greenMin, float* greenMax, float* greenGamma, float* blueMin, float* blueMax, float* blueGamma) =>
+    public static bool ColorSyncProfileGetDisplayTransferFormulaFromVCGT(ColorSync.ColorSyncProfileRef profile, float* redMin, float* redMax, float* redGamma, float* greenMin, float* greenMax, float* greenGamma, float* blueMin, float* blueMax, float* blueGamma) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_ptr_ptr_ptr_ptr_ptr_ptr_bool(ObjCRuntime.Export(ref Cache_ColorSyncProfileGetDisplayTransferFormulaFromVCGT.Value, Native.Library, "ColorSyncProfileGetDisplayTransferFormulaFromVCGT"), profile, redMin, redMax, redGamma, greenMin, greenMax, greenGamma, blueMin, blueMax, blueGamma, "ColorSyncProfileGetDisplayTransferFormulaFromVCGT");
     private static class Cache_ColorSyncProfileCreateDisplayTransferTablesFromVCGT { internal static nint Value; }
-    public static void* ColorSyncProfileCreateDisplayTransferTablesFromVCGT(void* profile, nuint* nSamplesPerChannel) =>
-        PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_ColorSyncProfileCreateDisplayTransferTablesFromVCGT.Value, Native.Library, "ColorSyncProfileCreateDisplayTransferTablesFromVCGT"), profile, nSamplesPerChannel, "ColorSyncProfileCreateDisplayTransferTablesFromVCGT");
+    public static CoreFoundation.CFDataRef ColorSyncProfileCreateDisplayTransferTablesFromVCGT(ColorSync.ColorSyncProfileRef profile, nuint* nSamplesPerChannel) =>
+        (CoreFoundation.CFDataRef)PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_ColorSyncProfileCreateDisplayTransferTablesFromVCGT.Value, Native.Library, "ColorSyncProfileCreateDisplayTransferTablesFromVCGT"), profile, nSamplesPerChannel, "ColorSyncProfileCreateDisplayTransferTablesFromVCGT");
     private static class Cache_ColorSyncProfileEstimateGamma { internal static nint Value; }
-    public static float ColorSyncProfileEstimateGamma(void* prof, void** error) =>
+    public static float ColorSyncProfileEstimateGamma(ColorSync.ColorSyncProfileRef prof, CoreFoundation.CFErrorRef* error) =>
         PommeFrameworksDispatch.call_ptr_ptr_float(ObjCRuntime.Export(ref Cache_ColorSyncProfileEstimateGamma.Value, Native.Library, "ColorSyncProfileEstimateGamma"), prof, error, "ColorSyncProfileEstimateGamma");
     private static class Cache_ColorSyncProfileGetMD5 { internal static nint Value; }
-    public static ColorSync.ColorSyncMD5 ColorSyncProfileGetMD5(void* prof) =>
+    public static ColorSync.ColorSyncMD5 ColorSyncProfileGetMD5(ColorSync.ColorSyncProfileRef prof) =>
         PommeFrameworksDispatch.call_ptr_ColorSync_ColorSyncMD5(ObjCRuntime.Export(ref Cache_ColorSyncProfileGetMD5.Value, Native.Library, "ColorSyncProfileGetMD5"), prof, "ColorSyncProfileGetMD5");
     private static class Cache_ColorSyncProfileCopyData { internal static nint Value; }
-    public static void* ColorSyncProfileCopyData(void* prof, void** error) =>
-        PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_ColorSyncProfileCopyData.Value, Native.Library, "ColorSyncProfileCopyData"), prof, error, "ColorSyncProfileCopyData");
+    public static CoreFoundation.CFDataRef ColorSyncProfileCopyData(ColorSync.ColorSyncProfileRef prof, CoreFoundation.CFErrorRef* error) =>
+        (CoreFoundation.CFDataRef)PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_ColorSyncProfileCopyData.Value, Native.Library, "ColorSyncProfileCopyData"), prof, error, "ColorSyncProfileCopyData");
     private static class Cache_ColorSyncProfileGetURL { internal static nint Value; }
-    public static void* ColorSyncProfileGetURL(void* prof, void** error) =>
-        PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_ColorSyncProfileGetURL.Value, Native.Library, "ColorSyncProfileGetURL"), prof, error, "ColorSyncProfileGetURL");
+    public static CoreFoundation.CFURLRef ColorSyncProfileGetURL(ColorSync.ColorSyncProfileRef prof, CoreFoundation.CFErrorRef* error) =>
+        (CoreFoundation.CFURLRef)PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_ColorSyncProfileGetURL.Value, Native.Library, "ColorSyncProfileGetURL"), prof, error, "ColorSyncProfileGetURL");
     private static class Cache_ColorSyncProfileCopyHeader { internal static nint Value; }
-    public static void* ColorSyncProfileCopyHeader(void* prof) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_ColorSyncProfileCopyHeader.Value, Native.Library, "ColorSyncProfileCopyHeader"), prof, "ColorSyncProfileCopyHeader");
+    public static CoreFoundation.CFDataRef ColorSyncProfileCopyHeader(ColorSync.ColorSyncProfileRef prof) =>
+        (CoreFoundation.CFDataRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_ColorSyncProfileCopyHeader.Value, Native.Library, "ColorSyncProfileCopyHeader"), prof, "ColorSyncProfileCopyHeader");
     private static class Cache_ColorSyncProfileSetHeader { internal static nint Value; }
-    public static void ColorSyncProfileSetHeader(void* prof, void* header) =>
+    public static void ColorSyncProfileSetHeader(ColorSync.ColorSyncMutableProfileRef prof, CoreFoundation.CFDataRef header) =>
         PommeFrameworksDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_ColorSyncProfileSetHeader.Value, Native.Library, "ColorSyncProfileSetHeader"), prof, header, "ColorSyncProfileSetHeader");
     private static class Cache_ColorSyncProfileCopyDescriptionString { internal static nint Value; }
-    public static void* ColorSyncProfileCopyDescriptionString(void* prof) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_ColorSyncProfileCopyDescriptionString.Value, Native.Library, "ColorSyncProfileCopyDescriptionString"), prof, "ColorSyncProfileCopyDescriptionString");
+    public static CoreFoundation.CFStringRef ColorSyncProfileCopyDescriptionString(ColorSync.ColorSyncProfileRef prof) =>
+        (CoreFoundation.CFStringRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_ColorSyncProfileCopyDescriptionString.Value, Native.Library, "ColorSyncProfileCopyDescriptionString"), prof, "ColorSyncProfileCopyDescriptionString");
     private static class Cache_ColorSyncProfileCopyTagSignatures { internal static nint Value; }
-    public static void* ColorSyncProfileCopyTagSignatures(void* prof) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_ColorSyncProfileCopyTagSignatures.Value, Native.Library, "ColorSyncProfileCopyTagSignatures"), prof, "ColorSyncProfileCopyTagSignatures");
+    public static CoreFoundation.CFArrayRef ColorSyncProfileCopyTagSignatures(ColorSync.ColorSyncProfileRef prof) =>
+        (CoreFoundation.CFArrayRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_ColorSyncProfileCopyTagSignatures.Value, Native.Library, "ColorSyncProfileCopyTagSignatures"), prof, "ColorSyncProfileCopyTagSignatures");
     private static class Cache_ColorSyncProfileContainsTag { internal static nint Value; }
-    public static bool ColorSyncProfileContainsTag(void* prof, void* signature) =>
+    public static bool ColorSyncProfileContainsTag(ColorSync.ColorSyncProfileRef prof, CoreFoundation.CFStringRef signature) =>
         PommeFrameworksDispatch.call_ptr_ptr_bool(ObjCRuntime.Export(ref Cache_ColorSyncProfileContainsTag.Value, Native.Library, "ColorSyncProfileContainsTag"), prof, signature, "ColorSyncProfileContainsTag");
     private static class Cache_ColorSyncProfileCopyTag { internal static nint Value; }
-    public static void* ColorSyncProfileCopyTag(void* prof, void* signature) =>
-        PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_ColorSyncProfileCopyTag.Value, Native.Library, "ColorSyncProfileCopyTag"), prof, signature, "ColorSyncProfileCopyTag");
+    public static CoreFoundation.CFDataRef ColorSyncProfileCopyTag(ColorSync.ColorSyncProfileRef prof, CoreFoundation.CFStringRef signature) =>
+        (CoreFoundation.CFDataRef)PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_ColorSyncProfileCopyTag.Value, Native.Library, "ColorSyncProfileCopyTag"), prof, signature, "ColorSyncProfileCopyTag");
     private static class Cache_ColorSyncProfileSetTag { internal static nint Value; }
-    public static void ColorSyncProfileSetTag(void* prof, void* signature, void* data) =>
+    public static void ColorSyncProfileSetTag(ColorSync.ColorSyncMutableProfileRef prof, CoreFoundation.CFStringRef signature, CoreFoundation.CFDataRef data) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_ColorSyncProfileSetTag.Value, Native.Library, "ColorSyncProfileSetTag"), prof, signature, data, "ColorSyncProfileSetTag");
     private static class Cache_ColorSyncProfileRemoveTag { internal static nint Value; }
-    public static void ColorSyncProfileRemoveTag(void* prof, void* signature) =>
+    public static void ColorSyncProfileRemoveTag(ColorSync.ColorSyncMutableProfileRef prof, CoreFoundation.CFStringRef signature) =>
         PommeFrameworksDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_ColorSyncProfileRemoveTag.Value, Native.Library, "ColorSyncProfileRemoveTag"), prof, signature, "ColorSyncProfileRemoveTag");
     private static class Cache_ColorSyncIterateInstalledProfiles { internal static nint Value; }
-    public static void ColorSyncIterateInstalledProfiles(void* callBack, uint* seed, void* userInfo, void** error) =>
+    public static void ColorSyncIterateInstalledProfiles(void* callBack, uint* seed, void* userInfo, CoreFoundation.CFErrorRef* error) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_ColorSyncIterateInstalledProfiles.Value, Native.Library, "ColorSyncIterateInstalledProfiles"), callBack, seed, userInfo, error, "ColorSyncIterateInstalledProfiles");
     private static class Cache_ColorSyncIterateInstalledProfilesWithOptions { internal static nint Value; }
-    public static void ColorSyncIterateInstalledProfilesWithOptions(void* callBack, uint* seed, void* userInfo, void* options, void** error) =>
+    public static void ColorSyncIterateInstalledProfilesWithOptions(void* callBack, uint* seed, void* userInfo, CoreFoundation.CFDictionaryRef options, CoreFoundation.CFErrorRef* error) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_ColorSyncIterateInstalledProfilesWithOptions.Value, Native.Library, "ColorSyncIterateInstalledProfilesWithOptions"), callBack, seed, userInfo, options, error, "ColorSyncIterateInstalledProfilesWithOptions");
     private static class Cache_ColorSyncProfileInstall { internal static nint Value; }
-    public static bool ColorSyncProfileInstall(void* profile, void* domain, void* subpath, void** error) =>
+    public static bool ColorSyncProfileInstall(ColorSync.ColorSyncProfileRef profile, CoreFoundation.CFStringRef domain, CoreFoundation.CFStringRef subpath, CoreFoundation.CFErrorRef* error) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_bool(ObjCRuntime.Export(ref Cache_ColorSyncProfileInstall.Value, Native.Library, "ColorSyncProfileInstall"), profile, domain, subpath, error, "ColorSyncProfileInstall");
     private static class Cache_ColorSyncProfileUninstall { internal static nint Value; }
-    public static bool ColorSyncProfileUninstall(void* profile, void** error) =>
+    public static bool ColorSyncProfileUninstall(ColorSync.ColorSyncProfileRef profile, CoreFoundation.CFErrorRef* error) =>
         PommeFrameworksDispatch.call_ptr_ptr_bool(ObjCRuntime.Export(ref Cache_ColorSyncProfileUninstall.Value, Native.Library, "ColorSyncProfileUninstall"), profile, error, "ColorSyncProfileUninstall");
     private static class Cache_ColorSyncTransformGetTypeID { internal static nint Value; }
     public static ulong ColorSyncTransformGetTypeID() =>
         PommeFrameworksDispatch.call_ulong(ObjCRuntime.Export(ref Cache_ColorSyncTransformGetTypeID.Value, Native.Library, "ColorSyncTransformGetTypeID"), "ColorSyncTransformGetTypeID");
     private static class Cache_ColorSyncTransformCreate { internal static nint Value; }
-    public static void* ColorSyncTransformCreate(void* profileSequence, void* options) =>
-        PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_ColorSyncTransformCreate.Value, Native.Library, "ColorSyncTransformCreate"), profileSequence, options, "ColorSyncTransformCreate");
+    public static ColorSync.ColorSyncTransformRef ColorSyncTransformCreate(CoreFoundation.CFArrayRef profileSequence, CoreFoundation.CFDictionaryRef options) =>
+        (ColorSync.ColorSyncTransformRef)PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_ColorSyncTransformCreate.Value, Native.Library, "ColorSyncTransformCreate"), profileSequence, options, "ColorSyncTransformCreate");
     private static class Cache_ColorSyncTransformCopyProperty { internal static nint Value; }
-    public static void* ColorSyncTransformCopyProperty(void* transform, void* key, void* options) =>
+    public static void* ColorSyncTransformCopyProperty(ColorSync.ColorSyncTransformRef transform, void* key, CoreFoundation.CFDictionaryRef options) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_ColorSyncTransformCopyProperty.Value, Native.Library, "ColorSyncTransformCopyProperty"), transform, key, options, "ColorSyncTransformCopyProperty");
     private static class Cache_ColorSyncTransformSetProperty { internal static nint Value; }
-    public static void ColorSyncTransformSetProperty(void* transform, void* key, void* property) =>
+    public static void ColorSyncTransformSetProperty(ColorSync.ColorSyncTransformRef transform, void* key, void* property) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_ColorSyncTransformSetProperty.Value, Native.Library, "ColorSyncTransformSetProperty"), transform, key, property, "ColorSyncTransformSetProperty");
     private static class Cache_ColorSyncTransformGetProfileSequence { internal static nint Value; }
-    public static void* ColorSyncTransformGetProfileSequence(void* transform) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_ColorSyncTransformGetProfileSequence.Value, Native.Library, "ColorSyncTransformGetProfileSequence"), transform, "ColorSyncTransformGetProfileSequence");
+    public static CoreFoundation.CFArrayRef ColorSyncTransformGetProfileSequence(ColorSync.ColorSyncTransformRef transform) =>
+        (CoreFoundation.CFArrayRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_ColorSyncTransformGetProfileSequence.Value, Native.Library, "ColorSyncTransformGetProfileSequence"), transform, "ColorSyncTransformGetProfileSequence");
     private static class Cache_ColorSyncTransformConvert { internal static nint Value; }
-    public static bool ColorSyncTransformConvert(void* transform, nuint width, nuint height, void* dst, ColorSync.ColorSyncDataDepth dstDepth, uint dstLayout, nuint dstBytesPerRow, void* src, ColorSync.ColorSyncDataDepth srcDepth, uint srcLayout, nuint srcBytesPerRow, void* options) =>
+    public static bool ColorSyncTransformConvert(ColorSync.ColorSyncTransformRef transform, nuint width, nuint height, void* dst, ColorSync.ColorSyncDataDepth dstDepth, uint dstLayout, nuint dstBytesPerRow, void* src, ColorSync.ColorSyncDataDepth srcDepth, uint srcLayout, nuint srcBytesPerRow, CoreFoundation.CFDictionaryRef options) =>
         PommeFrameworksDispatch.call_ptr_nuint_nuint_ptr_uint_uint_nuint_ptr_uint_uint_nuint_ptr_bool(ObjCRuntime.Export(ref Cache_ColorSyncTransformConvert.Value, Native.Library, "ColorSyncTransformConvert"), transform, width, height, dst, (uint)dstDepth, dstLayout, dstBytesPerRow, src, (uint)srcDepth, srcLayout, srcBytesPerRow, options, "ColorSyncTransformConvert");
     private static class Cache_ColorSyncCreateCodeFragment { internal static nint Value; }
-    public static void* ColorSyncCreateCodeFragment(void* profileSequence, void* options) =>
+    public static void* ColorSyncCreateCodeFragment(CoreFoundation.CFArrayRef profileSequence, CoreFoundation.CFDictionaryRef options) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_ColorSyncCreateCodeFragment.Value, Native.Library, "ColorSyncCreateCodeFragment"), profileSequence, options, "ColorSyncCreateCodeFragment");
     private static class Cache_ColorSyncCMMGetTypeID { internal static nint Value; }
     public static ulong ColorSyncCMMGetTypeID() =>
         PommeFrameworksDispatch.call_ulong(ObjCRuntime.Export(ref Cache_ColorSyncCMMGetTypeID.Value, Native.Library, "ColorSyncCMMGetTypeID"), "ColorSyncCMMGetTypeID");
     private static class Cache_ColorSyncCMMCreate { internal static nint Value; }
-    public static void* ColorSyncCMMCreate(void* cmmBundle) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_ColorSyncCMMCreate.Value, Native.Library, "ColorSyncCMMCreate"), cmmBundle, "ColorSyncCMMCreate");
+    public static ColorSync.ColorSyncCMMRef ColorSyncCMMCreate(CoreFoundation.CFBundleRef cmmBundle) =>
+        (ColorSync.ColorSyncCMMRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_ColorSyncCMMCreate.Value, Native.Library, "ColorSyncCMMCreate"), cmmBundle, "ColorSyncCMMCreate");
     private static class Cache_ColorSyncCMMGetBundle { internal static nint Value; }
-    public static void* ColorSyncCMMGetBundle(void* arg0) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_ColorSyncCMMGetBundle.Value, Native.Library, "ColorSyncCMMGetBundle"), arg0, "ColorSyncCMMGetBundle");
+    public static CoreFoundation.CFBundleRef ColorSyncCMMGetBundle(ColorSync.ColorSyncCMMRef arg0) =>
+        (CoreFoundation.CFBundleRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_ColorSyncCMMGetBundle.Value, Native.Library, "ColorSyncCMMGetBundle"), arg0, "ColorSyncCMMGetBundle");
     private static class Cache_ColorSyncCMMCopyLocalizedName { internal static nint Value; }
-    public static void* ColorSyncCMMCopyLocalizedName(void* arg0) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_ColorSyncCMMCopyLocalizedName.Value, Native.Library, "ColorSyncCMMCopyLocalizedName"), arg0, "ColorSyncCMMCopyLocalizedName");
+    public static CoreFoundation.CFStringRef ColorSyncCMMCopyLocalizedName(ColorSync.ColorSyncCMMRef arg0) =>
+        (CoreFoundation.CFStringRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_ColorSyncCMMCopyLocalizedName.Value, Native.Library, "ColorSyncCMMCopyLocalizedName"), arg0, "ColorSyncCMMCopyLocalizedName");
     private static class Cache_ColorSyncCMMCopyCMMIdentifier { internal static nint Value; }
-    public static void* ColorSyncCMMCopyCMMIdentifier(void* arg0) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_ColorSyncCMMCopyCMMIdentifier.Value, Native.Library, "ColorSyncCMMCopyCMMIdentifier"), arg0, "ColorSyncCMMCopyCMMIdentifier");
+    public static CoreFoundation.CFStringRef ColorSyncCMMCopyCMMIdentifier(ColorSync.ColorSyncCMMRef arg0) =>
+        (CoreFoundation.CFStringRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_ColorSyncCMMCopyCMMIdentifier.Value, Native.Library, "ColorSyncCMMCopyCMMIdentifier"), arg0, "ColorSyncCMMCopyCMMIdentifier");
     private static class Cache_ColorSyncIterateInstalledCMMs { internal static nint Value; }
     public static void ColorSyncIterateInstalledCMMs(void* callBack, void* userInfo) =>
         PommeFrameworksDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_ColorSyncIterateInstalledCMMs.Value, Native.Library, "ColorSyncIterateInstalledCMMs"), callBack, userInfo, "ColorSyncIterateInstalledCMMs");
     private static class Cache_ColorSyncRegisterDevice { internal static nint Value; }
-    public static bool ColorSyncRegisterDevice(void* deviceClass, void* deviceID, void* deviceInfo) =>
+    public static bool ColorSyncRegisterDevice(CoreFoundation.CFStringRef deviceClass, CoreFoundation.CFUUIDRef deviceID, CoreFoundation.CFDictionaryRef deviceInfo) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_bool(ObjCRuntime.Export(ref Cache_ColorSyncRegisterDevice.Value, Native.Library, "ColorSyncRegisterDevice"), deviceClass, deviceID, deviceInfo, "ColorSyncRegisterDevice");
     private static class Cache_ColorSyncUnregisterDevice { internal static nint Value; }
-    public static bool ColorSyncUnregisterDevice(void* deviceClass, void* deviceID) =>
+    public static bool ColorSyncUnregisterDevice(CoreFoundation.CFStringRef deviceClass, CoreFoundation.CFUUIDRef deviceID) =>
         PommeFrameworksDispatch.call_ptr_ptr_bool(ObjCRuntime.Export(ref Cache_ColorSyncUnregisterDevice.Value, Native.Library, "ColorSyncUnregisterDevice"), deviceClass, deviceID, "ColorSyncUnregisterDevice");
     private static class Cache_ColorSyncDeviceSetCustomProfiles { internal static nint Value; }
-    public static bool ColorSyncDeviceSetCustomProfiles(void* deviceClass, void* deviceID, void* profileInfo) =>
+    public static bool ColorSyncDeviceSetCustomProfiles(CoreFoundation.CFStringRef deviceClass, CoreFoundation.CFUUIDRef deviceID, CoreFoundation.CFDictionaryRef profileInfo) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_bool(ObjCRuntime.Export(ref Cache_ColorSyncDeviceSetCustomProfiles.Value, Native.Library, "ColorSyncDeviceSetCustomProfiles"), deviceClass, deviceID, profileInfo, "ColorSyncDeviceSetCustomProfiles");
     private static class Cache_ColorSyncDeviceCopyDeviceInfo { internal static nint Value; }
-    public static void* ColorSyncDeviceCopyDeviceInfo(void* deviceClass, void* devID) =>
-        PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_ColorSyncDeviceCopyDeviceInfo.Value, Native.Library, "ColorSyncDeviceCopyDeviceInfo"), deviceClass, devID, "ColorSyncDeviceCopyDeviceInfo");
+    public static CoreFoundation.CFDictionaryRef ColorSyncDeviceCopyDeviceInfo(CoreFoundation.CFStringRef deviceClass, CoreFoundation.CFUUIDRef devID) =>
+        (CoreFoundation.CFDictionaryRef)PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_ColorSyncDeviceCopyDeviceInfo.Value, Native.Library, "ColorSyncDeviceCopyDeviceInfo"), deviceClass, devID, "ColorSyncDeviceCopyDeviceInfo");
     private static class Cache_ColorSyncIterateDeviceProfiles { internal static nint Value; }
     public static void ColorSyncIterateDeviceProfiles(void* callBack, void* userInfo) =>
         PommeFrameworksDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_ColorSyncIterateDeviceProfiles.Value, Native.Library, "ColorSyncIterateDeviceProfiles"), callBack, userInfo, "ColorSyncIterateDeviceProfiles");
     private static class Cache_CGDisplayCreateUUIDFromDisplayID { internal static nint Value; }
-    public static void* CGDisplayCreateUUIDFromDisplayID(uint displayID) =>
-        PommeFrameworksDispatch.call_uint_ptr(ObjCRuntime.Export(ref Cache_CGDisplayCreateUUIDFromDisplayID.Value, Native.Library, "CGDisplayCreateUUIDFromDisplayID"), displayID, "CGDisplayCreateUUIDFromDisplayID");
+    public static CoreFoundation.CFUUIDRef CGDisplayCreateUUIDFromDisplayID(uint displayID) =>
+        (CoreFoundation.CFUUIDRef)PommeFrameworksDispatch.call_uint_ptr(ObjCRuntime.Export(ref Cache_CGDisplayCreateUUIDFromDisplayID.Value, Native.Library, "CGDisplayCreateUUIDFromDisplayID"), displayID, "CGDisplayCreateUUIDFromDisplayID");
     private static class Cache_CGDisplayGetDisplayIDFromUUID { internal static nint Value; }
-    public static uint CGDisplayGetDisplayIDFromUUID(void* uuid) =>
+    public static uint CGDisplayGetDisplayIDFromUUID(CoreFoundation.CFUUIDRef uuid) =>
         PommeFrameworksDispatch.call_ptr_uint(ObjCRuntime.Export(ref Cache_CGDisplayGetDisplayIDFromUUID.Value, Native.Library, "CGDisplayGetDisplayIDFromUUID"), uuid, "CGDisplayGetDisplayIDFromUUID");
     private static class Cache_ColorSyncAPIVersion { internal static nint Value; }
     public static uint ColorSyncAPIVersion() =>
         PommeFrameworksDispatch.call_uint(ObjCRuntime.Export(ref Cache_ColorSyncAPIVersion.Value, Native.Library, "ColorSyncAPIVersion"), "ColorSyncAPIVersion");
     private static class Cache_kColorSyncGenericGrayProfile { internal static nint Value; }
-    public static void* kColorSyncGenericGrayProfile => *(void**)ObjCRuntime.Export(ref Cache_kColorSyncGenericGrayProfile.Value, Native.Library, "kColorSyncGenericGrayProfile");
+    public static CoreFoundation.CFStringRef kColorSyncGenericGrayProfile => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kColorSyncGenericGrayProfile.Value, Native.Library, "kColorSyncGenericGrayProfile");
     private static class Cache_kColorSyncGenericGrayGamma22Profile { internal static nint Value; }
-    public static void* kColorSyncGenericGrayGamma22Profile => *(void**)ObjCRuntime.Export(ref Cache_kColorSyncGenericGrayGamma22Profile.Value, Native.Library, "kColorSyncGenericGrayGamma22Profile");
+    public static CoreFoundation.CFStringRef kColorSyncGenericGrayGamma22Profile => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kColorSyncGenericGrayGamma22Profile.Value, Native.Library, "kColorSyncGenericGrayGamma22Profile");
     private static class Cache_kColorSyncGenericRGBProfile { internal static nint Value; }
-    public static void* kColorSyncGenericRGBProfile => *(void**)ObjCRuntime.Export(ref Cache_kColorSyncGenericRGBProfile.Value, Native.Library, "kColorSyncGenericRGBProfile");
+    public static CoreFoundation.CFStringRef kColorSyncGenericRGBProfile => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kColorSyncGenericRGBProfile.Value, Native.Library, "kColorSyncGenericRGBProfile");
     private static class Cache_kColorSyncGenericCMYKProfile { internal static nint Value; }
-    public static void* kColorSyncGenericCMYKProfile => *(void**)ObjCRuntime.Export(ref Cache_kColorSyncGenericCMYKProfile.Value, Native.Library, "kColorSyncGenericCMYKProfile");
+    public static CoreFoundation.CFStringRef kColorSyncGenericCMYKProfile => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kColorSyncGenericCMYKProfile.Value, Native.Library, "kColorSyncGenericCMYKProfile");
     private static class Cache_kColorSyncDisplayP3Profile { internal static nint Value; }
-    public static void* kColorSyncDisplayP3Profile => *(void**)ObjCRuntime.Export(ref Cache_kColorSyncDisplayP3Profile.Value, Native.Library, "kColorSyncDisplayP3Profile");
+    public static CoreFoundation.CFStringRef kColorSyncDisplayP3Profile => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kColorSyncDisplayP3Profile.Value, Native.Library, "kColorSyncDisplayP3Profile");
     private static class Cache_kColorSyncSRGBProfile { internal static nint Value; }
-    public static void* kColorSyncSRGBProfile => *(void**)ObjCRuntime.Export(ref Cache_kColorSyncSRGBProfile.Value, Native.Library, "kColorSyncSRGBProfile");
+    public static CoreFoundation.CFStringRef kColorSyncSRGBProfile => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kColorSyncSRGBProfile.Value, Native.Library, "kColorSyncSRGBProfile");
     private static class Cache_kColorSyncAdobeRGB1998Profile { internal static nint Value; }
-    public static void* kColorSyncAdobeRGB1998Profile => *(void**)ObjCRuntime.Export(ref Cache_kColorSyncAdobeRGB1998Profile.Value, Native.Library, "kColorSyncAdobeRGB1998Profile");
+    public static CoreFoundation.CFStringRef kColorSyncAdobeRGB1998Profile => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kColorSyncAdobeRGB1998Profile.Value, Native.Library, "kColorSyncAdobeRGB1998Profile");
     private static class Cache_kColorSyncGenericLabProfile { internal static nint Value; }
-    public static void* kColorSyncGenericLabProfile => *(void**)ObjCRuntime.Export(ref Cache_kColorSyncGenericLabProfile.Value, Native.Library, "kColorSyncGenericLabProfile");
+    public static CoreFoundation.CFStringRef kColorSyncGenericLabProfile => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kColorSyncGenericLabProfile.Value, Native.Library, "kColorSyncGenericLabProfile");
     private static class Cache_kColorSyncGenericXYZProfile { internal static nint Value; }
-    public static void* kColorSyncGenericXYZProfile => *(void**)ObjCRuntime.Export(ref Cache_kColorSyncGenericXYZProfile.Value, Native.Library, "kColorSyncGenericXYZProfile");
+    public static CoreFoundation.CFStringRef kColorSyncGenericXYZProfile => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kColorSyncGenericXYZProfile.Value, Native.Library, "kColorSyncGenericXYZProfile");
     private static class Cache_kColorSyncACESCGLinearProfile { internal static nint Value; }
-    public static void* kColorSyncACESCGLinearProfile => *(void**)ObjCRuntime.Export(ref Cache_kColorSyncACESCGLinearProfile.Value, Native.Library, "kColorSyncACESCGLinearProfile");
+    public static CoreFoundation.CFStringRef kColorSyncACESCGLinearProfile => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kColorSyncACESCGLinearProfile.Value, Native.Library, "kColorSyncACESCGLinearProfile");
     private static class Cache_kColorSyncDCIP3Profile { internal static nint Value; }
-    public static void* kColorSyncDCIP3Profile => *(void**)ObjCRuntime.Export(ref Cache_kColorSyncDCIP3Profile.Value, Native.Library, "kColorSyncDCIP3Profile");
+    public static CoreFoundation.CFStringRef kColorSyncDCIP3Profile => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kColorSyncDCIP3Profile.Value, Native.Library, "kColorSyncDCIP3Profile");
     private static class Cache_kColorSyncITUR709Profile { internal static nint Value; }
-    public static void* kColorSyncITUR709Profile => *(void**)ObjCRuntime.Export(ref Cache_kColorSyncITUR709Profile.Value, Native.Library, "kColorSyncITUR709Profile");
+    public static CoreFoundation.CFStringRef kColorSyncITUR709Profile => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kColorSyncITUR709Profile.Value, Native.Library, "kColorSyncITUR709Profile");
     private static class Cache_kColorSyncITUR2020Profile { internal static nint Value; }
-    public static void* kColorSyncITUR2020Profile => *(void**)ObjCRuntime.Export(ref Cache_kColorSyncITUR2020Profile.Value, Native.Library, "kColorSyncITUR2020Profile");
+    public static CoreFoundation.CFStringRef kColorSyncITUR2020Profile => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kColorSyncITUR2020Profile.Value, Native.Library, "kColorSyncITUR2020Profile");
     private static class Cache_kColorSyncROMMRGBProfile { internal static nint Value; }
-    public static void* kColorSyncROMMRGBProfile => *(void**)ObjCRuntime.Export(ref Cache_kColorSyncROMMRGBProfile.Value, Native.Library, "kColorSyncROMMRGBProfile");
+    public static CoreFoundation.CFStringRef kColorSyncROMMRGBProfile => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kColorSyncROMMRGBProfile.Value, Native.Library, "kColorSyncROMMRGBProfile");
     private static class Cache_kColorSyncWebSafeColorsProfile { internal static nint Value; }
-    public static void* kColorSyncWebSafeColorsProfile => *(void**)ObjCRuntime.Export(ref Cache_kColorSyncWebSafeColorsProfile.Value, Native.Library, "kColorSyncWebSafeColorsProfile");
+    public static CoreFoundation.CFStringRef kColorSyncWebSafeColorsProfile => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kColorSyncWebSafeColorsProfile.Value, Native.Library, "kColorSyncWebSafeColorsProfile");
     private static class Cache_kColorSyncProfileHeader { internal static nint Value; }
-    public static void* kColorSyncProfileHeader => *(void**)ObjCRuntime.Export(ref Cache_kColorSyncProfileHeader.Value, Native.Library, "kColorSyncProfileHeader");
+    public static CoreFoundation.CFStringRef kColorSyncProfileHeader => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kColorSyncProfileHeader.Value, Native.Library, "kColorSyncProfileHeader");
     private static class Cache_kColorSyncProfileClass { internal static nint Value; }
-    public static void* kColorSyncProfileClass => *(void**)ObjCRuntime.Export(ref Cache_kColorSyncProfileClass.Value, Native.Library, "kColorSyncProfileClass");
+    public static CoreFoundation.CFStringRef kColorSyncProfileClass => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kColorSyncProfileClass.Value, Native.Library, "kColorSyncProfileClass");
     private static class Cache_kColorSyncProfileColorSpace { internal static nint Value; }
-    public static void* kColorSyncProfileColorSpace => *(void**)ObjCRuntime.Export(ref Cache_kColorSyncProfileColorSpace.Value, Native.Library, "kColorSyncProfileColorSpace");
+    public static CoreFoundation.CFStringRef kColorSyncProfileColorSpace => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kColorSyncProfileColorSpace.Value, Native.Library, "kColorSyncProfileColorSpace");
     private static class Cache_kColorSyncProfilePCS { internal static nint Value; }
-    public static void* kColorSyncProfilePCS => *(void**)ObjCRuntime.Export(ref Cache_kColorSyncProfilePCS.Value, Native.Library, "kColorSyncProfilePCS");
+    public static CoreFoundation.CFStringRef kColorSyncProfilePCS => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kColorSyncProfilePCS.Value, Native.Library, "kColorSyncProfilePCS");
     private static class Cache_kColorSyncProfileURL { internal static nint Value; }
-    public static void* kColorSyncProfileURL => *(void**)ObjCRuntime.Export(ref Cache_kColorSyncProfileURL.Value, Native.Library, "kColorSyncProfileURL");
+    public static CoreFoundation.CFStringRef kColorSyncProfileURL => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kColorSyncProfileURL.Value, Native.Library, "kColorSyncProfileURL");
     private static class Cache_kColorSyncProfileDescription { internal static nint Value; }
-    public static void* kColorSyncProfileDescription => *(void**)ObjCRuntime.Export(ref Cache_kColorSyncProfileDescription.Value, Native.Library, "kColorSyncProfileDescription");
+    public static CoreFoundation.CFStringRef kColorSyncProfileDescription => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kColorSyncProfileDescription.Value, Native.Library, "kColorSyncProfileDescription");
     private static class Cache_kColorSyncProfileMD5Digest { internal static nint Value; }
-    public static void* kColorSyncProfileMD5Digest => *(void**)ObjCRuntime.Export(ref Cache_kColorSyncProfileMD5Digest.Value, Native.Library, "kColorSyncProfileMD5Digest");
+    public static CoreFoundation.CFStringRef kColorSyncProfileMD5Digest => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kColorSyncProfileMD5Digest.Value, Native.Library, "kColorSyncProfileMD5Digest");
     private static class Cache_kColorSyncProfileIsValid { internal static nint Value; }
-    public static void* kColorSyncProfileIsValid => *(void**)ObjCRuntime.Export(ref Cache_kColorSyncProfileIsValid.Value, Native.Library, "kColorSyncProfileIsValid");
+    public static CoreFoundation.CFStringRef kColorSyncProfileIsValid => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kColorSyncProfileIsValid.Value, Native.Library, "kColorSyncProfileIsValid");
     private static class Cache_kColorSyncSigAToB0Tag { internal static nint Value; }
-    public static void* kColorSyncSigAToB0Tag => *(void**)ObjCRuntime.Export(ref Cache_kColorSyncSigAToB0Tag.Value, Native.Library, "kColorSyncSigAToB0Tag");
+    public static CoreFoundation.CFStringRef kColorSyncSigAToB0Tag => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kColorSyncSigAToB0Tag.Value, Native.Library, "kColorSyncSigAToB0Tag");
     private static class Cache_kColorSyncSigAToB1Tag { internal static nint Value; }
-    public static void* kColorSyncSigAToB1Tag => *(void**)ObjCRuntime.Export(ref Cache_kColorSyncSigAToB1Tag.Value, Native.Library, "kColorSyncSigAToB1Tag");
+    public static CoreFoundation.CFStringRef kColorSyncSigAToB1Tag => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kColorSyncSigAToB1Tag.Value, Native.Library, "kColorSyncSigAToB1Tag");
     private static class Cache_kColorSyncSigAToB2Tag { internal static nint Value; }
-    public static void* kColorSyncSigAToB2Tag => *(void**)ObjCRuntime.Export(ref Cache_kColorSyncSigAToB2Tag.Value, Native.Library, "kColorSyncSigAToB2Tag");
+    public static CoreFoundation.CFStringRef kColorSyncSigAToB2Tag => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kColorSyncSigAToB2Tag.Value, Native.Library, "kColorSyncSigAToB2Tag");
     private static class Cache_kColorSyncSigBToA0Tag { internal static nint Value; }
-    public static void* kColorSyncSigBToA0Tag => *(void**)ObjCRuntime.Export(ref Cache_kColorSyncSigBToA0Tag.Value, Native.Library, "kColorSyncSigBToA0Tag");
+    public static CoreFoundation.CFStringRef kColorSyncSigBToA0Tag => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kColorSyncSigBToA0Tag.Value, Native.Library, "kColorSyncSigBToA0Tag");
     private static class Cache_kColorSyncSigBToA1Tag { internal static nint Value; }
-    public static void* kColorSyncSigBToA1Tag => *(void**)ObjCRuntime.Export(ref Cache_kColorSyncSigBToA1Tag.Value, Native.Library, "kColorSyncSigBToA1Tag");
+    public static CoreFoundation.CFStringRef kColorSyncSigBToA1Tag => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kColorSyncSigBToA1Tag.Value, Native.Library, "kColorSyncSigBToA1Tag");
     private static class Cache_kColorSyncSigBToA2Tag { internal static nint Value; }
-    public static void* kColorSyncSigBToA2Tag => *(void**)ObjCRuntime.Export(ref Cache_kColorSyncSigBToA2Tag.Value, Native.Library, "kColorSyncSigBToA2Tag");
+    public static CoreFoundation.CFStringRef kColorSyncSigBToA2Tag => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kColorSyncSigBToA2Tag.Value, Native.Library, "kColorSyncSigBToA2Tag");
     private static class Cache_kColorSyncSigCmykData { internal static nint Value; }
-    public static void* kColorSyncSigCmykData => *(void**)ObjCRuntime.Export(ref Cache_kColorSyncSigCmykData.Value, Native.Library, "kColorSyncSigCmykData");
+    public static CoreFoundation.CFStringRef kColorSyncSigCmykData => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kColorSyncSigCmykData.Value, Native.Library, "kColorSyncSigCmykData");
     private static class Cache_kColorSyncSigGrayData { internal static nint Value; }
-    public static void* kColorSyncSigGrayData => *(void**)ObjCRuntime.Export(ref Cache_kColorSyncSigGrayData.Value, Native.Library, "kColorSyncSigGrayData");
+    public static CoreFoundation.CFStringRef kColorSyncSigGrayData => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kColorSyncSigGrayData.Value, Native.Library, "kColorSyncSigGrayData");
     private static class Cache_kColorSyncSigLabData { internal static nint Value; }
-    public static void* kColorSyncSigLabData => *(void**)ObjCRuntime.Export(ref Cache_kColorSyncSigLabData.Value, Native.Library, "kColorSyncSigLabData");
+    public static CoreFoundation.CFStringRef kColorSyncSigLabData => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kColorSyncSigLabData.Value, Native.Library, "kColorSyncSigLabData");
     private static class Cache_kColorSyncSigRgbData { internal static nint Value; }
-    public static void* kColorSyncSigRgbData => *(void**)ObjCRuntime.Export(ref Cache_kColorSyncSigRgbData.Value, Native.Library, "kColorSyncSigRgbData");
+    public static CoreFoundation.CFStringRef kColorSyncSigRgbData => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kColorSyncSigRgbData.Value, Native.Library, "kColorSyncSigRgbData");
     private static class Cache_kColorSyncSigXYZData { internal static nint Value; }
-    public static void* kColorSyncSigXYZData => *(void**)ObjCRuntime.Export(ref Cache_kColorSyncSigXYZData.Value, Native.Library, "kColorSyncSigXYZData");
+    public static CoreFoundation.CFStringRef kColorSyncSigXYZData => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kColorSyncSigXYZData.Value, Native.Library, "kColorSyncSigXYZData");
     private static class Cache_kColorSyncSigAbstractClass { internal static nint Value; }
-    public static void* kColorSyncSigAbstractClass => *(void**)ObjCRuntime.Export(ref Cache_kColorSyncSigAbstractClass.Value, Native.Library, "kColorSyncSigAbstractClass");
+    public static CoreFoundation.CFStringRef kColorSyncSigAbstractClass => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kColorSyncSigAbstractClass.Value, Native.Library, "kColorSyncSigAbstractClass");
     private static class Cache_kColorSyncSigBlueTRCTag { internal static nint Value; }
-    public static void* kColorSyncSigBlueTRCTag => *(void**)ObjCRuntime.Export(ref Cache_kColorSyncSigBlueTRCTag.Value, Native.Library, "kColorSyncSigBlueTRCTag");
+    public static CoreFoundation.CFStringRef kColorSyncSigBlueTRCTag => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kColorSyncSigBlueTRCTag.Value, Native.Library, "kColorSyncSigBlueTRCTag");
     private static class Cache_kColorSyncSigBlueColorantTag { internal static nint Value; }
-    public static void* kColorSyncSigBlueColorantTag => *(void**)ObjCRuntime.Export(ref Cache_kColorSyncSigBlueColorantTag.Value, Native.Library, "kColorSyncSigBlueColorantTag");
+    public static CoreFoundation.CFStringRef kColorSyncSigBlueColorantTag => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kColorSyncSigBlueColorantTag.Value, Native.Library, "kColorSyncSigBlueColorantTag");
     private static class Cache_kColorSyncSigMediaBlackPointTag { internal static nint Value; }
-    public static void* kColorSyncSigMediaBlackPointTag => *(void**)ObjCRuntime.Export(ref Cache_kColorSyncSigMediaBlackPointTag.Value, Native.Library, "kColorSyncSigMediaBlackPointTag");
+    public static CoreFoundation.CFStringRef kColorSyncSigMediaBlackPointTag => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kColorSyncSigMediaBlackPointTag.Value, Native.Library, "kColorSyncSigMediaBlackPointTag");
     private static class Cache_kColorSyncSigCopyrightTag { internal static nint Value; }
-    public static void* kColorSyncSigCopyrightTag => *(void**)ObjCRuntime.Export(ref Cache_kColorSyncSigCopyrightTag.Value, Native.Library, "kColorSyncSigCopyrightTag");
+    public static CoreFoundation.CFStringRef kColorSyncSigCopyrightTag => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kColorSyncSigCopyrightTag.Value, Native.Library, "kColorSyncSigCopyrightTag");
     private static class Cache_kColorSyncSigProfileDescriptionTag { internal static nint Value; }
-    public static void* kColorSyncSigProfileDescriptionTag => *(void**)ObjCRuntime.Export(ref Cache_kColorSyncSigProfileDescriptionTag.Value, Native.Library, "kColorSyncSigProfileDescriptionTag");
+    public static CoreFoundation.CFStringRef kColorSyncSigProfileDescriptionTag => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kColorSyncSigProfileDescriptionTag.Value, Native.Library, "kColorSyncSigProfileDescriptionTag");
     private static class Cache_kColorSyncSigDeviceModelDescTag { internal static nint Value; }
-    public static void* kColorSyncSigDeviceModelDescTag => *(void**)ObjCRuntime.Export(ref Cache_kColorSyncSigDeviceModelDescTag.Value, Native.Library, "kColorSyncSigDeviceModelDescTag");
+    public static CoreFoundation.CFStringRef kColorSyncSigDeviceModelDescTag => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kColorSyncSigDeviceModelDescTag.Value, Native.Library, "kColorSyncSigDeviceModelDescTag");
     private static class Cache_kColorSyncSigDeviceMfgDescTag { internal static nint Value; }
-    public static void* kColorSyncSigDeviceMfgDescTag => *(void**)ObjCRuntime.Export(ref Cache_kColorSyncSigDeviceMfgDescTag.Value, Native.Library, "kColorSyncSigDeviceMfgDescTag");
+    public static CoreFoundation.CFStringRef kColorSyncSigDeviceMfgDescTag => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kColorSyncSigDeviceMfgDescTag.Value, Native.Library, "kColorSyncSigDeviceMfgDescTag");
     private static class Cache_kColorSyncSigGreenTRCTag { internal static nint Value; }
-    public static void* kColorSyncSigGreenTRCTag => *(void**)ObjCRuntime.Export(ref Cache_kColorSyncSigGreenTRCTag.Value, Native.Library, "kColorSyncSigGreenTRCTag");
+    public static CoreFoundation.CFStringRef kColorSyncSigGreenTRCTag => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kColorSyncSigGreenTRCTag.Value, Native.Library, "kColorSyncSigGreenTRCTag");
     private static class Cache_kColorSyncSigGreenColorantTag { internal static nint Value; }
-    public static void* kColorSyncSigGreenColorantTag => *(void**)ObjCRuntime.Export(ref Cache_kColorSyncSigGreenColorantTag.Value, Native.Library, "kColorSyncSigGreenColorantTag");
+    public static CoreFoundation.CFStringRef kColorSyncSigGreenColorantTag => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kColorSyncSigGreenColorantTag.Value, Native.Library, "kColorSyncSigGreenColorantTag");
     private static class Cache_kColorSyncSigGamutTag { internal static nint Value; }
-    public static void* kColorSyncSigGamutTag => *(void**)ObjCRuntime.Export(ref Cache_kColorSyncSigGamutTag.Value, Native.Library, "kColorSyncSigGamutTag");
+    public static CoreFoundation.CFStringRef kColorSyncSigGamutTag => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kColorSyncSigGamutTag.Value, Native.Library, "kColorSyncSigGamutTag");
     private static class Cache_kColorSyncSigGrayTRCTag { internal static nint Value; }
-    public static void* kColorSyncSigGrayTRCTag => *(void**)ObjCRuntime.Export(ref Cache_kColorSyncSigGrayTRCTag.Value, Native.Library, "kColorSyncSigGrayTRCTag");
+    public static CoreFoundation.CFStringRef kColorSyncSigGrayTRCTag => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kColorSyncSigGrayTRCTag.Value, Native.Library, "kColorSyncSigGrayTRCTag");
     private static class Cache_kColorSyncSigLinkClass { internal static nint Value; }
-    public static void* kColorSyncSigLinkClass => *(void**)ObjCRuntime.Export(ref Cache_kColorSyncSigLinkClass.Value, Native.Library, "kColorSyncSigLinkClass");
+    public static CoreFoundation.CFStringRef kColorSyncSigLinkClass => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kColorSyncSigLinkClass.Value, Native.Library, "kColorSyncSigLinkClass");
     private static class Cache_kColorSyncSigDisplayClass { internal static nint Value; }
-    public static void* kColorSyncSigDisplayClass => *(void**)ObjCRuntime.Export(ref Cache_kColorSyncSigDisplayClass.Value, Native.Library, "kColorSyncSigDisplayClass");
+    public static CoreFoundation.CFStringRef kColorSyncSigDisplayClass => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kColorSyncSigDisplayClass.Value, Native.Library, "kColorSyncSigDisplayClass");
     private static class Cache_kColorSyncSigNamedColor2Tag { internal static nint Value; }
-    public static void* kColorSyncSigNamedColor2Tag => *(void**)ObjCRuntime.Export(ref Cache_kColorSyncSigNamedColor2Tag.Value, Native.Library, "kColorSyncSigNamedColor2Tag");
+    public static CoreFoundation.CFStringRef kColorSyncSigNamedColor2Tag => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kColorSyncSigNamedColor2Tag.Value, Native.Library, "kColorSyncSigNamedColor2Tag");
     private static class Cache_kColorSyncSigNamedColorClass { internal static nint Value; }
-    public static void* kColorSyncSigNamedColorClass => *(void**)ObjCRuntime.Export(ref Cache_kColorSyncSigNamedColorClass.Value, Native.Library, "kColorSyncSigNamedColorClass");
+    public static CoreFoundation.CFStringRef kColorSyncSigNamedColorClass => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kColorSyncSigNamedColorClass.Value, Native.Library, "kColorSyncSigNamedColorClass");
     private static class Cache_kColorSyncSigPreview0Tag { internal static nint Value; }
-    public static void* kColorSyncSigPreview0Tag => *(void**)ObjCRuntime.Export(ref Cache_kColorSyncSigPreview0Tag.Value, Native.Library, "kColorSyncSigPreview0Tag");
+    public static CoreFoundation.CFStringRef kColorSyncSigPreview0Tag => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kColorSyncSigPreview0Tag.Value, Native.Library, "kColorSyncSigPreview0Tag");
     private static class Cache_kColorSyncSigPreview1Tag { internal static nint Value; }
-    public static void* kColorSyncSigPreview1Tag => *(void**)ObjCRuntime.Export(ref Cache_kColorSyncSigPreview1Tag.Value, Native.Library, "kColorSyncSigPreview1Tag");
+    public static CoreFoundation.CFStringRef kColorSyncSigPreview1Tag => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kColorSyncSigPreview1Tag.Value, Native.Library, "kColorSyncSigPreview1Tag");
     private static class Cache_kColorSyncSigPreview2Tag { internal static nint Value; }
-    public static void* kColorSyncSigPreview2Tag => *(void**)ObjCRuntime.Export(ref Cache_kColorSyncSigPreview2Tag.Value, Native.Library, "kColorSyncSigPreview2Tag");
+    public static CoreFoundation.CFStringRef kColorSyncSigPreview2Tag => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kColorSyncSigPreview2Tag.Value, Native.Library, "kColorSyncSigPreview2Tag");
     private static class Cache_kColorSyncSigOutputClass { internal static nint Value; }
-    public static void* kColorSyncSigOutputClass => *(void**)ObjCRuntime.Export(ref Cache_kColorSyncSigOutputClass.Value, Native.Library, "kColorSyncSigOutputClass");
+    public static CoreFoundation.CFStringRef kColorSyncSigOutputClass => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kColorSyncSigOutputClass.Value, Native.Library, "kColorSyncSigOutputClass");
     private static class Cache_kColorSyncSigProfileSequenceDescTag { internal static nint Value; }
-    public static void* kColorSyncSigProfileSequenceDescTag => *(void**)ObjCRuntime.Export(ref Cache_kColorSyncSigProfileSequenceDescTag.Value, Native.Library, "kColorSyncSigProfileSequenceDescTag");
+    public static CoreFoundation.CFStringRef kColorSyncSigProfileSequenceDescTag => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kColorSyncSigProfileSequenceDescTag.Value, Native.Library, "kColorSyncSigProfileSequenceDescTag");
     private static class Cache_kColorSyncSigRedTRCTag { internal static nint Value; }
-    public static void* kColorSyncSigRedTRCTag => *(void**)ObjCRuntime.Export(ref Cache_kColorSyncSigRedTRCTag.Value, Native.Library, "kColorSyncSigRedTRCTag");
+    public static CoreFoundation.CFStringRef kColorSyncSigRedTRCTag => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kColorSyncSigRedTRCTag.Value, Native.Library, "kColorSyncSigRedTRCTag");
     private static class Cache_kColorSyncSigRedColorantTag { internal static nint Value; }
-    public static void* kColorSyncSigRedColorantTag => *(void**)ObjCRuntime.Export(ref Cache_kColorSyncSigRedColorantTag.Value, Native.Library, "kColorSyncSigRedColorantTag");
+    public static CoreFoundation.CFStringRef kColorSyncSigRedColorantTag => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kColorSyncSigRedColorantTag.Value, Native.Library, "kColorSyncSigRedColorantTag");
     private static class Cache_kColorSyncSigInputClass { internal static nint Value; }
-    public static void* kColorSyncSigInputClass => *(void**)ObjCRuntime.Export(ref Cache_kColorSyncSigInputClass.Value, Native.Library, "kColorSyncSigInputClass");
+    public static CoreFoundation.CFStringRef kColorSyncSigInputClass => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kColorSyncSigInputClass.Value, Native.Library, "kColorSyncSigInputClass");
     private static class Cache_kColorSyncSigColorSpaceClass { internal static nint Value; }
-    public static void* kColorSyncSigColorSpaceClass => *(void**)ObjCRuntime.Export(ref Cache_kColorSyncSigColorSpaceClass.Value, Native.Library, "kColorSyncSigColorSpaceClass");
+    public static CoreFoundation.CFStringRef kColorSyncSigColorSpaceClass => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kColorSyncSigColorSpaceClass.Value, Native.Library, "kColorSyncSigColorSpaceClass");
     private static class Cache_kColorSyncSigTechnologyTag { internal static nint Value; }
-    public static void* kColorSyncSigTechnologyTag => *(void**)ObjCRuntime.Export(ref Cache_kColorSyncSigTechnologyTag.Value, Native.Library, "kColorSyncSigTechnologyTag");
+    public static CoreFoundation.CFStringRef kColorSyncSigTechnologyTag => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kColorSyncSigTechnologyTag.Value, Native.Library, "kColorSyncSigTechnologyTag");
     private static class Cache_kColorSyncSigViewingConditionsTag { internal static nint Value; }
-    public static void* kColorSyncSigViewingConditionsTag => *(void**)ObjCRuntime.Export(ref Cache_kColorSyncSigViewingConditionsTag.Value, Native.Library, "kColorSyncSigViewingConditionsTag");
+    public static CoreFoundation.CFStringRef kColorSyncSigViewingConditionsTag => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kColorSyncSigViewingConditionsTag.Value, Native.Library, "kColorSyncSigViewingConditionsTag");
     private static class Cache_kColorSyncSigViewingCondDescTag { internal static nint Value; }
-    public static void* kColorSyncSigViewingCondDescTag => *(void**)ObjCRuntime.Export(ref Cache_kColorSyncSigViewingCondDescTag.Value, Native.Library, "kColorSyncSigViewingCondDescTag");
+    public static CoreFoundation.CFStringRef kColorSyncSigViewingCondDescTag => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kColorSyncSigViewingCondDescTag.Value, Native.Library, "kColorSyncSigViewingCondDescTag");
     private static class Cache_kColorSyncSigMediaWhitePointTag { internal static nint Value; }
-    public static void* kColorSyncSigMediaWhitePointTag => *(void**)ObjCRuntime.Export(ref Cache_kColorSyncSigMediaWhitePointTag.Value, Native.Library, "kColorSyncSigMediaWhitePointTag");
+    public static CoreFoundation.CFStringRef kColorSyncSigMediaWhitePointTag => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kColorSyncSigMediaWhitePointTag.Value, Native.Library, "kColorSyncSigMediaWhitePointTag");
     private static class Cache_kColorSyncProfileComputerDomain { internal static nint Value; }
     public static void* kColorSyncProfileComputerDomain => *(void**)ObjCRuntime.Export(ref Cache_kColorSyncProfileComputerDomain.Value, Native.Library, "kColorSyncProfileComputerDomain");
     private static class Cache_kColorSyncProfileUserDomain { internal static nint Value; }
     public static void* kColorSyncProfileUserDomain => *(void**)ObjCRuntime.Export(ref Cache_kColorSyncProfileUserDomain.Value, Native.Library, "kColorSyncProfileUserDomain");
     private static class Cache_kColorSyncDoNotSubstituteProfiles { internal static nint Value; }
-    public static void* kColorSyncDoNotSubstituteProfiles => *(void**)ObjCRuntime.Export(ref Cache_kColorSyncDoNotSubstituteProfiles.Value, Native.Library, "kColorSyncDoNotSubstituteProfiles");
+    public static CoreFoundation.CFStringRef kColorSyncDoNotSubstituteProfiles => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kColorSyncDoNotSubstituteProfiles.Value, Native.Library, "kColorSyncDoNotSubstituteProfiles");
     private static class Cache_kColorSyncProfileCacheSeed { internal static nint Value; }
-    public static void* kColorSyncProfileCacheSeed => *(void**)ObjCRuntime.Export(ref Cache_kColorSyncProfileCacheSeed.Value, Native.Library, "kColorSyncProfileCacheSeed");
+    public static CoreFoundation.CFStringRef kColorSyncProfileCacheSeed => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kColorSyncProfileCacheSeed.Value, Native.Library, "kColorSyncProfileCacheSeed");
     private static class Cache_kColorSyncWaitForCacheReply { internal static nint Value; }
     public static void* kColorSyncWaitForCacheReply => *(void**)ObjCRuntime.Export(ref Cache_kColorSyncWaitForCacheReply.Value, Native.Library, "kColorSyncWaitForCacheReply");
     private static class Cache_kColorSyncProfile { internal static nint Value; }
-    public static void* kColorSyncProfile => *(void**)ObjCRuntime.Export(ref Cache_kColorSyncProfile.Value, Native.Library, "kColorSyncProfile");
+    public static CoreFoundation.CFStringRef kColorSyncProfile => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kColorSyncProfile.Value, Native.Library, "kColorSyncProfile");
     private static class Cache_kColorSyncRenderingIntent { internal static nint Value; }
-    public static void* kColorSyncRenderingIntent => *(void**)ObjCRuntime.Export(ref Cache_kColorSyncRenderingIntent.Value, Native.Library, "kColorSyncRenderingIntent");
+    public static CoreFoundation.CFStringRef kColorSyncRenderingIntent => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kColorSyncRenderingIntent.Value, Native.Library, "kColorSyncRenderingIntent");
     private static class Cache_kColorSyncRenderingIntentPerceptual { internal static nint Value; }
-    public static void* kColorSyncRenderingIntentPerceptual => *(void**)ObjCRuntime.Export(ref Cache_kColorSyncRenderingIntentPerceptual.Value, Native.Library, "kColorSyncRenderingIntentPerceptual");
+    public static CoreFoundation.CFStringRef kColorSyncRenderingIntentPerceptual => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kColorSyncRenderingIntentPerceptual.Value, Native.Library, "kColorSyncRenderingIntentPerceptual");
     private static class Cache_kColorSyncRenderingIntentRelative { internal static nint Value; }
-    public static void* kColorSyncRenderingIntentRelative => *(void**)ObjCRuntime.Export(ref Cache_kColorSyncRenderingIntentRelative.Value, Native.Library, "kColorSyncRenderingIntentRelative");
+    public static CoreFoundation.CFStringRef kColorSyncRenderingIntentRelative => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kColorSyncRenderingIntentRelative.Value, Native.Library, "kColorSyncRenderingIntentRelative");
     private static class Cache_kColorSyncRenderingIntentSaturation { internal static nint Value; }
-    public static void* kColorSyncRenderingIntentSaturation => *(void**)ObjCRuntime.Export(ref Cache_kColorSyncRenderingIntentSaturation.Value, Native.Library, "kColorSyncRenderingIntentSaturation");
+    public static CoreFoundation.CFStringRef kColorSyncRenderingIntentSaturation => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kColorSyncRenderingIntentSaturation.Value, Native.Library, "kColorSyncRenderingIntentSaturation");
     private static class Cache_kColorSyncRenderingIntentAbsolute { internal static nint Value; }
-    public static void* kColorSyncRenderingIntentAbsolute => *(void**)ObjCRuntime.Export(ref Cache_kColorSyncRenderingIntentAbsolute.Value, Native.Library, "kColorSyncRenderingIntentAbsolute");
+    public static CoreFoundation.CFStringRef kColorSyncRenderingIntentAbsolute => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kColorSyncRenderingIntentAbsolute.Value, Native.Library, "kColorSyncRenderingIntentAbsolute");
     private static class Cache_kColorSyncRenderingIntentUseProfileHeader { internal static nint Value; }
-    public static void* kColorSyncRenderingIntentUseProfileHeader => *(void**)ObjCRuntime.Export(ref Cache_kColorSyncRenderingIntentUseProfileHeader.Value, Native.Library, "kColorSyncRenderingIntentUseProfileHeader");
+    public static CoreFoundation.CFStringRef kColorSyncRenderingIntentUseProfileHeader => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kColorSyncRenderingIntentUseProfileHeader.Value, Native.Library, "kColorSyncRenderingIntentUseProfileHeader");
     private static class Cache_kColorSyncTransformTag { internal static nint Value; }
-    public static void* kColorSyncTransformTag => *(void**)ObjCRuntime.Export(ref Cache_kColorSyncTransformTag.Value, Native.Library, "kColorSyncTransformTag");
+    public static CoreFoundation.CFStringRef kColorSyncTransformTag => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kColorSyncTransformTag.Value, Native.Library, "kColorSyncTransformTag");
     private static class Cache_kColorSyncTransformDeviceToPCS { internal static nint Value; }
-    public static void* kColorSyncTransformDeviceToPCS => *(void**)ObjCRuntime.Export(ref Cache_kColorSyncTransformDeviceToPCS.Value, Native.Library, "kColorSyncTransformDeviceToPCS");
+    public static CoreFoundation.CFStringRef kColorSyncTransformDeviceToPCS => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kColorSyncTransformDeviceToPCS.Value, Native.Library, "kColorSyncTransformDeviceToPCS");
     private static class Cache_kColorSyncTransformPCSToPCS { internal static nint Value; }
-    public static void* kColorSyncTransformPCSToPCS => *(void**)ObjCRuntime.Export(ref Cache_kColorSyncTransformPCSToPCS.Value, Native.Library, "kColorSyncTransformPCSToPCS");
+    public static CoreFoundation.CFStringRef kColorSyncTransformPCSToPCS => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kColorSyncTransformPCSToPCS.Value, Native.Library, "kColorSyncTransformPCSToPCS");
     private static class Cache_kColorSyncTransformPCSToDevice { internal static nint Value; }
-    public static void* kColorSyncTransformPCSToDevice => *(void**)ObjCRuntime.Export(ref Cache_kColorSyncTransformPCSToDevice.Value, Native.Library, "kColorSyncTransformPCSToDevice");
+    public static CoreFoundation.CFStringRef kColorSyncTransformPCSToDevice => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kColorSyncTransformPCSToDevice.Value, Native.Library, "kColorSyncTransformPCSToDevice");
     private static class Cache_kColorSyncTransformDeviceToDevice { internal static nint Value; }
-    public static void* kColorSyncTransformDeviceToDevice => *(void**)ObjCRuntime.Export(ref Cache_kColorSyncTransformDeviceToDevice.Value, Native.Library, "kColorSyncTransformDeviceToDevice");
+    public static CoreFoundation.CFStringRef kColorSyncTransformDeviceToDevice => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kColorSyncTransformDeviceToDevice.Value, Native.Library, "kColorSyncTransformDeviceToDevice");
     private static class Cache_kColorSyncTransformGamutCheck { internal static nint Value; }
-    public static void* kColorSyncTransformGamutCheck => *(void**)ObjCRuntime.Export(ref Cache_kColorSyncTransformGamutCheck.Value, Native.Library, "kColorSyncTransformGamutCheck");
+    public static CoreFoundation.CFStringRef kColorSyncTransformGamutCheck => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kColorSyncTransformGamutCheck.Value, Native.Library, "kColorSyncTransformGamutCheck");
     private static class Cache_kColorSyncBlackPointCompensation { internal static nint Value; }
-    public static void* kColorSyncBlackPointCompensation => *(void**)ObjCRuntime.Export(ref Cache_kColorSyncBlackPointCompensation.Value, Native.Library, "kColorSyncBlackPointCompensation");
+    public static CoreFoundation.CFStringRef kColorSyncBlackPointCompensation => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kColorSyncBlackPointCompensation.Value, Native.Library, "kColorSyncBlackPointCompensation");
     private static class Cache_kColorSyncExtendedRange { internal static nint Value; }
-    public static void* kColorSyncExtendedRange => *(void**)ObjCRuntime.Export(ref Cache_kColorSyncExtendedRange.Value, Native.Library, "kColorSyncExtendedRange");
+    public static CoreFoundation.CFStringRef kColorSyncExtendedRange => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kColorSyncExtendedRange.Value, Native.Library, "kColorSyncExtendedRange");
     private static class Cache_kColorSyncHDRDerivative { internal static nint Value; }
-    public static void* kColorSyncHDRDerivative => *(void**)ObjCRuntime.Export(ref Cache_kColorSyncHDRDerivative.Value, Native.Library, "kColorSyncHDRDerivative");
+    public static CoreFoundation.CFStringRef kColorSyncHDRDerivative => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kColorSyncHDRDerivative.Value, Native.Library, "kColorSyncHDRDerivative");
     private static class Cache_kColorSyncPQDerivative { internal static nint Value; }
-    public static void* kColorSyncPQDerivative => *(void**)ObjCRuntime.Export(ref Cache_kColorSyncPQDerivative.Value, Native.Library, "kColorSyncPQDerivative");
+    public static CoreFoundation.CFStringRef kColorSyncPQDerivative => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kColorSyncPQDerivative.Value, Native.Library, "kColorSyncPQDerivative");
     private static class Cache_kColorSyncHLGDerivative { internal static nint Value; }
-    public static void* kColorSyncHLGDerivative => *(void**)ObjCRuntime.Export(ref Cache_kColorSyncHLGDerivative.Value, Native.Library, "kColorSyncHLGDerivative");
+    public static CoreFoundation.CFStringRef kColorSyncHLGDerivative => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kColorSyncHLGDerivative.Value, Native.Library, "kColorSyncHLGDerivative");
     private static class Cache_kColorSyncPreferredCMM { internal static nint Value; }
     public static void* kColorSyncPreferredCMM => *(void**)ObjCRuntime.Export(ref Cache_kColorSyncPreferredCMM.Value, Native.Library, "kColorSyncPreferredCMM");
     private static class Cache_kColorSyncConvertQuality { internal static nint Value; }
-    public static void* kColorSyncConvertQuality => *(void**)ObjCRuntime.Export(ref Cache_kColorSyncConvertQuality.Value, Native.Library, "kColorSyncConvertQuality");
+    public static CoreFoundation.CFStringRef kColorSyncConvertQuality => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kColorSyncConvertQuality.Value, Native.Library, "kColorSyncConvertQuality");
     private static class Cache_kColorSyncBestQuality { internal static nint Value; }
-    public static void* kColorSyncBestQuality => *(void**)ObjCRuntime.Export(ref Cache_kColorSyncBestQuality.Value, Native.Library, "kColorSyncBestQuality");
+    public static CoreFoundation.CFStringRef kColorSyncBestQuality => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kColorSyncBestQuality.Value, Native.Library, "kColorSyncBestQuality");
     private static class Cache_kColorSyncNormalQuality { internal static nint Value; }
-    public static void* kColorSyncNormalQuality => *(void**)ObjCRuntime.Export(ref Cache_kColorSyncNormalQuality.Value, Native.Library, "kColorSyncNormalQuality");
+    public static CoreFoundation.CFStringRef kColorSyncNormalQuality => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kColorSyncNormalQuality.Value, Native.Library, "kColorSyncNormalQuality");
     private static class Cache_kColorSyncDraftQuality { internal static nint Value; }
-    public static void* kColorSyncDraftQuality => *(void**)ObjCRuntime.Export(ref Cache_kColorSyncDraftQuality.Value, Native.Library, "kColorSyncDraftQuality");
+    public static CoreFoundation.CFStringRef kColorSyncDraftQuality => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kColorSyncDraftQuality.Value, Native.Library, "kColorSyncDraftQuality");
     private static class Cache_kColorSyncConvertUseExtendedRange { internal static nint Value; }
-    public static void* kColorSyncConvertUseExtendedRange => *(void**)ObjCRuntime.Export(ref Cache_kColorSyncConvertUseExtendedRange.Value, Native.Library, "kColorSyncConvertUseExtendedRange");
+    public static CoreFoundation.CFStringRef kColorSyncConvertUseExtendedRange => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kColorSyncConvertUseExtendedRange.Value, Native.Library, "kColorSyncConvertUseExtendedRange");
     private static class Cache_kColorSyncTransformInfo { internal static nint Value; }
-    public static void* kColorSyncTransformInfo => *(void**)ObjCRuntime.Export(ref Cache_kColorSyncTransformInfo.Value, Native.Library, "kColorSyncTransformInfo");
+    public static CoreFoundation.CFStringRef kColorSyncTransformInfo => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kColorSyncTransformInfo.Value, Native.Library, "kColorSyncTransformInfo");
     private static class Cache_kColorSyncTransformCreator { internal static nint Value; }
-    public static void* kColorSyncTransformCreator => *(void**)ObjCRuntime.Export(ref Cache_kColorSyncTransformCreator.Value, Native.Library, "kColorSyncTransformCreator");
+    public static CoreFoundation.CFStringRef kColorSyncTransformCreator => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kColorSyncTransformCreator.Value, Native.Library, "kColorSyncTransformCreator");
     private static class Cache_kColorSyncTransformSrcSpace { internal static nint Value; }
-    public static void* kColorSyncTransformSrcSpace => *(void**)ObjCRuntime.Export(ref Cache_kColorSyncTransformSrcSpace.Value, Native.Library, "kColorSyncTransformSrcSpace");
+    public static CoreFoundation.CFStringRef kColorSyncTransformSrcSpace => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kColorSyncTransformSrcSpace.Value, Native.Library, "kColorSyncTransformSrcSpace");
     private static class Cache_kColorSyncTransformDstSpace { internal static nint Value; }
-    public static void* kColorSyncTransformDstSpace => *(void**)ObjCRuntime.Export(ref Cache_kColorSyncTransformDstSpace.Value, Native.Library, "kColorSyncTransformDstSpace");
+    public static CoreFoundation.CFStringRef kColorSyncTransformDstSpace => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kColorSyncTransformDstSpace.Value, Native.Library, "kColorSyncTransformDstSpace");
     private static class Cache_kColorSyncTransformCodeFragmentType { internal static nint Value; }
-    public static void* kColorSyncTransformCodeFragmentType => *(void**)ObjCRuntime.Export(ref Cache_kColorSyncTransformCodeFragmentType.Value, Native.Library, "kColorSyncTransformCodeFragmentType");
+    public static CoreFoundation.CFStringRef kColorSyncTransformCodeFragmentType => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kColorSyncTransformCodeFragmentType.Value, Native.Library, "kColorSyncTransformCodeFragmentType");
     private static class Cache_kColorSyncTransformCodeFragmentMD5 { internal static nint Value; }
-    public static void* kColorSyncTransformCodeFragmentMD5 => *(void**)ObjCRuntime.Export(ref Cache_kColorSyncTransformCodeFragmentMD5.Value, Native.Library, "kColorSyncTransformCodeFragmentMD5");
+    public static CoreFoundation.CFStringRef kColorSyncTransformCodeFragmentMD5 => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kColorSyncTransformCodeFragmentMD5.Value, Native.Library, "kColorSyncTransformCodeFragmentMD5");
     private static class Cache_kColorSyncTransformFullConversionData { internal static nint Value; }
-    public static void* kColorSyncTransformFullConversionData => *(void**)ObjCRuntime.Export(ref Cache_kColorSyncTransformFullConversionData.Value, Native.Library, "kColorSyncTransformFullConversionData");
+    public static CoreFoundation.CFStringRef kColorSyncTransformFullConversionData => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kColorSyncTransformFullConversionData.Value, Native.Library, "kColorSyncTransformFullConversionData");
     private static class Cache_kColorSyncTransformSimplifiedConversionData { internal static nint Value; }
-    public static void* kColorSyncTransformSimplifiedConversionData => *(void**)ObjCRuntime.Export(ref Cache_kColorSyncTransformSimplifiedConversionData.Value, Native.Library, "kColorSyncTransformSimplifiedConversionData");
+    public static CoreFoundation.CFStringRef kColorSyncTransformSimplifiedConversionData => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kColorSyncTransformSimplifiedConversionData.Value, Native.Library, "kColorSyncTransformSimplifiedConversionData");
     private static class Cache_kColorSyncTransformParametricConversionData { internal static nint Value; }
-    public static void* kColorSyncTransformParametricConversionData => *(void**)ObjCRuntime.Export(ref Cache_kColorSyncTransformParametricConversionData.Value, Native.Library, "kColorSyncTransformParametricConversionData");
+    public static CoreFoundation.CFStringRef kColorSyncTransformParametricConversionData => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kColorSyncTransformParametricConversionData.Value, Native.Library, "kColorSyncTransformParametricConversionData");
     private static class Cache_kColorSyncTransformProfileSequnce { internal static nint Value; }
-    public static void* kColorSyncTransformProfileSequnce => *(void**)ObjCRuntime.Export(ref Cache_kColorSyncTransformProfileSequnce.Value, Native.Library, "kColorSyncTransformProfileSequnce");
+    public static CoreFoundation.CFStringRef kColorSyncTransformProfileSequnce => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kColorSyncTransformProfileSequnce.Value, Native.Library, "kColorSyncTransformProfileSequnce");
     private static class Cache_kColorSyncTransformUseITU709OETF { internal static nint Value; }
-    public static void* kColorSyncTransformUseITU709OETF => *(void**)ObjCRuntime.Export(ref Cache_kColorSyncTransformUseITU709OETF.Value, Native.Library, "kColorSyncTransformUseITU709OETF");
+    public static CoreFoundation.CFStringRef kColorSyncTransformUseITU709OETF => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kColorSyncTransformUseITU709OETF.Value, Native.Library, "kColorSyncTransformUseITU709OETF");
     private static class Cache_kColorSyncConversionMatrix { internal static nint Value; }
-    public static void* kColorSyncConversionMatrix => *(void**)ObjCRuntime.Export(ref Cache_kColorSyncConversionMatrix.Value, Native.Library, "kColorSyncConversionMatrix");
+    public static CoreFoundation.CFStringRef kColorSyncConversionMatrix => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kColorSyncConversionMatrix.Value, Native.Library, "kColorSyncConversionMatrix");
     private static class Cache_kColorSyncConversionParamCurve0 { internal static nint Value; }
-    public static void* kColorSyncConversionParamCurve0 => *(void**)ObjCRuntime.Export(ref Cache_kColorSyncConversionParamCurve0.Value, Native.Library, "kColorSyncConversionParamCurve0");
+    public static CoreFoundation.CFStringRef kColorSyncConversionParamCurve0 => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kColorSyncConversionParamCurve0.Value, Native.Library, "kColorSyncConversionParamCurve0");
     private static class Cache_kColorSyncConversionParamCurve1 { internal static nint Value; }
-    public static void* kColorSyncConversionParamCurve1 => *(void**)ObjCRuntime.Export(ref Cache_kColorSyncConversionParamCurve1.Value, Native.Library, "kColorSyncConversionParamCurve1");
+    public static CoreFoundation.CFStringRef kColorSyncConversionParamCurve1 => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kColorSyncConversionParamCurve1.Value, Native.Library, "kColorSyncConversionParamCurve1");
     private static class Cache_kColorSyncConversionParamCurve2 { internal static nint Value; }
-    public static void* kColorSyncConversionParamCurve2 => *(void**)ObjCRuntime.Export(ref Cache_kColorSyncConversionParamCurve2.Value, Native.Library, "kColorSyncConversionParamCurve2");
+    public static CoreFoundation.CFStringRef kColorSyncConversionParamCurve2 => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kColorSyncConversionParamCurve2.Value, Native.Library, "kColorSyncConversionParamCurve2");
     private static class Cache_kColorSyncConversionParamCurve3 { internal static nint Value; }
-    public static void* kColorSyncConversionParamCurve3 => *(void**)ObjCRuntime.Export(ref Cache_kColorSyncConversionParamCurve3.Value, Native.Library, "kColorSyncConversionParamCurve3");
+    public static CoreFoundation.CFStringRef kColorSyncConversionParamCurve3 => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kColorSyncConversionParamCurve3.Value, Native.Library, "kColorSyncConversionParamCurve3");
     private static class Cache_kColorSyncConversionParamCurve4 { internal static nint Value; }
-    public static void* kColorSyncConversionParamCurve4 => *(void**)ObjCRuntime.Export(ref Cache_kColorSyncConversionParamCurve4.Value, Native.Library, "kColorSyncConversionParamCurve4");
+    public static CoreFoundation.CFStringRef kColorSyncConversionParamCurve4 => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kColorSyncConversionParamCurve4.Value, Native.Library, "kColorSyncConversionParamCurve4");
     private static class Cache_kColorSyncConversion1DLut { internal static nint Value; }
-    public static void* kColorSyncConversion1DLut => *(void**)ObjCRuntime.Export(ref Cache_kColorSyncConversion1DLut.Value, Native.Library, "kColorSyncConversion1DLut");
+    public static CoreFoundation.CFStringRef kColorSyncConversion1DLut => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kColorSyncConversion1DLut.Value, Native.Library, "kColorSyncConversion1DLut");
     private static class Cache_kColorSyncConversionGridPoints { internal static nint Value; }
-    public static void* kColorSyncConversionGridPoints => *(void**)ObjCRuntime.Export(ref Cache_kColorSyncConversionGridPoints.Value, Native.Library, "kColorSyncConversionGridPoints");
+    public static CoreFoundation.CFStringRef kColorSyncConversionGridPoints => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kColorSyncConversionGridPoints.Value, Native.Library, "kColorSyncConversionGridPoints");
     private static class Cache_kColorSyncConversionChannelID { internal static nint Value; }
-    public static void* kColorSyncConversionChannelID => *(void**)ObjCRuntime.Export(ref Cache_kColorSyncConversionChannelID.Value, Native.Library, "kColorSyncConversionChannelID");
+    public static CoreFoundation.CFStringRef kColorSyncConversionChannelID => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kColorSyncConversionChannelID.Value, Native.Library, "kColorSyncConversionChannelID");
     private static class Cache_kColorSyncConversion3DLut { internal static nint Value; }
-    public static void* kColorSyncConversion3DLut => *(void**)ObjCRuntime.Export(ref Cache_kColorSyncConversion3DLut.Value, Native.Library, "kColorSyncConversion3DLut");
+    public static CoreFoundation.CFStringRef kColorSyncConversion3DLut => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kColorSyncConversion3DLut.Value, Native.Library, "kColorSyncConversion3DLut");
     private static class Cache_kColorSyncConversionNDLut { internal static nint Value; }
-    public static void* kColorSyncConversionNDLut => *(void**)ObjCRuntime.Export(ref Cache_kColorSyncConversionNDLut.Value, Native.Library, "kColorSyncConversionNDLut");
+    public static CoreFoundation.CFStringRef kColorSyncConversionNDLut => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kColorSyncConversionNDLut.Value, Native.Library, "kColorSyncConversionNDLut");
     private static class Cache_kColorSyncConversionInpChan { internal static nint Value; }
-    public static void* kColorSyncConversionInpChan => *(void**)ObjCRuntime.Export(ref Cache_kColorSyncConversionInpChan.Value, Native.Library, "kColorSyncConversionInpChan");
+    public static CoreFoundation.CFStringRef kColorSyncConversionInpChan => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kColorSyncConversionInpChan.Value, Native.Library, "kColorSyncConversionInpChan");
     private static class Cache_kColorSyncConversionOutChan { internal static nint Value; }
-    public static void* kColorSyncConversionOutChan => *(void**)ObjCRuntime.Export(ref Cache_kColorSyncConversionOutChan.Value, Native.Library, "kColorSyncConversionOutChan");
+    public static CoreFoundation.CFStringRef kColorSyncConversionOutChan => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kColorSyncConversionOutChan.Value, Native.Library, "kColorSyncConversionOutChan");
     private static class Cache_kColorSyncConversionBPC { internal static nint Value; }
-    public static void* kColorSyncConversionBPC => *(void**)ObjCRuntime.Export(ref Cache_kColorSyncConversionBPC.Value, Native.Library, "kColorSyncConversionBPC");
+    public static CoreFoundation.CFStringRef kColorSyncConversionBPC => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kColorSyncConversionBPC.Value, Native.Library, "kColorSyncConversionBPC");
     private static class Cache_kColorSyncFixedPointRange { internal static nint Value; }
-    public static void* kColorSyncFixedPointRange => *(void**)ObjCRuntime.Export(ref Cache_kColorSyncFixedPointRange.Value, Native.Library, "kColorSyncFixedPointRange");
+    public static CoreFoundation.CFStringRef kColorSyncFixedPointRange => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kColorSyncFixedPointRange.Value, Native.Library, "kColorSyncFixedPointRange");
     private static class Cache_kCMMInitializeLinkProfileProcName { internal static nint Value; }
-    public static void* kCMMInitializeLinkProfileProcName => *(void**)ObjCRuntime.Export(ref Cache_kCMMInitializeLinkProfileProcName.Value, Native.Library, "kCMMInitializeLinkProfileProcName");
+    public static CoreFoundation.CFStringRef kCMMInitializeLinkProfileProcName => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMMInitializeLinkProfileProcName.Value, Native.Library, "kCMMInitializeLinkProfileProcName");
     private static class Cache_kCMMInitializeTransformProcName { internal static nint Value; }
-    public static void* kCMMInitializeTransformProcName => *(void**)ObjCRuntime.Export(ref Cache_kCMMInitializeTransformProcName.Value, Native.Library, "kCMMInitializeTransformProcName");
+    public static CoreFoundation.CFStringRef kCMMInitializeTransformProcName => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMMInitializeTransformProcName.Value, Native.Library, "kCMMInitializeTransformProcName");
     private static class Cache_kCMMApplyTransformProcName { internal static nint Value; }
-    public static void* kCMMApplyTransformProcName => *(void**)ObjCRuntime.Export(ref Cache_kCMMApplyTransformProcName.Value, Native.Library, "kCMMApplyTransformProcName");
+    public static CoreFoundation.CFStringRef kCMMApplyTransformProcName => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMMApplyTransformProcName.Value, Native.Library, "kCMMApplyTransformProcName");
     private static class Cache_kCMMCreateTransformPropertyProcName { internal static nint Value; }
-    public static void* kCMMCreateTransformPropertyProcName => *(void**)ObjCRuntime.Export(ref Cache_kCMMCreateTransformPropertyProcName.Value, Native.Library, "kCMMCreateTransformPropertyProcName");
+    public static CoreFoundation.CFStringRef kCMMCreateTransformPropertyProcName => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMMCreateTransformPropertyProcName.Value, Native.Library, "kCMMCreateTransformPropertyProcName");
     private static class Cache_kColorSyncDeviceID { internal static nint Value; }
     public static void* kColorSyncDeviceID => *(void**)ObjCRuntime.Export(ref Cache_kColorSyncDeviceID.Value, Native.Library, "kColorSyncDeviceID");
     private static class Cache_kColorSyncDeviceClass { internal static nint Value; }

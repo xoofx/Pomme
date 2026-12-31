@@ -155,10 +155,10 @@ public static unsafe partial class PDFKit
         public CoreFoundation.CGAffineTransform TransformForBox(PDFKit.PDFDisplayBox box) =>
             PommeFrameworksDispatch.msg_nint_nint_long_CoreFoundation_CGAffineTransform(Handle, ObjCRuntime.Selector(ref Cache_TransformForBox.Value, Native.Library, "transformForBox:"u8), (long)box);
         private static class Cache_DrawWithBoxToContext { internal static nint Value; }
-        public void DrawWithBoxToContext(PDFKit.PDFDisplayBox box, void* context) =>
+        public void DrawWithBoxToContext(PDFKit.PDFDisplayBox box, CoreGraphics.CGContextRef context) =>
             PommeFrameworksDispatch.msg_nint_nint_long_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_DrawWithBoxToContext.Value, Native.Library, "drawWithBox:toContext:"u8), (long)box, context);
         private static class Cache_TransformContextForBox { internal static nint Value; }
-        public void TransformContextForBox(void* context, PDFKit.PDFDisplayBox box) =>
+        public void TransformContextForBox(CoreGraphics.CGContextRef context, PDFKit.PDFDisplayBox box) =>
             PommeFrameworksDispatch.msg_nint_nint_ptr_long_void(Handle, ObjCRuntime.Selector(ref Cache_TransformContextForBox.Value, Native.Library, "transformContext:forBox:"u8), context, (long)box);
         private static class Cache_ThumbnailOfSizeForBox { internal static nint Value; }
         public AppKit.NSImage ThumbnailOfSizeForBox(CoreFoundation.CGSize size, PDFKit.PDFDisplayBox box) =>
@@ -188,8 +188,8 @@ public static unsafe partial class PDFKit
         public PDFKit.PDFDocument Document() =>
             new PDFKit.PDFDocument(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Document.Value, Native.Library, "document"u8)));
         private static class Cache_PageRef { internal static nint Value; }
-        public void* PageRef() =>
-            PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_PageRef.Value, Native.Library, "pageRef"u8));
+        public CoreGraphics.CGPDFPageRef PageRef() =>
+            (CoreGraphics.CGPDFPageRef)PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_PageRef.Value, Native.Library, "pageRef"u8));
         private static class Cache_Label { internal static nint Value; }
         public Foundation.NSString Label() =>
             new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Label.Value, Native.Library, "label"u8)));
@@ -326,8 +326,8 @@ public static unsafe partial class PDFKit
         public Foundation.NSURL DocumentURL() =>
             new Foundation.NSURL(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DocumentURL.Value, Native.Library, "documentURL"u8)));
         private static class Cache_DocumentRef { internal static nint Value; }
-        public void* DocumentRef() =>
-            PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_DocumentRef.Value, Native.Library, "documentRef"u8));
+        public CoreGraphics.CGPDFDocumentRef DocumentRef() =>
+            (CoreGraphics.CGPDFDocumentRef)PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_DocumentRef.Value, Native.Library, "documentRef"u8));
         private static class Cache_DocumentAttributes { internal static nint Value; }
         public Foundation.NSDictionary DocumentAttributes() =>
             new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DocumentAttributes.Value, Native.Library, "documentAttributes"u8)));
@@ -635,7 +635,7 @@ public static unsafe partial class PDFKit
         public PDFAnnotation InitWithBoundsForTypeWithProperties(CoreFoundation.CGRect bounds, Foundation.NSString annotationType, Foundation.NSDictionary properties) =>
             new PDFAnnotation(PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGRect_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithBoundsForTypeWithProperties.Value, Native.Library, "initWithBounds:forType:withProperties:"u8), bounds, annotationType.Handle, properties.Handle));
         private static class Cache_DrawWithBoxInContext { internal static nint Value; }
-        public void DrawWithBoxInContext(PDFKit.PDFDisplayBox box, void* context) =>
+        public void DrawWithBoxInContext(PDFKit.PDFDisplayBox box, CoreGraphics.CGContextRef context) =>
             PommeFrameworksDispatch.msg_nint_nint_long_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_DrawWithBoxInContext.Value, Native.Library, "drawWithBox:inContext:"u8), (long)box, context);
         private static class Cache_SetValueForAnnotationKey { internal static nint Value; }
         public bool SetValueForAnnotationKey(ObjCRuntime.ObjCObject value, Foundation.NSString key) =>
@@ -1389,10 +1389,10 @@ public static unsafe partial class PDFKit
         public void ScrollSelectionToVisible(ObjCRuntime.ObjCObject sender) =>
             PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ScrollSelectionToVisible.Value, Native.Library, "scrollSelectionToVisible:"u8), sender.Handle);
         private static class Cache_DrawPageToContext { internal static nint Value; }
-        public void DrawPageToContext(PDFKit.PDFPage page, void* context) =>
+        public void DrawPageToContext(PDFKit.PDFPage page, CoreGraphics.CGContextRef context) =>
             PommeFrameworksDispatch.msg_nint_nint_nint_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_DrawPageToContext.Value, Native.Library, "drawPage:toContext:"u8), page.Handle, context);
         private static class Cache_DrawPagePostToContext { internal static nint Value; }
-        public void DrawPagePostToContext(PDFKit.PDFPage page, void* context) =>
+        public void DrawPagePostToContext(PDFKit.PDFPage page, CoreGraphics.CGContextRef context) =>
             PommeFrameworksDispatch.msg_nint_nint_nint_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_DrawPagePostToContext.Value, Native.Library, "drawPagePost:toContext:"u8), page.Handle, context);
         private static class Cache_Copy { internal static nint Value; }
         public void Copy(ObjCRuntime.ObjCObject sender) =>

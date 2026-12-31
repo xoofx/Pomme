@@ -466,7 +466,7 @@ public static unsafe partial class CoreAudio
     public static int AudioHardwareUnload() =>
         PommeAppKitDispatch.call_int(ObjCRuntime.Export(ref Cache_AudioHardwareUnload.Value, Native.Library, "AudioHardwareUnload"), "AudioHardwareUnload");
     private static class Cache_AudioHardwareCreateAggregateDevice { internal static nint Value; }
-    public static int AudioHardwareCreateAggregateDevice(void* inDescription, uint* outDeviceID) =>
+    public static int AudioHardwareCreateAggregateDevice(CoreFoundation.CFDictionaryRef inDescription, uint* outDeviceID) =>
         PommeAppKitDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_AudioHardwareCreateAggregateDevice.Value, Native.Library, "AudioHardwareCreateAggregateDevice"), inDescription, outDeviceID, "AudioHardwareCreateAggregateDevice");
     private static class Cache_AudioHardwareDestroyAggregateDevice { internal static nint Value; }
     public static int AudioHardwareDestroyAggregateDevice(uint inDeviceID) =>
@@ -499,10 +499,10 @@ public static unsafe partial class CoreAudio
     public static int AudioDeviceGetNearestStartTime(uint inDevice, CoreAudioTypes.AudioTimeStamp* ioRequestedStartTime, uint inFlags) =>
         PommeAppKitDispatch.call_uint_ptr_uint_int(ObjCRuntime.Export(ref Cache_AudioDeviceGetNearestStartTime.Value, Native.Library, "AudioDeviceGetNearestStartTime"), inDevice, ioRequestedStartTime, inFlags, "AudioDeviceGetNearestStartTime");
     private static class Cache_AudioHardwareAddRunLoopSource { internal static nint Value; }
-    public static int AudioHardwareAddRunLoopSource(void* inRunLoopSource) =>
+    public static int AudioHardwareAddRunLoopSource(CoreFoundation.CFRunLoopSourceRef inRunLoopSource) =>
         PommeAppKitDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_AudioHardwareAddRunLoopSource.Value, Native.Library, "AudioHardwareAddRunLoopSource"), inRunLoopSource, "AudioHardwareAddRunLoopSource");
     private static class Cache_AudioHardwareRemoveRunLoopSource { internal static nint Value; }
-    public static int AudioHardwareRemoveRunLoopSource(void* inRunLoopSource) =>
+    public static int AudioHardwareRemoveRunLoopSource(CoreFoundation.CFRunLoopSourceRef inRunLoopSource) =>
         PommeAppKitDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_AudioHardwareRemoveRunLoopSource.Value, Native.Library, "AudioHardwareRemoveRunLoopSource"), inRunLoopSource, "AudioHardwareRemoveRunLoopSource");
     private static class Cache_AudioHardwareGetPropertyInfo { internal static nint Value; }
     public static int AudioHardwareGetPropertyInfo(uint inPropertyID, uint* outSize, byte* outWritable) =>

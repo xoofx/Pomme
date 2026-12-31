@@ -409,10 +409,10 @@ public static unsafe partial class EventKit
         public bool IsImmutable() =>
             PommeAppKitDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsImmutable.Value, Native.Library, "isImmutable"u8));
         private static class Cache_CGColor { internal static nint Value; }
-        public void* CGColor() =>
-            PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_CGColor.Value, Native.Library, "CGColor"u8));
+        public CoreGraphics.CGColorRef CGColor() =>
+            (CoreGraphics.CGColorRef)PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_CGColor.Value, Native.Library, "CGColor"u8));
         private static class Cache_SetCGColor { internal static nint Value; }
-        public void SetCGColor(void* CGColor) =>
+        public void SetCGColor(CoreGraphics.CGColorRef CGColor) =>
             PommeAppKitDispatch.msg_nint_nint_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_SetCGColor.Value, Native.Library, "setCGColor:"u8), CGColor);
         private static class Cache_Color { internal static nint Value; }
         public AppKit.NSColor Color() =>

@@ -13,7 +13,7 @@ public static unsafe partial class DiscRecordingUI
     {
         [FieldOffset(0)] public uint version;
         [FieldOffset(4)] public uint dialogOptionFlags;
-        [FieldOffset(8)] public void* defaultButtonTitle;
+        [FieldOffset(8)] public CoreFoundation.CFStringRef defaultButtonTitle;
     }
     [StructLayout(LayoutKind.Explicit, Size = 32, Pack = 8)]
     public partial struct DRBurnSessionSetupCallbacks
@@ -36,7 +36,7 @@ public static unsafe partial class DiscRecordingUI
     {
         [FieldOffset(0)] public uint version;
         [FieldOffset(4)] public uint dialogOptionFlags;
-        [FieldOffset(8)] public void* description;
+        [FieldOffset(8)] public CoreFoundation.CFStringRef description;
     }
     [StructLayout(LayoutKind.Explicit, Size = 8, Pack = 4)]
     public partial struct DREraseSessionSetupDialogOptions
@@ -65,7 +65,7 @@ public static unsafe partial class DiscRecordingUI
     {
         [FieldOffset(0)] public uint version;
         [FieldOffset(4)] public uint dialogOptionFlags;
-        [FieldOffset(8)] public void* description;
+        [FieldOffset(8)] public CoreFoundation.CFStringRef description;
     }
     public readonly partial struct DRSetupPanel(nint handle) : ObjCRuntime.IObjCObject, IEquatable<DRSetupPanel>
     {
@@ -291,6 +291,20 @@ public static unsafe partial class DiscRecordingUI
         public Foundation.NSString Description() =>
             new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Description.Value, Native.Library, "description"u8)));
     }
+    /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
+    public readonly partial record struct DRBurnSessionRef(nint Handle)
+    {
+        public bool IsNull => Handle == 0;
+        public static implicit operator void*(DRBurnSessionRef value) => (void*)value.Handle;
+        public static explicit operator DRBurnSessionRef(void* pointer) => new((nint)pointer);
+    }
+    /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
+    public readonly partial record struct DREraseSessionRef(nint Handle)
+    {
+        public bool IsNull => Handle == 0;
+        public static implicit operator void*(DREraseSessionRef value) => (void*)value.Handle;
+        public static explicit operator DREraseSessionRef(void* pointer) => new((nint)pointer);
+    }
     public static NSObjectCategory AsDiscRecordingUI(this ObjCRuntime.NSObject value) => new(value.Handle);
     public readonly partial struct NSObjectCategory(nint handle) : ObjCRuntime.IObjCObject, IEquatable<NSObjectCategory>
     {
@@ -364,37 +378,37 @@ public static unsafe partial class DiscRecordingUI
     public static ulong DRBurnSessionGetTypeID() =>
         PommeFrameworksDispatch.call_ulong(ObjCRuntime.Export(ref Cache_DRBurnSessionGetTypeID.Value, Native.Library, "DRBurnSessionGetTypeID"), "DRBurnSessionGetTypeID");
     private static class Cache_DRBurnSessionCreate { internal static nint Value; }
-    public static void* DRBurnSessionCreate() =>
-        PommeFrameworksDispatch.call_ptr(ObjCRuntime.Export(ref Cache_DRBurnSessionCreate.Value, Native.Library, "DRBurnSessionCreate"), "DRBurnSessionCreate");
+    public static DiscRecordingUI.DRBurnSessionRef DRBurnSessionCreate() =>
+        (DiscRecordingUI.DRBurnSessionRef)PommeFrameworksDispatch.call_ptr(ObjCRuntime.Export(ref Cache_DRBurnSessionCreate.Value, Native.Library, "DRBurnSessionCreate"), "DRBurnSessionCreate");
     private static class Cache_DRBurnSessionSetBurn { internal static nint Value; }
-    public static void DRBurnSessionSetBurn(void* burnSession, void* burn) =>
+    public static void DRBurnSessionSetBurn(DiscRecordingUI.DRBurnSessionRef burnSession, DiscRecording.DRBurnRef burn) =>
         PommeFrameworksDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_DRBurnSessionSetBurn.Value, Native.Library, "DRBurnSessionSetBurn"), burnSession, burn, "DRBurnSessionSetBurn");
     private static class Cache_DRBurnSessionGetBurn { internal static nint Value; }
-    public static void* DRBurnSessionGetBurn(void* burnSession) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DRBurnSessionGetBurn.Value, Native.Library, "DRBurnSessionGetBurn"), burnSession, "DRBurnSessionGetBurn");
+    public static DiscRecording.DRBurnRef DRBurnSessionGetBurn(DiscRecordingUI.DRBurnSessionRef burnSession) =>
+        (DiscRecording.DRBurnRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DRBurnSessionGetBurn.Value, Native.Library, "DRBurnSessionGetBurn"), burnSession, "DRBurnSessionGetBurn");
     private static class Cache_DRBurnSessionSetupDialog { internal static nint Value; }
-    public static sbyte DRBurnSessionSetupDialog(void* burnSession, DiscRecordingUI.DRBurnSessionSetupDialogOptions* options, DiscRecordingUI.DRBurnSessionSetupCallbacks* setupCallbacks) =>
+    public static sbyte DRBurnSessionSetupDialog(DiscRecordingUI.DRBurnSessionRef burnSession, DiscRecordingUI.DRBurnSessionSetupDialogOptions* options, DiscRecordingUI.DRBurnSessionSetupCallbacks* setupCallbacks) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_sbyte(ObjCRuntime.Export(ref Cache_DRBurnSessionSetupDialog.Value, Native.Library, "DRBurnSessionSetupDialog"), burnSession, options, setupCallbacks, "DRBurnSessionSetupDialog");
     private static class Cache_DRBurnSessionBeginProgressDialog { internal static nint Value; }
-    public static void DRBurnSessionBeginProgressDialog(void* burnSession, void* layout, DiscRecordingUI.DRBurnSessionProgressDialogOptions* options, DiscRecordingUI.DRBurnSessionProgressCallbacks* progressCallbacks) =>
+    public static void DRBurnSessionBeginProgressDialog(DiscRecordingUI.DRBurnSessionRef burnSession, void* layout, DiscRecordingUI.DRBurnSessionProgressDialogOptions* options, DiscRecordingUI.DRBurnSessionProgressCallbacks* progressCallbacks) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_DRBurnSessionBeginProgressDialog.Value, Native.Library, "DRBurnSessionBeginProgressDialog"), burnSession, layout, options, progressCallbacks, "DRBurnSessionBeginProgressDialog");
     private static class Cache_DREraseSessionGetTypeID { internal static nint Value; }
     public static ulong DREraseSessionGetTypeID() =>
         PommeFrameworksDispatch.call_ulong(ObjCRuntime.Export(ref Cache_DREraseSessionGetTypeID.Value, Native.Library, "DREraseSessionGetTypeID"), "DREraseSessionGetTypeID");
     private static class Cache_DREraseSessionCreate { internal static nint Value; }
-    public static void* DREraseSessionCreate() =>
-        PommeFrameworksDispatch.call_ptr(ObjCRuntime.Export(ref Cache_DREraseSessionCreate.Value, Native.Library, "DREraseSessionCreate"), "DREraseSessionCreate");
+    public static DiscRecordingUI.DREraseSessionRef DREraseSessionCreate() =>
+        (DiscRecordingUI.DREraseSessionRef)PommeFrameworksDispatch.call_ptr(ObjCRuntime.Export(ref Cache_DREraseSessionCreate.Value, Native.Library, "DREraseSessionCreate"), "DREraseSessionCreate");
     private static class Cache_DREraseSessionSetErase { internal static nint Value; }
-    public static void DREraseSessionSetErase(void* eraseSession, void* erase) =>
+    public static void DREraseSessionSetErase(DiscRecordingUI.DREraseSessionRef eraseSession, DiscRecording.DREraseRef erase) =>
         PommeFrameworksDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_DREraseSessionSetErase.Value, Native.Library, "DREraseSessionSetErase"), eraseSession, erase, "DREraseSessionSetErase");
     private static class Cache_DREraseSessionGetErase { internal static nint Value; }
-    public static void* DREraseSessionGetErase(void* eraseSession) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DREraseSessionGetErase.Value, Native.Library, "DREraseSessionGetErase"), eraseSession, "DREraseSessionGetErase");
+    public static DiscRecording.DREraseRef DREraseSessionGetErase(DiscRecordingUI.DREraseSessionRef eraseSession) =>
+        (DiscRecording.DREraseRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DREraseSessionGetErase.Value, Native.Library, "DREraseSessionGetErase"), eraseSession, "DREraseSessionGetErase");
     private static class Cache_DREraseSessionSetupDialog { internal static nint Value; }
-    public static sbyte DREraseSessionSetupDialog(void* eraseSession, DiscRecordingUI.DREraseSessionSetupDialogOptions* options, DiscRecordingUI.DREraseSessionSetupCallbacks* setupCallbacks) =>
+    public static sbyte DREraseSessionSetupDialog(DiscRecordingUI.DREraseSessionRef eraseSession, DiscRecordingUI.DREraseSessionSetupDialogOptions* options, DiscRecordingUI.DREraseSessionSetupCallbacks* setupCallbacks) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_sbyte(ObjCRuntime.Export(ref Cache_DREraseSessionSetupDialog.Value, Native.Library, "DREraseSessionSetupDialog"), eraseSession, options, setupCallbacks, "DREraseSessionSetupDialog");
     private static class Cache_DREraseSessionBeginProgressDialog { internal static nint Value; }
-    public static void DREraseSessionBeginProgressDialog(void* eraseSession, DiscRecordingUI.DREraseSessionProgressDialogOptions* options, DiscRecordingUI.DREraseSessionProgressCallbacks* progressCallbacks) =>
+    public static void DREraseSessionBeginProgressDialog(DiscRecordingUI.DREraseSessionRef eraseSession, DiscRecordingUI.DREraseSessionProgressDialogOptions* options, DiscRecordingUI.DREraseSessionProgressCallbacks* progressCallbacks) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_DREraseSessionBeginProgressDialog.Value, Native.Library, "DREraseSessionBeginProgressDialog"), eraseSession, options, progressCallbacks, "DREraseSessionBeginProgressDialog");
     private static class Cache_DRSetupPanelDeviceSelectionChangedNotification { internal static nint Value; }
     public static Foundation.NSString DRSetupPanelDeviceSelectionChangedNotification => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_DRSetupPanelDeviceSelectionChangedNotification.Value, Native.Library, "DRSetupPanelDeviceSelectionChangedNotification");

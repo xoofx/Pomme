@@ -74,8 +74,8 @@ public static unsafe partial class Metal
         public nuint BufferBytesPerRow() =>
             PommeMetalDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_BufferBytesPerRow.Value, Native.Library, "bufferBytesPerRow"u8));
         private static class Cache_Iosurface { internal static nint Value; }
-        public void* Iosurface() =>
-            PommeMetalDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_Iosurface.Value, Native.Library, "iosurface"u8));
+        public CoreGraphics.IOSurfaceRef Iosurface() =>
+            (CoreGraphics.IOSurfaceRef)PommeMetalDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_Iosurface.Value, Native.Library, "iosurface"u8));
         private static class Cache_IosurfacePlane { internal static nint Value; }
         public nuint IosurfacePlane() =>
             PommeMetalDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_IosurfacePlane.Value, Native.Library, "iosurfacePlane"u8));
@@ -272,7 +272,7 @@ public static unsafe partial class Metal
         public Metal.MTLTextureProtocol NewTextureWithDescriptor(Metal.MTLTextureDescriptor descriptor) =>
             new Metal.MTLTextureProtocol(PommeMetalDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_NewTextureWithDescriptor.Value, Native.Library, "newTextureWithDescriptor:"u8), descriptor.Handle));
         private static class Cache_NewTextureWithDescriptorIosurfacePlane { internal static nint Value; }
-        public Metal.MTLTextureProtocol NewTextureWithDescriptorIosurfacePlane(Metal.MTLTextureDescriptor descriptor, void* iosurface, nuint plane) =>
+        public Metal.MTLTextureProtocol NewTextureWithDescriptorIosurfacePlane(Metal.MTLTextureDescriptor descriptor, CoreGraphics.IOSurfaceRef iosurface, nuint plane) =>
             new Metal.MTLTextureProtocol(PommeMetalDispatch.msg_nint_nint_nint_ptr_nuint_nint(Handle, ObjCRuntime.Selector(ref Cache_NewTextureWithDescriptorIosurfacePlane.Value, Native.Library, "newTextureWithDescriptor:iosurface:plane:"u8), descriptor.Handle, iosurface, plane));
         private static class Cache_NewSharedTextureWithDescriptor { internal static nint Value; }
         public Metal.MTLTextureProtocol NewSharedTextureWithDescriptor(Metal.MTLTextureDescriptor descriptor) =>

@@ -79,33 +79,33 @@ public static unsafe partial class ServiceManagement
     public const uint kSMErrorLaunchDeniedByUser = unchecked((uint)11);
     public const uint kSMErrorAlreadyRegistered = unchecked((uint)12);
     private static class Cache_SMLoginItemSetEnabled { internal static nint Value; }
-    public static byte SMLoginItemSetEnabled(void* identifier, byte enabled) =>
+    public static byte SMLoginItemSetEnabled(CoreFoundation.CFStringRef identifier, byte enabled) =>
         PommeFrameworksDispatch.call_ptr_byte_byte(ObjCRuntime.Export(ref Cache_SMLoginItemSetEnabled.Value, Native.Library, "SMLoginItemSetEnabled"), identifier, enabled, "SMLoginItemSetEnabled");
     private static class Cache_SMJobCopyDictionary { internal static nint Value; }
-    public static void* SMJobCopyDictionary(void* domain, void* jobLabel) =>
-        PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_SMJobCopyDictionary.Value, Native.Library, "SMJobCopyDictionary"), domain, jobLabel, "SMJobCopyDictionary");
+    public static CoreFoundation.CFDictionaryRef SMJobCopyDictionary(CoreFoundation.CFStringRef domain, CoreFoundation.CFStringRef jobLabel) =>
+        (CoreFoundation.CFDictionaryRef)PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_SMJobCopyDictionary.Value, Native.Library, "SMJobCopyDictionary"), domain, jobLabel, "SMJobCopyDictionary");
     private static class Cache_SMCopyAllJobDictionaries { internal static nint Value; }
-    public static void* SMCopyAllJobDictionaries(void* domain) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SMCopyAllJobDictionaries.Value, Native.Library, "SMCopyAllJobDictionaries"), domain, "SMCopyAllJobDictionaries");
+    public static CoreFoundation.CFArrayRef SMCopyAllJobDictionaries(CoreFoundation.CFStringRef domain) =>
+        (CoreFoundation.CFArrayRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SMCopyAllJobDictionaries.Value, Native.Library, "SMCopyAllJobDictionaries"), domain, "SMCopyAllJobDictionaries");
     private static class Cache_SMJobSubmit { internal static nint Value; }
-    public static byte SMJobSubmit(void* domain, void* job, void* auth, void** outError) =>
+    public static byte SMJobSubmit(CoreFoundation.CFStringRef domain, CoreFoundation.CFDictionaryRef job, Security.AuthorizationRef auth, CoreFoundation.CFErrorRef* outError) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_SMJobSubmit.Value, Native.Library, "SMJobSubmit"), domain, job, auth, outError, "SMJobSubmit");
     private static class Cache_SMJobRemove { internal static nint Value; }
-    public static byte SMJobRemove(void* domain, void* jobLabel, void* auth, byte wait, void** outError) =>
+    public static byte SMJobRemove(CoreFoundation.CFStringRef domain, CoreFoundation.CFStringRef jobLabel, Security.AuthorizationRef auth, byte wait, CoreFoundation.CFErrorRef* outError) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_byte_ptr_byte(ObjCRuntime.Export(ref Cache_SMJobRemove.Value, Native.Library, "SMJobRemove"), domain, jobLabel, auth, wait, outError, "SMJobRemove");
     private static class Cache_SMJobBless { internal static nint Value; }
-    public static byte SMJobBless(void* domain, void* executableLabel, void* auth, void** outError) =>
+    public static byte SMJobBless(CoreFoundation.CFStringRef domain, CoreFoundation.CFStringRef executableLabel, Security.AuthorizationRef auth, CoreFoundation.CFErrorRef* outError) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_SMJobBless.Value, Native.Library, "SMJobBless"), domain, executableLabel, auth, outError, "SMJobBless");
     private static class Cache_kSMErrorDomainIPC { internal static nint Value; }
-    public static void* kSMErrorDomainIPC => *(void**)ObjCRuntime.Export(ref Cache_kSMErrorDomainIPC.Value, Native.Library, "kSMErrorDomainIPC");
+    public static CoreFoundation.CFStringRef kSMErrorDomainIPC => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSMErrorDomainIPC.Value, Native.Library, "kSMErrorDomainIPC");
     private static class Cache_kSMErrorDomainFramework { internal static nint Value; }
-    public static void* kSMErrorDomainFramework => *(void**)ObjCRuntime.Export(ref Cache_kSMErrorDomainFramework.Value, Native.Library, "kSMErrorDomainFramework");
+    public static CoreFoundation.CFStringRef kSMErrorDomainFramework => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSMErrorDomainFramework.Value, Native.Library, "kSMErrorDomainFramework");
     private static class Cache_kSMErrorDomainLaunchd { internal static nint Value; }
-    public static void* kSMErrorDomainLaunchd => *(void**)ObjCRuntime.Export(ref Cache_kSMErrorDomainLaunchd.Value, Native.Library, "kSMErrorDomainLaunchd");
+    public static CoreFoundation.CFStringRef kSMErrorDomainLaunchd => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSMErrorDomainLaunchd.Value, Native.Library, "kSMErrorDomainLaunchd");
     private static class Cache_SMAppServiceErrorDomain { internal static nint Value; }
     public static Foundation.NSString SMAppServiceErrorDomain => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_SMAppServiceErrorDomain.Value, Native.Library, "SMAppServiceErrorDomain");
     private static class Cache_kSMDomainSystemLaunchd { internal static nint Value; }
-    public static void* kSMDomainSystemLaunchd => *(void**)ObjCRuntime.Export(ref Cache_kSMDomainSystemLaunchd.Value, Native.Library, "kSMDomainSystemLaunchd");
+    public static CoreFoundation.CFStringRef kSMDomainSystemLaunchd => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSMDomainSystemLaunchd.Value, Native.Library, "kSMDomainSystemLaunchd");
     private static class Cache_kSMDomainUserLaunchd { internal static nint Value; }
-    public static void* kSMDomainUserLaunchd => *(void**)ObjCRuntime.Export(ref Cache_kSMDomainUserLaunchd.Value, Native.Library, "kSMDomainUserLaunchd");
+    public static CoreFoundation.CFStringRef kSMDomainUserLaunchd => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kSMDomainUserLaunchd.Value, Native.Library, "kSMDomainUserLaunchd");
 }

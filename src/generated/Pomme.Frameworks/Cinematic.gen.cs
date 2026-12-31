@@ -179,7 +179,7 @@ public static unsafe partial class Cinematic
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSMutableCopyingProtocol AsNSMutableCopyingProtocol => new(Handle);
         private static class Cache_InitWithSampleBufferSessionAttributes { internal static nint Value; }
-        public CNRenderingSessionFrameAttributes InitWithSampleBufferSessionAttributes(void* sampleBuffer, Cinematic.CNRenderingSessionAttributes sessionAttributes) =>
+        public CNRenderingSessionFrameAttributes InitWithSampleBufferSessionAttributes(CoreMedia.CMSampleBufferRef sampleBuffer, Cinematic.CNRenderingSessionAttributes sessionAttributes) =>
             new CNRenderingSessionFrameAttributes(PommeFrameworksDispatch.msg_nint_nint_ptr_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithSampleBufferSessionAttributes.Value, Native.Library, "initWithSampleBuffer:sessionAttributes:"u8), sampleBuffer, sessionAttributes.Handle));
         private static class Cache_InitWithTimedMetadataGroupSessionAttributes { internal static nint Value; }
         public CNRenderingSessionFrameAttributes InitWithTimedMetadataGroupSessionAttributes(AVFoundation.AVTimedMetadataGroup metadataGroup, Cinematic.CNRenderingSessionAttributes sessionAttributes) =>
@@ -217,13 +217,13 @@ public static unsafe partial class Cinematic
         public CNRenderingSession InitWithCommandQueueSessionAttributesPreferredTransformQuality(Metal.MTLCommandQueueProtocol commandQueue, Cinematic.CNRenderingSessionAttributes sessionAttributes, CoreFoundation.CGAffineTransform preferredTransform, Cinematic.CNRenderingQuality quality) =>
             new CNRenderingSession(PommeFrameworksDispatch.msg_nint_nint_nint_nint_CoreFoundation_CGAffineTransform_long_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithCommandQueueSessionAttributesPreferredTransformQuality.Value, Native.Library, "initWithCommandQueue:sessionAttributes:preferredTransform:quality:"u8), commandQueue.Handle, sessionAttributes.Handle, preferredTransform, (long)quality));
         private static class Cache_EncodeRenderToCommandBufferFrameAttributesSourceImageSourceDisparityDestinationImage { internal static nint Value; }
-        public bool EncodeRenderToCommandBufferFrameAttributesSourceImageSourceDisparityDestinationImage(Metal.MTLCommandBufferProtocol commandBuffer, Cinematic.CNRenderingSessionFrameAttributes frameAttributes, void* sourceImage, void* sourceDisparity, void* destinationImage) =>
+        public bool EncodeRenderToCommandBufferFrameAttributesSourceImageSourceDisparityDestinationImage(Metal.MTLCommandBufferProtocol commandBuffer, Cinematic.CNRenderingSessionFrameAttributes frameAttributes, CoreVideo.CVBufferRef sourceImage, CoreVideo.CVBufferRef sourceDisparity, CoreVideo.CVBufferRef destinationImage) =>
             PommeFrameworksDispatch.msg_nint_nint_nint_nint_ptr_ptr_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_EncodeRenderToCommandBufferFrameAttributesSourceImageSourceDisparityDestinationImage.Value, Native.Library, "encodeRenderToCommandBuffer:frameAttributes:sourceImage:sourceDisparity:destinationImage:"u8), commandBuffer.Handle, frameAttributes.Handle, sourceImage, sourceDisparity, destinationImage);
         private static class Cache_EncodeRenderToCommandBufferFrameAttributesSourceImageSourceDisparityDestinationRGBA { internal static nint Value; }
-        public bool EncodeRenderToCommandBufferFrameAttributesSourceImageSourceDisparityDestinationRGBA(Metal.MTLCommandBufferProtocol commandBuffer, Cinematic.CNRenderingSessionFrameAttributes frameAttributes, void* sourceImage, void* sourceDisparity, Metal.MTLTextureProtocol destinationRGBA) =>
+        public bool EncodeRenderToCommandBufferFrameAttributesSourceImageSourceDisparityDestinationRGBA(Metal.MTLCommandBufferProtocol commandBuffer, Cinematic.CNRenderingSessionFrameAttributes frameAttributes, CoreVideo.CVBufferRef sourceImage, CoreVideo.CVBufferRef sourceDisparity, Metal.MTLTextureProtocol destinationRGBA) =>
             PommeFrameworksDispatch.msg_nint_nint_nint_nint_ptr_ptr_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_EncodeRenderToCommandBufferFrameAttributesSourceImageSourceDisparityDestinationRGBA.Value, Native.Library, "encodeRenderToCommandBuffer:frameAttributes:sourceImage:sourceDisparity:destinationRGBA:"u8), commandBuffer.Handle, frameAttributes.Handle, sourceImage, sourceDisparity, destinationRGBA.Handle);
         private static class Cache_EncodeRenderToCommandBufferFrameAttributesSourceImageSourceDisparityDestinationLumaDestinationChroma { internal static nint Value; }
-        public bool EncodeRenderToCommandBufferFrameAttributesSourceImageSourceDisparityDestinationLumaDestinationChroma(Metal.MTLCommandBufferProtocol commandBuffer, Cinematic.CNRenderingSessionFrameAttributes frameAttributes, void* sourceImage, void* sourceDisparity, Metal.MTLTextureProtocol destinationLuma, Metal.MTLTextureProtocol destinationChroma) =>
+        public bool EncodeRenderToCommandBufferFrameAttributesSourceImageSourceDisparityDestinationLumaDestinationChroma(Metal.MTLCommandBufferProtocol commandBuffer, Cinematic.CNRenderingSessionFrameAttributes frameAttributes, CoreVideo.CVBufferRef sourceImage, CoreVideo.CVBufferRef sourceDisparity, Metal.MTLTextureProtocol destinationLuma, Metal.MTLTextureProtocol destinationChroma) =>
             PommeFrameworksDispatch.msg_nint_nint_nint_nint_ptr_ptr_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_EncodeRenderToCommandBufferFrameAttributesSourceImageSourceDisparityDestinationLumaDestinationChroma.Value, Native.Library, "encodeRenderToCommandBuffer:frameAttributes:sourceImage:sourceDisparity:destinationLuma:destinationChroma:"u8), commandBuffer.Handle, frameAttributes.Handle, sourceImage, sourceDisparity, destinationLuma.Handle, destinationChroma.Handle);
         private static class Cache_CommandQueue { internal static nint Value; }
         public Metal.MTLCommandQueueProtocol CommandQueue() =>
@@ -274,7 +274,7 @@ public static unsafe partial class Cinematic
         public static Foundation.NSString AccessibilityLabelForDetectionType(Cinematic.CNDetectionType detectionType) =>
             new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_long_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AccessibilityLabelForDetectionType.Value, Native.Library, "accessibilityLabelForDetectionType:"u8), (long)detectionType));
         private static class Cache_DisparityInNormalizedRectSourceDisparityDetectionTypePriorDisparity { internal static nint Value; }
-        public static float DisparityInNormalizedRectSourceDisparityDetectionTypePriorDisparity(CoreFoundation.CGRect normalizedRect, void* sourceDisparity, Cinematic.CNDetectionType detectionType, float priorDisparity) =>
+        public static float DisparityInNormalizedRectSourceDisparityDetectionTypePriorDisparity(CoreFoundation.CGRect normalizedRect, CoreVideo.CVBufferRef sourceDisparity, Cinematic.CNDetectionType detectionType, float priorDisparity) =>
             PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGRect_ptr_long_float_float(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DisparityInNormalizedRectSourceDisparityDetectionTypePriorDisparity.Value, Native.Library, "disparityInNormalizedRect:sourceDisparity:detectionType:priorDisparity:"u8), normalizedRect, sourceDisparity, (long)detectionType, priorDisparity);
         private static class Cache_Time { internal static nint Value; }
         public CoreMedia.CMTime Time() =>
@@ -653,13 +653,13 @@ public static unsafe partial class Cinematic
         public CNObjectTracker InitWithCommandQueue(Metal.MTLCommandQueueProtocol commandQueue) =>
             new CNObjectTracker(PommeFrameworksDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithCommandQueue.Value, Native.Library, "initWithCommandQueue:"u8), commandQueue.Handle));
         private static class Cache_FindObjectAtPointSourceImage { internal static nint Value; }
-        public Cinematic.CNBoundsPrediction FindObjectAtPointSourceImage(CoreFoundation.CGPoint point, void* sourceImage) =>
+        public Cinematic.CNBoundsPrediction FindObjectAtPointSourceImage(CoreFoundation.CGPoint point, CoreVideo.CVBufferRef sourceImage) =>
             new Cinematic.CNBoundsPrediction(PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGPoint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_FindObjectAtPointSourceImage.Value, Native.Library, "findObjectAtPoint:sourceImage:"u8), point, sourceImage));
         private static class Cache_StartTrackingAtWithinSourceImageSourceDisparity { internal static nint Value; }
-        public bool StartTrackingAtWithinSourceImageSourceDisparity(CoreMedia.CMTime time, CoreFoundation.CGRect normalizedBounds, void* sourceImage, void* sourceDisparity) =>
+        public bool StartTrackingAtWithinSourceImageSourceDisparity(CoreMedia.CMTime time, CoreFoundation.CGRect normalizedBounds, CoreVideo.CVBufferRef sourceImage, CoreVideo.CVBufferRef sourceDisparity) =>
             PommeFrameworksDispatch.msg_nint_nint_CoreMedia_CMTime_CoreFoundation_CGRect_ptr_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_StartTrackingAtWithinSourceImageSourceDisparity.Value, Native.Library, "startTrackingAt:within:sourceImage:sourceDisparity:"u8), time, normalizedBounds, sourceImage, sourceDisparity);
         private static class Cache_ContinueTrackingAtSourceImageSourceDisparity { internal static nint Value; }
-        public Cinematic.CNBoundsPrediction ContinueTrackingAtSourceImageSourceDisparity(CoreMedia.CMTime time, void* sourceImage, void* sourceDisparity) =>
+        public Cinematic.CNBoundsPrediction ContinueTrackingAtSourceImageSourceDisparity(CoreMedia.CMTime time, CoreVideo.CVBufferRef sourceImage, CoreVideo.CVBufferRef sourceDisparity) =>
             new Cinematic.CNBoundsPrediction(PommeFrameworksDispatch.msg_nint_nint_CoreMedia_CMTime_ptr_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_ContinueTrackingAtSourceImageSourceDisparity.Value, Native.Library, "continueTrackingAt:sourceImage:sourceDisparity:"u8), time, sourceImage, sourceDisparity));
         private static class Cache_FinishDetectionTrack { internal static nint Value; }
         public Cinematic.CNDetectionTrack FinishDetectionTrack() =>

@@ -34,6 +34,7 @@ internal sealed partial class GeneratorApp
             return "nint";
         return _declarations.GetValueOrDefault(type) switch
         {
+            CppTypedef => "void*", // Only opaque reference typedefs enter the generated type table.
             CppEnum e => Integer(e.IntegerType)!,
             CppClass { ClassKind: CppClassKind.Struct } => type,
             CppClass { IsObjCType: true } => "nint",

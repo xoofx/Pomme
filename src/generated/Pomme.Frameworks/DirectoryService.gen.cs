@@ -585,7 +585,7 @@ public static unsafe partial class DirectoryService
     public static DirectoryService.tDirStatus dsAppendAuthBufferWithAuthorityStrings(sbyte* inUserName, sbyte** inAuthAuthority, DirectoryService.tDataBuffer* inOutAuthBuffer) =>
         (DirectoryService.tDirStatus)PommeFrameworksDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_dsAppendAuthBufferWithAuthorityStrings.Value, Native.Library, "dsAppendAuthBufferWithAuthorityStrings"), inUserName, inAuthAuthority, inOutAuthBuffer, "dsAppendAuthBufferWithAuthorityStrings");
     private static class Cache_dsServiceInformationAllocate { internal static nint Value; }
-    public static DirectoryService.tDirStatus dsServiceInformationAllocate(void* inServiceInfo, uint inBufferSize, DirectoryService.tDataBuffer** outPackedServiceInfo) =>
+    public static DirectoryService.tDirStatus dsServiceInformationAllocate(CoreFoundation.CFDictionaryRef inServiceInfo, uint inBufferSize, DirectoryService.tDataBuffer** outPackedServiceInfo) =>
         (DirectoryService.tDirStatus)PommeFrameworksDispatch.call_ptr_uint_ptr_int(ObjCRuntime.Export(ref Cache_dsServiceInformationAllocate.Value, Native.Library, "dsServiceInformationAllocate"), inServiceInfo, inBufferSize, outPackedServiceInfo, "dsServiceInformationAllocate");
     private static class Cache_dsAppendStringToList { internal static nint Value; }
     public static DirectoryService.tDirStatus dsAppendStringToList(DirectoryService.tDataList* inDataList, sbyte* inCString) =>

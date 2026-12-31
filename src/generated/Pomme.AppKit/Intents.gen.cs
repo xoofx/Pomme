@@ -1755,7 +1755,7 @@ public static unsafe partial class Intents
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_InitWithCarIdentifierDisplayNameYearMakeModelColorHeadUnitSupportedChargingConnectors { internal static nint Value; }
-        public INCar InitWithCarIdentifierDisplayNameYearMakeModelColorHeadUnitSupportedChargingConnectors(Foundation.NSString carIdentifier, Foundation.NSString displayName, Foundation.NSString year, Foundation.NSString make, Foundation.NSString model, void* color, Intents.INCarHeadUnit headUnit, Foundation.NSArray supportedChargingConnectors) =>
+        public INCar InitWithCarIdentifierDisplayNameYearMakeModelColorHeadUnitSupportedChargingConnectors(Foundation.NSString carIdentifier, Foundation.NSString displayName, Foundation.NSString year, Foundation.NSString make, Foundation.NSString model, CoreGraphics.CGColorRef color, Intents.INCarHeadUnit headUnit, Foundation.NSArray supportedChargingConnectors) =>
             new INCar(PommeAppKitDispatch.msg_nint_nint_nint_nint_nint_nint_nint_ptr_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithCarIdentifierDisplayNameYearMakeModelColorHeadUnitSupportedChargingConnectors.Value, Native.Library, "initWithCarIdentifier:displayName:year:make:model:color:headUnit:supportedChargingConnectors:"u8), carIdentifier.Handle, displayName.Handle, year.Handle, make.Handle, model.Handle, color, headUnit.Handle, supportedChargingConnectors.Handle));
         private static class Cache_SetMaximumPowerForChargingConnectorType { internal static nint Value; }
         public void SetMaximumPowerForChargingConnectorType(Foundation.NSMeasurement power, Foundation.NSString chargingConnectorType) =>
@@ -1779,8 +1779,8 @@ public static unsafe partial class Intents
         public Foundation.NSString Model() =>
             new Foundation.NSString(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Model.Value, Native.Library, "model"u8)));
         private static class Cache_Color { internal static nint Value; }
-        public void* Color() =>
-            PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_Color.Value, Native.Library, "color"u8));
+        public CoreGraphics.CGColorRef Color() =>
+            (CoreGraphics.CGColorRef)PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_Color.Value, Native.Library, "color"u8));
         private static class Cache_HeadUnit { internal static nint Value; }
         public Intents.INCarHeadUnit HeadUnit() =>
             new Intents.INCarHeadUnit(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_HeadUnit.Value, Native.Library, "headUnit"u8)));

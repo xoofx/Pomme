@@ -835,6 +835,41 @@ public static unsafe partial class OpenDirectory
         kODErrorDaemonError = unchecked((uint)10002),
         kODErrorPluginOperationTimeout = unchecked((uint)10003),
     }
+    /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
+    public readonly partial record struct ODContextRef(nint Handle)
+    {
+        public bool IsNull => Handle == 0;
+        public static implicit operator void*(ODContextRef value) => (void*)value.Handle;
+        public static explicit operator ODContextRef(void* pointer) => new((nint)pointer);
+    }
+    /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
+    public readonly partial record struct ODNodeRef(nint Handle)
+    {
+        public bool IsNull => Handle == 0;
+        public static implicit operator void*(ODNodeRef value) => (void*)value.Handle;
+        public static explicit operator ODNodeRef(void* pointer) => new((nint)pointer);
+    }
+    /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
+    public readonly partial record struct ODQueryRef(nint Handle)
+    {
+        public bool IsNull => Handle == 0;
+        public static implicit operator void*(ODQueryRef value) => (void*)value.Handle;
+        public static explicit operator ODQueryRef(void* pointer) => new((nint)pointer);
+    }
+    /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
+    public readonly partial record struct ODRecordRef(nint Handle)
+    {
+        public bool IsNull => Handle == 0;
+        public static implicit operator void*(ODRecordRef value) => (void*)value.Handle;
+        public static explicit operator ODRecordRef(void* pointer) => new((nint)pointer);
+    }
+    /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
+    public readonly partial record struct ODSessionRef(nint Handle)
+    {
+        public bool IsNull => Handle == 0;
+        public static implicit operator void*(ODSessionRef value) => (void*)value.Handle;
+        public static explicit operator ODSessionRef(void* pointer) => new((nint)pointer);
+    }
     public const uint kODNodeTypeAuthentication = unchecked((uint)8705);
     public const uint kODNodeTypeContacts = unchecked((uint)8708);
     public const uint kODNodeTypeNetwork = unchecked((uint)8709);
@@ -867,251 +902,251 @@ public static unsafe partial class OpenDirectory
     public static ulong ODNodeGetTypeID() =>
         PommeFrameworksDispatch.call_ulong(ObjCRuntime.Export(ref Cache_ODNodeGetTypeID.Value, Native.Library, "ODNodeGetTypeID"), "ODNodeGetTypeID");
     private static class Cache_ODNodeCreateWithNodeType { internal static nint Value; }
-    public static void* ODNodeCreateWithNodeType(void* allocator, void* session, uint nodeType, void** error) =>
-        PommeFrameworksDispatch.call_ptr_ptr_uint_ptr_ptr(ObjCRuntime.Export(ref Cache_ODNodeCreateWithNodeType.Value, Native.Library, "ODNodeCreateWithNodeType"), allocator, session, nodeType, error, "ODNodeCreateWithNodeType");
+    public static OpenDirectory.ODNodeRef ODNodeCreateWithNodeType(CoreFoundation.CFAllocatorRef allocator, OpenDirectory.ODSessionRef session, uint nodeType, CoreFoundation.CFErrorRef* error) =>
+        (OpenDirectory.ODNodeRef)PommeFrameworksDispatch.call_ptr_ptr_uint_ptr_ptr(ObjCRuntime.Export(ref Cache_ODNodeCreateWithNodeType.Value, Native.Library, "ODNodeCreateWithNodeType"), allocator, session, nodeType, error, "ODNodeCreateWithNodeType");
     private static class Cache_ODNodeCreateWithName { internal static nint Value; }
-    public static void* ODNodeCreateWithName(void* allocator, void* session, void* nodeName, void** error) =>
-        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_ODNodeCreateWithName.Value, Native.Library, "ODNodeCreateWithName"), allocator, session, nodeName, error, "ODNodeCreateWithName");
+    public static OpenDirectory.ODNodeRef ODNodeCreateWithName(CoreFoundation.CFAllocatorRef allocator, OpenDirectory.ODSessionRef session, CoreFoundation.CFStringRef nodeName, CoreFoundation.CFErrorRef* error) =>
+        (OpenDirectory.ODNodeRef)PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_ODNodeCreateWithName.Value, Native.Library, "ODNodeCreateWithName"), allocator, session, nodeName, error, "ODNodeCreateWithName");
     private static class Cache_ODNodeCreateCopy { internal static nint Value; }
-    public static void* ODNodeCreateCopy(void* allocator, void* node, void** error) =>
-        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_ODNodeCreateCopy.Value, Native.Library, "ODNodeCreateCopy"), allocator, node, error, "ODNodeCreateCopy");
+    public static OpenDirectory.ODNodeRef ODNodeCreateCopy(CoreFoundation.CFAllocatorRef allocator, OpenDirectory.ODNodeRef node, CoreFoundation.CFErrorRef* error) =>
+        (OpenDirectory.ODNodeRef)PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_ODNodeCreateCopy.Value, Native.Library, "ODNodeCreateCopy"), allocator, node, error, "ODNodeCreateCopy");
     private static class Cache_ODNodeCopySubnodeNames { internal static nint Value; }
-    public static void* ODNodeCopySubnodeNames(void* node, void** error) =>
-        PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_ODNodeCopySubnodeNames.Value, Native.Library, "ODNodeCopySubnodeNames"), node, error, "ODNodeCopySubnodeNames");
+    public static CoreFoundation.CFArrayRef ODNodeCopySubnodeNames(OpenDirectory.ODNodeRef node, CoreFoundation.CFErrorRef* error) =>
+        (CoreFoundation.CFArrayRef)PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_ODNodeCopySubnodeNames.Value, Native.Library, "ODNodeCopySubnodeNames"), node, error, "ODNodeCopySubnodeNames");
     private static class Cache_ODNodeCopyUnreachableSubnodeNames { internal static nint Value; }
-    public static void* ODNodeCopyUnreachableSubnodeNames(void* node, void** error) =>
-        PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_ODNodeCopyUnreachableSubnodeNames.Value, Native.Library, "ODNodeCopyUnreachableSubnodeNames"), node, error, "ODNodeCopyUnreachableSubnodeNames");
+    public static CoreFoundation.CFArrayRef ODNodeCopyUnreachableSubnodeNames(OpenDirectory.ODNodeRef node, CoreFoundation.CFErrorRef* error) =>
+        (CoreFoundation.CFArrayRef)PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_ODNodeCopyUnreachableSubnodeNames.Value, Native.Library, "ODNodeCopyUnreachableSubnodeNames"), node, error, "ODNodeCopyUnreachableSubnodeNames");
     private static class Cache_ODNodeGetName { internal static nint Value; }
-    public static void* ODNodeGetName(void* node) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_ODNodeGetName.Value, Native.Library, "ODNodeGetName"), node, "ODNodeGetName");
+    public static CoreFoundation.CFStringRef ODNodeGetName(OpenDirectory.ODNodeRef node) =>
+        (CoreFoundation.CFStringRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_ODNodeGetName.Value, Native.Library, "ODNodeGetName"), node, "ODNodeGetName");
     private static class Cache_ODNodeCopyDetails { internal static nint Value; }
-    public static void* ODNodeCopyDetails(void* node, void* keys, void** error) =>
-        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_ODNodeCopyDetails.Value, Native.Library, "ODNodeCopyDetails"), node, keys, error, "ODNodeCopyDetails");
+    public static CoreFoundation.CFDictionaryRef ODNodeCopyDetails(OpenDirectory.ODNodeRef node, CoreFoundation.CFArrayRef keys, CoreFoundation.CFErrorRef* error) =>
+        (CoreFoundation.CFDictionaryRef)PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_ODNodeCopyDetails.Value, Native.Library, "ODNodeCopyDetails"), node, keys, error, "ODNodeCopyDetails");
     private static class Cache_ODNodeCopySupportedRecordTypes { internal static nint Value; }
-    public static void* ODNodeCopySupportedRecordTypes(void* node, void** error) =>
-        PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_ODNodeCopySupportedRecordTypes.Value, Native.Library, "ODNodeCopySupportedRecordTypes"), node, error, "ODNodeCopySupportedRecordTypes");
+    public static CoreFoundation.CFArrayRef ODNodeCopySupportedRecordTypes(OpenDirectory.ODNodeRef node, CoreFoundation.CFErrorRef* error) =>
+        (CoreFoundation.CFArrayRef)PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_ODNodeCopySupportedRecordTypes.Value, Native.Library, "ODNodeCopySupportedRecordTypes"), node, error, "ODNodeCopySupportedRecordTypes");
     private static class Cache_ODNodeCopySupportedAttributes { internal static nint Value; }
-    public static void* ODNodeCopySupportedAttributes(void* node, Foundation.NSString recordType, void** error) =>
-        PommeFrameworksDispatch.call_ptr_nint_ptr_ptr(ObjCRuntime.Export(ref Cache_ODNodeCopySupportedAttributes.Value, Native.Library, "ODNodeCopySupportedAttributes"), node, recordType.Handle, error, "ODNodeCopySupportedAttributes");
+    public static CoreFoundation.CFArrayRef ODNodeCopySupportedAttributes(OpenDirectory.ODNodeRef node, Foundation.NSString recordType, CoreFoundation.CFErrorRef* error) =>
+        (CoreFoundation.CFArrayRef)PommeFrameworksDispatch.call_ptr_nint_ptr_ptr(ObjCRuntime.Export(ref Cache_ODNodeCopySupportedAttributes.Value, Native.Library, "ODNodeCopySupportedAttributes"), node, recordType.Handle, error, "ODNodeCopySupportedAttributes");
     private static class Cache_ODNodeSetCredentials { internal static nint Value; }
-    public static bool ODNodeSetCredentials(void* node, Foundation.NSString recordType, void* recordName, void* password, void** error) =>
+    public static bool ODNodeSetCredentials(OpenDirectory.ODNodeRef node, Foundation.NSString recordType, CoreFoundation.CFStringRef recordName, CoreFoundation.CFStringRef password, CoreFoundation.CFErrorRef* error) =>
         PommeFrameworksDispatch.call_ptr_nint_ptr_ptr_ptr_bool(ObjCRuntime.Export(ref Cache_ODNodeSetCredentials.Value, Native.Library, "ODNodeSetCredentials"), node, recordType.Handle, recordName, password, error, "ODNodeSetCredentials");
     private static class Cache_ODNodeSetCredentialsExtended { internal static nint Value; }
-    public static bool ODNodeSetCredentialsExtended(void* node, Foundation.NSString recordType, Foundation.NSString authType, void* authItems, void** outAuthItems, void** outContext, void** error) =>
+    public static bool ODNodeSetCredentialsExtended(OpenDirectory.ODNodeRef node, Foundation.NSString recordType, Foundation.NSString authType, CoreFoundation.CFArrayRef authItems, CoreFoundation.CFArrayRef* outAuthItems, OpenDirectory.ODContextRef* outContext, CoreFoundation.CFErrorRef* error) =>
         PommeFrameworksDispatch.call_ptr_nint_nint_ptr_ptr_ptr_ptr_bool(ObjCRuntime.Export(ref Cache_ODNodeSetCredentialsExtended.Value, Native.Library, "ODNodeSetCredentialsExtended"), node, recordType.Handle, authType.Handle, authItems, outAuthItems, outContext, error, "ODNodeSetCredentialsExtended");
     private static class Cache_ODNodeSetCredentialsUsingKerberosCache { internal static nint Value; }
-    public static bool ODNodeSetCredentialsUsingKerberosCache(void* node, void* cacheName, void** error) =>
+    public static bool ODNodeSetCredentialsUsingKerberosCache(OpenDirectory.ODNodeRef node, CoreFoundation.CFStringRef cacheName, CoreFoundation.CFErrorRef* error) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_bool(ObjCRuntime.Export(ref Cache_ODNodeSetCredentialsUsingKerberosCache.Value, Native.Library, "ODNodeSetCredentialsUsingKerberosCache"), node, cacheName, error, "ODNodeSetCredentialsUsingKerberosCache");
     private static class Cache_ODNodeCreateRecord { internal static nint Value; }
-    public static void* ODNodeCreateRecord(void* node, Foundation.NSString recordType, void* recordName, void* attributeDict, void** error) =>
-        PommeFrameworksDispatch.call_ptr_nint_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_ODNodeCreateRecord.Value, Native.Library, "ODNodeCreateRecord"), node, recordType.Handle, recordName, attributeDict, error, "ODNodeCreateRecord");
+    public static OpenDirectory.ODRecordRef ODNodeCreateRecord(OpenDirectory.ODNodeRef node, Foundation.NSString recordType, CoreFoundation.CFStringRef recordName, CoreFoundation.CFDictionaryRef attributeDict, CoreFoundation.CFErrorRef* error) =>
+        (OpenDirectory.ODRecordRef)PommeFrameworksDispatch.call_ptr_nint_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_ODNodeCreateRecord.Value, Native.Library, "ODNodeCreateRecord"), node, recordType.Handle, recordName, attributeDict, error, "ODNodeCreateRecord");
     private static class Cache_ODNodeCopyRecord { internal static nint Value; }
-    public static void* ODNodeCopyRecord(void* node, Foundation.NSString recordType, void* recordName, void* attributes, void** error) =>
-        PommeFrameworksDispatch.call_ptr_nint_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_ODNodeCopyRecord.Value, Native.Library, "ODNodeCopyRecord"), node, recordType.Handle, recordName, attributes, error, "ODNodeCopyRecord");
+    public static OpenDirectory.ODRecordRef ODNodeCopyRecord(OpenDirectory.ODNodeRef node, Foundation.NSString recordType, CoreFoundation.CFStringRef recordName, void* attributes, CoreFoundation.CFErrorRef* error) =>
+        (OpenDirectory.ODRecordRef)PommeFrameworksDispatch.call_ptr_nint_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_ODNodeCopyRecord.Value, Native.Library, "ODNodeCopyRecord"), node, recordType.Handle, recordName, attributes, error, "ODNodeCopyRecord");
     private static class Cache_ODNodeCustomCall { internal static nint Value; }
-    public static void* ODNodeCustomCall(void* node, long customCode, void* data, void** error) =>
-        PommeFrameworksDispatch.call_ptr_long_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_ODNodeCustomCall.Value, Native.Library, "ODNodeCustomCall"), node, customCode, data, error, "ODNodeCustomCall");
+    public static CoreFoundation.CFDataRef ODNodeCustomCall(OpenDirectory.ODNodeRef node, long customCode, CoreFoundation.CFDataRef data, CoreFoundation.CFErrorRef* error) =>
+        (CoreFoundation.CFDataRef)PommeFrameworksDispatch.call_ptr_long_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_ODNodeCustomCall.Value, Native.Library, "ODNodeCustomCall"), node, customCode, data, error, "ODNodeCustomCall");
     private static class Cache_ODNodeCustomFunction { internal static nint Value; }
-    public static void* ODNodeCustomFunction(void* node, void* function, void* payload, void** error) =>
+    public static void* ODNodeCustomFunction(OpenDirectory.ODNodeRef node, CoreFoundation.CFStringRef function, void* payload, CoreFoundation.CFErrorRef* error) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_ODNodeCustomFunction.Value, Native.Library, "ODNodeCustomFunction"), node, function, payload, error, "ODNodeCustomFunction");
     private static class Cache_ODNodeCopyPolicies { internal static nint Value; }
-    public static void* ODNodeCopyPolicies(void* node, void** error) =>
-        PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_ODNodeCopyPolicies.Value, Native.Library, "ODNodeCopyPolicies"), node, error, "ODNodeCopyPolicies");
+    public static CoreFoundation.CFDictionaryRef ODNodeCopyPolicies(OpenDirectory.ODNodeRef node, CoreFoundation.CFErrorRef* error) =>
+        (CoreFoundation.CFDictionaryRef)PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_ODNodeCopyPolicies.Value, Native.Library, "ODNodeCopyPolicies"), node, error, "ODNodeCopyPolicies");
     private static class Cache_ODNodeCopySupportedPolicies { internal static nint Value; }
-    public static void* ODNodeCopySupportedPolicies(void* node, void** error) =>
-        PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_ODNodeCopySupportedPolicies.Value, Native.Library, "ODNodeCopySupportedPolicies"), node, error, "ODNodeCopySupportedPolicies");
+    public static CoreFoundation.CFDictionaryRef ODNodeCopySupportedPolicies(OpenDirectory.ODNodeRef node, CoreFoundation.CFErrorRef* error) =>
+        (CoreFoundation.CFDictionaryRef)PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_ODNodeCopySupportedPolicies.Value, Native.Library, "ODNodeCopySupportedPolicies"), node, error, "ODNodeCopySupportedPolicies");
     private static class Cache_ODNodeSetPolicies { internal static nint Value; }
-    public static bool ODNodeSetPolicies(void* node, void* policies, void** error) =>
+    public static bool ODNodeSetPolicies(OpenDirectory.ODNodeRef node, CoreFoundation.CFDictionaryRef policies, CoreFoundation.CFErrorRef* error) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_bool(ObjCRuntime.Export(ref Cache_ODNodeSetPolicies.Value, Native.Library, "ODNodeSetPolicies"), node, policies, error, "ODNodeSetPolicies");
     private static class Cache_ODNodeSetPolicy { internal static nint Value; }
-    public static bool ODNodeSetPolicy(void* node, Foundation.NSString policyType, void* value, void** error) =>
+    public static bool ODNodeSetPolicy(OpenDirectory.ODNodeRef node, Foundation.NSString policyType, void* value, CoreFoundation.CFErrorRef* error) =>
         PommeFrameworksDispatch.call_ptr_nint_ptr_ptr_bool(ObjCRuntime.Export(ref Cache_ODNodeSetPolicy.Value, Native.Library, "ODNodeSetPolicy"), node, policyType.Handle, value, error, "ODNodeSetPolicy");
     private static class Cache_ODNodeRemovePolicy { internal static nint Value; }
-    public static bool ODNodeRemovePolicy(void* node, Foundation.NSString policyType, void** error) =>
+    public static bool ODNodeRemovePolicy(OpenDirectory.ODNodeRef node, Foundation.NSString policyType, CoreFoundation.CFErrorRef* error) =>
         PommeFrameworksDispatch.call_ptr_nint_ptr_bool(ObjCRuntime.Export(ref Cache_ODNodeRemovePolicy.Value, Native.Library, "ODNodeRemovePolicy"), node, policyType.Handle, error, "ODNodeRemovePolicy");
     private static class Cache_ODNodeAddAccountPolicy { internal static nint Value; }
-    public static bool ODNodeAddAccountPolicy(void* node, void* policy, Foundation.NSString category, void** error) =>
+    public static bool ODNodeAddAccountPolicy(OpenDirectory.ODNodeRef node, CoreFoundation.CFDictionaryRef policy, Foundation.NSString category, CoreFoundation.CFErrorRef* error) =>
         PommeFrameworksDispatch.call_ptr_ptr_nint_ptr_bool(ObjCRuntime.Export(ref Cache_ODNodeAddAccountPolicy.Value, Native.Library, "ODNodeAddAccountPolicy"), node, policy, category.Handle, error, "ODNodeAddAccountPolicy");
     private static class Cache_ODNodeRemoveAccountPolicy { internal static nint Value; }
-    public static bool ODNodeRemoveAccountPolicy(void* node, void* policy, Foundation.NSString category, void** error) =>
+    public static bool ODNodeRemoveAccountPolicy(OpenDirectory.ODNodeRef node, CoreFoundation.CFDictionaryRef policy, Foundation.NSString category, CoreFoundation.CFErrorRef* error) =>
         PommeFrameworksDispatch.call_ptr_ptr_nint_ptr_bool(ObjCRuntime.Export(ref Cache_ODNodeRemoveAccountPolicy.Value, Native.Library, "ODNodeRemoveAccountPolicy"), node, policy, category.Handle, error, "ODNodeRemoveAccountPolicy");
     private static class Cache_ODNodeSetAccountPolicies { internal static nint Value; }
-    public static bool ODNodeSetAccountPolicies(void* node, void* policies, void** error) =>
+    public static bool ODNodeSetAccountPolicies(OpenDirectory.ODNodeRef node, CoreFoundation.CFDictionaryRef policies, CoreFoundation.CFErrorRef* error) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_bool(ObjCRuntime.Export(ref Cache_ODNodeSetAccountPolicies.Value, Native.Library, "ODNodeSetAccountPolicies"), node, policies, error, "ODNodeSetAccountPolicies");
     private static class Cache_ODNodeCopyAccountPolicies { internal static nint Value; }
-    public static void* ODNodeCopyAccountPolicies(void* node, void** error) =>
-        PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_ODNodeCopyAccountPolicies.Value, Native.Library, "ODNodeCopyAccountPolicies"), node, error, "ODNodeCopyAccountPolicies");
+    public static CoreFoundation.CFDictionaryRef ODNodeCopyAccountPolicies(OpenDirectory.ODNodeRef node, CoreFoundation.CFErrorRef* error) =>
+        (CoreFoundation.CFDictionaryRef)PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_ODNodeCopyAccountPolicies.Value, Native.Library, "ODNodeCopyAccountPolicies"), node, error, "ODNodeCopyAccountPolicies");
     private static class Cache_ODNodePasswordContentCheck { internal static nint Value; }
-    public static bool ODNodePasswordContentCheck(void* node, void* password, void* recordName, void** error) =>
+    public static bool ODNodePasswordContentCheck(OpenDirectory.ODNodeRef node, CoreFoundation.CFStringRef password, CoreFoundation.CFStringRef recordName, CoreFoundation.CFErrorRef* error) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_bool(ObjCRuntime.Export(ref Cache_ODNodePasswordContentCheck.Value, Native.Library, "ODNodePasswordContentCheck"), node, password, recordName, error, "ODNodePasswordContentCheck");
     private static class Cache_ODQueryGetTypeID { internal static nint Value; }
     public static ulong ODQueryGetTypeID() =>
         PommeFrameworksDispatch.call_ulong(ObjCRuntime.Export(ref Cache_ODQueryGetTypeID.Value, Native.Library, "ODQueryGetTypeID"), "ODQueryGetTypeID");
     private static class Cache_ODQueryCreateWithNode { internal static nint Value; }
-    public static void* ODQueryCreateWithNode(void* allocator, void* node, void* recordTypeOrList, Foundation.NSString attribute, uint matchType, void* queryValueOrList, void* returnAttributeOrList, long maxResults, void** error) =>
-        PommeFrameworksDispatch.call_ptr_ptr_ptr_nint_uint_ptr_ptr_long_ptr_ptr(ObjCRuntime.Export(ref Cache_ODQueryCreateWithNode.Value, Native.Library, "ODQueryCreateWithNode"), allocator, node, recordTypeOrList, attribute.Handle, matchType, queryValueOrList, returnAttributeOrList, maxResults, error, "ODQueryCreateWithNode");
+    public static OpenDirectory.ODQueryRef ODQueryCreateWithNode(CoreFoundation.CFAllocatorRef allocator, OpenDirectory.ODNodeRef node, void* recordTypeOrList, Foundation.NSString attribute, uint matchType, void* queryValueOrList, void* returnAttributeOrList, long maxResults, CoreFoundation.CFErrorRef* error) =>
+        (OpenDirectory.ODQueryRef)PommeFrameworksDispatch.call_ptr_ptr_ptr_nint_uint_ptr_ptr_long_ptr_ptr(ObjCRuntime.Export(ref Cache_ODQueryCreateWithNode.Value, Native.Library, "ODQueryCreateWithNode"), allocator, node, recordTypeOrList, attribute.Handle, matchType, queryValueOrList, returnAttributeOrList, maxResults, error, "ODQueryCreateWithNode");
     private static class Cache_ODQueryCreateWithNodeType { internal static nint Value; }
-    public static void* ODQueryCreateWithNodeType(void* allocator, uint nodeType, void* recordTypeOrList, Foundation.NSString attribute, uint matchType, void* queryValueOrList, void* returnAttributeOrList, long maxResults, void** error) =>
-        PommeFrameworksDispatch.call_ptr_uint_ptr_nint_uint_ptr_ptr_long_ptr_ptr(ObjCRuntime.Export(ref Cache_ODQueryCreateWithNodeType.Value, Native.Library, "ODQueryCreateWithNodeType"), allocator, nodeType, recordTypeOrList, attribute.Handle, matchType, queryValueOrList, returnAttributeOrList, maxResults, error, "ODQueryCreateWithNodeType");
+    public static OpenDirectory.ODQueryRef ODQueryCreateWithNodeType(CoreFoundation.CFAllocatorRef allocator, uint nodeType, void* recordTypeOrList, Foundation.NSString attribute, uint matchType, void* queryValueOrList, void* returnAttributeOrList, long maxResults, CoreFoundation.CFErrorRef* error) =>
+        (OpenDirectory.ODQueryRef)PommeFrameworksDispatch.call_ptr_uint_ptr_nint_uint_ptr_ptr_long_ptr_ptr(ObjCRuntime.Export(ref Cache_ODQueryCreateWithNodeType.Value, Native.Library, "ODQueryCreateWithNodeType"), allocator, nodeType, recordTypeOrList, attribute.Handle, matchType, queryValueOrList, returnAttributeOrList, maxResults, error, "ODQueryCreateWithNodeType");
     private static class Cache_ODQueryCopyResults { internal static nint Value; }
-    public static void* ODQueryCopyResults(void* query, bool allowPartialResults, void** error) =>
-        PommeFrameworksDispatch.call_ptr_bool_ptr_ptr(ObjCRuntime.Export(ref Cache_ODQueryCopyResults.Value, Native.Library, "ODQueryCopyResults"), query, allowPartialResults, error, "ODQueryCopyResults");
+    public static CoreFoundation.CFArrayRef ODQueryCopyResults(OpenDirectory.ODQueryRef query, bool allowPartialResults, CoreFoundation.CFErrorRef* error) =>
+        (CoreFoundation.CFArrayRef)PommeFrameworksDispatch.call_ptr_bool_ptr_ptr(ObjCRuntime.Export(ref Cache_ODQueryCopyResults.Value, Native.Library, "ODQueryCopyResults"), query, allowPartialResults, error, "ODQueryCopyResults");
     private static class Cache_ODQuerySynchronize { internal static nint Value; }
-    public static void ODQuerySynchronize(void* query) =>
+    public static void ODQuerySynchronize(OpenDirectory.ODQueryRef query) =>
         PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_ODQuerySynchronize.Value, Native.Library, "ODQuerySynchronize"), query, "ODQuerySynchronize");
     private static class Cache_ODQuerySetCallback { internal static nint Value; }
-    public static void ODQuerySetCallback(void* query, void* callback, void* userInfo) =>
+    public static void ODQuerySetCallback(OpenDirectory.ODQueryRef query, void* callback, void* userInfo) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_ODQuerySetCallback.Value, Native.Library, "ODQuerySetCallback"), query, callback, userInfo, "ODQuerySetCallback");
     private static class Cache_ODQueryScheduleWithRunLoop { internal static nint Value; }
-    public static void ODQueryScheduleWithRunLoop(void* query, void* runLoop, void* runLoopMode) =>
+    public static void ODQueryScheduleWithRunLoop(OpenDirectory.ODQueryRef query, CoreFoundation.CFRunLoopRef runLoop, CoreFoundation.CFStringRef runLoopMode) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_ODQueryScheduleWithRunLoop.Value, Native.Library, "ODQueryScheduleWithRunLoop"), query, runLoop, runLoopMode, "ODQueryScheduleWithRunLoop");
     private static class Cache_ODQueryUnscheduleFromRunLoop { internal static nint Value; }
-    public static void ODQueryUnscheduleFromRunLoop(void* query, void* runLoop, void* runLoopMode) =>
+    public static void ODQueryUnscheduleFromRunLoop(OpenDirectory.ODQueryRef query, CoreFoundation.CFRunLoopRef runLoop, CoreFoundation.CFStringRef runLoopMode) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_ODQueryUnscheduleFromRunLoop.Value, Native.Library, "ODQueryUnscheduleFromRunLoop"), query, runLoop, runLoopMode, "ODQueryUnscheduleFromRunLoop");
     private static class Cache_ODQuerySetDispatchQueue { internal static nint Value; }
-    public static void ODQuerySetDispatchQueue(void* query, ObjCRuntime.NSObject queue) =>
+    public static void ODQuerySetDispatchQueue(OpenDirectory.ODQueryRef query, ObjCRuntime.NSObject queue) =>
         PommeFrameworksDispatch.call_ptr_nint_void(ObjCRuntime.Export(ref Cache_ODQuerySetDispatchQueue.Value, Native.Library, "ODQuerySetDispatchQueue"), query, queue.Handle, "ODQuerySetDispatchQueue");
     private static class Cache_ODRecordGetTypeID { internal static nint Value; }
     public static ulong ODRecordGetTypeID() =>
         PommeFrameworksDispatch.call_ulong(ObjCRuntime.Export(ref Cache_ODRecordGetTypeID.Value, Native.Library, "ODRecordGetTypeID"), "ODRecordGetTypeID");
     private static class Cache_ODRecordSetNodeCredentials { internal static nint Value; }
-    public static bool ODRecordSetNodeCredentials(void* record, void* username, void* password, void** error) =>
+    public static bool ODRecordSetNodeCredentials(OpenDirectory.ODRecordRef record, CoreFoundation.CFStringRef username, CoreFoundation.CFStringRef password, CoreFoundation.CFErrorRef* error) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_bool(ObjCRuntime.Export(ref Cache_ODRecordSetNodeCredentials.Value, Native.Library, "ODRecordSetNodeCredentials"), record, username, password, error, "ODRecordSetNodeCredentials");
     private static class Cache_ODRecordSetNodeCredentialsExtended { internal static nint Value; }
-    public static bool ODRecordSetNodeCredentialsExtended(void* record, Foundation.NSString recordType, Foundation.NSString authType, void* authItems, void** outAuthItems, void** outContext, void** error) =>
+    public static bool ODRecordSetNodeCredentialsExtended(OpenDirectory.ODRecordRef record, Foundation.NSString recordType, Foundation.NSString authType, CoreFoundation.CFArrayRef authItems, CoreFoundation.CFArrayRef* outAuthItems, OpenDirectory.ODContextRef* outContext, CoreFoundation.CFErrorRef* error) =>
         PommeFrameworksDispatch.call_ptr_nint_nint_ptr_ptr_ptr_ptr_bool(ObjCRuntime.Export(ref Cache_ODRecordSetNodeCredentialsExtended.Value, Native.Library, "ODRecordSetNodeCredentialsExtended"), record, recordType.Handle, authType.Handle, authItems, outAuthItems, outContext, error, "ODRecordSetNodeCredentialsExtended");
     private static class Cache_ODRecordSetNodeCredentialsUsingKerberosCache { internal static nint Value; }
-    public static bool ODRecordSetNodeCredentialsUsingKerberosCache(void* record, void* cacheName, void** error) =>
+    public static bool ODRecordSetNodeCredentialsUsingKerberosCache(OpenDirectory.ODRecordRef record, CoreFoundation.CFStringRef cacheName, CoreFoundation.CFErrorRef* error) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_bool(ObjCRuntime.Export(ref Cache_ODRecordSetNodeCredentialsUsingKerberosCache.Value, Native.Library, "ODRecordSetNodeCredentialsUsingKerberosCache"), record, cacheName, error, "ODRecordSetNodeCredentialsUsingKerberosCache");
     private static class Cache_ODRecordCopyPasswordPolicy { internal static nint Value; }
-    public static void* ODRecordCopyPasswordPolicy(void* allocator, void* record, void** error) =>
-        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_ODRecordCopyPasswordPolicy.Value, Native.Library, "ODRecordCopyPasswordPolicy"), allocator, record, error, "ODRecordCopyPasswordPolicy");
+    public static CoreFoundation.CFDictionaryRef ODRecordCopyPasswordPolicy(CoreFoundation.CFAllocatorRef allocator, OpenDirectory.ODRecordRef record, CoreFoundation.CFErrorRef* error) =>
+        (CoreFoundation.CFDictionaryRef)PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_ODRecordCopyPasswordPolicy.Value, Native.Library, "ODRecordCopyPasswordPolicy"), allocator, record, error, "ODRecordCopyPasswordPolicy");
     private static class Cache_ODRecordVerifyPassword { internal static nint Value; }
-    public static bool ODRecordVerifyPassword(void* record, void* password, void** error) =>
+    public static bool ODRecordVerifyPassword(OpenDirectory.ODRecordRef record, CoreFoundation.CFStringRef password, CoreFoundation.CFErrorRef* error) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_bool(ObjCRuntime.Export(ref Cache_ODRecordVerifyPassword.Value, Native.Library, "ODRecordVerifyPassword"), record, password, error, "ODRecordVerifyPassword");
     private static class Cache_ODRecordVerifyPasswordExtended { internal static nint Value; }
-    public static bool ODRecordVerifyPasswordExtended(void* record, Foundation.NSString authType, void* authItems, void** outAuthItems, void** outContext, void** error) =>
+    public static bool ODRecordVerifyPasswordExtended(OpenDirectory.ODRecordRef record, Foundation.NSString authType, CoreFoundation.CFArrayRef authItems, CoreFoundation.CFArrayRef* outAuthItems, OpenDirectory.ODContextRef* outContext, CoreFoundation.CFErrorRef* error) =>
         PommeFrameworksDispatch.call_ptr_nint_ptr_ptr_ptr_ptr_bool(ObjCRuntime.Export(ref Cache_ODRecordVerifyPasswordExtended.Value, Native.Library, "ODRecordVerifyPasswordExtended"), record, authType.Handle, authItems, outAuthItems, outContext, error, "ODRecordVerifyPasswordExtended");
     private static class Cache_ODRecordChangePassword { internal static nint Value; }
-    public static bool ODRecordChangePassword(void* record, void* oldPassword, void* newPassword, void** error) =>
+    public static bool ODRecordChangePassword(OpenDirectory.ODRecordRef record, CoreFoundation.CFStringRef oldPassword, CoreFoundation.CFStringRef newPassword, CoreFoundation.CFErrorRef* error) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_bool(ObjCRuntime.Export(ref Cache_ODRecordChangePassword.Value, Native.Library, "ODRecordChangePassword"), record, oldPassword, newPassword, error, "ODRecordChangePassword");
     private static class Cache_ODRecordGetRecordType { internal static nint Value; }
-    public static void* ODRecordGetRecordType(void* record) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_ODRecordGetRecordType.Value, Native.Library, "ODRecordGetRecordType"), record, "ODRecordGetRecordType");
+    public static CoreFoundation.CFStringRef ODRecordGetRecordType(OpenDirectory.ODRecordRef record) =>
+        (CoreFoundation.CFStringRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_ODRecordGetRecordType.Value, Native.Library, "ODRecordGetRecordType"), record, "ODRecordGetRecordType");
     private static class Cache_ODRecordGetRecordName { internal static nint Value; }
-    public static void* ODRecordGetRecordName(void* record) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_ODRecordGetRecordName.Value, Native.Library, "ODRecordGetRecordName"), record, "ODRecordGetRecordName");
+    public static CoreFoundation.CFStringRef ODRecordGetRecordName(OpenDirectory.ODRecordRef record) =>
+        (CoreFoundation.CFStringRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_ODRecordGetRecordName.Value, Native.Library, "ODRecordGetRecordName"), record, "ODRecordGetRecordName");
     private static class Cache_ODRecordCopyValues { internal static nint Value; }
-    public static void* ODRecordCopyValues(void* record, Foundation.NSString attribute, void** error) =>
-        PommeFrameworksDispatch.call_ptr_nint_ptr_ptr(ObjCRuntime.Export(ref Cache_ODRecordCopyValues.Value, Native.Library, "ODRecordCopyValues"), record, attribute.Handle, error, "ODRecordCopyValues");
+    public static CoreFoundation.CFArrayRef ODRecordCopyValues(OpenDirectory.ODRecordRef record, Foundation.NSString attribute, CoreFoundation.CFErrorRef* error) =>
+        (CoreFoundation.CFArrayRef)PommeFrameworksDispatch.call_ptr_nint_ptr_ptr(ObjCRuntime.Export(ref Cache_ODRecordCopyValues.Value, Native.Library, "ODRecordCopyValues"), record, attribute.Handle, error, "ODRecordCopyValues");
     private static class Cache_ODRecordSetValue { internal static nint Value; }
-    public static bool ODRecordSetValue(void* record, Foundation.NSString attribute, void* valueOrValues, void** error) =>
+    public static bool ODRecordSetValue(OpenDirectory.ODRecordRef record, Foundation.NSString attribute, void* valueOrValues, CoreFoundation.CFErrorRef* error) =>
         PommeFrameworksDispatch.call_ptr_nint_ptr_ptr_bool(ObjCRuntime.Export(ref Cache_ODRecordSetValue.Value, Native.Library, "ODRecordSetValue"), record, attribute.Handle, valueOrValues, error, "ODRecordSetValue");
     private static class Cache_ODRecordAddValue { internal static nint Value; }
-    public static bool ODRecordAddValue(void* record, Foundation.NSString attribute, void* value, void** error) =>
+    public static bool ODRecordAddValue(OpenDirectory.ODRecordRef record, Foundation.NSString attribute, void* value, CoreFoundation.CFErrorRef* error) =>
         PommeFrameworksDispatch.call_ptr_nint_ptr_ptr_bool(ObjCRuntime.Export(ref Cache_ODRecordAddValue.Value, Native.Library, "ODRecordAddValue"), record, attribute.Handle, value, error, "ODRecordAddValue");
     private static class Cache_ODRecordRemoveValue { internal static nint Value; }
-    public static bool ODRecordRemoveValue(void* record, Foundation.NSString attribute, void* value, void** error) =>
+    public static bool ODRecordRemoveValue(OpenDirectory.ODRecordRef record, Foundation.NSString attribute, void* value, CoreFoundation.CFErrorRef* error) =>
         PommeFrameworksDispatch.call_ptr_nint_ptr_ptr_bool(ObjCRuntime.Export(ref Cache_ODRecordRemoveValue.Value, Native.Library, "ODRecordRemoveValue"), record, attribute.Handle, value, error, "ODRecordRemoveValue");
     private static class Cache_ODRecordCopyDetails { internal static nint Value; }
-    public static void* ODRecordCopyDetails(void* record, void* attributes, void** error) =>
-        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_ODRecordCopyDetails.Value, Native.Library, "ODRecordCopyDetails"), record, attributes, error, "ODRecordCopyDetails");
+    public static CoreFoundation.CFDictionaryRef ODRecordCopyDetails(OpenDirectory.ODRecordRef record, CoreFoundation.CFArrayRef attributes, CoreFoundation.CFErrorRef* error) =>
+        (CoreFoundation.CFDictionaryRef)PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_ODRecordCopyDetails.Value, Native.Library, "ODRecordCopyDetails"), record, attributes, error, "ODRecordCopyDetails");
     private static class Cache_ODRecordSynchronize { internal static nint Value; }
-    public static bool ODRecordSynchronize(void* record, void** error) =>
+    public static bool ODRecordSynchronize(OpenDirectory.ODRecordRef record, CoreFoundation.CFErrorRef* error) =>
         PommeFrameworksDispatch.call_ptr_ptr_bool(ObjCRuntime.Export(ref Cache_ODRecordSynchronize.Value, Native.Library, "ODRecordSynchronize"), record, error, "ODRecordSynchronize");
     private static class Cache_ODRecordDelete { internal static nint Value; }
-    public static bool ODRecordDelete(void* record, void** error) =>
+    public static bool ODRecordDelete(OpenDirectory.ODRecordRef record, CoreFoundation.CFErrorRef* error) =>
         PommeFrameworksDispatch.call_ptr_ptr_bool(ObjCRuntime.Export(ref Cache_ODRecordDelete.Value, Native.Library, "ODRecordDelete"), record, error, "ODRecordDelete");
     private static class Cache_ODRecordAddMember { internal static nint Value; }
-    public static bool ODRecordAddMember(void* group, void* member, void** error) =>
+    public static bool ODRecordAddMember(OpenDirectory.ODRecordRef group, OpenDirectory.ODRecordRef member, CoreFoundation.CFErrorRef* error) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_bool(ObjCRuntime.Export(ref Cache_ODRecordAddMember.Value, Native.Library, "ODRecordAddMember"), group, member, error, "ODRecordAddMember");
     private static class Cache_ODRecordRemoveMember { internal static nint Value; }
-    public static bool ODRecordRemoveMember(void* group, void* member, void** error) =>
+    public static bool ODRecordRemoveMember(OpenDirectory.ODRecordRef group, OpenDirectory.ODRecordRef member, CoreFoundation.CFErrorRef* error) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_bool(ObjCRuntime.Export(ref Cache_ODRecordRemoveMember.Value, Native.Library, "ODRecordRemoveMember"), group, member, error, "ODRecordRemoveMember");
     private static class Cache_ODRecordContainsMember { internal static nint Value; }
-    public static bool ODRecordContainsMember(void* group, void* member, void** error) =>
+    public static bool ODRecordContainsMember(OpenDirectory.ODRecordRef group, OpenDirectory.ODRecordRef member, CoreFoundation.CFErrorRef* error) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_bool(ObjCRuntime.Export(ref Cache_ODRecordContainsMember.Value, Native.Library, "ODRecordContainsMember"), group, member, error, "ODRecordContainsMember");
     private static class Cache_ODRecordCopyPolicies { internal static nint Value; }
-    public static void* ODRecordCopyPolicies(void* record, void** error) =>
-        PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_ODRecordCopyPolicies.Value, Native.Library, "ODRecordCopyPolicies"), record, error, "ODRecordCopyPolicies");
+    public static CoreFoundation.CFDictionaryRef ODRecordCopyPolicies(OpenDirectory.ODRecordRef record, CoreFoundation.CFErrorRef* error) =>
+        (CoreFoundation.CFDictionaryRef)PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_ODRecordCopyPolicies.Value, Native.Library, "ODRecordCopyPolicies"), record, error, "ODRecordCopyPolicies");
     private static class Cache_ODRecordCopyEffectivePolicies { internal static nint Value; }
-    public static void* ODRecordCopyEffectivePolicies(void* record, void** error) =>
-        PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_ODRecordCopyEffectivePolicies.Value, Native.Library, "ODRecordCopyEffectivePolicies"), record, error, "ODRecordCopyEffectivePolicies");
+    public static CoreFoundation.CFDictionaryRef ODRecordCopyEffectivePolicies(OpenDirectory.ODRecordRef record, CoreFoundation.CFErrorRef* error) =>
+        (CoreFoundation.CFDictionaryRef)PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_ODRecordCopyEffectivePolicies.Value, Native.Library, "ODRecordCopyEffectivePolicies"), record, error, "ODRecordCopyEffectivePolicies");
     private static class Cache_ODRecordCopySupportedPolicies { internal static nint Value; }
-    public static void* ODRecordCopySupportedPolicies(void* record, void** error) =>
-        PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_ODRecordCopySupportedPolicies.Value, Native.Library, "ODRecordCopySupportedPolicies"), record, error, "ODRecordCopySupportedPolicies");
+    public static CoreFoundation.CFDictionaryRef ODRecordCopySupportedPolicies(OpenDirectory.ODRecordRef record, CoreFoundation.CFErrorRef* error) =>
+        (CoreFoundation.CFDictionaryRef)PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_ODRecordCopySupportedPolicies.Value, Native.Library, "ODRecordCopySupportedPolicies"), record, error, "ODRecordCopySupportedPolicies");
     private static class Cache_ODRecordSetPolicies { internal static nint Value; }
-    public static bool ODRecordSetPolicies(void* record, void* policies, void** error) =>
+    public static bool ODRecordSetPolicies(OpenDirectory.ODRecordRef record, CoreFoundation.CFDictionaryRef policies, CoreFoundation.CFErrorRef* error) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_bool(ObjCRuntime.Export(ref Cache_ODRecordSetPolicies.Value, Native.Library, "ODRecordSetPolicies"), record, policies, error, "ODRecordSetPolicies");
     private static class Cache_ODRecordSetPolicy { internal static nint Value; }
-    public static bool ODRecordSetPolicy(void* record, Foundation.NSString policy, void* value, void** error) =>
+    public static bool ODRecordSetPolicy(OpenDirectory.ODRecordRef record, Foundation.NSString policy, void* value, CoreFoundation.CFErrorRef* error) =>
         PommeFrameworksDispatch.call_ptr_nint_ptr_ptr_bool(ObjCRuntime.Export(ref Cache_ODRecordSetPolicy.Value, Native.Library, "ODRecordSetPolicy"), record, policy.Handle, value, error, "ODRecordSetPolicy");
     private static class Cache_ODRecordRemovePolicy { internal static nint Value; }
-    public static bool ODRecordRemovePolicy(void* record, Foundation.NSString policy, void** error) =>
+    public static bool ODRecordRemovePolicy(OpenDirectory.ODRecordRef record, Foundation.NSString policy, CoreFoundation.CFErrorRef* error) =>
         PommeFrameworksDispatch.call_ptr_nint_ptr_bool(ObjCRuntime.Export(ref Cache_ODRecordRemovePolicy.Value, Native.Library, "ODRecordRemovePolicy"), record, policy.Handle, error, "ODRecordRemovePolicy");
     private static class Cache_ODRecordAddAccountPolicy { internal static nint Value; }
-    public static bool ODRecordAddAccountPolicy(void* record, void* policy, Foundation.NSString category, void** error) =>
+    public static bool ODRecordAddAccountPolicy(OpenDirectory.ODRecordRef record, CoreFoundation.CFDictionaryRef policy, Foundation.NSString category, CoreFoundation.CFErrorRef* error) =>
         PommeFrameworksDispatch.call_ptr_ptr_nint_ptr_bool(ObjCRuntime.Export(ref Cache_ODRecordAddAccountPolicy.Value, Native.Library, "ODRecordAddAccountPolicy"), record, policy, category.Handle, error, "ODRecordAddAccountPolicy");
     private static class Cache_ODRecordRemoveAccountPolicy { internal static nint Value; }
-    public static bool ODRecordRemoveAccountPolicy(void* record, void* policy, Foundation.NSString category, void** error) =>
+    public static bool ODRecordRemoveAccountPolicy(OpenDirectory.ODRecordRef record, CoreFoundation.CFDictionaryRef policy, Foundation.NSString category, CoreFoundation.CFErrorRef* error) =>
         PommeFrameworksDispatch.call_ptr_ptr_nint_ptr_bool(ObjCRuntime.Export(ref Cache_ODRecordRemoveAccountPolicy.Value, Native.Library, "ODRecordRemoveAccountPolicy"), record, policy, category.Handle, error, "ODRecordRemoveAccountPolicy");
     private static class Cache_ODRecordSetAccountPolicies { internal static nint Value; }
-    public static bool ODRecordSetAccountPolicies(void* record, void* policies, void** error) =>
+    public static bool ODRecordSetAccountPolicies(OpenDirectory.ODRecordRef record, CoreFoundation.CFDictionaryRef policies, CoreFoundation.CFErrorRef* error) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_bool(ObjCRuntime.Export(ref Cache_ODRecordSetAccountPolicies.Value, Native.Library, "ODRecordSetAccountPolicies"), record, policies, error, "ODRecordSetAccountPolicies");
     private static class Cache_ODRecordCopyAccountPolicies { internal static nint Value; }
-    public static void* ODRecordCopyAccountPolicies(void* record, void** error) =>
-        PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_ODRecordCopyAccountPolicies.Value, Native.Library, "ODRecordCopyAccountPolicies"), record, error, "ODRecordCopyAccountPolicies");
+    public static CoreFoundation.CFDictionaryRef ODRecordCopyAccountPolicies(OpenDirectory.ODRecordRef record, CoreFoundation.CFErrorRef* error) =>
+        (CoreFoundation.CFDictionaryRef)PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_ODRecordCopyAccountPolicies.Value, Native.Library, "ODRecordCopyAccountPolicies"), record, error, "ODRecordCopyAccountPolicies");
     private static class Cache_ODRecordAuthenticationAllowed { internal static nint Value; }
-    public static bool ODRecordAuthenticationAllowed(void* record, void** error) =>
+    public static bool ODRecordAuthenticationAllowed(OpenDirectory.ODRecordRef record, CoreFoundation.CFErrorRef* error) =>
         PommeFrameworksDispatch.call_ptr_ptr_bool(ObjCRuntime.Export(ref Cache_ODRecordAuthenticationAllowed.Value, Native.Library, "ODRecordAuthenticationAllowed"), record, error, "ODRecordAuthenticationAllowed");
     private static class Cache_ODRecordPasswordChangeAllowed { internal static nint Value; }
-    public static bool ODRecordPasswordChangeAllowed(void* record, void* newPassword, void** error) =>
+    public static bool ODRecordPasswordChangeAllowed(OpenDirectory.ODRecordRef record, CoreFoundation.CFStringRef newPassword, CoreFoundation.CFErrorRef* error) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_bool(ObjCRuntime.Export(ref Cache_ODRecordPasswordChangeAllowed.Value, Native.Library, "ODRecordPasswordChangeAllowed"), record, newPassword, error, "ODRecordPasswordChangeAllowed");
     private static class Cache_ODRecordWillPasswordExpire { internal static nint Value; }
-    public static bool ODRecordWillPasswordExpire(void* record, ulong willExpireIn) =>
+    public static bool ODRecordWillPasswordExpire(OpenDirectory.ODRecordRef record, ulong willExpireIn) =>
         PommeFrameworksDispatch.call_ptr_ulong_bool(ObjCRuntime.Export(ref Cache_ODRecordWillPasswordExpire.Value, Native.Library, "ODRecordWillPasswordExpire"), record, willExpireIn, "ODRecordWillPasswordExpire");
     private static class Cache_ODRecordWillAuthenticationsExpire { internal static nint Value; }
-    public static bool ODRecordWillAuthenticationsExpire(void* record, ulong willExpireIn) =>
+    public static bool ODRecordWillAuthenticationsExpire(OpenDirectory.ODRecordRef record, ulong willExpireIn) =>
         PommeFrameworksDispatch.call_ptr_ulong_bool(ObjCRuntime.Export(ref Cache_ODRecordWillAuthenticationsExpire.Value, Native.Library, "ODRecordWillAuthenticationsExpire"), record, willExpireIn, "ODRecordWillAuthenticationsExpire");
     private static class Cache_ODRecordSecondsUntilPasswordExpires { internal static nint Value; }
-    public static long ODRecordSecondsUntilPasswordExpires(void* record) =>
+    public static long ODRecordSecondsUntilPasswordExpires(OpenDirectory.ODRecordRef record) =>
         PommeFrameworksDispatch.call_ptr_long(ObjCRuntime.Export(ref Cache_ODRecordSecondsUntilPasswordExpires.Value, Native.Library, "ODRecordSecondsUntilPasswordExpires"), record, "ODRecordSecondsUntilPasswordExpires");
     private static class Cache_ODRecordSecondsUntilAuthenticationsExpire { internal static nint Value; }
-    public static long ODRecordSecondsUntilAuthenticationsExpire(void* record) =>
+    public static long ODRecordSecondsUntilAuthenticationsExpire(OpenDirectory.ODRecordRef record) =>
         PommeFrameworksDispatch.call_ptr_long(ObjCRuntime.Export(ref Cache_ODRecordSecondsUntilAuthenticationsExpire.Value, Native.Library, "ODRecordSecondsUntilAuthenticationsExpire"), record, "ODRecordSecondsUntilAuthenticationsExpire");
     private static class Cache_ODSessionGetTypeID { internal static nint Value; }
     public static ulong ODSessionGetTypeID() =>
         PommeFrameworksDispatch.call_ulong(ObjCRuntime.Export(ref Cache_ODSessionGetTypeID.Value, Native.Library, "ODSessionGetTypeID"), "ODSessionGetTypeID");
     private static class Cache_ODSessionCreate { internal static nint Value; }
-    public static void* ODSessionCreate(void* allocator, void* options, void** error) =>
-        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_ODSessionCreate.Value, Native.Library, "ODSessionCreate"), allocator, options, error, "ODSessionCreate");
+    public static OpenDirectory.ODSessionRef ODSessionCreate(CoreFoundation.CFAllocatorRef allocator, CoreFoundation.CFDictionaryRef options, CoreFoundation.CFErrorRef* error) =>
+        (OpenDirectory.ODSessionRef)PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_ODSessionCreate.Value, Native.Library, "ODSessionCreate"), allocator, options, error, "ODSessionCreate");
     private static class Cache_ODSessionCopyNodeNames { internal static nint Value; }
-    public static void* ODSessionCopyNodeNames(void* allocator, void* session, void** error) =>
-        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_ODSessionCopyNodeNames.Value, Native.Library, "ODSessionCopyNodeNames"), allocator, session, error, "ODSessionCopyNodeNames");
+    public static CoreFoundation.CFArrayRef ODSessionCopyNodeNames(CoreFoundation.CFAllocatorRef allocator, OpenDirectory.ODSessionRef session, CoreFoundation.CFErrorRef* error) =>
+        (CoreFoundation.CFArrayRef)PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_ODSessionCopyNodeNames.Value, Native.Library, "ODSessionCopyNodeNames"), allocator, session, error, "ODSessionCopyNodeNames");
     private static class Cache_kODErrorDomainFramework { internal static nint Value; }
-    public static void* kODErrorDomainFramework => *(void**)ObjCRuntime.Export(ref Cache_kODErrorDomainFramework.Value, Native.Library, "kODErrorDomainFramework");
+    public static CoreFoundation.CFStringRef kODErrorDomainFramework => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kODErrorDomainFramework.Value, Native.Library, "kODErrorDomainFramework");
     private static class Cache_kODSessionProxyAddress { internal static nint Value; }
-    public static void* kODSessionProxyAddress => *(void**)ObjCRuntime.Export(ref Cache_kODSessionProxyAddress.Value, Native.Library, "kODSessionProxyAddress");
+    public static CoreFoundation.CFStringRef kODSessionProxyAddress => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kODSessionProxyAddress.Value, Native.Library, "kODSessionProxyAddress");
     private static class Cache_kODSessionProxyPort { internal static nint Value; }
-    public static void* kODSessionProxyPort => *(void**)ObjCRuntime.Export(ref Cache_kODSessionProxyPort.Value, Native.Library, "kODSessionProxyPort");
+    public static CoreFoundation.CFStringRef kODSessionProxyPort => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kODSessionProxyPort.Value, Native.Library, "kODSessionProxyPort");
     private static class Cache_kODSessionProxyUsername { internal static nint Value; }
-    public static void* kODSessionProxyUsername => *(void**)ObjCRuntime.Export(ref Cache_kODSessionProxyUsername.Value, Native.Library, "kODSessionProxyUsername");
+    public static CoreFoundation.CFStringRef kODSessionProxyUsername => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kODSessionProxyUsername.Value, Native.Library, "kODSessionProxyUsername");
     private static class Cache_kODSessionProxyPassword { internal static nint Value; }
-    public static void* kODSessionProxyPassword => *(void**)ObjCRuntime.Export(ref Cache_kODSessionProxyPassword.Value, Native.Library, "kODSessionProxyPassword");
+    public static CoreFoundation.CFStringRef kODSessionProxyPassword => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kODSessionProxyPassword.Value, Native.Library, "kODSessionProxyPassword");
     private static class Cache_kODModuleConfigOptionQueryTimeout { internal static nint Value; }
-    public static void* kODModuleConfigOptionQueryTimeout => *(void**)ObjCRuntime.Export(ref Cache_kODModuleConfigOptionQueryTimeout.Value, Native.Library, "kODModuleConfigOptionQueryTimeout");
+    public static CoreFoundation.CFStringRef kODModuleConfigOptionQueryTimeout => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kODModuleConfigOptionQueryTimeout.Value, Native.Library, "kODModuleConfigOptionQueryTimeout");
     private static class Cache_kODModuleConfigOptionConnectionSetupTimeout { internal static nint Value; }
-    public static void* kODModuleConfigOptionConnectionSetupTimeout => *(void**)ObjCRuntime.Export(ref Cache_kODModuleConfigOptionConnectionSetupTimeout.Value, Native.Library, "kODModuleConfigOptionConnectionSetupTimeout");
+    public static CoreFoundation.CFStringRef kODModuleConfigOptionConnectionSetupTimeout => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kODModuleConfigOptionConnectionSetupTimeout.Value, Native.Library, "kODModuleConfigOptionConnectionSetupTimeout");
     private static class Cache_kODModuleConfigOptionConnectionIdleDisconnect { internal static nint Value; }
-    public static void* kODModuleConfigOptionConnectionIdleDisconnect => *(void**)ObjCRuntime.Export(ref Cache_kODModuleConfigOptionConnectionIdleDisconnect.Value, Native.Library, "kODModuleConfigOptionConnectionIdleDisconnect");
+    public static CoreFoundation.CFStringRef kODModuleConfigOptionConnectionIdleDisconnect => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kODModuleConfigOptionConnectionIdleDisconnect.Value, Native.Library, "kODModuleConfigOptionConnectionIdleDisconnect");
     private static class Cache_kODModuleConfigOptionPacketSigning { internal static nint Value; }
-    public static void* kODModuleConfigOptionPacketSigning => *(void**)ObjCRuntime.Export(ref Cache_kODModuleConfigOptionPacketSigning.Value, Native.Library, "kODModuleConfigOptionPacketSigning");
+    public static CoreFoundation.CFStringRef kODModuleConfigOptionPacketSigning => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kODModuleConfigOptionPacketSigning.Value, Native.Library, "kODModuleConfigOptionPacketSigning");
     private static class Cache_kODModuleConfigOptionPacketEncryption { internal static nint Value; }
-    public static void* kODModuleConfigOptionPacketEncryption => *(void**)ObjCRuntime.Export(ref Cache_kODModuleConfigOptionPacketEncryption.Value, Native.Library, "kODModuleConfigOptionPacketEncryption");
+    public static CoreFoundation.CFStringRef kODModuleConfigOptionPacketEncryption => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kODModuleConfigOptionPacketEncryption.Value, Native.Library, "kODModuleConfigOptionPacketEncryption");
     private static class Cache_kODModuleConfigOptionManInTheMiddle { internal static nint Value; }
-    public static void* kODModuleConfigOptionManInTheMiddle => *(void**)ObjCRuntime.Export(ref Cache_kODModuleConfigOptionManInTheMiddle.Value, Native.Library, "kODModuleConfigOptionManInTheMiddle");
+    public static CoreFoundation.CFStringRef kODModuleConfigOptionManInTheMiddle => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kODModuleConfigOptionManInTheMiddle.Value, Native.Library, "kODModuleConfigOptionManInTheMiddle");
     private static class Cache_kODNodeOptionsQuerySkippedSubnode { internal static nint Value; }
-    public static void* kODNodeOptionsQuerySkippedSubnode => *(void**)ObjCRuntime.Export(ref Cache_kODNodeOptionsQuerySkippedSubnode.Value, Native.Library, "kODNodeOptionsQuerySkippedSubnode");
+    public static CoreFoundation.CFStringRef kODNodeOptionsQuerySkippedSubnode => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kODNodeOptionsQuerySkippedSubnode.Value, Native.Library, "kODNodeOptionsQuerySkippedSubnode");
     private static class Cache_kODRecordTypeAttributeTypes { internal static nint Value; }
     public static Foundation.NSString kODRecordTypeAttributeTypes => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_kODRecordTypeAttributeTypes.Value, Native.Library, "kODRecordTypeAttributeTypes");
     private static class Cache_kODRecordTypeAFPServer { internal static nint Value; }
@@ -1861,7 +1896,7 @@ public static unsafe partial class OpenDirectory
     private static class Cache_kODBackOffSeconds { internal static nint Value; }
     public static Foundation.NSString kODBackOffSeconds => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_kODBackOffSeconds.Value, Native.Library, "kODBackOffSeconds");
     private static class Cache_kODSessionDefault { internal static nint Value; }
-    public static void* kODSessionDefault => *(void**)ObjCRuntime.Export(ref Cache_kODSessionDefault.Value, Native.Library, "kODSessionDefault");
+    public static OpenDirectory.ODSessionRef kODSessionDefault => *(OpenDirectory.ODSessionRef*)ObjCRuntime.Export(ref Cache_kODSessionDefault.Value, Native.Library, "kODSessionDefault");
     private static class Cache_ODFrameworkErrorDomain { internal static nint Value; }
     public static Foundation.NSString ODFrameworkErrorDomain => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_ODFrameworkErrorDomain.Value, Native.Library, "ODFrameworkErrorDomain");
     private static class Cache_ODSessionProxyAddress { internal static nint Value; }

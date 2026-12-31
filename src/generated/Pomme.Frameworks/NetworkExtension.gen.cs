@@ -958,7 +958,7 @@ public static unsafe partial class NetworkExtension
         public void SaveToPreferencesWithCompletionHandler(nint completionHandler) =>
             PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SaveToPreferencesWithCompletionHandler.Value, Native.Library, "saveToPreferencesWithCompletionHandler:"u8), completionHandler);
         private static class Cache_SetAuthorization { internal static nint Value; }
-        public void SetAuthorization(void* authorization) =>
+        public void SetAuthorization(Security.AuthorizationRef authorization) =>
             PommeFrameworksDispatch.msg_nint_nint_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_SetAuthorization.Value, Native.Library, "setAuthorization:"u8), authorization);
         private static class Cache_OnDemandRules { internal static nint Value; }
         public Foundation.NSArray OnDemandRules() =>

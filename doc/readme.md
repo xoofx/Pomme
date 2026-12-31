@@ -6,10 +6,30 @@ Start with the [runnable samples](../samples/readme.md), including the Solstice 
 
 Pomme targets plain `net11.0` with disabled runtime marshalling. Frameworks are static classes in the `Pomme` namespace. C names are retained; Objective-C selector components become PascalCase method names. For example, `substringWithRange:` becomes `SubstringWithRange`. Properties are represented by their native accessor methods. Class methods are static. A class method on a protocol receives the implementing class explicitly.
 
-- **Raw objects are borrowed pointer values.** A zero handle is nil. A struct copy, protocol view or superclass view neither retains nor releases. Check a handle before use: nil is not a general substitute for a valid receiver, especially for aggregate returns.
+- **Raw objects are borrowed pointer values.** `IsNull` tests for nil. `==` compares pointer identity, not contents; use `IsEqualToString` for native string equality. A struct copy, protocol view or superclass view neither retains nor releases. Check a handle before use: nil is not a general substitute for a valid receiver, especially for aggregate returns.
 - Follow the native API's ownership rules. Normally, `alloc`, `new`, `copy` and `mutableCopy` transfer a reference. Use the result of `init`, which can replace the receiver. Balance ownership with `ObjCRuntime.objc_release`. Retain borrowed objects before escaping their owner's lifetime. Explicit ownership annotations in Apple's API take precedence.
-- Use `using var pool = new AutoreleasePool();` on each calling thread. Never copy a pool, dispose pools out of order or carry one across an `await`. `NSString.FromUtf8` copies the input and returns an autoreleased object, or nil for invalid UTF-8. `ToString` copies UTF-16 to a managed string, mapping nil to the empty string.
+- Use `using var pool = new AutoreleasePool();` on each calling thread. Never copy a pool, dispose pools out of order or carry one across an `await`. `NSString.FromUtf8`, `FromUtf16` and `FromString` copy into autoreleased storage. Invalid UTF-8 or a null managed string gives nil. `TryCopyTo` writes UTF-16 into your span without allocating. `ToString` creates a managed string, mapping nil to the empty string.
 - The raw layer does not schedule work on the main thread. Respect AppKit's main-thread contract. Validate arguments and state **before** calling native code.
+
+Use `NSOperationQueue.New()` for an owned, default-initialized queue. For classes that require a designated initializer, use `NSWindow.Alloc().InitWithContentRectStyleMaskBackingDefer(...)` as in [Solstice](../samples/Solstice/Studio.cs). A factory's presence does not mean the default initializer is appropriate.
+
+### Opaque C pointers
+
+A typed C reference such as `CFDataRef` stores a pointer, not the contents of the private struct. Pass `default` for a null reference. The following example needs `AllowUnsafeBlocks` because `CFRelease` accepts a raw pointer:
+
+```csharp
+using static Pomme.CoreFoundation;
+
+unsafe
+{
+    var data = CFDataRef.Create("Pomme"u8); // Copies the input; caller owns the result.
+    if (data.IsNull) throw new InvalidOperationException();
+    try { Console.WriteLine(data.AsSpan().Length); } // Borrowed, no copy.
+    finally { CFRelease(data); }
+}
+```
+
+A span over mutable data becomes invalid on mutation or release. A cast from `void*` does not validate the pointer. See [Landscape](../samples/Solstice/Landscape.cs) for a full Core Graphics and ImageIO round trip.
 
 ## Native exceptions
 

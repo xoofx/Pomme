@@ -157,7 +157,7 @@ public static unsafe partial class ForceFeedback
     public static int FFIsForceFeedback(uint hidDevice) =>
         PommeFrameworksDispatch.call_uint_int(ObjCRuntime.Export(ref Cache_FFIsForceFeedback.Value, Native.Library, "FFIsForceFeedback"), hidDevice, "FFIsForceFeedback");
     private static class Cache_FFDeviceCreateEffect { internal static nint Value; }
-    public static int FFDeviceCreateEffect(void* deviceReference, void* uuidRef, ForceFeedback.FFEFFECT* pEffectDefinition, void** pEffectReference) =>
+    public static int FFDeviceCreateEffect(void* deviceReference, CoreFoundation.CFUUIDRef uuidRef, ForceFeedback.FFEFFECT* pEffectDefinition, void** pEffectReference) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_FFDeviceCreateEffect.Value, Native.Library, "FFDeviceCreateEffect"), deviceReference, uuidRef, pEffectDefinition, pEffectReference, "FFDeviceCreateEffect");
     private static class Cache_FFDeviceReleaseEffect { internal static nint Value; }
     public static int FFDeviceReleaseEffect(void* deviceReference, void* effectReference) =>

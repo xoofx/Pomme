@@ -421,7 +421,7 @@ public static unsafe partial class Accessibility
         public float HeightAtPoint(CoreFoundation.CGPoint point) =>
             PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGPoint_float(Handle, ObjCRuntime.Selector(ref Cache_HeightAtPoint.Value, Native.Library, "heightAtPoint:"u8), point);
         private static class Cache_PresentImage { internal static nint Value; }
-        public void PresentImage(void* image) =>
+        public void PresentImage(CoreGraphics.CGImageRef image) =>
             PommeFrameworksDispatch.msg_nint_nint_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_PresentImage.Value, Native.Library, "presentImage:"u8), image);
         private static class Cache_Dimensions { internal static nint Value; }
         public CoreFoundation.CGSize Dimensions() =>
@@ -1166,7 +1166,7 @@ public static unsafe partial class Accessibility
         AXSettingsFeatureCaptionStyles = unchecked((long)6),
     }
     private static class Cache_AXNameFromColor { internal static nint Value; }
-    public static Foundation.NSString AXNameFromColor(void* color) =>
+    public static Foundation.NSString AXNameFromColor(CoreGraphics.CGColorRef color) =>
         new Foundation.NSString(PommeFrameworksDispatch.call_ptr_nint(ObjCRuntime.Export(ref Cache_AXNameFromColor.Value, Native.Library, "AXNameFromColor"), color, "AXNameFromColor"));
     private static class Cache_AXPrefersHorizontalTextLayout { internal static nint Value; }
     public static bool AXPrefersHorizontalTextLayout() =>

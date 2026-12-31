@@ -122,8 +122,8 @@ public static unsafe partial class PencilKit
         public static double MaximumWidthForInkType(Foundation.NSString inkType) =>
             PommeFrameworksDispatch.msg_nint_nint_nint_double(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_MaximumWidthForInkType.Value, Native.Library, "maximumWidthForInkType:"u8), inkType.Handle);
         private static class Cache_InvertColor { internal static nint Value; }
-        public static void* InvertColor(void* color) =>
-            PommeFrameworksDispatch.msg_nint_nint_ptr_ptr(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_InvertColor.Value, Native.Library, "invertColor:"u8), color);
+        public static CoreGraphics.CGColorRef InvertColor(CoreGraphics.CGColorRef color) =>
+            (CoreGraphics.CGColorRef)PommeFrameworksDispatch.msg_nint_nint_ptr_ptr(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_InvertColor.Value, Native.Library, "invertColor:"u8), color);
         private static class Cache_InkType { internal static nint Value; }
         public Foundation.NSString InkType() =>
             new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InkType.Value, Native.Library, "inkType"u8)));
@@ -556,5 +556,5 @@ public static unsafe partial class PencilKit
     private static class Cache_PKInkTypeCrayon { internal static nint Value; }
     public static Foundation.NSString PKInkTypeCrayon => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_PKInkTypeCrayon.Value, Native.Library, "PKInkTypeCrayon");
     private static class Cache_PKAppleDrawingTypeIdentifier { internal static nint Value; }
-    public static void* PKAppleDrawingTypeIdentifier => *(void**)ObjCRuntime.Export(ref Cache_PKAppleDrawingTypeIdentifier.Value, Native.Library, "PKAppleDrawingTypeIdentifier");
+    public static CoreFoundation.CFStringRef PKAppleDrawingTypeIdentifier => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_PKAppleDrawingTypeIdentifier.Value, Native.Library, "PKAppleDrawingTypeIdentifier");
 }

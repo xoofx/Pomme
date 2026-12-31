@@ -1349,8 +1349,8 @@ public static unsafe partial class ARKit
     public static long ar_error_get_error_code(ObjCRuntime.NSObject error) =>
         PommeFrameworksDispatch.call_nint_long(ObjCRuntime.Export(ref Cache_ar_error_get_error_code.Value, Native.Library, "ar_error_get_error_code"), error.Handle, "ar_error_get_error_code");
     private static class Cache_ar_error_copy_cf_error { internal static nint Value; }
-    public static void* ar_error_copy_cf_error(ObjCRuntime.NSObject error) =>
-        PommeFrameworksDispatch.call_nint_ptr(ObjCRuntime.Export(ref Cache_ar_error_copy_cf_error.Value, Native.Library, "ar_error_copy_cf_error"), error.Handle, "ar_error_copy_cf_error");
+    public static CoreFoundation.CFErrorRef ar_error_copy_cf_error(ObjCRuntime.NSObject error) =>
+        (CoreFoundation.CFErrorRef)PommeFrameworksDispatch.call_nint_ptr(ObjCRuntime.Export(ref Cache_ar_error_copy_cf_error.Value, Native.Library, "ar_error_copy_cf_error"), error.Handle, "ar_error_copy_cf_error");
     private static class Cache_ar_session_create_with_device { internal static nint Value; }
     public static ObjCRuntime.NSObject ar_session_create_with_device(ObjCRuntime.NSObject device) =>
         new ObjCRuntime.NSObject(PommeFrameworksDispatch.call_nint_nint(ObjCRuntime.Export(ref Cache_ar_session_create_with_device.Value, Native.Library, "ar_session_create_with_device"), device.Handle, "ar_session_create_with_device"));

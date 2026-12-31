@@ -8,6 +8,34 @@ public static unsafe partial class DiskArbitration
 {
     internal const string DiskArbitrationLibraryName = "/System/Library/Frameworks/DiskArbitration.framework/DiskArbitration";
     internal static class Native { internal static readonly nint Library = ObjCRuntime.LoadLibrary(DiskArbitrationLibraryName); }
+    /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
+    public readonly partial record struct DASessionRef(nint Handle)
+    {
+        public bool IsNull => Handle == 0;
+        public static implicit operator void*(DASessionRef value) => (void*)value.Handle;
+        public static explicit operator DASessionRef(void* pointer) => new((nint)pointer);
+    }
+    /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
+    public readonly partial record struct DAApprovalSessionRef(nint Handle)
+    {
+        public bool IsNull => Handle == 0;
+        public static implicit operator void*(DAApprovalSessionRef value) => (void*)value.Handle;
+        public static explicit operator DAApprovalSessionRef(void* pointer) => new((nint)pointer);
+    }
+    /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
+    public readonly partial record struct DADiskRef(nint Handle)
+    {
+        public bool IsNull => Handle == 0;
+        public static implicit operator void*(DADiskRef value) => (void*)value.Handle;
+        public static explicit operator DADiskRef(void* pointer) => new((nint)pointer);
+    }
+    /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
+    public readonly partial record struct DADissenterRef(nint Handle)
+    {
+        public bool IsNull => Handle == 0;
+        public static implicit operator void*(DADissenterRef value) => (void*)value.Handle;
+        public static explicit operator DADissenterRef(void* pointer) => new((nint)pointer);
+    }
     public const int kDAReturnSuccess = unchecked((int)0);
     public const int kDAReturnError = unchecked((int)-119930879);
     public const int kDAReturnBusy = unchecked((int)-119930878);
@@ -35,118 +63,118 @@ public static unsafe partial class DiskArbitration
     public static ulong DASessionGetTypeID() =>
         PommeFrameworksDispatch.call_ulong(ObjCRuntime.Export(ref Cache_DASessionGetTypeID.Value, Native.Library, "DASessionGetTypeID"), "DASessionGetTypeID");
     private static class Cache_DASessionCreate { internal static nint Value; }
-    public static void* DASessionCreate(void* allocator) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DASessionCreate.Value, Native.Library, "DASessionCreate"), allocator, "DASessionCreate");
+    public static DiskArbitration.DASessionRef DASessionCreate(CoreFoundation.CFAllocatorRef allocator) =>
+        (DiskArbitration.DASessionRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DASessionCreate.Value, Native.Library, "DASessionCreate"), allocator, "DASessionCreate");
     private static class Cache_DASessionScheduleWithRunLoop { internal static nint Value; }
-    public static void DASessionScheduleWithRunLoop(void* session, void* runLoop, void* runLoopMode) =>
+    public static void DASessionScheduleWithRunLoop(DiskArbitration.DASessionRef session, CoreFoundation.CFRunLoopRef runLoop, CoreFoundation.CFStringRef runLoopMode) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_DASessionScheduleWithRunLoop.Value, Native.Library, "DASessionScheduleWithRunLoop"), session, runLoop, runLoopMode, "DASessionScheduleWithRunLoop");
     private static class Cache_DASessionUnscheduleFromRunLoop { internal static nint Value; }
-    public static void DASessionUnscheduleFromRunLoop(void* session, void* runLoop, void* runLoopMode) =>
+    public static void DASessionUnscheduleFromRunLoop(DiskArbitration.DASessionRef session, CoreFoundation.CFRunLoopRef runLoop, CoreFoundation.CFStringRef runLoopMode) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_DASessionUnscheduleFromRunLoop.Value, Native.Library, "DASessionUnscheduleFromRunLoop"), session, runLoop, runLoopMode, "DASessionUnscheduleFromRunLoop");
     private static class Cache_DASessionSetDispatchQueue { internal static nint Value; }
-    public static void DASessionSetDispatchQueue(void* session, ObjCRuntime.NSObject queue) =>
+    public static void DASessionSetDispatchQueue(DiskArbitration.DASessionRef session, ObjCRuntime.NSObject queue) =>
         PommeFrameworksDispatch.call_ptr_nint_void(ObjCRuntime.Export(ref Cache_DASessionSetDispatchQueue.Value, Native.Library, "DASessionSetDispatchQueue"), session, queue.Handle, "DASessionSetDispatchQueue");
     private static class Cache_DAApprovalSessionGetTypeID { internal static nint Value; }
     public static ulong DAApprovalSessionGetTypeID() =>
         PommeFrameworksDispatch.call_ulong(ObjCRuntime.Export(ref Cache_DAApprovalSessionGetTypeID.Value, Native.Library, "DAApprovalSessionGetTypeID"), "DAApprovalSessionGetTypeID");
     private static class Cache_DAApprovalSessionCreate { internal static nint Value; }
-    public static void* DAApprovalSessionCreate(void* allocator) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DAApprovalSessionCreate.Value, Native.Library, "DAApprovalSessionCreate"), allocator, "DAApprovalSessionCreate");
+    public static DiskArbitration.DAApprovalSessionRef DAApprovalSessionCreate(CoreFoundation.CFAllocatorRef allocator) =>
+        (DiskArbitration.DAApprovalSessionRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DAApprovalSessionCreate.Value, Native.Library, "DAApprovalSessionCreate"), allocator, "DAApprovalSessionCreate");
     private static class Cache_DAApprovalSessionScheduleWithRunLoop { internal static nint Value; }
-    public static void DAApprovalSessionScheduleWithRunLoop(void* session, void* runLoop, void* runLoopMode) =>
+    public static void DAApprovalSessionScheduleWithRunLoop(DiskArbitration.DAApprovalSessionRef session, CoreFoundation.CFRunLoopRef runLoop, CoreFoundation.CFStringRef runLoopMode) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_DAApprovalSessionScheduleWithRunLoop.Value, Native.Library, "DAApprovalSessionScheduleWithRunLoop"), session, runLoop, runLoopMode, "DAApprovalSessionScheduleWithRunLoop");
     private static class Cache_DAApprovalSessionUnscheduleFromRunLoop { internal static nint Value; }
-    public static void DAApprovalSessionUnscheduleFromRunLoop(void* session, void* runLoop, void* runLoopMode) =>
+    public static void DAApprovalSessionUnscheduleFromRunLoop(DiskArbitration.DAApprovalSessionRef session, CoreFoundation.CFRunLoopRef runLoop, CoreFoundation.CFStringRef runLoopMode) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_DAApprovalSessionUnscheduleFromRunLoop.Value, Native.Library, "DAApprovalSessionUnscheduleFromRunLoop"), session, runLoop, runLoopMode, "DAApprovalSessionUnscheduleFromRunLoop");
     private static class Cache_DADiskGetTypeID { internal static nint Value; }
     public static ulong DADiskGetTypeID() =>
         PommeFrameworksDispatch.call_ulong(ObjCRuntime.Export(ref Cache_DADiskGetTypeID.Value, Native.Library, "DADiskGetTypeID"), "DADiskGetTypeID");
     private static class Cache_DADiskCreateFromBSDName { internal static nint Value; }
-    public static void* DADiskCreateFromBSDName(void* allocator, void* session, sbyte* name) =>
-        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_DADiskCreateFromBSDName.Value, Native.Library, "DADiskCreateFromBSDName"), allocator, session, name, "DADiskCreateFromBSDName");
+    public static DiskArbitration.DADiskRef DADiskCreateFromBSDName(CoreFoundation.CFAllocatorRef allocator, DiskArbitration.DASessionRef session, sbyte* name) =>
+        (DiskArbitration.DADiskRef)PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_DADiskCreateFromBSDName.Value, Native.Library, "DADiskCreateFromBSDName"), allocator, session, name, "DADiskCreateFromBSDName");
     private static class Cache_DADiskCreateFromIOMedia { internal static nint Value; }
-    public static void* DADiskCreateFromIOMedia(void* allocator, void* session, uint media) =>
-        PommeFrameworksDispatch.call_ptr_ptr_uint_ptr(ObjCRuntime.Export(ref Cache_DADiskCreateFromIOMedia.Value, Native.Library, "DADiskCreateFromIOMedia"), allocator, session, media, "DADiskCreateFromIOMedia");
+    public static DiskArbitration.DADiskRef DADiskCreateFromIOMedia(CoreFoundation.CFAllocatorRef allocator, DiskArbitration.DASessionRef session, uint media) =>
+        (DiskArbitration.DADiskRef)PommeFrameworksDispatch.call_ptr_ptr_uint_ptr(ObjCRuntime.Export(ref Cache_DADiskCreateFromIOMedia.Value, Native.Library, "DADiskCreateFromIOMedia"), allocator, session, media, "DADiskCreateFromIOMedia");
     private static class Cache_DADiskCreateFromVolumePath { internal static nint Value; }
-    public static void* DADiskCreateFromVolumePath(void* allocator, void* session, void* path) =>
-        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_DADiskCreateFromVolumePath.Value, Native.Library, "DADiskCreateFromVolumePath"), allocator, session, path, "DADiskCreateFromVolumePath");
+    public static DiskArbitration.DADiskRef DADiskCreateFromVolumePath(CoreFoundation.CFAllocatorRef allocator, DiskArbitration.DASessionRef session, CoreFoundation.CFURLRef path) =>
+        (DiskArbitration.DADiskRef)PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_DADiskCreateFromVolumePath.Value, Native.Library, "DADiskCreateFromVolumePath"), allocator, session, path, "DADiskCreateFromVolumePath");
     private static class Cache_DADiskGetBSDName { internal static nint Value; }
-    public static sbyte* DADiskGetBSDName(void* disk) =>
+    public static sbyte* DADiskGetBSDName(DiskArbitration.DADiskRef disk) =>
         (sbyte*)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DADiskGetBSDName.Value, Native.Library, "DADiskGetBSDName"), disk, "DADiskGetBSDName");
     private static class Cache_DADiskCopyIOMedia { internal static nint Value; }
-    public static uint DADiskCopyIOMedia(void* disk) =>
+    public static uint DADiskCopyIOMedia(DiskArbitration.DADiskRef disk) =>
         PommeFrameworksDispatch.call_ptr_uint(ObjCRuntime.Export(ref Cache_DADiskCopyIOMedia.Value, Native.Library, "DADiskCopyIOMedia"), disk, "DADiskCopyIOMedia");
     private static class Cache_DADiskCopyDescription { internal static nint Value; }
-    public static void* DADiskCopyDescription(void* disk) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DADiskCopyDescription.Value, Native.Library, "DADiskCopyDescription"), disk, "DADiskCopyDescription");
+    public static CoreFoundation.CFDictionaryRef DADiskCopyDescription(DiskArbitration.DADiskRef disk) =>
+        (CoreFoundation.CFDictionaryRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DADiskCopyDescription.Value, Native.Library, "DADiskCopyDescription"), disk, "DADiskCopyDescription");
     private static class Cache_DADiskCopyWholeDisk { internal static nint Value; }
-    public static void* DADiskCopyWholeDisk(void* disk) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DADiskCopyWholeDisk.Value, Native.Library, "DADiskCopyWholeDisk"), disk, "DADiskCopyWholeDisk");
+    public static DiskArbitration.DADiskRef DADiskCopyWholeDisk(DiskArbitration.DADiskRef disk) =>
+        (DiskArbitration.DADiskRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DADiskCopyWholeDisk.Value, Native.Library, "DADiskCopyWholeDisk"), disk, "DADiskCopyWholeDisk");
     private static class Cache_DADissenterCreate { internal static nint Value; }
-    public static void* DADissenterCreate(void* allocator, int status, void* @string) =>
-        PommeFrameworksDispatch.call_ptr_int_ptr_ptr(ObjCRuntime.Export(ref Cache_DADissenterCreate.Value, Native.Library, "DADissenterCreate"), allocator, status, @string, "DADissenterCreate");
+    public static DiskArbitration.DADissenterRef DADissenterCreate(CoreFoundation.CFAllocatorRef allocator, int status, CoreFoundation.CFStringRef @string) =>
+        (DiskArbitration.DADissenterRef)PommeFrameworksDispatch.call_ptr_int_ptr_ptr(ObjCRuntime.Export(ref Cache_DADissenterCreate.Value, Native.Library, "DADissenterCreate"), allocator, status, @string, "DADissenterCreate");
     private static class Cache_DADissenterGetStatus { internal static nint Value; }
-    public static int DADissenterGetStatus(void* dissenter) =>
+    public static int DADissenterGetStatus(DiskArbitration.DADissenterRef dissenter) =>
         PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_DADissenterGetStatus.Value, Native.Library, "DADissenterGetStatus"), dissenter, "DADissenterGetStatus");
     private static class Cache_DADissenterGetStatusString { internal static nint Value; }
-    public static void* DADissenterGetStatusString(void* dissenter) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DADissenterGetStatusString.Value, Native.Library, "DADissenterGetStatusString"), dissenter, "DADissenterGetStatusString");
+    public static CoreFoundation.CFStringRef DADissenterGetStatusString(DiskArbitration.DADissenterRef dissenter) =>
+        (CoreFoundation.CFStringRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DADissenterGetStatusString.Value, Native.Library, "DADissenterGetStatusString"), dissenter, "DADissenterGetStatusString");
     private static class Cache_DARegisterDiskAppearedCallback { internal static nint Value; }
-    public static void DARegisterDiskAppearedCallback(void* session, void* match, void* callback, void* context) =>
+    public static void DARegisterDiskAppearedCallback(DiskArbitration.DASessionRef session, CoreFoundation.CFDictionaryRef match, void* callback, void* context) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_DARegisterDiskAppearedCallback.Value, Native.Library, "DARegisterDiskAppearedCallback"), session, match, callback, context, "DARegisterDiskAppearedCallback");
     private static class Cache_DARegisterDiskDescriptionChangedCallback { internal static nint Value; }
-    public static void DARegisterDiskDescriptionChangedCallback(void* session, void* match, void* watch, void* callback, void* context) =>
+    public static void DARegisterDiskDescriptionChangedCallback(DiskArbitration.DASessionRef session, CoreFoundation.CFDictionaryRef match, CoreFoundation.CFArrayRef watch, void* callback, void* context) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_DARegisterDiskDescriptionChangedCallback.Value, Native.Library, "DARegisterDiskDescriptionChangedCallback"), session, match, watch, callback, context, "DARegisterDiskDescriptionChangedCallback");
     private static class Cache_DARegisterDiskDisappearedCallback { internal static nint Value; }
-    public static void DARegisterDiskDisappearedCallback(void* session, void* match, void* callback, void* context) =>
+    public static void DARegisterDiskDisappearedCallback(DiskArbitration.DASessionRef session, CoreFoundation.CFDictionaryRef match, void* callback, void* context) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_DARegisterDiskDisappearedCallback.Value, Native.Library, "DARegisterDiskDisappearedCallback"), session, match, callback, context, "DARegisterDiskDisappearedCallback");
     private static class Cache_DADiskMount { internal static nint Value; }
-    public static void DADiskMount(void* disk, void* path, uint options, void* callback, void* context) =>
+    public static void DADiskMount(DiskArbitration.DADiskRef disk, CoreFoundation.CFURLRef path, uint options, void* callback, void* context) =>
         PommeFrameworksDispatch.call_ptr_ptr_uint_ptr_ptr_void(ObjCRuntime.Export(ref Cache_DADiskMount.Value, Native.Library, "DADiskMount"), disk, path, options, callback, context, "DADiskMount");
     private static class Cache_DADiskMountWithArguments { internal static nint Value; }
-    public static void DADiskMountWithArguments(void* disk, void* path, uint options, void* callback, void* context, void** arguments) =>
+    public static void DADiskMountWithArguments(DiskArbitration.DADiskRef disk, CoreFoundation.CFURLRef path, uint options, void* callback, void* context, CoreFoundation.CFStringRef* arguments) =>
         PommeFrameworksDispatch.call_ptr_ptr_uint_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_DADiskMountWithArguments.Value, Native.Library, "DADiskMountWithArguments"), disk, path, options, callback, context, arguments, "DADiskMountWithArguments");
     private static class Cache_DARegisterDiskMountApprovalCallback { internal static nint Value; }
-    public static void DARegisterDiskMountApprovalCallback(void* session, void* match, void* callback, void* context) =>
+    public static void DARegisterDiskMountApprovalCallback(DiskArbitration.DASessionRef session, CoreFoundation.CFDictionaryRef match, void* callback, void* context) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_DARegisterDiskMountApprovalCallback.Value, Native.Library, "DARegisterDiskMountApprovalCallback"), session, match, callback, context, "DARegisterDiskMountApprovalCallback");
     private static class Cache_DADiskRename { internal static nint Value; }
-    public static void DADiskRename(void* disk, void* name, uint options, void* callback, void* context) =>
+    public static void DADiskRename(DiskArbitration.DADiskRef disk, CoreFoundation.CFStringRef name, uint options, void* callback, void* context) =>
         PommeFrameworksDispatch.call_ptr_ptr_uint_ptr_ptr_void(ObjCRuntime.Export(ref Cache_DADiskRename.Value, Native.Library, "DADiskRename"), disk, name, options, callback, context, "DADiskRename");
     private static class Cache_DADiskUnmount { internal static nint Value; }
-    public static void DADiskUnmount(void* disk, uint options, void* callback, void* context) =>
+    public static void DADiskUnmount(DiskArbitration.DADiskRef disk, uint options, void* callback, void* context) =>
         PommeFrameworksDispatch.call_ptr_uint_ptr_ptr_void(ObjCRuntime.Export(ref Cache_DADiskUnmount.Value, Native.Library, "DADiskUnmount"), disk, options, callback, context, "DADiskUnmount");
     private static class Cache_DARegisterDiskUnmountApprovalCallback { internal static nint Value; }
-    public static void DARegisterDiskUnmountApprovalCallback(void* session, void* match, void* callback, void* context) =>
+    public static void DARegisterDiskUnmountApprovalCallback(DiskArbitration.DASessionRef session, CoreFoundation.CFDictionaryRef match, void* callback, void* context) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_DARegisterDiskUnmountApprovalCallback.Value, Native.Library, "DARegisterDiskUnmountApprovalCallback"), session, match, callback, context, "DARegisterDiskUnmountApprovalCallback");
     private static class Cache_DADiskEject { internal static nint Value; }
-    public static void DADiskEject(void* disk, uint options, void* callback, void* context) =>
+    public static void DADiskEject(DiskArbitration.DADiskRef disk, uint options, void* callback, void* context) =>
         PommeFrameworksDispatch.call_ptr_uint_ptr_ptr_void(ObjCRuntime.Export(ref Cache_DADiskEject.Value, Native.Library, "DADiskEject"), disk, options, callback, context, "DADiskEject");
     private static class Cache_DARegisterDiskEjectApprovalCallback { internal static nint Value; }
-    public static void DARegisterDiskEjectApprovalCallback(void* session, void* match, void* callback, void* context) =>
+    public static void DARegisterDiskEjectApprovalCallback(DiskArbitration.DASessionRef session, CoreFoundation.CFDictionaryRef match, void* callback, void* context) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_DARegisterDiskEjectApprovalCallback.Value, Native.Library, "DARegisterDiskEjectApprovalCallback"), session, match, callback, context, "DARegisterDiskEjectApprovalCallback");
     private static class Cache_DADiskClaim { internal static nint Value; }
-    public static void DADiskClaim(void* disk, uint options, void* release, void* releaseContext, void* callback, void* callbackContext) =>
+    public static void DADiskClaim(DiskArbitration.DADiskRef disk, uint options, void* release, void* releaseContext, void* callback, void* callbackContext) =>
         PommeFrameworksDispatch.call_ptr_uint_ptr_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_DADiskClaim.Value, Native.Library, "DADiskClaim"), disk, options, release, releaseContext, callback, callbackContext, "DADiskClaim");
     private static class Cache_DADiskIsClaimed { internal static nint Value; }
-    public static byte DADiskIsClaimed(void* disk) =>
+    public static byte DADiskIsClaimed(DiskArbitration.DADiskRef disk) =>
         PommeFrameworksDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_DADiskIsClaimed.Value, Native.Library, "DADiskIsClaimed"), disk, "DADiskIsClaimed");
     private static class Cache_DADiskUnclaim { internal static nint Value; }
-    public static void DADiskUnclaim(void* disk) =>
+    public static void DADiskUnclaim(DiskArbitration.DADiskRef disk) =>
         PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_DADiskUnclaim.Value, Native.Library, "DADiskUnclaim"), disk, "DADiskUnclaim");
     private static class Cache_DARegisterDiskPeekCallback { internal static nint Value; }
-    public static void DARegisterDiskPeekCallback(void* session, void* match, long order, void* callback, void* context) =>
+    public static void DARegisterDiskPeekCallback(DiskArbitration.DASessionRef session, CoreFoundation.CFDictionaryRef match, long order, void* callback, void* context) =>
         PommeFrameworksDispatch.call_ptr_ptr_long_ptr_ptr_void(ObjCRuntime.Export(ref Cache_DARegisterDiskPeekCallback.Value, Native.Library, "DARegisterDiskPeekCallback"), session, match, order, callback, context, "DARegisterDiskPeekCallback");
     private static class Cache_DADiskGetOptions { internal static nint Value; }
-    public static uint DADiskGetOptions(void* disk) =>
+    public static uint DADiskGetOptions(DiskArbitration.DADiskRef disk) =>
         PommeFrameworksDispatch.call_ptr_uint(ObjCRuntime.Export(ref Cache_DADiskGetOptions.Value, Native.Library, "DADiskGetOptions"), disk, "DADiskGetOptions");
     private static class Cache_DADiskSetOptions { internal static nint Value; }
-    public static int DADiskSetOptions(void* disk, uint options, byte value) =>
+    public static int DADiskSetOptions(DiskArbitration.DADiskRef disk, uint options, byte value) =>
         PommeFrameworksDispatch.call_ptr_uint_byte_int(ObjCRuntime.Export(ref Cache_DADiskSetOptions.Value, Native.Library, "DADiskSetOptions"), disk, options, value, "DADiskSetOptions");
     private static class Cache_DAUnregisterCallback { internal static nint Value; }
-    public static void DAUnregisterCallback(void* session, void* callback, void* context) =>
+    public static void DAUnregisterCallback(DiskArbitration.DASessionRef session, void* callback, void* context) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_DAUnregisterCallback.Value, Native.Library, "DAUnregisterCallback"), session, callback, context, "DAUnregisterCallback");
     private static class Cache_DAUnregisterApprovalCallback { internal static nint Value; }
-    public static void DAUnregisterApprovalCallback(void* session, void* callback, void* context) =>
+    public static void DAUnregisterApprovalCallback(DiskArbitration.DASessionRef session, void* callback, void* context) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_DAUnregisterApprovalCallback.Value, Native.Library, "DAUnregisterApprovalCallback"), session, callback, context, "DAUnregisterApprovalCallback");
     private static class Cache_kDADiskDescriptionVolumeKindKey { internal static nint Value; }
     public static void* kDADiskDescriptionVolumeKindKey => *(void**)ObjCRuntime.Export(ref Cache_kDADiskDescriptionVolumeKindKey.Value, Native.Library, "kDADiskDescriptionVolumeKindKey");

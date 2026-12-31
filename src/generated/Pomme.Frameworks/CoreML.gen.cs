@@ -46,8 +46,8 @@ public static unsafe partial class CoreML
         public nint Count() =>
             PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Count.Value, Native.Library, "count"u8));
         private static class Cache_PixelBuffer { internal static nint Value; }
-        public void* PixelBuffer() =>
-            PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_PixelBuffer.Value, Native.Library, "pixelBuffer"u8));
+        public CoreVideo.CVBufferRef PixelBuffer() =>
+            (CoreVideo.CVBufferRef)PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_PixelBuffer.Value, Native.Library, "pixelBuffer"u8));
         private static class Cache_InitWithShapeDataTypeError { internal static nint Value; }
         public MLMultiArray InitWithShapeDataTypeError(Foundation.NSArray shape, CoreML.MLMultiArrayDataType dataType, Foundation.NSError* error) =>
             new MLMultiArray(PommeFrameworksDispatch.msg_nint_nint_nint_long_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithShapeDataTypeError.Value, Native.Library, "initWithShape:dataType:error:"u8), shape.Handle, (long)dataType, error));
@@ -58,7 +58,7 @@ public static unsafe partial class CoreML
         public MLMultiArray InitWithDataPointerShapeDataTypeStridesDeallocatorError(void* dataPointer, Foundation.NSArray shape, CoreML.MLMultiArrayDataType dataType, Foundation.NSArray strides, nint deallocator, Foundation.NSError* error) =>
             new MLMultiArray(PommeFrameworksDispatch.msg_nint_nint_ptr_nint_long_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithDataPointerShapeDataTypeStridesDeallocatorError.Value, Native.Library, "initWithDataPointer:shape:dataType:strides:deallocator:error:"u8), dataPointer, shape.Handle, (long)dataType, strides.Handle, deallocator, error));
         private static class Cache_InitWithPixelBufferShape { internal static nint Value; }
-        public MLMultiArray InitWithPixelBufferShape(void* pixelBuffer, Foundation.NSArray shape) =>
+        public MLMultiArray InitWithPixelBufferShape(CoreVideo.CVBufferRef pixelBuffer, Foundation.NSArray shape) =>
             new MLMultiArray(PommeFrameworksDispatch.msg_nint_nint_ptr_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithPixelBufferShape.Value, Native.Library, "initWithPixelBuffer:shape:"u8), pixelBuffer, shape.Handle));
         private static class Cache_GetBytesWithHandler { internal static nint Value; }
         public void GetBytesWithHandler(nint handler) =>
@@ -182,7 +182,7 @@ public static unsafe partial class CoreML
         public static MLFeatureValue FeatureValueWithMultiArray(CoreML.MLMultiArray value) =>
             new MLFeatureValue(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_FeatureValueWithMultiArray.Value, Native.Library, "featureValueWithMultiArray:"u8), value.Handle));
         private static class Cache_FeatureValueWithPixelBuffer { internal static nint Value; }
-        public static MLFeatureValue FeatureValueWithPixelBuffer(void* value) =>
+        public static MLFeatureValue FeatureValueWithPixelBuffer(CoreVideo.CVBufferRef value) =>
             new MLFeatureValue(PommeFrameworksDispatch.msg_nint_nint_ptr_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_FeatureValueWithPixelBuffer.Value, Native.Library, "featureValueWithPixelBuffer:"u8), value));
         private static class Cache_FeatureValueWithSequence { internal static nint Value; }
         public static MLFeatureValue FeatureValueWithSequence(CoreML.MLSequence sequence) =>
@@ -218,8 +218,8 @@ public static unsafe partial class CoreML
         public Foundation.NSDictionary DictionaryValue() =>
             new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DictionaryValue.Value, Native.Library, "dictionaryValue"u8)));
         private static class Cache_ImageBufferValue { internal static nint Value; }
-        public void* ImageBufferValue() =>
-            PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_ImageBufferValue.Value, Native.Library, "imageBufferValue"u8));
+        public CoreVideo.CVBufferRef ImageBufferValue() =>
+            (CoreVideo.CVBufferRef)PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_ImageBufferValue.Value, Native.Library, "imageBufferValue"u8));
         private static class Cache_SequenceValue { internal static nint Value; }
         public CoreML.MLSequence SequenceValue() =>
             new CoreML.MLSequence(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SequenceValue.Value, Native.Library, "sequenceValue"u8)));
@@ -230,10 +230,10 @@ public static unsafe partial class CoreML
         public static MLFeatureValue FeatureValueWithImageAtURLConstraintOptionsError(Foundation.NSURL url, CoreML.MLImageConstraint constraint, Foundation.NSDictionary options, Foundation.NSError* error) =>
             new MLFeatureValue(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_ptr_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_FeatureValueWithImageAtURLConstraintOptionsError.Value, Native.Library, "featureValueWithImageAtURL:constraint:options:error:"u8), url.Handle, constraint.Handle, options.Handle, error));
         private static class Cache_FeatureValueWithCGImagePixelsWidePixelsHighPixelFormatTypeOptionsError { internal static nint Value; }
-        public static MLFeatureValue FeatureValueWithCGImagePixelsWidePixelsHighPixelFormatTypeOptionsError(void* cgImage, nint pixelsWide, nint pixelsHigh, uint pixelFormatType, Foundation.NSDictionary options, Foundation.NSError* error) =>
+        public static MLFeatureValue FeatureValueWithCGImagePixelsWidePixelsHighPixelFormatTypeOptionsError(CoreGraphics.CGImageRef cgImage, nint pixelsWide, nint pixelsHigh, uint pixelFormatType, Foundation.NSDictionary options, Foundation.NSError* error) =>
             new MLFeatureValue(PommeFrameworksDispatch.msg_nint_nint_ptr_nint_nint_uint_nint_ptr_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_FeatureValueWithCGImagePixelsWidePixelsHighPixelFormatTypeOptionsError.Value, Native.Library, "featureValueWithCGImage:pixelsWide:pixelsHigh:pixelFormatType:options:error:"u8), cgImage, pixelsWide, pixelsHigh, pixelFormatType, options.Handle, error));
         private static class Cache_FeatureValueWithCGImageConstraintOptionsError { internal static nint Value; }
-        public static MLFeatureValue FeatureValueWithCGImageConstraintOptionsError(void* cgImage, CoreML.MLImageConstraint constraint, Foundation.NSDictionary options, Foundation.NSError* error) =>
+        public static MLFeatureValue FeatureValueWithCGImageConstraintOptionsError(CoreGraphics.CGImageRef cgImage, CoreML.MLImageConstraint constraint, Foundation.NSDictionary options, Foundation.NSError* error) =>
             new MLFeatureValue(PommeFrameworksDispatch.msg_nint_nint_ptr_nint_nint_ptr_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_FeatureValueWithCGImageConstraintOptionsError.Value, Native.Library, "featureValueWithCGImage:constraint:options:error:"u8), cgImage, constraint.Handle, options.Handle, error));
         private static class Cache_FeatureValueWithImageAtURLOrientationPixelsWidePixelsHighPixelFormatTypeOptionsError { internal static nint Value; }
         public static MLFeatureValue FeatureValueWithImageAtURLOrientationPixelsWidePixelsHighPixelFormatTypeOptionsError(Foundation.NSURL url, ImageIO.CGImagePropertyOrientation orientation, nint pixelsWide, nint pixelsHigh, uint pixelFormatType, Foundation.NSDictionary options, Foundation.NSError* error) =>
@@ -242,10 +242,10 @@ public static unsafe partial class CoreML
         public static MLFeatureValue FeatureValueWithImageAtURLOrientationConstraintOptionsError(Foundation.NSURL url, ImageIO.CGImagePropertyOrientation orientation, CoreML.MLImageConstraint constraint, Foundation.NSDictionary options, Foundation.NSError* error) =>
             new MLFeatureValue(PommeFrameworksDispatch.msg_nint_nint_nint_uint_nint_nint_ptr_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_FeatureValueWithImageAtURLOrientationConstraintOptionsError.Value, Native.Library, "featureValueWithImageAtURL:orientation:constraint:options:error:"u8), url.Handle, (uint)orientation, constraint.Handle, options.Handle, error));
         private static class Cache_FeatureValueWithCGImageOrientationPixelsWidePixelsHighPixelFormatTypeOptionsError { internal static nint Value; }
-        public static MLFeatureValue FeatureValueWithCGImageOrientationPixelsWidePixelsHighPixelFormatTypeOptionsError(void* cgImage, ImageIO.CGImagePropertyOrientation orientation, nint pixelsWide, nint pixelsHigh, uint pixelFormatType, Foundation.NSDictionary options, Foundation.NSError* error) =>
+        public static MLFeatureValue FeatureValueWithCGImageOrientationPixelsWidePixelsHighPixelFormatTypeOptionsError(CoreGraphics.CGImageRef cgImage, ImageIO.CGImagePropertyOrientation orientation, nint pixelsWide, nint pixelsHigh, uint pixelFormatType, Foundation.NSDictionary options, Foundation.NSError* error) =>
             new MLFeatureValue(PommeFrameworksDispatch.msg_nint_nint_ptr_uint_nint_nint_uint_nint_ptr_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_FeatureValueWithCGImageOrientationPixelsWidePixelsHighPixelFormatTypeOptionsError.Value, Native.Library, "featureValueWithCGImage:orientation:pixelsWide:pixelsHigh:pixelFormatType:options:error:"u8), cgImage, (uint)orientation, pixelsWide, pixelsHigh, pixelFormatType, options.Handle, error));
         private static class Cache_FeatureValueWithCGImageOrientationConstraintOptionsError { internal static nint Value; }
-        public static MLFeatureValue FeatureValueWithCGImageOrientationConstraintOptionsError(void* cgImage, ImageIO.CGImagePropertyOrientation orientation, CoreML.MLImageConstraint constraint, Foundation.NSDictionary options, Foundation.NSError* error) =>
+        public static MLFeatureValue FeatureValueWithCGImageOrientationConstraintOptionsError(CoreGraphics.CGImageRef cgImage, ImageIO.CGImagePropertyOrientation orientation, CoreML.MLImageConstraint constraint, Foundation.NSDictionary options, Foundation.NSError* error) =>
             new MLFeatureValue(PommeFrameworksDispatch.msg_nint_nint_ptr_uint_nint_nint_ptr_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_FeatureValueWithCGImageOrientationConstraintOptionsError.Value, Native.Library, "featureValueWithCGImage:orientation:constraint:options:error:"u8), cgImage, (uint)orientation, constraint.Handle, options.Handle, error));
     }
     public readonly partial struct MLImageSize(nint handle) : ObjCRuntime.IObjCObject, IEquatable<MLImageSize>

@@ -305,30 +305,30 @@ public static unsafe partial class GSS
     public static uint krb5_gss_register_acceptor_identity(sbyte* identity) =>
         PommeFrameworksDispatch.call_ptr_uint(ObjCRuntime.Export(ref Cache_krb5_gss_register_acceptor_identity.Value, Native.Library, "krb5_gss_register_acceptor_identity"), identity, "krb5_gss_register_acceptor_identity");
     private static class Cache_GSSCreateCredentialFromUUID { internal static nint Value; }
-    public static void* GSSCreateCredentialFromUUID(void* uuid) =>
+    public static void* GSSCreateCredentialFromUUID(CoreFoundation.CFUUIDRef uuid) =>
         PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_GSSCreateCredentialFromUUID.Value, Native.Library, "GSSCreateCredentialFromUUID"), uuid, "GSSCreateCredentialFromUUID");
     private static class Cache_GSSCreateError { internal static nint Value; }
-    public static void* GSSCreateError(GSS.gss_OID_desc_struct* mech, uint major_status, uint minor_status) =>
-        PommeFrameworksDispatch.call_ptr_uint_uint_ptr(ObjCRuntime.Export(ref Cache_GSSCreateError.Value, Native.Library, "GSSCreateError"), mech, major_status, minor_status, "GSSCreateError");
+    public static CoreFoundation.CFErrorRef GSSCreateError(GSS.gss_OID_desc_struct* mech, uint major_status, uint minor_status) =>
+        (CoreFoundation.CFErrorRef)PommeFrameworksDispatch.call_ptr_uint_uint_ptr(ObjCRuntime.Export(ref Cache_GSSCreateError.Value, Native.Library, "GSSCreateError"), mech, major_status, minor_status, "GSSCreateError");
     private static class Cache_GSSCreateName { internal static nint Value; }
-    public static void* GSSCreateName(void* name, GSS.gss_OID_desc_struct* name_type, void** error) =>
+    public static void* GSSCreateName(void* name, GSS.gss_OID_desc_struct* name_type, CoreFoundation.CFErrorRef* error) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_GSSCreateName.Value, Native.Library, "GSSCreateName"), name, name_type, error, "GSSCreateName");
     private static class Cache_GSSCredentialCopyName { internal static nint Value; }
     public static void* GSSCredentialCopyName(void* cred) =>
         PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_GSSCredentialCopyName.Value, Native.Library, "GSSCredentialCopyName"), cred, "GSSCredentialCopyName");
     private static class Cache_GSSCredentialCopyUUID { internal static nint Value; }
-    public static void* GSSCredentialCopyUUID(void* credential) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_GSSCredentialCopyUUID.Value, Native.Library, "GSSCredentialCopyUUID"), credential, "GSSCredentialCopyUUID");
+    public static CoreFoundation.CFUUIDRef GSSCredentialCopyUUID(void* credential) =>
+        (CoreFoundation.CFUUIDRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_GSSCredentialCopyUUID.Value, Native.Library, "GSSCredentialCopyUUID"), credential, "GSSCredentialCopyUUID");
     private static class Cache_GSSCredentialGetLifetime { internal static nint Value; }
     public static uint GSSCredentialGetLifetime(void* cred) =>
         PommeFrameworksDispatch.call_ptr_uint(ObjCRuntime.Export(ref Cache_GSSCredentialGetLifetime.Value, Native.Library, "GSSCredentialGetLifetime"), cred, "GSSCredentialGetLifetime");
     private static class Cache_GSSNameCreateDisplayString { internal static nint Value; }
-    public static void* GSSNameCreateDisplayString(void* name) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_GSSNameCreateDisplayString.Value, Native.Library, "GSSNameCreateDisplayString"), name, "GSSNameCreateDisplayString");
+    public static CoreFoundation.CFStringRef GSSNameCreateDisplayString(void* name) =>
+        (CoreFoundation.CFStringRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_GSSNameCreateDisplayString.Value, Native.Library, "GSSNameCreateDisplayString"), name, "GSSNameCreateDisplayString");
     private static class Cache_gss_aapl_change_password { internal static nint Value; }
-    public static uint gss_aapl_change_password(void* name, GSS.gss_OID_desc_struct* mech, void* attributes, void** error) =>
+    public static uint gss_aapl_change_password(void* name, GSS.gss_OID_desc_struct* mech, CoreFoundation.CFDictionaryRef attributes, CoreFoundation.CFErrorRef* error) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_uint(ObjCRuntime.Export(ref Cache_gss_aapl_change_password.Value, Native.Library, "gss_aapl_change_password"), name, mech, attributes, error, "gss_aapl_change_password");
     private static class Cache_gss_aapl_initial_cred { internal static nint Value; }
-    public static uint gss_aapl_initial_cred(void* desired_name, GSS.gss_OID_desc_struct* desired_mech, void* attributes, void** output_cred_handle, void** error) =>
+    public static uint gss_aapl_initial_cred(void* desired_name, GSS.gss_OID_desc_struct* desired_mech, CoreFoundation.CFDictionaryRef attributes, void** output_cred_handle, CoreFoundation.CFErrorRef* error) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_ptr_uint(ObjCRuntime.Export(ref Cache_gss_aapl_initial_cred.Value, Native.Library, "gss_aapl_initial_cred"), desired_name, desired_mech, attributes, output_cred_handle, error, "gss_aapl_initial_cred");
 }

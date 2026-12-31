@@ -898,11 +898,11 @@ public static unsafe partial class IOBluetooth
         public static IOBluetoothDevice DeviceWithAddressString(Foundation.NSString address) =>
             new IOBluetoothDevice(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DeviceWithAddressString.Value, Native.Library, "deviceWithAddressString:"u8), address.Handle));
         private static class Cache_WithDeviceRef { internal static nint Value; }
-        public static IOBluetoothDevice WithDeviceRef(void* deviceRef) =>
+        public static IOBluetoothDevice WithDeviceRef(IOBluetooth.IOBluetoothDeviceRef deviceRef) =>
             new IOBluetoothDevice(PommeFrameworksDispatch.msg_nint_nint_ptr_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_WithDeviceRef.Value, Native.Library, "withDeviceRef:"u8), deviceRef));
         private static class Cache_GetDeviceRef { internal static nint Value; }
-        public void* GetDeviceRef() =>
-            PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_GetDeviceRef.Value, Native.Library, "getDeviceRef"u8));
+        public IOBluetooth.IOBluetoothDeviceRef GetDeviceRef() =>
+            (IOBluetooth.IOBluetoothDeviceRef)PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_GetDeviceRef.Value, Native.Library, "getDeviceRef"u8));
         private static class Cache_OpenL2CAPChannelSyncWithPSMDelegate { internal static nint Value; }
         public int OpenL2CAPChannelSyncWithPSMDelegate(IOBluetooth.IOBluetoothL2CAPChannel* newChannel, ushort psm, ObjCRuntime.ObjCObject channelDelegate) =>
             PommeFrameworksDispatch.msg_nint_nint_ptr_ushort_nint_int(Handle, ObjCRuntime.Selector(ref Cache_OpenL2CAPChannelSyncWithPSMDelegate.Value, Native.Library, "openL2CAPChannelSync:withPSM:delegate:"u8), newChannel, psm, channelDelegate.Handle);
@@ -1242,14 +1242,14 @@ public static unsafe partial class IOBluetooth
         public static IOBluetooth.IOBluetoothUserNotification RegisterForChannelOpenNotificationsSelectorWithChannelIDDirection(ObjCRuntime.ObjCObject @object, ObjCRuntime.ObjCSelector selector, byte channelID, IOBluetooth.IOBluetoothUserNotificationChannelDirection inDirection) =>
             new IOBluetooth.IOBluetoothUserNotification(PommeFrameworksDispatch.msg_nint_nint_nint_nint_byte_uint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_RegisterForChannelOpenNotificationsSelectorWithChannelIDDirection.Value, Native.Library, "registerForChannelOpenNotifications:selector:withChannelID:direction:"u8), @object.Handle, selector.Handle, channelID, (uint)inDirection));
         private static class Cache_WithRFCOMMChannelRef { internal static nint Value; }
-        public static IOBluetoothRFCOMMChannel WithRFCOMMChannelRef(void* rfcommChannelRef) =>
+        public static IOBluetoothRFCOMMChannel WithRFCOMMChannelRef(IOBluetooth.IOBluetoothRFCOMMChannelRef rfcommChannelRef) =>
             new IOBluetoothRFCOMMChannel(PommeFrameworksDispatch.msg_nint_nint_ptr_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_WithRFCOMMChannelRef.Value, Native.Library, "withRFCOMMChannelRef:"u8), rfcommChannelRef));
         private static class Cache_WithObjectID { internal static nint Value; }
         public static IOBluetoothRFCOMMChannel WithObjectID(ulong objectID) =>
             new IOBluetoothRFCOMMChannel(PommeFrameworksDispatch.msg_nint_nint_ulong_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_WithObjectID.Value, Native.Library, "withObjectID:"u8), objectID));
         private static class Cache_GetRFCOMMChannelRef { internal static nint Value; }
-        public void* GetRFCOMMChannelRef() =>
-            PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_GetRFCOMMChannelRef.Value, Native.Library, "getRFCOMMChannelRef"u8));
+        public IOBluetooth.IOBluetoothRFCOMMChannelRef GetRFCOMMChannelRef() =>
+            (IOBluetooth.IOBluetoothRFCOMMChannelRef)PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_GetRFCOMMChannelRef.Value, Native.Library, "getRFCOMMChannelRef"u8));
         private static class Cache_CloseChannel { internal static nint Value; }
         public int CloseChannel() =>
             PommeFrameworksDispatch.msg_nint_nint_int(Handle, ObjCRuntime.Selector(ref Cache_CloseChannel.Value, Native.Library, "closeChannel"u8));
@@ -1338,11 +1338,11 @@ public static unsafe partial class IOBluetooth
         public IOBluetoothSDPServiceRecord InitWithServiceDictionaryDevice(Foundation.NSDictionary serviceDict, IOBluetooth.IOBluetoothDevice device) =>
             new IOBluetoothSDPServiceRecord(PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithServiceDictionaryDevice.Value, Native.Library, "initWithServiceDictionary:device:"u8), serviceDict.Handle, device.Handle));
         private static class Cache_WithSDPServiceRecordRef { internal static nint Value; }
-        public static IOBluetoothSDPServiceRecord WithSDPServiceRecordRef(void* sdpServiceRecordRef) =>
+        public static IOBluetoothSDPServiceRecord WithSDPServiceRecordRef(IOBluetooth.IOBluetoothSDPServiceRecordRef sdpServiceRecordRef) =>
             new IOBluetoothSDPServiceRecord(PommeFrameworksDispatch.msg_nint_nint_ptr_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_WithSDPServiceRecordRef.Value, Native.Library, "withSDPServiceRecordRef:"u8), sdpServiceRecordRef));
         private static class Cache_GetSDPServiceRecordRef { internal static nint Value; }
-        public void* GetSDPServiceRecordRef() =>
-            PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_GetSDPServiceRecordRef.Value, Native.Library, "getSDPServiceRecordRef"u8));
+        public IOBluetooth.IOBluetoothSDPServiceRecordRef GetSDPServiceRecordRef() =>
+            (IOBluetooth.IOBluetoothSDPServiceRecordRef)PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_GetSDPServiceRecordRef.Value, Native.Library, "getSDPServiceRecordRef"u8));
         private static class Cache_GetDevice { internal static nint Value; }
         public IOBluetooth.IOBluetoothDevice GetDevice() =>
             new IOBluetooth.IOBluetoothDevice(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_GetDevice.Value, Native.Library, "getDevice"u8)));
@@ -1419,7 +1419,7 @@ public static unsafe partial class IOBluetooth
         public static IOBluetoothSDPDataElement WithTypeSizeDescriptorSizeValue(byte type, byte newSizeDescriptor, uint newSize, ObjCRuntime.NSObject newValue) =>
             new IOBluetoothSDPDataElement(PommeFrameworksDispatch.msg_nint_nint_byte_byte_uint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_WithTypeSizeDescriptorSizeValue.Value, Native.Library, "withType:sizeDescriptor:size:value:"u8), type, newSizeDescriptor, newSize, newValue.Handle));
         private static class Cache_WithSDPDataElementRef { internal static nint Value; }
-        public static IOBluetoothSDPDataElement WithSDPDataElementRef(void* sdpDataElementRef) =>
+        public static IOBluetoothSDPDataElement WithSDPDataElementRef(IOBluetooth.IOBluetoothSDPDataElementRef sdpDataElementRef) =>
             new IOBluetoothSDPDataElement(PommeFrameworksDispatch.msg_nint_nint_ptr_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_WithSDPDataElementRef.Value, Native.Library, "withSDPDataElementRef:"u8), sdpDataElementRef));
         private static class Cache_InitWithElementValue { internal static nint Value; }
         public IOBluetoothSDPDataElement InitWithElementValue(ObjCRuntime.NSObject element) =>
@@ -1428,8 +1428,8 @@ public static unsafe partial class IOBluetooth
         public IOBluetoothSDPDataElement InitWithTypeSizeDescriptorSizeValue(byte newType, byte newSizeDescriptor, uint newSize, ObjCRuntime.NSObject newValue) =>
             new IOBluetoothSDPDataElement(PommeFrameworksDispatch.msg_nint_nint_byte_byte_uint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithTypeSizeDescriptorSizeValue.Value, Native.Library, "initWithType:sizeDescriptor:size:value:"u8), newType, newSizeDescriptor, newSize, newValue.Handle));
         private static class Cache_GetSDPDataElementRef { internal static nint Value; }
-        public void* GetSDPDataElementRef() =>
-            PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_GetSDPDataElementRef.Value, Native.Library, "getSDPDataElementRef"u8));
+        public IOBluetooth.IOBluetoothSDPDataElementRef GetSDPDataElementRef() =>
+            (IOBluetooth.IOBluetoothSDPDataElementRef)PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_GetSDPDataElementRef.Value, Native.Library, "getSDPDataElementRef"u8));
         private static class Cache_GetTypeDescriptor { internal static nint Value; }
         public byte GetTypeDescriptor() =>
             PommeFrameworksDispatch.msg_nint_nint_byte(Handle, ObjCRuntime.Selector(ref Cache_GetTypeDescriptor.Value, Native.Library, "getTypeDescriptor"u8));
@@ -1498,7 +1498,7 @@ public static unsafe partial class IOBluetooth
         public static IOBluetoothSDPUUID Uuid32(uint uuid32) =>
             new IOBluetoothSDPUUID(PommeFrameworksDispatch.msg_nint_nint_uint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Uuid32.Value, Native.Library, "uuid32:"u8), uuid32));
         private static class Cache_WithSDPUUIDRef { internal static nint Value; }
-        public static IOBluetoothSDPUUID WithSDPUUIDRef(void* sdpUUIDRef) =>
+        public static IOBluetoothSDPUUID WithSDPUUIDRef(IOBluetooth.IOBluetoothSDPUUIDRef sdpUUIDRef) =>
             new IOBluetoothSDPUUID(PommeFrameworksDispatch.msg_nint_nint_ptr_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_WithSDPUUIDRef.Value, Native.Library, "withSDPUUIDRef:"u8), sdpUUIDRef));
         private static class Cache_InitWithUUID16 { internal static nint Value; }
         public IOBluetoothSDPUUID InitWithUUID16(ushort uuid16) =>
@@ -1507,8 +1507,8 @@ public static unsafe partial class IOBluetooth
         public IOBluetoothSDPUUID InitWithUUID32(uint uuid32) =>
             new IOBluetoothSDPUUID(PommeFrameworksDispatch.msg_nint_nint_uint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithUUID32.Value, Native.Library, "initWithUUID32:"u8), uuid32));
         private static class Cache_GetSDPUUIDRef { internal static nint Value; }
-        public void* GetSDPUUIDRef() =>
-            PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_GetSDPUUIDRef.Value, Native.Library, "getSDPUUIDRef"u8));
+        public IOBluetooth.IOBluetoothSDPUUIDRef GetSDPUUIDRef() =>
+            (IOBluetooth.IOBluetoothSDPUUIDRef)PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_GetSDPUUIDRef.Value, Native.Library, "getSDPUUIDRef"u8));
         private static class Cache_GetUUIDWithLength { internal static nint Value; }
         public IOBluetoothSDPUUID GetUUIDWithLength(uint newLength) =>
             new IOBluetoothSDPUUID(PommeFrameworksDispatch.msg_nint_nint_uint_nint(Handle, ObjCRuntime.Selector(ref Cache_GetUUIDWithLength.Value, Native.Library, "getUUIDWithLength:"u8), newLength));
@@ -4092,6 +4092,76 @@ public static unsafe partial class IOBluetooth
         IOBluetoothHandsFreePDUStatusStoSent = unchecked((ulong)3),
         IOBluetoothHandsFreePDUStatusAll = unchecked((ulong)4),
     }
+    /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
+    public readonly partial record struct IOBluetoothObjectRef(nint Handle)
+    {
+        public bool IsNull => Handle == 0;
+        public static implicit operator void*(IOBluetoothObjectRef value) => (void*)value.Handle;
+        public static explicit operator IOBluetoothObjectRef(void* pointer) => new((nint)pointer);
+    }
+    /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
+    public readonly partial record struct IOBluetoothDeviceRef(nint Handle)
+    {
+        public bool IsNull => Handle == 0;
+        public static implicit operator void*(IOBluetoothDeviceRef value) => (void*)value.Handle;
+        public static explicit operator IOBluetoothDeviceRef(void* pointer) => new((nint)pointer);
+    }
+    /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
+    public readonly partial record struct IOBluetoothL2CAPChannelRef(nint Handle)
+    {
+        public bool IsNull => Handle == 0;
+        public static implicit operator void*(IOBluetoothL2CAPChannelRef value) => (void*)value.Handle;
+        public static explicit operator IOBluetoothL2CAPChannelRef(void* pointer) => new((nint)pointer);
+    }
+    /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
+    public readonly partial record struct IOBluetoothRFCOMMChannelRef(nint Handle)
+    {
+        public bool IsNull => Handle == 0;
+        public static implicit operator void*(IOBluetoothRFCOMMChannelRef value) => (void*)value.Handle;
+        public static explicit operator IOBluetoothRFCOMMChannelRef(void* pointer) => new((nint)pointer);
+    }
+    /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
+    public readonly partial record struct IOBluetoothSDPServiceRecordRef(nint Handle)
+    {
+        public bool IsNull => Handle == 0;
+        public static implicit operator void*(IOBluetoothSDPServiceRecordRef value) => (void*)value.Handle;
+        public static explicit operator IOBluetoothSDPServiceRecordRef(void* pointer) => new((nint)pointer);
+    }
+    /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
+    public readonly partial record struct IOBluetoothSDPUUIDRef(nint Handle)
+    {
+        public bool IsNull => Handle == 0;
+        public static implicit operator void*(IOBluetoothSDPUUIDRef value) => (void*)value.Handle;
+        public static explicit operator IOBluetoothSDPUUIDRef(void* pointer) => new((nint)pointer);
+    }
+    /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
+    public readonly partial record struct IOBluetoothSDPDataElementRef(nint Handle)
+    {
+        public bool IsNull => Handle == 0;
+        public static implicit operator void*(IOBluetoothSDPDataElementRef value) => (void*)value.Handle;
+        public static explicit operator IOBluetoothSDPDataElementRef(void* pointer) => new((nint)pointer);
+    }
+    /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
+    public readonly partial record struct IOBluetoothUserNotificationRef(nint Handle)
+    {
+        public bool IsNull => Handle == 0;
+        public static implicit operator void*(IOBluetoothUserNotificationRef value) => (void*)value.Handle;
+        public static explicit operator IOBluetoothUserNotificationRef(void* pointer) => new((nint)pointer);
+    }
+    /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
+    public readonly partial record struct OBEXSessionRef(nint Handle)
+    {
+        public bool IsNull => Handle == 0;
+        public static implicit operator void*(OBEXSessionRef value) => (void*)value.Handle;
+        public static explicit operator OBEXSessionRef(void* pointer) => new((nint)pointer);
+    }
+    /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
+    public readonly partial record struct PrivOBEXSessionDataRef(nint Handle)
+    {
+        public bool IsNull => Handle == 0;
+        public static implicit operator void*(PrivOBEXSessionDataRef value) => (void*)value.Handle;
+        public static explicit operator PrivOBEXSessionDataRef(void* pointer) => new((nint)pointer);
+    }
     public static NSObjectCategory AsIOBluetooth(this ObjCRuntime.NSObject value) => new(value.Handle);
     public readonly partial struct NSObjectCategory(nint handle) : ObjCRuntime.IObjCObject, IEquatable<NSObjectCategory>
     {
@@ -4119,11 +4189,11 @@ public static unsafe partial class IOBluetooth
         public int WriteLength(void* data, ushort length) =>
             PommeFrameworksDispatch.msg_nint_nint_ptr_ushort_int(Handle, ObjCRuntime.Selector(ref Cache_WriteLength.Value, Native.Library, "write:length:"u8), data, length);
         private static class Cache_WithL2CAPChannelRef { internal static nint Value; }
-        public static IOBluetooth.IOBluetoothL2CAPChannel WithL2CAPChannelRef(void* l2capChannelRef) =>
+        public static IOBluetooth.IOBluetoothL2CAPChannel WithL2CAPChannelRef(IOBluetooth.IOBluetoothL2CAPChannelRef l2capChannelRef) =>
             new IOBluetooth.IOBluetoothL2CAPChannel(PommeFrameworksDispatch.msg_nint_nint_ptr_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_WithL2CAPChannelRef.Value, Native.Library, "withL2CAPChannelRef:"u8), l2capChannelRef));
         private static class Cache_GetL2CAPChannelRef { internal static nint Value; }
-        public void* GetL2CAPChannelRef() =>
-            PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_GetL2CAPChannelRef.Value, Native.Library, "getL2CAPChannelRef"u8));
+        public IOBluetooth.IOBluetoothL2CAPChannelRef GetL2CAPChannelRef() =>
+            (IOBluetooth.IOBluetoothL2CAPChannelRef)PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_GetL2CAPChannelRef.Value, Native.Library, "getL2CAPChannelRef"u8));
         private static class Cache_FileTransferServicesConnectionCompleteError { internal static nint Value; }
         public void FileTransferServicesConnectionCompleteError(IOBluetooth.OBEXFileTransferServices inServices, int inError) =>
             PommeFrameworksDispatch.msg_nint_nint_nint_int_void(Handle, ObjCRuntime.Selector(ref Cache_FileTransferServicesConnectionCompleteError.Value, Native.Library, "fileTransferServicesConnectionComplete:error:"u8), inServices.Handle, inError);
@@ -5132,22 +5202,22 @@ public static unsafe partial class IOBluetooth
     public const uint kBluetoothSDPDataElementTypeReservedStart = unchecked((uint)9);
     public const uint kBluetoothSDPDataElementTypeReservedEnd = unchecked((uint)31);
     private static class Cache_IOBluetoothIgnoreHIDDevice { internal static nint Value; }
-    public static void IOBluetoothIgnoreHIDDevice(void* device) =>
+    public static void IOBluetoothIgnoreHIDDevice(IOBluetooth.IOBluetoothDeviceRef device) =>
         PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_IOBluetoothIgnoreHIDDevice.Value, Native.Library, "IOBluetoothIgnoreHIDDevice"), device, "IOBluetoothIgnoreHIDDevice");
     private static class Cache_IOBluetoothRemoveIgnoredHIDDevice { internal static nint Value; }
-    public static void IOBluetoothRemoveIgnoredHIDDevice(void* device) =>
+    public static void IOBluetoothRemoveIgnoredHIDDevice(IOBluetooth.IOBluetoothDeviceRef device) =>
         PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_IOBluetoothRemoveIgnoredHIDDevice.Value, Native.Library, "IOBluetoothRemoveIgnoredHIDDevice"), device, "IOBluetoothRemoveIgnoredHIDDevice");
     private static class Cache_IOBluetoothUserNotificationUnregister { internal static nint Value; }
-    public static void IOBluetoothUserNotificationUnregister(void* notificationRef) =>
+    public static void IOBluetoothUserNotificationUnregister(IOBluetooth.IOBluetoothUserNotificationRef notificationRef) =>
         PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_IOBluetoothUserNotificationUnregister.Value, Native.Library, "IOBluetoothUserNotificationUnregister"), notificationRef, "IOBluetoothUserNotificationUnregister");
     private static class Cache_IOBluetoothL2CAPChannelRegisterForChannelCloseNotification { internal static nint Value; }
-    public static void* IOBluetoothL2CAPChannelRegisterForChannelCloseNotification(void* channel, void* callback, void* inRefCon) =>
-        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_IOBluetoothL2CAPChannelRegisterForChannelCloseNotification.Value, Native.Library, "IOBluetoothL2CAPChannelRegisterForChannelCloseNotification"), channel, callback, inRefCon, "IOBluetoothL2CAPChannelRegisterForChannelCloseNotification");
+    public static IOBluetooth.IOBluetoothUserNotificationRef IOBluetoothL2CAPChannelRegisterForChannelCloseNotification(IOBluetooth.IOBluetoothL2CAPChannelRef channel, void* callback, void* inRefCon) =>
+        (IOBluetooth.IOBluetoothUserNotificationRef)PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_IOBluetoothL2CAPChannelRegisterForChannelCloseNotification.Value, Native.Library, "IOBluetoothL2CAPChannelRegisterForChannelCloseNotification"), channel, callback, inRefCon, "IOBluetoothL2CAPChannelRegisterForChannelCloseNotification");
     private static class Cache_IOBluetoothAddSCOAudioDevice { internal static nint Value; }
-    public static int IOBluetoothAddSCOAudioDevice(void* device, void* configDict) =>
+    public static int IOBluetoothAddSCOAudioDevice(IOBluetooth.IOBluetoothDeviceRef device, CoreFoundation.CFDictionaryRef configDict) =>
         PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_IOBluetoothAddSCOAudioDevice.Value, Native.Library, "IOBluetoothAddSCOAudioDevice"), device, configDict, "IOBluetoothAddSCOAudioDevice");
     private static class Cache_IOBluetoothRemoveSCOAudioDevice { internal static nint Value; }
-    public static int IOBluetoothRemoveSCOAudioDevice(void* device) =>
+    public static int IOBluetoothRemoveSCOAudioDevice(IOBluetooth.IOBluetoothDeviceRef device) =>
         PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_IOBluetoothRemoveSCOAudioDevice.Value, Native.Library, "IOBluetoothRemoveSCOAudioDevice"), device, "IOBluetoothRemoveSCOAudioDevice");
     private static class Cache_IOBluetoothNSStringToDeviceAddress { internal static nint Value; }
     public static int IOBluetoothNSStringToDeviceAddress(Foundation.NSString inNameString, IOBluetooth.BluetoothDeviceAddress* outDeviceAddress) =>
@@ -5186,136 +5256,136 @@ public static unsafe partial class IOBluetooth
     public static long IOBluetoothFindNumberOfRegistryEntriesOfClassName(sbyte* deviceType) =>
         PommeFrameworksDispatch.call_ptr_long(ObjCRuntime.Export(ref Cache_IOBluetoothFindNumberOfRegistryEntriesOfClassName.Value, Native.Library, "IOBluetoothFindNumberOfRegistryEntriesOfClassName"), deviceType, "IOBluetoothFindNumberOfRegistryEntriesOfClassName");
     private static class Cache_OBEXSessionDelete { internal static nint Value; }
-    public static int OBEXSessionDelete(void* inSessionRef) =>
+    public static int OBEXSessionDelete(IOBluetooth.OBEXSessionRef inSessionRef) =>
         PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_OBEXSessionDelete.Value, Native.Library, "OBEXSessionDelete"), inSessionRef, "OBEXSessionDelete");
     private static class Cache_OBEXSessionHasOpenOBEXConnection { internal static nint Value; }
-    public static int OBEXSessionHasOpenOBEXConnection(void* inSessionRef, byte* outIsConnected) =>
+    public static int OBEXSessionHasOpenOBEXConnection(IOBluetooth.OBEXSessionRef inSessionRef, byte* outIsConnected) =>
         PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_OBEXSessionHasOpenOBEXConnection.Value, Native.Library, "OBEXSessionHasOpenOBEXConnection"), inSessionRef, outIsConnected, "OBEXSessionHasOpenOBEXConnection");
     private static class Cache_OBEXSessionGetMaxPacketLength { internal static nint Value; }
-    public static int OBEXSessionGetMaxPacketLength(void* inSessionRef, ushort* outLength) =>
+    public static int OBEXSessionGetMaxPacketLength(IOBluetooth.OBEXSessionRef inSessionRef, ushort* outLength) =>
         PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_OBEXSessionGetMaxPacketLength.Value, Native.Library, "OBEXSessionGetMaxPacketLength"), inSessionRef, outLength, "OBEXSessionGetMaxPacketLength");
     private static class Cache_OBEXSessionGetAvailableCommandPayloadLength { internal static nint Value; }
-    public static int OBEXSessionGetAvailableCommandPayloadLength(void* inSessionRef, byte inOpCode, ushort* outLength) =>
+    public static int OBEXSessionGetAvailableCommandPayloadLength(IOBluetooth.OBEXSessionRef inSessionRef, byte inOpCode, ushort* outLength) =>
         PommeFrameworksDispatch.call_ptr_byte_ptr_int(ObjCRuntime.Export(ref Cache_OBEXSessionGetAvailableCommandPayloadLength.Value, Native.Library, "OBEXSessionGetAvailableCommandPayloadLength"), inSessionRef, inOpCode, outLength, "OBEXSessionGetAvailableCommandPayloadLength");
     private static class Cache_OBEXSessionGetAvailableCommandResponsePayloadLength { internal static nint Value; }
-    public static int OBEXSessionGetAvailableCommandResponsePayloadLength(void* inSessionRef, byte inOpCode, ushort* outLength) =>
+    public static int OBEXSessionGetAvailableCommandResponsePayloadLength(IOBluetooth.OBEXSessionRef inSessionRef, byte inOpCode, ushort* outLength) =>
         PommeFrameworksDispatch.call_ptr_byte_ptr_int(ObjCRuntime.Export(ref Cache_OBEXSessionGetAvailableCommandResponsePayloadLength.Value, Native.Library, "OBEXSessionGetAvailableCommandResponsePayloadLength"), inSessionRef, inOpCode, outLength, "OBEXSessionGetAvailableCommandResponsePayloadLength");
     private static class Cache_OBEXSessionConnect { internal static nint Value; }
-    public static int OBEXSessionConnect(void* inSessionRef, byte inFlags, ushort inMaxPacketLength, void* inOptionalHeaders, nuint inOptionalHeadersLength, void* inCallback, void* inUserRefCon) =>
+    public static int OBEXSessionConnect(IOBluetooth.OBEXSessionRef inSessionRef, byte inFlags, ushort inMaxPacketLength, void* inOptionalHeaders, nuint inOptionalHeadersLength, void* inCallback, void* inUserRefCon) =>
         PommeFrameworksDispatch.call_ptr_byte_ushort_ptr_nuint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_OBEXSessionConnect.Value, Native.Library, "OBEXSessionConnect"), inSessionRef, inFlags, inMaxPacketLength, inOptionalHeaders, inOptionalHeadersLength, inCallback, inUserRefCon, "OBEXSessionConnect");
     private static class Cache_OBEXSessionDisconnect { internal static nint Value; }
-    public static int OBEXSessionDisconnect(void* inSessionRef, void* inOptionalHeaders, nuint inOptionalHeadersLength, void* inCallback, void* inUserRefCon) =>
+    public static int OBEXSessionDisconnect(IOBluetooth.OBEXSessionRef inSessionRef, void* inOptionalHeaders, nuint inOptionalHeadersLength, void* inCallback, void* inUserRefCon) =>
         PommeFrameworksDispatch.call_ptr_ptr_nuint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_OBEXSessionDisconnect.Value, Native.Library, "OBEXSessionDisconnect"), inSessionRef, inOptionalHeaders, inOptionalHeadersLength, inCallback, inUserRefCon, "OBEXSessionDisconnect");
     private static class Cache_OBEXSessionPut { internal static nint Value; }
-    public static int OBEXSessionPut(void* inSessionRef, byte inIsFinalChunk, void* inHeadersData, nuint inHeadersDataLength, void* inBodyData, nuint inBodyDataLength, void* inCallback, void* inUserRefCon) =>
+    public static int OBEXSessionPut(IOBluetooth.OBEXSessionRef inSessionRef, byte inIsFinalChunk, void* inHeadersData, nuint inHeadersDataLength, void* inBodyData, nuint inBodyDataLength, void* inCallback, void* inUserRefCon) =>
         PommeFrameworksDispatch.call_ptr_byte_ptr_nuint_ptr_nuint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_OBEXSessionPut.Value, Native.Library, "OBEXSessionPut"), inSessionRef, inIsFinalChunk, inHeadersData, inHeadersDataLength, inBodyData, inBodyDataLength, inCallback, inUserRefCon, "OBEXSessionPut");
     private static class Cache_OBEXSessionGet { internal static nint Value; }
-    public static int OBEXSessionGet(void* inSessionRef, byte inIsFinalChunk, void* inHeadersData, nuint inHeadersDataLength, void* inCallback, void* inUserRefCon) =>
+    public static int OBEXSessionGet(IOBluetooth.OBEXSessionRef inSessionRef, byte inIsFinalChunk, void* inHeadersData, nuint inHeadersDataLength, void* inCallback, void* inUserRefCon) =>
         PommeFrameworksDispatch.call_ptr_byte_ptr_nuint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_OBEXSessionGet.Value, Native.Library, "OBEXSessionGet"), inSessionRef, inIsFinalChunk, inHeadersData, inHeadersDataLength, inCallback, inUserRefCon, "OBEXSessionGet");
     private static class Cache_OBEXSessionAbort { internal static nint Value; }
-    public static int OBEXSessionAbort(void* inSessionRef, void* inOptionalHeaders, nuint inOptionalHeadersLength, void* inCallback, void* inUserRefCon) =>
+    public static int OBEXSessionAbort(IOBluetooth.OBEXSessionRef inSessionRef, void* inOptionalHeaders, nuint inOptionalHeadersLength, void* inCallback, void* inUserRefCon) =>
         PommeFrameworksDispatch.call_ptr_ptr_nuint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_OBEXSessionAbort.Value, Native.Library, "OBEXSessionAbort"), inSessionRef, inOptionalHeaders, inOptionalHeadersLength, inCallback, inUserRefCon, "OBEXSessionAbort");
     private static class Cache_OBEXSessionSetPath { internal static nint Value; }
-    public static int OBEXSessionSetPath(void* inSessionRef, byte inFlags, byte inConstants, void* inOptionalHeaders, nuint inOptionalHeadersLength, void* inCallback, void* inUserRefCon) =>
+    public static int OBEXSessionSetPath(IOBluetooth.OBEXSessionRef inSessionRef, byte inFlags, byte inConstants, void* inOptionalHeaders, nuint inOptionalHeadersLength, void* inCallback, void* inUserRefCon) =>
         PommeFrameworksDispatch.call_ptr_byte_byte_ptr_nuint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_OBEXSessionSetPath.Value, Native.Library, "OBEXSessionSetPath"), inSessionRef, inFlags, inConstants, inOptionalHeaders, inOptionalHeadersLength, inCallback, inUserRefCon, "OBEXSessionSetPath");
     private static class Cache_OBEXSessionConnectResponse { internal static nint Value; }
-    public static int OBEXSessionConnectResponse(void* inSessionRef, byte inResponseOpCode, byte inFlags, ushort inMaxPacketLength, void* inOptionalHeaders, nuint inOptionalHeadersLength, void* inCallback, void* inUserRefCon) =>
+    public static int OBEXSessionConnectResponse(IOBluetooth.OBEXSessionRef inSessionRef, byte inResponseOpCode, byte inFlags, ushort inMaxPacketLength, void* inOptionalHeaders, nuint inOptionalHeadersLength, void* inCallback, void* inUserRefCon) =>
         PommeFrameworksDispatch.call_ptr_byte_byte_ushort_ptr_nuint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_OBEXSessionConnectResponse.Value, Native.Library, "OBEXSessionConnectResponse"), inSessionRef, inResponseOpCode, inFlags, inMaxPacketLength, inOptionalHeaders, inOptionalHeadersLength, inCallback, inUserRefCon, "OBEXSessionConnectResponse");
     private static class Cache_OBEXSessionDisconnectResponse { internal static nint Value; }
-    public static int OBEXSessionDisconnectResponse(void* inSessionRef, byte inResponseOpCode, void* inOptionalHeaders, nuint inOptionalHeadersLength, void* inCallback, void* inUserRefCon) =>
+    public static int OBEXSessionDisconnectResponse(IOBluetooth.OBEXSessionRef inSessionRef, byte inResponseOpCode, void* inOptionalHeaders, nuint inOptionalHeadersLength, void* inCallback, void* inUserRefCon) =>
         PommeFrameworksDispatch.call_ptr_byte_ptr_nuint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_OBEXSessionDisconnectResponse.Value, Native.Library, "OBEXSessionDisconnectResponse"), inSessionRef, inResponseOpCode, inOptionalHeaders, inOptionalHeadersLength, inCallback, inUserRefCon, "OBEXSessionDisconnectResponse");
     private static class Cache_OBEXSessionGetResponse { internal static nint Value; }
-    public static int OBEXSessionGetResponse(void* inSessionRef, byte inResponseOpCode, void* inOptionalHeaders, nuint inOptionalHeadersLength, void* inCallback, void* inUserRefCon) =>
+    public static int OBEXSessionGetResponse(IOBluetooth.OBEXSessionRef inSessionRef, byte inResponseOpCode, void* inOptionalHeaders, nuint inOptionalHeadersLength, void* inCallback, void* inUserRefCon) =>
         PommeFrameworksDispatch.call_ptr_byte_ptr_nuint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_OBEXSessionGetResponse.Value, Native.Library, "OBEXSessionGetResponse"), inSessionRef, inResponseOpCode, inOptionalHeaders, inOptionalHeadersLength, inCallback, inUserRefCon, "OBEXSessionGetResponse");
     private static class Cache_OBEXSessionPutResponse { internal static nint Value; }
-    public static int OBEXSessionPutResponse(void* inSessionRef, byte inResponseOpCode, void* inOptionalHeaders, nuint inOptionalHeadersLength, void* inCallback, void* inUserRefCon) =>
+    public static int OBEXSessionPutResponse(IOBluetooth.OBEXSessionRef inSessionRef, byte inResponseOpCode, void* inOptionalHeaders, nuint inOptionalHeadersLength, void* inCallback, void* inUserRefCon) =>
         PommeFrameworksDispatch.call_ptr_byte_ptr_nuint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_OBEXSessionPutResponse.Value, Native.Library, "OBEXSessionPutResponse"), inSessionRef, inResponseOpCode, inOptionalHeaders, inOptionalHeadersLength, inCallback, inUserRefCon, "OBEXSessionPutResponse");
     private static class Cache_OBEXSessionAbortResponse { internal static nint Value; }
-    public static int OBEXSessionAbortResponse(void* inSessionRef, byte inResponseOpCode, void* inOptionalHeaders, nuint inOptionalHeadersLength, void* inCallback, void* inUserRefCon) =>
+    public static int OBEXSessionAbortResponse(IOBluetooth.OBEXSessionRef inSessionRef, byte inResponseOpCode, void* inOptionalHeaders, nuint inOptionalHeadersLength, void* inCallback, void* inUserRefCon) =>
         PommeFrameworksDispatch.call_ptr_byte_ptr_nuint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_OBEXSessionAbortResponse.Value, Native.Library, "OBEXSessionAbortResponse"), inSessionRef, inResponseOpCode, inOptionalHeaders, inOptionalHeadersLength, inCallback, inUserRefCon, "OBEXSessionAbortResponse");
     private static class Cache_OBEXSessionSetPathResponse { internal static nint Value; }
-    public static int OBEXSessionSetPathResponse(void* inSessionRef, byte inResponseOpCode, void* inOptionalHeaders, nuint inOptionalHeadersLength, void* inCallback, void* inUserRefCon) =>
+    public static int OBEXSessionSetPathResponse(IOBluetooth.OBEXSessionRef inSessionRef, byte inResponseOpCode, void* inOptionalHeaders, nuint inOptionalHeadersLength, void* inCallback, void* inUserRefCon) =>
         PommeFrameworksDispatch.call_ptr_byte_ptr_nuint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_OBEXSessionSetPathResponse.Value, Native.Library, "OBEXSessionSetPathResponse"), inSessionRef, inResponseOpCode, inOptionalHeaders, inOptionalHeadersLength, inCallback, inUserRefCon, "OBEXSessionSetPathResponse");
     private static class Cache_OBEXSessionSetServerCallback { internal static nint Value; }
-    public static int OBEXSessionSetServerCallback(void* inSessionRef, void* inCallback, void* inUserRefCon) =>
+    public static int OBEXSessionSetServerCallback(IOBluetooth.OBEXSessionRef inSessionRef, void* inCallback, void* inUserRefCon) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_OBEXSessionSetServerCallback.Value, Native.Library, "OBEXSessionSetServerCallback"), inSessionRef, inCallback, inUserRefCon, "OBEXSessionSetServerCallback");
     private static class Cache_OBEXCreateVCard { internal static nint Value; }
-    public static void* OBEXCreateVCard(void* inFirstName, uint inFirstNameLength, void* inLastName, uint inLastNameLength, void* inFriendlyName, uint inFriendlyNameLength, void* inNameCharset, uint inNameCharsetLength, void* inHomePhone, uint inHomePhoneLength, void* inWorkPhone, uint inWorkPhoneLength, void* inCellPhone, uint inCellPhoneLength, void* inFaxPhone, uint inFaxPhoneLength, void* inEMailAddress, uint inEMailAddressLength, void* inEMailAddressCharset, uint inEMailAddressCharsetLength, void* inOrganization, uint inOrganizationLength, void* inOrganizationCharset, uint inOrganizationCharsetLength, void* inTitle, uint inTitleLength, void* inTitleCharset, uint inTitleCharsetLength) =>
-        PommeFrameworksDispatch.call_ptr_uint_ptr_uint_ptr_uint_ptr_uint_ptr_uint_ptr_uint_ptr_uint_ptr_uint_ptr_uint_ptr_uint_ptr_uint_ptr_uint_ptr_uint_ptr_uint_ptr(ObjCRuntime.Export(ref Cache_OBEXCreateVCard.Value, Native.Library, "OBEXCreateVCard"), inFirstName, inFirstNameLength, inLastName, inLastNameLength, inFriendlyName, inFriendlyNameLength, inNameCharset, inNameCharsetLength, inHomePhone, inHomePhoneLength, inWorkPhone, inWorkPhoneLength, inCellPhone, inCellPhoneLength, inFaxPhone, inFaxPhoneLength, inEMailAddress, inEMailAddressLength, inEMailAddressCharset, inEMailAddressCharsetLength, inOrganization, inOrganizationLength, inOrganizationCharset, inOrganizationCharsetLength, inTitle, inTitleLength, inTitleCharset, inTitleCharsetLength, "OBEXCreateVCard");
+    public static CoreFoundation.CFDataRef OBEXCreateVCard(void* inFirstName, uint inFirstNameLength, void* inLastName, uint inLastNameLength, void* inFriendlyName, uint inFriendlyNameLength, void* inNameCharset, uint inNameCharsetLength, void* inHomePhone, uint inHomePhoneLength, void* inWorkPhone, uint inWorkPhoneLength, void* inCellPhone, uint inCellPhoneLength, void* inFaxPhone, uint inFaxPhoneLength, void* inEMailAddress, uint inEMailAddressLength, void* inEMailAddressCharset, uint inEMailAddressCharsetLength, void* inOrganization, uint inOrganizationLength, void* inOrganizationCharset, uint inOrganizationCharsetLength, void* inTitle, uint inTitleLength, void* inTitleCharset, uint inTitleCharsetLength) =>
+        (CoreFoundation.CFDataRef)PommeFrameworksDispatch.call_ptr_uint_ptr_uint_ptr_uint_ptr_uint_ptr_uint_ptr_uint_ptr_uint_ptr_uint_ptr_uint_ptr_uint_ptr_uint_ptr_uint_ptr_uint_ptr_uint_ptr(ObjCRuntime.Export(ref Cache_OBEXCreateVCard.Value, Native.Library, "OBEXCreateVCard"), inFirstName, inFirstNameLength, inLastName, inLastNameLength, inFriendlyName, inFriendlyNameLength, inNameCharset, inNameCharsetLength, inHomePhone, inHomePhoneLength, inWorkPhone, inWorkPhoneLength, inCellPhone, inCellPhoneLength, inFaxPhone, inFaxPhoneLength, inEMailAddress, inEMailAddressLength, inEMailAddressCharset, inEMailAddressCharsetLength, inOrganization, inOrganizationLength, inOrganizationCharset, inOrganizationCharsetLength, inTitle, inTitleLength, inTitleCharset, inTitleCharsetLength, "OBEXCreateVCard");
     private static class Cache_OBEXCreateVEvent { internal static nint Value; }
-    public static void* OBEXCreateVEvent(sbyte* inCharset, uint inCharsetLength, sbyte* inEncoding, uint inEncodingLength, sbyte* inEventStartDate, uint inEventStartDateLength, sbyte* inEventEndDate, uint inEventEndDateLength, sbyte* inAlarmDate, uint inAlarmDateLength, sbyte* inCategory, uint inCategoryLength, sbyte* inSummary, uint inSummaryLength, sbyte* inLocation, uint inLocationLength, sbyte* inXIRMCLUID, uint inXIRMCLUIDLength) =>
-        PommeFrameworksDispatch.call_ptr_uint_ptr_uint_ptr_uint_ptr_uint_ptr_uint_ptr_uint_ptr_uint_ptr_uint_ptr_uint_ptr(ObjCRuntime.Export(ref Cache_OBEXCreateVEvent.Value, Native.Library, "OBEXCreateVEvent"), inCharset, inCharsetLength, inEncoding, inEncodingLength, inEventStartDate, inEventStartDateLength, inEventEndDate, inEventEndDateLength, inAlarmDate, inAlarmDateLength, inCategory, inCategoryLength, inSummary, inSummaryLength, inLocation, inLocationLength, inXIRMCLUID, inXIRMCLUIDLength, "OBEXCreateVEvent");
+    public static CoreFoundation.CFDataRef OBEXCreateVEvent(sbyte* inCharset, uint inCharsetLength, sbyte* inEncoding, uint inEncodingLength, sbyte* inEventStartDate, uint inEventStartDateLength, sbyte* inEventEndDate, uint inEventEndDateLength, sbyte* inAlarmDate, uint inAlarmDateLength, sbyte* inCategory, uint inCategoryLength, sbyte* inSummary, uint inSummaryLength, sbyte* inLocation, uint inLocationLength, sbyte* inXIRMCLUID, uint inXIRMCLUIDLength) =>
+        (CoreFoundation.CFDataRef)PommeFrameworksDispatch.call_ptr_uint_ptr_uint_ptr_uint_ptr_uint_ptr_uint_ptr_uint_ptr_uint_ptr_uint_ptr_uint_ptr(ObjCRuntime.Export(ref Cache_OBEXCreateVEvent.Value, Native.Library, "OBEXCreateVEvent"), inCharset, inCharsetLength, inEncoding, inEncodingLength, inEventStartDate, inEventStartDateLength, inEventEndDate, inEventEndDateLength, inAlarmDate, inAlarmDateLength, inCategory, inCategoryLength, inSummary, inSummaryLength, inLocation, inLocationLength, inXIRMCLUID, inXIRMCLUIDLength, "OBEXCreateVEvent");
     private static class Cache_OBEXGetHeaders { internal static nint Value; }
-    public static void* OBEXGetHeaders(void* inData, nuint inDataSize) =>
-        PommeFrameworksDispatch.call_ptr_nuint_ptr(ObjCRuntime.Export(ref Cache_OBEXGetHeaders.Value, Native.Library, "OBEXGetHeaders"), inData, inDataSize, "OBEXGetHeaders");
+    public static CoreFoundation.CFDictionaryRef OBEXGetHeaders(void* inData, nuint inDataSize) =>
+        (CoreFoundation.CFDictionaryRef)PommeFrameworksDispatch.call_ptr_nuint_ptr(ObjCRuntime.Export(ref Cache_OBEXGetHeaders.Value, Native.Library, "OBEXGetHeaders"), inData, inDataSize, "OBEXGetHeaders");
     private static class Cache_OBEXHeadersToBytes { internal static nint Value; }
-    public static void* OBEXHeadersToBytes(void* dictionaryOfHeaders) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_OBEXHeadersToBytes.Value, Native.Library, "OBEXHeadersToBytes"), dictionaryOfHeaders, "OBEXHeadersToBytes");
+    public static CoreFoundation.CFMutableDataRef OBEXHeadersToBytes(CoreFoundation.CFDictionaryRef dictionaryOfHeaders) =>
+        (CoreFoundation.CFMutableDataRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_OBEXHeadersToBytes.Value, Native.Library, "OBEXHeadersToBytes"), dictionaryOfHeaders, "OBEXHeadersToBytes");
     private static class Cache_OBEXAddNameHeader { internal static nint Value; }
-    public static int OBEXAddNameHeader(void* name, void* dictRef) =>
+    public static int OBEXAddNameHeader(CoreFoundation.CFStringRef name, CoreFoundation.CFMutableDictionaryRef dictRef) =>
         PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_OBEXAddNameHeader.Value, Native.Library, "OBEXAddNameHeader"), name, dictRef, "OBEXAddNameHeader");
     private static class Cache_OBEXAddDescriptionHeader { internal static nint Value; }
-    public static int OBEXAddDescriptionHeader(void* description, void* dictRef) =>
+    public static int OBEXAddDescriptionHeader(CoreFoundation.CFStringRef description, CoreFoundation.CFMutableDictionaryRef dictRef) =>
         PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_OBEXAddDescriptionHeader.Value, Native.Library, "OBEXAddDescriptionHeader"), description, dictRef, "OBEXAddDescriptionHeader");
     private static class Cache_OBEXAddCountHeader { internal static nint Value; }
-    public static int OBEXAddCountHeader(uint count, void* dictRef) =>
+    public static int OBEXAddCountHeader(uint count, CoreFoundation.CFMutableDictionaryRef dictRef) =>
         PommeFrameworksDispatch.call_uint_ptr_int(ObjCRuntime.Export(ref Cache_OBEXAddCountHeader.Value, Native.Library, "OBEXAddCountHeader"), count, dictRef, "OBEXAddCountHeader");
     private static class Cache_OBEXAddTime4ByteHeader { internal static nint Value; }
-    public static int OBEXAddTime4ByteHeader(uint time4Byte, void* dictRef) =>
+    public static int OBEXAddTime4ByteHeader(uint time4Byte, CoreFoundation.CFMutableDictionaryRef dictRef) =>
         PommeFrameworksDispatch.call_uint_ptr_int(ObjCRuntime.Export(ref Cache_OBEXAddTime4ByteHeader.Value, Native.Library, "OBEXAddTime4ByteHeader"), time4Byte, dictRef, "OBEXAddTime4ByteHeader");
     private static class Cache_OBEXAddLengthHeader { internal static nint Value; }
-    public static int OBEXAddLengthHeader(uint length, void* dictRef) =>
+    public static int OBEXAddLengthHeader(uint length, CoreFoundation.CFMutableDictionaryRef dictRef) =>
         PommeFrameworksDispatch.call_uint_ptr_int(ObjCRuntime.Export(ref Cache_OBEXAddLengthHeader.Value, Native.Library, "OBEXAddLengthHeader"), length, dictRef, "OBEXAddLengthHeader");
     private static class Cache_OBEXAddTypeHeader { internal static nint Value; }
-    public static int OBEXAddTypeHeader(void* type, void* dictRef) =>
+    public static int OBEXAddTypeHeader(CoreFoundation.CFStringRef type, CoreFoundation.CFMutableDictionaryRef dictRef) =>
         PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_OBEXAddTypeHeader.Value, Native.Library, "OBEXAddTypeHeader"), type, dictRef, "OBEXAddTypeHeader");
     private static class Cache_OBEXAddTimeISOHeader { internal static nint Value; }
-    public static int OBEXAddTimeISOHeader(void* inHeaderData, uint inHeaderDataLength, void* dictRef) =>
+    public static int OBEXAddTimeISOHeader(void* inHeaderData, uint inHeaderDataLength, CoreFoundation.CFMutableDictionaryRef dictRef) =>
         PommeFrameworksDispatch.call_ptr_uint_ptr_int(ObjCRuntime.Export(ref Cache_OBEXAddTimeISOHeader.Value, Native.Library, "OBEXAddTimeISOHeader"), inHeaderData, inHeaderDataLength, dictRef, "OBEXAddTimeISOHeader");
     private static class Cache_OBEXAddTargetHeader { internal static nint Value; }
-    public static int OBEXAddTargetHeader(void* inHeaderData, uint inHeaderDataLength, void* dictRef) =>
+    public static int OBEXAddTargetHeader(void* inHeaderData, uint inHeaderDataLength, CoreFoundation.CFMutableDictionaryRef dictRef) =>
         PommeFrameworksDispatch.call_ptr_uint_ptr_int(ObjCRuntime.Export(ref Cache_OBEXAddTargetHeader.Value, Native.Library, "OBEXAddTargetHeader"), inHeaderData, inHeaderDataLength, dictRef, "OBEXAddTargetHeader");
     private static class Cache_OBEXAddHTTPHeader { internal static nint Value; }
-    public static int OBEXAddHTTPHeader(void* inHeaderData, uint inHeaderDataLength, void* dictRef) =>
+    public static int OBEXAddHTTPHeader(void* inHeaderData, uint inHeaderDataLength, CoreFoundation.CFMutableDictionaryRef dictRef) =>
         PommeFrameworksDispatch.call_ptr_uint_ptr_int(ObjCRuntime.Export(ref Cache_OBEXAddHTTPHeader.Value, Native.Library, "OBEXAddHTTPHeader"), inHeaderData, inHeaderDataLength, dictRef, "OBEXAddHTTPHeader");
     private static class Cache_OBEXAddBodyHeader { internal static nint Value; }
-    public static int OBEXAddBodyHeader(void* inHeaderData, uint inHeaderDataLength, byte isEndOfBody, void* dictRef) =>
+    public static int OBEXAddBodyHeader(void* inHeaderData, uint inHeaderDataLength, byte isEndOfBody, CoreFoundation.CFMutableDictionaryRef dictRef) =>
         PommeFrameworksDispatch.call_ptr_uint_byte_ptr_int(ObjCRuntime.Export(ref Cache_OBEXAddBodyHeader.Value, Native.Library, "OBEXAddBodyHeader"), inHeaderData, inHeaderDataLength, isEndOfBody, dictRef, "OBEXAddBodyHeader");
     private static class Cache_OBEXAddWhoHeader { internal static nint Value; }
-    public static int OBEXAddWhoHeader(void* inHeaderData, uint inHeaderDataLength, void* dictRef) =>
+    public static int OBEXAddWhoHeader(void* inHeaderData, uint inHeaderDataLength, CoreFoundation.CFMutableDictionaryRef dictRef) =>
         PommeFrameworksDispatch.call_ptr_uint_ptr_int(ObjCRuntime.Export(ref Cache_OBEXAddWhoHeader.Value, Native.Library, "OBEXAddWhoHeader"), inHeaderData, inHeaderDataLength, dictRef, "OBEXAddWhoHeader");
     private static class Cache_OBEXAddConnectionIDHeader { internal static nint Value; }
-    public static int OBEXAddConnectionIDHeader(void* inHeaderData, uint inHeaderDataLength, void* dictRef) =>
+    public static int OBEXAddConnectionIDHeader(void* inHeaderData, uint inHeaderDataLength, CoreFoundation.CFMutableDictionaryRef dictRef) =>
         PommeFrameworksDispatch.call_ptr_uint_ptr_int(ObjCRuntime.Export(ref Cache_OBEXAddConnectionIDHeader.Value, Native.Library, "OBEXAddConnectionIDHeader"), inHeaderData, inHeaderDataLength, dictRef, "OBEXAddConnectionIDHeader");
     private static class Cache_OBEXAddApplicationParameterHeader { internal static nint Value; }
-    public static int OBEXAddApplicationParameterHeader(void* inHeaderData, uint inHeaderDataLength, void* dictRef) =>
+    public static int OBEXAddApplicationParameterHeader(void* inHeaderData, uint inHeaderDataLength, CoreFoundation.CFMutableDictionaryRef dictRef) =>
         PommeFrameworksDispatch.call_ptr_uint_ptr_int(ObjCRuntime.Export(ref Cache_OBEXAddApplicationParameterHeader.Value, Native.Library, "OBEXAddApplicationParameterHeader"), inHeaderData, inHeaderDataLength, dictRef, "OBEXAddApplicationParameterHeader");
     private static class Cache_OBEXAddByteSequenceHeader { internal static nint Value; }
-    public static int OBEXAddByteSequenceHeader(void* inHeaderData, uint inHeaderDataLength, void* dictRef) =>
+    public static int OBEXAddByteSequenceHeader(void* inHeaderData, uint inHeaderDataLength, CoreFoundation.CFMutableDictionaryRef dictRef) =>
         PommeFrameworksDispatch.call_ptr_uint_ptr_int(ObjCRuntime.Export(ref Cache_OBEXAddByteSequenceHeader.Value, Native.Library, "OBEXAddByteSequenceHeader"), inHeaderData, inHeaderDataLength, dictRef, "OBEXAddByteSequenceHeader");
     private static class Cache_OBEXAddObjectClassHeader { internal static nint Value; }
-    public static int OBEXAddObjectClassHeader(void* inHeaderData, uint inHeaderDataLength, void* dictRef) =>
+    public static int OBEXAddObjectClassHeader(void* inHeaderData, uint inHeaderDataLength, CoreFoundation.CFMutableDictionaryRef dictRef) =>
         PommeFrameworksDispatch.call_ptr_uint_ptr_int(ObjCRuntime.Export(ref Cache_OBEXAddObjectClassHeader.Value, Native.Library, "OBEXAddObjectClassHeader"), inHeaderData, inHeaderDataLength, dictRef, "OBEXAddObjectClassHeader");
     private static class Cache_OBEXAddAuthorizationChallengeHeader { internal static nint Value; }
-    public static int OBEXAddAuthorizationChallengeHeader(void* inHeaderData, uint inHeaderDataLength, void* dictRef) =>
+    public static int OBEXAddAuthorizationChallengeHeader(void* inHeaderData, uint inHeaderDataLength, CoreFoundation.CFMutableDictionaryRef dictRef) =>
         PommeFrameworksDispatch.call_ptr_uint_ptr_int(ObjCRuntime.Export(ref Cache_OBEXAddAuthorizationChallengeHeader.Value, Native.Library, "OBEXAddAuthorizationChallengeHeader"), inHeaderData, inHeaderDataLength, dictRef, "OBEXAddAuthorizationChallengeHeader");
     private static class Cache_OBEXAddAuthorizationResponseHeader { internal static nint Value; }
-    public static int OBEXAddAuthorizationResponseHeader(void* inHeaderData, uint inHeaderDataLength, void* dictRef) =>
+    public static int OBEXAddAuthorizationResponseHeader(void* inHeaderData, uint inHeaderDataLength, CoreFoundation.CFMutableDictionaryRef dictRef) =>
         PommeFrameworksDispatch.call_ptr_uint_ptr_int(ObjCRuntime.Export(ref Cache_OBEXAddAuthorizationResponseHeader.Value, Native.Library, "OBEXAddAuthorizationResponseHeader"), inHeaderData, inHeaderDataLength, dictRef, "OBEXAddAuthorizationResponseHeader");
     private static class Cache_OBEXAddUserDefinedHeader { internal static nint Value; }
-    public static int OBEXAddUserDefinedHeader(void* inHeaderData, uint inHeaderDataLength, void* dictRef) =>
+    public static int OBEXAddUserDefinedHeader(void* inHeaderData, uint inHeaderDataLength, CoreFoundation.CFMutableDictionaryRef dictRef) =>
         PommeFrameworksDispatch.call_ptr_uint_ptr_int(ObjCRuntime.Export(ref Cache_OBEXAddUserDefinedHeader.Value, Native.Library, "OBEXAddUserDefinedHeader"), inHeaderData, inHeaderDataLength, dictRef, "OBEXAddUserDefinedHeader");
     private static class Cache_IOBluetoothOBEXSessionCreateWithIOBluetoothSDPServiceRecordRef { internal static nint Value; }
-    public static int IOBluetoothOBEXSessionCreateWithIOBluetoothSDPServiceRecordRef(void* inSDPServiceRef, void** outSessionRef) =>
+    public static int IOBluetoothOBEXSessionCreateWithIOBluetoothSDPServiceRecordRef(IOBluetooth.IOBluetoothSDPServiceRecordRef inSDPServiceRef, IOBluetooth.OBEXSessionRef* outSessionRef) =>
         PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_IOBluetoothOBEXSessionCreateWithIOBluetoothSDPServiceRecordRef.Value, Native.Library, "IOBluetoothOBEXSessionCreateWithIOBluetoothSDPServiceRecordRef"), inSDPServiceRef, outSessionRef, "IOBluetoothOBEXSessionCreateWithIOBluetoothSDPServiceRecordRef");
     private static class Cache_IOBluetoothOBEXSessionCreateWithIOBluetoothDeviceRefAndChannelNumber { internal static nint Value; }
-    public static int IOBluetoothOBEXSessionCreateWithIOBluetoothDeviceRefAndChannelNumber(void* inDeviceRef, byte inChannelID, void** outSessionRef) =>
+    public static int IOBluetoothOBEXSessionCreateWithIOBluetoothDeviceRefAndChannelNumber(IOBluetooth.IOBluetoothDeviceRef inDeviceRef, byte inChannelID, IOBluetooth.OBEXSessionRef* outSessionRef) =>
         PommeFrameworksDispatch.call_ptr_byte_ptr_int(ObjCRuntime.Export(ref Cache_IOBluetoothOBEXSessionCreateWithIOBluetoothDeviceRefAndChannelNumber.Value, Native.Library, "IOBluetoothOBEXSessionCreateWithIOBluetoothDeviceRefAndChannelNumber"), inDeviceRef, inChannelID, outSessionRef, "IOBluetoothOBEXSessionCreateWithIOBluetoothDeviceRefAndChannelNumber");
     private static class Cache_IOBluetoothOBEXSessionCreateWithIncomingIOBluetoothRFCOMMChannel { internal static nint Value; }
-    public static int IOBluetoothOBEXSessionCreateWithIncomingIOBluetoothRFCOMMChannel(void* inRFCOMMChannelRef, void* inCallback, void* inUserRefCon, void** outSessionRef) =>
+    public static int IOBluetoothOBEXSessionCreateWithIncomingIOBluetoothRFCOMMChannel(IOBluetooth.IOBluetoothRFCOMMChannelRef inRFCOMMChannelRef, void* inCallback, void* inUserRefCon, IOBluetooth.OBEXSessionRef* outSessionRef) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_IOBluetoothOBEXSessionCreateWithIncomingIOBluetoothRFCOMMChannel.Value, Native.Library, "IOBluetoothOBEXSessionCreateWithIncomingIOBluetoothRFCOMMChannel"), inRFCOMMChannelRef, inCallback, inUserRefCon, outSessionRef, "IOBluetoothOBEXSessionCreateWithIncomingIOBluetoothRFCOMMChannel");
     private static class Cache_IOBluetoothOBEXSessionOpenTransportConnection { internal static nint Value; }
-    public static int IOBluetoothOBEXSessionOpenTransportConnection(void* inSessionRef, void* inCallback, void* inUserRefCon) =>
+    public static int IOBluetoothOBEXSessionOpenTransportConnection(IOBluetooth.OBEXSessionRef inSessionRef, void* inCallback, void* inUserRefCon) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_IOBluetoothOBEXSessionOpenTransportConnection.Value, Native.Library, "IOBluetoothOBEXSessionOpenTransportConnection"), inSessionRef, inCallback, inUserRefCon, "IOBluetoothOBEXSessionOpenTransportConnection");
     private static class Cache_IOBluetoothHostControllerPoweredOnNotification { internal static nint Value; }
     public static Foundation.NSString IOBluetoothHostControllerPoweredOnNotification => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_IOBluetoothHostControllerPoweredOnNotification.Value, Native.Library, "IOBluetoothHostControllerPoweredOnNotification");
@@ -5326,71 +5396,71 @@ public static unsafe partial class IOBluetooth
     private static class Cache_IOBluetoothL2CAPChannelTerminatedNotification { internal static nint Value; }
     public static Foundation.NSString IOBluetoothL2CAPChannelTerminatedNotification => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_IOBluetoothL2CAPChannelTerminatedNotification.Value, Native.Library, "IOBluetoothL2CAPChannelTerminatedNotification");
     private static class Cache_kOBEXHeaderIDKeyName { internal static nint Value; }
-    public static void* kOBEXHeaderIDKeyName => *(void**)ObjCRuntime.Export(ref Cache_kOBEXHeaderIDKeyName.Value, Native.Library, "kOBEXHeaderIDKeyName");
+    public static CoreFoundation.CFStringRef kOBEXHeaderIDKeyName => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kOBEXHeaderIDKeyName.Value, Native.Library, "kOBEXHeaderIDKeyName");
     private static class Cache_kOBEXHeaderIDKeyType { internal static nint Value; }
-    public static void* kOBEXHeaderIDKeyType => *(void**)ObjCRuntime.Export(ref Cache_kOBEXHeaderIDKeyType.Value, Native.Library, "kOBEXHeaderIDKeyType");
+    public static CoreFoundation.CFStringRef kOBEXHeaderIDKeyType => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kOBEXHeaderIDKeyType.Value, Native.Library, "kOBEXHeaderIDKeyType");
     private static class Cache_kOBEXHeaderIDKeyDescription { internal static nint Value; }
-    public static void* kOBEXHeaderIDKeyDescription => *(void**)ObjCRuntime.Export(ref Cache_kOBEXHeaderIDKeyDescription.Value, Native.Library, "kOBEXHeaderIDKeyDescription");
+    public static CoreFoundation.CFStringRef kOBEXHeaderIDKeyDescription => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kOBEXHeaderIDKeyDescription.Value, Native.Library, "kOBEXHeaderIDKeyDescription");
     private static class Cache_kOBEXHeaderIDKeyTimeISO { internal static nint Value; }
-    public static void* kOBEXHeaderIDKeyTimeISO => *(void**)ObjCRuntime.Export(ref Cache_kOBEXHeaderIDKeyTimeISO.Value, Native.Library, "kOBEXHeaderIDKeyTimeISO");
+    public static CoreFoundation.CFStringRef kOBEXHeaderIDKeyTimeISO => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kOBEXHeaderIDKeyTimeISO.Value, Native.Library, "kOBEXHeaderIDKeyTimeISO");
     private static class Cache_kOBEXHeaderIDKeyTime4Byte { internal static nint Value; }
-    public static void* kOBEXHeaderIDKeyTime4Byte => *(void**)ObjCRuntime.Export(ref Cache_kOBEXHeaderIDKeyTime4Byte.Value, Native.Library, "kOBEXHeaderIDKeyTime4Byte");
+    public static CoreFoundation.CFStringRef kOBEXHeaderIDKeyTime4Byte => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kOBEXHeaderIDKeyTime4Byte.Value, Native.Library, "kOBEXHeaderIDKeyTime4Byte");
     private static class Cache_kOBEXHeaderIDKeyTarget { internal static nint Value; }
-    public static void* kOBEXHeaderIDKeyTarget => *(void**)ObjCRuntime.Export(ref Cache_kOBEXHeaderIDKeyTarget.Value, Native.Library, "kOBEXHeaderIDKeyTarget");
+    public static CoreFoundation.CFStringRef kOBEXHeaderIDKeyTarget => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kOBEXHeaderIDKeyTarget.Value, Native.Library, "kOBEXHeaderIDKeyTarget");
     private static class Cache_kOBEXHeaderIDKeyHTTP { internal static nint Value; }
-    public static void* kOBEXHeaderIDKeyHTTP => *(void**)ObjCRuntime.Export(ref Cache_kOBEXHeaderIDKeyHTTP.Value, Native.Library, "kOBEXHeaderIDKeyHTTP");
+    public static CoreFoundation.CFStringRef kOBEXHeaderIDKeyHTTP => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kOBEXHeaderIDKeyHTTP.Value, Native.Library, "kOBEXHeaderIDKeyHTTP");
     private static class Cache_kOBEXHeaderIDKeyBody { internal static nint Value; }
-    public static void* kOBEXHeaderIDKeyBody => *(void**)ObjCRuntime.Export(ref Cache_kOBEXHeaderIDKeyBody.Value, Native.Library, "kOBEXHeaderIDKeyBody");
+    public static CoreFoundation.CFStringRef kOBEXHeaderIDKeyBody => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kOBEXHeaderIDKeyBody.Value, Native.Library, "kOBEXHeaderIDKeyBody");
     private static class Cache_kOBEXHeaderIDKeyEndOfBody { internal static nint Value; }
-    public static void* kOBEXHeaderIDKeyEndOfBody => *(void**)ObjCRuntime.Export(ref Cache_kOBEXHeaderIDKeyEndOfBody.Value, Native.Library, "kOBEXHeaderIDKeyEndOfBody");
+    public static CoreFoundation.CFStringRef kOBEXHeaderIDKeyEndOfBody => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kOBEXHeaderIDKeyEndOfBody.Value, Native.Library, "kOBEXHeaderIDKeyEndOfBody");
     private static class Cache_kOBEXHeaderIDKeyWho { internal static nint Value; }
-    public static void* kOBEXHeaderIDKeyWho => *(void**)ObjCRuntime.Export(ref Cache_kOBEXHeaderIDKeyWho.Value, Native.Library, "kOBEXHeaderIDKeyWho");
+    public static CoreFoundation.CFStringRef kOBEXHeaderIDKeyWho => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kOBEXHeaderIDKeyWho.Value, Native.Library, "kOBEXHeaderIDKeyWho");
     private static class Cache_kOBEXHeaderIDKeyAppParameters { internal static nint Value; }
-    public static void* kOBEXHeaderIDKeyAppParameters => *(void**)ObjCRuntime.Export(ref Cache_kOBEXHeaderIDKeyAppParameters.Value, Native.Library, "kOBEXHeaderIDKeyAppParameters");
+    public static CoreFoundation.CFStringRef kOBEXHeaderIDKeyAppParameters => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kOBEXHeaderIDKeyAppParameters.Value, Native.Library, "kOBEXHeaderIDKeyAppParameters");
     private static class Cache_kOBEXHeaderIDKeyAuthorizationChallenge { internal static nint Value; }
-    public static void* kOBEXHeaderIDKeyAuthorizationChallenge => *(void**)ObjCRuntime.Export(ref Cache_kOBEXHeaderIDKeyAuthorizationChallenge.Value, Native.Library, "kOBEXHeaderIDKeyAuthorizationChallenge");
+    public static CoreFoundation.CFStringRef kOBEXHeaderIDKeyAuthorizationChallenge => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kOBEXHeaderIDKeyAuthorizationChallenge.Value, Native.Library, "kOBEXHeaderIDKeyAuthorizationChallenge");
     private static class Cache_kOBEXHeaderIDKeyAuthorizationResponse { internal static nint Value; }
-    public static void* kOBEXHeaderIDKeyAuthorizationResponse => *(void**)ObjCRuntime.Export(ref Cache_kOBEXHeaderIDKeyAuthorizationResponse.Value, Native.Library, "kOBEXHeaderIDKeyAuthorizationResponse");
+    public static CoreFoundation.CFStringRef kOBEXHeaderIDKeyAuthorizationResponse => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kOBEXHeaderIDKeyAuthorizationResponse.Value, Native.Library, "kOBEXHeaderIDKeyAuthorizationResponse");
     private static class Cache_kOBEXHeaderIDKeyObjectClass { internal static nint Value; }
-    public static void* kOBEXHeaderIDKeyObjectClass => *(void**)ObjCRuntime.Export(ref Cache_kOBEXHeaderIDKeyObjectClass.Value, Native.Library, "kOBEXHeaderIDKeyObjectClass");
+    public static CoreFoundation.CFStringRef kOBEXHeaderIDKeyObjectClass => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kOBEXHeaderIDKeyObjectClass.Value, Native.Library, "kOBEXHeaderIDKeyObjectClass");
     private static class Cache_kOBEXHeaderIDKeyCount { internal static nint Value; }
-    public static void* kOBEXHeaderIDKeyCount => *(void**)ObjCRuntime.Export(ref Cache_kOBEXHeaderIDKeyCount.Value, Native.Library, "kOBEXHeaderIDKeyCount");
+    public static CoreFoundation.CFStringRef kOBEXHeaderIDKeyCount => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kOBEXHeaderIDKeyCount.Value, Native.Library, "kOBEXHeaderIDKeyCount");
     private static class Cache_kOBEXHeaderIDKeyLength { internal static nint Value; }
-    public static void* kOBEXHeaderIDKeyLength => *(void**)ObjCRuntime.Export(ref Cache_kOBEXHeaderIDKeyLength.Value, Native.Library, "kOBEXHeaderIDKeyLength");
+    public static CoreFoundation.CFStringRef kOBEXHeaderIDKeyLength => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kOBEXHeaderIDKeyLength.Value, Native.Library, "kOBEXHeaderIDKeyLength");
     private static class Cache_kOBEXHeaderIDKeyConnectionID { internal static nint Value; }
-    public static void* kOBEXHeaderIDKeyConnectionID => *(void**)ObjCRuntime.Export(ref Cache_kOBEXHeaderIDKeyConnectionID.Value, Native.Library, "kOBEXHeaderIDKeyConnectionID");
+    public static CoreFoundation.CFStringRef kOBEXHeaderIDKeyConnectionID => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kOBEXHeaderIDKeyConnectionID.Value, Native.Library, "kOBEXHeaderIDKeyConnectionID");
     private static class Cache_kOBEXHeaderIDKeyByteSequence { internal static nint Value; }
-    public static void* kOBEXHeaderIDKeyByteSequence => *(void**)ObjCRuntime.Export(ref Cache_kOBEXHeaderIDKeyByteSequence.Value, Native.Library, "kOBEXHeaderIDKeyByteSequence");
+    public static CoreFoundation.CFStringRef kOBEXHeaderIDKeyByteSequence => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kOBEXHeaderIDKeyByteSequence.Value, Native.Library, "kOBEXHeaderIDKeyByteSequence");
     private static class Cache_kOBEXHeaderIDKeyUnknownUnicodeText { internal static nint Value; }
-    public static void* kOBEXHeaderIDKeyUnknownUnicodeText => *(void**)ObjCRuntime.Export(ref Cache_kOBEXHeaderIDKeyUnknownUnicodeText.Value, Native.Library, "kOBEXHeaderIDKeyUnknownUnicodeText");
+    public static CoreFoundation.CFStringRef kOBEXHeaderIDKeyUnknownUnicodeText => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kOBEXHeaderIDKeyUnknownUnicodeText.Value, Native.Library, "kOBEXHeaderIDKeyUnknownUnicodeText");
     private static class Cache_kOBEXHeaderIDKeyUnknownByteSequence { internal static nint Value; }
-    public static void* kOBEXHeaderIDKeyUnknownByteSequence => *(void**)ObjCRuntime.Export(ref Cache_kOBEXHeaderIDKeyUnknownByteSequence.Value, Native.Library, "kOBEXHeaderIDKeyUnknownByteSequence");
+    public static CoreFoundation.CFStringRef kOBEXHeaderIDKeyUnknownByteSequence => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kOBEXHeaderIDKeyUnknownByteSequence.Value, Native.Library, "kOBEXHeaderIDKeyUnknownByteSequence");
     private static class Cache_kOBEXHeaderIDKeyUnknown1ByteQuantity { internal static nint Value; }
-    public static void* kOBEXHeaderIDKeyUnknown1ByteQuantity => *(void**)ObjCRuntime.Export(ref Cache_kOBEXHeaderIDKeyUnknown1ByteQuantity.Value, Native.Library, "kOBEXHeaderIDKeyUnknown1ByteQuantity");
+    public static CoreFoundation.CFStringRef kOBEXHeaderIDKeyUnknown1ByteQuantity => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kOBEXHeaderIDKeyUnknown1ByteQuantity.Value, Native.Library, "kOBEXHeaderIDKeyUnknown1ByteQuantity");
     private static class Cache_kOBEXHeaderIDKeyUnknown4ByteQuantity { internal static nint Value; }
-    public static void* kOBEXHeaderIDKeyUnknown4ByteQuantity => *(void**)ObjCRuntime.Export(ref Cache_kOBEXHeaderIDKeyUnknown4ByteQuantity.Value, Native.Library, "kOBEXHeaderIDKeyUnknown4ByteQuantity");
+    public static CoreFoundation.CFStringRef kOBEXHeaderIDKeyUnknown4ByteQuantity => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kOBEXHeaderIDKeyUnknown4ByteQuantity.Value, Native.Library, "kOBEXHeaderIDKeyUnknown4ByteQuantity");
     private static class Cache_kOBEXHeaderIDKeyUserDefined { internal static nint Value; }
-    public static void* kOBEXHeaderIDKeyUserDefined => *(void**)ObjCRuntime.Export(ref Cache_kOBEXHeaderIDKeyUserDefined.Value, Native.Library, "kOBEXHeaderIDKeyUserDefined");
+    public static CoreFoundation.CFStringRef kOBEXHeaderIDKeyUserDefined => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kOBEXHeaderIDKeyUserDefined.Value, Native.Library, "kOBEXHeaderIDKeyUserDefined");
     private static class Cache_kFTSProgressBytesTransferredKey { internal static nint Value; }
-    public static void* kFTSProgressBytesTransferredKey => *(void**)ObjCRuntime.Export(ref Cache_kFTSProgressBytesTransferredKey.Value, Native.Library, "kFTSProgressBytesTransferredKey");
+    public static CoreFoundation.CFStringRef kFTSProgressBytesTransferredKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kFTSProgressBytesTransferredKey.Value, Native.Library, "kFTSProgressBytesTransferredKey");
     private static class Cache_kFTSProgressBytesTotalKey { internal static nint Value; }
-    public static void* kFTSProgressBytesTotalKey => *(void**)ObjCRuntime.Export(ref Cache_kFTSProgressBytesTotalKey.Value, Native.Library, "kFTSProgressBytesTotalKey");
+    public static CoreFoundation.CFStringRef kFTSProgressBytesTotalKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kFTSProgressBytesTotalKey.Value, Native.Library, "kFTSProgressBytesTotalKey");
     private static class Cache_kFTSProgressPercentageKey { internal static nint Value; }
-    public static void* kFTSProgressPercentageKey => *(void**)ObjCRuntime.Export(ref Cache_kFTSProgressPercentageKey.Value, Native.Library, "kFTSProgressPercentageKey");
+    public static CoreFoundation.CFStringRef kFTSProgressPercentageKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kFTSProgressPercentageKey.Value, Native.Library, "kFTSProgressPercentageKey");
     private static class Cache_kFTSProgressPrecentageKey { internal static nint Value; }
-    public static void* kFTSProgressPrecentageKey => *(void**)ObjCRuntime.Export(ref Cache_kFTSProgressPrecentageKey.Value, Native.Library, "kFTSProgressPrecentageKey");
+    public static CoreFoundation.CFStringRef kFTSProgressPrecentageKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kFTSProgressPrecentageKey.Value, Native.Library, "kFTSProgressPrecentageKey");
     private static class Cache_kFTSProgressEstimatedTimeKey { internal static nint Value; }
-    public static void* kFTSProgressEstimatedTimeKey => *(void**)ObjCRuntime.Export(ref Cache_kFTSProgressEstimatedTimeKey.Value, Native.Library, "kFTSProgressEstimatedTimeKey");
+    public static CoreFoundation.CFStringRef kFTSProgressEstimatedTimeKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kFTSProgressEstimatedTimeKey.Value, Native.Library, "kFTSProgressEstimatedTimeKey");
     private static class Cache_kFTSProgressTimeElapsedKey { internal static nint Value; }
-    public static void* kFTSProgressTimeElapsedKey => *(void**)ObjCRuntime.Export(ref Cache_kFTSProgressTimeElapsedKey.Value, Native.Library, "kFTSProgressTimeElapsedKey");
+    public static CoreFoundation.CFStringRef kFTSProgressTimeElapsedKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kFTSProgressTimeElapsedKey.Value, Native.Library, "kFTSProgressTimeElapsedKey");
     private static class Cache_kFTSProgressTransferRateKey { internal static nint Value; }
-    public static void* kFTSProgressTransferRateKey => *(void**)ObjCRuntime.Export(ref Cache_kFTSProgressTransferRateKey.Value, Native.Library, "kFTSProgressTransferRateKey");
+    public static CoreFoundation.CFStringRef kFTSProgressTransferRateKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kFTSProgressTransferRateKey.Value, Native.Library, "kFTSProgressTransferRateKey");
     private static class Cache_kFTSListingNameKey { internal static nint Value; }
-    public static void* kFTSListingNameKey => *(void**)ObjCRuntime.Export(ref Cache_kFTSListingNameKey.Value, Native.Library, "kFTSListingNameKey");
+    public static CoreFoundation.CFStringRef kFTSListingNameKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kFTSListingNameKey.Value, Native.Library, "kFTSListingNameKey");
     private static class Cache_kFTSListingTypeKey { internal static nint Value; }
-    public static void* kFTSListingTypeKey => *(void**)ObjCRuntime.Export(ref Cache_kFTSListingTypeKey.Value, Native.Library, "kFTSListingTypeKey");
+    public static CoreFoundation.CFStringRef kFTSListingTypeKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kFTSListingTypeKey.Value, Native.Library, "kFTSListingTypeKey");
     private static class Cache_kFTSListingSizeKey { internal static nint Value; }
-    public static void* kFTSListingSizeKey => *(void**)ObjCRuntime.Export(ref Cache_kFTSListingSizeKey.Value, Native.Library, "kFTSListingSizeKey");
+    public static CoreFoundation.CFStringRef kFTSListingSizeKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kFTSListingSizeKey.Value, Native.Library, "kFTSListingSizeKey");
     private static class Cache_IOBluetoothHandsFreeIndicatorService { internal static nint Value; }
     public static Foundation.NSString IOBluetoothHandsFreeIndicatorService => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_IOBluetoothHandsFreeIndicatorService.Value, Native.Library, "IOBluetoothHandsFreeIndicatorService");
     private static class Cache_IOBluetoothHandsFreeIndicatorCall { internal static nint Value; }

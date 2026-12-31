@@ -1165,6 +1165,34 @@ public static unsafe partial class IOKit
         kIOUSBHostPortStatusOvercurrent = unchecked((uint)16384),
         kIOUSBHostPortStatusTestMode = unchecked((uint)32768),
     }
+    /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
+    public readonly partial record struct IONotificationPortRef(nint Handle)
+    {
+        public bool IsNull => Handle == 0;
+        public static implicit operator void*(IONotificationPortRef value) => (void*)value.Handle;
+        public static explicit operator IONotificationPortRef(void* pointer) => new((nint)pointer);
+    }
+    /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
+    public readonly partial record struct IOHIDDeviceRef(nint Handle)
+    {
+        public bool IsNull => Handle == 0;
+        public static implicit operator void*(IOHIDDeviceRef value) => (void*)value.Handle;
+        public static explicit operator IOHIDDeviceRef(void* pointer) => new((nint)pointer);
+    }
+    /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
+    public readonly partial record struct IOHIDElementRef(nint Handle)
+    {
+        public bool IsNull => Handle == 0;
+        public static implicit operator void*(IOHIDElementRef value) => (void*)value.Handle;
+        public static explicit operator IOHIDElementRef(void* pointer) => new((nint)pointer);
+    }
+    /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
+    public readonly partial record struct IOHIDValueRef(nint Handle)
+    {
+        public bool IsNull => Handle == 0;
+        public static implicit operator void*(IOHIDValueRef value) => (void*)value.Handle;
+        public static explicit operator IOHIDValueRef(void* pointer) => new((nint)pointer);
+    }
     public const uint kIODefaultMemoryType = unchecked((uint)0);
     public const uint kIODefaultCache = unchecked((uint)0);
     public const uint kIOInhibitCache = unchecked((uint)1);
@@ -1889,22 +1917,22 @@ public static unsafe partial class IOKit
     public static int IOMasterPort(uint bootstrapPort, uint* mainPort) =>
         PommeFrameworksDispatch.call_uint_ptr_int(ObjCRuntime.Export(ref Cache_IOMasterPort.Value, Native.Library, "IOMasterPort"), bootstrapPort, mainPort, "IOMasterPort");
     private static class Cache_IONotificationPortCreate { internal static nint Value; }
-    public static void* IONotificationPortCreate(uint mainPort) =>
-        PommeFrameworksDispatch.call_uint_ptr(ObjCRuntime.Export(ref Cache_IONotificationPortCreate.Value, Native.Library, "IONotificationPortCreate"), mainPort, "IONotificationPortCreate");
+    public static IOKit.IONotificationPortRef IONotificationPortCreate(uint mainPort) =>
+        (IOKit.IONotificationPortRef)PommeFrameworksDispatch.call_uint_ptr(ObjCRuntime.Export(ref Cache_IONotificationPortCreate.Value, Native.Library, "IONotificationPortCreate"), mainPort, "IONotificationPortCreate");
     private static class Cache_IONotificationPortDestroy { internal static nint Value; }
-    public static void IONotificationPortDestroy(void* notify) =>
+    public static void IONotificationPortDestroy(IOKit.IONotificationPortRef notify) =>
         PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_IONotificationPortDestroy.Value, Native.Library, "IONotificationPortDestroy"), notify, "IONotificationPortDestroy");
     private static class Cache_IONotificationPortGetRunLoopSource { internal static nint Value; }
-    public static void* IONotificationPortGetRunLoopSource(void* notify) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_IONotificationPortGetRunLoopSource.Value, Native.Library, "IONotificationPortGetRunLoopSource"), notify, "IONotificationPortGetRunLoopSource");
+    public static CoreFoundation.CFRunLoopSourceRef IONotificationPortGetRunLoopSource(IOKit.IONotificationPortRef notify) =>
+        (CoreFoundation.CFRunLoopSourceRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_IONotificationPortGetRunLoopSource.Value, Native.Library, "IONotificationPortGetRunLoopSource"), notify, "IONotificationPortGetRunLoopSource");
     private static class Cache_IONotificationPortGetMachPort { internal static nint Value; }
-    public static uint IONotificationPortGetMachPort(void* notify) =>
+    public static uint IONotificationPortGetMachPort(IOKit.IONotificationPortRef notify) =>
         PommeFrameworksDispatch.call_ptr_uint(ObjCRuntime.Export(ref Cache_IONotificationPortGetMachPort.Value, Native.Library, "IONotificationPortGetMachPort"), notify, "IONotificationPortGetMachPort");
     private static class Cache_IONotificationPortSetImportanceReceiver { internal static nint Value; }
-    public static int IONotificationPortSetImportanceReceiver(void* notify) =>
+    public static int IONotificationPortSetImportanceReceiver(IOKit.IONotificationPortRef notify) =>
         PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_IONotificationPortSetImportanceReceiver.Value, Native.Library, "IONotificationPortSetImportanceReceiver"), notify, "IONotificationPortSetImportanceReceiver");
     private static class Cache_IONotificationPortSetDispatchQueue { internal static nint Value; }
-    public static void IONotificationPortSetDispatchQueue(void* notify, ObjCRuntime.NSObject queue) =>
+    public static void IONotificationPortSetDispatchQueue(IOKit.IONotificationPortRef notify, ObjCRuntime.NSObject queue) =>
         PommeFrameworksDispatch.call_ptr_nint_void(ObjCRuntime.Export(ref Cache_IONotificationPortSetDispatchQueue.Value, Native.Library, "IONotificationPortSetDispatchQueue"), notify, queue.Handle, "IONotificationPortSetDispatchQueue");
     private static class Cache_IODispatchCalloutFromMessage { internal static nint Value; }
     public static void IODispatchCalloutFromMessage(void* unused, void* msg, void* reference) =>
@@ -1922,14 +1950,14 @@ public static unsafe partial class IOKit
     public static int IOObjectGetClass(uint @object, sbyte* className) =>
         PommeFrameworksDispatch.call_uint_ptr_int(ObjCRuntime.Export(ref Cache_IOObjectGetClass.Value, Native.Library, "IOObjectGetClass"), @object, className, "IOObjectGetClass");
     private static class Cache_IOObjectCopyClass { internal static nint Value; }
-    public static void* IOObjectCopyClass(uint @object) =>
-        PommeFrameworksDispatch.call_uint_ptr(ObjCRuntime.Export(ref Cache_IOObjectCopyClass.Value, Native.Library, "IOObjectCopyClass"), @object, "IOObjectCopyClass");
+    public static CoreFoundation.CFStringRef IOObjectCopyClass(uint @object) =>
+        (CoreFoundation.CFStringRef)PommeFrameworksDispatch.call_uint_ptr(ObjCRuntime.Export(ref Cache_IOObjectCopyClass.Value, Native.Library, "IOObjectCopyClass"), @object, "IOObjectCopyClass");
     private static class Cache_IOObjectCopySuperclassForClass { internal static nint Value; }
-    public static void* IOObjectCopySuperclassForClass(void* classname) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_IOObjectCopySuperclassForClass.Value, Native.Library, "IOObjectCopySuperclassForClass"), classname, "IOObjectCopySuperclassForClass");
+    public static CoreFoundation.CFStringRef IOObjectCopySuperclassForClass(CoreFoundation.CFStringRef classname) =>
+        (CoreFoundation.CFStringRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_IOObjectCopySuperclassForClass.Value, Native.Library, "IOObjectCopySuperclassForClass"), classname, "IOObjectCopySuperclassForClass");
     private static class Cache_IOObjectCopyBundleIdentifierForClass { internal static nint Value; }
-    public static void* IOObjectCopyBundleIdentifierForClass(void* classname) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_IOObjectCopyBundleIdentifierForClass.Value, Native.Library, "IOObjectCopyBundleIdentifierForClass"), classname, "IOObjectCopyBundleIdentifierForClass");
+    public static CoreFoundation.CFStringRef IOObjectCopyBundleIdentifierForClass(CoreFoundation.CFStringRef classname) =>
+        (CoreFoundation.CFStringRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_IOObjectCopyBundleIdentifierForClass.Value, Native.Library, "IOObjectCopyBundleIdentifierForClass"), classname, "IOObjectCopyBundleIdentifierForClass");
     private static class Cache_IOObjectConformsTo { internal static nint Value; }
     public static int IOObjectConformsTo(uint @object, sbyte* className) =>
         PommeFrameworksDispatch.call_uint_ptr_int(ObjCRuntime.Export(ref Cache_IOObjectConformsTo.Value, Native.Library, "IOObjectConformsTo"), @object, className, "IOObjectConformsTo");
@@ -1955,22 +1983,22 @@ public static unsafe partial class IOKit
     public static int IOIteratorIsValid(uint iterator) =>
         PommeFrameworksDispatch.call_uint_int(ObjCRuntime.Export(ref Cache_IOIteratorIsValid.Value, Native.Library, "IOIteratorIsValid"), iterator, "IOIteratorIsValid");
     private static class Cache_IOServiceGetMatchingService { internal static nint Value; }
-    public static uint IOServiceGetMatchingService(uint mainPort, void* matching) =>
+    public static uint IOServiceGetMatchingService(uint mainPort, CoreFoundation.CFDictionaryRef matching) =>
         PommeFrameworksDispatch.call_uint_ptr_uint(ObjCRuntime.Export(ref Cache_IOServiceGetMatchingService.Value, Native.Library, "IOServiceGetMatchingService"), mainPort, matching, "IOServiceGetMatchingService");
     private static class Cache_IOServiceGetMatchingServices { internal static nint Value; }
-    public static int IOServiceGetMatchingServices(uint mainPort, void* matching, uint* existing) =>
+    public static int IOServiceGetMatchingServices(uint mainPort, CoreFoundation.CFDictionaryRef matching, uint* existing) =>
         PommeFrameworksDispatch.call_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_IOServiceGetMatchingServices.Value, Native.Library, "IOServiceGetMatchingServices"), mainPort, matching, existing, "IOServiceGetMatchingServices");
     private static class Cache_IOServiceAddNotification { internal static nint Value; }
-    public static int IOServiceAddNotification(uint mainPort, sbyte* notificationType, void* matching, uint wakePort, ulong reference, uint* notification) =>
+    public static int IOServiceAddNotification(uint mainPort, sbyte* notificationType, CoreFoundation.CFDictionaryRef matching, uint wakePort, ulong reference, uint* notification) =>
         PommeFrameworksDispatch.call_uint_ptr_ptr_uint_ulong_ptr_int(ObjCRuntime.Export(ref Cache_IOServiceAddNotification.Value, Native.Library, "IOServiceAddNotification"), mainPort, notificationType, matching, wakePort, reference, notification, "IOServiceAddNotification");
     private static class Cache_IOServiceAddMatchingNotification { internal static nint Value; }
-    public static int IOServiceAddMatchingNotification(void* notifyPort, sbyte* notificationType, void* matching, void* callback, void* refCon, uint* notification) =>
+    public static int IOServiceAddMatchingNotification(IOKit.IONotificationPortRef notifyPort, sbyte* notificationType, CoreFoundation.CFDictionaryRef matching, void* callback, void* refCon, uint* notification) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_IOServiceAddMatchingNotification.Value, Native.Library, "IOServiceAddMatchingNotification"), notifyPort, notificationType, matching, callback, refCon, notification, "IOServiceAddMatchingNotification");
     private static class Cache_IOServiceAddInterestNotification { internal static nint Value; }
-    public static int IOServiceAddInterestNotification(void* notifyPort, uint service, sbyte* interestType, void* callback, void* refCon, uint* notification) =>
+    public static int IOServiceAddInterestNotification(IOKit.IONotificationPortRef notifyPort, uint service, sbyte* interestType, void* callback, void* refCon, uint* notification) =>
         PommeFrameworksDispatch.call_ptr_uint_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_IOServiceAddInterestNotification.Value, Native.Library, "IOServiceAddInterestNotification"), notifyPort, service, interestType, callback, refCon, notification, "IOServiceAddInterestNotification");
     private static class Cache_IOServiceMatchPropertyTable { internal static nint Value; }
-    public static int IOServiceMatchPropertyTable(uint service, void* matching, int* matches) =>
+    public static int IOServiceMatchPropertyTable(uint service, CoreFoundation.CFDictionaryRef matching, int* matches) =>
         PommeFrameworksDispatch.call_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_IOServiceMatchPropertyTable.Value, Native.Library, "IOServiceMatchPropertyTable"), service, matching, matches, "IOServiceMatchPropertyTable");
     private static class Cache_IOServiceGetBusyState { internal static nint Value; }
     public static int IOServiceGetBusyState(uint service, uint* busyState) =>
@@ -2027,7 +2055,7 @@ public static unsafe partial class IOKit
     public static int IOConnectSetCFProperties(uint connect, void* properties) =>
         PommeFrameworksDispatch.call_uint_ptr_int(ObjCRuntime.Export(ref Cache_IOConnectSetCFProperties.Value, Native.Library, "IOConnectSetCFProperties"), connect, properties, "IOConnectSetCFProperties");
     private static class Cache_IOConnectSetCFProperty { internal static nint Value; }
-    public static int IOConnectSetCFProperty(uint connect, void* propertyName, void* property) =>
+    public static int IOConnectSetCFProperty(uint connect, CoreFoundation.CFStringRef propertyName, void* property) =>
         PommeFrameworksDispatch.call_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_IOConnectSetCFProperty.Value, Native.Library, "IOConnectSetCFProperty"), connect, propertyName, property, "IOConnectSetCFProperty");
     private static class Cache_IOConnectCallMethod { internal static nint Value; }
     public static int IOConnectCallMethod(uint connection, uint selector, ulong* input, uint inputCnt, void* inputStruct, nuint inputStructCnt, ulong* output, uint* outputCnt, void* outputStruct, nuint* outputStructCnt) =>
@@ -2078,7 +2106,7 @@ public static unsafe partial class IOKit
     public static uint IORegistryEntryFromPath(uint mainPort, sbyte* path) =>
         PommeFrameworksDispatch.call_uint_ptr_uint(ObjCRuntime.Export(ref Cache_IORegistryEntryFromPath.Value, Native.Library, "IORegistryEntryFromPath"), mainPort, path, "IORegistryEntryFromPath");
     private static class Cache_IORegistryEntryCopyFromPath { internal static nint Value; }
-    public static uint IORegistryEntryCopyFromPath(uint mainPort, void* path) =>
+    public static uint IORegistryEntryCopyFromPath(uint mainPort, CoreFoundation.CFStringRef path) =>
         PommeFrameworksDispatch.call_uint_ptr_uint(ObjCRuntime.Export(ref Cache_IORegistryEntryCopyFromPath.Value, Native.Library, "IORegistryEntryCopyFromPath"), mainPort, path, "IORegistryEntryCopyFromPath");
     private static class Cache_IORegistryCreateIterator { internal static nint Value; }
     public static int IORegistryCreateIterator(uint mainPort, sbyte* plane, uint options, uint* iterator) =>
@@ -2105,19 +2133,19 @@ public static unsafe partial class IOKit
     public static int IORegistryEntryGetPath(uint entry, sbyte* plane, sbyte* path) =>
         PommeFrameworksDispatch.call_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_IORegistryEntryGetPath.Value, Native.Library, "IORegistryEntryGetPath"), entry, plane, path, "IORegistryEntryGetPath");
     private static class Cache_IORegistryEntryCopyPath { internal static nint Value; }
-    public static void* IORegistryEntryCopyPath(uint entry, sbyte* plane) =>
-        PommeFrameworksDispatch.call_uint_ptr_ptr(ObjCRuntime.Export(ref Cache_IORegistryEntryCopyPath.Value, Native.Library, "IORegistryEntryCopyPath"), entry, plane, "IORegistryEntryCopyPath");
+    public static CoreFoundation.CFStringRef IORegistryEntryCopyPath(uint entry, sbyte* plane) =>
+        (CoreFoundation.CFStringRef)PommeFrameworksDispatch.call_uint_ptr_ptr(ObjCRuntime.Export(ref Cache_IORegistryEntryCopyPath.Value, Native.Library, "IORegistryEntryCopyPath"), entry, plane, "IORegistryEntryCopyPath");
     private static class Cache_IORegistryEntryGetRegistryEntryID { internal static nint Value; }
     public static int IORegistryEntryGetRegistryEntryID(uint entry, ulong* entryID) =>
         PommeFrameworksDispatch.call_uint_ptr_int(ObjCRuntime.Export(ref Cache_IORegistryEntryGetRegistryEntryID.Value, Native.Library, "IORegistryEntryGetRegistryEntryID"), entry, entryID, "IORegistryEntryGetRegistryEntryID");
     private static class Cache_IORegistryEntryCreateCFProperties { internal static nint Value; }
-    public static int IORegistryEntryCreateCFProperties(uint entry, void** properties, void* allocator, uint options) =>
+    public static int IORegistryEntryCreateCFProperties(uint entry, CoreFoundation.CFMutableDictionaryRef* properties, CoreFoundation.CFAllocatorRef allocator, uint options) =>
         PommeFrameworksDispatch.call_uint_ptr_ptr_uint_int(ObjCRuntime.Export(ref Cache_IORegistryEntryCreateCFProperties.Value, Native.Library, "IORegistryEntryCreateCFProperties"), entry, properties, allocator, options, "IORegistryEntryCreateCFProperties");
     private static class Cache_IORegistryEntryCreateCFProperty { internal static nint Value; }
-    public static void* IORegistryEntryCreateCFProperty(uint entry, void* key, void* allocator, uint options) =>
+    public static void* IORegistryEntryCreateCFProperty(uint entry, CoreFoundation.CFStringRef key, CoreFoundation.CFAllocatorRef allocator, uint options) =>
         PommeFrameworksDispatch.call_uint_ptr_ptr_uint_ptr(ObjCRuntime.Export(ref Cache_IORegistryEntryCreateCFProperty.Value, Native.Library, "IORegistryEntryCreateCFProperty"), entry, key, allocator, options, "IORegistryEntryCreateCFProperty");
     private static class Cache_IORegistryEntrySearchCFProperty { internal static nint Value; }
-    public static void* IORegistryEntrySearchCFProperty(uint entry, sbyte* plane, void* key, void* allocator, uint options) =>
+    public static void* IORegistryEntrySearchCFProperty(uint entry, sbyte* plane, CoreFoundation.CFStringRef key, CoreFoundation.CFAllocatorRef allocator, uint options) =>
         PommeFrameworksDispatch.call_uint_ptr_ptr_ptr_uint_ptr(ObjCRuntime.Export(ref Cache_IORegistryEntrySearchCFProperty.Value, Native.Library, "IORegistryEntrySearchCFProperty"), entry, plane, key, allocator, options, "IORegistryEntrySearchCFProperty");
     private static class Cache_IORegistryEntryGetProperty { internal static nint Value; }
     public static int IORegistryEntryGetProperty(uint entry, sbyte* propertyName, sbyte* buffer, uint* size) =>
@@ -2126,7 +2154,7 @@ public static unsafe partial class IOKit
     public static int IORegistryEntrySetCFProperties(uint entry, void* properties) =>
         PommeFrameworksDispatch.call_uint_ptr_int(ObjCRuntime.Export(ref Cache_IORegistryEntrySetCFProperties.Value, Native.Library, "IORegistryEntrySetCFProperties"), entry, properties, "IORegistryEntrySetCFProperties");
     private static class Cache_IORegistryEntrySetCFProperty { internal static nint Value; }
-    public static int IORegistryEntrySetCFProperty(uint entry, void* propertyName, void* property) =>
+    public static int IORegistryEntrySetCFProperty(uint entry, CoreFoundation.CFStringRef propertyName, void* property) =>
         PommeFrameworksDispatch.call_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_IORegistryEntrySetCFProperty.Value, Native.Library, "IORegistryEntrySetCFProperty"), entry, propertyName, property, "IORegistryEntrySetCFProperty");
     private static class Cache_IORegistryEntryGetChildIterator { internal static nint Value; }
     public static int IORegistryEntryGetChildIterator(uint entry, sbyte* plane, uint* iterator) =>
@@ -2144,20 +2172,20 @@ public static unsafe partial class IOKit
     public static int IORegistryEntryInPlane(uint entry, sbyte* plane) =>
         PommeFrameworksDispatch.call_uint_ptr_int(ObjCRuntime.Export(ref Cache_IORegistryEntryInPlane.Value, Native.Library, "IORegistryEntryInPlane"), entry, plane, "IORegistryEntryInPlane");
     private static class Cache_IOServiceMatching { internal static nint Value; }
-    public static void* IOServiceMatching(sbyte* name) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_IOServiceMatching.Value, Native.Library, "IOServiceMatching"), name, "IOServiceMatching");
+    public static CoreFoundation.CFMutableDictionaryRef IOServiceMatching(sbyte* name) =>
+        (CoreFoundation.CFMutableDictionaryRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_IOServiceMatching.Value, Native.Library, "IOServiceMatching"), name, "IOServiceMatching");
     private static class Cache_IOServiceNameMatching { internal static nint Value; }
-    public static void* IOServiceNameMatching(sbyte* name) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_IOServiceNameMatching.Value, Native.Library, "IOServiceNameMatching"), name, "IOServiceNameMatching");
+    public static CoreFoundation.CFMutableDictionaryRef IOServiceNameMatching(sbyte* name) =>
+        (CoreFoundation.CFMutableDictionaryRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_IOServiceNameMatching.Value, Native.Library, "IOServiceNameMatching"), name, "IOServiceNameMatching");
     private static class Cache_IOBSDNameMatching { internal static nint Value; }
-    public static void* IOBSDNameMatching(uint mainPort, uint options, sbyte* bsdName) =>
-        PommeFrameworksDispatch.call_uint_uint_ptr_ptr(ObjCRuntime.Export(ref Cache_IOBSDNameMatching.Value, Native.Library, "IOBSDNameMatching"), mainPort, options, bsdName, "IOBSDNameMatching");
+    public static CoreFoundation.CFMutableDictionaryRef IOBSDNameMatching(uint mainPort, uint options, sbyte* bsdName) =>
+        (CoreFoundation.CFMutableDictionaryRef)PommeFrameworksDispatch.call_uint_uint_ptr_ptr(ObjCRuntime.Export(ref Cache_IOBSDNameMatching.Value, Native.Library, "IOBSDNameMatching"), mainPort, options, bsdName, "IOBSDNameMatching");
     private static class Cache_IOOpenFirmwarePathMatching { internal static nint Value; }
-    public static void* IOOpenFirmwarePathMatching(uint mainPort, uint options, sbyte* path) =>
-        PommeFrameworksDispatch.call_uint_uint_ptr_ptr(ObjCRuntime.Export(ref Cache_IOOpenFirmwarePathMatching.Value, Native.Library, "IOOpenFirmwarePathMatching"), mainPort, options, path, "IOOpenFirmwarePathMatching");
+    public static CoreFoundation.CFMutableDictionaryRef IOOpenFirmwarePathMatching(uint mainPort, uint options, sbyte* path) =>
+        (CoreFoundation.CFMutableDictionaryRef)PommeFrameworksDispatch.call_uint_uint_ptr_ptr(ObjCRuntime.Export(ref Cache_IOOpenFirmwarePathMatching.Value, Native.Library, "IOOpenFirmwarePathMatching"), mainPort, options, path, "IOOpenFirmwarePathMatching");
     private static class Cache_IORegistryEntryIDMatching { internal static nint Value; }
-    public static void* IORegistryEntryIDMatching(ulong entryID) =>
-        PommeFrameworksDispatch.call_ulong_ptr(ObjCRuntime.Export(ref Cache_IORegistryEntryIDMatching.Value, Native.Library, "IORegistryEntryIDMatching"), entryID, "IORegistryEntryIDMatching");
+    public static CoreFoundation.CFMutableDictionaryRef IORegistryEntryIDMatching(ulong entryID) =>
+        (CoreFoundation.CFMutableDictionaryRef)PommeFrameworksDispatch.call_ulong_ptr(ObjCRuntime.Export(ref Cache_IORegistryEntryIDMatching.Value, Native.Library, "IORegistryEntryIDMatching"), entryID, "IORegistryEntryIDMatching");
     private static class Cache_IOServiceOFPathToBSDName { internal static nint Value; }
     public static int IOServiceOFPathToBSDName(uint mainPort, sbyte* openFirmwarePath, sbyte* bsdName) =>
         PommeFrameworksDispatch.call_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_IOServiceOFPathToBSDName.Value, Native.Library, "IOServiceOFPathToBSDName"), mainPort, openFirmwarePath, bsdName, "IOServiceOFPathToBSDName");

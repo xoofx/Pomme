@@ -665,10 +665,10 @@ public static unsafe partial class CryptoTokenKit
         public static TKTokenKeyAlgorithm Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_IsAlgorithm { internal static nint Value; }
-        public bool IsAlgorithm(void* algorithm) =>
+        public bool IsAlgorithm(CoreFoundation.CFStringRef algorithm) =>
             PommeFrameworksDispatch.msg_nint_nint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_IsAlgorithm.Value, Native.Library, "isAlgorithm:"u8), algorithm);
         private static class Cache_SupportsAlgorithm { internal static nint Value; }
-        public bool SupportsAlgorithm(void* algorithm) =>
+        public bool SupportsAlgorithm(CoreFoundation.CFStringRef algorithm) =>
             PommeFrameworksDispatch.msg_nint_nint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_SupportsAlgorithm.Value, Native.Library, "supportsAlgorithm:"u8), algorithm);
     }
     public readonly partial struct TKTokenKeyExchangeParameters(nint handle) : ObjCRuntime.IObjCObject, IEquatable<TKTokenKeyExchangeParameters>
@@ -929,7 +929,7 @@ public static unsafe partial class CryptoTokenKit
         public static TKTokenKeychainKey Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public CryptoTokenKit.TKTokenKeychainItem AsTKTokenKeychainItem => new(Handle);
         private static class Cache_InitWithCertificateObjectID { internal static nint Value; }
-        public TKTokenKeychainKey InitWithCertificateObjectID(void* certificateRef, ObjCRuntime.ObjCObject objectID) =>
+        public TKTokenKeychainKey InitWithCertificateObjectID(Security.SecCertificateRef certificateRef, ObjCRuntime.ObjCObject objectID) =>
             new TKTokenKeychainKey(PommeFrameworksDispatch.msg_nint_nint_ptr_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithCertificateObjectID.Value, Native.Library, "initWithCertificate:objectID:"u8), certificateRef, objectID.Handle));
         private static class Cache_KeyType { internal static nint Value; }
         public Foundation.NSString KeyType() =>
@@ -1003,7 +1003,7 @@ public static unsafe partial class CryptoTokenKit
         public static TKTokenKeychainCertificate Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public CryptoTokenKit.TKTokenKeychainItem AsTKTokenKeychainItem => new(Handle);
         private static class Cache_InitWithCertificateObjectID { internal static nint Value; }
-        public TKTokenKeychainCertificate InitWithCertificateObjectID(void* certificateRef, ObjCRuntime.ObjCObject objectID) =>
+        public TKTokenKeychainCertificate InitWithCertificateObjectID(Security.SecCertificateRef certificateRef, ObjCRuntime.ObjCObject objectID) =>
             new TKTokenKeychainCertificate(PommeFrameworksDispatch.msg_nint_nint_ptr_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithCertificateObjectID.Value, Native.Library, "initWithCertificate:objectID:"u8), certificateRef, objectID.Handle));
         private static class Cache_Data { internal static nint Value; }
         public Foundation.NSData Data() =>

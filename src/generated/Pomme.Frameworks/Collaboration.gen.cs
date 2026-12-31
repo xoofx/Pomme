@@ -44,7 +44,7 @@ public static unsafe partial class Collaboration
         public static Collaboration.CBIdentity IdentityWithPersistentReference(Foundation.NSData data) =>
             new Collaboration.CBIdentity(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_IdentityWithPersistentReference.Value, Native.Library, "identityWithPersistentReference:"u8), data.Handle));
         private static class Cache_IdentityWithCSIdentity { internal static nint Value; }
-        public static Collaboration.CBIdentity IdentityWithCSIdentity(void* csIdentity) =>
+        public static Collaboration.CBIdentity IdentityWithCSIdentity(CoreServices.CSIdentityRef csIdentity) =>
             new Collaboration.CBIdentity(PommeFrameworksDispatch.msg_nint_nint_ptr_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_IdentityWithCSIdentity.Value, Native.Library, "identityWithCSIdentity:"u8), csIdentity));
         private static class Cache_IsMemberOfGroup { internal static nint Value; }
         public bool IsMemberOfGroup(Collaboration.CBGroupIdentity group) =>
@@ -114,7 +114,7 @@ public static unsafe partial class Collaboration
         public static Collaboration.CBIdentityAuthority DefaultIdentityAuthority() =>
             new Collaboration.CBIdentityAuthority(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_DefaultIdentityAuthority.Value, Native.Library, "defaultIdentityAuthority"u8)));
         private static class Cache_IdentityAuthorityWithCSIdentityAuthority { internal static nint Value; }
-        public static Collaboration.CBIdentityAuthority IdentityAuthorityWithCSIdentityAuthority(void* CSIdentityAuthority) =>
+        public static Collaboration.CBIdentityAuthority IdentityAuthorityWithCSIdentityAuthority(CoreServices.CSIdentityAuthorityRef CSIdentityAuthority) =>
             new Collaboration.CBIdentityAuthority(PommeFrameworksDispatch.msg_nint_nint_ptr_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_IdentityAuthorityWithCSIdentityAuthority.Value, Native.Library, "identityAuthorityWithCSIdentityAuthority:"u8), CSIdentityAuthority));
         private static class Cache_CSIdentityAuthority { internal static nint Value; }
         public void* CSIdentityAuthority() =>
@@ -190,8 +190,8 @@ public static unsafe partial class Collaboration
         public uint PosixUID() =>
             PommeFrameworksDispatch.msg_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_PosixUID.Value, Native.Library, "posixUID"u8));
         private static class Cache_Certificate { internal static nint Value; }
-        public void* Certificate() =>
-            PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_Certificate.Value, Native.Library, "certificate"u8));
+        public Security.SecCertificateRef Certificate() =>
+            (Security.SecCertificateRef)PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_Certificate.Value, Native.Library, "certificate"u8));
         private static class Cache_IsEnabled { internal static nint Value; }
         public bool IsEnabled() =>
             PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_IsEnabled.Value, Native.Library, "isEnabled"u8));

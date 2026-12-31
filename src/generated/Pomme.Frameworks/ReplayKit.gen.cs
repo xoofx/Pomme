@@ -127,7 +127,7 @@ public static unsafe partial class ReplayKit
         public void BroadcastAnnotatedWithApplicationInfo(Foundation.NSDictionary applicationInfo) =>
             PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_BroadcastAnnotatedWithApplicationInfo.Value, Native.Library, "broadcastAnnotatedWithApplicationInfo:"u8), applicationInfo.Handle);
         private static class Cache_ProcessSampleBufferWithType { internal static nint Value; }
-        public void ProcessSampleBufferWithType(void* sampleBuffer, ReplayKit.RPSampleBufferType sampleBufferType) =>
+        public void ProcessSampleBufferWithType(CoreMedia.CMSampleBufferRef sampleBuffer, ReplayKit.RPSampleBufferType sampleBufferType) =>
             PommeFrameworksDispatch.msg_nint_nint_ptr_long_void(Handle, ObjCRuntime.Selector(ref Cache_ProcessSampleBufferWithType.Value, Native.Library, "processSampleBuffer:withType:"u8), sampleBuffer, (long)sampleBufferType);
         private static class Cache_FinishBroadcastWithError { internal static nint Value; }
         public void FinishBroadcastWithError(Foundation.NSError error) =>

@@ -301,7 +301,7 @@ public static unsafe partial class Speech
         public void AppendAudioPCMBuffer(AVFAudio.AVAudioPCMBuffer audioPCMBuffer) =>
             PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_AppendAudioPCMBuffer.Value, Native.Library, "appendAudioPCMBuffer:"u8), audioPCMBuffer.Handle);
         private static class Cache_AppendAudioSampleBuffer { internal static nint Value; }
-        public void AppendAudioSampleBuffer(void* sampleBuffer) =>
+        public void AppendAudioSampleBuffer(CoreMedia.CMSampleBufferRef sampleBuffer) =>
             PommeFrameworksDispatch.msg_nint_nint_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_AppendAudioSampleBuffer.Value, Native.Library, "appendAudioSampleBuffer:"u8), sampleBuffer);
         private static class Cache_EndAudio { internal static nint Value; }
         public void EndAudio() =>

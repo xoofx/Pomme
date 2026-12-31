@@ -664,7 +664,7 @@ public static unsafe partial class GLKit
         public static GLKit.GLKTextureInfo TextureWithContentsOfDataOptionsError(Foundation.NSData data, Foundation.NSDictionary options, Foundation.NSError* outError) =>
             new GLKit.GLKTextureInfo(PommeFrameworksDispatch.msg_nint_nint_nint_nint_ptr_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TextureWithContentsOfDataOptionsError.Value, Native.Library, "textureWithContentsOfData:options:error:"u8), data.Handle, options.Handle, outError));
         private static class Cache_TextureWithCGImageOptionsError { internal static nint Value; }
-        public static GLKit.GLKTextureInfo TextureWithCGImageOptionsError(void* cgImage, Foundation.NSDictionary options, Foundation.NSError* outError) =>
+        public static GLKit.GLKTextureInfo TextureWithCGImageOptionsError(CoreGraphics.CGImageRef cgImage, Foundation.NSDictionary options, Foundation.NSError* outError) =>
             new GLKit.GLKTextureInfo(PommeFrameworksDispatch.msg_nint_nint_ptr_nint_ptr_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TextureWithCGImageOptionsError.Value, Native.Library, "textureWithCGImage:options:error:"u8), cgImage, options.Handle, outError));
         private static class Cache_CubeMapWithContentsOfFilesOptionsError { internal static nint Value; }
         public static GLKit.GLKTextureInfo CubeMapWithContentsOfFilesOptionsError(Foundation.NSArray paths, Foundation.NSDictionary options, Foundation.NSError* outError) =>
@@ -691,7 +691,7 @@ public static unsafe partial class GLKit
         public void TextureWithContentsOfDataOptionsQueueCompletionHandler(Foundation.NSData data, Foundation.NSDictionary options, ObjCRuntime.NSObject queue, nint block) =>
             PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_TextureWithContentsOfDataOptionsQueueCompletionHandler.Value, Native.Library, "textureWithContentsOfData:options:queue:completionHandler:"u8), data.Handle, options.Handle, queue.Handle, block);
         private static class Cache_TextureWithCGImageOptionsQueueCompletionHandler { internal static nint Value; }
-        public void TextureWithCGImageOptionsQueueCompletionHandler(void* cgImage, Foundation.NSDictionary options, ObjCRuntime.NSObject queue, nint block) =>
+        public void TextureWithCGImageOptionsQueueCompletionHandler(CoreGraphics.CGImageRef cgImage, Foundation.NSDictionary options, ObjCRuntime.NSObject queue, nint block) =>
             PommeFrameworksDispatch.msg_nint_nint_ptr_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_TextureWithCGImageOptionsQueueCompletionHandler.Value, Native.Library, "textureWithCGImage:options:queue:completionHandler:"u8), cgImage, options.Handle, queue.Handle, block);
         private static class Cache_CubeMapWithContentsOfFilesOptionsQueueCompletionHandler { internal static nint Value; }
         public void CubeMapWithContentsOfFilesOptionsQueueCompletionHandler(Foundation.NSArray paths, Foundation.NSDictionary options, ObjCRuntime.NSObject queue, nint block) =>
@@ -769,44 +769,51 @@ public static unsafe partial class GLKit
         GLKTextureInfoOriginTopLeft = unchecked((int)1),
         GLKTextureInfoOriginBottomLeft = unchecked((int)2),
     }
+    /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
+    public readonly partial record struct GLKMatrixStackRef(nint Handle)
+    {
+        public bool IsNull => Handle == 0;
+        public static implicit operator void*(GLKMatrixStackRef value) => (void*)value.Handle;
+        public static explicit operator GLKMatrixStackRef(void* pointer) => new((nint)pointer);
+    }
     private static class Cache_GLKVertexAttributeParametersFromModelIO { internal static nint Value; }
     public static GLKit._GLKVertexAttributeParameters GLKVertexAttributeParametersFromModelIO(ModelIO.MDLVertexFormat vertexFormat) =>
         PommeFrameworksDispatch.call_ulong_GLKit__GLKVertexAttributeParameters(ObjCRuntime.Export(ref Cache_GLKVertexAttributeParametersFromModelIO.Value, Native.Library, "GLKVertexAttributeParametersFromModelIO"), (ulong)vertexFormat, "GLKVertexAttributeParametersFromModelIO");
     private static class Cache_GLKMatrixStackCreate { internal static nint Value; }
-    public static void* GLKMatrixStackCreate(void* alloc) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_GLKMatrixStackCreate.Value, Native.Library, "GLKMatrixStackCreate"), alloc, "GLKMatrixStackCreate");
+    public static GLKit.GLKMatrixStackRef GLKMatrixStackCreate(CoreFoundation.CFAllocatorRef alloc) =>
+        (GLKit.GLKMatrixStackRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_GLKMatrixStackCreate.Value, Native.Library, "GLKMatrixStackCreate"), alloc, "GLKMatrixStackCreate");
     private static class Cache_GLKMatrixStackGetTypeID { internal static nint Value; }
     public static ulong GLKMatrixStackGetTypeID() =>
         PommeFrameworksDispatch.call_ulong(ObjCRuntime.Export(ref Cache_GLKMatrixStackGetTypeID.Value, Native.Library, "GLKMatrixStackGetTypeID"), "GLKMatrixStackGetTypeID");
     private static class Cache_GLKMatrixStackPush { internal static nint Value; }
-    public static void GLKMatrixStackPush(void* stack) =>
+    public static void GLKMatrixStackPush(GLKit.GLKMatrixStackRef stack) =>
         PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_GLKMatrixStackPush.Value, Native.Library, "GLKMatrixStackPush"), stack, "GLKMatrixStackPush");
     private static class Cache_GLKMatrixStackPop { internal static nint Value; }
-    public static void GLKMatrixStackPop(void* stack) =>
+    public static void GLKMatrixStackPop(GLKit.GLKMatrixStackRef stack) =>
         PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_GLKMatrixStackPop.Value, Native.Library, "GLKMatrixStackPop"), stack, "GLKMatrixStackPop");
     private static class Cache_GLKMatrixStackSize { internal static nint Value; }
-    public static int GLKMatrixStackSize(void* stack) =>
+    public static int GLKMatrixStackSize(GLKit.GLKMatrixStackRef stack) =>
         PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_GLKMatrixStackSize.Value, Native.Library, "GLKMatrixStackSize"), stack, "GLKMatrixStackSize");
     private static class Cache_GLKMatrixStackMultiplyMatrixStack { internal static nint Value; }
-    public static void GLKMatrixStackMultiplyMatrixStack(void* stackLeft, void* stackRight) =>
+    public static void GLKMatrixStackMultiplyMatrixStack(GLKit.GLKMatrixStackRef stackLeft, GLKit.GLKMatrixStackRef stackRight) =>
         PommeFrameworksDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_GLKMatrixStackMultiplyMatrixStack.Value, Native.Library, "GLKMatrixStackMultiplyMatrixStack"), stackLeft, stackRight, "GLKMatrixStackMultiplyMatrixStack");
     private static class Cache_GLKMatrixStackTranslate { internal static nint Value; }
-    public static void GLKMatrixStackTranslate(void* stack, float tx, float ty, float tz) =>
+    public static void GLKMatrixStackTranslate(GLKit.GLKMatrixStackRef stack, float tx, float ty, float tz) =>
         PommeFrameworksDispatch.call_ptr_float_float_float_void(ObjCRuntime.Export(ref Cache_GLKMatrixStackTranslate.Value, Native.Library, "GLKMatrixStackTranslate"), stack, tx, ty, tz, "GLKMatrixStackTranslate");
     private static class Cache_GLKMatrixStackScale { internal static nint Value; }
-    public static void GLKMatrixStackScale(void* stack, float sx, float sy, float sz) =>
+    public static void GLKMatrixStackScale(GLKit.GLKMatrixStackRef stack, float sx, float sy, float sz) =>
         PommeFrameworksDispatch.call_ptr_float_float_float_void(ObjCRuntime.Export(ref Cache_GLKMatrixStackScale.Value, Native.Library, "GLKMatrixStackScale"), stack, sx, sy, sz, "GLKMatrixStackScale");
     private static class Cache_GLKMatrixStackRotate { internal static nint Value; }
-    public static void GLKMatrixStackRotate(void* stack, float radians, float x, float y, float z) =>
+    public static void GLKMatrixStackRotate(GLKit.GLKMatrixStackRef stack, float radians, float x, float y, float z) =>
         PommeFrameworksDispatch.call_ptr_float_float_float_float_void(ObjCRuntime.Export(ref Cache_GLKMatrixStackRotate.Value, Native.Library, "GLKMatrixStackRotate"), stack, radians, x, y, z, "GLKMatrixStackRotate");
     private static class Cache_GLKMatrixStackRotateX { internal static nint Value; }
-    public static void GLKMatrixStackRotateX(void* stack, float radians) =>
+    public static void GLKMatrixStackRotateX(GLKit.GLKMatrixStackRef stack, float radians) =>
         PommeFrameworksDispatch.call_ptr_float_void(ObjCRuntime.Export(ref Cache_GLKMatrixStackRotateX.Value, Native.Library, "GLKMatrixStackRotateX"), stack, radians, "GLKMatrixStackRotateX");
     private static class Cache_GLKMatrixStackRotateY { internal static nint Value; }
-    public static void GLKMatrixStackRotateY(void* stack, float radians) =>
+    public static void GLKMatrixStackRotateY(GLKit.GLKMatrixStackRef stack, float radians) =>
         PommeFrameworksDispatch.call_ptr_float_void(ObjCRuntime.Export(ref Cache_GLKMatrixStackRotateY.Value, Native.Library, "GLKMatrixStackRotateY"), stack, radians, "GLKMatrixStackRotateY");
     private static class Cache_GLKMatrixStackRotateZ { internal static nint Value; }
-    public static void GLKMatrixStackRotateZ(void* stack, float radians) =>
+    public static void GLKMatrixStackRotateZ(GLKit.GLKMatrixStackRef stack, float radians) =>
         PommeFrameworksDispatch.call_ptr_float_void(ObjCRuntime.Export(ref Cache_GLKMatrixStackRotateZ.Value, Native.Library, "GLKMatrixStackRotateZ"), stack, radians, "GLKMatrixStackRotateZ");
     private static class Cache_kGLKModelErrorDomain { internal static nint Value; }
     public static Foundation.NSString kGLKModelErrorDomain => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_kGLKModelErrorDomain.Value, Native.Library, "kGLKModelErrorDomain");

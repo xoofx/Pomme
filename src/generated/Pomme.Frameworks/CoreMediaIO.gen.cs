@@ -144,14 +144,14 @@ public static unsafe partial class CoreMediaIO
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         private static class Cache_StreamFormatWithFormatDescriptionMaxFrameDurationMinFrameDurationValidFrameDurations { internal static nint Value; }
-        public static CMIOExtensionStreamFormat StreamFormatWithFormatDescriptionMaxFrameDurationMinFrameDurationValidFrameDurations(void* formatDescription, CoreMedia.CMTime maxFrameDuration, CoreMedia.CMTime minFrameDuration, Foundation.NSArray validFrameDurations) =>
+        public static CMIOExtensionStreamFormat StreamFormatWithFormatDescriptionMaxFrameDurationMinFrameDurationValidFrameDurations(CoreMedia.CMFormatDescriptionRef formatDescription, CoreMedia.CMTime maxFrameDuration, CoreMedia.CMTime minFrameDuration, Foundation.NSArray validFrameDurations) =>
             new CMIOExtensionStreamFormat(PommeFrameworksDispatch.msg_nint_nint_ptr_CoreMedia_CMTime_CoreMedia_CMTime_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_StreamFormatWithFormatDescriptionMaxFrameDurationMinFrameDurationValidFrameDurations.Value, Native.Library, "streamFormatWithFormatDescription:maxFrameDuration:minFrameDuration:validFrameDurations:"u8), formatDescription, maxFrameDuration, minFrameDuration, validFrameDurations.Handle));
         private static class Cache_InitWithFormatDescriptionMaxFrameDurationMinFrameDurationValidFrameDurations { internal static nint Value; }
-        public CMIOExtensionStreamFormat InitWithFormatDescriptionMaxFrameDurationMinFrameDurationValidFrameDurations(void* formatDescription, CoreMedia.CMTime maxFrameDuration, CoreMedia.CMTime minFrameDuration, Foundation.NSArray validFrameDurations) =>
+        public CMIOExtensionStreamFormat InitWithFormatDescriptionMaxFrameDurationMinFrameDurationValidFrameDurations(CoreMedia.CMFormatDescriptionRef formatDescription, CoreMedia.CMTime maxFrameDuration, CoreMedia.CMTime minFrameDuration, Foundation.NSArray validFrameDurations) =>
             new CMIOExtensionStreamFormat(PommeFrameworksDispatch.msg_nint_nint_ptr_CoreMedia_CMTime_CoreMedia_CMTime_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithFormatDescriptionMaxFrameDurationMinFrameDurationValidFrameDurations.Value, Native.Library, "initWithFormatDescription:maxFrameDuration:minFrameDuration:validFrameDurations:"u8), formatDescription, maxFrameDuration, minFrameDuration, validFrameDurations.Handle));
         private static class Cache_FormatDescription { internal static nint Value; }
-        public void* FormatDescription() =>
-            PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_FormatDescription.Value, Native.Library, "formatDescription"u8));
+        public CoreMedia.CMFormatDescriptionRef FormatDescription() =>
+            (CoreMedia.CMFormatDescriptionRef)PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_FormatDescription.Value, Native.Library, "formatDescription"u8));
         private static class Cache_MinFrameDuration { internal static nint Value; }
         public CoreMedia.CMTime MinFrameDuration() =>
             PommeFrameworksDispatch.msg_nint_nint_CoreMedia_CMTime(Handle, ObjCRuntime.Selector(ref Cache_MinFrameDuration.Value, Native.Library, "minFrameDuration"u8));
@@ -506,7 +506,7 @@ public static unsafe partial class CoreMediaIO
         public void NotifyPropertiesChanged(Foundation.NSDictionary propertyStates) =>
             PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_NotifyPropertiesChanged.Value, Native.Library, "notifyPropertiesChanged:"u8), propertyStates.Handle);
         private static class Cache_SendSampleBufferDiscontinuityHostTimeInNanoseconds { internal static nint Value; }
-        public void SendSampleBufferDiscontinuityHostTimeInNanoseconds(void* sampleBuffer, CoreMediaIO.CMIOExtensionStreamDiscontinuityFlags discontinuity, ulong hostTimeInNanoseconds) =>
+        public void SendSampleBufferDiscontinuityHostTimeInNanoseconds(CoreMedia.CMSampleBufferRef sampleBuffer, CoreMediaIO.CMIOExtensionStreamDiscontinuityFlags discontinuity, ulong hostTimeInNanoseconds) =>
             PommeFrameworksDispatch.msg_nint_nint_ptr_uint_ulong_void(Handle, ObjCRuntime.Selector(ref Cache_SendSampleBufferDiscontinuityHostTimeInNanoseconds.Value, Native.Library, "sendSampleBuffer:discontinuity:hostTimeInNanoseconds:"u8), sampleBuffer, (uint)discontinuity, hostTimeInNanoseconds);
         private static class Cache_ConsumeSampleBufferFromClientCompletionHandler { internal static nint Value; }
         public void ConsumeSampleBufferFromClientCompletionHandler(CoreMediaIO.CMIOExtensionClient client, nint completionHandler) =>
@@ -1024,7 +1024,7 @@ public static unsafe partial class CoreMediaIO
     public static int CMIOObjectRemovePropertyListenerBlock(uint objectID, CoreMediaIO.CMIOObjectPropertyAddress* address, ObjCRuntime.NSObject dispatchQueue, nint listener) =>
         PommeFrameworksDispatch.call_uint_ptr_nint_nint_int(ObjCRuntime.Export(ref Cache_CMIOObjectRemovePropertyListenerBlock.Value, Native.Library, "CMIOObjectRemovePropertyListenerBlock"), objectID, address, dispatchQueue.Handle, listener, "CMIOObjectRemovePropertyListenerBlock");
     private static class Cache_CMIOStreamCopyBufferQueue { internal static nint Value; }
-    public static int CMIOStreamCopyBufferQueue(uint streamID, void* queueAlteredProc, void* queueAlteredRefCon, void** queue) =>
+    public static int CMIOStreamCopyBufferQueue(uint streamID, void* queueAlteredProc, void* queueAlteredRefCon, CoreMedia.CMSimpleQueueRef* queue) =>
         PommeFrameworksDispatch.call_uint_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CMIOStreamCopyBufferQueue.Value, Native.Library, "CMIOStreamCopyBufferQueue"), streamID, queueAlteredProc, queueAlteredRefCon, queue, "CMIOStreamCopyBufferQueue");
     private static class Cache_CMIOStreamDeckPlay { internal static nint Value; }
     public static int CMIOStreamDeckPlay(uint streamID) =>
@@ -1039,7 +1039,7 @@ public static unsafe partial class CoreMediaIO
     public static int CMIOStreamDeckCueTo(uint streamID, ulong frameNumber, byte playOnCue) =>
         PommeFrameworksDispatch.call_uint_ulong_byte_int(ObjCRuntime.Export(ref Cache_CMIOStreamDeckCueTo.Value, Native.Library, "CMIOStreamDeckCueTo"), streamID, frameNumber, playOnCue, "CMIOStreamDeckCueTo");
     private static class Cache_CMIOStreamClockCreate { internal static nint Value; }
-    public static int CMIOStreamClockCreate(void* allocator, void* clockName, void* sourceIdentifier, CoreMedia.CMTime getTimeCallMinimumInterval, uint numberOfEventsForRateSmoothing, uint numberOfAveragesForRateSmoothing, void** clock) =>
+    public static int CMIOStreamClockCreate(CoreFoundation.CFAllocatorRef allocator, CoreFoundation.CFStringRef clockName, void* sourceIdentifier, CoreMedia.CMTime getTimeCallMinimumInterval, uint numberOfEventsForRateSmoothing, uint numberOfAveragesForRateSmoothing, void** clock) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_CoreMedia_CMTime_uint_uint_ptr_int(ObjCRuntime.Export(ref Cache_CMIOStreamClockCreate.Value, Native.Library, "CMIOStreamClockCreate"), allocator, clockName, sourceIdentifier, getTimeCallMinimumInterval, numberOfEventsForRateSmoothing, numberOfAveragesForRateSmoothing, clock, "CMIOStreamClockCreate");
     private static class Cache_CMIOStreamClockPostTimingEvent { internal static nint Value; }
     public static int CMIOStreamClockPostTimingEvent(CoreMedia.CMTime eventTime, ulong hostTime, byte resynchronize, void* clock) =>

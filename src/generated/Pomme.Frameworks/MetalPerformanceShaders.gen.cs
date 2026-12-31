@@ -1354,7 +1354,7 @@ public static unsafe partial class MetalPerformanceShaders
         public static MPSImageConversion New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
         public MetalPerformanceShaders.MPSUnaryImageKernel AsMPSUnaryImageKernel => new(Handle);
         private static class Cache_InitWithDeviceSrcAlphaDestAlphaBackgroundColorConversionInfo { internal static nint Value; }
-        public MPSImageConversion InitWithDeviceSrcAlphaDestAlphaBackgroundColorConversionInfo(Metal.MTLDeviceProtocol device, MetalPerformanceShaders.MPSAlphaType srcAlpha, MetalPerformanceShaders.MPSAlphaType destAlpha, double* backgroundColor, void* conversionInfo) =>
+        public MPSImageConversion InitWithDeviceSrcAlphaDestAlphaBackgroundColorConversionInfo(Metal.MTLDeviceProtocol device, MetalPerformanceShaders.MPSAlphaType srcAlpha, MetalPerformanceShaders.MPSAlphaType destAlpha, double* backgroundColor, CoreGraphics.CGColorConversionInfoRef conversionInfo) =>
             new MPSImageConversion(PommeFrameworksDispatch.msg_nint_nint_nint_ulong_ulong_ptr_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithDeviceSrcAlphaDestAlphaBackgroundColorConversionInfo.Value, Native.Library, "initWithDevice:srcAlpha:destAlpha:backgroundColor:conversionInfo:"u8), device.Handle, (ulong)srcAlpha, (ulong)destAlpha, backgroundColor, conversionInfo));
         private static class Cache_SourceAlpha { internal static nint Value; }
         public MetalPerformanceShaders.MPSAlphaType SourceAlpha() =>

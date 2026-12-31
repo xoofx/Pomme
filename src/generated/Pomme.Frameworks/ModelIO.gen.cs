@@ -1580,17 +1580,17 @@ public static unsafe partial class ModelIO
         public bool WriteToURLLevel(Foundation.NSURL URL, nuint level) =>
             PommeFrameworksDispatch.msg_nint_nint_nint_nuint_bool(Handle, ObjCRuntime.Selector(ref Cache_WriteToURLLevel.Value, Native.Library, "writeToURL:level:"u8), URL.Handle, level);
         private static class Cache_WriteToURLType { internal static nint Value; }
-        public bool WriteToURLType(Foundation.NSURL nsurl, void* type) =>
+        public bool WriteToURLType(Foundation.NSURL nsurl, CoreFoundation.CFStringRef type) =>
             PommeFrameworksDispatch.msg_nint_nint_nint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_WriteToURLType.Value, Native.Library, "writeToURL:type:"u8), nsurl.Handle, type);
         private static class Cache_WriteToURLTypeLevel { internal static nint Value; }
-        public bool WriteToURLTypeLevel(Foundation.NSURL nsurl, void* type, nuint level) =>
+        public bool WriteToURLTypeLevel(Foundation.NSURL nsurl, CoreFoundation.CFStringRef type, nuint level) =>
             PommeFrameworksDispatch.msg_nint_nint_nint_ptr_nuint_bool(Handle, ObjCRuntime.Selector(ref Cache_WriteToURLTypeLevel.Value, Native.Library, "writeToURL:type:level:"u8), nsurl.Handle, type, level);
         private static class Cache_ImageFromTexture { internal static nint Value; }
-        public void* ImageFromTexture() =>
-            PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_ImageFromTexture.Value, Native.Library, "imageFromTexture"u8));
+        public CoreGraphics.CGImageRef ImageFromTexture() =>
+            (CoreGraphics.CGImageRef)PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_ImageFromTexture.Value, Native.Library, "imageFromTexture"u8));
         private static class Cache_ImageFromTextureAtLevel { internal static nint Value; }
-        public void* ImageFromTextureAtLevel(nuint level) =>
-            PommeFrameworksDispatch.msg_nint_nint_nuint_ptr(Handle, ObjCRuntime.Selector(ref Cache_ImageFromTextureAtLevel.Value, Native.Library, "imageFromTextureAtLevel:"u8), level);
+        public CoreGraphics.CGImageRef ImageFromTextureAtLevel(nuint level) =>
+            (CoreGraphics.CGImageRef)PommeFrameworksDispatch.msg_nint_nint_nuint_ptr(Handle, ObjCRuntime.Selector(ref Cache_ImageFromTextureAtLevel.Value, Native.Library, "imageFromTextureAtLevel:"u8), level);
         private static class Cache_TexelDataWithTopLeftOrigin { internal static nint Value; }
         public Foundation.NSData TexelDataWithTopLeftOrigin() =>
             new Foundation.NSData(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_TexelDataWithTopLeftOrigin.Value, Native.Library, "texelDataWithTopLeftOrigin"u8)));
@@ -1823,10 +1823,10 @@ public static unsafe partial class ModelIO
         public void SetColorByTemperature(float temperature) =>
             PommeFrameworksDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetColorByTemperature.Value, Native.Library, "setColorByTemperature:"u8), temperature);
         private static class Cache_Color { internal static nint Value; }
-        public void* Color() =>
-            PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_Color.Value, Native.Library, "color"u8));
+        public CoreGraphics.CGColorRef Color() =>
+            (CoreGraphics.CGColorRef)PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_Color.Value, Native.Library, "color"u8));
         private static class Cache_SetColor { internal static nint Value; }
-        public void SetColor(void* color) =>
+        public void SetColor(CoreGraphics.CGColorRef color) =>
             PommeFrameworksDispatch.msg_nint_nint_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_SetColor.Value, Native.Library, "setColor:"u8), color);
         private static class Cache_Lumens { internal static nint Value; }
         public float Lumens() =>
@@ -2068,7 +2068,7 @@ public static unsafe partial class ModelIO
         public MDLMaterialProperty InitWithNameSemanticTextureSampler(Foundation.NSString name, ModelIO.MDLMaterialSemantic semantic, ModelIO.MDLTextureSampler textureSampler) =>
             new MDLMaterialProperty(PommeFrameworksDispatch.msg_nint_nint_nint_ulong_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithNameSemanticTextureSampler.Value, Native.Library, "initWithName:semantic:textureSampler:"u8), name.Handle, (ulong)semantic, textureSampler.Handle));
         private static class Cache_InitWithNameSemanticColor { internal static nint Value; }
-        public MDLMaterialProperty InitWithNameSemanticColor(Foundation.NSString name, ModelIO.MDLMaterialSemantic semantic, void* color) =>
+        public MDLMaterialProperty InitWithNameSemanticColor(Foundation.NSString name, ModelIO.MDLMaterialSemantic semantic, CoreGraphics.CGColorRef color) =>
             new MDLMaterialProperty(PommeFrameworksDispatch.msg_nint_nint_nint_ulong_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithNameSemanticColor.Value, Native.Library, "initWithName:semantic:color:"u8), name.Handle, (ulong)semantic, color));
         private static class Cache_SetProperties { internal static nint Value; }
         public void SetProperties(ModelIO.MDLMaterialProperty property) =>
@@ -2110,10 +2110,10 @@ public static unsafe partial class ModelIO
         public void SetTextureSamplerValue(ModelIO.MDLTextureSampler textureSamplerValue) =>
             PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetTextureSamplerValue.Value, Native.Library, "setTextureSamplerValue:"u8), textureSamplerValue.Handle);
         private static class Cache_Color { internal static nint Value; }
-        public void* Color() =>
-            PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_Color.Value, Native.Library, "color"u8));
+        public CoreGraphics.CGColorRef Color() =>
+            (CoreGraphics.CGColorRef)PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_Color.Value, Native.Library, "color"u8));
         private static class Cache_SetColor { internal static nint Value; }
-        public void SetColor(void* color) =>
+        public void SetColor(CoreGraphics.CGColorRef color) =>
             PommeFrameworksDispatch.msg_nint_nint_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_SetColor.Value, Native.Library, "setColor:"u8), color);
         private static class Cache_FloatValue { internal static nint Value; }
         public float FloatValue() =>
@@ -2806,16 +2806,16 @@ public static unsafe partial class ModelIO
         public void SetDivisions(float divisions) =>
             PommeFrameworksDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetDivisions.Value, Native.Library, "setDivisions:"u8), divisions);
         private static class Cache_Color1 { internal static nint Value; }
-        public void* Color1() =>
-            PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_Color1.Value, Native.Library, "color1"u8));
+        public CoreGraphics.CGColorRef Color1() =>
+            (CoreGraphics.CGColorRef)PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_Color1.Value, Native.Library, "color1"u8));
         private static class Cache_SetColor1 { internal static nint Value; }
-        public void SetColor1(void* color1) =>
+        public void SetColor1(CoreGraphics.CGColorRef color1) =>
             PommeFrameworksDispatch.msg_nint_nint_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_SetColor1.Value, Native.Library, "setColor1:"u8), color1);
         private static class Cache_Color2 { internal static nint Value; }
-        public void* Color2() =>
-            PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_Color2.Value, Native.Library, "color2"u8));
+        public CoreGraphics.CGColorRef Color2() =>
+            (CoreGraphics.CGColorRef)PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_Color2.Value, Native.Library, "color2"u8));
         private static class Cache_SetColor2 { internal static nint Value; }
-        public void SetColor2(void* color2) =>
+        public void SetColor2(CoreGraphics.CGColorRef color2) =>
             PommeFrameworksDispatch.msg_nint_nint_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_SetColor2.Value, Native.Library, "setColor2:"u8), color2);
     }
     public readonly partial struct MDLSkyCubeTexture(nint handle) : ObjCRuntime.IObjCObject, IEquatable<MDLSkyCubeTexture>
@@ -2879,10 +2879,10 @@ public static unsafe partial class ModelIO
         public void SetHorizonElevation(float horizonElevation) =>
             PommeFrameworksDispatch.msg_nint_nint_float_void(Handle, ObjCRuntime.Selector(ref Cache_SetHorizonElevation.Value, Native.Library, "setHorizonElevation:"u8), horizonElevation);
         private static class Cache_GroundColor { internal static nint Value; }
-        public void* GroundColor() =>
-            PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_GroundColor.Value, Native.Library, "groundColor"u8));
+        public CoreGraphics.CGColorRef GroundColor() =>
+            (CoreGraphics.CGColorRef)PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_GroundColor.Value, Native.Library, "groundColor"u8));
         private static class Cache_SetGroundColor { internal static nint Value; }
-        public void SetGroundColor(void* groundColor) =>
+        public void SetGroundColor(CoreGraphics.CGColorRef groundColor) =>
             PommeFrameworksDispatch.msg_nint_nint_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_SetGroundColor.Value, Native.Library, "setGroundColor:"u8), groundColor);
         private static class Cache_Gamma { internal static nint Value; }
         public float Gamma() =>

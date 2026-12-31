@@ -61,10 +61,10 @@ public static unsafe partial class MediaAccessibility
         public static MAFlashingLightsProcessor New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_CanProcessSurface { internal static nint Value; }
-        public bool CanProcessSurface(void* surface) =>
+        public bool CanProcessSurface(CoreGraphics.IOSurfaceRef surface) =>
             PommeFrameworksDispatch.msg_nint_nint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_CanProcessSurface.Value, Native.Library, "canProcessSurface:"u8), surface);
         private static class Cache_ProcessSurfaceOutSurfaceTimestampOptions { internal static nint Value; }
-        public MediaAccessibility.MAFlashingLightsProcessorResult ProcessSurfaceOutSurfaceTimestampOptions(void* inSurface, void* outSurface, double timestamp, Foundation.NSDictionary options) =>
+        public MediaAccessibility.MAFlashingLightsProcessorResult ProcessSurfaceOutSurfaceTimestampOptions(CoreGraphics.IOSurfaceRef inSurface, CoreGraphics.IOSurfaceRef outSurface, double timestamp, Foundation.NSDictionary options) =>
             new MediaAccessibility.MAFlashingLightsProcessorResult(PommeFrameworksDispatch.msg_nint_nint_ptr_ptr_double_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ProcessSurfaceOutSurfaceTimestampOptions.Value, Native.Library, "processSurface:outSurface:timestamp:options:"u8), inSurface, outSurface, timestamp, options.Handle));
     }
     public readonly partial struct MAMusicHapticsManager(nint handle) : ObjCRuntime.IObjCObject, IEquatable<MAMusicHapticsManager>
@@ -136,14 +136,14 @@ public static unsafe partial class MediaAccessibility
         kMACaptionAppearanceTextEdgeStyleDropShadow = unchecked((long)5),
     }
     private static class Cache_MACaptionAppearanceDidDisplayCaptions { internal static nint Value; }
-    public static void MACaptionAppearanceDidDisplayCaptions(void* strings) =>
+    public static void MACaptionAppearanceDidDisplayCaptions(CoreFoundation.CFArrayRef strings) =>
         PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_MACaptionAppearanceDidDisplayCaptions.Value, Native.Library, "MACaptionAppearanceDidDisplayCaptions"), strings, "MACaptionAppearanceDidDisplayCaptions");
     private static class Cache_MACaptionAppearanceAddSelectedLanguage { internal static nint Value; }
-    public static bool MACaptionAppearanceAddSelectedLanguage(MediaAccessibility.MACaptionAppearanceDomain domain, void* language) =>
+    public static bool MACaptionAppearanceAddSelectedLanguage(MediaAccessibility.MACaptionAppearanceDomain domain, CoreFoundation.CFStringRef language) =>
         PommeFrameworksDispatch.call_long_ptr_bool(ObjCRuntime.Export(ref Cache_MACaptionAppearanceAddSelectedLanguage.Value, Native.Library, "MACaptionAppearanceAddSelectedLanguage"), (long)domain, language, "MACaptionAppearanceAddSelectedLanguage");
     private static class Cache_MACaptionAppearanceCopySelectedLanguages { internal static nint Value; }
-    public static void* MACaptionAppearanceCopySelectedLanguages(MediaAccessibility.MACaptionAppearanceDomain domain) =>
-        PommeFrameworksDispatch.call_long_ptr(ObjCRuntime.Export(ref Cache_MACaptionAppearanceCopySelectedLanguages.Value, Native.Library, "MACaptionAppearanceCopySelectedLanguages"), (long)domain, "MACaptionAppearanceCopySelectedLanguages");
+    public static CoreFoundation.CFArrayRef MACaptionAppearanceCopySelectedLanguages(MediaAccessibility.MACaptionAppearanceDomain domain) =>
+        (CoreFoundation.CFArrayRef)PommeFrameworksDispatch.call_long_ptr(ObjCRuntime.Export(ref Cache_MACaptionAppearanceCopySelectedLanguages.Value, Native.Library, "MACaptionAppearanceCopySelectedLanguages"), (long)domain, "MACaptionAppearanceCopySelectedLanguages");
     private static class Cache_MACaptionAppearanceGetDisplayType { internal static nint Value; }
     public static MediaAccessibility.MACaptionAppearanceDisplayType MACaptionAppearanceGetDisplayType(MediaAccessibility.MACaptionAppearanceDomain domain) =>
         (MediaAccessibility.MACaptionAppearanceDisplayType)PommeFrameworksDispatch.call_long_long(ObjCRuntime.Export(ref Cache_MACaptionAppearanceGetDisplayType.Value, Native.Library, "MACaptionAppearanceGetDisplayType"), (long)domain, "MACaptionAppearanceGetDisplayType");
@@ -151,20 +151,20 @@ public static unsafe partial class MediaAccessibility
     public static void MACaptionAppearanceSetDisplayType(MediaAccessibility.MACaptionAppearanceDomain domain, MediaAccessibility.MACaptionAppearanceDisplayType displayType) =>
         PommeFrameworksDispatch.call_long_long_void(ObjCRuntime.Export(ref Cache_MACaptionAppearanceSetDisplayType.Value, Native.Library, "MACaptionAppearanceSetDisplayType"), (long)domain, (long)displayType, "MACaptionAppearanceSetDisplayType");
     private static class Cache_MACaptionAppearanceCopyPreferredCaptioningMediaCharacteristics { internal static nint Value; }
-    public static void* MACaptionAppearanceCopyPreferredCaptioningMediaCharacteristics(MediaAccessibility.MACaptionAppearanceDomain domain) =>
-        PommeFrameworksDispatch.call_long_ptr(ObjCRuntime.Export(ref Cache_MACaptionAppearanceCopyPreferredCaptioningMediaCharacteristics.Value, Native.Library, "MACaptionAppearanceCopyPreferredCaptioningMediaCharacteristics"), (long)domain, "MACaptionAppearanceCopyPreferredCaptioningMediaCharacteristics");
+    public static CoreFoundation.CFArrayRef MACaptionAppearanceCopyPreferredCaptioningMediaCharacteristics(MediaAccessibility.MACaptionAppearanceDomain domain) =>
+        (CoreFoundation.CFArrayRef)PommeFrameworksDispatch.call_long_ptr(ObjCRuntime.Export(ref Cache_MACaptionAppearanceCopyPreferredCaptioningMediaCharacteristics.Value, Native.Library, "MACaptionAppearanceCopyPreferredCaptioningMediaCharacteristics"), (long)domain, "MACaptionAppearanceCopyPreferredCaptioningMediaCharacteristics");
     private static class Cache_MACaptionAppearanceIsCustomized { internal static nint Value; }
     public static bool MACaptionAppearanceIsCustomized(MediaAccessibility.MACaptionAppearanceDomain domain) =>
         PommeFrameworksDispatch.call_long_bool(ObjCRuntime.Export(ref Cache_MACaptionAppearanceIsCustomized.Value, Native.Library, "MACaptionAppearanceIsCustomized"), (long)domain, "MACaptionAppearanceIsCustomized");
     private static class Cache_MACaptionAppearanceCopyForegroundColor { internal static nint Value; }
-    public static void* MACaptionAppearanceCopyForegroundColor(MediaAccessibility.MACaptionAppearanceDomain domain, MediaAccessibility.MACaptionAppearanceBehavior* behavior) =>
-        PommeFrameworksDispatch.call_long_ptr_ptr(ObjCRuntime.Export(ref Cache_MACaptionAppearanceCopyForegroundColor.Value, Native.Library, "MACaptionAppearanceCopyForegroundColor"), (long)domain, behavior, "MACaptionAppearanceCopyForegroundColor");
+    public static CoreGraphics.CGColorRef MACaptionAppearanceCopyForegroundColor(MediaAccessibility.MACaptionAppearanceDomain domain, MediaAccessibility.MACaptionAppearanceBehavior* behavior) =>
+        (CoreGraphics.CGColorRef)PommeFrameworksDispatch.call_long_ptr_ptr(ObjCRuntime.Export(ref Cache_MACaptionAppearanceCopyForegroundColor.Value, Native.Library, "MACaptionAppearanceCopyForegroundColor"), (long)domain, behavior, "MACaptionAppearanceCopyForegroundColor");
     private static class Cache_MACaptionAppearanceCopyBackgroundColor { internal static nint Value; }
-    public static void* MACaptionAppearanceCopyBackgroundColor(MediaAccessibility.MACaptionAppearanceDomain domain, MediaAccessibility.MACaptionAppearanceBehavior* behavior) =>
-        PommeFrameworksDispatch.call_long_ptr_ptr(ObjCRuntime.Export(ref Cache_MACaptionAppearanceCopyBackgroundColor.Value, Native.Library, "MACaptionAppearanceCopyBackgroundColor"), (long)domain, behavior, "MACaptionAppearanceCopyBackgroundColor");
+    public static CoreGraphics.CGColorRef MACaptionAppearanceCopyBackgroundColor(MediaAccessibility.MACaptionAppearanceDomain domain, MediaAccessibility.MACaptionAppearanceBehavior* behavior) =>
+        (CoreGraphics.CGColorRef)PommeFrameworksDispatch.call_long_ptr_ptr(ObjCRuntime.Export(ref Cache_MACaptionAppearanceCopyBackgroundColor.Value, Native.Library, "MACaptionAppearanceCopyBackgroundColor"), (long)domain, behavior, "MACaptionAppearanceCopyBackgroundColor");
     private static class Cache_MACaptionAppearanceCopyWindowColor { internal static nint Value; }
-    public static void* MACaptionAppearanceCopyWindowColor(MediaAccessibility.MACaptionAppearanceDomain domain, MediaAccessibility.MACaptionAppearanceBehavior* behavior) =>
-        PommeFrameworksDispatch.call_long_ptr_ptr(ObjCRuntime.Export(ref Cache_MACaptionAppearanceCopyWindowColor.Value, Native.Library, "MACaptionAppearanceCopyWindowColor"), (long)domain, behavior, "MACaptionAppearanceCopyWindowColor");
+    public static CoreGraphics.CGColorRef MACaptionAppearanceCopyWindowColor(MediaAccessibility.MACaptionAppearanceDomain domain, MediaAccessibility.MACaptionAppearanceBehavior* behavior) =>
+        (CoreGraphics.CGColorRef)PommeFrameworksDispatch.call_long_ptr_ptr(ObjCRuntime.Export(ref Cache_MACaptionAppearanceCopyWindowColor.Value, Native.Library, "MACaptionAppearanceCopyWindowColor"), (long)domain, behavior, "MACaptionAppearanceCopyWindowColor");
     private static class Cache_MACaptionAppearanceGetForegroundOpacity { internal static nint Value; }
     public static double MACaptionAppearanceGetForegroundOpacity(MediaAccessibility.MACaptionAppearanceDomain domain, MediaAccessibility.MACaptionAppearanceBehavior* behavior) =>
         PommeFrameworksDispatch.call_long_ptr_double(ObjCRuntime.Export(ref Cache_MACaptionAppearanceGetForegroundOpacity.Value, Native.Library, "MACaptionAppearanceGetForegroundOpacity"), (long)domain, behavior, "MACaptionAppearanceGetForegroundOpacity");
@@ -178,8 +178,8 @@ public static unsafe partial class MediaAccessibility
     public static double MACaptionAppearanceGetWindowRoundedCornerRadius(MediaAccessibility.MACaptionAppearanceDomain domain, MediaAccessibility.MACaptionAppearanceBehavior* behavior) =>
         PommeFrameworksDispatch.call_long_ptr_double(ObjCRuntime.Export(ref Cache_MACaptionAppearanceGetWindowRoundedCornerRadius.Value, Native.Library, "MACaptionAppearanceGetWindowRoundedCornerRadius"), (long)domain, behavior, "MACaptionAppearanceGetWindowRoundedCornerRadius");
     private static class Cache_MACaptionAppearanceCopyFontDescriptorForStyle { internal static nint Value; }
-    public static void* MACaptionAppearanceCopyFontDescriptorForStyle(MediaAccessibility.MACaptionAppearanceDomain domain, MediaAccessibility.MACaptionAppearanceBehavior* behavior, MediaAccessibility.MACaptionAppearanceFontStyle fontStyle) =>
-        PommeFrameworksDispatch.call_long_ptr_long_ptr(ObjCRuntime.Export(ref Cache_MACaptionAppearanceCopyFontDescriptorForStyle.Value, Native.Library, "MACaptionAppearanceCopyFontDescriptorForStyle"), (long)domain, behavior, (long)fontStyle, "MACaptionAppearanceCopyFontDescriptorForStyle");
+    public static CoreText.CTFontDescriptorRef MACaptionAppearanceCopyFontDescriptorForStyle(MediaAccessibility.MACaptionAppearanceDomain domain, MediaAccessibility.MACaptionAppearanceBehavior* behavior, MediaAccessibility.MACaptionAppearanceFontStyle fontStyle) =>
+        (CoreText.CTFontDescriptorRef)PommeFrameworksDispatch.call_long_ptr_long_ptr(ObjCRuntime.Export(ref Cache_MACaptionAppearanceCopyFontDescriptorForStyle.Value, Native.Library, "MACaptionAppearanceCopyFontDescriptorForStyle"), (long)domain, behavior, (long)fontStyle, "MACaptionAppearanceCopyFontDescriptorForStyle");
     private static class Cache_MACaptionAppearanceGetRelativeCharacterSize { internal static nint Value; }
     public static double MACaptionAppearanceGetRelativeCharacterSize(MediaAccessibility.MACaptionAppearanceDomain domain, MediaAccessibility.MACaptionAppearanceBehavior* behavior) =>
         PommeFrameworksDispatch.call_long_ptr_double(ObjCRuntime.Export(ref Cache_MACaptionAppearanceGetRelativeCharacterSize.Value, Native.Library, "MACaptionAppearanceGetRelativeCharacterSize"), (long)domain, behavior, "MACaptionAppearanceGetRelativeCharacterSize");
@@ -187,43 +187,43 @@ public static unsafe partial class MediaAccessibility
     public static MediaAccessibility.MACaptionAppearanceTextEdgeStyle MACaptionAppearanceGetTextEdgeStyle(MediaAccessibility.MACaptionAppearanceDomain domain, MediaAccessibility.MACaptionAppearanceBehavior* behavior) =>
         (MediaAccessibility.MACaptionAppearanceTextEdgeStyle)PommeFrameworksDispatch.call_long_ptr_long(ObjCRuntime.Export(ref Cache_MACaptionAppearanceGetTextEdgeStyle.Value, Native.Library, "MACaptionAppearanceGetTextEdgeStyle"), (long)domain, behavior, "MACaptionAppearanceGetTextEdgeStyle");
     private static class Cache_MACaptionAppearanceCopyProfileIDs { internal static nint Value; }
-    public static void* MACaptionAppearanceCopyProfileIDs() =>
-        PommeFrameworksDispatch.call_ptr(ObjCRuntime.Export(ref Cache_MACaptionAppearanceCopyProfileIDs.Value, Native.Library, "MACaptionAppearanceCopyProfileIDs"), "MACaptionAppearanceCopyProfileIDs");
+    public static CoreFoundation.CFArrayRef MACaptionAppearanceCopyProfileIDs() =>
+        (CoreFoundation.CFArrayRef)PommeFrameworksDispatch.call_ptr(ObjCRuntime.Export(ref Cache_MACaptionAppearanceCopyProfileIDs.Value, Native.Library, "MACaptionAppearanceCopyProfileIDs"), "MACaptionAppearanceCopyProfileIDs");
     private static class Cache_MACaptionAppearanceSetActiveProfileID { internal static nint Value; }
-    public static void MACaptionAppearanceSetActiveProfileID(void* profileID) =>
+    public static void MACaptionAppearanceSetActiveProfileID(CoreFoundation.CFStringRef profileID) =>
         PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_MACaptionAppearanceSetActiveProfileID.Value, Native.Library, "MACaptionAppearanceSetActiveProfileID"), profileID, "MACaptionAppearanceSetActiveProfileID");
     private static class Cache_MACaptionAppearanceCopyActiveProfileID { internal static nint Value; }
-    public static void* MACaptionAppearanceCopyActiveProfileID() =>
-        PommeFrameworksDispatch.call_ptr(ObjCRuntime.Export(ref Cache_MACaptionAppearanceCopyActiveProfileID.Value, Native.Library, "MACaptionAppearanceCopyActiveProfileID"), "MACaptionAppearanceCopyActiveProfileID");
+    public static CoreFoundation.CFStringRef MACaptionAppearanceCopyActiveProfileID() =>
+        (CoreFoundation.CFStringRef)PommeFrameworksDispatch.call_ptr(ObjCRuntime.Export(ref Cache_MACaptionAppearanceCopyActiveProfileID.Value, Native.Library, "MACaptionAppearanceCopyActiveProfileID"), "MACaptionAppearanceCopyActiveProfileID");
     private static class Cache_MACaptionAppearanceCopyProfileName { internal static nint Value; }
-    public static void* MACaptionAppearanceCopyProfileName(void* profileID) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_MACaptionAppearanceCopyProfileName.Value, Native.Library, "MACaptionAppearanceCopyProfileName"), profileID, "MACaptionAppearanceCopyProfileName");
+    public static CoreFoundation.CFStringRef MACaptionAppearanceCopyProfileName(CoreFoundation.CFStringRef profileID) =>
+        (CoreFoundation.CFStringRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_MACaptionAppearanceCopyProfileName.Value, Native.Library, "MACaptionAppearanceCopyProfileName"), profileID, "MACaptionAppearanceCopyProfileName");
     private static class Cache_MACaptionAppearanceExecuteBlockForProfileID { internal static nint Value; }
-    public static void MACaptionAppearanceExecuteBlockForProfileID(void* profileID, nint aBlock) =>
+    public static void MACaptionAppearanceExecuteBlockForProfileID(CoreFoundation.CFStringRef profileID, nint aBlock) =>
         PommeFrameworksDispatch.call_ptr_nint_void(ObjCRuntime.Export(ref Cache_MACaptionAppearanceExecuteBlockForProfileID.Value, Native.Library, "MACaptionAppearanceExecuteBlockForProfileID"), profileID, aBlock, "MACaptionAppearanceExecuteBlockForProfileID");
     private static class Cache_MAAudibleMediaCopyPreferredCharacteristics { internal static nint Value; }
-    public static void* MAAudibleMediaCopyPreferredCharacteristics() =>
-        PommeFrameworksDispatch.call_ptr(ObjCRuntime.Export(ref Cache_MAAudibleMediaCopyPreferredCharacteristics.Value, Native.Library, "MAAudibleMediaCopyPreferredCharacteristics"), "MAAudibleMediaCopyPreferredCharacteristics");
+    public static CoreFoundation.CFArrayRef MAAudibleMediaCopyPreferredCharacteristics() =>
+        (CoreFoundation.CFArrayRef)PommeFrameworksDispatch.call_ptr(ObjCRuntime.Export(ref Cache_MAAudibleMediaCopyPreferredCharacteristics.Value, Native.Library, "MAAudibleMediaCopyPreferredCharacteristics"), "MAAudibleMediaCopyPreferredCharacteristics");
     private static class Cache_MAImageCaptioningCopyCaption { internal static nint Value; }
-    public static void* MAImageCaptioningCopyCaption(void* url, void** error) =>
-        PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_MAImageCaptioningCopyCaption.Value, Native.Library, "MAImageCaptioningCopyCaption"), url, error, "MAImageCaptioningCopyCaption");
+    public static CoreFoundation.CFStringRef MAImageCaptioningCopyCaption(CoreFoundation.CFURLRef url, void** error) =>
+        (CoreFoundation.CFStringRef)PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_MAImageCaptioningCopyCaption.Value, Native.Library, "MAImageCaptioningCopyCaption"), url, error, "MAImageCaptioningCopyCaption");
     private static class Cache_MAImageCaptioningSetCaption { internal static nint Value; }
-    public static bool MAImageCaptioningSetCaption(void* url, void* @string, void** error) =>
+    public static bool MAImageCaptioningSetCaption(CoreFoundation.CFURLRef url, CoreFoundation.CFStringRef @string, void** error) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_bool(ObjCRuntime.Export(ref Cache_MAImageCaptioningSetCaption.Value, Native.Library, "MAImageCaptioningSetCaption"), url, @string, error, "MAImageCaptioningSetCaption");
     private static class Cache_MAImageCaptioningCopyMetadataTagPath { internal static nint Value; }
-    public static void* MAImageCaptioningCopyMetadataTagPath() =>
-        PommeFrameworksDispatch.call_ptr(ObjCRuntime.Export(ref Cache_MAImageCaptioningCopyMetadataTagPath.Value, Native.Library, "MAImageCaptioningCopyMetadataTagPath"), "MAImageCaptioningCopyMetadataTagPath");
+    public static CoreFoundation.CFStringRef MAImageCaptioningCopyMetadataTagPath() =>
+        (CoreFoundation.CFStringRef)PommeFrameworksDispatch.call_ptr(ObjCRuntime.Export(ref Cache_MAImageCaptioningCopyMetadataTagPath.Value, Native.Library, "MAImageCaptioningCopyMetadataTagPath"), "MAImageCaptioningCopyMetadataTagPath");
     private static class Cache_MADimFlashingLightsEnabled { internal static nint Value; }
     public static bool MADimFlashingLightsEnabled() =>
         PommeFrameworksDispatch.call_bool(ObjCRuntime.Export(ref Cache_MADimFlashingLightsEnabled.Value, Native.Library, "MADimFlashingLightsEnabled"), "MADimFlashingLightsEnabled");
     private static class Cache_kMACaptionAppearanceSettingsChangedNotification { internal static nint Value; }
-    public static void* kMACaptionAppearanceSettingsChangedNotification => *(void**)ObjCRuntime.Export(ref Cache_kMACaptionAppearanceSettingsChangedNotification.Value, Native.Library, "kMACaptionAppearanceSettingsChangedNotification");
+    public static CoreFoundation.CFStringRef kMACaptionAppearanceSettingsChangedNotification => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kMACaptionAppearanceSettingsChangedNotification.Value, Native.Library, "kMACaptionAppearanceSettingsChangedNotification");
     private static class Cache_MAMediaCharacteristicDescribesMusicAndSoundForAccessibility { internal static nint Value; }
     public static void* MAMediaCharacteristicDescribesMusicAndSoundForAccessibility => *(void**)ObjCRuntime.Export(ref Cache_MAMediaCharacteristicDescribesMusicAndSoundForAccessibility.Value, Native.Library, "MAMediaCharacteristicDescribesMusicAndSoundForAccessibility");
     private static class Cache_MAMediaCharacteristicTranscribesSpokenDialogForAccessibility { internal static nint Value; }
     public static void* MAMediaCharacteristicTranscribesSpokenDialogForAccessibility => *(void**)ObjCRuntime.Export(ref Cache_MAMediaCharacteristicTranscribesSpokenDialogForAccessibility.Value, Native.Library, "MAMediaCharacteristicTranscribesSpokenDialogForAccessibility");
     private static class Cache_kMAAudibleMediaSettingsChangedNotification { internal static nint Value; }
-    public static void* kMAAudibleMediaSettingsChangedNotification => *(void**)ObjCRuntime.Export(ref Cache_kMAAudibleMediaSettingsChangedNotification.Value, Native.Library, "kMAAudibleMediaSettingsChangedNotification");
+    public static CoreFoundation.CFStringRef kMAAudibleMediaSettingsChangedNotification => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kMAAudibleMediaSettingsChangedNotification.Value, Native.Library, "kMAAudibleMediaSettingsChangedNotification");
     private static class Cache_MAMediaCharacteristicDescribesVideoForAccessibility { internal static nint Value; }
     public static void* MAMediaCharacteristicDescribesVideoForAccessibility => *(void**)ObjCRuntime.Export(ref Cache_MAMediaCharacteristicDescribesVideoForAccessibility.Value, Native.Library, "MAMediaCharacteristicDescribesVideoForAccessibility");
     private static class Cache_kMADimFlashingLightsChangedNotification { internal static nint Value; }

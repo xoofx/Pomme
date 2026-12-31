@@ -32,8 +32,8 @@ public static unsafe partial class SecurityFoundation
         public static ObjCRuntime.ObjCObject Authorization() =>
             new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_Authorization.Value, Native.Library, "authorization"u8)));
         private static class Cache_AuthorizationRef { internal static nint Value; }
-        public void* AuthorizationRef() =>
-            PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_AuthorizationRef.Value, Native.Library, "authorizationRef"u8));
+        public Security.AuthorizationRef AuthorizationRef() =>
+            (Security.AuthorizationRef)PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_AuthorizationRef.Value, Native.Library, "authorizationRef"u8));
         private static class Cache_AuthorizationWithFlagsRightsEnvironment { internal static nint Value; }
         public static ObjCRuntime.ObjCObject AuthorizationWithFlagsRightsEnvironment(Security.AuthorizationFlags flags, Security.AuthorizationItemSet* rights, Security.AuthorizationItemSet* environment) =>
             new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_uint_ptr_ptr_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_AuthorizationWithFlagsRightsEnvironment.Value, Native.Library, "authorizationWithFlags:rights:environment:"u8), (uint)flags, rights, environment));

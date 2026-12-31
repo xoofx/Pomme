@@ -28,8 +28,8 @@ public static unsafe partial class Quartz
         public Foundation.NSMutableDictionary UserInfo() =>
             new Foundation.NSMutableDictionary(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_UserInfo.Value, Native.Library, "userInfo"u8)));
         private static class Cache_ColorSpace { internal static nint Value; }
-        public void* ColorSpace() =>
-            PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_ColorSpace.Value, Native.Library, "colorSpace"u8));
+        public CoreGraphics.CGColorSpaceRef ColorSpace() =>
+            (CoreGraphics.CGColorSpaceRef)PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_ColorSpace.Value, Native.Library, "colorSpace"u8));
         private static class Cache_Bounds { internal static nint Value; }
         public CoreFoundation.CGRect Bounds() =>
             PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGRect(Handle, ObjCRuntime.Selector(ref Cache_Bounds.Value, Native.Library, "bounds"u8));
@@ -37,10 +37,10 @@ public static unsafe partial class Quartz
         public void* CGLContextObj() =>
             PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_CGLContextObj.Value, Native.Library, "CGLContextObj"u8));
         private static class Cache_OutputImageProviderFromBufferWithPixelFormatPixelsWidePixelsHighBaseAddressBytesPerRowReleaseCallbackReleaseContextColorSpaceShouldColorMatch { internal static nint Value; }
-        public ObjCRuntime.ObjCObject OutputImageProviderFromBufferWithPixelFormatPixelsWidePixelsHighBaseAddressBytesPerRowReleaseCallbackReleaseContextColorSpaceShouldColorMatch(Foundation.NSString format, nuint width, nuint height, void* baseAddress, nuint rowBytes, void* callback, void* context, void* colorSpace, bool colorMatch) =>
+        public ObjCRuntime.ObjCObject OutputImageProviderFromBufferWithPixelFormatPixelsWidePixelsHighBaseAddressBytesPerRowReleaseCallbackReleaseContextColorSpaceShouldColorMatch(Foundation.NSString format, nuint width, nuint height, void* baseAddress, nuint rowBytes, void* callback, void* context, CoreGraphics.CGColorSpaceRef colorSpace, bool colorMatch) =>
             new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_nint_nuint_nuint_ptr_nuint_ptr_ptr_ptr_bool_nint(Handle, ObjCRuntime.Selector(ref Cache_OutputImageProviderFromBufferWithPixelFormatPixelsWidePixelsHighBaseAddressBytesPerRowReleaseCallbackReleaseContextColorSpaceShouldColorMatch.Value, Native.Library, "outputImageProviderFromBufferWithPixelFormat:pixelsWide:pixelsHigh:baseAddress:bytesPerRow:releaseCallback:releaseContext:colorSpace:shouldColorMatch:"u8), format.Handle, width, height, baseAddress, rowBytes, callback, context, colorSpace, colorMatch));
         private static class Cache_OutputImageProviderFromTextureWithPixelFormatPixelsWidePixelsHighNameFlippedReleaseCallbackReleaseContextColorSpaceShouldColorMatch { internal static nint Value; }
-        public ObjCRuntime.ObjCObject OutputImageProviderFromTextureWithPixelFormatPixelsWidePixelsHighNameFlippedReleaseCallbackReleaseContextColorSpaceShouldColorMatch(Foundation.NSString format, nuint width, nuint height, uint name, bool flipped, void* callback, void* context, void* colorSpace, bool colorMatch) =>
+        public ObjCRuntime.ObjCObject OutputImageProviderFromTextureWithPixelFormatPixelsWidePixelsHighNameFlippedReleaseCallbackReleaseContextColorSpaceShouldColorMatch(Foundation.NSString format, nuint width, nuint height, uint name, bool flipped, void* callback, void* context, CoreGraphics.CGColorSpaceRef colorSpace, bool colorMatch) =>
             new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_nint_nuint_nuint_uint_bool_ptr_ptr_ptr_bool_nint(Handle, ObjCRuntime.Selector(ref Cache_OutputImageProviderFromTextureWithPixelFormatPixelsWidePixelsHighNameFlippedReleaseCallbackReleaseContextColorSpaceShouldColorMatch.Value, Native.Library, "outputImageProviderFromTextureWithPixelFormat:pixelsWide:pixelsHigh:name:flipped:releaseCallback:releaseContext:colorSpace:shouldColorMatch:"u8), format.Handle, width, height, name, flipped, callback, context, colorSpace, colorMatch));
     }
     public readonly partial struct QCPlugInInputImageSourceProtocol(nint handle) : ObjCRuntime.IObjCObject, IEquatable<QCPlugInInputImageSourceProtocol>
@@ -60,13 +60,13 @@ public static unsafe partial class Quartz
         public CoreFoundation.CGRect ImageBounds() =>
             PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGRect(Handle, ObjCRuntime.Selector(ref Cache_ImageBounds.Value, Native.Library, "imageBounds"u8));
         private static class Cache_ImageColorSpace { internal static nint Value; }
-        public void* ImageColorSpace() =>
-            PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_ImageColorSpace.Value, Native.Library, "imageColorSpace"u8));
+        public CoreGraphics.CGColorSpaceRef ImageColorSpace() =>
+            (CoreGraphics.CGColorSpaceRef)PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_ImageColorSpace.Value, Native.Library, "imageColorSpace"u8));
         private static class Cache_ShouldColorMatch { internal static nint Value; }
         public bool ShouldColorMatch() =>
             PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_ShouldColorMatch.Value, Native.Library, "shouldColorMatch"u8));
         private static class Cache_LockBufferRepresentationWithPixelFormatColorSpaceForBounds { internal static nint Value; }
-        public bool LockBufferRepresentationWithPixelFormatColorSpaceForBounds(Foundation.NSString format, void* colorSpace, CoreFoundation.CGRect bounds) =>
+        public bool LockBufferRepresentationWithPixelFormatColorSpaceForBounds(Foundation.NSString format, CoreGraphics.CGColorSpaceRef colorSpace, CoreFoundation.CGRect bounds) =>
             PommeFrameworksDispatch.msg_nint_nint_nint_ptr_CoreFoundation_CGRect_bool(Handle, ObjCRuntime.Selector(ref Cache_LockBufferRepresentationWithPixelFormatColorSpaceForBounds.Value, Native.Library, "lockBufferRepresentationWithPixelFormat:colorSpace:forBounds:"u8), format.Handle, colorSpace, bounds);
         private static class Cache_BufferPixelsWide { internal static nint Value; }
         public nuint BufferPixelsWide() =>
@@ -78,8 +78,8 @@ public static unsafe partial class Quartz
         public Foundation.NSString BufferPixelFormat() =>
             new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_BufferPixelFormat.Value, Native.Library, "bufferPixelFormat"u8)));
         private static class Cache_BufferColorSpace { internal static nint Value; }
-        public void* BufferColorSpace() =>
-            PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_BufferColorSpace.Value, Native.Library, "bufferColorSpace"u8));
+        public CoreGraphics.CGColorSpaceRef BufferColorSpace() =>
+            (CoreGraphics.CGColorSpaceRef)PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_BufferColorSpace.Value, Native.Library, "bufferColorSpace"u8));
         private static class Cache_BufferBaseAddress { internal static nint Value; }
         public void* BufferBaseAddress() =>
             PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_BufferBaseAddress.Value, Native.Library, "bufferBaseAddress"u8));
@@ -90,7 +90,7 @@ public static unsafe partial class Quartz
         public void UnlockBufferRepresentation() =>
             PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_UnlockBufferRepresentation.Value, Native.Library, "unlockBufferRepresentation"u8));
         private static class Cache_LockTextureRepresentationWithColorSpaceForBounds { internal static nint Value; }
-        public bool LockTextureRepresentationWithColorSpaceForBounds(void* colorSpace, CoreFoundation.CGRect bounds) =>
+        public bool LockTextureRepresentationWithColorSpaceForBounds(CoreGraphics.CGColorSpaceRef colorSpace, CoreFoundation.CGRect bounds) =>
             PommeFrameworksDispatch.msg_nint_nint_ptr_CoreFoundation_CGRect_bool(Handle, ObjCRuntime.Selector(ref Cache_LockTextureRepresentationWithColorSpaceForBounds.Value, Native.Library, "lockTextureRepresentationWithColorSpace:forBounds:"u8), colorSpace, bounds);
         private static class Cache_TexturePixelsWide { internal static nint Value; }
         public nuint TexturePixelsWide() =>
@@ -105,8 +105,8 @@ public static unsafe partial class Quartz
         public uint TextureName() =>
             PommeFrameworksDispatch.msg_nint_nint_uint(Handle, ObjCRuntime.Selector(ref Cache_TextureName.Value, Native.Library, "textureName"u8));
         private static class Cache_TextureColorSpace { internal static nint Value; }
-        public void* TextureColorSpace() =>
-            PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_TextureColorSpace.Value, Native.Library, "textureColorSpace"u8));
+        public CoreGraphics.CGColorSpaceRef TextureColorSpace() =>
+            (CoreGraphics.CGColorSpaceRef)PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_TextureColorSpace.Value, Native.Library, "textureColorSpace"u8));
         private static class Cache_TextureFlipped { internal static nint Value; }
         public bool TextureFlipped() =>
             PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_TextureFlipped.Value, Native.Library, "textureFlipped"u8));
@@ -140,8 +140,8 @@ public static unsafe partial class Quartz
         public CoreFoundation.CGRect ImageBounds() =>
             PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGRect(Handle, ObjCRuntime.Selector(ref Cache_ImageBounds.Value, Native.Library, "imageBounds"u8));
         private static class Cache_ImageColorSpace { internal static nint Value; }
-        public void* ImageColorSpace() =>
-            PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_ImageColorSpace.Value, Native.Library, "imageColorSpace"u8));
+        public CoreGraphics.CGColorSpaceRef ImageColorSpace() =>
+            (CoreGraphics.CGColorSpaceRef)PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_ImageColorSpace.Value, Native.Library, "imageColorSpace"u8));
         private static class Cache_ShouldColorMatch { internal static nint Value; }
         public bool CanInvoke_ShouldColorMatch() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ShouldColorMatch.Value, Native.Library, "shouldColorMatch"u8)));
@@ -422,13 +422,13 @@ public static unsafe partial class Quartz
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         public Quartz.QCCompositionRendererProtocol AsQCCompositionRendererProtocol => new(Handle);
         private static class Cache_InitWithCompositionColorSpace { internal static nint Value; }
-        public ObjCRuntime.ObjCObject InitWithCompositionColorSpace(Quartz.QCComposition composition, void* colorSpace) =>
+        public ObjCRuntime.ObjCObject InitWithCompositionColorSpace(Quartz.QCComposition composition, CoreGraphics.CGColorSpaceRef colorSpace) =>
             new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithCompositionColorSpace.Value, Native.Library, "initWithComposition:colorSpace:"u8), composition.Handle, colorSpace));
         private static class Cache_InitWithCGLContextPixelFormatColorSpaceComposition { internal static nint Value; }
-        public ObjCRuntime.ObjCObject InitWithCGLContextPixelFormatColorSpaceComposition(void* context, void* format, void* colorSpace, Quartz.QCComposition composition) =>
+        public ObjCRuntime.ObjCObject InitWithCGLContextPixelFormatColorSpaceComposition(void* context, void* format, CoreGraphics.CGColorSpaceRef colorSpace, Quartz.QCComposition composition) =>
             new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_ptr_ptr_ptr_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithCGLContextPixelFormatColorSpaceComposition.Value, Native.Library, "initWithCGLContext:pixelFormat:colorSpace:composition:"u8), context, format, colorSpace, composition.Handle));
         private static class Cache_InitOffScreenWithSizeColorSpaceComposition { internal static nint Value; }
-        public ObjCRuntime.ObjCObject InitOffScreenWithSizeColorSpaceComposition(CoreFoundation.CGSize size, void* colorSpace, Quartz.QCComposition composition) =>
+        public ObjCRuntime.ObjCObject InitOffScreenWithSizeColorSpaceComposition(CoreFoundation.CGSize size, CoreGraphics.CGColorSpaceRef colorSpace, Quartz.QCComposition composition) =>
             new ObjCRuntime.ObjCObject(PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGSize_ptr_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitOffScreenWithSizeColorSpaceComposition.Value, Native.Library, "initOffScreenWithSize:colorSpace:composition:"u8), size, colorSpace, composition.Handle));
         private static class Cache_InitWithOpenGLContextPixelFormatFile { internal static nint Value; }
         public ObjCRuntime.ObjCObject InitWithOpenGLContextPixelFormatFile(AppKit.NSOpenGLContext context, AppKit.NSOpenGLPixelFormat format, Foundation.NSString path) =>
@@ -861,10 +861,10 @@ public static unsafe partial class Quartz
         public Foundation.NSString LocalizedName() =>
             new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_LocalizedName.Value, Native.Library, "localizedName"u8)));
         private static class Cache_ApplyToContext { internal static nint Value; }
-        public bool ApplyToContext(void* aContext) =>
+        public bool ApplyToContext(CoreGraphics.CGContextRef aContext) =>
             PommeFrameworksDispatch.msg_nint_nint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_ApplyToContext.Value, Native.Library, "applyToContext:"u8), aContext);
         private static class Cache_RemoveFromContext { internal static nint Value; }
-        public void RemoveFromContext(void* aContext) =>
+        public void RemoveFromContext(CoreGraphics.CGContextRef aContext) =>
             PommeFrameworksDispatch.msg_nint_nint_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_RemoveFromContext.Value, Native.Library, "removeFromContext:"u8), aContext);
     }
     public readonly partial struct QuartzFilterView(nint handle) : ObjCRuntime.IObjCObject, IEquatable<QuartzFilterView>
@@ -1541,14 +1541,14 @@ public static unsafe partial class Quartz
         public static IKImageView New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
         public AppKit.NSView AsNSView => new(Handle);
         private static class Cache_SetImageImageProperties { internal static nint Value; }
-        public void SetImageImageProperties(void* image, Foundation.NSDictionary metaData) =>
+        public void SetImageImageProperties(CoreGraphics.CGImageRef image, Foundation.NSDictionary metaData) =>
             PommeFrameworksDispatch.msg_nint_nint_ptr_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetImageImageProperties.Value, Native.Library, "setImage:imageProperties:"u8), image, metaData.Handle);
         private static class Cache_SetImageWithURL { internal static nint Value; }
         public void SetImageWithURL(Foundation.NSURL url) =>
             PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetImageWithURL.Value, Native.Library, "setImageWithURL:"u8), url.Handle);
         private static class Cache_Image { internal static nint Value; }
-        public void* Image() =>
-            PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_Image.Value, Native.Library, "image"u8));
+        public CoreGraphics.CGImageRef Image() =>
+            (CoreGraphics.CGImageRef)PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_Image.Value, Native.Library, "image"u8));
         private static class Cache_ImageSize { internal static nint Value; }
         public CoreFoundation.CGSize ImageSize() =>
             PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGSize(Handle, ObjCRuntime.Selector(ref Cache_ImageSize.Value, Native.Library, "imageSize"u8));
@@ -1708,16 +1708,16 @@ public static unsafe partial class Quartz
         private static class Cache_Protocol { internal static nint Value; }
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "IKImageEditPanelDataSource"u8);
         private static class Cache_SetImageImageProperties { internal static nint Value; }
-        public void SetImageImageProperties(void* image, Foundation.NSDictionary metaData) =>
+        public void SetImageImageProperties(CoreGraphics.CGImageRef image, Foundation.NSDictionary metaData) =>
             PommeFrameworksDispatch.msg_nint_nint_ptr_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetImageImageProperties.Value, Native.Library, "setImage:imageProperties:"u8), image, metaData.Handle);
         private static class Cache_ThumbnailWithMaximumSize { internal static nint Value; }
         public bool CanInvoke_ThumbnailWithMaximumSize() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ThumbnailWithMaximumSize.Value, Native.Library, "thumbnailWithMaximumSize:"u8)));
-        public void* ThumbnailWithMaximumSize(CoreFoundation.CGSize size) =>
-            PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGSize_ptr(Handle, ObjCRuntime.Selector(ref Cache_ThumbnailWithMaximumSize.Value, Native.Library, "thumbnailWithMaximumSize:"u8), size);
+        public CoreGraphics.CGImageRef ThumbnailWithMaximumSize(CoreFoundation.CGSize size) =>
+            (CoreGraphics.CGImageRef)PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGSize_ptr(Handle, ObjCRuntime.Selector(ref Cache_ThumbnailWithMaximumSize.Value, Native.Library, "thumbnailWithMaximumSize:"u8), size);
         private static class Cache_Image { internal static nint Value; }
-        public void* Image() =>
-            PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_Image.Value, Native.Library, "image"u8));
+        public CoreGraphics.CGImageRef Image() =>
+            (CoreGraphics.CGImageRef)PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_Image.Value, Native.Library, "image"u8));
         private static class Cache_ImageProperties { internal static nint Value; }
         public bool CanInvoke_ImageProperties() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_ImageProperties.Value, Native.Library, "imageProperties"u8)));

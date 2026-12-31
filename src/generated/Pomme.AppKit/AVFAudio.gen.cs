@@ -105,7 +105,7 @@ public static unsafe partial class AVFAudio
         public AVAudioFormat InitWithSettings(Foundation.NSDictionary settings) =>
             new AVAudioFormat(PommeAppKitDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithSettings.Value, Native.Library, "initWithSettings:"u8), settings.Handle));
         private static class Cache_InitWithCMAudioFormatDescription { internal static nint Value; }
-        public AVAudioFormat InitWithCMAudioFormatDescription(void* formatDescription) =>
+        public AVAudioFormat InitWithCMAudioFormatDescription(CoreMedia.CMFormatDescriptionRef formatDescription) =>
             new AVAudioFormat(PommeAppKitDispatch.msg_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithCMAudioFormatDescription.Value, Native.Library, "initWithCMAudioFormatDescription:"u8), formatDescription));
         private static class Cache_IsEqual { internal static nint Value; }
         public bool IsEqual(ObjCRuntime.ObjCObject @object) =>
@@ -141,8 +141,8 @@ public static unsafe partial class AVFAudio
         public Foundation.NSDictionary Settings() =>
             new Foundation.NSDictionary(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Settings.Value, Native.Library, "settings"u8)));
         private static class Cache_FormatDescription { internal static nint Value; }
-        public void* FormatDescription() =>
-            PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_FormatDescription.Value, Native.Library, "formatDescription"u8));
+        public CoreMedia.CMFormatDescriptionRef FormatDescription() =>
+            (CoreMedia.CMFormatDescriptionRef)PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_FormatDescription.Value, Native.Library, "formatDescription"u8));
     }
     public readonly partial struct AVAudioChannelLayout(nint handle) : ObjCRuntime.IObjCObject, IEquatable<AVAudioChannelLayout>
     {

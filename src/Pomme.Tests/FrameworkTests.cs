@@ -43,7 +43,7 @@ public sealed unsafe class FrameworkTests
         fixed (byte* bytes = "Pômme 🍏"u8)
         {
             var value = JavaScriptCore.JSStringCreateWithUTF8CString((sbyte*)bytes);
-            Assert.IsTrue(value != null);
+            Assert.IsFalse(value.IsNull);
             try
             {
                 Assert.AreEqual((nuint)8, JavaScriptCore.JSStringGetLength(value));

@@ -225,7 +225,7 @@ public static unsafe partial class CoreWLAN
         public void Disassociate() =>
             PommeFrameworksDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_Disassociate.Value, Native.Library, "disassociate"u8));
         private static class Cache_AssociateToEnterpriseNetworkIdentityUsernamePasswordError { internal static nint Value; }
-        public bool AssociateToEnterpriseNetworkIdentityUsernamePasswordError(CoreWLAN.CWNetwork network, void* identity, Foundation.NSString username, Foundation.NSString password, Foundation.NSError* error) =>
+        public bool AssociateToEnterpriseNetworkIdentityUsernamePasswordError(CoreWLAN.CWNetwork network, Security.SecIdentityRef identity, Foundation.NSString username, Foundation.NSString password, Foundation.NSError* error) =>
             PommeFrameworksDispatch.msg_nint_nint_nint_ptr_nint_nint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_AssociateToEnterpriseNetworkIdentityUsernamePasswordError.Value, Native.Library, "associateToEnterpriseNetwork:identity:username:password:error:"u8), network.Handle, identity, username.Handle, password.Handle, error);
         private static class Cache_StartIBSSModeWithSSIDSecurityChannelPasswordError { internal static nint Value; }
         public bool StartIBSSModeWithSSIDSecurityChannelPasswordError(Foundation.NSData ssidData, CoreWLAN.CWIBSSModeSecurity security, nuint channel, Foundation.NSString password, Foundation.NSError* error) =>
@@ -686,37 +686,37 @@ public static unsafe partial class CoreWLAN
     public static int CWKeychainDeleteWiFiEAPUsernameAndPassword(CoreWLAN.CWKeychainDomain domain, Foundation.NSData ssid) =>
         PommeFrameworksDispatch.call_long_nint_int(ObjCRuntime.Export(ref Cache_CWKeychainDeleteWiFiEAPUsernameAndPassword.Value, Native.Library, "CWKeychainDeleteWiFiEAPUsernameAndPassword"), (long)domain, ssid.Handle, "CWKeychainDeleteWiFiEAPUsernameAndPassword");
     private static class Cache_CWKeychainCopyWiFiEAPIdentity { internal static nint Value; }
-    public static int CWKeychainCopyWiFiEAPIdentity(CoreWLAN.CWKeychainDomain domain, Foundation.NSData ssid, void** identity) =>
+    public static int CWKeychainCopyWiFiEAPIdentity(CoreWLAN.CWKeychainDomain domain, Foundation.NSData ssid, Security.SecIdentityRef* identity) =>
         PommeFrameworksDispatch.call_long_nint_ptr_int(ObjCRuntime.Export(ref Cache_CWKeychainCopyWiFiEAPIdentity.Value, Native.Library, "CWKeychainCopyWiFiEAPIdentity"), (long)domain, ssid.Handle, identity, "CWKeychainCopyWiFiEAPIdentity");
     private static class Cache_CWKeychainSetWiFiEAPIdentity { internal static nint Value; }
-    public static int CWKeychainSetWiFiEAPIdentity(CoreWLAN.CWKeychainDomain domain, Foundation.NSData ssid, void* identity) =>
+    public static int CWKeychainSetWiFiEAPIdentity(CoreWLAN.CWKeychainDomain domain, Foundation.NSData ssid, Security.SecIdentityRef identity) =>
         PommeFrameworksDispatch.call_long_nint_ptr_int(ObjCRuntime.Export(ref Cache_CWKeychainSetWiFiEAPIdentity.Value, Native.Library, "CWKeychainSetWiFiEAPIdentity"), (long)domain, ssid.Handle, identity, "CWKeychainSetWiFiEAPIdentity");
     private static class Cache_CWKeychainCopyEAPIdentityList { internal static nint Value; }
-    public static int CWKeychainCopyEAPIdentityList(void** list) =>
+    public static int CWKeychainCopyEAPIdentityList(CoreFoundation.CFArrayRef* list) =>
         PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_CWKeychainCopyEAPIdentityList.Value, Native.Library, "CWKeychainCopyEAPIdentityList"), list, "CWKeychainCopyEAPIdentityList");
     private static class Cache_CWKeychainCopyEAPUsernameAndPassword { internal static nint Value; }
-    public static int CWKeychainCopyEAPUsernameAndPassword(void* ssidData, void** username, void** password) =>
+    public static int CWKeychainCopyEAPUsernameAndPassword(CoreFoundation.CFDataRef ssidData, CoreFoundation.CFStringRef* username, CoreFoundation.CFStringRef* password) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CWKeychainCopyEAPUsernameAndPassword.Value, Native.Library, "CWKeychainCopyEAPUsernameAndPassword"), ssidData, username, password, "CWKeychainCopyEAPUsernameAndPassword");
     private static class Cache_CWKeychainSetEAPUsernameAndPassword { internal static nint Value; }
-    public static int CWKeychainSetEAPUsernameAndPassword(void* ssidData, void* username, void* password) =>
+    public static int CWKeychainSetEAPUsernameAndPassword(CoreFoundation.CFDataRef ssidData, CoreFoundation.CFStringRef username, CoreFoundation.CFStringRef password) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CWKeychainSetEAPUsernameAndPassword.Value, Native.Library, "CWKeychainSetEAPUsernameAndPassword"), ssidData, username, password, "CWKeychainSetEAPUsernameAndPassword");
     private static class Cache_CWKeychainDeleteEAPUsernameAndPassword { internal static nint Value; }
-    public static int CWKeychainDeleteEAPUsernameAndPassword(void* ssidData) =>
+    public static int CWKeychainDeleteEAPUsernameAndPassword(CoreFoundation.CFDataRef ssidData) =>
         PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_CWKeychainDeleteEAPUsernameAndPassword.Value, Native.Library, "CWKeychainDeleteEAPUsernameAndPassword"), ssidData, "CWKeychainDeleteEAPUsernameAndPassword");
     private static class Cache_CWKeychainCopyEAPIdentity { internal static nint Value; }
-    public static int CWKeychainCopyEAPIdentity(void* ssidData, void** identity) =>
+    public static int CWKeychainCopyEAPIdentity(CoreFoundation.CFDataRef ssidData, Security.SecIdentityRef* identity) =>
         PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CWKeychainCopyEAPIdentity.Value, Native.Library, "CWKeychainCopyEAPIdentity"), ssidData, identity, "CWKeychainCopyEAPIdentity");
     private static class Cache_CWKeychainSetEAPIdentity { internal static nint Value; }
-    public static int CWKeychainSetEAPIdentity(void* ssidData, void* identity) =>
+    public static int CWKeychainSetEAPIdentity(CoreFoundation.CFDataRef ssidData, Security.SecIdentityRef identity) =>
         PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CWKeychainSetEAPIdentity.Value, Native.Library, "CWKeychainSetEAPIdentity"), ssidData, identity, "CWKeychainSetEAPIdentity");
     private static class Cache_CWKeychainSetPassword { internal static nint Value; }
-    public static int CWKeychainSetPassword(void* ssidData, void* password) =>
+    public static int CWKeychainSetPassword(CoreFoundation.CFDataRef ssidData, CoreFoundation.CFStringRef password) =>
         PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CWKeychainSetPassword.Value, Native.Library, "CWKeychainSetPassword"), ssidData, password, "CWKeychainSetPassword");
     private static class Cache_CWKeychainCopyPassword { internal static nint Value; }
-    public static int CWKeychainCopyPassword(void* ssidData, void** password) =>
+    public static int CWKeychainCopyPassword(CoreFoundation.CFDataRef ssidData, CoreFoundation.CFStringRef* password) =>
         PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CWKeychainCopyPassword.Value, Native.Library, "CWKeychainCopyPassword"), ssidData, password, "CWKeychainCopyPassword");
     private static class Cache_CWKeychainDeletePassword { internal static nint Value; }
-    public static int CWKeychainDeletePassword(void* ssidData) =>
+    public static int CWKeychainDeletePassword(CoreFoundation.CFDataRef ssidData) =>
         PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_CWKeychainDeletePassword.Value, Native.Library, "CWKeychainDeletePassword"), ssidData, "CWKeychainDeletePassword");
     private static class Cache_CWMergeNetworks { internal static nint Value; }
     public static Foundation.NSSet CWMergeNetworks(Foundation.NSSet networks) =>

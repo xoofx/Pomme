@@ -6,6 +6,8 @@ This is a development snapshot, **not a release certification**. The target is `
 
 The generator imported 214 framework umbrella headers and the Objective-C runtime. It emitted 69,739 message methods, 14,710 C function bindings and 13,331 data symbol accessors into five assemblies. That is a count of **code emitted**, not methods tested. The [skip log](../src/generated/unsupported.tsv) records 8,184 target-unavailable entries and 3,222 other skips. Those include 324 export exclusions, 1,318 declarations without an external entry point, 728 record layouts, 636 signatures, 120 variadic or invalid names and 96 globals. Rows may repeat for redeclarations.
 
+The generator also projects 309 public `Ref` typedefs pointing at incomplete C structs as pointer-sized handles, without guessing the layout of their pointees. Some cross-package signatures still use `void*` to avoid a dependency cycle. An opaque handle is not an implementation of the underlying struct.
+
 The independent scan found 340 public framework bundles (including nested bundles) and 9,865 header candidates. Of those files, 3,335 under `usr/include` were counted but not symbol-extracted.
 
 | Result from Clang | Bundles |
@@ -17,7 +19,7 @@ The independent scan found 340 public framework bundles (including nested bundle
 
 Among those 81 bundles, 66 contained Swift modules. Neither an empty graph nor missing public headers means that a framework has no API. Failures included frameworks requiring module imports or particular include order, incompatible header variants and C++ headers.
 
-For the 219 successful extractions, 133,091 of 171,960 per-framework symbol identities matched a managed projection. These counts deduplicate within a framework, not across the whole SDK. The remaining 38,869 entries include macros, fields, aliases, unavailable APIs and real gaps. The skip log and the unmatched list overlap and must not be added together.
+For the 219 successful extractions, 133,249 of 171,960 per-framework symbol identities matched a managed projection. These counts deduplicate within a framework, not across the whole SDK. The remaining 38,711 entries include macros, fields, aliases, unavailable APIs and real gaps. The skip log and the unmatched list overlap and must not be added together.
 
 | Framework | USRs matched | USRs extracted | Unmatched |
 | --- | ---: | ---: | ---: |
@@ -25,7 +27,7 @@ For the 219 successful extractions, 133,091 of 171,960 per-framework symbol iden
 | Foundation | 6,763 | 7,304 | 541 |
 | AppKit | 11,381 | 11,971 | 590 |
 
-For example, the Metal differences include type aliases, preprocessor macros, platform-specific enum values, unavailable initializers and manually represented packed vector components. The manifest does not infer a match for a macro just because a similar constant exists. Conversely a matching selector says nothing about ABI, availability at runtime or memory ownership.
+The 73 Metal differences are 27 type aliases, 15 macros, 25 enum values, two unavailable initializers and four fields of the manually bound packed vector. The type aliases include callback signatures, some of which still require manual binding. The manifest does not infer a match for a macro just because a similar constant exists. Conversely a matching selector says nothing about ABI, availability at runtime or memory ownership.
 
 ## C and data exports
 

@@ -771,6 +771,62 @@ public static unsafe partial class DiscRecording
         public void RemoveObserverNameObject(ObjCRuntime.ObjCObject observer, Foundation.NSString aName, ObjCRuntime.ObjCObject anObject) =>
             PommeFrameworksDispatch.msg_nint_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RemoveObserverNameObject.Value, Native.Library, "removeObserver:name:object:"u8), observer.Handle, aName.Handle, anObject.Handle);
     }
+    /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
+    public readonly partial record struct DRDeviceRef(nint Handle)
+    {
+        public bool IsNull => Handle == 0;
+        public static implicit operator void*(DRDeviceRef value) => (void*)value.Handle;
+        public static explicit operator DRDeviceRef(void* pointer) => new((nint)pointer);
+    }
+    /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
+    public readonly partial record struct DRTrackRef(nint Handle)
+    {
+        public bool IsNull => Handle == 0;
+        public static implicit operator void*(DRTrackRef value) => (void*)value.Handle;
+        public static explicit operator DRTrackRef(void* pointer) => new((nint)pointer);
+    }
+    /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
+    public readonly partial record struct DRBurnRef(nint Handle)
+    {
+        public bool IsNull => Handle == 0;
+        public static implicit operator void*(DRBurnRef value) => (void*)value.Handle;
+        public static explicit operator DRBurnRef(void* pointer) => new((nint)pointer);
+    }
+    /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
+    public readonly partial record struct DRCDTextBlockRef(nint Handle)
+    {
+        public bool IsNull => Handle == 0;
+        public static implicit operator void*(DRCDTextBlockRef value) => (void*)value.Handle;
+        public static explicit operator DRCDTextBlockRef(void* pointer) => new((nint)pointer);
+    }
+    /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
+    public readonly partial record struct DREraseRef(nint Handle)
+    {
+        public bool IsNull => Handle == 0;
+        public static implicit operator void*(DREraseRef value) => (void*)value.Handle;
+        public static explicit operator DREraseRef(void* pointer) => new((nint)pointer);
+    }
+    /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
+    public readonly partial record struct DRNotificationCenterRef(nint Handle)
+    {
+        public bool IsNull => Handle == 0;
+        public static implicit operator void*(DRNotificationCenterRef value) => (void*)value.Handle;
+        public static explicit operator DRNotificationCenterRef(void* pointer) => new((nint)pointer);
+    }
+    /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
+    public readonly partial record struct DRFileRef(nint Handle)
+    {
+        public bool IsNull => Handle == 0;
+        public static implicit operator void*(DRFileRef value) => (void*)value.Handle;
+        public static explicit operator DRFileRef(void* pointer) => new((nint)pointer);
+    }
+    /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
+    public readonly partial record struct DRFolderRef(nint Handle)
+    {
+        public bool IsNull => Handle == 0;
+        public static implicit operator void*(DRFolderRef value) => (void*)value.Handle;
+        public static explicit operator DRFolderRef(void* pointer) => new((nint)pointer);
+    }
     public const uint kDRBlockSizeAudio = unchecked((uint)2352);
     public const uint kDRBlockSizeMode1Data = unchecked((uint)2048);
     public const uint kDRBlockSizeMode2Data = unchecked((uint)2332);
@@ -944,50 +1000,50 @@ public static unsafe partial class DiscRecording
     public static void* DRGetRefCon(void* @ref) =>
         PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DRGetRefCon.Value, Native.Library, "DRGetRefCon"), @ref, "DRGetRefCon");
     private static class Cache_DRCopyLocalizedStringForValue { internal static nint Value; }
-    public static void* DRCopyLocalizedStringForValue(void* value) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DRCopyLocalizedStringForValue.Value, Native.Library, "DRCopyLocalizedStringForValue"), value, "DRCopyLocalizedStringForValue");
+    public static CoreFoundation.CFStringRef DRCopyLocalizedStringForValue(CoreFoundation.CFStringRef value) =>
+        (CoreFoundation.CFStringRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DRCopyLocalizedStringForValue.Value, Native.Library, "DRCopyLocalizedStringForValue"), value, "DRCopyLocalizedStringForValue");
     private static class Cache_DRDeviceGetTypeID { internal static nint Value; }
     public static ulong DRDeviceGetTypeID() =>
         PommeFrameworksDispatch.call_ulong(ObjCRuntime.Export(ref Cache_DRDeviceGetTypeID.Value, Native.Library, "DRDeviceGetTypeID"), "DRDeviceGetTypeID");
     private static class Cache_DRCopyDeviceArray { internal static nint Value; }
-    public static void* DRCopyDeviceArray() =>
-        PommeFrameworksDispatch.call_ptr(ObjCRuntime.Export(ref Cache_DRCopyDeviceArray.Value, Native.Library, "DRCopyDeviceArray"), "DRCopyDeviceArray");
+    public static CoreFoundation.CFArrayRef DRCopyDeviceArray() =>
+        (CoreFoundation.CFArrayRef)PommeFrameworksDispatch.call_ptr(ObjCRuntime.Export(ref Cache_DRCopyDeviceArray.Value, Native.Library, "DRCopyDeviceArray"), "DRCopyDeviceArray");
     private static class Cache_DRDeviceCopyDeviceForBSDName { internal static nint Value; }
-    public static void* DRDeviceCopyDeviceForBSDName(void* name) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DRDeviceCopyDeviceForBSDName.Value, Native.Library, "DRDeviceCopyDeviceForBSDName"), name, "DRDeviceCopyDeviceForBSDName");
+    public static DiscRecording.DRDeviceRef DRDeviceCopyDeviceForBSDName(CoreFoundation.CFStringRef name) =>
+        (DiscRecording.DRDeviceRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DRDeviceCopyDeviceForBSDName.Value, Native.Library, "DRDeviceCopyDeviceForBSDName"), name, "DRDeviceCopyDeviceForBSDName");
     private static class Cache_DRDeviceCopyDeviceForIORegistryEntryPath { internal static nint Value; }
-    public static void* DRDeviceCopyDeviceForIORegistryEntryPath(void* path) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DRDeviceCopyDeviceForIORegistryEntryPath.Value, Native.Library, "DRDeviceCopyDeviceForIORegistryEntryPath"), path, "DRDeviceCopyDeviceForIORegistryEntryPath");
+    public static DiscRecording.DRDeviceRef DRDeviceCopyDeviceForIORegistryEntryPath(CoreFoundation.CFStringRef path) =>
+        (DiscRecording.DRDeviceRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DRDeviceCopyDeviceForIORegistryEntryPath.Value, Native.Library, "DRDeviceCopyDeviceForIORegistryEntryPath"), path, "DRDeviceCopyDeviceForIORegistryEntryPath");
     private static class Cache_DRDeviceIsValid { internal static nint Value; }
-    public static byte DRDeviceIsValid(void* device) =>
+    public static byte DRDeviceIsValid(DiscRecording.DRDeviceRef device) =>
         PommeFrameworksDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_DRDeviceIsValid.Value, Native.Library, "DRDeviceIsValid"), device, "DRDeviceIsValid");
     private static class Cache_DRDeviceOpenTray { internal static nint Value; }
-    public static int DRDeviceOpenTray(void* device) =>
+    public static int DRDeviceOpenTray(DiscRecording.DRDeviceRef device) =>
         PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_DRDeviceOpenTray.Value, Native.Library, "DRDeviceOpenTray"), device, "DRDeviceOpenTray");
     private static class Cache_DRDeviceCloseTray { internal static nint Value; }
-    public static int DRDeviceCloseTray(void* device) =>
+    public static int DRDeviceCloseTray(DiscRecording.DRDeviceRef device) =>
         PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_DRDeviceCloseTray.Value, Native.Library, "DRDeviceCloseTray"), device, "DRDeviceCloseTray");
     private static class Cache_DRDeviceEjectMedia { internal static nint Value; }
-    public static int DRDeviceEjectMedia(void* device) =>
+    public static int DRDeviceEjectMedia(DiscRecording.DRDeviceRef device) =>
         PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_DRDeviceEjectMedia.Value, Native.Library, "DRDeviceEjectMedia"), device, "DRDeviceEjectMedia");
     private static class Cache_DRDeviceAcquireMediaReservation { internal static nint Value; }
-    public static void DRDeviceAcquireMediaReservation(void* device) =>
+    public static void DRDeviceAcquireMediaReservation(DiscRecording.DRDeviceRef device) =>
         PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_DRDeviceAcquireMediaReservation.Value, Native.Library, "DRDeviceAcquireMediaReservation"), device, "DRDeviceAcquireMediaReservation");
     private static class Cache_DRDeviceReleaseMediaReservation { internal static nint Value; }
-    public static void DRDeviceReleaseMediaReservation(void* device) =>
+    public static void DRDeviceReleaseMediaReservation(DiscRecording.DRDeviceRef device) =>
         PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_DRDeviceReleaseMediaReservation.Value, Native.Library, "DRDeviceReleaseMediaReservation"), device, "DRDeviceReleaseMediaReservation");
     private static class Cache_DRDeviceAcquireExclusiveAccess { internal static nint Value; }
-    public static int DRDeviceAcquireExclusiveAccess(void* device) =>
+    public static int DRDeviceAcquireExclusiveAccess(DiscRecording.DRDeviceRef device) =>
         PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_DRDeviceAcquireExclusiveAccess.Value, Native.Library, "DRDeviceAcquireExclusiveAccess"), device, "DRDeviceAcquireExclusiveAccess");
     private static class Cache_DRDeviceReleaseExclusiveAccess { internal static nint Value; }
-    public static void DRDeviceReleaseExclusiveAccess(void* device) =>
+    public static void DRDeviceReleaseExclusiveAccess(DiscRecording.DRDeviceRef device) =>
         PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_DRDeviceReleaseExclusiveAccess.Value, Native.Library, "DRDeviceReleaseExclusiveAccess"), device, "DRDeviceReleaseExclusiveAccess");
     private static class Cache_DRDeviceCopyInfo { internal static nint Value; }
-    public static void* DRDeviceCopyInfo(void* device) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DRDeviceCopyInfo.Value, Native.Library, "DRDeviceCopyInfo"), device, "DRDeviceCopyInfo");
+    public static CoreFoundation.CFDictionaryRef DRDeviceCopyInfo(DiscRecording.DRDeviceRef device) =>
+        (CoreFoundation.CFDictionaryRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DRDeviceCopyInfo.Value, Native.Library, "DRDeviceCopyInfo"), device, "DRDeviceCopyInfo");
     private static class Cache_DRDeviceCopyStatus { internal static nint Value; }
-    public static void* DRDeviceCopyStatus(void* device) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DRDeviceCopyStatus.Value, Native.Library, "DRDeviceCopyStatus"), device, "DRDeviceCopyStatus");
+    public static CoreFoundation.CFDictionaryRef DRDeviceCopyStatus(DiscRecording.DRDeviceRef device) =>
+        (CoreFoundation.CFDictionaryRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DRDeviceCopyStatus.Value, Native.Library, "DRDeviceCopyStatus"), device, "DRDeviceCopyStatus");
     private static class Cache_DRDeviceKPSForXFactor { internal static nint Value; }
     public static float DRDeviceKPSForXFactor(void* deviceOrMediaType, float xfactor) =>
         PommeFrameworksDispatch.call_ptr_float_float(ObjCRuntime.Export(ref Cache_DRDeviceKPSForXFactor.Value, Native.Library, "DRDeviceKPSForXFactor"), deviceOrMediaType, xfactor, "DRDeviceKPSForXFactor");
@@ -998,118 +1054,118 @@ public static unsafe partial class DiscRecording
     public static ulong DRTrackGetTypeID() =>
         PommeFrameworksDispatch.call_ulong(ObjCRuntime.Export(ref Cache_DRTrackGetTypeID.Value, Native.Library, "DRTrackGetTypeID"), "DRTrackGetTypeID");
     private static class Cache_DRTrackCreate { internal static nint Value; }
-    public static void* DRTrackCreate(void* properties, void* callback) =>
-        PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_DRTrackCreate.Value, Native.Library, "DRTrackCreate"), properties, callback, "DRTrackCreate");
+    public static DiscRecording.DRTrackRef DRTrackCreate(CoreFoundation.CFDictionaryRef properties, void* callback) =>
+        (DiscRecording.DRTrackRef)PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_DRTrackCreate.Value, Native.Library, "DRTrackCreate"), properties, callback, "DRTrackCreate");
     private static class Cache_DRTrackSetProperties { internal static nint Value; }
-    public static void DRTrackSetProperties(void* track, void* properties) =>
+    public static void DRTrackSetProperties(DiscRecording.DRTrackRef track, CoreFoundation.CFDictionaryRef properties) =>
         PommeFrameworksDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_DRTrackSetProperties.Value, Native.Library, "DRTrackSetProperties"), track, properties, "DRTrackSetProperties");
     private static class Cache_DRTrackGetProperties { internal static nint Value; }
-    public static void* DRTrackGetProperties(void* track) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DRTrackGetProperties.Value, Native.Library, "DRTrackGetProperties"), track, "DRTrackGetProperties");
+    public static CoreFoundation.CFDictionaryRef DRTrackGetProperties(DiscRecording.DRTrackRef track) =>
+        (CoreFoundation.CFDictionaryRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DRTrackGetProperties.Value, Native.Library, "DRTrackGetProperties"), track, "DRTrackGetProperties");
     private static class Cache_DRTrackSpeedTest { internal static nint Value; }
-    public static float DRTrackSpeedTest(void* track, uint howManyMilliseconds, uint howManyBytes) =>
+    public static float DRTrackSpeedTest(DiscRecording.DRTrackRef track, uint howManyMilliseconds, uint howManyBytes) =>
         PommeFrameworksDispatch.call_ptr_uint_uint_float(ObjCRuntime.Export(ref Cache_DRTrackSpeedTest.Value, Native.Library, "DRTrackSpeedTest"), track, howManyMilliseconds, howManyBytes, "DRTrackSpeedTest");
     private static class Cache_DRTrackEstimateLength { internal static nint Value; }
-    public static ulong DRTrackEstimateLength(void* track) =>
+    public static ulong DRTrackEstimateLength(DiscRecording.DRTrackRef track) =>
         PommeFrameworksDispatch.call_ptr_ulong(ObjCRuntime.Export(ref Cache_DRTrackEstimateLength.Value, Native.Library, "DRTrackEstimateLength"), track, "DRTrackEstimateLength");
     private static class Cache_DRBurnGetTypeID { internal static nint Value; }
     public static ulong DRBurnGetTypeID() =>
         PommeFrameworksDispatch.call_ulong(ObjCRuntime.Export(ref Cache_DRBurnGetTypeID.Value, Native.Library, "DRBurnGetTypeID"), "DRBurnGetTypeID");
     private static class Cache_DRBurnCreate { internal static nint Value; }
-    public static void* DRBurnCreate(void* device) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DRBurnCreate.Value, Native.Library, "DRBurnCreate"), device, "DRBurnCreate");
+    public static DiscRecording.DRBurnRef DRBurnCreate(DiscRecording.DRDeviceRef device) =>
+        (DiscRecording.DRBurnRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DRBurnCreate.Value, Native.Library, "DRBurnCreate"), device, "DRBurnCreate");
     private static class Cache_DRBurnWriteLayout { internal static nint Value; }
-    public static int DRBurnWriteLayout(void* burn, void* layout) =>
+    public static int DRBurnWriteLayout(DiscRecording.DRBurnRef burn, void* layout) =>
         PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_DRBurnWriteLayout.Value, Native.Library, "DRBurnWriteLayout"), burn, layout, "DRBurnWriteLayout");
     private static class Cache_DRBurnAbort { internal static nint Value; }
-    public static void DRBurnAbort(void* burn) =>
+    public static void DRBurnAbort(DiscRecording.DRBurnRef burn) =>
         PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_DRBurnAbort.Value, Native.Library, "DRBurnAbort"), burn, "DRBurnAbort");
     private static class Cache_DRBurnCopyStatus { internal static nint Value; }
-    public static void* DRBurnCopyStatus(void* burn) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DRBurnCopyStatus.Value, Native.Library, "DRBurnCopyStatus"), burn, "DRBurnCopyStatus");
+    public static CoreFoundation.CFDictionaryRef DRBurnCopyStatus(DiscRecording.DRBurnRef burn) =>
+        (CoreFoundation.CFDictionaryRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DRBurnCopyStatus.Value, Native.Library, "DRBurnCopyStatus"), burn, "DRBurnCopyStatus");
     private static class Cache_DRBurnGetDevice { internal static nint Value; }
-    public static void* DRBurnGetDevice(void* burn) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DRBurnGetDevice.Value, Native.Library, "DRBurnGetDevice"), burn, "DRBurnGetDevice");
+    public static DiscRecording.DRDeviceRef DRBurnGetDevice(DiscRecording.DRBurnRef burn) =>
+        (DiscRecording.DRDeviceRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DRBurnGetDevice.Value, Native.Library, "DRBurnGetDevice"), burn, "DRBurnGetDevice");
     private static class Cache_DRBurnSetProperties { internal static nint Value; }
-    public static void DRBurnSetProperties(void* burn, void* properties) =>
+    public static void DRBurnSetProperties(DiscRecording.DRBurnRef burn, CoreFoundation.CFDictionaryRef properties) =>
         PommeFrameworksDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_DRBurnSetProperties.Value, Native.Library, "DRBurnSetProperties"), burn, properties, "DRBurnSetProperties");
     private static class Cache_DRBurnGetProperties { internal static nint Value; }
-    public static void* DRBurnGetProperties(void* burn) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DRBurnGetProperties.Value, Native.Library, "DRBurnGetProperties"), burn, "DRBurnGetProperties");
+    public static CoreFoundation.CFDictionaryRef DRBurnGetProperties(DiscRecording.DRBurnRef burn) =>
+        (CoreFoundation.CFDictionaryRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DRBurnGetProperties.Value, Native.Library, "DRBurnGetProperties"), burn, "DRBurnGetProperties");
     private static class Cache_DRCDTextBlockCreateArrayFromPackList { internal static nint Value; }
-    public static void* DRCDTextBlockCreateArrayFromPackList(void* packs) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DRCDTextBlockCreateArrayFromPackList.Value, Native.Library, "DRCDTextBlockCreateArrayFromPackList"), packs, "DRCDTextBlockCreateArrayFromPackList");
+    public static CoreFoundation.CFArrayRef DRCDTextBlockCreateArrayFromPackList(CoreFoundation.CFDataRef packs) =>
+        (CoreFoundation.CFArrayRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DRCDTextBlockCreateArrayFromPackList.Value, Native.Library, "DRCDTextBlockCreateArrayFromPackList"), packs, "DRCDTextBlockCreateArrayFromPackList");
     private static class Cache_DRCDTextBlockGetTypeID { internal static nint Value; }
     public static ulong DRCDTextBlockGetTypeID() =>
         PommeFrameworksDispatch.call_ulong(ObjCRuntime.Export(ref Cache_DRCDTextBlockGetTypeID.Value, Native.Library, "DRCDTextBlockGetTypeID"), "DRCDTextBlockGetTypeID");
     private static class Cache_DRCDTextBlockCreate { internal static nint Value; }
-    public static void* DRCDTextBlockCreate(void* language, uint encoding) =>
-        PommeFrameworksDispatch.call_ptr_uint_ptr(ObjCRuntime.Export(ref Cache_DRCDTextBlockCreate.Value, Native.Library, "DRCDTextBlockCreate"), language, encoding, "DRCDTextBlockCreate");
+    public static DiscRecording.DRCDTextBlockRef DRCDTextBlockCreate(CoreFoundation.CFStringRef language, uint encoding) =>
+        (DiscRecording.DRCDTextBlockRef)PommeFrameworksDispatch.call_ptr_uint_ptr(ObjCRuntime.Export(ref Cache_DRCDTextBlockCreate.Value, Native.Library, "DRCDTextBlockCreate"), language, encoding, "DRCDTextBlockCreate");
     private static class Cache_DRCDTextBlockGetProperties { internal static nint Value; }
-    public static void* DRCDTextBlockGetProperties(void* block) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DRCDTextBlockGetProperties.Value, Native.Library, "DRCDTextBlockGetProperties"), block, "DRCDTextBlockGetProperties");
+    public static CoreFoundation.CFDictionaryRef DRCDTextBlockGetProperties(DiscRecording.DRCDTextBlockRef block) =>
+        (CoreFoundation.CFDictionaryRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DRCDTextBlockGetProperties.Value, Native.Library, "DRCDTextBlockGetProperties"), block, "DRCDTextBlockGetProperties");
     private static class Cache_DRCDTextBlockSetProperties { internal static nint Value; }
-    public static void DRCDTextBlockSetProperties(void* block, void* properties) =>
+    public static void DRCDTextBlockSetProperties(DiscRecording.DRCDTextBlockRef block, CoreFoundation.CFDictionaryRef properties) =>
         PommeFrameworksDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_DRCDTextBlockSetProperties.Value, Native.Library, "DRCDTextBlockSetProperties"), block, properties, "DRCDTextBlockSetProperties");
     private static class Cache_DRCDTextBlockGetTrackDictionaries { internal static nint Value; }
-    public static void* DRCDTextBlockGetTrackDictionaries(void* block) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DRCDTextBlockGetTrackDictionaries.Value, Native.Library, "DRCDTextBlockGetTrackDictionaries"), block, "DRCDTextBlockGetTrackDictionaries");
+    public static CoreFoundation.CFArrayRef DRCDTextBlockGetTrackDictionaries(DiscRecording.DRCDTextBlockRef block) =>
+        (CoreFoundation.CFArrayRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DRCDTextBlockGetTrackDictionaries.Value, Native.Library, "DRCDTextBlockGetTrackDictionaries"), block, "DRCDTextBlockGetTrackDictionaries");
     private static class Cache_DRCDTextBlockSetTrackDictionaries { internal static nint Value; }
-    public static void DRCDTextBlockSetTrackDictionaries(void* block, void* array) =>
+    public static void DRCDTextBlockSetTrackDictionaries(DiscRecording.DRCDTextBlockRef block, CoreFoundation.CFArrayRef array) =>
         PommeFrameworksDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_DRCDTextBlockSetTrackDictionaries.Value, Native.Library, "DRCDTextBlockSetTrackDictionaries"), block, array, "DRCDTextBlockSetTrackDictionaries");
     private static class Cache_DRCDTextBlockGetValue { internal static nint Value; }
-    public static void* DRCDTextBlockGetValue(void* block, long trackIndex, void* key) =>
+    public static void* DRCDTextBlockGetValue(DiscRecording.DRCDTextBlockRef block, long trackIndex, CoreFoundation.CFStringRef key) =>
         PommeFrameworksDispatch.call_ptr_long_ptr_ptr(ObjCRuntime.Export(ref Cache_DRCDTextBlockGetValue.Value, Native.Library, "DRCDTextBlockGetValue"), block, trackIndex, key, "DRCDTextBlockGetValue");
     private static class Cache_DRCDTextBlockSetValue { internal static nint Value; }
-    public static void DRCDTextBlockSetValue(void* block, long trackIndex, void* key, void* value) =>
+    public static void DRCDTextBlockSetValue(DiscRecording.DRCDTextBlockRef block, long trackIndex, CoreFoundation.CFStringRef key, void* value) =>
         PommeFrameworksDispatch.call_ptr_long_ptr_ptr_void(ObjCRuntime.Export(ref Cache_DRCDTextBlockSetValue.Value, Native.Library, "DRCDTextBlockSetValue"), block, trackIndex, key, value, "DRCDTextBlockSetValue");
     private static class Cache_DRCDTextBlockFlatten { internal static nint Value; }
-    public static uint DRCDTextBlockFlatten(void* block) =>
+    public static uint DRCDTextBlockFlatten(DiscRecording.DRCDTextBlockRef block) =>
         PommeFrameworksDispatch.call_ptr_uint(ObjCRuntime.Export(ref Cache_DRCDTextBlockFlatten.Value, Native.Library, "DRCDTextBlockFlatten"), block, "DRCDTextBlockFlatten");
     private static class Cache_DREraseGetTypeID { internal static nint Value; }
     public static ulong DREraseGetTypeID() =>
         PommeFrameworksDispatch.call_ulong(ObjCRuntime.Export(ref Cache_DREraseGetTypeID.Value, Native.Library, "DREraseGetTypeID"), "DREraseGetTypeID");
     private static class Cache_DREraseCreate { internal static nint Value; }
-    public static void* DREraseCreate(void* device) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DREraseCreate.Value, Native.Library, "DREraseCreate"), device, "DREraseCreate");
+    public static DiscRecording.DREraseRef DREraseCreate(DiscRecording.DRDeviceRef device) =>
+        (DiscRecording.DREraseRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DREraseCreate.Value, Native.Library, "DREraseCreate"), device, "DREraseCreate");
     private static class Cache_DREraseStart { internal static nint Value; }
-    public static int DREraseStart(void* erase) =>
+    public static int DREraseStart(DiscRecording.DREraseRef erase) =>
         PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_DREraseStart.Value, Native.Library, "DREraseStart"), erase, "DREraseStart");
     private static class Cache_DREraseCopyStatus { internal static nint Value; }
-    public static void* DREraseCopyStatus(void* erase) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DREraseCopyStatus.Value, Native.Library, "DREraseCopyStatus"), erase, "DREraseCopyStatus");
+    public static CoreFoundation.CFDictionaryRef DREraseCopyStatus(DiscRecording.DREraseRef erase) =>
+        (CoreFoundation.CFDictionaryRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DREraseCopyStatus.Value, Native.Library, "DREraseCopyStatus"), erase, "DREraseCopyStatus");
     private static class Cache_DREraseGetDevice { internal static nint Value; }
-    public static void* DREraseGetDevice(void* erase) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DREraseGetDevice.Value, Native.Library, "DREraseGetDevice"), erase, "DREraseGetDevice");
+    public static DiscRecording.DRDeviceRef DREraseGetDevice(DiscRecording.DREraseRef erase) =>
+        (DiscRecording.DRDeviceRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DREraseGetDevice.Value, Native.Library, "DREraseGetDevice"), erase, "DREraseGetDevice");
     private static class Cache_DREraseSetProperties { internal static nint Value; }
-    public static void DREraseSetProperties(void* erase, void* properties) =>
+    public static void DREraseSetProperties(DiscRecording.DREraseRef erase, CoreFoundation.CFDictionaryRef properties) =>
         PommeFrameworksDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_DREraseSetProperties.Value, Native.Library, "DREraseSetProperties"), erase, properties, "DREraseSetProperties");
     private static class Cache_DREraseGetProperties { internal static nint Value; }
-    public static void* DREraseGetProperties(void* erase) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DREraseGetProperties.Value, Native.Library, "DREraseGetProperties"), erase, "DREraseGetProperties");
+    public static CoreFoundation.CFDictionaryRef DREraseGetProperties(DiscRecording.DREraseRef erase) =>
+        (CoreFoundation.CFDictionaryRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DREraseGetProperties.Value, Native.Library, "DREraseGetProperties"), erase, "DREraseGetProperties");
     private static class Cache_DRCopyLocalizedStringForDiscRecordingError { internal static nint Value; }
-    public static void* DRCopyLocalizedStringForDiscRecordingError(int osError) =>
-        PommeFrameworksDispatch.call_int_ptr(ObjCRuntime.Export(ref Cache_DRCopyLocalizedStringForDiscRecordingError.Value, Native.Library, "DRCopyLocalizedStringForDiscRecordingError"), osError, "DRCopyLocalizedStringForDiscRecordingError");
+    public static CoreFoundation.CFStringRef DRCopyLocalizedStringForDiscRecordingError(int osError) =>
+        (CoreFoundation.CFStringRef)PommeFrameworksDispatch.call_int_ptr(ObjCRuntime.Export(ref Cache_DRCopyLocalizedStringForDiscRecordingError.Value, Native.Library, "DRCopyLocalizedStringForDiscRecordingError"), osError, "DRCopyLocalizedStringForDiscRecordingError");
     private static class Cache_DRCopyLocalizedStringForSenseCode { internal static nint Value; }
-    public static void* DRCopyLocalizedStringForSenseCode(byte senseCode) =>
-        PommeFrameworksDispatch.call_byte_ptr(ObjCRuntime.Export(ref Cache_DRCopyLocalizedStringForSenseCode.Value, Native.Library, "DRCopyLocalizedStringForSenseCode"), senseCode, "DRCopyLocalizedStringForSenseCode");
+    public static CoreFoundation.CFStringRef DRCopyLocalizedStringForSenseCode(byte senseCode) =>
+        (CoreFoundation.CFStringRef)PommeFrameworksDispatch.call_byte_ptr(ObjCRuntime.Export(ref Cache_DRCopyLocalizedStringForSenseCode.Value, Native.Library, "DRCopyLocalizedStringForSenseCode"), senseCode, "DRCopyLocalizedStringForSenseCode");
     private static class Cache_DRCopyLocalizedStringForAdditionalSense { internal static nint Value; }
-    public static void* DRCopyLocalizedStringForAdditionalSense(byte ASC, byte ASCQ) =>
-        PommeFrameworksDispatch.call_byte_byte_ptr(ObjCRuntime.Export(ref Cache_DRCopyLocalizedStringForAdditionalSense.Value, Native.Library, "DRCopyLocalizedStringForAdditionalSense"), ASC, ASCQ, "DRCopyLocalizedStringForAdditionalSense");
+    public static CoreFoundation.CFStringRef DRCopyLocalizedStringForAdditionalSense(byte ASC, byte ASCQ) =>
+        (CoreFoundation.CFStringRef)PommeFrameworksDispatch.call_byte_byte_ptr(ObjCRuntime.Export(ref Cache_DRCopyLocalizedStringForAdditionalSense.Value, Native.Library, "DRCopyLocalizedStringForAdditionalSense"), ASC, ASCQ, "DRCopyLocalizedStringForAdditionalSense");
     private static class Cache_DRNotificationCenterGetTypeID { internal static nint Value; }
     public static ulong DRNotificationCenterGetTypeID() =>
         PommeFrameworksDispatch.call_ulong(ObjCRuntime.Export(ref Cache_DRNotificationCenterGetTypeID.Value, Native.Library, "DRNotificationCenterGetTypeID"), "DRNotificationCenterGetTypeID");
     private static class Cache_DRNotificationCenterCreate { internal static nint Value; }
-    public static void* DRNotificationCenterCreate() =>
-        PommeFrameworksDispatch.call_ptr(ObjCRuntime.Export(ref Cache_DRNotificationCenterCreate.Value, Native.Library, "DRNotificationCenterCreate"), "DRNotificationCenterCreate");
+    public static DiscRecording.DRNotificationCenterRef DRNotificationCenterCreate() =>
+        (DiscRecording.DRNotificationCenterRef)PommeFrameworksDispatch.call_ptr(ObjCRuntime.Export(ref Cache_DRNotificationCenterCreate.Value, Native.Library, "DRNotificationCenterCreate"), "DRNotificationCenterCreate");
     private static class Cache_DRNotificationCenterCreateRunLoopSource { internal static nint Value; }
-    public static void* DRNotificationCenterCreateRunLoopSource(void* center) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DRNotificationCenterCreateRunLoopSource.Value, Native.Library, "DRNotificationCenterCreateRunLoopSource"), center, "DRNotificationCenterCreateRunLoopSource");
+    public static CoreFoundation.CFRunLoopSourceRef DRNotificationCenterCreateRunLoopSource(DiscRecording.DRNotificationCenterRef center) =>
+        (CoreFoundation.CFRunLoopSourceRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DRNotificationCenterCreateRunLoopSource.Value, Native.Library, "DRNotificationCenterCreateRunLoopSource"), center, "DRNotificationCenterCreateRunLoopSource");
     private static class Cache_DRNotificationCenterAddObserver { internal static nint Value; }
-    public static void DRNotificationCenterAddObserver(void* center, void* observer, void* callback, void* name, void* @object) =>
+    public static void DRNotificationCenterAddObserver(DiscRecording.DRNotificationCenterRef center, void* observer, void* callback, CoreFoundation.CFStringRef name, void* @object) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_DRNotificationCenterAddObserver.Value, Native.Library, "DRNotificationCenterAddObserver"), center, observer, callback, name, @object, "DRNotificationCenterAddObserver");
     private static class Cache_DRNotificationCenterRemoveObserver { internal static nint Value; }
-    public static void DRNotificationCenterRemoveObserver(void* center, void* observer, void* name, void* @object) =>
+    public static void DRNotificationCenterRemoveObserver(DiscRecording.DRNotificationCenterRef center, void* observer, CoreFoundation.CFStringRef name, void* @object) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_DRNotificationCenterRemoveObserver.Value, Native.Library, "DRNotificationCenterRemoveObserver"), center, observer, name, @object, "DRNotificationCenterRemoveObserver");
     private static class Cache_DRFSObjectIsVirtual { internal static nint Value; }
     public static byte DRFSObjectIsVirtual(void* @object) =>
@@ -1118,49 +1174,49 @@ public static unsafe partial class DiscRecording
     public static void DRFSObjectGetRealFSRef(void* @object, CoreServices.FSRef* fsRef) =>
         PommeFrameworksDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_DRFSObjectGetRealFSRef.Value, Native.Library, "DRFSObjectGetRealFSRef"), @object, fsRef, "DRFSObjectGetRealFSRef");
     private static class Cache_DRFSObjectCopyRealURL { internal static nint Value; }
-    public static void* DRFSObjectCopyRealURL(void* @object) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DRFSObjectCopyRealURL.Value, Native.Library, "DRFSObjectCopyRealURL"), @object, "DRFSObjectCopyRealURL");
+    public static CoreFoundation.CFURLRef DRFSObjectCopyRealURL(void* @object) =>
+        (CoreFoundation.CFURLRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DRFSObjectCopyRealURL.Value, Native.Library, "DRFSObjectCopyRealURL"), @object, "DRFSObjectCopyRealURL");
     private static class Cache_DRFSObjectGetParent { internal static nint Value; }
-    public static void* DRFSObjectGetParent(void* @object) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DRFSObjectGetParent.Value, Native.Library, "DRFSObjectGetParent"), @object, "DRFSObjectGetParent");
+    public static DiscRecording.DRFolderRef DRFSObjectGetParent(void* @object) =>
+        (DiscRecording.DRFolderRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DRFSObjectGetParent.Value, Native.Library, "DRFSObjectGetParent"), @object, "DRFSObjectGetParent");
     private static class Cache_DRFSObjectCopyBaseName { internal static nint Value; }
-    public static void* DRFSObjectCopyBaseName(void* @object) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DRFSObjectCopyBaseName.Value, Native.Library, "DRFSObjectCopyBaseName"), @object, "DRFSObjectCopyBaseName");
+    public static CoreFoundation.CFStringRef DRFSObjectCopyBaseName(void* @object) =>
+        (CoreFoundation.CFStringRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DRFSObjectCopyBaseName.Value, Native.Library, "DRFSObjectCopyBaseName"), @object, "DRFSObjectCopyBaseName");
     private static class Cache_DRFSObjectCopySpecificName { internal static nint Value; }
-    public static void* DRFSObjectCopySpecificName(void* @object, void* fsKey) =>
-        PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_DRFSObjectCopySpecificName.Value, Native.Library, "DRFSObjectCopySpecificName"), @object, fsKey, "DRFSObjectCopySpecificName");
+    public static CoreFoundation.CFStringRef DRFSObjectCopySpecificName(void* @object, CoreFoundation.CFStringRef fsKey) =>
+        (CoreFoundation.CFStringRef)PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_DRFSObjectCopySpecificName.Value, Native.Library, "DRFSObjectCopySpecificName"), @object, fsKey, "DRFSObjectCopySpecificName");
     private static class Cache_DRFSObjectCopySpecificNames { internal static nint Value; }
-    public static void* DRFSObjectCopySpecificNames(void* @object) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DRFSObjectCopySpecificNames.Value, Native.Library, "DRFSObjectCopySpecificNames"), @object, "DRFSObjectCopySpecificNames");
+    public static CoreFoundation.CFDictionaryRef DRFSObjectCopySpecificNames(void* @object) =>
+        (CoreFoundation.CFDictionaryRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DRFSObjectCopySpecificNames.Value, Native.Library, "DRFSObjectCopySpecificNames"), @object, "DRFSObjectCopySpecificNames");
     private static class Cache_DRFSObjectCopyMangledName { internal static nint Value; }
-    public static void* DRFSObjectCopyMangledName(void* @object, void* fsKey) =>
-        PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_DRFSObjectCopyMangledName.Value, Native.Library, "DRFSObjectCopyMangledName"), @object, fsKey, "DRFSObjectCopyMangledName");
+    public static CoreFoundation.CFStringRef DRFSObjectCopyMangledName(void* @object, CoreFoundation.CFStringRef fsKey) =>
+        (CoreFoundation.CFStringRef)PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_DRFSObjectCopyMangledName.Value, Native.Library, "DRFSObjectCopyMangledName"), @object, fsKey, "DRFSObjectCopyMangledName");
     private static class Cache_DRFSObjectCopyMangledNames { internal static nint Value; }
-    public static void* DRFSObjectCopyMangledNames(void* @object) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DRFSObjectCopyMangledNames.Value, Native.Library, "DRFSObjectCopyMangledNames"), @object, "DRFSObjectCopyMangledNames");
+    public static CoreFoundation.CFDictionaryRef DRFSObjectCopyMangledNames(void* @object) =>
+        (CoreFoundation.CFDictionaryRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DRFSObjectCopyMangledNames.Value, Native.Library, "DRFSObjectCopyMangledNames"), @object, "DRFSObjectCopyMangledNames");
     private static class Cache_DRFSObjectCopyFilesystemProperty { internal static nint Value; }
-    public static void* DRFSObjectCopyFilesystemProperty(void* @object, void* fsKey, void* propertyKey, byte coalesce) =>
+    public static void* DRFSObjectCopyFilesystemProperty(void* @object, CoreFoundation.CFStringRef fsKey, CoreFoundation.CFStringRef propertyKey, byte coalesce) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_byte_ptr(ObjCRuntime.Export(ref Cache_DRFSObjectCopyFilesystemProperty.Value, Native.Library, "DRFSObjectCopyFilesystemProperty"), @object, fsKey, propertyKey, coalesce, "DRFSObjectCopyFilesystemProperty");
     private static class Cache_DRFSObjectCopyFilesystemProperties { internal static nint Value; }
-    public static void* DRFSObjectCopyFilesystemProperties(void* @object, void* fsKey, byte coalesce) =>
-        PommeFrameworksDispatch.call_ptr_ptr_byte_ptr(ObjCRuntime.Export(ref Cache_DRFSObjectCopyFilesystemProperties.Value, Native.Library, "DRFSObjectCopyFilesystemProperties"), @object, fsKey, coalesce, "DRFSObjectCopyFilesystemProperties");
+    public static CoreFoundation.CFDictionaryRef DRFSObjectCopyFilesystemProperties(void* @object, CoreFoundation.CFStringRef fsKey, byte coalesce) =>
+        (CoreFoundation.CFDictionaryRef)PommeFrameworksDispatch.call_ptr_ptr_byte_ptr(ObjCRuntime.Export(ref Cache_DRFSObjectCopyFilesystemProperties.Value, Native.Library, "DRFSObjectCopyFilesystemProperties"), @object, fsKey, coalesce, "DRFSObjectCopyFilesystemProperties");
     private static class Cache_DRFSObjectGetFilesystemMask { internal static nint Value; }
     public static uint DRFSObjectGetFilesystemMask(void* @object, uint* explicitMask, uint* effectiveMask) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_uint(ObjCRuntime.Export(ref Cache_DRFSObjectGetFilesystemMask.Value, Native.Library, "DRFSObjectGetFilesystemMask"), @object, explicitMask, effectiveMask, "DRFSObjectGetFilesystemMask");
     private static class Cache_DRFSObjectSetBaseName { internal static nint Value; }
-    public static void DRFSObjectSetBaseName(void* @object, void* baseName) =>
+    public static void DRFSObjectSetBaseName(void* @object, CoreFoundation.CFStringRef baseName) =>
         PommeFrameworksDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_DRFSObjectSetBaseName.Value, Native.Library, "DRFSObjectSetBaseName"), @object, baseName, "DRFSObjectSetBaseName");
     private static class Cache_DRFSObjectSetSpecificName { internal static nint Value; }
-    public static void DRFSObjectSetSpecificName(void* @object, void* fsKey, void* specificName) =>
+    public static void DRFSObjectSetSpecificName(void* @object, CoreFoundation.CFStringRef fsKey, CoreFoundation.CFStringRef specificName) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_DRFSObjectSetSpecificName.Value, Native.Library, "DRFSObjectSetSpecificName"), @object, fsKey, specificName, "DRFSObjectSetSpecificName");
     private static class Cache_DRFSObjectSetSpecificNames { internal static nint Value; }
-    public static void DRFSObjectSetSpecificNames(void* @object, void* specificNames) =>
+    public static void DRFSObjectSetSpecificNames(void* @object, CoreFoundation.CFDictionaryRef specificNames) =>
         PommeFrameworksDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_DRFSObjectSetSpecificNames.Value, Native.Library, "DRFSObjectSetSpecificNames"), @object, specificNames, "DRFSObjectSetSpecificNames");
     private static class Cache_DRFSObjectSetFilesystemProperty { internal static nint Value; }
-    public static void DRFSObjectSetFilesystemProperty(void* @object, void* fsKey, void* propertyKey, void* value) =>
+    public static void DRFSObjectSetFilesystemProperty(void* @object, CoreFoundation.CFStringRef fsKey, CoreFoundation.CFStringRef propertyKey, void* value) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_DRFSObjectSetFilesystemProperty.Value, Native.Library, "DRFSObjectSetFilesystemProperty"), @object, fsKey, propertyKey, value, "DRFSObjectSetFilesystemProperty");
     private static class Cache_DRFSObjectSetFilesystemProperties { internal static nint Value; }
-    public static void DRFSObjectSetFilesystemProperties(void* @object, void* fsKey, void* properties) =>
+    public static void DRFSObjectSetFilesystemProperties(void* @object, CoreFoundation.CFStringRef fsKey, CoreFoundation.CFDictionaryRef properties) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_DRFSObjectSetFilesystemProperties.Value, Native.Library, "DRFSObjectSetFilesystemProperties"), @object, fsKey, properties, "DRFSObjectSetFilesystemProperties");
     private static class Cache_DRFSObjectSetFilesystemMask { internal static nint Value; }
     public static void DRFSObjectSetFilesystemMask(void* @object, uint newMask) =>
@@ -1169,293 +1225,293 @@ public static unsafe partial class DiscRecording
     public static ulong DRFolderGetTypeID() =>
         PommeFrameworksDispatch.call_ulong(ObjCRuntime.Export(ref Cache_DRFolderGetTypeID.Value, Native.Library, "DRFolderGetTypeID"), "DRFolderGetTypeID");
     private static class Cache_DRFolderCreateReal { internal static nint Value; }
-    public static void* DRFolderCreateReal(CoreServices.FSRef* fsRef) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DRFolderCreateReal.Value, Native.Library, "DRFolderCreateReal"), fsRef, "DRFolderCreateReal");
+    public static DiscRecording.DRFolderRef DRFolderCreateReal(CoreServices.FSRef* fsRef) =>
+        (DiscRecording.DRFolderRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DRFolderCreateReal.Value, Native.Library, "DRFolderCreateReal"), fsRef, "DRFolderCreateReal");
     private static class Cache_DRFolderCreateRealWithURL { internal static nint Value; }
-    public static void* DRFolderCreateRealWithURL(void* urlRef) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DRFolderCreateRealWithURL.Value, Native.Library, "DRFolderCreateRealWithURL"), urlRef, "DRFolderCreateRealWithURL");
+    public static DiscRecording.DRFolderRef DRFolderCreateRealWithURL(CoreFoundation.CFURLRef urlRef) =>
+        (DiscRecording.DRFolderRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DRFolderCreateRealWithURL.Value, Native.Library, "DRFolderCreateRealWithURL"), urlRef, "DRFolderCreateRealWithURL");
     private static class Cache_DRFolderCreateVirtual { internal static nint Value; }
-    public static void* DRFolderCreateVirtual(void* baseName) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DRFolderCreateVirtual.Value, Native.Library, "DRFolderCreateVirtual"), baseName, "DRFolderCreateVirtual");
+    public static DiscRecording.DRFolderRef DRFolderCreateVirtual(CoreFoundation.CFStringRef baseName) =>
+        (DiscRecording.DRFolderRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DRFolderCreateVirtual.Value, Native.Library, "DRFolderCreateVirtual"), baseName, "DRFolderCreateVirtual");
     private static class Cache_DRFolderConvertRealToVirtual { internal static nint Value; }
-    public static void DRFolderConvertRealToVirtual(void* realFolder) =>
+    public static void DRFolderConvertRealToVirtual(DiscRecording.DRFolderRef realFolder) =>
         PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_DRFolderConvertRealToVirtual.Value, Native.Library, "DRFolderConvertRealToVirtual"), realFolder, "DRFolderConvertRealToVirtual");
     private static class Cache_DRFolderAddChild { internal static nint Value; }
-    public static void DRFolderAddChild(void* parent, void* newChild) =>
+    public static void DRFolderAddChild(DiscRecording.DRFolderRef parent, void* newChild) =>
         PommeFrameworksDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_DRFolderAddChild.Value, Native.Library, "DRFolderAddChild"), parent, newChild, "DRFolderAddChild");
     private static class Cache_DRFolderRemoveChild { internal static nint Value; }
-    public static void DRFolderRemoveChild(void* parent, void* child) =>
+    public static void DRFolderRemoveChild(DiscRecording.DRFolderRef parent, void* child) =>
         PommeFrameworksDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_DRFolderRemoveChild.Value, Native.Library, "DRFolderRemoveChild"), parent, child, "DRFolderRemoveChild");
     private static class Cache_DRFolderCountChildren { internal static nint Value; }
-    public static uint DRFolderCountChildren(void* folder) =>
+    public static uint DRFolderCountChildren(DiscRecording.DRFolderRef folder) =>
         PommeFrameworksDispatch.call_ptr_uint(ObjCRuntime.Export(ref Cache_DRFolderCountChildren.Value, Native.Library, "DRFolderCountChildren"), folder, "DRFolderCountChildren");
     private static class Cache_DRFolderCopyChildren { internal static nint Value; }
-    public static void* DRFolderCopyChildren(void* folder) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DRFolderCopyChildren.Value, Native.Library, "DRFolderCopyChildren"), folder, "DRFolderCopyChildren");
+    public static CoreFoundation.CFArrayRef DRFolderCopyChildren(DiscRecording.DRFolderRef folder) =>
+        (CoreFoundation.CFArrayRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DRFolderCopyChildren.Value, Native.Library, "DRFolderCopyChildren"), folder, "DRFolderCopyChildren");
     private static class Cache_DRFileGetTypeID { internal static nint Value; }
     public static ulong DRFileGetTypeID() =>
         PommeFrameworksDispatch.call_ulong(ObjCRuntime.Export(ref Cache_DRFileGetTypeID.Value, Native.Library, "DRFileGetTypeID"), "DRFileGetTypeID");
     private static class Cache_DRFileCreateReal { internal static nint Value; }
-    public static void* DRFileCreateReal(CoreServices.FSRef* fsRef) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DRFileCreateReal.Value, Native.Library, "DRFileCreateReal"), fsRef, "DRFileCreateReal");
+    public static DiscRecording.DRFileRef DRFileCreateReal(CoreServices.FSRef* fsRef) =>
+        (DiscRecording.DRFileRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DRFileCreateReal.Value, Native.Library, "DRFileCreateReal"), fsRef, "DRFileCreateReal");
     private static class Cache_DRFileCreateRealWithURL { internal static nint Value; }
-    public static void* DRFileCreateRealWithURL(void* urlRef) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DRFileCreateRealWithURL.Value, Native.Library, "DRFileCreateRealWithURL"), urlRef, "DRFileCreateRealWithURL");
+    public static DiscRecording.DRFileRef DRFileCreateRealWithURL(CoreFoundation.CFURLRef urlRef) =>
+        (DiscRecording.DRFileRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DRFileCreateRealWithURL.Value, Native.Library, "DRFileCreateRealWithURL"), urlRef, "DRFileCreateRealWithURL");
     private static class Cache_DRFileCreateVirtualWithData { internal static nint Value; }
-    public static void* DRFileCreateVirtualWithData(void* baseName, void* fileData, uint fileDataLength) =>
-        PommeFrameworksDispatch.call_ptr_ptr_uint_ptr(ObjCRuntime.Export(ref Cache_DRFileCreateVirtualWithData.Value, Native.Library, "DRFileCreateVirtualWithData"), baseName, fileData, fileDataLength, "DRFileCreateVirtualWithData");
+    public static DiscRecording.DRFileRef DRFileCreateVirtualWithData(CoreFoundation.CFStringRef baseName, void* fileData, uint fileDataLength) =>
+        (DiscRecording.DRFileRef)PommeFrameworksDispatch.call_ptr_ptr_uint_ptr(ObjCRuntime.Export(ref Cache_DRFileCreateVirtualWithData.Value, Native.Library, "DRFileCreateVirtualWithData"), baseName, fileData, fileDataLength, "DRFileCreateVirtualWithData");
     private static class Cache_DRFileCreateVirtualWithCallback { internal static nint Value; }
-    public static void* DRFileCreateVirtualWithCallback(void* baseName, void* fileProc, void* fileProcRefCon) =>
-        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_DRFileCreateVirtualWithCallback.Value, Native.Library, "DRFileCreateVirtualWithCallback"), baseName, fileProc, fileProcRefCon, "DRFileCreateVirtualWithCallback");
+    public static DiscRecording.DRFileRef DRFileCreateVirtualWithCallback(CoreFoundation.CFStringRef baseName, void* fileProc, void* fileProcRefCon) =>
+        (DiscRecording.DRFileRef)PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_DRFileCreateVirtualWithCallback.Value, Native.Library, "DRFileCreateVirtualWithCallback"), baseName, fileProc, fileProcRefCon, "DRFileCreateVirtualWithCallback");
     private static class Cache_DRFileCreateVirtualLink { internal static nint Value; }
-    public static void* DRFileCreateVirtualLink(void* original, uint linkType, void* fsKey) =>
-        PommeFrameworksDispatch.call_ptr_uint_ptr_ptr(ObjCRuntime.Export(ref Cache_DRFileCreateVirtualLink.Value, Native.Library, "DRFileCreateVirtualLink"), original, linkType, fsKey, "DRFileCreateVirtualLink");
+    public static DiscRecording.DRFileRef DRFileCreateVirtualLink(void* original, uint linkType, CoreFoundation.CFStringRef fsKey) =>
+        (DiscRecording.DRFileRef)PommeFrameworksDispatch.call_ptr_uint_ptr_ptr(ObjCRuntime.Export(ref Cache_DRFileCreateVirtualLink.Value, Native.Library, "DRFileCreateVirtualLink"), original, linkType, fsKey, "DRFileCreateVirtualLink");
     private static class Cache_DRFilesystemTrackCreate { internal static nint Value; }
-    public static void* DRFilesystemTrackCreate(void* rootFolder) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DRFilesystemTrackCreate.Value, Native.Library, "DRFilesystemTrackCreate"), rootFolder, "DRFilesystemTrackCreate");
+    public static DiscRecording.DRTrackRef DRFilesystemTrackCreate(DiscRecording.DRFolderRef rootFolder) =>
+        (DiscRecording.DRTrackRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DRFilesystemTrackCreate.Value, Native.Library, "DRFilesystemTrackCreate"), rootFolder, "DRFilesystemTrackCreate");
     private static class Cache_DRFilesystemTrackEstimateOverhead { internal static nint Value; }
     public static ulong DRFilesystemTrackEstimateOverhead(ulong numBlocks, uint blockSize, uint fsMask) =>
         PommeFrameworksDispatch.call_ulong_uint_uint_ulong(ObjCRuntime.Export(ref Cache_DRFilesystemTrackEstimateOverhead.Value, Native.Library, "DRFilesystemTrackEstimateOverhead"), numBlocks, blockSize, fsMask, "DRFilesystemTrackEstimateOverhead");
     private static class Cache_DRAudioTrackCreate { internal static nint Value; }
-    public static void* DRAudioTrackCreate(CoreServices.FSRef* audioFile) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DRAudioTrackCreate.Value, Native.Library, "DRAudioTrackCreate"), audioFile, "DRAudioTrackCreate");
+    public static DiscRecording.DRTrackRef DRAudioTrackCreate(CoreServices.FSRef* audioFile) =>
+        (DiscRecording.DRTrackRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DRAudioTrackCreate.Value, Native.Library, "DRAudioTrackCreate"), audioFile, "DRAudioTrackCreate");
     private static class Cache_DRAudioTrackCreateWithURL { internal static nint Value; }
-    public static void* DRAudioTrackCreateWithURL(void* audioFileURL) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DRAudioTrackCreateWithURL.Value, Native.Library, "DRAudioTrackCreateWithURL"), audioFileURL, "DRAudioTrackCreateWithURL");
+    public static DiscRecording.DRTrackRef DRAudioTrackCreateWithURL(CoreFoundation.CFURLRef audioFileURL) =>
+        (DiscRecording.DRTrackRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_DRAudioTrackCreateWithURL.Value, Native.Library, "DRAudioTrackCreateWithURL"), audioFileURL, "DRAudioTrackCreateWithURL");
     private static class Cache_kDRRefConCFTypeCallbacks { internal static nint Value; }
     public static DiscRecording.DRRefConCallbacks kDRRefConCFTypeCallbacks => *(DiscRecording.DRRefConCallbacks*)ObjCRuntime.Export(ref Cache_kDRRefConCFTypeCallbacks.Value, Native.Library, "kDRRefConCFTypeCallbacks");
     private static class Cache_kDRDeviceAppearedNotification { internal static nint Value; }
-    public static void* kDRDeviceAppearedNotification => *(void**)ObjCRuntime.Export(ref Cache_kDRDeviceAppearedNotification.Value, Native.Library, "kDRDeviceAppearedNotification");
+    public static CoreFoundation.CFStringRef kDRDeviceAppearedNotification => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRDeviceAppearedNotification.Value, Native.Library, "kDRDeviceAppearedNotification");
     private static class Cache_kDRDeviceDisappearedNotification { internal static nint Value; }
-    public static void* kDRDeviceDisappearedNotification => *(void**)ObjCRuntime.Export(ref Cache_kDRDeviceDisappearedNotification.Value, Native.Library, "kDRDeviceDisappearedNotification");
+    public static CoreFoundation.CFStringRef kDRDeviceDisappearedNotification => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRDeviceDisappearedNotification.Value, Native.Library, "kDRDeviceDisappearedNotification");
     private static class Cache_kDRDeviceStatusChangedNotification { internal static nint Value; }
-    public static void* kDRDeviceStatusChangedNotification => *(void**)ObjCRuntime.Export(ref Cache_kDRDeviceStatusChangedNotification.Value, Native.Library, "kDRDeviceStatusChangedNotification");
+    public static CoreFoundation.CFStringRef kDRDeviceStatusChangedNotification => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRDeviceStatusChangedNotification.Value, Native.Library, "kDRDeviceStatusChangedNotification");
     private static class Cache_kDRDeviceSupportLevelKey { internal static nint Value; }
-    public static void* kDRDeviceSupportLevelKey => *(void**)ObjCRuntime.Export(ref Cache_kDRDeviceSupportLevelKey.Value, Native.Library, "kDRDeviceSupportLevelKey");
+    public static CoreFoundation.CFStringRef kDRDeviceSupportLevelKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRDeviceSupportLevelKey.Value, Native.Library, "kDRDeviceSupportLevelKey");
     private static class Cache_kDRDeviceIORegistryEntryPathKey { internal static nint Value; }
-    public static void* kDRDeviceIORegistryEntryPathKey => *(void**)ObjCRuntime.Export(ref Cache_kDRDeviceIORegistryEntryPathKey.Value, Native.Library, "kDRDeviceIORegistryEntryPathKey");
+    public static CoreFoundation.CFStringRef kDRDeviceIORegistryEntryPathKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRDeviceIORegistryEntryPathKey.Value, Native.Library, "kDRDeviceIORegistryEntryPathKey");
     private static class Cache_kDRDeviceVendorNameKey { internal static nint Value; }
-    public static void* kDRDeviceVendorNameKey => *(void**)ObjCRuntime.Export(ref Cache_kDRDeviceVendorNameKey.Value, Native.Library, "kDRDeviceVendorNameKey");
+    public static CoreFoundation.CFStringRef kDRDeviceVendorNameKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRDeviceVendorNameKey.Value, Native.Library, "kDRDeviceVendorNameKey");
     private static class Cache_kDRDeviceProductNameKey { internal static nint Value; }
-    public static void* kDRDeviceProductNameKey => *(void**)ObjCRuntime.Export(ref Cache_kDRDeviceProductNameKey.Value, Native.Library, "kDRDeviceProductNameKey");
+    public static CoreFoundation.CFStringRef kDRDeviceProductNameKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRDeviceProductNameKey.Value, Native.Library, "kDRDeviceProductNameKey");
     private static class Cache_kDRDeviceFirmwareRevisionKey { internal static nint Value; }
-    public static void* kDRDeviceFirmwareRevisionKey => *(void**)ObjCRuntime.Export(ref Cache_kDRDeviceFirmwareRevisionKey.Value, Native.Library, "kDRDeviceFirmwareRevisionKey");
+    public static CoreFoundation.CFStringRef kDRDeviceFirmwareRevisionKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRDeviceFirmwareRevisionKey.Value, Native.Library, "kDRDeviceFirmwareRevisionKey");
     private static class Cache_kDRDevicePhysicalInterconnectKey { internal static nint Value; }
-    public static void* kDRDevicePhysicalInterconnectKey => *(void**)ObjCRuntime.Export(ref Cache_kDRDevicePhysicalInterconnectKey.Value, Native.Library, "kDRDevicePhysicalInterconnectKey");
+    public static CoreFoundation.CFStringRef kDRDevicePhysicalInterconnectKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRDevicePhysicalInterconnectKey.Value, Native.Library, "kDRDevicePhysicalInterconnectKey");
     private static class Cache_kDRDevicePhysicalInterconnectLocationKey { internal static nint Value; }
-    public static void* kDRDevicePhysicalInterconnectLocationKey => *(void**)ObjCRuntime.Export(ref Cache_kDRDevicePhysicalInterconnectLocationKey.Value, Native.Library, "kDRDevicePhysicalInterconnectLocationKey");
+    public static CoreFoundation.CFStringRef kDRDevicePhysicalInterconnectLocationKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRDevicePhysicalInterconnectLocationKey.Value, Native.Library, "kDRDevicePhysicalInterconnectLocationKey");
     private static class Cache_kDRDeviceWriteCapabilitiesKey { internal static nint Value; }
-    public static void* kDRDeviceWriteCapabilitiesKey => *(void**)ObjCRuntime.Export(ref Cache_kDRDeviceWriteCapabilitiesKey.Value, Native.Library, "kDRDeviceWriteCapabilitiesKey");
+    public static CoreFoundation.CFStringRef kDRDeviceWriteCapabilitiesKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRDeviceWriteCapabilitiesKey.Value, Native.Library, "kDRDeviceWriteCapabilitiesKey");
     private static class Cache_kDRDeviceLoadingMechanismCanEjectKey { internal static nint Value; }
-    public static void* kDRDeviceLoadingMechanismCanEjectKey => *(void**)ObjCRuntime.Export(ref Cache_kDRDeviceLoadingMechanismCanEjectKey.Value, Native.Library, "kDRDeviceLoadingMechanismCanEjectKey");
+    public static CoreFoundation.CFStringRef kDRDeviceLoadingMechanismCanEjectKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRDeviceLoadingMechanismCanEjectKey.Value, Native.Library, "kDRDeviceLoadingMechanismCanEjectKey");
     private static class Cache_kDRDeviceLoadingMechanismCanInjectKey { internal static nint Value; }
-    public static void* kDRDeviceLoadingMechanismCanInjectKey => *(void**)ObjCRuntime.Export(ref Cache_kDRDeviceLoadingMechanismCanInjectKey.Value, Native.Library, "kDRDeviceLoadingMechanismCanInjectKey");
+    public static CoreFoundation.CFStringRef kDRDeviceLoadingMechanismCanInjectKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRDeviceLoadingMechanismCanInjectKey.Value, Native.Library, "kDRDeviceLoadingMechanismCanInjectKey");
     private static class Cache_kDRDeviceLoadingMechanismCanOpenKey { internal static nint Value; }
-    public static void* kDRDeviceLoadingMechanismCanOpenKey => *(void**)ObjCRuntime.Export(ref Cache_kDRDeviceLoadingMechanismCanOpenKey.Value, Native.Library, "kDRDeviceLoadingMechanismCanOpenKey");
+    public static CoreFoundation.CFStringRef kDRDeviceLoadingMechanismCanOpenKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRDeviceLoadingMechanismCanOpenKey.Value, Native.Library, "kDRDeviceLoadingMechanismCanOpenKey");
     private static class Cache_kDRDeviceWriteBufferSizeKey { internal static nint Value; }
-    public static void* kDRDeviceWriteBufferSizeKey => *(void**)ObjCRuntime.Export(ref Cache_kDRDeviceWriteBufferSizeKey.Value, Native.Library, "kDRDeviceWriteBufferSizeKey");
+    public static CoreFoundation.CFStringRef kDRDeviceWriteBufferSizeKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRDeviceWriteBufferSizeKey.Value, Native.Library, "kDRDeviceWriteBufferSizeKey");
     private static class Cache_kDRDeviceSupportLevelNone { internal static nint Value; }
-    public static void* kDRDeviceSupportLevelNone => *(void**)ObjCRuntime.Export(ref Cache_kDRDeviceSupportLevelNone.Value, Native.Library, "kDRDeviceSupportLevelNone");
+    public static CoreFoundation.CFStringRef kDRDeviceSupportLevelNone => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRDeviceSupportLevelNone.Value, Native.Library, "kDRDeviceSupportLevelNone");
     private static class Cache_kDRDeviceSupportLevelUnsupported { internal static nint Value; }
-    public static void* kDRDeviceSupportLevelUnsupported => *(void**)ObjCRuntime.Export(ref Cache_kDRDeviceSupportLevelUnsupported.Value, Native.Library, "kDRDeviceSupportLevelUnsupported");
+    public static CoreFoundation.CFStringRef kDRDeviceSupportLevelUnsupported => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRDeviceSupportLevelUnsupported.Value, Native.Library, "kDRDeviceSupportLevelUnsupported");
     private static class Cache_kDRDeviceSupportLevelVendorSupported { internal static nint Value; }
-    public static void* kDRDeviceSupportLevelVendorSupported => *(void**)ObjCRuntime.Export(ref Cache_kDRDeviceSupportLevelVendorSupported.Value, Native.Library, "kDRDeviceSupportLevelVendorSupported");
+    public static CoreFoundation.CFStringRef kDRDeviceSupportLevelVendorSupported => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRDeviceSupportLevelVendorSupported.Value, Native.Library, "kDRDeviceSupportLevelVendorSupported");
     private static class Cache_kDRDeviceSupportLevelAppleSupported { internal static nint Value; }
-    public static void* kDRDeviceSupportLevelAppleSupported => *(void**)ObjCRuntime.Export(ref Cache_kDRDeviceSupportLevelAppleSupported.Value, Native.Library, "kDRDeviceSupportLevelAppleSupported");
+    public static CoreFoundation.CFStringRef kDRDeviceSupportLevelAppleSupported => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRDeviceSupportLevelAppleSupported.Value, Native.Library, "kDRDeviceSupportLevelAppleSupported");
     private static class Cache_kDRDeviceSupportLevelAppleShipping { internal static nint Value; }
-    public static void* kDRDeviceSupportLevelAppleShipping => *(void**)ObjCRuntime.Export(ref Cache_kDRDeviceSupportLevelAppleShipping.Value, Native.Library, "kDRDeviceSupportLevelAppleShipping");
+    public static CoreFoundation.CFStringRef kDRDeviceSupportLevelAppleShipping => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRDeviceSupportLevelAppleShipping.Value, Native.Library, "kDRDeviceSupportLevelAppleShipping");
     private static class Cache_kDRDevicePhysicalInterconnectATAPI { internal static nint Value; }
-    public static void* kDRDevicePhysicalInterconnectATAPI => *(void**)ObjCRuntime.Export(ref Cache_kDRDevicePhysicalInterconnectATAPI.Value, Native.Library, "kDRDevicePhysicalInterconnectATAPI");
+    public static CoreFoundation.CFStringRef kDRDevicePhysicalInterconnectATAPI => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRDevicePhysicalInterconnectATAPI.Value, Native.Library, "kDRDevicePhysicalInterconnectATAPI");
     private static class Cache_kDRDevicePhysicalInterconnectFibreChannel { internal static nint Value; }
-    public static void* kDRDevicePhysicalInterconnectFibreChannel => *(void**)ObjCRuntime.Export(ref Cache_kDRDevicePhysicalInterconnectFibreChannel.Value, Native.Library, "kDRDevicePhysicalInterconnectFibreChannel");
+    public static CoreFoundation.CFStringRef kDRDevicePhysicalInterconnectFibreChannel => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRDevicePhysicalInterconnectFibreChannel.Value, Native.Library, "kDRDevicePhysicalInterconnectFibreChannel");
     private static class Cache_kDRDevicePhysicalInterconnectFireWire { internal static nint Value; }
-    public static void* kDRDevicePhysicalInterconnectFireWire => *(void**)ObjCRuntime.Export(ref Cache_kDRDevicePhysicalInterconnectFireWire.Value, Native.Library, "kDRDevicePhysicalInterconnectFireWire");
+    public static CoreFoundation.CFStringRef kDRDevicePhysicalInterconnectFireWire => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRDevicePhysicalInterconnectFireWire.Value, Native.Library, "kDRDevicePhysicalInterconnectFireWire");
     private static class Cache_kDRDevicePhysicalInterconnectUSB { internal static nint Value; }
-    public static void* kDRDevicePhysicalInterconnectUSB => *(void**)ObjCRuntime.Export(ref Cache_kDRDevicePhysicalInterconnectUSB.Value, Native.Library, "kDRDevicePhysicalInterconnectUSB");
+    public static CoreFoundation.CFStringRef kDRDevicePhysicalInterconnectUSB => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRDevicePhysicalInterconnectUSB.Value, Native.Library, "kDRDevicePhysicalInterconnectUSB");
     private static class Cache_kDRDevicePhysicalInterconnectSCSI { internal static nint Value; }
-    public static void* kDRDevicePhysicalInterconnectSCSI => *(void**)ObjCRuntime.Export(ref Cache_kDRDevicePhysicalInterconnectSCSI.Value, Native.Library, "kDRDevicePhysicalInterconnectSCSI");
+    public static CoreFoundation.CFStringRef kDRDevicePhysicalInterconnectSCSI => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRDevicePhysicalInterconnectSCSI.Value, Native.Library, "kDRDevicePhysicalInterconnectSCSI");
     private static class Cache_kDRDevicePhysicalInterconnectLocationInternal { internal static nint Value; }
-    public static void* kDRDevicePhysicalInterconnectLocationInternal => *(void**)ObjCRuntime.Export(ref Cache_kDRDevicePhysicalInterconnectLocationInternal.Value, Native.Library, "kDRDevicePhysicalInterconnectLocationInternal");
+    public static CoreFoundation.CFStringRef kDRDevicePhysicalInterconnectLocationInternal => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRDevicePhysicalInterconnectLocationInternal.Value, Native.Library, "kDRDevicePhysicalInterconnectLocationInternal");
     private static class Cache_kDRDevicePhysicalInterconnectLocationExternal { internal static nint Value; }
-    public static void* kDRDevicePhysicalInterconnectLocationExternal => *(void**)ObjCRuntime.Export(ref Cache_kDRDevicePhysicalInterconnectLocationExternal.Value, Native.Library, "kDRDevicePhysicalInterconnectLocationExternal");
+    public static CoreFoundation.CFStringRef kDRDevicePhysicalInterconnectLocationExternal => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRDevicePhysicalInterconnectLocationExternal.Value, Native.Library, "kDRDevicePhysicalInterconnectLocationExternal");
     private static class Cache_kDRDevicePhysicalInterconnectLocationUnknown { internal static nint Value; }
-    public static void* kDRDevicePhysicalInterconnectLocationUnknown => *(void**)ObjCRuntime.Export(ref Cache_kDRDevicePhysicalInterconnectLocationUnknown.Value, Native.Library, "kDRDevicePhysicalInterconnectLocationUnknown");
+    public static CoreFoundation.CFStringRef kDRDevicePhysicalInterconnectLocationUnknown => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRDevicePhysicalInterconnectLocationUnknown.Value, Native.Library, "kDRDevicePhysicalInterconnectLocationUnknown");
     private static class Cache_kDRDeviceCanWriteKey { internal static nint Value; }
-    public static void* kDRDeviceCanWriteKey => *(void**)ObjCRuntime.Export(ref Cache_kDRDeviceCanWriteKey.Value, Native.Library, "kDRDeviceCanWriteKey");
+    public static CoreFoundation.CFStringRef kDRDeviceCanWriteKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRDeviceCanWriteKey.Value, Native.Library, "kDRDeviceCanWriteKey");
     private static class Cache_kDRDeviceCanWriteCDKey { internal static nint Value; }
-    public static void* kDRDeviceCanWriteCDKey => *(void**)ObjCRuntime.Export(ref Cache_kDRDeviceCanWriteCDKey.Value, Native.Library, "kDRDeviceCanWriteCDKey");
+    public static CoreFoundation.CFStringRef kDRDeviceCanWriteCDKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRDeviceCanWriteCDKey.Value, Native.Library, "kDRDeviceCanWriteCDKey");
     private static class Cache_kDRDeviceCanWriteCDRKey { internal static nint Value; }
-    public static void* kDRDeviceCanWriteCDRKey => *(void**)ObjCRuntime.Export(ref Cache_kDRDeviceCanWriteCDRKey.Value, Native.Library, "kDRDeviceCanWriteCDRKey");
+    public static CoreFoundation.CFStringRef kDRDeviceCanWriteCDRKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRDeviceCanWriteCDRKey.Value, Native.Library, "kDRDeviceCanWriteCDRKey");
     private static class Cache_kDRDeviceCanWriteCDRWKey { internal static nint Value; }
-    public static void* kDRDeviceCanWriteCDRWKey => *(void**)ObjCRuntime.Export(ref Cache_kDRDeviceCanWriteCDRWKey.Value, Native.Library, "kDRDeviceCanWriteCDRWKey");
+    public static CoreFoundation.CFStringRef kDRDeviceCanWriteCDRWKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRDeviceCanWriteCDRWKey.Value, Native.Library, "kDRDeviceCanWriteCDRWKey");
     private static class Cache_kDRDeviceCanWriteDVDKey { internal static nint Value; }
-    public static void* kDRDeviceCanWriteDVDKey => *(void**)ObjCRuntime.Export(ref Cache_kDRDeviceCanWriteDVDKey.Value, Native.Library, "kDRDeviceCanWriteDVDKey");
+    public static CoreFoundation.CFStringRef kDRDeviceCanWriteDVDKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRDeviceCanWriteDVDKey.Value, Native.Library, "kDRDeviceCanWriteDVDKey");
     private static class Cache_kDRDeviceCanWriteDVDRKey { internal static nint Value; }
-    public static void* kDRDeviceCanWriteDVDRKey => *(void**)ObjCRuntime.Export(ref Cache_kDRDeviceCanWriteDVDRKey.Value, Native.Library, "kDRDeviceCanWriteDVDRKey");
+    public static CoreFoundation.CFStringRef kDRDeviceCanWriteDVDRKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRDeviceCanWriteDVDRKey.Value, Native.Library, "kDRDeviceCanWriteDVDRKey");
     private static class Cache_kDRDeviceCanWriteDVDRDualLayerKey { internal static nint Value; }
-    public static void* kDRDeviceCanWriteDVDRDualLayerKey => *(void**)ObjCRuntime.Export(ref Cache_kDRDeviceCanWriteDVDRDualLayerKey.Value, Native.Library, "kDRDeviceCanWriteDVDRDualLayerKey");
+    public static CoreFoundation.CFStringRef kDRDeviceCanWriteDVDRDualLayerKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRDeviceCanWriteDVDRDualLayerKey.Value, Native.Library, "kDRDeviceCanWriteDVDRDualLayerKey");
     private static class Cache_kDRDeviceCanWriteDVDRWKey { internal static nint Value; }
-    public static void* kDRDeviceCanWriteDVDRWKey => *(void**)ObjCRuntime.Export(ref Cache_kDRDeviceCanWriteDVDRWKey.Value, Native.Library, "kDRDeviceCanWriteDVDRWKey");
+    public static CoreFoundation.CFStringRef kDRDeviceCanWriteDVDRWKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRDeviceCanWriteDVDRWKey.Value, Native.Library, "kDRDeviceCanWriteDVDRWKey");
     private static class Cache_kDRDeviceCanWriteDVDRWDualLayerKey { internal static nint Value; }
-    public static void* kDRDeviceCanWriteDVDRWDualLayerKey => *(void**)ObjCRuntime.Export(ref Cache_kDRDeviceCanWriteDVDRWDualLayerKey.Value, Native.Library, "kDRDeviceCanWriteDVDRWDualLayerKey");
+    public static CoreFoundation.CFStringRef kDRDeviceCanWriteDVDRWDualLayerKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRDeviceCanWriteDVDRWDualLayerKey.Value, Native.Library, "kDRDeviceCanWriteDVDRWDualLayerKey");
     private static class Cache_kDRDeviceCanWriteDVDRAMKey { internal static nint Value; }
-    public static void* kDRDeviceCanWriteDVDRAMKey => *(void**)ObjCRuntime.Export(ref Cache_kDRDeviceCanWriteDVDRAMKey.Value, Native.Library, "kDRDeviceCanWriteDVDRAMKey");
+    public static CoreFoundation.CFStringRef kDRDeviceCanWriteDVDRAMKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRDeviceCanWriteDVDRAMKey.Value, Native.Library, "kDRDeviceCanWriteDVDRAMKey");
     private static class Cache_kDRDeviceCanWriteDVDPlusRKey { internal static nint Value; }
-    public static void* kDRDeviceCanWriteDVDPlusRKey => *(void**)ObjCRuntime.Export(ref Cache_kDRDeviceCanWriteDVDPlusRKey.Value, Native.Library, "kDRDeviceCanWriteDVDPlusRKey");
+    public static CoreFoundation.CFStringRef kDRDeviceCanWriteDVDPlusRKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRDeviceCanWriteDVDPlusRKey.Value, Native.Library, "kDRDeviceCanWriteDVDPlusRKey");
     private static class Cache_kDRDeviceCanWriteDVDPlusRDoubleLayerKey { internal static nint Value; }
-    public static void* kDRDeviceCanWriteDVDPlusRDoubleLayerKey => *(void**)ObjCRuntime.Export(ref Cache_kDRDeviceCanWriteDVDPlusRDoubleLayerKey.Value, Native.Library, "kDRDeviceCanWriteDVDPlusRDoubleLayerKey");
+    public static CoreFoundation.CFStringRef kDRDeviceCanWriteDVDPlusRDoubleLayerKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRDeviceCanWriteDVDPlusRDoubleLayerKey.Value, Native.Library, "kDRDeviceCanWriteDVDPlusRDoubleLayerKey");
     private static class Cache_kDRDeviceCanWriteDVDPlusRWKey { internal static nint Value; }
-    public static void* kDRDeviceCanWriteDVDPlusRWKey => *(void**)ObjCRuntime.Export(ref Cache_kDRDeviceCanWriteDVDPlusRWKey.Value, Native.Library, "kDRDeviceCanWriteDVDPlusRWKey");
+    public static CoreFoundation.CFStringRef kDRDeviceCanWriteDVDPlusRWKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRDeviceCanWriteDVDPlusRWKey.Value, Native.Library, "kDRDeviceCanWriteDVDPlusRWKey");
     private static class Cache_kDRDeviceCanWriteDVDPlusRWDoubleLayerKey { internal static nint Value; }
-    public static void* kDRDeviceCanWriteDVDPlusRWDoubleLayerKey => *(void**)ObjCRuntime.Export(ref Cache_kDRDeviceCanWriteDVDPlusRWDoubleLayerKey.Value, Native.Library, "kDRDeviceCanWriteDVDPlusRWDoubleLayerKey");
+    public static CoreFoundation.CFStringRef kDRDeviceCanWriteDVDPlusRWDoubleLayerKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRDeviceCanWriteDVDPlusRWDoubleLayerKey.Value, Native.Library, "kDRDeviceCanWriteDVDPlusRWDoubleLayerKey");
     private static class Cache_kDRDeviceCanWriteBDKey { internal static nint Value; }
-    public static void* kDRDeviceCanWriteBDKey => *(void**)ObjCRuntime.Export(ref Cache_kDRDeviceCanWriteBDKey.Value, Native.Library, "kDRDeviceCanWriteBDKey");
+    public static CoreFoundation.CFStringRef kDRDeviceCanWriteBDKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRDeviceCanWriteBDKey.Value, Native.Library, "kDRDeviceCanWriteBDKey");
     private static class Cache_kDRDeviceCanWriteBDRKey { internal static nint Value; }
-    public static void* kDRDeviceCanWriteBDRKey => *(void**)ObjCRuntime.Export(ref Cache_kDRDeviceCanWriteBDRKey.Value, Native.Library, "kDRDeviceCanWriteBDRKey");
+    public static CoreFoundation.CFStringRef kDRDeviceCanWriteBDRKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRDeviceCanWriteBDRKey.Value, Native.Library, "kDRDeviceCanWriteBDRKey");
     private static class Cache_kDRDeviceCanWriteBDREKey { internal static nint Value; }
-    public static void* kDRDeviceCanWriteBDREKey => *(void**)ObjCRuntime.Export(ref Cache_kDRDeviceCanWriteBDREKey.Value, Native.Library, "kDRDeviceCanWriteBDREKey");
+    public static CoreFoundation.CFStringRef kDRDeviceCanWriteBDREKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRDeviceCanWriteBDREKey.Value, Native.Library, "kDRDeviceCanWriteBDREKey");
     private static class Cache_kDRDeviceCanWriteHDDVDKey { internal static nint Value; }
-    public static void* kDRDeviceCanWriteHDDVDKey => *(void**)ObjCRuntime.Export(ref Cache_kDRDeviceCanWriteHDDVDKey.Value, Native.Library, "kDRDeviceCanWriteHDDVDKey");
+    public static CoreFoundation.CFStringRef kDRDeviceCanWriteHDDVDKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRDeviceCanWriteHDDVDKey.Value, Native.Library, "kDRDeviceCanWriteHDDVDKey");
     private static class Cache_kDRDeviceCanWriteHDDVDRKey { internal static nint Value; }
-    public static void* kDRDeviceCanWriteHDDVDRKey => *(void**)ObjCRuntime.Export(ref Cache_kDRDeviceCanWriteHDDVDRKey.Value, Native.Library, "kDRDeviceCanWriteHDDVDRKey");
+    public static CoreFoundation.CFStringRef kDRDeviceCanWriteHDDVDRKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRDeviceCanWriteHDDVDRKey.Value, Native.Library, "kDRDeviceCanWriteHDDVDRKey");
     private static class Cache_kDRDeviceCanWriteHDDVDRDualLayerKey { internal static nint Value; }
-    public static void* kDRDeviceCanWriteHDDVDRDualLayerKey => *(void**)ObjCRuntime.Export(ref Cache_kDRDeviceCanWriteHDDVDRDualLayerKey.Value, Native.Library, "kDRDeviceCanWriteHDDVDRDualLayerKey");
+    public static CoreFoundation.CFStringRef kDRDeviceCanWriteHDDVDRDualLayerKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRDeviceCanWriteHDDVDRDualLayerKey.Value, Native.Library, "kDRDeviceCanWriteHDDVDRDualLayerKey");
     private static class Cache_kDRDeviceCanWriteHDDVDRAMKey { internal static nint Value; }
-    public static void* kDRDeviceCanWriteHDDVDRAMKey => *(void**)ObjCRuntime.Export(ref Cache_kDRDeviceCanWriteHDDVDRAMKey.Value, Native.Library, "kDRDeviceCanWriteHDDVDRAMKey");
+    public static CoreFoundation.CFStringRef kDRDeviceCanWriteHDDVDRAMKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRDeviceCanWriteHDDVDRAMKey.Value, Native.Library, "kDRDeviceCanWriteHDDVDRAMKey");
     private static class Cache_kDRDeviceCanWriteHDDVDRWKey { internal static nint Value; }
-    public static void* kDRDeviceCanWriteHDDVDRWKey => *(void**)ObjCRuntime.Export(ref Cache_kDRDeviceCanWriteHDDVDRWKey.Value, Native.Library, "kDRDeviceCanWriteHDDVDRWKey");
+    public static CoreFoundation.CFStringRef kDRDeviceCanWriteHDDVDRWKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRDeviceCanWriteHDDVDRWKey.Value, Native.Library, "kDRDeviceCanWriteHDDVDRWKey");
     private static class Cache_kDRDeviceCanWriteHDDVDRWDualLayerKey { internal static nint Value; }
-    public static void* kDRDeviceCanWriteHDDVDRWDualLayerKey => *(void**)ObjCRuntime.Export(ref Cache_kDRDeviceCanWriteHDDVDRWDualLayerKey.Value, Native.Library, "kDRDeviceCanWriteHDDVDRWDualLayerKey");
+    public static CoreFoundation.CFStringRef kDRDeviceCanWriteHDDVDRWDualLayerKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRDeviceCanWriteHDDVDRWDualLayerKey.Value, Native.Library, "kDRDeviceCanWriteHDDVDRWDualLayerKey");
     private static class Cache_kDRDeviceCanWriteCDTextKey { internal static nint Value; }
-    public static void* kDRDeviceCanWriteCDTextKey => *(void**)ObjCRuntime.Export(ref Cache_kDRDeviceCanWriteCDTextKey.Value, Native.Library, "kDRDeviceCanWriteCDTextKey");
+    public static CoreFoundation.CFStringRef kDRDeviceCanWriteCDTextKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRDeviceCanWriteCDTextKey.Value, Native.Library, "kDRDeviceCanWriteCDTextKey");
     private static class Cache_kDRDeviceCanWriteIndexPointsKey { internal static nint Value; }
-    public static void* kDRDeviceCanWriteIndexPointsKey => *(void**)ObjCRuntime.Export(ref Cache_kDRDeviceCanWriteIndexPointsKey.Value, Native.Library, "kDRDeviceCanWriteIndexPointsKey");
+    public static CoreFoundation.CFStringRef kDRDeviceCanWriteIndexPointsKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRDeviceCanWriteIndexPointsKey.Value, Native.Library, "kDRDeviceCanWriteIndexPointsKey");
     private static class Cache_kDRDeviceCanWriteISRCKey { internal static nint Value; }
-    public static void* kDRDeviceCanWriteISRCKey => *(void**)ObjCRuntime.Export(ref Cache_kDRDeviceCanWriteISRCKey.Value, Native.Library, "kDRDeviceCanWriteISRCKey");
+    public static CoreFoundation.CFStringRef kDRDeviceCanWriteISRCKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRDeviceCanWriteISRCKey.Value, Native.Library, "kDRDeviceCanWriteISRCKey");
     private static class Cache_kDRDeviceCanWriteCDTAOKey { internal static nint Value; }
-    public static void* kDRDeviceCanWriteCDTAOKey => *(void**)ObjCRuntime.Export(ref Cache_kDRDeviceCanWriteCDTAOKey.Value, Native.Library, "kDRDeviceCanWriteCDTAOKey");
+    public static CoreFoundation.CFStringRef kDRDeviceCanWriteCDTAOKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRDeviceCanWriteCDTAOKey.Value, Native.Library, "kDRDeviceCanWriteCDTAOKey");
     private static class Cache_kDRDeviceCanWriteCDSAOKey { internal static nint Value; }
-    public static void* kDRDeviceCanWriteCDSAOKey => *(void**)ObjCRuntime.Export(ref Cache_kDRDeviceCanWriteCDSAOKey.Value, Native.Library, "kDRDeviceCanWriteCDSAOKey");
+    public static CoreFoundation.CFStringRef kDRDeviceCanWriteCDSAOKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRDeviceCanWriteCDSAOKey.Value, Native.Library, "kDRDeviceCanWriteCDSAOKey");
     private static class Cache_kDRDeviceCanWriteCDRawKey { internal static nint Value; }
-    public static void* kDRDeviceCanWriteCDRawKey => *(void**)ObjCRuntime.Export(ref Cache_kDRDeviceCanWriteCDRawKey.Value, Native.Library, "kDRDeviceCanWriteCDRawKey");
+    public static CoreFoundation.CFStringRef kDRDeviceCanWriteCDRawKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRDeviceCanWriteCDRawKey.Value, Native.Library, "kDRDeviceCanWriteCDRawKey");
     private static class Cache_kDRDeviceCanWriteDVDDAOKey { internal static nint Value; }
-    public static void* kDRDeviceCanWriteDVDDAOKey => *(void**)ObjCRuntime.Export(ref Cache_kDRDeviceCanWriteDVDDAOKey.Value, Native.Library, "kDRDeviceCanWriteDVDDAOKey");
+    public static CoreFoundation.CFStringRef kDRDeviceCanWriteDVDDAOKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRDeviceCanWriteDVDDAOKey.Value, Native.Library, "kDRDeviceCanWriteDVDDAOKey");
     private static class Cache_kDRDeviceCanTestWriteCDKey { internal static nint Value; }
-    public static void* kDRDeviceCanTestWriteCDKey => *(void**)ObjCRuntime.Export(ref Cache_kDRDeviceCanTestWriteCDKey.Value, Native.Library, "kDRDeviceCanTestWriteCDKey");
+    public static CoreFoundation.CFStringRef kDRDeviceCanTestWriteCDKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRDeviceCanTestWriteCDKey.Value, Native.Library, "kDRDeviceCanTestWriteCDKey");
     private static class Cache_kDRDeviceCanTestWriteDVDKey { internal static nint Value; }
-    public static void* kDRDeviceCanTestWriteDVDKey => *(void**)ObjCRuntime.Export(ref Cache_kDRDeviceCanTestWriteDVDKey.Value, Native.Library, "kDRDeviceCanTestWriteDVDKey");
+    public static CoreFoundation.CFStringRef kDRDeviceCanTestWriteDVDKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRDeviceCanTestWriteDVDKey.Value, Native.Library, "kDRDeviceCanTestWriteDVDKey");
     private static class Cache_kDRDeviceCanUnderrunProtectCDKey { internal static nint Value; }
-    public static void* kDRDeviceCanUnderrunProtectCDKey => *(void**)ObjCRuntime.Export(ref Cache_kDRDeviceCanUnderrunProtectCDKey.Value, Native.Library, "kDRDeviceCanUnderrunProtectCDKey");
+    public static CoreFoundation.CFStringRef kDRDeviceCanUnderrunProtectCDKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRDeviceCanUnderrunProtectCDKey.Value, Native.Library, "kDRDeviceCanUnderrunProtectCDKey");
     private static class Cache_kDRDeviceCanUnderrunProtectDVDKey { internal static nint Value; }
-    public static void* kDRDeviceCanUnderrunProtectDVDKey => *(void**)ObjCRuntime.Export(ref Cache_kDRDeviceCanUnderrunProtectDVDKey.Value, Native.Library, "kDRDeviceCanUnderrunProtectDVDKey");
+    public static CoreFoundation.CFStringRef kDRDeviceCanUnderrunProtectDVDKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRDeviceCanUnderrunProtectDVDKey.Value, Native.Library, "kDRDeviceCanUnderrunProtectDVDKey");
     private static class Cache_kDRDeviceIsBusyKey { internal static nint Value; }
-    public static void* kDRDeviceIsBusyKey => *(void**)ObjCRuntime.Export(ref Cache_kDRDeviceIsBusyKey.Value, Native.Library, "kDRDeviceIsBusyKey");
+    public static CoreFoundation.CFStringRef kDRDeviceIsBusyKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRDeviceIsBusyKey.Value, Native.Library, "kDRDeviceIsBusyKey");
     private static class Cache_kDRDeviceIsTrayOpenKey { internal static nint Value; }
-    public static void* kDRDeviceIsTrayOpenKey => *(void**)ObjCRuntime.Export(ref Cache_kDRDeviceIsTrayOpenKey.Value, Native.Library, "kDRDeviceIsTrayOpenKey");
+    public static CoreFoundation.CFStringRef kDRDeviceIsTrayOpenKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRDeviceIsTrayOpenKey.Value, Native.Library, "kDRDeviceIsTrayOpenKey");
     private static class Cache_kDRDeviceMaximumWriteSpeedKey { internal static nint Value; }
-    public static void* kDRDeviceMaximumWriteSpeedKey => *(void**)ObjCRuntime.Export(ref Cache_kDRDeviceMaximumWriteSpeedKey.Value, Native.Library, "kDRDeviceMaximumWriteSpeedKey");
+    public static CoreFoundation.CFStringRef kDRDeviceMaximumWriteSpeedKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRDeviceMaximumWriteSpeedKey.Value, Native.Library, "kDRDeviceMaximumWriteSpeedKey");
     private static class Cache_kDRDeviceCurrentWriteSpeedKey { internal static nint Value; }
-    public static void* kDRDeviceCurrentWriteSpeedKey => *(void**)ObjCRuntime.Export(ref Cache_kDRDeviceCurrentWriteSpeedKey.Value, Native.Library, "kDRDeviceCurrentWriteSpeedKey");
+    public static CoreFoundation.CFStringRef kDRDeviceCurrentWriteSpeedKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRDeviceCurrentWriteSpeedKey.Value, Native.Library, "kDRDeviceCurrentWriteSpeedKey");
     private static class Cache_kDRDeviceMediaStateKey { internal static nint Value; }
-    public static void* kDRDeviceMediaStateKey => *(void**)ObjCRuntime.Export(ref Cache_kDRDeviceMediaStateKey.Value, Native.Library, "kDRDeviceMediaStateKey");
+    public static CoreFoundation.CFStringRef kDRDeviceMediaStateKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRDeviceMediaStateKey.Value, Native.Library, "kDRDeviceMediaStateKey");
     private static class Cache_kDRDeviceMediaInfoKey { internal static nint Value; }
-    public static void* kDRDeviceMediaInfoKey => *(void**)ObjCRuntime.Export(ref Cache_kDRDeviceMediaInfoKey.Value, Native.Library, "kDRDeviceMediaInfoKey");
+    public static CoreFoundation.CFStringRef kDRDeviceMediaInfoKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRDeviceMediaInfoKey.Value, Native.Library, "kDRDeviceMediaInfoKey");
     private static class Cache_kDRDeviceBurnSpeedsKey { internal static nint Value; }
-    public static void* kDRDeviceBurnSpeedsKey => *(void**)ObjCRuntime.Export(ref Cache_kDRDeviceBurnSpeedsKey.Value, Native.Library, "kDRDeviceBurnSpeedsKey");
+    public static CoreFoundation.CFStringRef kDRDeviceBurnSpeedsKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRDeviceBurnSpeedsKey.Value, Native.Library, "kDRDeviceBurnSpeedsKey");
     private static class Cache_kDRDeviceTrackRefsKey { internal static nint Value; }
-    public static void* kDRDeviceTrackRefsKey => *(void**)ObjCRuntime.Export(ref Cache_kDRDeviceTrackRefsKey.Value, Native.Library, "kDRDeviceTrackRefsKey");
+    public static CoreFoundation.CFStringRef kDRDeviceTrackRefsKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRDeviceTrackRefsKey.Value, Native.Library, "kDRDeviceTrackRefsKey");
     private static class Cache_kDRDeviceTrackInfoKey { internal static nint Value; }
-    public static void* kDRDeviceTrackInfoKey => *(void**)ObjCRuntime.Export(ref Cache_kDRDeviceTrackInfoKey.Value, Native.Library, "kDRDeviceTrackInfoKey");
+    public static CoreFoundation.CFStringRef kDRDeviceTrackInfoKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRDeviceTrackInfoKey.Value, Native.Library, "kDRDeviceTrackInfoKey");
     private static class Cache_kDRDeviceMediaStateMediaPresent { internal static nint Value; }
-    public static void* kDRDeviceMediaStateMediaPresent => *(void**)ObjCRuntime.Export(ref Cache_kDRDeviceMediaStateMediaPresent.Value, Native.Library, "kDRDeviceMediaStateMediaPresent");
+    public static CoreFoundation.CFStringRef kDRDeviceMediaStateMediaPresent => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRDeviceMediaStateMediaPresent.Value, Native.Library, "kDRDeviceMediaStateMediaPresent");
     private static class Cache_kDRDeviceMediaStateInTransition { internal static nint Value; }
-    public static void* kDRDeviceMediaStateInTransition => *(void**)ObjCRuntime.Export(ref Cache_kDRDeviceMediaStateInTransition.Value, Native.Library, "kDRDeviceMediaStateInTransition");
+    public static CoreFoundation.CFStringRef kDRDeviceMediaStateInTransition => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRDeviceMediaStateInTransition.Value, Native.Library, "kDRDeviceMediaStateInTransition");
     private static class Cache_kDRDeviceMediaStateNone { internal static nint Value; }
-    public static void* kDRDeviceMediaStateNone => *(void**)ObjCRuntime.Export(ref Cache_kDRDeviceMediaStateNone.Value, Native.Library, "kDRDeviceMediaStateNone");
+    public static CoreFoundation.CFStringRef kDRDeviceMediaStateNone => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRDeviceMediaStateNone.Value, Native.Library, "kDRDeviceMediaStateNone");
     private static class Cache_kDRDeviceMediaBSDNameKey { internal static nint Value; }
-    public static void* kDRDeviceMediaBSDNameKey => *(void**)ObjCRuntime.Export(ref Cache_kDRDeviceMediaBSDNameKey.Value, Native.Library, "kDRDeviceMediaBSDNameKey");
+    public static CoreFoundation.CFStringRef kDRDeviceMediaBSDNameKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRDeviceMediaBSDNameKey.Value, Native.Library, "kDRDeviceMediaBSDNameKey");
     private static class Cache_kDRDeviceMediaIsBlankKey { internal static nint Value; }
-    public static void* kDRDeviceMediaIsBlankKey => *(void**)ObjCRuntime.Export(ref Cache_kDRDeviceMediaIsBlankKey.Value, Native.Library, "kDRDeviceMediaIsBlankKey");
+    public static CoreFoundation.CFStringRef kDRDeviceMediaIsBlankKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRDeviceMediaIsBlankKey.Value, Native.Library, "kDRDeviceMediaIsBlankKey");
     private static class Cache_kDRDeviceMediaIsAppendableKey { internal static nint Value; }
-    public static void* kDRDeviceMediaIsAppendableKey => *(void**)ObjCRuntime.Export(ref Cache_kDRDeviceMediaIsAppendableKey.Value, Native.Library, "kDRDeviceMediaIsAppendableKey");
+    public static CoreFoundation.CFStringRef kDRDeviceMediaIsAppendableKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRDeviceMediaIsAppendableKey.Value, Native.Library, "kDRDeviceMediaIsAppendableKey");
     private static class Cache_kDRDeviceMediaIsOverwritableKey { internal static nint Value; }
-    public static void* kDRDeviceMediaIsOverwritableKey => *(void**)ObjCRuntime.Export(ref Cache_kDRDeviceMediaIsOverwritableKey.Value, Native.Library, "kDRDeviceMediaIsOverwritableKey");
+    public static CoreFoundation.CFStringRef kDRDeviceMediaIsOverwritableKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRDeviceMediaIsOverwritableKey.Value, Native.Library, "kDRDeviceMediaIsOverwritableKey");
     private static class Cache_kDRDeviceMediaIsErasableKey { internal static nint Value; }
-    public static void* kDRDeviceMediaIsErasableKey => *(void**)ObjCRuntime.Export(ref Cache_kDRDeviceMediaIsErasableKey.Value, Native.Library, "kDRDeviceMediaIsErasableKey");
+    public static CoreFoundation.CFStringRef kDRDeviceMediaIsErasableKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRDeviceMediaIsErasableKey.Value, Native.Library, "kDRDeviceMediaIsErasableKey");
     private static class Cache_kDRDeviceMediaIsReservedKey { internal static nint Value; }
-    public static void* kDRDeviceMediaIsReservedKey => *(void**)ObjCRuntime.Export(ref Cache_kDRDeviceMediaIsReservedKey.Value, Native.Library, "kDRDeviceMediaIsReservedKey");
+    public static CoreFoundation.CFStringRef kDRDeviceMediaIsReservedKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRDeviceMediaIsReservedKey.Value, Native.Library, "kDRDeviceMediaIsReservedKey");
     private static class Cache_kDRDeviceMediaBlocksOverwritableKey { internal static nint Value; }
-    public static void* kDRDeviceMediaBlocksOverwritableKey => *(void**)ObjCRuntime.Export(ref Cache_kDRDeviceMediaBlocksOverwritableKey.Value, Native.Library, "kDRDeviceMediaBlocksOverwritableKey");
+    public static CoreFoundation.CFStringRef kDRDeviceMediaBlocksOverwritableKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRDeviceMediaBlocksOverwritableKey.Value, Native.Library, "kDRDeviceMediaBlocksOverwritableKey");
     private static class Cache_kDRDeviceMediaBlocksFreeKey { internal static nint Value; }
-    public static void* kDRDeviceMediaBlocksFreeKey => *(void**)ObjCRuntime.Export(ref Cache_kDRDeviceMediaBlocksFreeKey.Value, Native.Library, "kDRDeviceMediaBlocksFreeKey");
+    public static CoreFoundation.CFStringRef kDRDeviceMediaBlocksFreeKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRDeviceMediaBlocksFreeKey.Value, Native.Library, "kDRDeviceMediaBlocksFreeKey");
     private static class Cache_kDRDeviceMediaBlocksUsedKey { internal static nint Value; }
-    public static void* kDRDeviceMediaBlocksUsedKey => *(void**)ObjCRuntime.Export(ref Cache_kDRDeviceMediaBlocksUsedKey.Value, Native.Library, "kDRDeviceMediaBlocksUsedKey");
+    public static CoreFoundation.CFStringRef kDRDeviceMediaBlocksUsedKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRDeviceMediaBlocksUsedKey.Value, Native.Library, "kDRDeviceMediaBlocksUsedKey");
     private static class Cache_kDRDeviceMediaDoubleLayerL0DataZoneBlocksKey { internal static nint Value; }
-    public static void* kDRDeviceMediaDoubleLayerL0DataZoneBlocksKey => *(void**)ObjCRuntime.Export(ref Cache_kDRDeviceMediaDoubleLayerL0DataZoneBlocksKey.Value, Native.Library, "kDRDeviceMediaDoubleLayerL0DataZoneBlocksKey");
+    public static CoreFoundation.CFStringRef kDRDeviceMediaDoubleLayerL0DataZoneBlocksKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRDeviceMediaDoubleLayerL0DataZoneBlocksKey.Value, Native.Library, "kDRDeviceMediaDoubleLayerL0DataZoneBlocksKey");
     private static class Cache_kDRDeviceMediaTrackCountKey { internal static nint Value; }
-    public static void* kDRDeviceMediaTrackCountKey => *(void**)ObjCRuntime.Export(ref Cache_kDRDeviceMediaTrackCountKey.Value, Native.Library, "kDRDeviceMediaTrackCountKey");
+    public static CoreFoundation.CFStringRef kDRDeviceMediaTrackCountKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRDeviceMediaTrackCountKey.Value, Native.Library, "kDRDeviceMediaTrackCountKey");
     private static class Cache_kDRDeviceMediaSessionCountKey { internal static nint Value; }
-    public static void* kDRDeviceMediaSessionCountKey => *(void**)ObjCRuntime.Export(ref Cache_kDRDeviceMediaSessionCountKey.Value, Native.Library, "kDRDeviceMediaSessionCountKey");
+    public static CoreFoundation.CFStringRef kDRDeviceMediaSessionCountKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRDeviceMediaSessionCountKey.Value, Native.Library, "kDRDeviceMediaSessionCountKey");
     private static class Cache_kDRDeviceMediaClassKey { internal static nint Value; }
-    public static void* kDRDeviceMediaClassKey => *(void**)ObjCRuntime.Export(ref Cache_kDRDeviceMediaClassKey.Value, Native.Library, "kDRDeviceMediaClassKey");
+    public static CoreFoundation.CFStringRef kDRDeviceMediaClassKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRDeviceMediaClassKey.Value, Native.Library, "kDRDeviceMediaClassKey");
     private static class Cache_kDRDeviceMediaTypeKey { internal static nint Value; }
-    public static void* kDRDeviceMediaTypeKey => *(void**)ObjCRuntime.Export(ref Cache_kDRDeviceMediaTypeKey.Value, Native.Library, "kDRDeviceMediaTypeKey");
+    public static CoreFoundation.CFStringRef kDRDeviceMediaTypeKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRDeviceMediaTypeKey.Value, Native.Library, "kDRDeviceMediaTypeKey");
     private static class Cache_kDRDeviceMediaClassCD { internal static nint Value; }
-    public static void* kDRDeviceMediaClassCD => *(void**)ObjCRuntime.Export(ref Cache_kDRDeviceMediaClassCD.Value, Native.Library, "kDRDeviceMediaClassCD");
+    public static CoreFoundation.CFStringRef kDRDeviceMediaClassCD => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRDeviceMediaClassCD.Value, Native.Library, "kDRDeviceMediaClassCD");
     private static class Cache_kDRDeviceMediaClassDVD { internal static nint Value; }
-    public static void* kDRDeviceMediaClassDVD => *(void**)ObjCRuntime.Export(ref Cache_kDRDeviceMediaClassDVD.Value, Native.Library, "kDRDeviceMediaClassDVD");
+    public static CoreFoundation.CFStringRef kDRDeviceMediaClassDVD => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRDeviceMediaClassDVD.Value, Native.Library, "kDRDeviceMediaClassDVD");
     private static class Cache_kDRDeviceMediaClassBD { internal static nint Value; }
-    public static void* kDRDeviceMediaClassBD => *(void**)ObjCRuntime.Export(ref Cache_kDRDeviceMediaClassBD.Value, Native.Library, "kDRDeviceMediaClassBD");
+    public static CoreFoundation.CFStringRef kDRDeviceMediaClassBD => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRDeviceMediaClassBD.Value, Native.Library, "kDRDeviceMediaClassBD");
     private static class Cache_kDRDeviceMediaClassHDDVD { internal static nint Value; }
-    public static void* kDRDeviceMediaClassHDDVD => *(void**)ObjCRuntime.Export(ref Cache_kDRDeviceMediaClassHDDVD.Value, Native.Library, "kDRDeviceMediaClassHDDVD");
+    public static CoreFoundation.CFStringRef kDRDeviceMediaClassHDDVD => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRDeviceMediaClassHDDVD.Value, Native.Library, "kDRDeviceMediaClassHDDVD");
     private static class Cache_kDRDeviceMediaClassUnknown { internal static nint Value; }
-    public static void* kDRDeviceMediaClassUnknown => *(void**)ObjCRuntime.Export(ref Cache_kDRDeviceMediaClassUnknown.Value, Native.Library, "kDRDeviceMediaClassUnknown");
+    public static CoreFoundation.CFStringRef kDRDeviceMediaClassUnknown => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRDeviceMediaClassUnknown.Value, Native.Library, "kDRDeviceMediaClassUnknown");
     private static class Cache_kDRDeviceMediaTypeCDROM { internal static nint Value; }
-    public static void* kDRDeviceMediaTypeCDROM => *(void**)ObjCRuntime.Export(ref Cache_kDRDeviceMediaTypeCDROM.Value, Native.Library, "kDRDeviceMediaTypeCDROM");
+    public static CoreFoundation.CFStringRef kDRDeviceMediaTypeCDROM => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRDeviceMediaTypeCDROM.Value, Native.Library, "kDRDeviceMediaTypeCDROM");
     private static class Cache_kDRDeviceMediaTypeCDR { internal static nint Value; }
-    public static void* kDRDeviceMediaTypeCDR => *(void**)ObjCRuntime.Export(ref Cache_kDRDeviceMediaTypeCDR.Value, Native.Library, "kDRDeviceMediaTypeCDR");
+    public static CoreFoundation.CFStringRef kDRDeviceMediaTypeCDR => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRDeviceMediaTypeCDR.Value, Native.Library, "kDRDeviceMediaTypeCDR");
     private static class Cache_kDRDeviceMediaTypeCDRW { internal static nint Value; }
-    public static void* kDRDeviceMediaTypeCDRW => *(void**)ObjCRuntime.Export(ref Cache_kDRDeviceMediaTypeCDRW.Value, Native.Library, "kDRDeviceMediaTypeCDRW");
+    public static CoreFoundation.CFStringRef kDRDeviceMediaTypeCDRW => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRDeviceMediaTypeCDRW.Value, Native.Library, "kDRDeviceMediaTypeCDRW");
     private static class Cache_kDRDeviceMediaTypeDVDROM { internal static nint Value; }
-    public static void* kDRDeviceMediaTypeDVDROM => *(void**)ObjCRuntime.Export(ref Cache_kDRDeviceMediaTypeDVDROM.Value, Native.Library, "kDRDeviceMediaTypeDVDROM");
+    public static CoreFoundation.CFStringRef kDRDeviceMediaTypeDVDROM => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRDeviceMediaTypeDVDROM.Value, Native.Library, "kDRDeviceMediaTypeDVDROM");
     private static class Cache_kDRDeviceMediaTypeDVDRAM { internal static nint Value; }
-    public static void* kDRDeviceMediaTypeDVDRAM => *(void**)ObjCRuntime.Export(ref Cache_kDRDeviceMediaTypeDVDRAM.Value, Native.Library, "kDRDeviceMediaTypeDVDRAM");
+    public static CoreFoundation.CFStringRef kDRDeviceMediaTypeDVDRAM => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRDeviceMediaTypeDVDRAM.Value, Native.Library, "kDRDeviceMediaTypeDVDRAM");
     private static class Cache_kDRDeviceMediaTypeDVDR { internal static nint Value; }
-    public static void* kDRDeviceMediaTypeDVDR => *(void**)ObjCRuntime.Export(ref Cache_kDRDeviceMediaTypeDVDR.Value, Native.Library, "kDRDeviceMediaTypeDVDR");
+    public static CoreFoundation.CFStringRef kDRDeviceMediaTypeDVDR => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRDeviceMediaTypeDVDR.Value, Native.Library, "kDRDeviceMediaTypeDVDR");
     private static class Cache_kDRDeviceMediaTypeDVDRDualLayer { internal static nint Value; }
-    public static void* kDRDeviceMediaTypeDVDRDualLayer => *(void**)ObjCRuntime.Export(ref Cache_kDRDeviceMediaTypeDVDRDualLayer.Value, Native.Library, "kDRDeviceMediaTypeDVDRDualLayer");
+    public static CoreFoundation.CFStringRef kDRDeviceMediaTypeDVDRDualLayer => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRDeviceMediaTypeDVDRDualLayer.Value, Native.Library, "kDRDeviceMediaTypeDVDRDualLayer");
     private static class Cache_kDRDeviceMediaTypeDVDRW { internal static nint Value; }
-    public static void* kDRDeviceMediaTypeDVDRW => *(void**)ObjCRuntime.Export(ref Cache_kDRDeviceMediaTypeDVDRW.Value, Native.Library, "kDRDeviceMediaTypeDVDRW");
+    public static CoreFoundation.CFStringRef kDRDeviceMediaTypeDVDRW => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRDeviceMediaTypeDVDRW.Value, Native.Library, "kDRDeviceMediaTypeDVDRW");
     private static class Cache_kDRDeviceMediaTypeDVDRWDualLayer { internal static nint Value; }
-    public static void* kDRDeviceMediaTypeDVDRWDualLayer => *(void**)ObjCRuntime.Export(ref Cache_kDRDeviceMediaTypeDVDRWDualLayer.Value, Native.Library, "kDRDeviceMediaTypeDVDRWDualLayer");
+    public static CoreFoundation.CFStringRef kDRDeviceMediaTypeDVDRWDualLayer => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRDeviceMediaTypeDVDRWDualLayer.Value, Native.Library, "kDRDeviceMediaTypeDVDRWDualLayer");
     private static class Cache_kDRDeviceMediaTypeDVDPlusR { internal static nint Value; }
-    public static void* kDRDeviceMediaTypeDVDPlusR => *(void**)ObjCRuntime.Export(ref Cache_kDRDeviceMediaTypeDVDPlusR.Value, Native.Library, "kDRDeviceMediaTypeDVDPlusR");
+    public static CoreFoundation.CFStringRef kDRDeviceMediaTypeDVDPlusR => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRDeviceMediaTypeDVDPlusR.Value, Native.Library, "kDRDeviceMediaTypeDVDPlusR");
     private static class Cache_kDRDeviceMediaTypeDVDPlusRDoubleLayer { internal static nint Value; }
-    public static void* kDRDeviceMediaTypeDVDPlusRDoubleLayer => *(void**)ObjCRuntime.Export(ref Cache_kDRDeviceMediaTypeDVDPlusRDoubleLayer.Value, Native.Library, "kDRDeviceMediaTypeDVDPlusRDoubleLayer");
+    public static CoreFoundation.CFStringRef kDRDeviceMediaTypeDVDPlusRDoubleLayer => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRDeviceMediaTypeDVDPlusRDoubleLayer.Value, Native.Library, "kDRDeviceMediaTypeDVDPlusRDoubleLayer");
     private static class Cache_kDRDeviceMediaTypeDVDPlusRW { internal static nint Value; }
-    public static void* kDRDeviceMediaTypeDVDPlusRW => *(void**)ObjCRuntime.Export(ref Cache_kDRDeviceMediaTypeDVDPlusRW.Value, Native.Library, "kDRDeviceMediaTypeDVDPlusRW");
+    public static CoreFoundation.CFStringRef kDRDeviceMediaTypeDVDPlusRW => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRDeviceMediaTypeDVDPlusRW.Value, Native.Library, "kDRDeviceMediaTypeDVDPlusRW");
     private static class Cache_kDRDeviceMediaTypeDVDPlusRWDoubleLayer { internal static nint Value; }
-    public static void* kDRDeviceMediaTypeDVDPlusRWDoubleLayer => *(void**)ObjCRuntime.Export(ref Cache_kDRDeviceMediaTypeDVDPlusRWDoubleLayer.Value, Native.Library, "kDRDeviceMediaTypeDVDPlusRWDoubleLayer");
+    public static CoreFoundation.CFStringRef kDRDeviceMediaTypeDVDPlusRWDoubleLayer => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRDeviceMediaTypeDVDPlusRWDoubleLayer.Value, Native.Library, "kDRDeviceMediaTypeDVDPlusRWDoubleLayer");
     private static class Cache_kDRDeviceMediaTypeBDR { internal static nint Value; }
-    public static void* kDRDeviceMediaTypeBDR => *(void**)ObjCRuntime.Export(ref Cache_kDRDeviceMediaTypeBDR.Value, Native.Library, "kDRDeviceMediaTypeBDR");
+    public static CoreFoundation.CFStringRef kDRDeviceMediaTypeBDR => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRDeviceMediaTypeBDR.Value, Native.Library, "kDRDeviceMediaTypeBDR");
     private static class Cache_kDRDeviceMediaTypeBDRE { internal static nint Value; }
-    public static void* kDRDeviceMediaTypeBDRE => *(void**)ObjCRuntime.Export(ref Cache_kDRDeviceMediaTypeBDRE.Value, Native.Library, "kDRDeviceMediaTypeBDRE");
+    public static CoreFoundation.CFStringRef kDRDeviceMediaTypeBDRE => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRDeviceMediaTypeBDRE.Value, Native.Library, "kDRDeviceMediaTypeBDRE");
     private static class Cache_kDRDeviceMediaTypeBDROM { internal static nint Value; }
-    public static void* kDRDeviceMediaTypeBDROM => *(void**)ObjCRuntime.Export(ref Cache_kDRDeviceMediaTypeBDROM.Value, Native.Library, "kDRDeviceMediaTypeBDROM");
+    public static CoreFoundation.CFStringRef kDRDeviceMediaTypeBDROM => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRDeviceMediaTypeBDROM.Value, Native.Library, "kDRDeviceMediaTypeBDROM");
     private static class Cache_kDRDeviceMediaTypeHDDVDROM { internal static nint Value; }
-    public static void* kDRDeviceMediaTypeHDDVDROM => *(void**)ObjCRuntime.Export(ref Cache_kDRDeviceMediaTypeHDDVDROM.Value, Native.Library, "kDRDeviceMediaTypeHDDVDROM");
+    public static CoreFoundation.CFStringRef kDRDeviceMediaTypeHDDVDROM => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRDeviceMediaTypeHDDVDROM.Value, Native.Library, "kDRDeviceMediaTypeHDDVDROM");
     private static class Cache_kDRDeviceMediaTypeHDDVDR { internal static nint Value; }
-    public static void* kDRDeviceMediaTypeHDDVDR => *(void**)ObjCRuntime.Export(ref Cache_kDRDeviceMediaTypeHDDVDR.Value, Native.Library, "kDRDeviceMediaTypeHDDVDR");
+    public static CoreFoundation.CFStringRef kDRDeviceMediaTypeHDDVDR => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRDeviceMediaTypeHDDVDR.Value, Native.Library, "kDRDeviceMediaTypeHDDVDR");
     private static class Cache_kDRDeviceMediaTypeHDDVDRDualLayer { internal static nint Value; }
-    public static void* kDRDeviceMediaTypeHDDVDRDualLayer => *(void**)ObjCRuntime.Export(ref Cache_kDRDeviceMediaTypeHDDVDRDualLayer.Value, Native.Library, "kDRDeviceMediaTypeHDDVDRDualLayer");
+    public static CoreFoundation.CFStringRef kDRDeviceMediaTypeHDDVDRDualLayer => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRDeviceMediaTypeHDDVDRDualLayer.Value, Native.Library, "kDRDeviceMediaTypeHDDVDRDualLayer");
     private static class Cache_kDRDeviceMediaTypeHDDVDRAM { internal static nint Value; }
-    public static void* kDRDeviceMediaTypeHDDVDRAM => *(void**)ObjCRuntime.Export(ref Cache_kDRDeviceMediaTypeHDDVDRAM.Value, Native.Library, "kDRDeviceMediaTypeHDDVDRAM");
+    public static CoreFoundation.CFStringRef kDRDeviceMediaTypeHDDVDRAM => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRDeviceMediaTypeHDDVDRAM.Value, Native.Library, "kDRDeviceMediaTypeHDDVDRAM");
     private static class Cache_kDRDeviceMediaTypeHDDVDRW { internal static nint Value; }
-    public static void* kDRDeviceMediaTypeHDDVDRW => *(void**)ObjCRuntime.Export(ref Cache_kDRDeviceMediaTypeHDDVDRW.Value, Native.Library, "kDRDeviceMediaTypeHDDVDRW");
+    public static CoreFoundation.CFStringRef kDRDeviceMediaTypeHDDVDRW => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRDeviceMediaTypeHDDVDRW.Value, Native.Library, "kDRDeviceMediaTypeHDDVDRW");
     private static class Cache_kDRDeviceMediaTypeHDDVDRWDualLayer { internal static nint Value; }
-    public static void* kDRDeviceMediaTypeHDDVDRWDualLayer => *(void**)ObjCRuntime.Export(ref Cache_kDRDeviceMediaTypeHDDVDRWDualLayer.Value, Native.Library, "kDRDeviceMediaTypeHDDVDRWDualLayer");
+    public static CoreFoundation.CFStringRef kDRDeviceMediaTypeHDDVDRWDualLayer => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRDeviceMediaTypeHDDVDRWDualLayer.Value, Native.Library, "kDRDeviceMediaTypeHDDVDRWDualLayer");
     private static class Cache_kDRDeviceMediaTypeUnknown { internal static nint Value; }
-    public static void* kDRDeviceMediaTypeUnknown => *(void**)ObjCRuntime.Export(ref Cache_kDRDeviceMediaTypeUnknown.Value, Native.Library, "kDRDeviceMediaTypeUnknown");
+    public static CoreFoundation.CFStringRef kDRDeviceMediaTypeUnknown => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRDeviceMediaTypeUnknown.Value, Native.Library, "kDRDeviceMediaTypeUnknown");
     private static class Cache_kDRDeviceBurnSpeedCD1x { internal static nint Value; }
     public static float kDRDeviceBurnSpeedCD1x => *(float*)ObjCRuntime.Export(ref Cache_kDRDeviceBurnSpeedCD1x.Value, Native.Library, "kDRDeviceBurnSpeedCD1x");
     private static class Cache_kDRDeviceBurnSpeedDVD1x { internal static nint Value; }
@@ -1467,377 +1523,377 @@ public static unsafe partial class DiscRecording
     private static class Cache_kDRDeviceBurnSpeedMax { internal static nint Value; }
     public static float kDRDeviceBurnSpeedMax => *(float*)ObjCRuntime.Export(ref Cache_kDRDeviceBurnSpeedMax.Value, Native.Library, "kDRDeviceBurnSpeedMax");
     private static class Cache_kDRTrackLengthKey { internal static nint Value; }
-    public static void* kDRTrackLengthKey => *(void**)ObjCRuntime.Export(ref Cache_kDRTrackLengthKey.Value, Native.Library, "kDRTrackLengthKey");
+    public static CoreFoundation.CFStringRef kDRTrackLengthKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRTrackLengthKey.Value, Native.Library, "kDRTrackLengthKey");
     private static class Cache_kDRBlockSizeKey { internal static nint Value; }
-    public static void* kDRBlockSizeKey => *(void**)ObjCRuntime.Export(ref Cache_kDRBlockSizeKey.Value, Native.Library, "kDRBlockSizeKey");
+    public static CoreFoundation.CFStringRef kDRBlockSizeKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRBlockSizeKey.Value, Native.Library, "kDRBlockSizeKey");
     private static class Cache_kDRBlockTypeKey { internal static nint Value; }
-    public static void* kDRBlockTypeKey => *(void**)ObjCRuntime.Export(ref Cache_kDRBlockTypeKey.Value, Native.Library, "kDRBlockTypeKey");
+    public static CoreFoundation.CFStringRef kDRBlockTypeKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRBlockTypeKey.Value, Native.Library, "kDRBlockTypeKey");
     private static class Cache_kDRDataFormKey { internal static nint Value; }
-    public static void* kDRDataFormKey => *(void**)ObjCRuntime.Export(ref Cache_kDRDataFormKey.Value, Native.Library, "kDRDataFormKey");
+    public static CoreFoundation.CFStringRef kDRDataFormKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRDataFormKey.Value, Native.Library, "kDRDataFormKey");
     private static class Cache_kDRSessionFormatKey { internal static nint Value; }
-    public static void* kDRSessionFormatKey => *(void**)ObjCRuntime.Export(ref Cache_kDRSessionFormatKey.Value, Native.Library, "kDRSessionFormatKey");
+    public static CoreFoundation.CFStringRef kDRSessionFormatKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRSessionFormatKey.Value, Native.Library, "kDRSessionFormatKey");
     private static class Cache_kDRTrackModeKey { internal static nint Value; }
-    public static void* kDRTrackModeKey => *(void**)ObjCRuntime.Export(ref Cache_kDRTrackModeKey.Value, Native.Library, "kDRTrackModeKey");
+    public static CoreFoundation.CFStringRef kDRTrackModeKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRTrackModeKey.Value, Native.Library, "kDRTrackModeKey");
     private static class Cache_kDRVerificationTypeKey { internal static nint Value; }
-    public static void* kDRVerificationTypeKey => *(void**)ObjCRuntime.Export(ref Cache_kDRVerificationTypeKey.Value, Native.Library, "kDRVerificationTypeKey");
+    public static CoreFoundation.CFStringRef kDRVerificationTypeKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRVerificationTypeKey.Value, Native.Library, "kDRVerificationTypeKey");
     private static class Cache_kDRDVDCopyrightInfoKey { internal static nint Value; }
-    public static void* kDRDVDCopyrightInfoKey => *(void**)ObjCRuntime.Export(ref Cache_kDRDVDCopyrightInfoKey.Value, Native.Library, "kDRDVDCopyrightInfoKey");
+    public static CoreFoundation.CFStringRef kDRDVDCopyrightInfoKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRDVDCopyrightInfoKey.Value, Native.Library, "kDRDVDCopyrightInfoKey");
     private static class Cache_kDRDVDTimestampKey { internal static nint Value; }
-    public static void* kDRDVDTimestampKey => *(void**)ObjCRuntime.Export(ref Cache_kDRDVDTimestampKey.Value, Native.Library, "kDRDVDTimestampKey");
+    public static CoreFoundation.CFStringRef kDRDVDTimestampKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRDVDTimestampKey.Value, Native.Library, "kDRDVDTimestampKey");
     private static class Cache_kDRBufferZone1DataKey { internal static nint Value; }
-    public static void* kDRBufferZone1DataKey => *(void**)ObjCRuntime.Export(ref Cache_kDRBufferZone1DataKey.Value, Native.Library, "kDRBufferZone1DataKey");
+    public static CoreFoundation.CFStringRef kDRBufferZone1DataKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRBufferZone1DataKey.Value, Native.Library, "kDRBufferZone1DataKey");
     private static class Cache_kDRMaxBurnSpeedKey { internal static nint Value; }
-    public static void* kDRMaxBurnSpeedKey => *(void**)ObjCRuntime.Export(ref Cache_kDRMaxBurnSpeedKey.Value, Native.Library, "kDRMaxBurnSpeedKey");
+    public static CoreFoundation.CFStringRef kDRMaxBurnSpeedKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRMaxBurnSpeedKey.Value, Native.Library, "kDRMaxBurnSpeedKey");
     private static class Cache_kDRPreGapLengthKey { internal static nint Value; }
-    public static void* kDRPreGapLengthKey => *(void**)ObjCRuntime.Export(ref Cache_kDRPreGapLengthKey.Value, Native.Library, "kDRPreGapLengthKey");
+    public static CoreFoundation.CFStringRef kDRPreGapLengthKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRPreGapLengthKey.Value, Native.Library, "kDRPreGapLengthKey");
     private static class Cache_kDRPreGapIsRequiredKey { internal static nint Value; }
-    public static void* kDRPreGapIsRequiredKey => *(void**)ObjCRuntime.Export(ref Cache_kDRPreGapIsRequiredKey.Value, Native.Library, "kDRPreGapIsRequiredKey");
+    public static CoreFoundation.CFStringRef kDRPreGapIsRequiredKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRPreGapIsRequiredKey.Value, Native.Library, "kDRPreGapIsRequiredKey");
     private static class Cache_kDRTrackISRCKey { internal static nint Value; }
-    public static void* kDRTrackISRCKey => *(void**)ObjCRuntime.Export(ref Cache_kDRTrackISRCKey.Value, Native.Library, "kDRTrackISRCKey");
+    public static CoreFoundation.CFStringRef kDRTrackISRCKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRTrackISRCKey.Value, Native.Library, "kDRTrackISRCKey");
     private static class Cache_kDRIndexPointsKey { internal static nint Value; }
-    public static void* kDRIndexPointsKey => *(void**)ObjCRuntime.Export(ref Cache_kDRIndexPointsKey.Value, Native.Library, "kDRIndexPointsKey");
+    public static CoreFoundation.CFStringRef kDRIndexPointsKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRIndexPointsKey.Value, Native.Library, "kDRIndexPointsKey");
     private static class Cache_kDRAudioPreEmphasisKey { internal static nint Value; }
-    public static void* kDRAudioPreEmphasisKey => *(void**)ObjCRuntime.Export(ref Cache_kDRAudioPreEmphasisKey.Value, Native.Library, "kDRAudioPreEmphasisKey");
+    public static CoreFoundation.CFStringRef kDRAudioPreEmphasisKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRAudioPreEmphasisKey.Value, Native.Library, "kDRAudioPreEmphasisKey");
     private static class Cache_kDRAudioFourChannelKey { internal static nint Value; }
-    public static void* kDRAudioFourChannelKey => *(void**)ObjCRuntime.Export(ref Cache_kDRAudioFourChannelKey.Value, Native.Library, "kDRAudioFourChannelKey");
+    public static CoreFoundation.CFStringRef kDRAudioFourChannelKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRAudioFourChannelKey.Value, Native.Library, "kDRAudioFourChannelKey");
     private static class Cache_kDRSerialCopyManagementStateKey { internal static nint Value; }
-    public static void* kDRSerialCopyManagementStateKey => *(void**)ObjCRuntime.Export(ref Cache_kDRSerialCopyManagementStateKey.Value, Native.Library, "kDRSerialCopyManagementStateKey");
+    public static CoreFoundation.CFStringRef kDRSerialCopyManagementStateKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRSerialCopyManagementStateKey.Value, Native.Library, "kDRSerialCopyManagementStateKey");
     private static class Cache_kDRVerificationTypeNone { internal static nint Value; }
-    public static void* kDRVerificationTypeNone => *(void**)ObjCRuntime.Export(ref Cache_kDRVerificationTypeNone.Value, Native.Library, "kDRVerificationTypeNone");
+    public static CoreFoundation.CFStringRef kDRVerificationTypeNone => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRVerificationTypeNone.Value, Native.Library, "kDRVerificationTypeNone");
     private static class Cache_kDRVerificationTypeProduceAgain { internal static nint Value; }
-    public static void* kDRVerificationTypeProduceAgain => *(void**)ObjCRuntime.Export(ref Cache_kDRVerificationTypeProduceAgain.Value, Native.Library, "kDRVerificationTypeProduceAgain");
+    public static CoreFoundation.CFStringRef kDRVerificationTypeProduceAgain => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRVerificationTypeProduceAgain.Value, Native.Library, "kDRVerificationTypeProduceAgain");
     private static class Cache_kDRVerificationTypeReceiveData { internal static nint Value; }
-    public static void* kDRVerificationTypeReceiveData => *(void**)ObjCRuntime.Export(ref Cache_kDRVerificationTypeReceiveData.Value, Native.Library, "kDRVerificationTypeReceiveData");
+    public static CoreFoundation.CFStringRef kDRVerificationTypeReceiveData => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRVerificationTypeReceiveData.Value, Native.Library, "kDRVerificationTypeReceiveData");
     private static class Cache_kDRVerificationTypeChecksum { internal static nint Value; }
-    public static void* kDRVerificationTypeChecksum => *(void**)ObjCRuntime.Export(ref Cache_kDRVerificationTypeChecksum.Value, Native.Library, "kDRVerificationTypeChecksum");
+    public static CoreFoundation.CFStringRef kDRVerificationTypeChecksum => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRVerificationTypeChecksum.Value, Native.Library, "kDRVerificationTypeChecksum");
     private static class Cache_kDRSCMSCopyrightFree { internal static nint Value; }
-    public static void* kDRSCMSCopyrightFree => *(void**)ObjCRuntime.Export(ref Cache_kDRSCMSCopyrightFree.Value, Native.Library, "kDRSCMSCopyrightFree");
+    public static CoreFoundation.CFStringRef kDRSCMSCopyrightFree => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRSCMSCopyrightFree.Value, Native.Library, "kDRSCMSCopyrightFree");
     private static class Cache_kDRSCMSCopyrightProtectedOriginal { internal static nint Value; }
-    public static void* kDRSCMSCopyrightProtectedOriginal => *(void**)ObjCRuntime.Export(ref Cache_kDRSCMSCopyrightProtectedOriginal.Value, Native.Library, "kDRSCMSCopyrightProtectedOriginal");
+    public static CoreFoundation.CFStringRef kDRSCMSCopyrightProtectedOriginal => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRSCMSCopyrightProtectedOriginal.Value, Native.Library, "kDRSCMSCopyrightProtectedOriginal");
     private static class Cache_kDRSCMSCopyrightProtectedCopy { internal static nint Value; }
-    public static void* kDRSCMSCopyrightProtectedCopy => *(void**)ObjCRuntime.Export(ref Cache_kDRSCMSCopyrightProtectedCopy.Value, Native.Library, "kDRSCMSCopyrightProtectedCopy");
+    public static CoreFoundation.CFStringRef kDRSCMSCopyrightProtectedCopy => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRSCMSCopyrightProtectedCopy.Value, Native.Library, "kDRSCMSCopyrightProtectedCopy");
     private static class Cache_kDRNextWritableAddressKey { internal static nint Value; }
-    public static void* kDRNextWritableAddressKey => *(void**)ObjCRuntime.Export(ref Cache_kDRNextWritableAddressKey.Value, Native.Library, "kDRNextWritableAddressKey");
+    public static CoreFoundation.CFStringRef kDRNextWritableAddressKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRNextWritableAddressKey.Value, Native.Library, "kDRNextWritableAddressKey");
     private static class Cache_kDRTrackStartAddressKey { internal static nint Value; }
-    public static void* kDRTrackStartAddressKey => *(void**)ObjCRuntime.Export(ref Cache_kDRTrackStartAddressKey.Value, Native.Library, "kDRTrackStartAddressKey");
+    public static CoreFoundation.CFStringRef kDRTrackStartAddressKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRTrackStartAddressKey.Value, Native.Library, "kDRTrackStartAddressKey");
     private static class Cache_kDRFreeBlocksKey { internal static nint Value; }
-    public static void* kDRFreeBlocksKey => *(void**)ObjCRuntime.Export(ref Cache_kDRFreeBlocksKey.Value, Native.Library, "kDRFreeBlocksKey");
+    public static CoreFoundation.CFStringRef kDRFreeBlocksKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRFreeBlocksKey.Value, Native.Library, "kDRFreeBlocksKey");
     private static class Cache_kDRTrackNumberKey { internal static nint Value; }
-    public static void* kDRTrackNumberKey => *(void**)ObjCRuntime.Export(ref Cache_kDRTrackNumberKey.Value, Native.Library, "kDRTrackNumberKey");
+    public static CoreFoundation.CFStringRef kDRTrackNumberKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRTrackNumberKey.Value, Native.Library, "kDRTrackNumberKey");
     private static class Cache_kDRSessionNumberKey { internal static nint Value; }
-    public static void* kDRSessionNumberKey => *(void**)ObjCRuntime.Export(ref Cache_kDRSessionNumberKey.Value, Native.Library, "kDRSessionNumberKey");
+    public static CoreFoundation.CFStringRef kDRSessionNumberKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRSessionNumberKey.Value, Native.Library, "kDRSessionNumberKey");
     private static class Cache_kDRTrackTypeKey { internal static nint Value; }
-    public static void* kDRTrackTypeKey => *(void**)ObjCRuntime.Export(ref Cache_kDRTrackTypeKey.Value, Native.Library, "kDRTrackTypeKey");
+    public static CoreFoundation.CFStringRef kDRTrackTypeKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRTrackTypeKey.Value, Native.Library, "kDRTrackTypeKey");
     private static class Cache_kDRTrackIsEmptyKey { internal static nint Value; }
-    public static void* kDRTrackIsEmptyKey => *(void**)ObjCRuntime.Export(ref Cache_kDRTrackIsEmptyKey.Value, Native.Library, "kDRTrackIsEmptyKey");
+    public static CoreFoundation.CFStringRef kDRTrackIsEmptyKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRTrackIsEmptyKey.Value, Native.Library, "kDRTrackIsEmptyKey");
     private static class Cache_kDRTrackPacketTypeKey { internal static nint Value; }
-    public static void* kDRTrackPacketTypeKey => *(void**)ObjCRuntime.Export(ref Cache_kDRTrackPacketTypeKey.Value, Native.Library, "kDRTrackPacketTypeKey");
+    public static CoreFoundation.CFStringRef kDRTrackPacketTypeKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRTrackPacketTypeKey.Value, Native.Library, "kDRTrackPacketTypeKey");
     private static class Cache_kDRTrackPacketSizeKey { internal static nint Value; }
-    public static void* kDRTrackPacketSizeKey => *(void**)ObjCRuntime.Export(ref Cache_kDRTrackPacketSizeKey.Value, Native.Library, "kDRTrackPacketSizeKey");
+    public static CoreFoundation.CFStringRef kDRTrackPacketSizeKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRTrackPacketSizeKey.Value, Native.Library, "kDRTrackPacketSizeKey");
     private static class Cache_kDRTrackTypeInvisible { internal static nint Value; }
-    public static void* kDRTrackTypeInvisible => *(void**)ObjCRuntime.Export(ref Cache_kDRTrackTypeInvisible.Value, Native.Library, "kDRTrackTypeInvisible");
+    public static CoreFoundation.CFStringRef kDRTrackTypeInvisible => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRTrackTypeInvisible.Value, Native.Library, "kDRTrackTypeInvisible");
     private static class Cache_kDRTrackTypeIncomplete { internal static nint Value; }
-    public static void* kDRTrackTypeIncomplete => *(void**)ObjCRuntime.Export(ref Cache_kDRTrackTypeIncomplete.Value, Native.Library, "kDRTrackTypeIncomplete");
+    public static CoreFoundation.CFStringRef kDRTrackTypeIncomplete => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRTrackTypeIncomplete.Value, Native.Library, "kDRTrackTypeIncomplete");
     private static class Cache_kDRTrackTypeReserved { internal static nint Value; }
-    public static void* kDRTrackTypeReserved => *(void**)ObjCRuntime.Export(ref Cache_kDRTrackTypeReserved.Value, Native.Library, "kDRTrackTypeReserved");
+    public static CoreFoundation.CFStringRef kDRTrackTypeReserved => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRTrackTypeReserved.Value, Native.Library, "kDRTrackTypeReserved");
     private static class Cache_kDRTrackTypeClosed { internal static nint Value; }
-    public static void* kDRTrackTypeClosed => *(void**)ObjCRuntime.Export(ref Cache_kDRTrackTypeClosed.Value, Native.Library, "kDRTrackTypeClosed");
+    public static CoreFoundation.CFStringRef kDRTrackTypeClosed => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRTrackTypeClosed.Value, Native.Library, "kDRTrackTypeClosed");
     private static class Cache_kDRTrackPacketTypeFixed { internal static nint Value; }
-    public static void* kDRTrackPacketTypeFixed => *(void**)ObjCRuntime.Export(ref Cache_kDRTrackPacketTypeFixed.Value, Native.Library, "kDRTrackPacketTypeFixed");
+    public static CoreFoundation.CFStringRef kDRTrackPacketTypeFixed => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRTrackPacketTypeFixed.Value, Native.Library, "kDRTrackPacketTypeFixed");
     private static class Cache_kDRTrackPacketTypeVariable { internal static nint Value; }
-    public static void* kDRTrackPacketTypeVariable => *(void**)ObjCRuntime.Export(ref Cache_kDRTrackPacketTypeVariable.Value, Native.Library, "kDRTrackPacketTypeVariable");
+    public static CoreFoundation.CFStringRef kDRTrackPacketTypeVariable => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRTrackPacketTypeVariable.Value, Native.Library, "kDRTrackPacketTypeVariable");
     private static class Cache_kDRBurnKey { internal static nint Value; }
-    public static void* kDRBurnKey => *(void**)ObjCRuntime.Export(ref Cache_kDRBurnKey.Value, Native.Library, "kDRBurnKey");
+    public static CoreFoundation.CFStringRef kDRBurnKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRBurnKey.Value, Native.Library, "kDRBurnKey");
     private static class Cache_kDRSubchannelDataFormKey { internal static nint Value; }
-    public static void* kDRSubchannelDataFormKey => *(void**)ObjCRuntime.Export(ref Cache_kDRSubchannelDataFormKey.Value, Native.Library, "kDRSubchannelDataFormKey");
+    public static CoreFoundation.CFStringRef kDRSubchannelDataFormKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRSubchannelDataFormKey.Value, Native.Library, "kDRSubchannelDataFormKey");
     private static class Cache_kDRSubchannelDataFormNone { internal static nint Value; }
-    public static void* kDRSubchannelDataFormNone => *(void**)ObjCRuntime.Export(ref Cache_kDRSubchannelDataFormNone.Value, Native.Library, "kDRSubchannelDataFormNone");
+    public static CoreFoundation.CFStringRef kDRSubchannelDataFormNone => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRSubchannelDataFormNone.Value, Native.Library, "kDRSubchannelDataFormNone");
     private static class Cache_kDRSubchannelDataFormPack { internal static nint Value; }
-    public static void* kDRSubchannelDataFormPack => *(void**)ObjCRuntime.Export(ref Cache_kDRSubchannelDataFormPack.Value, Native.Library, "kDRSubchannelDataFormPack");
+    public static CoreFoundation.CFStringRef kDRSubchannelDataFormPack => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRSubchannelDataFormPack.Value, Native.Library, "kDRSubchannelDataFormPack");
     private static class Cache_kDRSubchannelDataFormRaw { internal static nint Value; }
-    public static void* kDRSubchannelDataFormRaw => *(void**)ObjCRuntime.Export(ref Cache_kDRSubchannelDataFormRaw.Value, Native.Library, "kDRSubchannelDataFormRaw");
+    public static CoreFoundation.CFStringRef kDRSubchannelDataFormRaw => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRSubchannelDataFormRaw.Value, Native.Library, "kDRSubchannelDataFormRaw");
     private static class Cache_kDRBurnStatusChangedNotification { internal static nint Value; }
-    public static void* kDRBurnStatusChangedNotification => *(void**)ObjCRuntime.Export(ref Cache_kDRBurnStatusChangedNotification.Value, Native.Library, "kDRBurnStatusChangedNotification");
+    public static CoreFoundation.CFStringRef kDRBurnStatusChangedNotification => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRBurnStatusChangedNotification.Value, Native.Library, "kDRBurnStatusChangedNotification");
     private static class Cache_kDRBurnRequestedSpeedKey { internal static nint Value; }
-    public static void* kDRBurnRequestedSpeedKey => *(void**)ObjCRuntime.Export(ref Cache_kDRBurnRequestedSpeedKey.Value, Native.Library, "kDRBurnRequestedSpeedKey");
+    public static CoreFoundation.CFStringRef kDRBurnRequestedSpeedKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRBurnRequestedSpeedKey.Value, Native.Library, "kDRBurnRequestedSpeedKey");
     private static class Cache_kDRBurnAppendableKey { internal static nint Value; }
-    public static void* kDRBurnAppendableKey => *(void**)ObjCRuntime.Export(ref Cache_kDRBurnAppendableKey.Value, Native.Library, "kDRBurnAppendableKey");
+    public static CoreFoundation.CFStringRef kDRBurnAppendableKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRBurnAppendableKey.Value, Native.Library, "kDRBurnAppendableKey");
     private static class Cache_kDRBurnOverwriteDiscKey { internal static nint Value; }
-    public static void* kDRBurnOverwriteDiscKey => *(void**)ObjCRuntime.Export(ref Cache_kDRBurnOverwriteDiscKey.Value, Native.Library, "kDRBurnOverwriteDiscKey");
+    public static CoreFoundation.CFStringRef kDRBurnOverwriteDiscKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRBurnOverwriteDiscKey.Value, Native.Library, "kDRBurnOverwriteDiscKey");
     private static class Cache_kDRBurnVerifyDiscKey { internal static nint Value; }
-    public static void* kDRBurnVerifyDiscKey => *(void**)ObjCRuntime.Export(ref Cache_kDRBurnVerifyDiscKey.Value, Native.Library, "kDRBurnVerifyDiscKey");
+    public static CoreFoundation.CFStringRef kDRBurnVerifyDiscKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRBurnVerifyDiscKey.Value, Native.Library, "kDRBurnVerifyDiscKey");
     private static class Cache_kDRBurnCompletionActionKey { internal static nint Value; }
-    public static void* kDRBurnCompletionActionKey => *(void**)ObjCRuntime.Export(ref Cache_kDRBurnCompletionActionKey.Value, Native.Library, "kDRBurnCompletionActionKey");
+    public static CoreFoundation.CFStringRef kDRBurnCompletionActionKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRBurnCompletionActionKey.Value, Native.Library, "kDRBurnCompletionActionKey");
     private static class Cache_kDRBurnUnderrunProtectionKey { internal static nint Value; }
-    public static void* kDRBurnUnderrunProtectionKey => *(void**)ObjCRuntime.Export(ref Cache_kDRBurnUnderrunProtectionKey.Value, Native.Library, "kDRBurnUnderrunProtectionKey");
+    public static CoreFoundation.CFStringRef kDRBurnUnderrunProtectionKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRBurnUnderrunProtectionKey.Value, Native.Library, "kDRBurnUnderrunProtectionKey");
     private static class Cache_kDRBurnTestingKey { internal static nint Value; }
-    public static void* kDRBurnTestingKey => *(void**)ObjCRuntime.Export(ref Cache_kDRBurnTestingKey.Value, Native.Library, "kDRBurnTestingKey");
+    public static CoreFoundation.CFStringRef kDRBurnTestingKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRBurnTestingKey.Value, Native.Library, "kDRBurnTestingKey");
     private static class Cache_kDRSynchronousBehaviorKey { internal static nint Value; }
-    public static void* kDRSynchronousBehaviorKey => *(void**)ObjCRuntime.Export(ref Cache_kDRSynchronousBehaviorKey.Value, Native.Library, "kDRSynchronousBehaviorKey");
+    public static CoreFoundation.CFStringRef kDRSynchronousBehaviorKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRSynchronousBehaviorKey.Value, Native.Library, "kDRSynchronousBehaviorKey");
     private static class Cache_kDRBurnFailureActionKey { internal static nint Value; }
-    public static void* kDRBurnFailureActionKey => *(void**)ObjCRuntime.Export(ref Cache_kDRBurnFailureActionKey.Value, Native.Library, "kDRBurnFailureActionKey");
+    public static CoreFoundation.CFStringRef kDRBurnFailureActionKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRBurnFailureActionKey.Value, Native.Library, "kDRBurnFailureActionKey");
     private static class Cache_kDRMediaCatalogNumberKey { internal static nint Value; }
-    public static void* kDRMediaCatalogNumberKey => *(void**)ObjCRuntime.Export(ref Cache_kDRMediaCatalogNumberKey.Value, Native.Library, "kDRMediaCatalogNumberKey");
+    public static CoreFoundation.CFStringRef kDRMediaCatalogNumberKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRMediaCatalogNumberKey.Value, Native.Library, "kDRMediaCatalogNumberKey");
     private static class Cache_kDRBurnDoubleLayerL0DataZoneBlocksKey { internal static nint Value; }
-    public static void* kDRBurnDoubleLayerL0DataZoneBlocksKey => *(void**)ObjCRuntime.Export(ref Cache_kDRBurnDoubleLayerL0DataZoneBlocksKey.Value, Native.Library, "kDRBurnDoubleLayerL0DataZoneBlocksKey");
+    public static CoreFoundation.CFStringRef kDRBurnDoubleLayerL0DataZoneBlocksKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRBurnDoubleLayerL0DataZoneBlocksKey.Value, Native.Library, "kDRBurnDoubleLayerL0DataZoneBlocksKey");
     private static class Cache_kDRBurnStrategyKey { internal static nint Value; }
-    public static void* kDRBurnStrategyKey => *(void**)ObjCRuntime.Export(ref Cache_kDRBurnStrategyKey.Value, Native.Library, "kDRBurnStrategyKey");
+    public static CoreFoundation.CFStringRef kDRBurnStrategyKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRBurnStrategyKey.Value, Native.Library, "kDRBurnStrategyKey");
     private static class Cache_kDRBurnStrategyIsRequiredKey { internal static nint Value; }
-    public static void* kDRBurnStrategyIsRequiredKey => *(void**)ObjCRuntime.Export(ref Cache_kDRBurnStrategyIsRequiredKey.Value, Native.Library, "kDRBurnStrategyIsRequiredKey");
+    public static CoreFoundation.CFStringRef kDRBurnStrategyIsRequiredKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRBurnStrategyIsRequiredKey.Value, Native.Library, "kDRBurnStrategyIsRequiredKey");
     private static class Cache_kDRCDTextKey { internal static nint Value; }
-    public static void* kDRCDTextKey => *(void**)ObjCRuntime.Export(ref Cache_kDRCDTextKey.Value, Native.Library, "kDRCDTextKey");
+    public static CoreFoundation.CFStringRef kDRCDTextKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRCDTextKey.Value, Native.Library, "kDRCDTextKey");
     private static class Cache_kDRBurnCompletionActionEject { internal static nint Value; }
-    public static void* kDRBurnCompletionActionEject => *(void**)ObjCRuntime.Export(ref Cache_kDRBurnCompletionActionEject.Value, Native.Library, "kDRBurnCompletionActionEject");
+    public static CoreFoundation.CFStringRef kDRBurnCompletionActionEject => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRBurnCompletionActionEject.Value, Native.Library, "kDRBurnCompletionActionEject");
     private static class Cache_kDRBurnCompletionActionMount { internal static nint Value; }
-    public static void* kDRBurnCompletionActionMount => *(void**)ObjCRuntime.Export(ref Cache_kDRBurnCompletionActionMount.Value, Native.Library, "kDRBurnCompletionActionMount");
+    public static CoreFoundation.CFStringRef kDRBurnCompletionActionMount => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRBurnCompletionActionMount.Value, Native.Library, "kDRBurnCompletionActionMount");
     private static class Cache_kDRBurnFailureActionEject { internal static nint Value; }
-    public static void* kDRBurnFailureActionEject => *(void**)ObjCRuntime.Export(ref Cache_kDRBurnFailureActionEject.Value, Native.Library, "kDRBurnFailureActionEject");
+    public static CoreFoundation.CFStringRef kDRBurnFailureActionEject => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRBurnFailureActionEject.Value, Native.Library, "kDRBurnFailureActionEject");
     private static class Cache_kDRBurnFailureActionNone { internal static nint Value; }
-    public static void* kDRBurnFailureActionNone => *(void**)ObjCRuntime.Export(ref Cache_kDRBurnFailureActionNone.Value, Native.Library, "kDRBurnFailureActionNone");
+    public static CoreFoundation.CFStringRef kDRBurnFailureActionNone => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRBurnFailureActionNone.Value, Native.Library, "kDRBurnFailureActionNone");
     private static class Cache_kDRBurnStrategyCDTAO { internal static nint Value; }
-    public static void* kDRBurnStrategyCDTAO => *(void**)ObjCRuntime.Export(ref Cache_kDRBurnStrategyCDTAO.Value, Native.Library, "kDRBurnStrategyCDTAO");
+    public static CoreFoundation.CFStringRef kDRBurnStrategyCDTAO => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRBurnStrategyCDTAO.Value, Native.Library, "kDRBurnStrategyCDTAO");
     private static class Cache_kDRBurnStrategyCDSAO { internal static nint Value; }
-    public static void* kDRBurnStrategyCDSAO => *(void**)ObjCRuntime.Export(ref Cache_kDRBurnStrategyCDSAO.Value, Native.Library, "kDRBurnStrategyCDSAO");
+    public static CoreFoundation.CFStringRef kDRBurnStrategyCDSAO => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRBurnStrategyCDSAO.Value, Native.Library, "kDRBurnStrategyCDSAO");
     private static class Cache_kDRBurnStrategyDVDDAO { internal static nint Value; }
-    public static void* kDRBurnStrategyDVDDAO => *(void**)ObjCRuntime.Export(ref Cache_kDRBurnStrategyDVDDAO.Value, Native.Library, "kDRBurnStrategyDVDDAO");
+    public static CoreFoundation.CFStringRef kDRBurnStrategyDVDDAO => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRBurnStrategyDVDDAO.Value, Native.Library, "kDRBurnStrategyDVDDAO");
     private static class Cache_kDRBurnStrategyBDDAO { internal static nint Value; }
-    public static void* kDRBurnStrategyBDDAO => *(void**)ObjCRuntime.Export(ref Cache_kDRBurnStrategyBDDAO.Value, Native.Library, "kDRBurnStrategyBDDAO");
+    public static CoreFoundation.CFStringRef kDRBurnStrategyBDDAO => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRBurnStrategyBDDAO.Value, Native.Library, "kDRBurnStrategyBDDAO");
     private static class Cache_kDRCDTextLanguageKey { internal static nint Value; }
-    public static void* kDRCDTextLanguageKey => *(void**)ObjCRuntime.Export(ref Cache_kDRCDTextLanguageKey.Value, Native.Library, "kDRCDTextLanguageKey");
+    public static CoreFoundation.CFStringRef kDRCDTextLanguageKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRCDTextLanguageKey.Value, Native.Library, "kDRCDTextLanguageKey");
     private static class Cache_kDRCDTextCharacterCodeKey { internal static nint Value; }
-    public static void* kDRCDTextCharacterCodeKey => *(void**)ObjCRuntime.Export(ref Cache_kDRCDTextCharacterCodeKey.Value, Native.Library, "kDRCDTextCharacterCodeKey");
+    public static CoreFoundation.CFStringRef kDRCDTextCharacterCodeKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRCDTextCharacterCodeKey.Value, Native.Library, "kDRCDTextCharacterCodeKey");
     private static class Cache_kDRCDTextCFStringEncodingKey { internal static nint Value; }
-    public static void* kDRCDTextCFStringEncodingKey => *(void**)ObjCRuntime.Export(ref Cache_kDRCDTextCFStringEncodingKey.Value, Native.Library, "kDRCDTextCFStringEncodingKey");
+    public static CoreFoundation.CFStringRef kDRCDTextCFStringEncodingKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRCDTextCFStringEncodingKey.Value, Native.Library, "kDRCDTextCFStringEncodingKey");
     private static class Cache_kDRCDTextCopyrightAssertedForSpecialMessagesKey { internal static nint Value; }
-    public static void* kDRCDTextCopyrightAssertedForSpecialMessagesKey => *(void**)ObjCRuntime.Export(ref Cache_kDRCDTextCopyrightAssertedForSpecialMessagesKey.Value, Native.Library, "kDRCDTextCopyrightAssertedForSpecialMessagesKey");
+    public static CoreFoundation.CFStringRef kDRCDTextCopyrightAssertedForSpecialMessagesKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRCDTextCopyrightAssertedForSpecialMessagesKey.Value, Native.Library, "kDRCDTextCopyrightAssertedForSpecialMessagesKey");
     private static class Cache_kDRCDTextCopyrightAssertedForNamesKey { internal static nint Value; }
-    public static void* kDRCDTextCopyrightAssertedForNamesKey => *(void**)ObjCRuntime.Export(ref Cache_kDRCDTextCopyrightAssertedForNamesKey.Value, Native.Library, "kDRCDTextCopyrightAssertedForNamesKey");
+    public static CoreFoundation.CFStringRef kDRCDTextCopyrightAssertedForNamesKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRCDTextCopyrightAssertedForNamesKey.Value, Native.Library, "kDRCDTextCopyrightAssertedForNamesKey");
     private static class Cache_kDRCDTextCopyrightAssertedForTitlesKey { internal static nint Value; }
-    public static void* kDRCDTextCopyrightAssertedForTitlesKey => *(void**)ObjCRuntime.Export(ref Cache_kDRCDTextCopyrightAssertedForTitlesKey.Value, Native.Library, "kDRCDTextCopyrightAssertedForTitlesKey");
+    public static CoreFoundation.CFStringRef kDRCDTextCopyrightAssertedForTitlesKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRCDTextCopyrightAssertedForTitlesKey.Value, Native.Library, "kDRCDTextCopyrightAssertedForTitlesKey");
     private static class Cache_kDRCDTextTitleKey { internal static nint Value; }
-    public static void* kDRCDTextTitleKey => *(void**)ObjCRuntime.Export(ref Cache_kDRCDTextTitleKey.Value, Native.Library, "kDRCDTextTitleKey");
+    public static CoreFoundation.CFStringRef kDRCDTextTitleKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRCDTextTitleKey.Value, Native.Library, "kDRCDTextTitleKey");
     private static class Cache_kDRCDTextPerformerKey { internal static nint Value; }
-    public static void* kDRCDTextPerformerKey => *(void**)ObjCRuntime.Export(ref Cache_kDRCDTextPerformerKey.Value, Native.Library, "kDRCDTextPerformerKey");
+    public static CoreFoundation.CFStringRef kDRCDTextPerformerKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRCDTextPerformerKey.Value, Native.Library, "kDRCDTextPerformerKey");
     private static class Cache_kDRCDTextSongwriterKey { internal static nint Value; }
-    public static void* kDRCDTextSongwriterKey => *(void**)ObjCRuntime.Export(ref Cache_kDRCDTextSongwriterKey.Value, Native.Library, "kDRCDTextSongwriterKey");
+    public static CoreFoundation.CFStringRef kDRCDTextSongwriterKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRCDTextSongwriterKey.Value, Native.Library, "kDRCDTextSongwriterKey");
     private static class Cache_kDRCDTextComposerKey { internal static nint Value; }
-    public static void* kDRCDTextComposerKey => *(void**)ObjCRuntime.Export(ref Cache_kDRCDTextComposerKey.Value, Native.Library, "kDRCDTextComposerKey");
+    public static CoreFoundation.CFStringRef kDRCDTextComposerKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRCDTextComposerKey.Value, Native.Library, "kDRCDTextComposerKey");
     private static class Cache_kDRCDTextArrangerKey { internal static nint Value; }
-    public static void* kDRCDTextArrangerKey => *(void**)ObjCRuntime.Export(ref Cache_kDRCDTextArrangerKey.Value, Native.Library, "kDRCDTextArrangerKey");
+    public static CoreFoundation.CFStringRef kDRCDTextArrangerKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRCDTextArrangerKey.Value, Native.Library, "kDRCDTextArrangerKey");
     private static class Cache_kDRCDTextSpecialMessageKey { internal static nint Value; }
-    public static void* kDRCDTextSpecialMessageKey => *(void**)ObjCRuntime.Export(ref Cache_kDRCDTextSpecialMessageKey.Value, Native.Library, "kDRCDTextSpecialMessageKey");
+    public static CoreFoundation.CFStringRef kDRCDTextSpecialMessageKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRCDTextSpecialMessageKey.Value, Native.Library, "kDRCDTextSpecialMessageKey");
     private static class Cache_kDRCDTextDiscIdentKey { internal static nint Value; }
-    public static void* kDRCDTextDiscIdentKey => *(void**)ObjCRuntime.Export(ref Cache_kDRCDTextDiscIdentKey.Value, Native.Library, "kDRCDTextDiscIdentKey");
+    public static CoreFoundation.CFStringRef kDRCDTextDiscIdentKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRCDTextDiscIdentKey.Value, Native.Library, "kDRCDTextDiscIdentKey");
     private static class Cache_kDRCDTextGenreKey { internal static nint Value; }
-    public static void* kDRCDTextGenreKey => *(void**)ObjCRuntime.Export(ref Cache_kDRCDTextGenreKey.Value, Native.Library, "kDRCDTextGenreKey");
+    public static CoreFoundation.CFStringRef kDRCDTextGenreKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRCDTextGenreKey.Value, Native.Library, "kDRCDTextGenreKey");
     private static class Cache_kDRCDTextGenreCodeKey { internal static nint Value; }
-    public static void* kDRCDTextGenreCodeKey => *(void**)ObjCRuntime.Export(ref Cache_kDRCDTextGenreCodeKey.Value, Native.Library, "kDRCDTextGenreCodeKey");
+    public static CoreFoundation.CFStringRef kDRCDTextGenreCodeKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRCDTextGenreCodeKey.Value, Native.Library, "kDRCDTextGenreCodeKey");
     private static class Cache_kDRCDTextClosedKey { internal static nint Value; }
-    public static void* kDRCDTextClosedKey => *(void**)ObjCRuntime.Export(ref Cache_kDRCDTextClosedKey.Value, Native.Library, "kDRCDTextClosedKey");
+    public static CoreFoundation.CFStringRef kDRCDTextClosedKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRCDTextClosedKey.Value, Native.Library, "kDRCDTextClosedKey");
     private static class Cache_kDRCDTextMCNISRCKey { internal static nint Value; }
-    public static void* kDRCDTextMCNISRCKey => *(void**)ObjCRuntime.Export(ref Cache_kDRCDTextMCNISRCKey.Value, Native.Library, "kDRCDTextMCNISRCKey");
+    public static CoreFoundation.CFStringRef kDRCDTextMCNISRCKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRCDTextMCNISRCKey.Value, Native.Library, "kDRCDTextMCNISRCKey");
     private static class Cache_kDRCDTextTOCKey { internal static nint Value; }
-    public static void* kDRCDTextTOCKey => *(void**)ObjCRuntime.Export(ref Cache_kDRCDTextTOCKey.Value, Native.Library, "kDRCDTextTOCKey");
+    public static CoreFoundation.CFStringRef kDRCDTextTOCKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRCDTextTOCKey.Value, Native.Library, "kDRCDTextTOCKey");
     private static class Cache_kDRCDTextTOC2Key { internal static nint Value; }
-    public static void* kDRCDTextTOC2Key => *(void**)ObjCRuntime.Export(ref Cache_kDRCDTextTOC2Key.Value, Native.Library, "kDRCDTextTOC2Key");
+    public static CoreFoundation.CFStringRef kDRCDTextTOC2Key => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRCDTextTOC2Key.Value, Native.Library, "kDRCDTextTOC2Key");
     private static class Cache_kDRCDTextSizeKey { internal static nint Value; }
-    public static void* kDRCDTextSizeKey => *(void**)ObjCRuntime.Export(ref Cache_kDRCDTextSizeKey.Value, Native.Library, "kDRCDTextSizeKey");
+    public static CoreFoundation.CFStringRef kDRCDTextSizeKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRCDTextSizeKey.Value, Native.Library, "kDRCDTextSizeKey");
     private static class Cache_kDREraseStatusChangedNotification { internal static nint Value; }
-    public static void* kDREraseStatusChangedNotification => *(void**)ObjCRuntime.Export(ref Cache_kDREraseStatusChangedNotification.Value, Native.Library, "kDREraseStatusChangedNotification");
+    public static CoreFoundation.CFStringRef kDREraseStatusChangedNotification => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDREraseStatusChangedNotification.Value, Native.Library, "kDREraseStatusChangedNotification");
     private static class Cache_kDREraseTypeKey { internal static nint Value; }
-    public static void* kDREraseTypeKey => *(void**)ObjCRuntime.Export(ref Cache_kDREraseTypeKey.Value, Native.Library, "kDREraseTypeKey");
+    public static CoreFoundation.CFStringRef kDREraseTypeKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDREraseTypeKey.Value, Native.Library, "kDREraseTypeKey");
     private static class Cache_kDREraseTypeQuick { internal static nint Value; }
-    public static void* kDREraseTypeQuick => *(void**)ObjCRuntime.Export(ref Cache_kDREraseTypeQuick.Value, Native.Library, "kDREraseTypeQuick");
+    public static CoreFoundation.CFStringRef kDREraseTypeQuick => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDREraseTypeQuick.Value, Native.Library, "kDREraseTypeQuick");
     private static class Cache_kDREraseTypeComplete { internal static nint Value; }
-    public static void* kDREraseTypeComplete => *(void**)ObjCRuntime.Export(ref Cache_kDREraseTypeComplete.Value, Native.Library, "kDREraseTypeComplete");
+    public static CoreFoundation.CFStringRef kDREraseTypeComplete => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDREraseTypeComplete.Value, Native.Library, "kDREraseTypeComplete");
     private static class Cache_kDRErrorStatusKey { internal static nint Value; }
-    public static void* kDRErrorStatusKey => *(void**)ObjCRuntime.Export(ref Cache_kDRErrorStatusKey.Value, Native.Library, "kDRErrorStatusKey");
+    public static CoreFoundation.CFStringRef kDRErrorStatusKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRErrorStatusKey.Value, Native.Library, "kDRErrorStatusKey");
     private static class Cache_kDRErrorStatusErrorKey { internal static nint Value; }
-    public static void* kDRErrorStatusErrorKey => *(void**)ObjCRuntime.Export(ref Cache_kDRErrorStatusErrorKey.Value, Native.Library, "kDRErrorStatusErrorKey");
+    public static CoreFoundation.CFStringRef kDRErrorStatusErrorKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRErrorStatusErrorKey.Value, Native.Library, "kDRErrorStatusErrorKey");
     private static class Cache_kDRErrorStatusErrorStringKey { internal static nint Value; }
-    public static void* kDRErrorStatusErrorStringKey => *(void**)ObjCRuntime.Export(ref Cache_kDRErrorStatusErrorStringKey.Value, Native.Library, "kDRErrorStatusErrorStringKey");
+    public static CoreFoundation.CFStringRef kDRErrorStatusErrorStringKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRErrorStatusErrorStringKey.Value, Native.Library, "kDRErrorStatusErrorStringKey");
     private static class Cache_kDRErrorStatusErrorInfoStringKey { internal static nint Value; }
-    public static void* kDRErrorStatusErrorInfoStringKey => *(void**)ObjCRuntime.Export(ref Cache_kDRErrorStatusErrorInfoStringKey.Value, Native.Library, "kDRErrorStatusErrorInfoStringKey");
+    public static CoreFoundation.CFStringRef kDRErrorStatusErrorInfoStringKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRErrorStatusErrorInfoStringKey.Value, Native.Library, "kDRErrorStatusErrorInfoStringKey");
     private static class Cache_kDRErrorStatusSenseKey { internal static nint Value; }
-    public static void* kDRErrorStatusSenseKey => *(void**)ObjCRuntime.Export(ref Cache_kDRErrorStatusSenseKey.Value, Native.Library, "kDRErrorStatusSenseKey");
+    public static CoreFoundation.CFStringRef kDRErrorStatusSenseKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRErrorStatusSenseKey.Value, Native.Library, "kDRErrorStatusSenseKey");
     private static class Cache_kDRErrorStatusSenseCodeStringKey { internal static nint Value; }
-    public static void* kDRErrorStatusSenseCodeStringKey => *(void**)ObjCRuntime.Export(ref Cache_kDRErrorStatusSenseCodeStringKey.Value, Native.Library, "kDRErrorStatusSenseCodeStringKey");
+    public static CoreFoundation.CFStringRef kDRErrorStatusSenseCodeStringKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRErrorStatusSenseCodeStringKey.Value, Native.Library, "kDRErrorStatusSenseCodeStringKey");
     private static class Cache_kDRErrorStatusAdditionalSenseStringKey { internal static nint Value; }
-    public static void* kDRErrorStatusAdditionalSenseStringKey => *(void**)ObjCRuntime.Export(ref Cache_kDRErrorStatusAdditionalSenseStringKey.Value, Native.Library, "kDRErrorStatusAdditionalSenseStringKey");
+    public static CoreFoundation.CFStringRef kDRErrorStatusAdditionalSenseStringKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRErrorStatusAdditionalSenseStringKey.Value, Native.Library, "kDRErrorStatusAdditionalSenseStringKey");
     private static class Cache_kDRStatusStateKey { internal static nint Value; }
-    public static void* kDRStatusStateKey => *(void**)ObjCRuntime.Export(ref Cache_kDRStatusStateKey.Value, Native.Library, "kDRStatusStateKey");
+    public static CoreFoundation.CFStringRef kDRStatusStateKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRStatusStateKey.Value, Native.Library, "kDRStatusStateKey");
     private static class Cache_kDRStatusPercentCompleteKey { internal static nint Value; }
-    public static void* kDRStatusPercentCompleteKey => *(void**)ObjCRuntime.Export(ref Cache_kDRStatusPercentCompleteKey.Value, Native.Library, "kDRStatusPercentCompleteKey");
+    public static CoreFoundation.CFStringRef kDRStatusPercentCompleteKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRStatusPercentCompleteKey.Value, Native.Library, "kDRStatusPercentCompleteKey");
     private static class Cache_kDRStatusCurrentSpeedKey { internal static nint Value; }
-    public static void* kDRStatusCurrentSpeedKey => *(void**)ObjCRuntime.Export(ref Cache_kDRStatusCurrentSpeedKey.Value, Native.Library, "kDRStatusCurrentSpeedKey");
+    public static CoreFoundation.CFStringRef kDRStatusCurrentSpeedKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRStatusCurrentSpeedKey.Value, Native.Library, "kDRStatusCurrentSpeedKey");
     private static class Cache_kDRStatusCurrentSessionKey { internal static nint Value; }
-    public static void* kDRStatusCurrentSessionKey => *(void**)ObjCRuntime.Export(ref Cache_kDRStatusCurrentSessionKey.Value, Native.Library, "kDRStatusCurrentSessionKey");
+    public static CoreFoundation.CFStringRef kDRStatusCurrentSessionKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRStatusCurrentSessionKey.Value, Native.Library, "kDRStatusCurrentSessionKey");
     private static class Cache_kDRStatusCurrentTrackKey { internal static nint Value; }
-    public static void* kDRStatusCurrentTrackKey => *(void**)ObjCRuntime.Export(ref Cache_kDRStatusCurrentTrackKey.Value, Native.Library, "kDRStatusCurrentTrackKey");
+    public static CoreFoundation.CFStringRef kDRStatusCurrentTrackKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRStatusCurrentTrackKey.Value, Native.Library, "kDRStatusCurrentTrackKey");
     private static class Cache_kDRStatusTotalSessionsKey { internal static nint Value; }
-    public static void* kDRStatusTotalSessionsKey => *(void**)ObjCRuntime.Export(ref Cache_kDRStatusTotalSessionsKey.Value, Native.Library, "kDRStatusTotalSessionsKey");
+    public static CoreFoundation.CFStringRef kDRStatusTotalSessionsKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRStatusTotalSessionsKey.Value, Native.Library, "kDRStatusTotalSessionsKey");
     private static class Cache_kDRStatusTotalTracksKey { internal static nint Value; }
-    public static void* kDRStatusTotalTracksKey => *(void**)ObjCRuntime.Export(ref Cache_kDRStatusTotalTracksKey.Value, Native.Library, "kDRStatusTotalTracksKey");
+    public static CoreFoundation.CFStringRef kDRStatusTotalTracksKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRStatusTotalTracksKey.Value, Native.Library, "kDRStatusTotalTracksKey");
     private static class Cache_kDRStatusEraseTypeKey { internal static nint Value; }
-    public static void* kDRStatusEraseTypeKey => *(void**)ObjCRuntime.Export(ref Cache_kDRStatusEraseTypeKey.Value, Native.Library, "kDRStatusEraseTypeKey");
+    public static CoreFoundation.CFStringRef kDRStatusEraseTypeKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRStatusEraseTypeKey.Value, Native.Library, "kDRStatusEraseTypeKey");
     private static class Cache_kDRStatusStateNone { internal static nint Value; }
-    public static void* kDRStatusStateNone => *(void**)ObjCRuntime.Export(ref Cache_kDRStatusStateNone.Value, Native.Library, "kDRStatusStateNone");
+    public static CoreFoundation.CFStringRef kDRStatusStateNone => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRStatusStateNone.Value, Native.Library, "kDRStatusStateNone");
     private static class Cache_kDRStatusStatePreparing { internal static nint Value; }
-    public static void* kDRStatusStatePreparing => *(void**)ObjCRuntime.Export(ref Cache_kDRStatusStatePreparing.Value, Native.Library, "kDRStatusStatePreparing");
+    public static CoreFoundation.CFStringRef kDRStatusStatePreparing => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRStatusStatePreparing.Value, Native.Library, "kDRStatusStatePreparing");
     private static class Cache_kDRStatusStateVerifying { internal static nint Value; }
-    public static void* kDRStatusStateVerifying => *(void**)ObjCRuntime.Export(ref Cache_kDRStatusStateVerifying.Value, Native.Library, "kDRStatusStateVerifying");
+    public static CoreFoundation.CFStringRef kDRStatusStateVerifying => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRStatusStateVerifying.Value, Native.Library, "kDRStatusStateVerifying");
     private static class Cache_kDRStatusStateDone { internal static nint Value; }
-    public static void* kDRStatusStateDone => *(void**)ObjCRuntime.Export(ref Cache_kDRStatusStateDone.Value, Native.Library, "kDRStatusStateDone");
+    public static CoreFoundation.CFStringRef kDRStatusStateDone => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRStatusStateDone.Value, Native.Library, "kDRStatusStateDone");
     private static class Cache_kDRStatusStateFailed { internal static nint Value; }
-    public static void* kDRStatusStateFailed => *(void**)ObjCRuntime.Export(ref Cache_kDRStatusStateFailed.Value, Native.Library, "kDRStatusStateFailed");
+    public static CoreFoundation.CFStringRef kDRStatusStateFailed => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRStatusStateFailed.Value, Native.Library, "kDRStatusStateFailed");
     private static class Cache_kDRStatusStateSessionOpen { internal static nint Value; }
-    public static void* kDRStatusStateSessionOpen => *(void**)ObjCRuntime.Export(ref Cache_kDRStatusStateSessionOpen.Value, Native.Library, "kDRStatusStateSessionOpen");
+    public static CoreFoundation.CFStringRef kDRStatusStateSessionOpen => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRStatusStateSessionOpen.Value, Native.Library, "kDRStatusStateSessionOpen");
     private static class Cache_kDRStatusStateTrackOpen { internal static nint Value; }
-    public static void* kDRStatusStateTrackOpen => *(void**)ObjCRuntime.Export(ref Cache_kDRStatusStateTrackOpen.Value, Native.Library, "kDRStatusStateTrackOpen");
+    public static CoreFoundation.CFStringRef kDRStatusStateTrackOpen => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRStatusStateTrackOpen.Value, Native.Library, "kDRStatusStateTrackOpen");
     private static class Cache_kDRStatusStateTrackWrite { internal static nint Value; }
-    public static void* kDRStatusStateTrackWrite => *(void**)ObjCRuntime.Export(ref Cache_kDRStatusStateTrackWrite.Value, Native.Library, "kDRStatusStateTrackWrite");
+    public static CoreFoundation.CFStringRef kDRStatusStateTrackWrite => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRStatusStateTrackWrite.Value, Native.Library, "kDRStatusStateTrackWrite");
     private static class Cache_kDRStatusStateTrackClose { internal static nint Value; }
-    public static void* kDRStatusStateTrackClose => *(void**)ObjCRuntime.Export(ref Cache_kDRStatusStateTrackClose.Value, Native.Library, "kDRStatusStateTrackClose");
+    public static CoreFoundation.CFStringRef kDRStatusStateTrackClose => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRStatusStateTrackClose.Value, Native.Library, "kDRStatusStateTrackClose");
     private static class Cache_kDRStatusStateSessionClose { internal static nint Value; }
-    public static void* kDRStatusStateSessionClose => *(void**)ObjCRuntime.Export(ref Cache_kDRStatusStateSessionClose.Value, Native.Library, "kDRStatusStateSessionClose");
+    public static CoreFoundation.CFStringRef kDRStatusStateSessionClose => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRStatusStateSessionClose.Value, Native.Library, "kDRStatusStateSessionClose");
     private static class Cache_kDRStatusStateFinishing { internal static nint Value; }
-    public static void* kDRStatusStateFinishing => *(void**)ObjCRuntime.Export(ref Cache_kDRStatusStateFinishing.Value, Native.Library, "kDRStatusStateFinishing");
+    public static CoreFoundation.CFStringRef kDRStatusStateFinishing => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRStatusStateFinishing.Value, Native.Library, "kDRStatusStateFinishing");
     private static class Cache_kDRStatusStateErasing { internal static nint Value; }
-    public static void* kDRStatusStateErasing => *(void**)ObjCRuntime.Export(ref Cache_kDRStatusStateErasing.Value, Native.Library, "kDRStatusStateErasing");
+    public static CoreFoundation.CFStringRef kDRStatusStateErasing => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRStatusStateErasing.Value, Native.Library, "kDRStatusStateErasing");
     private static class Cache_kDRStatusProgressInfoKey { internal static nint Value; }
-    public static void* kDRStatusProgressInfoKey => *(void**)ObjCRuntime.Export(ref Cache_kDRStatusProgressInfoKey.Value, Native.Library, "kDRStatusProgressInfoKey");
+    public static CoreFoundation.CFStringRef kDRStatusProgressInfoKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRStatusProgressInfoKey.Value, Native.Library, "kDRStatusProgressInfoKey");
     private static class Cache_kDRStatusProgressCurrentKPS { internal static nint Value; }
-    public static void* kDRStatusProgressCurrentKPS => *(void**)ObjCRuntime.Export(ref Cache_kDRStatusProgressCurrentKPS.Value, Native.Library, "kDRStatusProgressCurrentKPS");
+    public static CoreFoundation.CFStringRef kDRStatusProgressCurrentKPS => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRStatusProgressCurrentKPS.Value, Native.Library, "kDRStatusProgressCurrentKPS");
     private static class Cache_kDRStatusProgressCurrentXFactor { internal static nint Value; }
-    public static void* kDRStatusProgressCurrentXFactor => *(void**)ObjCRuntime.Export(ref Cache_kDRStatusProgressCurrentXFactor.Value, Native.Library, "kDRStatusProgressCurrentXFactor");
+    public static CoreFoundation.CFStringRef kDRStatusProgressCurrentXFactor => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRStatusProgressCurrentXFactor.Value, Native.Library, "kDRStatusProgressCurrentXFactor");
     private static class Cache_kDRISOLevel { internal static nint Value; }
-    public static void* kDRISOLevel => *(void**)ObjCRuntime.Export(ref Cache_kDRISOLevel.Value, Native.Library, "kDRISOLevel");
+    public static CoreFoundation.CFStringRef kDRISOLevel => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRISOLevel.Value, Native.Library, "kDRISOLevel");
     private static class Cache_kDRVolumeSet { internal static nint Value; }
-    public static void* kDRVolumeSet => *(void**)ObjCRuntime.Export(ref Cache_kDRVolumeSet.Value, Native.Library, "kDRVolumeSet");
+    public static CoreFoundation.CFStringRef kDRVolumeSet => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRVolumeSet.Value, Native.Library, "kDRVolumeSet");
     private static class Cache_kDRPublisher { internal static nint Value; }
-    public static void* kDRPublisher => *(void**)ObjCRuntime.Export(ref Cache_kDRPublisher.Value, Native.Library, "kDRPublisher");
+    public static CoreFoundation.CFStringRef kDRPublisher => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRPublisher.Value, Native.Library, "kDRPublisher");
     private static class Cache_kDRDataPreparer { internal static nint Value; }
-    public static void* kDRDataPreparer => *(void**)ObjCRuntime.Export(ref Cache_kDRDataPreparer.Value, Native.Library, "kDRDataPreparer");
+    public static CoreFoundation.CFStringRef kDRDataPreparer => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRDataPreparer.Value, Native.Library, "kDRDataPreparer");
     private static class Cache_kDRSystemIdentifier { internal static nint Value; }
-    public static void* kDRSystemIdentifier => *(void**)ObjCRuntime.Export(ref Cache_kDRSystemIdentifier.Value, Native.Library, "kDRSystemIdentifier");
+    public static CoreFoundation.CFStringRef kDRSystemIdentifier => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRSystemIdentifier.Value, Native.Library, "kDRSystemIdentifier");
     private static class Cache_kDRApplicationIdentifier { internal static nint Value; }
-    public static void* kDRApplicationIdentifier => *(void**)ObjCRuntime.Export(ref Cache_kDRApplicationIdentifier.Value, Native.Library, "kDRApplicationIdentifier");
+    public static CoreFoundation.CFStringRef kDRApplicationIdentifier => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRApplicationIdentifier.Value, Native.Library, "kDRApplicationIdentifier");
     private static class Cache_kDRCopyrightFile { internal static nint Value; }
-    public static void* kDRCopyrightFile => *(void**)ObjCRuntime.Export(ref Cache_kDRCopyrightFile.Value, Native.Library, "kDRCopyrightFile");
+    public static CoreFoundation.CFStringRef kDRCopyrightFile => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRCopyrightFile.Value, Native.Library, "kDRCopyrightFile");
     private static class Cache_kDRAbstractFile { internal static nint Value; }
-    public static void* kDRAbstractFile => *(void**)ObjCRuntime.Export(ref Cache_kDRAbstractFile.Value, Native.Library, "kDRAbstractFile");
+    public static CoreFoundation.CFStringRef kDRAbstractFile => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRAbstractFile.Value, Native.Library, "kDRAbstractFile");
     private static class Cache_kDRBibliographicFile { internal static nint Value; }
-    public static void* kDRBibliographicFile => *(void**)ObjCRuntime.Export(ref Cache_kDRBibliographicFile.Value, Native.Library, "kDRBibliographicFile");
+    public static CoreFoundation.CFStringRef kDRBibliographicFile => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRBibliographicFile.Value, Native.Library, "kDRBibliographicFile");
     private static class Cache_kDRBlockSize { internal static nint Value; }
-    public static void* kDRBlockSize => *(void**)ObjCRuntime.Export(ref Cache_kDRBlockSize.Value, Native.Library, "kDRBlockSize");
+    public static CoreFoundation.CFStringRef kDRBlockSize => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRBlockSize.Value, Native.Library, "kDRBlockSize");
     private static class Cache_kDRDefaultDate { internal static nint Value; }
-    public static void* kDRDefaultDate => *(void**)ObjCRuntime.Export(ref Cache_kDRDefaultDate.Value, Native.Library, "kDRDefaultDate");
+    public static CoreFoundation.CFStringRef kDRDefaultDate => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRDefaultDate.Value, Native.Library, "kDRDefaultDate");
     private static class Cache_kDRVolumeCreationDate { internal static nint Value; }
-    public static void* kDRVolumeCreationDate => *(void**)ObjCRuntime.Export(ref Cache_kDRVolumeCreationDate.Value, Native.Library, "kDRVolumeCreationDate");
+    public static CoreFoundation.CFStringRef kDRVolumeCreationDate => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRVolumeCreationDate.Value, Native.Library, "kDRVolumeCreationDate");
     private static class Cache_kDRVolumeModificationDate { internal static nint Value; }
-    public static void* kDRVolumeModificationDate => *(void**)ObjCRuntime.Export(ref Cache_kDRVolumeModificationDate.Value, Native.Library, "kDRVolumeModificationDate");
+    public static CoreFoundation.CFStringRef kDRVolumeModificationDate => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRVolumeModificationDate.Value, Native.Library, "kDRVolumeModificationDate");
     private static class Cache_kDRVolumeCheckedDate { internal static nint Value; }
-    public static void* kDRVolumeCheckedDate => *(void**)ObjCRuntime.Export(ref Cache_kDRVolumeCheckedDate.Value, Native.Library, "kDRVolumeCheckedDate");
+    public static CoreFoundation.CFStringRef kDRVolumeCheckedDate => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRVolumeCheckedDate.Value, Native.Library, "kDRVolumeCheckedDate");
     private static class Cache_kDRVolumeExpirationDate { internal static nint Value; }
-    public static void* kDRVolumeExpirationDate => *(void**)ObjCRuntime.Export(ref Cache_kDRVolumeExpirationDate.Value, Native.Library, "kDRVolumeExpirationDate");
+    public static CoreFoundation.CFStringRef kDRVolumeExpirationDate => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRVolumeExpirationDate.Value, Native.Library, "kDRVolumeExpirationDate");
     private static class Cache_kDRVolumeEffectiveDate { internal static nint Value; }
-    public static void* kDRVolumeEffectiveDate => *(void**)ObjCRuntime.Export(ref Cache_kDRVolumeEffectiveDate.Value, Native.Library, "kDRVolumeEffectiveDate");
+    public static CoreFoundation.CFStringRef kDRVolumeEffectiveDate => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRVolumeEffectiveDate.Value, Native.Library, "kDRVolumeEffectiveDate");
     private static class Cache_kDRISOMacExtensions { internal static nint Value; }
-    public static void* kDRISOMacExtensions => *(void**)ObjCRuntime.Export(ref Cache_kDRISOMacExtensions.Value, Native.Library, "kDRISOMacExtensions");
+    public static CoreFoundation.CFStringRef kDRISOMacExtensions => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRISOMacExtensions.Value, Native.Library, "kDRISOMacExtensions");
     private static class Cache_kDRISORockRidgeExtensions { internal static nint Value; }
-    public static void* kDRISORockRidgeExtensions => *(void**)ObjCRuntime.Export(ref Cache_kDRISORockRidgeExtensions.Value, Native.Library, "kDRISORockRidgeExtensions");
+    public static CoreFoundation.CFStringRef kDRISORockRidgeExtensions => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRISORockRidgeExtensions.Value, Native.Library, "kDRISORockRidgeExtensions");
     private static class Cache_kDRSuppressMacSpecificFiles { internal static nint Value; }
-    public static void* kDRSuppressMacSpecificFiles => *(void**)ObjCRuntime.Export(ref Cache_kDRSuppressMacSpecificFiles.Value, Native.Library, "kDRSuppressMacSpecificFiles");
+    public static CoreFoundation.CFStringRef kDRSuppressMacSpecificFiles => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRSuppressMacSpecificFiles.Value, Native.Library, "kDRSuppressMacSpecificFiles");
     private static class Cache_kDRAllFilesystems { internal static nint Value; }
-    public static void* kDRAllFilesystems => *(void**)ObjCRuntime.Export(ref Cache_kDRAllFilesystems.Value, Native.Library, "kDRAllFilesystems");
+    public static CoreFoundation.CFStringRef kDRAllFilesystems => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRAllFilesystems.Value, Native.Library, "kDRAllFilesystems");
     private static class Cache_kDRISO9660 { internal static nint Value; }
-    public static void* kDRISO9660 => *(void**)ObjCRuntime.Export(ref Cache_kDRISO9660.Value, Native.Library, "kDRISO9660");
+    public static CoreFoundation.CFStringRef kDRISO9660 => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRISO9660.Value, Native.Library, "kDRISO9660");
     private static class Cache_kDRISO9660LevelOne { internal static nint Value; }
-    public static void* kDRISO9660LevelOne => *(void**)ObjCRuntime.Export(ref Cache_kDRISO9660LevelOne.Value, Native.Library, "kDRISO9660LevelOne");
+    public static CoreFoundation.CFStringRef kDRISO9660LevelOne => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRISO9660LevelOne.Value, Native.Library, "kDRISO9660LevelOne");
     private static class Cache_kDRISO9660LevelTwo { internal static nint Value; }
-    public static void* kDRISO9660LevelTwo => *(void**)ObjCRuntime.Export(ref Cache_kDRISO9660LevelTwo.Value, Native.Library, "kDRISO9660LevelTwo");
+    public static CoreFoundation.CFStringRef kDRISO9660LevelTwo => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRISO9660LevelTwo.Value, Native.Library, "kDRISO9660LevelTwo");
     private static class Cache_kDRJoliet { internal static nint Value; }
-    public static void* kDRJoliet => *(void**)ObjCRuntime.Export(ref Cache_kDRJoliet.Value, Native.Library, "kDRJoliet");
+    public static CoreFoundation.CFStringRef kDRJoliet => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRJoliet.Value, Native.Library, "kDRJoliet");
     private static class Cache_kDRHFSPlus { internal static nint Value; }
-    public static void* kDRHFSPlus => *(void**)ObjCRuntime.Export(ref Cache_kDRHFSPlus.Value, Native.Library, "kDRHFSPlus");
+    public static CoreFoundation.CFStringRef kDRHFSPlus => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRHFSPlus.Value, Native.Library, "kDRHFSPlus");
     private static class Cache_kDRUDF { internal static nint Value; }
-    public static void* kDRUDF => *(void**)ObjCRuntime.Export(ref Cache_kDRUDF.Value, Native.Library, "kDRUDF");
+    public static CoreFoundation.CFStringRef kDRUDF => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRUDF.Value, Native.Library, "kDRUDF");
     private static class Cache_kDRISO9660VersionNumber { internal static nint Value; }
-    public static void* kDRISO9660VersionNumber => *(void**)ObjCRuntime.Export(ref Cache_kDRISO9660VersionNumber.Value, Native.Library, "kDRISO9660VersionNumber");
+    public static CoreFoundation.CFStringRef kDRISO9660VersionNumber => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRISO9660VersionNumber.Value, Native.Library, "kDRISO9660VersionNumber");
     private static class Cache_kDRInvisible { internal static nint Value; }
-    public static void* kDRInvisible => *(void**)ObjCRuntime.Export(ref Cache_kDRInvisible.Value, Native.Library, "kDRInvisible");
+    public static CoreFoundation.CFStringRef kDRInvisible => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRInvisible.Value, Native.Library, "kDRInvisible");
     private static class Cache_kDRCreationDate { internal static nint Value; }
-    public static void* kDRCreationDate => *(void**)ObjCRuntime.Export(ref Cache_kDRCreationDate.Value, Native.Library, "kDRCreationDate");
+    public static CoreFoundation.CFStringRef kDRCreationDate => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRCreationDate.Value, Native.Library, "kDRCreationDate");
     private static class Cache_kDRContentModificationDate { internal static nint Value; }
-    public static void* kDRContentModificationDate => *(void**)ObjCRuntime.Export(ref Cache_kDRContentModificationDate.Value, Native.Library, "kDRContentModificationDate");
+    public static CoreFoundation.CFStringRef kDRContentModificationDate => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRContentModificationDate.Value, Native.Library, "kDRContentModificationDate");
     private static class Cache_kDRAttributeModificationDate { internal static nint Value; }
-    public static void* kDRAttributeModificationDate => *(void**)ObjCRuntime.Export(ref Cache_kDRAttributeModificationDate.Value, Native.Library, "kDRAttributeModificationDate");
+    public static CoreFoundation.CFStringRef kDRAttributeModificationDate => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRAttributeModificationDate.Value, Native.Library, "kDRAttributeModificationDate");
     private static class Cache_kDRAccessDate { internal static nint Value; }
-    public static void* kDRAccessDate => *(void**)ObjCRuntime.Export(ref Cache_kDRAccessDate.Value, Native.Library, "kDRAccessDate");
+    public static CoreFoundation.CFStringRef kDRAccessDate => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRAccessDate.Value, Native.Library, "kDRAccessDate");
     private static class Cache_kDRBackupDate { internal static nint Value; }
-    public static void* kDRBackupDate => *(void**)ObjCRuntime.Export(ref Cache_kDRBackupDate.Value, Native.Library, "kDRBackupDate");
+    public static CoreFoundation.CFStringRef kDRBackupDate => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRBackupDate.Value, Native.Library, "kDRBackupDate");
     private static class Cache_kDRRecordingDate { internal static nint Value; }
-    public static void* kDRRecordingDate => *(void**)ObjCRuntime.Export(ref Cache_kDRRecordingDate.Value, Native.Library, "kDRRecordingDate");
+    public static CoreFoundation.CFStringRef kDRRecordingDate => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRRecordingDate.Value, Native.Library, "kDRRecordingDate");
     private static class Cache_kDREffectiveDate { internal static nint Value; }
-    public static void* kDREffectiveDate => *(void**)ObjCRuntime.Export(ref Cache_kDREffectiveDate.Value, Native.Library, "kDREffectiveDate");
+    public static CoreFoundation.CFStringRef kDREffectiveDate => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDREffectiveDate.Value, Native.Library, "kDREffectiveDate");
     private static class Cache_kDRExpirationDate { internal static nint Value; }
-    public static void* kDRExpirationDate => *(void**)ObjCRuntime.Export(ref Cache_kDRExpirationDate.Value, Native.Library, "kDRExpirationDate");
+    public static CoreFoundation.CFStringRef kDRExpirationDate => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRExpirationDate.Value, Native.Library, "kDRExpirationDate");
     private static class Cache_kDRPosixFileMode { internal static nint Value; }
-    public static void* kDRPosixFileMode => *(void**)ObjCRuntime.Export(ref Cache_kDRPosixFileMode.Value, Native.Library, "kDRPosixFileMode");
+    public static CoreFoundation.CFStringRef kDRPosixFileMode => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRPosixFileMode.Value, Native.Library, "kDRPosixFileMode");
     private static class Cache_kDRPosixUID { internal static nint Value; }
-    public static void* kDRPosixUID => *(void**)ObjCRuntime.Export(ref Cache_kDRPosixUID.Value, Native.Library, "kDRPosixUID");
+    public static CoreFoundation.CFStringRef kDRPosixUID => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRPosixUID.Value, Native.Library, "kDRPosixUID");
     private static class Cache_kDRPosixGID { internal static nint Value; }
-    public static void* kDRPosixGID => *(void**)ObjCRuntime.Export(ref Cache_kDRPosixGID.Value, Native.Library, "kDRPosixGID");
+    public static CoreFoundation.CFStringRef kDRPosixGID => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRPosixGID.Value, Native.Library, "kDRPosixGID");
     private static class Cache_kDRHFSPlusTextEncodingHint { internal static nint Value; }
-    public static void* kDRHFSPlusTextEncodingHint => *(void**)ObjCRuntime.Export(ref Cache_kDRHFSPlusTextEncodingHint.Value, Native.Library, "kDRHFSPlusTextEncodingHint");
+    public static CoreFoundation.CFStringRef kDRHFSPlusTextEncodingHint => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRHFSPlusTextEncodingHint.Value, Native.Library, "kDRHFSPlusTextEncodingHint");
     private static class Cache_kDRHFSPlusCatalogNodeID { internal static nint Value; }
-    public static void* kDRHFSPlusCatalogNodeID => *(void**)ObjCRuntime.Export(ref Cache_kDRHFSPlusCatalogNodeID.Value, Native.Library, "kDRHFSPlusCatalogNodeID");
+    public static CoreFoundation.CFStringRef kDRHFSPlusCatalogNodeID => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRHFSPlusCatalogNodeID.Value, Native.Library, "kDRHFSPlusCatalogNodeID");
     private static class Cache_kDRMacFileType { internal static nint Value; }
-    public static void* kDRMacFileType => *(void**)ObjCRuntime.Export(ref Cache_kDRMacFileType.Value, Native.Library, "kDRMacFileType");
+    public static CoreFoundation.CFStringRef kDRMacFileType => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRMacFileType.Value, Native.Library, "kDRMacFileType");
     private static class Cache_kDRMacFileCreator { internal static nint Value; }
-    public static void* kDRMacFileCreator => *(void**)ObjCRuntime.Export(ref Cache_kDRMacFileCreator.Value, Native.Library, "kDRMacFileCreator");
+    public static CoreFoundation.CFStringRef kDRMacFileCreator => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRMacFileCreator.Value, Native.Library, "kDRMacFileCreator");
     private static class Cache_kDRMacWindowBounds { internal static nint Value; }
-    public static void* kDRMacWindowBounds => *(void**)ObjCRuntime.Export(ref Cache_kDRMacWindowBounds.Value, Native.Library, "kDRMacWindowBounds");
+    public static CoreFoundation.CFStringRef kDRMacWindowBounds => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRMacWindowBounds.Value, Native.Library, "kDRMacWindowBounds");
     private static class Cache_kDRMacIconLocation { internal static nint Value; }
-    public static void* kDRMacIconLocation => *(void**)ObjCRuntime.Export(ref Cache_kDRMacIconLocation.Value, Native.Library, "kDRMacIconLocation");
+    public static CoreFoundation.CFStringRef kDRMacIconLocation => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRMacIconLocation.Value, Native.Library, "kDRMacIconLocation");
     private static class Cache_kDRMacScrollPosition { internal static nint Value; }
-    public static void* kDRMacScrollPosition => *(void**)ObjCRuntime.Export(ref Cache_kDRMacScrollPosition.Value, Native.Library, "kDRMacScrollPosition");
+    public static CoreFoundation.CFStringRef kDRMacScrollPosition => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRMacScrollPosition.Value, Native.Library, "kDRMacScrollPosition");
     private static class Cache_kDRMacWindowView { internal static nint Value; }
-    public static void* kDRMacWindowView => *(void**)ObjCRuntime.Export(ref Cache_kDRMacWindowView.Value, Native.Library, "kDRMacWindowView");
+    public static CoreFoundation.CFStringRef kDRMacWindowView => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRMacWindowView.Value, Native.Library, "kDRMacWindowView");
     private static class Cache_kDRMacFinderFlags { internal static nint Value; }
-    public static void* kDRMacFinderFlags => *(void**)ObjCRuntime.Export(ref Cache_kDRMacFinderFlags.Value, Native.Library, "kDRMacFinderFlags");
+    public static CoreFoundation.CFStringRef kDRMacFinderFlags => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRMacFinderFlags.Value, Native.Library, "kDRMacFinderFlags");
     private static class Cache_kDRMacExtendedFinderFlags { internal static nint Value; }
-    public static void* kDRMacExtendedFinderFlags => *(void**)ObjCRuntime.Export(ref Cache_kDRMacExtendedFinderFlags.Value, Native.Library, "kDRMacExtendedFinderFlags");
+    public static CoreFoundation.CFStringRef kDRMacExtendedFinderFlags => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRMacExtendedFinderFlags.Value, Native.Library, "kDRMacExtendedFinderFlags");
     private static class Cache_kDRMacFinderHideExtension { internal static nint Value; }
-    public static void* kDRMacFinderHideExtension => *(void**)ObjCRuntime.Export(ref Cache_kDRMacFinderHideExtension.Value, Native.Library, "kDRMacFinderHideExtension");
+    public static CoreFoundation.CFStringRef kDRMacFinderHideExtension => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRMacFinderHideExtension.Value, Native.Library, "kDRMacFinderHideExtension");
     private static class Cache_kDRUDFWriteVersion { internal static nint Value; }
-    public static void* kDRUDFWriteVersion => *(void**)ObjCRuntime.Export(ref Cache_kDRUDFWriteVersion.Value, Native.Library, "kDRUDFWriteVersion");
+    public static CoreFoundation.CFStringRef kDRUDFWriteVersion => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRUDFWriteVersion.Value, Native.Library, "kDRUDFWriteVersion");
     private static class Cache_kDRUDFVersion102 { internal static nint Value; }
-    public static void* kDRUDFVersion102 => *(void**)ObjCRuntime.Export(ref Cache_kDRUDFVersion102.Value, Native.Library, "kDRUDFVersion102");
+    public static CoreFoundation.CFStringRef kDRUDFVersion102 => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRUDFVersion102.Value, Native.Library, "kDRUDFVersion102");
     private static class Cache_kDRUDFVersion150 { internal static nint Value; }
-    public static void* kDRUDFVersion150 => *(void**)ObjCRuntime.Export(ref Cache_kDRUDFVersion150.Value, Native.Library, "kDRUDFVersion150");
+    public static CoreFoundation.CFStringRef kDRUDFVersion150 => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRUDFVersion150.Value, Native.Library, "kDRUDFVersion150");
     private static class Cache_kDRUDFPrimaryVolumeDescriptorNumber { internal static nint Value; }
-    public static void* kDRUDFPrimaryVolumeDescriptorNumber => *(void**)ObjCRuntime.Export(ref Cache_kDRUDFPrimaryVolumeDescriptorNumber.Value, Native.Library, "kDRUDFPrimaryVolumeDescriptorNumber");
+    public static CoreFoundation.CFStringRef kDRUDFPrimaryVolumeDescriptorNumber => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRUDFPrimaryVolumeDescriptorNumber.Value, Native.Library, "kDRUDFPrimaryVolumeDescriptorNumber");
     private static class Cache_kDRUDFVolumeSequenceNumber { internal static nint Value; }
-    public static void* kDRUDFVolumeSequenceNumber => *(void**)ObjCRuntime.Export(ref Cache_kDRUDFVolumeSequenceNumber.Value, Native.Library, "kDRUDFVolumeSequenceNumber");
+    public static CoreFoundation.CFStringRef kDRUDFVolumeSequenceNumber => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRUDFVolumeSequenceNumber.Value, Native.Library, "kDRUDFVolumeSequenceNumber");
     private static class Cache_kDRUDFMaxVolumeSequenceNumber { internal static nint Value; }
-    public static void* kDRUDFMaxVolumeSequenceNumber => *(void**)ObjCRuntime.Export(ref Cache_kDRUDFMaxVolumeSequenceNumber.Value, Native.Library, "kDRUDFMaxVolumeSequenceNumber");
+    public static CoreFoundation.CFStringRef kDRUDFMaxVolumeSequenceNumber => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRUDFMaxVolumeSequenceNumber.Value, Native.Library, "kDRUDFMaxVolumeSequenceNumber");
     private static class Cache_kDRUDFInterchangeLevel { internal static nint Value; }
-    public static void* kDRUDFInterchangeLevel => *(void**)ObjCRuntime.Export(ref Cache_kDRUDFInterchangeLevel.Value, Native.Library, "kDRUDFInterchangeLevel");
+    public static CoreFoundation.CFStringRef kDRUDFInterchangeLevel => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRUDFInterchangeLevel.Value, Native.Library, "kDRUDFInterchangeLevel");
     private static class Cache_kDRUDFMaxInterchangeLevel { internal static nint Value; }
-    public static void* kDRUDFMaxInterchangeLevel => *(void**)ObjCRuntime.Export(ref Cache_kDRUDFMaxInterchangeLevel.Value, Native.Library, "kDRUDFMaxInterchangeLevel");
+    public static CoreFoundation.CFStringRef kDRUDFMaxInterchangeLevel => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRUDFMaxInterchangeLevel.Value, Native.Library, "kDRUDFMaxInterchangeLevel");
     private static class Cache_kDRUDFApplicationIdentifierSuffix { internal static nint Value; }
-    public static void* kDRUDFApplicationIdentifierSuffix => *(void**)ObjCRuntime.Export(ref Cache_kDRUDFApplicationIdentifierSuffix.Value, Native.Library, "kDRUDFApplicationIdentifierSuffix");
+    public static CoreFoundation.CFStringRef kDRUDFApplicationIdentifierSuffix => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRUDFApplicationIdentifierSuffix.Value, Native.Library, "kDRUDFApplicationIdentifierSuffix");
     private static class Cache_kDRUDFVolumeSetIdentifier { internal static nint Value; }
-    public static void* kDRUDFVolumeSetIdentifier => *(void**)ObjCRuntime.Export(ref Cache_kDRUDFVolumeSetIdentifier.Value, Native.Library, "kDRUDFVolumeSetIdentifier");
+    public static CoreFoundation.CFStringRef kDRUDFVolumeSetIdentifier => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRUDFVolumeSetIdentifier.Value, Native.Library, "kDRUDFVolumeSetIdentifier");
     private static class Cache_kDRUDFVolumeSetTimestamp { internal static nint Value; }
-    public static void* kDRUDFVolumeSetTimestamp => *(void**)ObjCRuntime.Export(ref Cache_kDRUDFVolumeSetTimestamp.Value, Native.Library, "kDRUDFVolumeSetTimestamp");
+    public static CoreFoundation.CFStringRef kDRUDFVolumeSetTimestamp => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRUDFVolumeSetTimestamp.Value, Native.Library, "kDRUDFVolumeSetTimestamp");
     private static class Cache_kDRUDFVolumeSetImplementationUse { internal static nint Value; }
-    public static void* kDRUDFVolumeSetImplementationUse => *(void**)ObjCRuntime.Export(ref Cache_kDRUDFVolumeSetImplementationUse.Value, Native.Library, "kDRUDFVolumeSetImplementationUse");
+    public static CoreFoundation.CFStringRef kDRUDFVolumeSetImplementationUse => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRUDFVolumeSetImplementationUse.Value, Native.Library, "kDRUDFVolumeSetImplementationUse");
     private static class Cache_kDRUDFRealTimeFile { internal static nint Value; }
-    public static void* kDRUDFRealTimeFile => *(void**)ObjCRuntime.Export(ref Cache_kDRUDFRealTimeFile.Value, Native.Library, "kDRUDFRealTimeFile");
+    public static CoreFoundation.CFStringRef kDRUDFRealTimeFile => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRUDFRealTimeFile.Value, Native.Library, "kDRUDFRealTimeFile");
     private static class Cache_kDRUDFExtendedFilePermissions { internal static nint Value; }
-    public static void* kDRUDFExtendedFilePermissions => *(void**)ObjCRuntime.Export(ref Cache_kDRUDFExtendedFilePermissions.Value, Native.Library, "kDRUDFExtendedFilePermissions");
+    public static CoreFoundation.CFStringRef kDRUDFExtendedFilePermissions => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kDRUDFExtendedFilePermissions.Value, Native.Library, "kDRUDFExtendedFilePermissions");
     private static class Cache_DRDeviceBurnSpeedCD1x { internal static nint Value; }
     public static float DRDeviceBurnSpeedCD1x => *(float*)ObjCRuntime.Export(ref Cache_DRDeviceBurnSpeedCD1x.Value, Native.Library, "DRDeviceBurnSpeedCD1x");
     private static class Cache_DRDeviceBurnSpeedDVD1x { internal static nint Value; }

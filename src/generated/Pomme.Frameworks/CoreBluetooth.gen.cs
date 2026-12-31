@@ -398,7 +398,7 @@ public static unsafe partial class CoreBluetooth
         public static CoreBluetooth.CBUUID UUIDWithData(Foundation.NSData theData) =>
             new CoreBluetooth.CBUUID(PommeFrameworksDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_UUIDWithData.Value, Native.Library, "UUIDWithData:"u8), theData.Handle));
         private static class Cache_UUIDWithCFUUID { internal static nint Value; }
-        public static CoreBluetooth.CBUUID UUIDWithCFUUID(void* theUUID) =>
+        public static CoreBluetooth.CBUUID UUIDWithCFUUID(CoreFoundation.CFUUIDRef theUUID) =>
             new CoreBluetooth.CBUUID(PommeFrameworksDispatch.msg_nint_nint_ptr_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_UUIDWithCFUUID.Value, Native.Library, "UUIDWithCFUUID:"u8), theUUID));
         private static class Cache_UUIDWithNSUUID { internal static nint Value; }
         public static CoreBluetooth.CBUUID UUIDWithNSUUID(Foundation.NSUUID theUUID) =>

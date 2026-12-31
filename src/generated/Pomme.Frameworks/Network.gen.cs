@@ -1136,8 +1136,8 @@ public static unsafe partial class Network
     public static int nw_error_get_error_code(ObjCRuntime.NSObject error) =>
         PommeFrameworksDispatch.call_nint_int(ObjCRuntime.Export(ref Cache_nw_error_get_error_code.Value, Native.Library, "nw_error_get_error_code"), error.Handle, "nw_error_get_error_code");
     private static class Cache_nw_error_copy_cf_error { internal static nint Value; }
-    public static void* nw_error_copy_cf_error(ObjCRuntime.NSObject error) =>
-        PommeFrameworksDispatch.call_nint_ptr(ObjCRuntime.Export(ref Cache_nw_error_copy_cf_error.Value, Native.Library, "nw_error_copy_cf_error"), error.Handle, "nw_error_copy_cf_error");
+    public static CoreFoundation.CFErrorRef nw_error_copy_cf_error(ObjCRuntime.NSObject error) =>
+        (CoreFoundation.CFErrorRef)PommeFrameworksDispatch.call_nint_ptr(ObjCRuntime.Export(ref Cache_nw_error_copy_cf_error.Value, Native.Library, "nw_error_copy_cf_error"), error.Handle, "nw_error_copy_cf_error");
     private static class Cache_nw_browser_create { internal static nint Value; }
     public static ObjCRuntime.NSObject nw_browser_create(ObjCRuntime.NSObject descriptor, ObjCRuntime.NSObject parameters) =>
         new ObjCRuntime.NSObject(PommeFrameworksDispatch.call_nint_nint_nint(ObjCRuntime.Export(ref Cache_nw_browser_create.Value, Native.Library, "nw_browser_create"), descriptor.Handle, parameters.Handle, "nw_browser_create"));
@@ -2036,11 +2036,11 @@ public static unsafe partial class Network
     public static void nw_ws_options_set_client_request_handler(ObjCRuntime.NSObject options, ObjCRuntime.NSObject client_queue, nint handler) =>
         PommeFrameworksDispatch.call_nint_nint_nint_void(ObjCRuntime.Export(ref Cache_nw_ws_options_set_client_request_handler.Value, Native.Library, "nw_ws_options_set_client_request_handler"), options.Handle, client_queue.Handle, handler, "nw_ws_options_set_client_request_handler");
     private static class Cache_kNWErrorDomainPOSIX { internal static nint Value; }
-    public static void* kNWErrorDomainPOSIX => *(void**)ObjCRuntime.Export(ref Cache_kNWErrorDomainPOSIX.Value, Native.Library, "kNWErrorDomainPOSIX");
+    public static CoreFoundation.CFStringRef kNWErrorDomainPOSIX => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kNWErrorDomainPOSIX.Value, Native.Library, "kNWErrorDomainPOSIX");
     private static class Cache_kNWErrorDomainDNS { internal static nint Value; }
-    public static void* kNWErrorDomainDNS => *(void**)ObjCRuntime.Export(ref Cache_kNWErrorDomainDNS.Value, Native.Library, "kNWErrorDomainDNS");
+    public static CoreFoundation.CFStringRef kNWErrorDomainDNS => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kNWErrorDomainDNS.Value, Native.Library, "kNWErrorDomainDNS");
     private static class Cache_kNWErrorDomainTLS { internal static nint Value; }
-    public static void* kNWErrorDomainTLS => *(void**)ObjCRuntime.Export(ref Cache_kNWErrorDomainTLS.Value, Native.Library, "kNWErrorDomainTLS");
+    public static CoreFoundation.CFStringRef kNWErrorDomainTLS => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kNWErrorDomainTLS.Value, Native.Library, "kNWErrorDomainTLS");
     private static class Cache_kNWErrorDomainWiFiAware { internal static nint Value; }
-    public static void* kNWErrorDomainWiFiAware => *(void**)ObjCRuntime.Export(ref Cache_kNWErrorDomainWiFiAware.Value, Native.Library, "kNWErrorDomainWiFiAware");
+    public static CoreFoundation.CFStringRef kNWErrorDomainWiFiAware => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kNWErrorDomainWiFiAware.Value, Native.Library, "kNWErrorDomainWiFiAware");
 }

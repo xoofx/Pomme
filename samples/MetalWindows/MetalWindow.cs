@@ -146,7 +146,7 @@ internal sealed class MetalWindow : IDisposable
 
             var content = _window.ContentView();
             content.SetWantsLayer(true);
-            unsafe { content.Layer().SetBackgroundColor(backdrop.CGColor()); }
+            unsafe { content.Layer().SetBackgroundColor((CoreGraphics.CGColorRef)backdrop.CGColor()); }
 
             // Create an owned CAMetalLayer and host it directly on our custom NSView subclass.
             _metalLayer = CAMetalLayer.New();

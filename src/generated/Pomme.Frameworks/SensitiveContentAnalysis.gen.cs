@@ -68,7 +68,7 @@ public static unsafe partial class SensitiveContentAnalysis
         public void AnalyzeImageFileCompletionHandler(Foundation.NSURL fileURL, nint completionHandler) =>
             PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_AnalyzeImageFileCompletionHandler.Value, Native.Library, "analyzeImageFile:completionHandler:"u8), fileURL.Handle, completionHandler);
         private static class Cache_AnalyzeCGImageCompletionHandler { internal static nint Value; }
-        public void AnalyzeCGImageCompletionHandler(void* image, nint completionHandler) =>
+        public void AnalyzeCGImageCompletionHandler(CoreGraphics.CGImageRef image, nint completionHandler) =>
             PommeFrameworksDispatch.msg_nint_nint_ptr_nint_void(Handle, ObjCRuntime.Selector(ref Cache_AnalyzeCGImageCompletionHandler.Value, Native.Library, "analyzeCGImage:completionHandler:"u8), image, completionHandler);
         private static class Cache_AnalyzeVideoFileCompletionHandler { internal static nint Value; }
         public Foundation.NSProgress AnalyzeVideoFileCompletionHandler(Foundation.NSURL fileURL, nint completionHandler) =>
@@ -95,7 +95,7 @@ public static unsafe partial class SensitiveContentAnalysis
         public SCVideoStreamAnalyzer InitWithParticipantUUIDStreamDirectionError(Foundation.NSString participantUUID, SensitiveContentAnalysis.SCVideoStreamAnalyzerStreamDirection streamDirection, Foundation.NSError* error) =>
             new SCVideoStreamAnalyzer(PommeFrameworksDispatch.msg_nint_nint_nint_long_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithParticipantUUIDStreamDirectionError.Value, Native.Library, "initWithParticipantUUID:streamDirection:error:"u8), participantUUID.Handle, (long)streamDirection, error));
         private static class Cache_AnalyzePixelBuffer { internal static nint Value; }
-        public void AnalyzePixelBuffer(void* pixelBuffer) =>
+        public void AnalyzePixelBuffer(CoreVideo.CVBufferRef pixelBuffer) =>
             PommeFrameworksDispatch.msg_nint_nint_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_AnalyzePixelBuffer.Value, Native.Library, "analyzePixelBuffer:"u8), pixelBuffer);
         private static class Cache_Analysis { internal static nint Value; }
         public SensitiveContentAnalysis.SCSensitivityAnalysis Analysis() =>
@@ -107,7 +107,7 @@ public static unsafe partial class SensitiveContentAnalysis
         public void SetAnalysisChangedHandler(nint analysisChangedHandler) =>
             PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetAnalysisChangedHandler.Value, Native.Library, "setAnalysisChangedHandler:"u8), analysisChangedHandler);
         private static class Cache_BeginAnalysisOfDecompressionSessionError { internal static nint Value; }
-        public bool BeginAnalysisOfDecompressionSessionError(void* decompressionSession, Foundation.NSError* error) =>
+        public bool BeginAnalysisOfDecompressionSessionError(VideoToolbox.VTDecompressionSessionRef decompressionSession, Foundation.NSError* error) =>
             PommeFrameworksDispatch.msg_nint_nint_ptr_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_BeginAnalysisOfDecompressionSessionError.Value, Native.Library, "beginAnalysisOfDecompressionSession:error:"u8), decompressionSession, error);
         private static class Cache_BeginAnalysisOfCaptureDeviceInputError { internal static nint Value; }
         public bool BeginAnalysisOfCaptureDeviceInputError(AVFoundation.AVCaptureDeviceInput captureDeviceInput, Foundation.NSError* error) =>

@@ -1388,17 +1388,17 @@ public static unsafe partial class AuthenticationServices
         public bool SaveLoginConfigurationError(AuthenticationServices.ASAuthorizationProviderExtensionLoginConfiguration loginConfiguration, Foundation.NSError* error) =>
             PommeFrameworksDispatch.msg_nint_nint_nint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_SaveLoginConfigurationError.Value, Native.Library, "saveLoginConfiguration:error:"u8), loginConfiguration.Handle, error);
         private static class Cache_SaveCertificateKeyType { internal static nint Value; }
-        public void SaveCertificateKeyType(void* certificate, AuthenticationServices.ASAuthorizationProviderExtensionKeyType keyType) =>
+        public void SaveCertificateKeyType(Security.SecCertificateRef certificate, AuthenticationServices.ASAuthorizationProviderExtensionKeyType keyType) =>
             PommeFrameworksDispatch.msg_nint_nint_ptr_long_void(Handle, ObjCRuntime.Selector(ref Cache_SaveCertificateKeyType.Value, Native.Library, "saveCertificate:keyType:"u8), certificate, (long)keyType);
         private static class Cache_CopyKeyForKeyType { internal static nint Value; }
-        public void* CopyKeyForKeyType(AuthenticationServices.ASAuthorizationProviderExtensionKeyType keyType) =>
-            PommeFrameworksDispatch.msg_nint_nint_long_ptr(Handle, ObjCRuntime.Selector(ref Cache_CopyKeyForKeyType.Value, Native.Library, "copyKeyForKeyType:"u8), (long)keyType);
+        public Security.SecKeyRef CopyKeyForKeyType(AuthenticationServices.ASAuthorizationProviderExtensionKeyType keyType) =>
+            (Security.SecKeyRef)PommeFrameworksDispatch.msg_nint_nint_long_ptr(Handle, ObjCRuntime.Selector(ref Cache_CopyKeyForKeyType.Value, Native.Library, "copyKeyForKeyType:"u8), (long)keyType);
         private static class Cache_CopyIdentityForKeyType { internal static nint Value; }
-        public void* CopyIdentityForKeyType(AuthenticationServices.ASAuthorizationProviderExtensionKeyType keyType) =>
-            PommeFrameworksDispatch.msg_nint_nint_long_ptr(Handle, ObjCRuntime.Selector(ref Cache_CopyIdentityForKeyType.Value, Native.Library, "copyIdentityForKeyType:"u8), (long)keyType);
+        public Security.SecIdentityRef CopyIdentityForKeyType(AuthenticationServices.ASAuthorizationProviderExtensionKeyType keyType) =>
+            (Security.SecIdentityRef)PommeFrameworksDispatch.msg_nint_nint_long_ptr(Handle, ObjCRuntime.Selector(ref Cache_CopyIdentityForKeyType.Value, Native.Library, "copyIdentityForKeyType:"u8), (long)keyType);
         private static class Cache_BeginKeyRotationForKeyType { internal static nint Value; }
-        public void* BeginKeyRotationForKeyType(AuthenticationServices.ASAuthorizationProviderExtensionKeyType keyType) =>
-            PommeFrameworksDispatch.msg_nint_nint_long_ptr(Handle, ObjCRuntime.Selector(ref Cache_BeginKeyRotationForKeyType.Value, Native.Library, "beginKeyRotationForKeyType:"u8), (long)keyType);
+        public Security.SecKeyRef BeginKeyRotationForKeyType(AuthenticationServices.ASAuthorizationProviderExtensionKeyType keyType) =>
+            (Security.SecKeyRef)PommeFrameworksDispatch.msg_nint_nint_long_ptr(Handle, ObjCRuntime.Selector(ref Cache_BeginKeyRotationForKeyType.Value, Native.Library, "beginKeyRotationForKeyType:"u8), (long)keyType);
         private static class Cache_CompleteKeyRotationForKeyType { internal static nint Value; }
         public void CompleteKeyRotationForKeyType(AuthenticationServices.ASAuthorizationProviderExtensionKeyType keyType) =>
             PommeFrameworksDispatch.msg_nint_nint_long_void(Handle, ObjCRuntime.Selector(ref Cache_CompleteKeyRotationForKeyType.Value, Native.Library, "completeKeyRotationForKeyType:"u8), (long)keyType);
@@ -3608,7 +3608,7 @@ public static unsafe partial class AuthenticationServices
         private static class Cache_KeyWillRotateForKeyTypeNewKeyLoginManagerCompletion { internal static nint Value; }
         public bool CanInvoke_KeyWillRotateForKeyTypeNewKeyLoginManagerCompletion() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_KeyWillRotateForKeyTypeNewKeyLoginManagerCompletion.Value, Native.Library, "keyWillRotateForKeyType:newKey:loginManager:completion:"u8)));
-        public void KeyWillRotateForKeyTypeNewKeyLoginManagerCompletion(AuthenticationServices.ASAuthorizationProviderExtensionKeyType keyType, void* newKey, AuthenticationServices.ASAuthorizationProviderExtensionLoginManager loginManager, nint completion) =>
+        public void KeyWillRotateForKeyTypeNewKeyLoginManagerCompletion(AuthenticationServices.ASAuthorizationProviderExtensionKeyType keyType, Security.SecKeyRef newKey, AuthenticationServices.ASAuthorizationProviderExtensionLoginManager loginManager, nint completion) =>
             PommeFrameworksDispatch.msg_nint_nint_long_ptr_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_KeyWillRotateForKeyTypeNewKeyLoginManagerCompletion.Value, Native.Library, "keyWillRotateForKeyType:newKey:loginManager:completion:"u8), (long)keyType, newKey, loginManager.Handle, completion);
         private static class Cache_DisplayNamesForGroupsLoginManagerCompletion { internal static nint Value; }
         public bool CanInvoke_DisplayNamesForGroupsLoginManagerCompletion() =>

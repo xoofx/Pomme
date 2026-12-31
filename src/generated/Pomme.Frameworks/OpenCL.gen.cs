@@ -367,7 +367,7 @@ public static unsafe partial class OpenCL
     public static void* clCreateEventFromGLsyncKHR(void* arg0, void* arg1, int* arg2) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_clCreateEventFromGLsyncKHR.Value, Native.Library, "clCreateEventFromGLsyncKHR"), arg0, arg1, arg2, "clCreateEventFromGLsyncKHR");
     private static class Cache_clCreateImageFromIOSurface2DAPPLE { internal static nint Value; }
-    public static void* clCreateImageFromIOSurface2DAPPLE(void* arg0, ulong arg1, OpenCL._cl_image_format* arg2, nuint arg3, nuint arg4, void* arg5, int* arg6) =>
+    public static void* clCreateImageFromIOSurface2DAPPLE(void* arg0, ulong arg1, OpenCL._cl_image_format* arg2, nuint arg3, nuint arg4, CoreGraphics.IOSurfaceRef arg5, int* arg6) =>
         PommeFrameworksDispatch.call_ptr_ulong_ptr_nuint_nuint_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_clCreateImageFromIOSurface2DAPPLE.Value, Native.Library, "clCreateImageFromIOSurface2DAPPLE"), arg0, arg1, arg2, arg3, arg4, arg5, arg6, "clCreateImageFromIOSurface2DAPPLE");
     private static class Cache_clCreateImageFromIOSurfaceWithPropertiesAPPLE { internal static nint Value; }
     public static void* clCreateImageFromIOSurfaceWithPropertiesAPPLE(void* arg0, ulong arg1, OpenCL._cl_image_format* arg2, OpenCL._cl_image_desc* arg3, long* arg4, int* arg5) =>
@@ -421,7 +421,7 @@ public static unsafe partial class OpenCL
     public static void gcl_free(void* ptr) =>
         PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_gcl_free.Value, Native.Library, "gcl_free"), ptr, "gcl_free");
     private static class Cache_gcl_create_image { internal static nint Value; }
-    public static void* gcl_create_image(OpenCL._cl_image_format* image_format, nuint image_width, nuint image_height, nuint image_depth, void* io_surface) =>
+    public static void* gcl_create_image(OpenCL._cl_image_format* image_format, nuint image_width, nuint image_height, nuint image_depth, CoreGraphics.IOSurfaceRef io_surface) =>
         PommeFrameworksDispatch.call_ptr_nuint_nuint_nuint_ptr_ptr(ObjCRuntime.Export(ref Cache_gcl_create_image.Value, Native.Library, "gcl_create_image"), image_format, image_width, image_height, image_depth, io_surface, "gcl_create_image");
     private static class Cache_gcl_retain_image { internal static nint Value; }
     public static void gcl_retain_image(void* image) =>

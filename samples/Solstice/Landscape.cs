@@ -65,30 +65,29 @@ internal sealed unsafe class Landscape : IDisposable
 
     // Copy into native-owned storage: AppKit may still display the previous render when
     // Metal starts writing the next one. Do not retain a pinned span or a borrowed pointer.
-    private void* CopyImage()
+    private CGImageRef CopyImage()
     {
         var bytes = _pixels.AsSpan<byte>();
         if (bytes[3] != 255 || bytes[^1] != 255 || bytes[..4].SequenceEqual(bytes[^4..]))
             throw new InvalidDataException("Unexpected GPU output.");
-        void* data;
-        fixed (byte* pointer = bytes) data = CFDataCreate(null, pointer, bytes.Length);
-        if (data == null) throw new InvalidOperationException("CFDataCreate failed.");
-        void* provider = null;
-        void* space = null;
+        var data = CFDataRef.Create(bytes);
+        if (data.IsNull) throw new InvalidOperationException("CFDataCreate failed.");
+        CGDataProviderRef provider = default;
+        CGColorSpaceRef space = default;
         try
         {
             provider = CGDataProviderCreateWithCFData(data);
             space = CGColorSpaceCreateWithName(kCGColorSpaceSRGB);
-            if (provider == null || space == null) throw new InvalidOperationException("Cannot create image resources.");
+            if (provider.IsNull || space.IsNull) throw new InvalidOperationException("Cannot create image resources.");
             var format = CGBitmapInfo.kCGBitmapByteOrder32Big | (CGBitmapInfo)CGImageAlphaInfo.kCGImageAlphaPremultipliedLast;
             var image = CGImageCreate(Width, Height, 8, 32, Width * 4, space, format, provider, null, true, 0);
-            if (image == null) throw new InvalidOperationException("CGImageCreate failed.");
+            if (image.IsNull) throw new InvalidOperationException("CGImageCreate failed.");
             return image;
         }
         finally
         {
-            if (space != null) CGColorSpaceRelease(space);
-            if (provider != null) CGDataProviderRelease(provider);
+            if (!space.IsNull) CGColorSpaceRelease(space);
+            if (!provider.IsNull) CGDataProviderRelease(provider);
             CFRelease(data);
         }
     }
@@ -112,40 +111,40 @@ internal sealed unsafe class Landscape : IDisposable
     internal void Export(string? path)
     {
         var image = CopyImage();
-        void* data = null;
-        void* destination = null;
-        void* source = null;
-        void* decoded = null;
+        CFMutableDataRef data = default;
+        CGImageDestinationRef destination = default;
+        CGImageSourceRef source = default;
+        CGImageRef decoded = default;
         try
         {
-            data = CFDataCreateMutable(null, 0);
-            if (data == null) throw new InvalidOperationException("Cannot create PNG storage.");
+            data = CFDataCreateMutable(default, 0);
+            if (data.IsNull) throw new InvalidOperationException("Cannot create PNG storage.");
             var png = Foundation.NSString.FromUtf8("public.png"u8);
-            destination = CGImageDestinationCreateWithData(data, (void*)png.Handle, 1, null);
-            if (destination == null) throw new InvalidOperationException("Cannot create a PNG encoder.");
-            CGImageDestinationAddImage(destination, image, null);
+            destination = CGImageDestinationCreateWithData(data, new CFStringRef(png.Handle), 1, default);
+            if (destination.IsNull) throw new InvalidOperationException("Cannot create a PNG encoder.");
+            CGImageDestinationAddImage(destination, image, default);
             if (!CGImageDestinationFinalize(destination)) throw new InvalidDataException("ImageIO encoding failed.");
 
-            source = CGImageSourceCreateWithData(data, null);
-            if (source == null || CGImageSourceGetCount(source) != 1) throw new InvalidDataException("Invalid PNG.");
-            decoded = CGImageSourceCreateImageAtIndex(source, 0, null);
-            if (decoded == null || CGImageGetWidth(decoded) != Width || CGImageGetHeight(decoded) != Height)
+            source = CGImageSourceCreateWithData(data.AsCFDataRef, default);
+            if (source.IsNull || CGImageSourceGetCount(source) != 1) throw new InvalidDataException("Invalid PNG.");
+            decoded = CGImageSourceCreateImageAtIndex(source, 0, default);
+            if (decoded.IsNull || CGImageGetWidth(decoded) != Width || CGImageGetHeight(decoded) != Height)
                 throw new InvalidDataException("ImageIO decoded the wrong dimensions.");
 
-            var length = checked((int)CFDataGetLength(data));
+            var encoded = data.AsCFDataRef.AsSpan();
             if (path != null)
             {
                 using var output = new FileStream(path, FileMode.CreateNew, FileAccess.Write);
-                output.Write(new ReadOnlySpan<byte>(CFDataGetBytePtr(data), length));
+                output.Write(encoded);
             }
-            Console.WriteLine($"Verified PNG: {Width} × {Height}, {length:N0} bytes.");
+            Console.WriteLine($"Verified PNG: {Width} × {Height}, {encoded.Length:N0} bytes.");
         }
         finally
         {
-            if (decoded != null) CGImageRelease(decoded);
-            if (source != null) CFRelease(source);
-            if (destination != null) CFRelease(destination);
-            if (data != null) CFRelease(data);
+            if (!decoded.IsNull) CGImageRelease(decoded);
+            if (!source.IsNull) CFRelease(source);
+            if (!destination.IsNull) CFRelease(destination);
+            if (!data.IsNull) CFRelease(data);
             CGImageRelease(image);
         }
     }

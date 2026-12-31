@@ -70,7 +70,7 @@ internal static class Studio
         var backdrop = NSColor.ColorWithSRGBRedGreenBlueAlpha(0.095, 0.105, 0.145, 1);
         window.SetBackgroundColor(backdrop);
         content.SetWantsLayer(true);
-        unsafe { content.Layer().SetBackgroundColor(backdrop.CGColor()); }
+        unsafe { content.Layer().SetBackgroundColor((CoreGraphics.CGColorRef)backdrop.CGColor()); }
         Label(content, "Solstice"u8, new CGRect(24, 495, 250, 40), NSFont.BoldSystemFontOfSize(30), NSColor.LabelColor());
         Label(content, "PROCEDURAL LANDSCAPES    /    METAL"u8, new CGRect(27, 473, 380, 19),
             NSFont.MonospacedSystemFontOfSizeWeight(11, 0.2), NSColor.SecondaryLabelColor());

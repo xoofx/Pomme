@@ -45,7 +45,7 @@ public static unsafe partial class LocalAuthentication
         public bool IsCredentialSet(LocalAuthentication.LACredentialType type) =>
             PommeFrameworksDispatch.msg_nint_nint_long_bool(Handle, ObjCRuntime.Selector(ref Cache_IsCredentialSet.Value, Native.Library, "isCredentialSet:"u8), (long)type);
         private static class Cache_EvaluateAccessControlOperationLocalizedReasonReply { internal static nint Value; }
-        public void EvaluateAccessControlOperationLocalizedReasonReply(void* accessControl, LocalAuthentication.LAAccessControlOperation operation, Foundation.NSString localizedReason, nint reply) =>
+        public void EvaluateAccessControlOperationLocalizedReasonReply(Security.SecAccessControlRef accessControl, LocalAuthentication.LAAccessControlOperation operation, Foundation.NSString localizedReason, nint reply) =>
             PommeFrameworksDispatch.msg_nint_nint_ptr_long_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_EvaluateAccessControlOperationLocalizedReasonReply.Value, Native.Library, "evaluateAccessControl:operation:localizedReason:reply:"u8), accessControl, (long)operation, localizedReason.Handle, reply);
         private static class Cache_LocalizedFallbackTitle { internal static nint Value; }
         public Foundation.NSString LocalizedFallbackTitle() =>
@@ -494,22 +494,22 @@ public static unsafe partial class LocalAuthentication
         public static LAPrivateKey Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_SignDataSecKeyAlgorithmCompletion { internal static nint Value; }
-        public void SignDataSecKeyAlgorithmCompletion(Foundation.NSData data, void* algorithm, nint handler) =>
+        public void SignDataSecKeyAlgorithmCompletion(Foundation.NSData data, CoreFoundation.CFStringRef algorithm, nint handler) =>
             PommeFrameworksDispatch.msg_nint_nint_nint_ptr_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SignDataSecKeyAlgorithmCompletion.Value, Native.Library, "signData:secKeyAlgorithm:completion:"u8), data.Handle, algorithm, handler);
         private static class Cache_CanSignUsingSecKeyAlgorithm { internal static nint Value; }
-        public bool CanSignUsingSecKeyAlgorithm(void* algorithm) =>
+        public bool CanSignUsingSecKeyAlgorithm(CoreFoundation.CFStringRef algorithm) =>
             PommeFrameworksDispatch.msg_nint_nint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_CanSignUsingSecKeyAlgorithm.Value, Native.Library, "canSignUsingSecKeyAlgorithm:"u8), algorithm);
         private static class Cache_DecryptDataSecKeyAlgorithmCompletion { internal static nint Value; }
-        public void DecryptDataSecKeyAlgorithmCompletion(Foundation.NSData data, void* algorithm, nint handler) =>
+        public void DecryptDataSecKeyAlgorithmCompletion(Foundation.NSData data, CoreFoundation.CFStringRef algorithm, nint handler) =>
             PommeFrameworksDispatch.msg_nint_nint_nint_ptr_nint_void(Handle, ObjCRuntime.Selector(ref Cache_DecryptDataSecKeyAlgorithmCompletion.Value, Native.Library, "decryptData:secKeyAlgorithm:completion:"u8), data.Handle, algorithm, handler);
         private static class Cache_CanDecryptUsingSecKeyAlgorithm { internal static nint Value; }
-        public bool CanDecryptUsingSecKeyAlgorithm(void* algorithm) =>
+        public bool CanDecryptUsingSecKeyAlgorithm(CoreFoundation.CFStringRef algorithm) =>
             PommeFrameworksDispatch.msg_nint_nint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_CanDecryptUsingSecKeyAlgorithm.Value, Native.Library, "canDecryptUsingSecKeyAlgorithm:"u8), algorithm);
         private static class Cache_ExchangeKeysWithPublicKeySecKeyAlgorithmSecKeyParametersCompletion { internal static nint Value; }
-        public void ExchangeKeysWithPublicKeySecKeyAlgorithmSecKeyParametersCompletion(Foundation.NSData publicKey, void* algorithm, Foundation.NSDictionary parameters, nint handler) =>
+        public void ExchangeKeysWithPublicKeySecKeyAlgorithmSecKeyParametersCompletion(Foundation.NSData publicKey, CoreFoundation.CFStringRef algorithm, Foundation.NSDictionary parameters, nint handler) =>
             PommeFrameworksDispatch.msg_nint_nint_nint_ptr_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ExchangeKeysWithPublicKeySecKeyAlgorithmSecKeyParametersCompletion.Value, Native.Library, "exchangeKeysWithPublicKey:secKeyAlgorithm:secKeyParameters:completion:"u8), publicKey.Handle, algorithm, parameters.Handle, handler);
         private static class Cache_CanExchangeKeysUsingSecKeyAlgorithm { internal static nint Value; }
-        public bool CanExchangeKeysUsingSecKeyAlgorithm(void* algorithm) =>
+        public bool CanExchangeKeysUsingSecKeyAlgorithm(CoreFoundation.CFStringRef algorithm) =>
             PommeFrameworksDispatch.msg_nint_nint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_CanExchangeKeysUsingSecKeyAlgorithm.Value, Native.Library, "canExchangeKeysUsingSecKeyAlgorithm:"u8), algorithm);
         private static class Cache_PublicKey { internal static nint Value; }
         public LocalAuthentication.LAPublicKey PublicKey() =>
@@ -535,16 +535,16 @@ public static unsafe partial class LocalAuthentication
         public void ExportBytesWithCompletion(nint handler) =>
             PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ExportBytesWithCompletion.Value, Native.Library, "exportBytesWithCompletion:"u8), handler);
         private static class Cache_EncryptDataSecKeyAlgorithmCompletion { internal static nint Value; }
-        public void EncryptDataSecKeyAlgorithmCompletion(Foundation.NSData data, void* algorithm, nint handler) =>
+        public void EncryptDataSecKeyAlgorithmCompletion(Foundation.NSData data, CoreFoundation.CFStringRef algorithm, nint handler) =>
             PommeFrameworksDispatch.msg_nint_nint_nint_ptr_nint_void(Handle, ObjCRuntime.Selector(ref Cache_EncryptDataSecKeyAlgorithmCompletion.Value, Native.Library, "encryptData:secKeyAlgorithm:completion:"u8), data.Handle, algorithm, handler);
         private static class Cache_CanEncryptUsingSecKeyAlgorithm { internal static nint Value; }
-        public bool CanEncryptUsingSecKeyAlgorithm(void* algorithm) =>
+        public bool CanEncryptUsingSecKeyAlgorithm(CoreFoundation.CFStringRef algorithm) =>
             PommeFrameworksDispatch.msg_nint_nint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_CanEncryptUsingSecKeyAlgorithm.Value, Native.Library, "canEncryptUsingSecKeyAlgorithm:"u8), algorithm);
         private static class Cache_VerifyDataSignatureSecKeyAlgorithmCompletion { internal static nint Value; }
-        public void VerifyDataSignatureSecKeyAlgorithmCompletion(Foundation.NSData signedData, Foundation.NSData signature, void* algorithm, nint handler) =>
+        public void VerifyDataSignatureSecKeyAlgorithmCompletion(Foundation.NSData signedData, Foundation.NSData signature, CoreFoundation.CFStringRef algorithm, nint handler) =>
             PommeFrameworksDispatch.msg_nint_nint_nint_nint_ptr_nint_void(Handle, ObjCRuntime.Selector(ref Cache_VerifyDataSignatureSecKeyAlgorithmCompletion.Value, Native.Library, "verifyData:signature:secKeyAlgorithm:completion:"u8), signedData.Handle, signature.Handle, algorithm, handler);
         private static class Cache_CanVerifyUsingSecKeyAlgorithm { internal static nint Value; }
-        public bool CanVerifyUsingSecKeyAlgorithm(void* algorithm) =>
+        public bool CanVerifyUsingSecKeyAlgorithm(CoreFoundation.CFStringRef algorithm) =>
             PommeFrameworksDispatch.msg_nint_nint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_CanVerifyUsingSecKeyAlgorithm.Value, Native.Library, "canVerifyUsingSecKeyAlgorithm:"u8), algorithm);
     }
     public readonly partial struct LASecret(nint handle) : ObjCRuntime.IObjCObject, IEquatable<LASecret>

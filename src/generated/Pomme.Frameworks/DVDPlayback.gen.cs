@@ -368,7 +368,7 @@ public static unsafe partial class DVDPlayback
     public static int DVDIsValidMediaRef(CoreServices.FSRef* inRef, byte* outIsValid) =>
         PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_DVDIsValidMediaRef.Value, Native.Library, "DVDIsValidMediaRef"), inRef, outIsValid, "DVDIsValidMediaRef");
     private static class Cache_DVDIsValidMediaURL { internal static nint Value; }
-    public static int DVDIsValidMediaURL(void* inRef, byte* outIsValid) =>
+    public static int DVDIsValidMediaURL(CoreFoundation.CFURLRef inRef, byte* outIsValid) =>
         PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_DVDIsValidMediaURL.Value, Native.Library, "DVDIsValidMediaURL"), inRef, outIsValid, "DVDIsValidMediaURL");
     private static class Cache_DVDHasMedia { internal static nint Value; }
     public static int DVDHasMedia(byte* outHasMedia) =>
@@ -377,7 +377,7 @@ public static unsafe partial class DVDPlayback
     public static int DVDOpenMediaFile(CoreServices.FSRef* inFile) =>
         PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_DVDOpenMediaFile.Value, Native.Library, "DVDOpenMediaFile"), inFile, "DVDOpenMediaFile");
     private static class Cache_DVDOpenMediaFileWithURL { internal static nint Value; }
-    public static int DVDOpenMediaFileWithURL(void* inFile) =>
+    public static int DVDOpenMediaFileWithURL(CoreFoundation.CFURLRef inFile) =>
         PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_DVDOpenMediaFileWithURL.Value, Native.Library, "DVDOpenMediaFileWithURL"), inFile, "DVDOpenMediaFileWithURL");
     private static class Cache_DVDCloseMediaFile { internal static nint Value; }
     public static int DVDCloseMediaFile() =>
@@ -386,7 +386,7 @@ public static unsafe partial class DVDPlayback
     public static int DVDOpenMediaVolume(CoreServices.FSRef* inVolume) =>
         PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_DVDOpenMediaVolume.Value, Native.Library, "DVDOpenMediaVolume"), inVolume, "DVDOpenMediaVolume");
     private static class Cache_DVDOpenMediaVolumeWithURL { internal static nint Value; }
-    public static int DVDOpenMediaVolumeWithURL(void* inVolume) =>
+    public static int DVDOpenMediaVolumeWithURL(CoreFoundation.CFURLRef inVolume) =>
         PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_DVDOpenMediaVolumeWithURL.Value, Native.Library, "DVDOpenMediaVolumeWithURL"), inVolume, "DVDOpenMediaVolumeWithURL");
     private static class Cache_DVDCloseMediaVolume { internal static nint Value; }
     public static int DVDCloseMediaVolume() =>
@@ -452,7 +452,7 @@ public static unsafe partial class DVDPlayback
     public static int DVDGetSPDIFDataOutDeviceCount(uint* outCount) =>
         PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_DVDGetSPDIFDataOutDeviceCount.Value, Native.Library, "DVDGetSPDIFDataOutDeviceCount"), outCount, "DVDGetSPDIFDataOutDeviceCount");
     private static class Cache_DVDGetSPDIFDataOutDeviceCFName { internal static nint Value; }
-    public static int DVDGetSPDIFDataOutDeviceCFName(uint inIndex, void** outName) =>
+    public static int DVDGetSPDIFDataOutDeviceCFName(uint inIndex, CoreFoundation.CFStringRef* outName) =>
         PommeFrameworksDispatch.call_uint_ptr_int(ObjCRuntime.Export(ref Cache_DVDGetSPDIFDataOutDeviceCFName.Value, Native.Library, "DVDGetSPDIFDataOutDeviceCFName"), inIndex, outName, "DVDGetSPDIFDataOutDeviceCFName");
     private static class Cache_DVDSetSPDIFDataOutDevice { internal static nint Value; }
     public static int DVDSetSPDIFDataOutDevice(uint inIndex) =>
@@ -557,7 +557,7 @@ public static unsafe partial class DVDPlayback
     public static int DVDGetMediaVolumeName(sbyte** outDiscVolumeName) =>
         PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_DVDGetMediaVolumeName.Value, Native.Library, "DVDGetMediaVolumeName"), outDiscVolumeName, "DVDGetMediaVolumeName");
     private static class Cache_DVDGetMediaVolumeCFName { internal static nint Value; }
-    public static int DVDGetMediaVolumeCFName(void** outDiscVolumeCFName) =>
+    public static int DVDGetMediaVolumeCFName(CoreFoundation.CFStringRef* outDiscVolumeCFName) =>
         PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_DVDGetMediaVolumeCFName.Value, Native.Library, "DVDGetMediaVolumeCFName"), outDiscVolumeCFName, "DVDGetMediaVolumeCFName");
     private static class Cache_DVDSetTitle { internal static nint Value; }
     public static int DVDSetTitle(ushort inTitleNum) =>
@@ -668,7 +668,7 @@ public static unsafe partial class DVDPlayback
     public static int DVDGetDriveRegionCode(uint* outCode, short* outNumberChangesLeft) =>
         PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_DVDGetDriveRegionCode.Value, Native.Library, "DVDGetDriveRegionCode"), outCode, outNumberChangesLeft, "DVDGetDriveRegionCode");
     private static class Cache_DVDSetDriveRegionCode { internal static nint Value; }
-    public static int DVDSetDriveRegionCode(uint inCode, void* inAuthorization) =>
+    public static int DVDSetDriveRegionCode(uint inCode, Security.AuthorizationRef inAuthorization) =>
         PommeFrameworksDispatch.call_uint_ptr_int(ObjCRuntime.Export(ref Cache_DVDSetDriveRegionCode.Value, Native.Library, "DVDSetDriveRegionCode"), inCode, inAuthorization, "DVDSetDriveRegionCode");
     private static class Cache_DVDEnableWebAccess { internal static nint Value; }
     public static int DVDEnableWebAccess(byte inEnable) =>

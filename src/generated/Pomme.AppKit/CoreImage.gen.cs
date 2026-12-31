@@ -32,25 +32,25 @@ public static unsafe partial class CoreImage
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_ImageWithCGImage { internal static nint Value; }
-        public static CoreImage.CIImage ImageWithCGImage(void* image) =>
+        public static CoreImage.CIImage ImageWithCGImage(CoreGraphics.CGImageRef image) =>
             new CoreImage.CIImage(PommeAppKitDispatch.msg_nint_nint_ptr_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ImageWithCGImage.Value, Native.Library, "imageWithCGImage:"u8), image));
         private static class Cache_ImageWithCGImageOptions { internal static nint Value; }
-        public static CoreImage.CIImage ImageWithCGImageOptions(void* image, Foundation.NSDictionary options) =>
+        public static CoreImage.CIImage ImageWithCGImageOptions(CoreGraphics.CGImageRef image, Foundation.NSDictionary options) =>
             new CoreImage.CIImage(PommeAppKitDispatch.msg_nint_nint_ptr_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ImageWithCGImageOptions.Value, Native.Library, "imageWithCGImage:options:"u8), image, options.Handle));
         private static class Cache_ImageWithCGImageSourceIndexOptions { internal static nint Value; }
-        public static CoreImage.CIImage ImageWithCGImageSourceIndexOptions(void* source, nuint index, Foundation.NSDictionary dict) =>
+        public static CoreImage.CIImage ImageWithCGImageSourceIndexOptions(ImageIO.CGImageSourceRef source, nuint index, Foundation.NSDictionary dict) =>
             new CoreImage.CIImage(PommeAppKitDispatch.msg_nint_nint_ptr_nuint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ImageWithCGImageSourceIndexOptions.Value, Native.Library, "imageWithCGImageSource:index:options:"u8), source, index, dict.Handle));
         private static class Cache_ImageWithCGLayer { internal static nint Value; }
-        public static CoreImage.CIImage ImageWithCGLayer(void* layer) =>
+        public static CoreImage.CIImage ImageWithCGLayer(CoreGraphics.CGLayerRef layer) =>
             new CoreImage.CIImage(PommeAppKitDispatch.msg_nint_nint_ptr_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ImageWithCGLayer.Value, Native.Library, "imageWithCGLayer:"u8), layer));
         private static class Cache_ImageWithCGLayerOptions { internal static nint Value; }
-        public static CoreImage.CIImage ImageWithCGLayerOptions(void* layer, Foundation.NSDictionary options) =>
+        public static CoreImage.CIImage ImageWithCGLayerOptions(CoreGraphics.CGLayerRef layer, Foundation.NSDictionary options) =>
             new CoreImage.CIImage(PommeAppKitDispatch.msg_nint_nint_ptr_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ImageWithCGLayerOptions.Value, Native.Library, "imageWithCGLayer:options:"u8), layer, options.Handle));
         private static class Cache_ImageWithBitmapDataBytesPerRowSizeFormatColorSpace { internal static nint Value; }
-        public static CoreImage.CIImage ImageWithBitmapDataBytesPerRowSizeFormatColorSpace(Foundation.NSData data, nuint bytesPerRow, CoreFoundation.CGSize size, int format, void* colorSpace) =>
+        public static CoreImage.CIImage ImageWithBitmapDataBytesPerRowSizeFormatColorSpace(Foundation.NSData data, nuint bytesPerRow, CoreFoundation.CGSize size, int format, CoreGraphics.CGColorSpaceRef colorSpace) =>
             new CoreImage.CIImage(PommeAppKitDispatch.msg_nint_nint_nint_nuint_CoreFoundation_CGSize_int_ptr_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ImageWithBitmapDataBytesPerRowSizeFormatColorSpace.Value, Native.Library, "imageWithBitmapData:bytesPerRow:size:format:colorSpace:"u8), data.Handle, bytesPerRow, size, format, colorSpace));
         private static class Cache_ImageWithTextureSizeFlippedColorSpace { internal static nint Value; }
-        public static CoreImage.CIImage ImageWithTextureSizeFlippedColorSpace(uint name, CoreFoundation.CGSize size, bool flipped, void* colorSpace) =>
+        public static CoreImage.CIImage ImageWithTextureSizeFlippedColorSpace(uint name, CoreFoundation.CGSize size, bool flipped, CoreGraphics.CGColorSpaceRef colorSpace) =>
             new CoreImage.CIImage(PommeAppKitDispatch.msg_nint_nint_uint_CoreFoundation_CGSize_bool_ptr_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ImageWithTextureSizeFlippedColorSpace.Value, Native.Library, "imageWithTexture:size:flipped:colorSpace:"u8), name, size, flipped, colorSpace));
         private static class Cache_ImageWithTextureSizeFlippedOptions { internal static nint Value; }
         public static CoreImage.CIImage ImageWithTextureSizeFlippedOptions(uint name, CoreFoundation.CGSize size, bool flipped, Foundation.NSDictionary options) =>
@@ -71,22 +71,22 @@ public static unsafe partial class CoreImage
         public static CoreImage.CIImage ImageWithDataOptions(Foundation.NSData data, Foundation.NSDictionary options) =>
             new CoreImage.CIImage(PommeAppKitDispatch.msg_nint_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ImageWithDataOptions.Value, Native.Library, "imageWithData:options:"u8), data.Handle, options.Handle));
         private static class Cache_ImageWithCVImageBuffer { internal static nint Value; }
-        public static CoreImage.CIImage ImageWithCVImageBuffer(void* imageBuffer) =>
+        public static CoreImage.CIImage ImageWithCVImageBuffer(CoreVideo.CVBufferRef imageBuffer) =>
             new CoreImage.CIImage(PommeAppKitDispatch.msg_nint_nint_ptr_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ImageWithCVImageBuffer.Value, Native.Library, "imageWithCVImageBuffer:"u8), imageBuffer));
         private static class Cache_ImageWithCVImageBufferOptions { internal static nint Value; }
-        public static CoreImage.CIImage ImageWithCVImageBufferOptions(void* imageBuffer, Foundation.NSDictionary options) =>
+        public static CoreImage.CIImage ImageWithCVImageBufferOptions(CoreVideo.CVBufferRef imageBuffer, Foundation.NSDictionary options) =>
             new CoreImage.CIImage(PommeAppKitDispatch.msg_nint_nint_ptr_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ImageWithCVImageBufferOptions.Value, Native.Library, "imageWithCVImageBuffer:options:"u8), imageBuffer, options.Handle));
         private static class Cache_ImageWithCVPixelBuffer { internal static nint Value; }
-        public static CoreImage.CIImage ImageWithCVPixelBuffer(void* pixelBuffer) =>
+        public static CoreImage.CIImage ImageWithCVPixelBuffer(CoreVideo.CVBufferRef pixelBuffer) =>
             new CoreImage.CIImage(PommeAppKitDispatch.msg_nint_nint_ptr_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ImageWithCVPixelBuffer.Value, Native.Library, "imageWithCVPixelBuffer:"u8), pixelBuffer));
         private static class Cache_ImageWithCVPixelBufferOptions { internal static nint Value; }
-        public static CoreImage.CIImage ImageWithCVPixelBufferOptions(void* pixelBuffer, Foundation.NSDictionary options) =>
+        public static CoreImage.CIImage ImageWithCVPixelBufferOptions(CoreVideo.CVBufferRef pixelBuffer, Foundation.NSDictionary options) =>
             new CoreImage.CIImage(PommeAppKitDispatch.msg_nint_nint_ptr_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ImageWithCVPixelBufferOptions.Value, Native.Library, "imageWithCVPixelBuffer:options:"u8), pixelBuffer, options.Handle));
         private static class Cache_ImageWithIOSurface { internal static nint Value; }
-        public static CoreImage.CIImage ImageWithIOSurface(void* surface) =>
+        public static CoreImage.CIImage ImageWithIOSurface(CoreGraphics.IOSurfaceRef surface) =>
             new CoreImage.CIImage(PommeAppKitDispatch.msg_nint_nint_ptr_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ImageWithIOSurface.Value, Native.Library, "imageWithIOSurface:"u8), surface));
         private static class Cache_ImageWithIOSurfaceOptions { internal static nint Value; }
-        public static CoreImage.CIImage ImageWithIOSurfaceOptions(void* surface, Foundation.NSDictionary options) =>
+        public static CoreImage.CIImage ImageWithIOSurfaceOptions(CoreGraphics.IOSurfaceRef surface, Foundation.NSDictionary options) =>
             new CoreImage.CIImage(PommeAppKitDispatch.msg_nint_nint_ptr_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ImageWithIOSurfaceOptions.Value, Native.Library, "imageWithIOSurface:options:"u8), surface, options.Handle));
         private static class Cache_ImageWithColor { internal static nint Value; }
         public static CoreImage.CIImage ImageWithColor(CoreImage.CIColor color) =>
@@ -95,19 +95,19 @@ public static unsafe partial class CoreImage
         public static CoreImage.CIImage EmptyImage() =>
             new CoreImage.CIImage(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_EmptyImage.Value, Native.Library, "emptyImage"u8)));
         private static class Cache_InitWithCGImage { internal static nint Value; }
-        public CIImage InitWithCGImage(void* image) =>
+        public CIImage InitWithCGImage(CoreGraphics.CGImageRef image) =>
             new CIImage(PommeAppKitDispatch.msg_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithCGImage.Value, Native.Library, "initWithCGImage:"u8), image));
         private static class Cache_InitWithCGImageOptions { internal static nint Value; }
-        public CIImage InitWithCGImageOptions(void* image, Foundation.NSDictionary options) =>
+        public CIImage InitWithCGImageOptions(CoreGraphics.CGImageRef image, Foundation.NSDictionary options) =>
             new CIImage(PommeAppKitDispatch.msg_nint_nint_ptr_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithCGImageOptions.Value, Native.Library, "initWithCGImage:options:"u8), image, options.Handle));
         private static class Cache_InitWithCGImageSourceIndexOptions { internal static nint Value; }
-        public CIImage InitWithCGImageSourceIndexOptions(void* source, nuint index, Foundation.NSDictionary dict) =>
+        public CIImage InitWithCGImageSourceIndexOptions(ImageIO.CGImageSourceRef source, nuint index, Foundation.NSDictionary dict) =>
             new CIImage(PommeAppKitDispatch.msg_nint_nint_ptr_nuint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithCGImageSourceIndexOptions.Value, Native.Library, "initWithCGImageSource:index:options:"u8), source, index, dict.Handle));
         private static class Cache_InitWithCGLayer { internal static nint Value; }
-        public CIImage InitWithCGLayer(void* layer) =>
+        public CIImage InitWithCGLayer(CoreGraphics.CGLayerRef layer) =>
             new CIImage(PommeAppKitDispatch.msg_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithCGLayer.Value, Native.Library, "initWithCGLayer:"u8), layer));
         private static class Cache_InitWithCGLayerOptions { internal static nint Value; }
-        public CIImage InitWithCGLayerOptions(void* layer, Foundation.NSDictionary options) =>
+        public CIImage InitWithCGLayerOptions(CoreGraphics.CGLayerRef layer, Foundation.NSDictionary options) =>
             new CIImage(PommeAppKitDispatch.msg_nint_nint_ptr_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithCGLayerOptions.Value, Native.Library, "initWithCGLayer:options:"u8), layer, options.Handle));
         private static class Cache_InitWithData { internal static nint Value; }
         public CIImage InitWithData(Foundation.NSData data) =>
@@ -116,10 +116,10 @@ public static unsafe partial class CoreImage
         public CIImage InitWithDataOptions(Foundation.NSData data, Foundation.NSDictionary options) =>
             new CIImage(PommeAppKitDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithDataOptions.Value, Native.Library, "initWithData:options:"u8), data.Handle, options.Handle));
         private static class Cache_InitWithBitmapDataBytesPerRowSizeFormatColorSpace { internal static nint Value; }
-        public CIImage InitWithBitmapDataBytesPerRowSizeFormatColorSpace(Foundation.NSData data, nuint bytesPerRow, CoreFoundation.CGSize size, int format, void* colorSpace) =>
+        public CIImage InitWithBitmapDataBytesPerRowSizeFormatColorSpace(Foundation.NSData data, nuint bytesPerRow, CoreFoundation.CGSize size, int format, CoreGraphics.CGColorSpaceRef colorSpace) =>
             new CIImage(PommeAppKitDispatch.msg_nint_nint_nint_nuint_CoreFoundation_CGSize_int_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithBitmapDataBytesPerRowSizeFormatColorSpace.Value, Native.Library, "initWithBitmapData:bytesPerRow:size:format:colorSpace:"u8), data.Handle, bytesPerRow, size, format, colorSpace));
         private static class Cache_InitWithTextureSizeFlippedColorSpace { internal static nint Value; }
-        public CIImage InitWithTextureSizeFlippedColorSpace(uint name, CoreFoundation.CGSize size, bool flipped, void* colorSpace) =>
+        public CIImage InitWithTextureSizeFlippedColorSpace(uint name, CoreFoundation.CGSize size, bool flipped, CoreGraphics.CGColorSpaceRef colorSpace) =>
             new CIImage(PommeAppKitDispatch.msg_nint_nint_uint_CoreFoundation_CGSize_bool_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithTextureSizeFlippedColorSpace.Value, Native.Library, "initWithTexture:size:flipped:colorSpace:"u8), name, size, flipped, colorSpace));
         private static class Cache_InitWithTextureSizeFlippedOptions { internal static nint Value; }
         public CIImage InitWithTextureSizeFlippedOptions(uint name, CoreFoundation.CGSize size, bool flipped, Foundation.NSDictionary options) =>
@@ -134,25 +134,25 @@ public static unsafe partial class CoreImage
         public CIImage InitWithContentsOfURLOptions(Foundation.NSURL url, Foundation.NSDictionary options) =>
             new CIImage(PommeAppKitDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithContentsOfURLOptions.Value, Native.Library, "initWithContentsOfURL:options:"u8), url.Handle, options.Handle));
         private static class Cache_InitWithIOSurface { internal static nint Value; }
-        public CIImage InitWithIOSurface(void* surface) =>
+        public CIImage InitWithIOSurface(CoreGraphics.IOSurfaceRef surface) =>
             new CIImage(PommeAppKitDispatch.msg_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithIOSurface.Value, Native.Library, "initWithIOSurface:"u8), surface));
         private static class Cache_InitWithIOSurfaceOptions { internal static nint Value; }
-        public CIImage InitWithIOSurfaceOptions(void* surface, Foundation.NSDictionary options) =>
+        public CIImage InitWithIOSurfaceOptions(CoreGraphics.IOSurfaceRef surface, Foundation.NSDictionary options) =>
             new CIImage(PommeAppKitDispatch.msg_nint_nint_ptr_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithIOSurfaceOptions.Value, Native.Library, "initWithIOSurface:options:"u8), surface, options.Handle));
         private static class Cache_InitWithIOSurfacePlaneFormatOptions { internal static nint Value; }
-        public CIImage InitWithIOSurfacePlaneFormatOptions(void* surface, nuint plane, int format, Foundation.NSDictionary options) =>
+        public CIImage InitWithIOSurfacePlaneFormatOptions(CoreGraphics.IOSurfaceRef surface, nuint plane, int format, Foundation.NSDictionary options) =>
             new CIImage(PommeAppKitDispatch.msg_nint_nint_ptr_nuint_int_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithIOSurfacePlaneFormatOptions.Value, Native.Library, "initWithIOSurface:plane:format:options:"u8), surface, plane, format, options.Handle));
         private static class Cache_InitWithCVImageBuffer { internal static nint Value; }
-        public CIImage InitWithCVImageBuffer(void* imageBuffer) =>
+        public CIImage InitWithCVImageBuffer(CoreVideo.CVBufferRef imageBuffer) =>
             new CIImage(PommeAppKitDispatch.msg_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithCVImageBuffer.Value, Native.Library, "initWithCVImageBuffer:"u8), imageBuffer));
         private static class Cache_InitWithCVImageBufferOptions { internal static nint Value; }
-        public CIImage InitWithCVImageBufferOptions(void* imageBuffer, Foundation.NSDictionary options) =>
+        public CIImage InitWithCVImageBufferOptions(CoreVideo.CVBufferRef imageBuffer, Foundation.NSDictionary options) =>
             new CIImage(PommeAppKitDispatch.msg_nint_nint_ptr_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithCVImageBufferOptions.Value, Native.Library, "initWithCVImageBuffer:options:"u8), imageBuffer, options.Handle));
         private static class Cache_InitWithCVPixelBuffer { internal static nint Value; }
-        public CIImage InitWithCVPixelBuffer(void* pixelBuffer) =>
+        public CIImage InitWithCVPixelBuffer(CoreVideo.CVBufferRef pixelBuffer) =>
             new CIImage(PommeAppKitDispatch.msg_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithCVPixelBuffer.Value, Native.Library, "initWithCVPixelBuffer:"u8), pixelBuffer));
         private static class Cache_InitWithCVPixelBufferOptions { internal static nint Value; }
-        public CIImage InitWithCVPixelBufferOptions(void* pixelBuffer, Foundation.NSDictionary options) =>
+        public CIImage InitWithCVPixelBufferOptions(CoreVideo.CVBufferRef pixelBuffer, Foundation.NSDictionary options) =>
             new CIImage(PommeAppKitDispatch.msg_nint_nint_ptr_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithCVPixelBufferOptions.Value, Native.Library, "initWithCVPixelBuffer:options:"u8), pixelBuffer, options.Handle));
         private static class Cache_InitWithColor { internal static nint Value; }
         public CIImage InitWithColor(CoreImage.CIColor color) =>
@@ -194,10 +194,10 @@ public static unsafe partial class CoreImage
         public CoreImage.CIImage ImageByApplyingFilter(Foundation.NSString filterName) =>
             new CoreImage.CIImage(PommeAppKitDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ImageByApplyingFilter.Value, Native.Library, "imageByApplyingFilter:"u8), filterName.Handle));
         private static class Cache_ImageByColorMatchingColorSpaceToWorkingSpace { internal static nint Value; }
-        public CoreImage.CIImage ImageByColorMatchingColorSpaceToWorkingSpace(void* colorSpace) =>
+        public CoreImage.CIImage ImageByColorMatchingColorSpaceToWorkingSpace(CoreGraphics.CGColorSpaceRef colorSpace) =>
             new CoreImage.CIImage(PommeAppKitDispatch.msg_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_ImageByColorMatchingColorSpaceToWorkingSpace.Value, Native.Library, "imageByColorMatchingColorSpaceToWorkingSpace:"u8), colorSpace));
         private static class Cache_ImageByColorMatchingWorkingSpaceToColorSpace { internal static nint Value; }
-        public CoreImage.CIImage ImageByColorMatchingWorkingSpaceToColorSpace(void* colorSpace) =>
+        public CoreImage.CIImage ImageByColorMatchingWorkingSpaceToColorSpace(CoreGraphics.CGColorSpaceRef colorSpace) =>
             new CoreImage.CIImage(PommeAppKitDispatch.msg_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_ImageByColorMatchingWorkingSpaceToColorSpace.Value, Native.Library, "imageByColorMatchingWorkingSpaceToColorSpace:"u8), colorSpace));
         private static class Cache_ImageByPremultiplyingAlpha { internal static nint Value; }
         public CoreImage.CIImage ImageByPremultiplyingAlpha() =>
@@ -365,10 +365,10 @@ public static unsafe partial class CoreImage
         public AVFoundation.AVSemanticSegmentationMatte SemanticSegmentationMatte() =>
             new AVFoundation.AVSemanticSegmentationMatte(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SemanticSegmentationMatte.Value, Native.Library, "semanticSegmentationMatte"u8)));
         private static class Cache_ImageWithImageProviderSizeFormatColorSpaceOptions { internal static nint Value; }
-        public static CoreImage.CIImage ImageWithImageProviderSizeFormatColorSpaceOptions(ObjCRuntime.ObjCObject provider, nuint width, nuint height, int format, void* colorSpace, Foundation.NSDictionary options) =>
+        public static CoreImage.CIImage ImageWithImageProviderSizeFormatColorSpaceOptions(ObjCRuntime.ObjCObject provider, nuint width, nuint height, int format, CoreGraphics.CGColorSpaceRef colorSpace, Foundation.NSDictionary options) =>
             new CoreImage.CIImage(PommeAppKitDispatch.msg_nint_nint_nint_nuint_nuint_int_ptr_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ImageWithImageProviderSizeFormatColorSpaceOptions.Value, Native.Library, "imageWithImageProvider:size::format:colorSpace:options:"u8), provider.Handle, width, height, format, colorSpace, options.Handle));
         private static class Cache_InitWithImageProviderSizeFormatColorSpaceOptions { internal static nint Value; }
-        public CIImage InitWithImageProviderSizeFormatColorSpaceOptions(ObjCRuntime.ObjCObject provider, nuint width, nuint height, int format, void* colorSpace, Foundation.NSDictionary options) =>
+        public CIImage InitWithImageProviderSizeFormatColorSpaceOptions(ObjCRuntime.ObjCObject provider, nuint width, nuint height, int format, CoreGraphics.CGColorSpaceRef colorSpace, Foundation.NSDictionary options) =>
             new CIImage(PommeAppKitDispatch.msg_nint_nint_nint_nuint_nuint_int_ptr_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithImageProviderSizeFormatColorSpaceOptions.Value, Native.Library, "initWithImageProvider:size::format:colorSpace:options:"u8), provider.Handle, width, height, format, colorSpace, options.Handle));
     }
     public readonly partial struct CIColor(nint handle) : ObjCRuntime.IObjCObject, IEquatable<CIColor>
@@ -395,7 +395,7 @@ public static unsafe partial class CoreImage
         public Foundation.NSSecureCodingProtocol AsNSSecureCodingProtocol => new(Handle);
         public Foundation.NSCopyingProtocol AsNSCopyingProtocol => new(Handle);
         private static class Cache_ColorWithCGColor { internal static nint Value; }
-        public static CIColor ColorWithCGColor(void* color) =>
+        public static CIColor ColorWithCGColor(CoreGraphics.CGColorRef color) =>
             new CIColor(PommeAppKitDispatch.msg_nint_nint_ptr_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ColorWithCGColor.Value, Native.Library, "colorWithCGColor:"u8), color));
         private static class Cache_ColorWithRedGreenBlueAlpha { internal static nint Value; }
         public static CIColor ColorWithRedGreenBlueAlpha(double red, double green, double blue, double alpha) =>
@@ -404,16 +404,16 @@ public static unsafe partial class CoreImage
         public static CIColor ColorWithRedGreenBlue(double red, double green, double blue) =>
             new CIColor(PommeAppKitDispatch.msg_nint_nint_double_double_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ColorWithRedGreenBlue.Value, Native.Library, "colorWithRed:green:blue:"u8), red, green, blue));
         private static class Cache_ColorWithRedGreenBlueAlphaColorSpace { internal static nint Value; }
-        public static CIColor ColorWithRedGreenBlueAlphaColorSpace(double red, double green, double blue, double alpha, void* colorSpace) =>
+        public static CIColor ColorWithRedGreenBlueAlphaColorSpace(double red, double green, double blue, double alpha, CoreGraphics.CGColorSpaceRef colorSpace) =>
             new CIColor(PommeAppKitDispatch.msg_nint_nint_double_double_double_double_ptr_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ColorWithRedGreenBlueAlphaColorSpace.Value, Native.Library, "colorWithRed:green:blue:alpha:colorSpace:"u8), red, green, blue, alpha, colorSpace));
         private static class Cache_ColorWithRedGreenBlueColorSpace { internal static nint Value; }
-        public static CIColor ColorWithRedGreenBlueColorSpace(double red, double green, double blue, void* colorSpace) =>
+        public static CIColor ColorWithRedGreenBlueColorSpace(double red, double green, double blue, CoreGraphics.CGColorSpaceRef colorSpace) =>
             new CIColor(PommeAppKitDispatch.msg_nint_nint_double_double_double_ptr_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ColorWithRedGreenBlueColorSpace.Value, Native.Library, "colorWithRed:green:blue:colorSpace:"u8), red, green, blue, colorSpace));
         private static class Cache_ColorWithString { internal static nint Value; }
         public static CIColor ColorWithString(Foundation.NSString representation) =>
             new CIColor(PommeAppKitDispatch.msg_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ColorWithString.Value, Native.Library, "colorWithString:"u8), representation.Handle));
         private static class Cache_InitWithCGColor { internal static nint Value; }
-        public CIColor InitWithCGColor(void* color) =>
+        public CIColor InitWithCGColor(CoreGraphics.CGColorRef color) =>
             new CIColor(PommeAppKitDispatch.msg_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithCGColor.Value, Native.Library, "initWithCGColor:"u8), color));
         private static class Cache_InitWithRedGreenBlueAlpha { internal static nint Value; }
         public CIColor InitWithRedGreenBlueAlpha(double red, double green, double blue, double alpha) =>
@@ -422,10 +422,10 @@ public static unsafe partial class CoreImage
         public CIColor InitWithRedGreenBlue(double red, double green, double blue) =>
             new CIColor(PommeAppKitDispatch.msg_nint_nint_double_double_double_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithRedGreenBlue.Value, Native.Library, "initWithRed:green:blue:"u8), red, green, blue));
         private static class Cache_InitWithRedGreenBlueAlphaColorSpace { internal static nint Value; }
-        public CIColor InitWithRedGreenBlueAlphaColorSpace(double red, double green, double blue, double alpha, void* colorSpace) =>
+        public CIColor InitWithRedGreenBlueAlphaColorSpace(double red, double green, double blue, double alpha, CoreGraphics.CGColorSpaceRef colorSpace) =>
             new CIColor(PommeAppKitDispatch.msg_nint_nint_double_double_double_double_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithRedGreenBlueAlphaColorSpace.Value, Native.Library, "initWithRed:green:blue:alpha:colorSpace:"u8), red, green, blue, alpha, colorSpace));
         private static class Cache_InitWithRedGreenBlueColorSpace { internal static nint Value; }
-        public CIColor InitWithRedGreenBlueColorSpace(double red, double green, double blue, void* colorSpace) =>
+        public CIColor InitWithRedGreenBlueColorSpace(double red, double green, double blue, CoreGraphics.CGColorSpaceRef colorSpace) =>
             new CIColor(PommeAppKitDispatch.msg_nint_nint_double_double_double_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithRedGreenBlueColorSpace.Value, Native.Library, "initWithRed:green:blue:colorSpace:"u8), red, green, blue, colorSpace));
         private static class Cache_NumberOfComponents { internal static nint Value; }
         public nuint NumberOfComponents() =>
@@ -625,7 +625,7 @@ public static unsafe partial class CoreImage
         public static CoreImage.CIFilter FilterWithImageDataOptions(Foundation.NSData data, Foundation.NSDictionary options) =>
             new CoreImage.CIFilter(PommeAppKitDispatch.msg_nint_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_FilterWithImageDataOptions.Value, Native.Library, "filterWithImageData:options:"u8), data.Handle, options.Handle));
         private static class Cache_FilterWithCVPixelBufferPropertiesOptions { internal static nint Value; }
-        public static CoreImage.CIFilter FilterWithCVPixelBufferPropertiesOptions(void* pixelBuffer, Foundation.NSDictionary properties, Foundation.NSDictionary options) =>
+        public static CoreImage.CIFilter FilterWithCVPixelBufferPropertiesOptions(CoreVideo.CVBufferRef pixelBuffer, Foundation.NSDictionary properties, Foundation.NSDictionary options) =>
             new CoreImage.CIFilter(PommeAppKitDispatch.msg_nint_nint_ptr_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_FilterWithCVPixelBufferPropertiesOptions.Value, Native.Library, "filterWithCVPixelBuffer:properties:options:"u8), pixelBuffer, properties.Handle, options.Handle));
         private static class Cache_SupportedRawCameraModels { internal static nint Value; }
         public static Foundation.NSArray SupportedRawCameraModels() =>
@@ -700,13 +700,13 @@ public static unsafe partial class CoreImage
         public static CIContext New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_ContextWithCGLContextPixelFormatColorSpaceOptions { internal static nint Value; }
-        public static CoreImage.CIContext ContextWithCGLContextPixelFormatColorSpaceOptions(void* cglctx, void* pixelFormat, void* colorSpace, Foundation.NSDictionary options) =>
+        public static CoreImage.CIContext ContextWithCGLContextPixelFormatColorSpaceOptions(void* cglctx, void* pixelFormat, CoreGraphics.CGColorSpaceRef colorSpace, Foundation.NSDictionary options) =>
             new CoreImage.CIContext(PommeAppKitDispatch.msg_nint_nint_ptr_ptr_ptr_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ContextWithCGLContextPixelFormatColorSpaceOptions.Value, Native.Library, "contextWithCGLContext:pixelFormat:colorSpace:options:"u8), cglctx, pixelFormat, colorSpace, options.Handle));
         private static class Cache_ContextWithCGLContextPixelFormatOptions { internal static nint Value; }
         public static CoreImage.CIContext ContextWithCGLContextPixelFormatOptions(void* cglctx, void* pixelFormat, Foundation.NSDictionary options) =>
             new CoreImage.CIContext(PommeAppKitDispatch.msg_nint_nint_ptr_ptr_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ContextWithCGLContextPixelFormatOptions.Value, Native.Library, "contextWithCGLContext:pixelFormat:options:"u8), cglctx, pixelFormat, options.Handle));
         private static class Cache_ContextWithCGContextOptions { internal static nint Value; }
-        public static CoreImage.CIContext ContextWithCGContextOptions(void* cgctx, Foundation.NSDictionary options) =>
+        public static CoreImage.CIContext ContextWithCGContextOptions(CoreGraphics.CGContextRef cgctx, Foundation.NSDictionary options) =>
             new CoreImage.CIContext(PommeAppKitDispatch.msg_nint_nint_ptr_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ContextWithCGContextOptions.Value, Native.Library, "contextWithCGContext:options:"u8), cgctx, options.Handle));
         private static class Cache_ContextWithOptions { internal static nint Value; }
         public static CoreImage.CIContext ContextWithOptions(Foundation.NSDictionary options) =>
@@ -739,22 +739,22 @@ public static unsafe partial class CoreImage
         public void DrawImageInRectFromRect(CoreImage.CIImage image, CoreFoundation.CGRect inRect, CoreFoundation.CGRect fromRect) =>
             PommeAppKitDispatch.msg_nint_nint_nint_CoreFoundation_CGRect_CoreFoundation_CGRect_void(Handle, ObjCRuntime.Selector(ref Cache_DrawImageInRectFromRect.Value, Native.Library, "drawImage:inRect:fromRect:"u8), image.Handle, inRect, fromRect);
         private static class Cache_CreateCGLayerWithSizeInfo { internal static nint Value; }
-        public void* CreateCGLayerWithSizeInfo(CoreFoundation.CGSize size, void* info) =>
-            PommeAppKitDispatch.msg_nint_nint_CoreFoundation_CGSize_ptr_ptr(Handle, ObjCRuntime.Selector(ref Cache_CreateCGLayerWithSizeInfo.Value, Native.Library, "createCGLayerWithSize:info:"u8), size, info);
+        public CoreGraphics.CGLayerRef CreateCGLayerWithSizeInfo(CoreFoundation.CGSize size, CoreFoundation.CFDictionaryRef info) =>
+            (CoreGraphics.CGLayerRef)PommeAppKitDispatch.msg_nint_nint_CoreFoundation_CGSize_ptr_ptr(Handle, ObjCRuntime.Selector(ref Cache_CreateCGLayerWithSizeInfo.Value, Native.Library, "createCGLayerWithSize:info:"u8), size, info);
         private static class Cache_RenderToBitmapRowBytesBoundsFormatColorSpace { internal static nint Value; }
-        public void RenderToBitmapRowBytesBoundsFormatColorSpace(CoreImage.CIImage image, void* data, long rowBytes, CoreFoundation.CGRect bounds, int format, void* colorSpace) =>
+        public void RenderToBitmapRowBytesBoundsFormatColorSpace(CoreImage.CIImage image, void* data, long rowBytes, CoreFoundation.CGRect bounds, int format, CoreGraphics.CGColorSpaceRef colorSpace) =>
             PommeAppKitDispatch.msg_nint_nint_nint_ptr_long_CoreFoundation_CGRect_int_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_RenderToBitmapRowBytesBoundsFormatColorSpace.Value, Native.Library, "render:toBitmap:rowBytes:bounds:format:colorSpace:"u8), image.Handle, data, rowBytes, bounds, format, colorSpace);
         private static class Cache_RenderToIOSurfaceBoundsColorSpace { internal static nint Value; }
-        public void RenderToIOSurfaceBoundsColorSpace(CoreImage.CIImage image, void* surface, CoreFoundation.CGRect bounds, void* colorSpace) =>
+        public void RenderToIOSurfaceBoundsColorSpace(CoreImage.CIImage image, CoreGraphics.IOSurfaceRef surface, CoreFoundation.CGRect bounds, CoreGraphics.CGColorSpaceRef colorSpace) =>
             PommeAppKitDispatch.msg_nint_nint_nint_ptr_CoreFoundation_CGRect_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_RenderToIOSurfaceBoundsColorSpace.Value, Native.Library, "render:toIOSurface:bounds:colorSpace:"u8), image.Handle, surface, bounds, colorSpace);
         private static class Cache_RenderToCVPixelBuffer { internal static nint Value; }
-        public void RenderToCVPixelBuffer(CoreImage.CIImage image, void* buffer) =>
+        public void RenderToCVPixelBuffer(CoreImage.CIImage image, CoreVideo.CVBufferRef buffer) =>
             PommeAppKitDispatch.msg_nint_nint_nint_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_RenderToCVPixelBuffer.Value, Native.Library, "render:toCVPixelBuffer:"u8), image.Handle, buffer);
         private static class Cache_RenderToCVPixelBufferBoundsColorSpace { internal static nint Value; }
-        public void RenderToCVPixelBufferBoundsColorSpace(CoreImage.CIImage image, void* buffer, CoreFoundation.CGRect bounds, void* colorSpace) =>
+        public void RenderToCVPixelBufferBoundsColorSpace(CoreImage.CIImage image, CoreVideo.CVBufferRef buffer, CoreFoundation.CGRect bounds, CoreGraphics.CGColorSpaceRef colorSpace) =>
             PommeAppKitDispatch.msg_nint_nint_nint_ptr_CoreFoundation_CGRect_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_RenderToCVPixelBufferBoundsColorSpace.Value, Native.Library, "render:toCVPixelBuffer:bounds:colorSpace:"u8), image.Handle, buffer, bounds, colorSpace);
         private static class Cache_RenderToMTLTextureCommandBufferBoundsColorSpace { internal static nint Value; }
-        public void RenderToMTLTextureCommandBufferBoundsColorSpace(CoreImage.CIImage image, Metal.MTLTextureProtocol texture, Metal.MTLCommandBufferProtocol commandBuffer, CoreFoundation.CGRect bounds, void* colorSpace) =>
+        public void RenderToMTLTextureCommandBufferBoundsColorSpace(CoreImage.CIImage image, Metal.MTLTextureProtocol texture, Metal.MTLCommandBufferProtocol commandBuffer, CoreFoundation.CGRect bounds, CoreGraphics.CGColorSpaceRef colorSpace) =>
             PommeAppKitDispatch.msg_nint_nint_nint_nint_nint_CoreFoundation_CGRect_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_RenderToMTLTextureCommandBufferBoundsColorSpace.Value, Native.Library, "render:toMTLTexture:commandBuffer:bounds:colorSpace:"u8), image.Handle, texture.Handle, commandBuffer.Handle, bounds, colorSpace);
         private static class Cache_ReclaimResources { internal static nint Value; }
         public void ReclaimResources() =>
@@ -769,26 +769,26 @@ public static unsafe partial class CoreImage
         public int WorkingFormat() =>
             PommeAppKitDispatch.msg_nint_nint_int(Handle, ObjCRuntime.Selector(ref Cache_WorkingFormat.Value, Native.Library, "workingFormat"u8));
         private static class Cache_CreateCGImageFromRect { internal static nint Value; }
-        public void* CreateCGImageFromRect(CoreImage.CIImage image, CoreFoundation.CGRect fromRect) =>
-            PommeAppKitDispatch.msg_nint_nint_nint_CoreFoundation_CGRect_ptr(Handle, ObjCRuntime.Selector(ref Cache_CreateCGImageFromRect.Value, Native.Library, "createCGImage:fromRect:"u8), image.Handle, fromRect);
+        public CoreGraphics.CGImageRef CreateCGImageFromRect(CoreImage.CIImage image, CoreFoundation.CGRect fromRect) =>
+            (CoreGraphics.CGImageRef)PommeAppKitDispatch.msg_nint_nint_nint_CoreFoundation_CGRect_ptr(Handle, ObjCRuntime.Selector(ref Cache_CreateCGImageFromRect.Value, Native.Library, "createCGImage:fromRect:"u8), image.Handle, fromRect);
         private static class Cache_CreateCGImageFromRectFormatColorSpace { internal static nint Value; }
-        public void* CreateCGImageFromRectFormatColorSpace(CoreImage.CIImage image, CoreFoundation.CGRect fromRect, int format, void* colorSpace) =>
-            PommeAppKitDispatch.msg_nint_nint_nint_CoreFoundation_CGRect_int_ptr_ptr(Handle, ObjCRuntime.Selector(ref Cache_CreateCGImageFromRectFormatColorSpace.Value, Native.Library, "createCGImage:fromRect:format:colorSpace:"u8), image.Handle, fromRect, format, colorSpace);
+        public CoreGraphics.CGImageRef CreateCGImageFromRectFormatColorSpace(CoreImage.CIImage image, CoreFoundation.CGRect fromRect, int format, CoreGraphics.CGColorSpaceRef colorSpace) =>
+            (CoreGraphics.CGImageRef)PommeAppKitDispatch.msg_nint_nint_nint_CoreFoundation_CGRect_int_ptr_ptr(Handle, ObjCRuntime.Selector(ref Cache_CreateCGImageFromRectFormatColorSpace.Value, Native.Library, "createCGImage:fromRect:format:colorSpace:"u8), image.Handle, fromRect, format, colorSpace);
         private static class Cache_CreateCGImageFromRectFormatColorSpaceDeferred { internal static nint Value; }
-        public void* CreateCGImageFromRectFormatColorSpaceDeferred(CoreImage.CIImage image, CoreFoundation.CGRect fromRect, int format, void* colorSpace, bool deferred) =>
-            PommeAppKitDispatch.msg_nint_nint_nint_CoreFoundation_CGRect_int_ptr_bool_ptr(Handle, ObjCRuntime.Selector(ref Cache_CreateCGImageFromRectFormatColorSpaceDeferred.Value, Native.Library, "createCGImage:fromRect:format:colorSpace:deferred:"u8), image.Handle, fromRect, format, colorSpace, deferred);
+        public CoreGraphics.CGImageRef CreateCGImageFromRectFormatColorSpaceDeferred(CoreImage.CIImage image, CoreFoundation.CGRect fromRect, int format, CoreGraphics.CGColorSpaceRef colorSpace, bool deferred) =>
+            (CoreGraphics.CGImageRef)PommeAppKitDispatch.msg_nint_nint_nint_CoreFoundation_CGRect_int_ptr_bool_ptr(Handle, ObjCRuntime.Selector(ref Cache_CreateCGImageFromRectFormatColorSpaceDeferred.Value, Native.Library, "createCGImage:fromRect:format:colorSpace:deferred:"u8), image.Handle, fromRect, format, colorSpace, deferred);
         private static class Cache_CreateCGImageFromRectFormatColorSpaceDeferredCalculateHDRStats { internal static nint Value; }
-        public void* CreateCGImageFromRectFormatColorSpaceDeferredCalculateHDRStats(CoreImage.CIImage image, CoreFoundation.CGRect fromRect, int format, void* colorSpace, bool deferred, bool calculateHDRStats) =>
-            PommeAppKitDispatch.msg_nint_nint_nint_CoreFoundation_CGRect_int_ptr_bool_bool_ptr(Handle, ObjCRuntime.Selector(ref Cache_CreateCGImageFromRectFormatColorSpaceDeferredCalculateHDRStats.Value, Native.Library, "createCGImage:fromRect:format:colorSpace:deferred:calculateHDRStats:"u8), image.Handle, fromRect, format, colorSpace, deferred, calculateHDRStats);
+        public CoreGraphics.CGImageRef CreateCGImageFromRectFormatColorSpaceDeferredCalculateHDRStats(CoreImage.CIImage image, CoreFoundation.CGRect fromRect, int format, CoreGraphics.CGColorSpaceRef colorSpace, bool deferred, bool calculateHDRStats) =>
+            (CoreGraphics.CGImageRef)PommeAppKitDispatch.msg_nint_nint_nint_CoreFoundation_CGRect_int_ptr_bool_bool_ptr(Handle, ObjCRuntime.Selector(ref Cache_CreateCGImageFromRectFormatColorSpaceDeferredCalculateHDRStats.Value, Native.Library, "createCGImage:fromRect:format:colorSpace:deferred:calculateHDRStats:"u8), image.Handle, fromRect, format, colorSpace, deferred, calculateHDRStats);
         private static class Cache_CalculateHDRStatsForIOSurface { internal static nint Value; }
-        public void CalculateHDRStatsForIOSurface(void* surface) =>
+        public void CalculateHDRStatsForIOSurface(CoreGraphics.IOSurfaceRef surface) =>
             PommeAppKitDispatch.msg_nint_nint_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_CalculateHDRStatsForIOSurface.Value, Native.Library, "calculateHDRStatsForIOSurface:"u8), surface);
         private static class Cache_CalculateHDRStatsForCVPixelBuffer { internal static nint Value; }
-        public void CalculateHDRStatsForCVPixelBuffer(void* buffer) =>
+        public void CalculateHDRStatsForCVPixelBuffer(CoreVideo.CVBufferRef buffer) =>
             PommeAppKitDispatch.msg_nint_nint_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_CalculateHDRStatsForCVPixelBuffer.Value, Native.Library, "calculateHDRStatsForCVPixelBuffer:"u8), buffer);
         private static class Cache_CalculateHDRStatsForCGImage { internal static nint Value; }
-        public void* CalculateHDRStatsForCGImage(void* cgimage) =>
-            PommeAppKitDispatch.msg_nint_nint_ptr_ptr(Handle, ObjCRuntime.Selector(ref Cache_CalculateHDRStatsForCGImage.Value, Native.Library, "calculateHDRStatsForCGImage:"u8), cgimage);
+        public CoreGraphics.CGImageRef CalculateHDRStatsForCGImage(CoreGraphics.CGImageRef cgimage) =>
+            (CoreGraphics.CGImageRef)PommeAppKitDispatch.msg_nint_nint_ptr_ptr(Handle, ObjCRuntime.Selector(ref Cache_CalculateHDRStatsForCGImage.Value, Native.Library, "calculateHDRStatsForCGImage:"u8), cgimage);
         private static class Cache_CalculateHDRStatsForImage { internal static nint Value; }
         public CoreImage.CIImage CalculateHDRStatsForImage(CoreImage.CIImage image) =>
             new CoreImage.CIImage(PommeAppKitDispatch.msg_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_CalculateHDRStatsForImage.Value, Native.Library, "calculateHDRStatsForImage:"u8), image.Handle));
@@ -799,40 +799,40 @@ public static unsafe partial class CoreImage
         public static CoreImage.CIContext ContextForOfflineGPUAtIndex(uint index) =>
             new CoreImage.CIContext(PommeAppKitDispatch.msg_nint_nint_uint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ContextForOfflineGPUAtIndex.Value, Native.Library, "contextForOfflineGPUAtIndex:"u8), index));
         private static class Cache_ContextForOfflineGPUAtIndexColorSpaceOptionsSharedContext { internal static nint Value; }
-        public static CoreImage.CIContext ContextForOfflineGPUAtIndexColorSpaceOptionsSharedContext(uint index, void* colorSpace, Foundation.NSDictionary options, void* sharedContext) =>
+        public static CoreImage.CIContext ContextForOfflineGPUAtIndexColorSpaceOptionsSharedContext(uint index, CoreGraphics.CGColorSpaceRef colorSpace, Foundation.NSDictionary options, void* sharedContext) =>
             new CoreImage.CIContext(PommeAppKitDispatch.msg_nint_nint_uint_ptr_nint_ptr_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ContextForOfflineGPUAtIndexColorSpaceOptionsSharedContext.Value, Native.Library, "contextForOfflineGPUAtIndex:colorSpace:options:sharedContext:"u8), index, colorSpace, options.Handle, sharedContext));
         private static class Cache_TIFFRepresentationOfImageFormatColorSpaceOptions { internal static nint Value; }
-        public Foundation.NSData TIFFRepresentationOfImageFormatColorSpaceOptions(CoreImage.CIImage image, int format, void* colorSpace, Foundation.NSDictionary options) =>
+        public Foundation.NSData TIFFRepresentationOfImageFormatColorSpaceOptions(CoreImage.CIImage image, int format, CoreGraphics.CGColorSpaceRef colorSpace, Foundation.NSDictionary options) =>
             new Foundation.NSData(PommeAppKitDispatch.msg_nint_nint_nint_int_ptr_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_TIFFRepresentationOfImageFormatColorSpaceOptions.Value, Native.Library, "TIFFRepresentationOfImage:format:colorSpace:options:"u8), image.Handle, format, colorSpace, options.Handle));
         private static class Cache_JPEGRepresentationOfImageColorSpaceOptions { internal static nint Value; }
-        public Foundation.NSData JPEGRepresentationOfImageColorSpaceOptions(CoreImage.CIImage image, void* colorSpace, Foundation.NSDictionary options) =>
+        public Foundation.NSData JPEGRepresentationOfImageColorSpaceOptions(CoreImage.CIImage image, CoreGraphics.CGColorSpaceRef colorSpace, Foundation.NSDictionary options) =>
             new Foundation.NSData(PommeAppKitDispatch.msg_nint_nint_nint_ptr_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_JPEGRepresentationOfImageColorSpaceOptions.Value, Native.Library, "JPEGRepresentationOfImage:colorSpace:options:"u8), image.Handle, colorSpace, options.Handle));
         private static class Cache_HEIFRepresentationOfImageFormatColorSpaceOptions { internal static nint Value; }
-        public Foundation.NSData HEIFRepresentationOfImageFormatColorSpaceOptions(CoreImage.CIImage image, int format, void* colorSpace, Foundation.NSDictionary options) =>
+        public Foundation.NSData HEIFRepresentationOfImageFormatColorSpaceOptions(CoreImage.CIImage image, int format, CoreGraphics.CGColorSpaceRef colorSpace, Foundation.NSDictionary options) =>
             new Foundation.NSData(PommeAppKitDispatch.msg_nint_nint_nint_int_ptr_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_HEIFRepresentationOfImageFormatColorSpaceOptions.Value, Native.Library, "HEIFRepresentationOfImage:format:colorSpace:options:"u8), image.Handle, format, colorSpace, options.Handle));
         private static class Cache_HEIF10RepresentationOfImageColorSpaceOptionsError { internal static nint Value; }
-        public Foundation.NSData HEIF10RepresentationOfImageColorSpaceOptionsError(CoreImage.CIImage image, void* colorSpace, Foundation.NSDictionary options, Foundation.NSError* errorPtr) =>
+        public Foundation.NSData HEIF10RepresentationOfImageColorSpaceOptionsError(CoreImage.CIImage image, CoreGraphics.CGColorSpaceRef colorSpace, Foundation.NSDictionary options, Foundation.NSError* errorPtr) =>
             new Foundation.NSData(PommeAppKitDispatch.msg_nint_nint_nint_ptr_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_HEIF10RepresentationOfImageColorSpaceOptionsError.Value, Native.Library, "HEIF10RepresentationOfImage:colorSpace:options:error:"u8), image.Handle, colorSpace, options.Handle, errorPtr));
         private static class Cache_PNGRepresentationOfImageFormatColorSpaceOptions { internal static nint Value; }
-        public Foundation.NSData PNGRepresentationOfImageFormatColorSpaceOptions(CoreImage.CIImage image, int format, void* colorSpace, Foundation.NSDictionary options) =>
+        public Foundation.NSData PNGRepresentationOfImageFormatColorSpaceOptions(CoreImage.CIImage image, int format, CoreGraphics.CGColorSpaceRef colorSpace, Foundation.NSDictionary options) =>
             new Foundation.NSData(PommeAppKitDispatch.msg_nint_nint_nint_int_ptr_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_PNGRepresentationOfImageFormatColorSpaceOptions.Value, Native.Library, "PNGRepresentationOfImage:format:colorSpace:options:"u8), image.Handle, format, colorSpace, options.Handle));
         private static class Cache_OpenEXRRepresentationOfImageOptionsError { internal static nint Value; }
         public Foundation.NSData OpenEXRRepresentationOfImageOptionsError(CoreImage.CIImage image, Foundation.NSDictionary options, Foundation.NSError* errorPtr) =>
             new Foundation.NSData(PommeAppKitDispatch.msg_nint_nint_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_OpenEXRRepresentationOfImageOptionsError.Value, Native.Library, "OpenEXRRepresentationOfImage:options:error:"u8), image.Handle, options.Handle, errorPtr));
         private static class Cache_WriteTIFFRepresentationOfImageToURLFormatColorSpaceOptionsError { internal static nint Value; }
-        public bool WriteTIFFRepresentationOfImageToURLFormatColorSpaceOptionsError(CoreImage.CIImage image, Foundation.NSURL url, int format, void* colorSpace, Foundation.NSDictionary options, Foundation.NSError* errorPtr) =>
+        public bool WriteTIFFRepresentationOfImageToURLFormatColorSpaceOptionsError(CoreImage.CIImage image, Foundation.NSURL url, int format, CoreGraphics.CGColorSpaceRef colorSpace, Foundation.NSDictionary options, Foundation.NSError* errorPtr) =>
             PommeAppKitDispatch.msg_nint_nint_nint_nint_int_ptr_nint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_WriteTIFFRepresentationOfImageToURLFormatColorSpaceOptionsError.Value, Native.Library, "writeTIFFRepresentationOfImage:toURL:format:colorSpace:options:error:"u8), image.Handle, url.Handle, format, colorSpace, options.Handle, errorPtr);
         private static class Cache_WritePNGRepresentationOfImageToURLFormatColorSpaceOptionsError { internal static nint Value; }
-        public bool WritePNGRepresentationOfImageToURLFormatColorSpaceOptionsError(CoreImage.CIImage image, Foundation.NSURL url, int format, void* colorSpace, Foundation.NSDictionary options, Foundation.NSError* errorPtr) =>
+        public bool WritePNGRepresentationOfImageToURLFormatColorSpaceOptionsError(CoreImage.CIImage image, Foundation.NSURL url, int format, CoreGraphics.CGColorSpaceRef colorSpace, Foundation.NSDictionary options, Foundation.NSError* errorPtr) =>
             PommeAppKitDispatch.msg_nint_nint_nint_nint_int_ptr_nint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_WritePNGRepresentationOfImageToURLFormatColorSpaceOptionsError.Value, Native.Library, "writePNGRepresentationOfImage:toURL:format:colorSpace:options:error:"u8), image.Handle, url.Handle, format, colorSpace, options.Handle, errorPtr);
         private static class Cache_WriteJPEGRepresentationOfImageToURLColorSpaceOptionsError { internal static nint Value; }
-        public bool WriteJPEGRepresentationOfImageToURLColorSpaceOptionsError(CoreImage.CIImage image, Foundation.NSURL url, void* colorSpace, Foundation.NSDictionary options, Foundation.NSError* errorPtr) =>
+        public bool WriteJPEGRepresentationOfImageToURLColorSpaceOptionsError(CoreImage.CIImage image, Foundation.NSURL url, CoreGraphics.CGColorSpaceRef colorSpace, Foundation.NSDictionary options, Foundation.NSError* errorPtr) =>
             PommeAppKitDispatch.msg_nint_nint_nint_nint_ptr_nint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_WriteJPEGRepresentationOfImageToURLColorSpaceOptionsError.Value, Native.Library, "writeJPEGRepresentationOfImage:toURL:colorSpace:options:error:"u8), image.Handle, url.Handle, colorSpace, options.Handle, errorPtr);
         private static class Cache_WriteHEIFRepresentationOfImageToURLFormatColorSpaceOptionsError { internal static nint Value; }
-        public bool WriteHEIFRepresentationOfImageToURLFormatColorSpaceOptionsError(CoreImage.CIImage image, Foundation.NSURL url, int format, void* colorSpace, Foundation.NSDictionary options, Foundation.NSError* errorPtr) =>
+        public bool WriteHEIFRepresentationOfImageToURLFormatColorSpaceOptionsError(CoreImage.CIImage image, Foundation.NSURL url, int format, CoreGraphics.CGColorSpaceRef colorSpace, Foundation.NSDictionary options, Foundation.NSError* errorPtr) =>
             PommeAppKitDispatch.msg_nint_nint_nint_nint_int_ptr_nint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_WriteHEIFRepresentationOfImageToURLFormatColorSpaceOptionsError.Value, Native.Library, "writeHEIFRepresentationOfImage:toURL:format:colorSpace:options:error:"u8), image.Handle, url.Handle, format, colorSpace, options.Handle, errorPtr);
         private static class Cache_WriteHEIF10RepresentationOfImageToURLColorSpaceOptionsError { internal static nint Value; }
-        public bool WriteHEIF10RepresentationOfImageToURLColorSpaceOptionsError(CoreImage.CIImage image, Foundation.NSURL url, void* colorSpace, Foundation.NSDictionary options, Foundation.NSError* errorPtr) =>
+        public bool WriteHEIF10RepresentationOfImageToURLColorSpaceOptionsError(CoreImage.CIImage image, Foundation.NSURL url, CoreGraphics.CGColorSpaceRef colorSpace, Foundation.NSDictionary options, Foundation.NSError* errorPtr) =>
             PommeAppKitDispatch.msg_nint_nint_nint_nint_ptr_nint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_WriteHEIF10RepresentationOfImageToURLColorSpaceOptionsError.Value, Native.Library, "writeHEIF10RepresentationOfImage:toURL:colorSpace:options:error:"u8), image.Handle, url.Handle, colorSpace, options.Handle, errorPtr);
         private static class Cache_WriteOpenEXRRepresentationOfImageToURLOptionsError { internal static nint Value; }
         public bool WriteOpenEXRRepresentationOfImageToURLOptionsError(CoreImage.CIImage image, Foundation.NSURL url, Foundation.NSDictionary options, Foundation.NSError* errorPtr) =>
@@ -1096,7 +1096,7 @@ public static unsafe partial class CoreImage
         public CoreImage.CIImage ApplyWithForegroundBackground(CoreImage.CIImage foreground, CoreImage.CIImage background) =>
             new CoreImage.CIImage(PommeAppKitDispatch.msg_nint_nint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ApplyWithForegroundBackground.Value, Native.Library, "applyWithForeground:background:"u8), foreground.Handle, background.Handle));
         private static class Cache_ApplyWithForegroundBackgroundColorSpace { internal static nint Value; }
-        public CoreImage.CIImage ApplyWithForegroundBackgroundColorSpace(CoreImage.CIImage foreground, CoreImage.CIImage background, void* colorSpace) =>
+        public CoreImage.CIImage ApplyWithForegroundBackgroundColorSpace(CoreImage.CIImage foreground, CoreImage.CIImage background, CoreGraphics.CGColorSpaceRef colorSpace) =>
             new CoreImage.CIImage(PommeAppKitDispatch.msg_nint_nint_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_ApplyWithForegroundBackgroundColorSpace.Value, Native.Library, "applyWithForeground:background:colorSpace:"u8), foreground.Handle, background.Handle, colorSpace));
         private static class Cache_ComponentAdd { internal static nint Value; }
         public static CoreImage.CIBlendKernel ComponentAdd() =>
@@ -1618,11 +1618,11 @@ public static unsafe partial class CoreImage
         public void* BaseAddress() =>
             PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_BaseAddress.Value, Native.Library, "baseAddress"u8));
         private static class Cache_Surface { internal static nint Value; }
-        public void* Surface() =>
-            PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_Surface.Value, Native.Library, "surface"u8));
+        public CoreGraphics.IOSurfaceRef Surface() =>
+            (CoreGraphics.IOSurfaceRef)PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_Surface.Value, Native.Library, "surface"u8));
         private static class Cache_PixelBuffer { internal static nint Value; }
-        public void* PixelBuffer() =>
-            PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_PixelBuffer.Value, Native.Library, "pixelBuffer"u8));
+        public CoreVideo.CVBufferRef PixelBuffer() =>
+            (CoreVideo.CVBufferRef)PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_PixelBuffer.Value, Native.Library, "pixelBuffer"u8));
         private static class Cache_MetalTexture { internal static nint Value; }
         public Metal.MTLTextureProtocol MetalTexture() =>
             new Metal.MTLTextureProtocol(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MetalTexture.Value, Native.Library, "metalTexture"u8)));
@@ -1662,11 +1662,11 @@ public static unsafe partial class CoreImage
         public void* BaseAddress() =>
             PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_BaseAddress.Value, Native.Library, "baseAddress"u8));
         private static class Cache_Surface { internal static nint Value; }
-        public void* Surface() =>
-            PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_Surface.Value, Native.Library, "surface"u8));
+        public CoreGraphics.IOSurfaceRef Surface() =>
+            (CoreGraphics.IOSurfaceRef)PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_Surface.Value, Native.Library, "surface"u8));
         private static class Cache_PixelBuffer { internal static nint Value; }
-        public void* PixelBuffer() =>
-            PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_PixelBuffer.Value, Native.Library, "pixelBuffer"u8));
+        public CoreVideo.CVBufferRef PixelBuffer() =>
+            (CoreVideo.CVBufferRef)PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_PixelBuffer.Value, Native.Library, "pixelBuffer"u8));
         private static class Cache_MetalTexture { internal static nint Value; }
         public Metal.MTLTextureProtocol MetalTexture() =>
             new Metal.MTLTextureProtocol(PommeAppKitDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_MetalTexture.Value, Native.Library, "metalTexture"u8)));
@@ -1702,13 +1702,13 @@ public static unsafe partial class CoreImage
         public static CIImageAccumulator ImageAccumulatorWithExtentFormat(CoreFoundation.CGRect extent, int format) =>
             new CIImageAccumulator(PommeAppKitDispatch.msg_nint_nint_CoreFoundation_CGRect_int_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ImageAccumulatorWithExtentFormat.Value, Native.Library, "imageAccumulatorWithExtent:format:"u8), extent, format));
         private static class Cache_ImageAccumulatorWithExtentFormatColorSpace { internal static nint Value; }
-        public static CIImageAccumulator ImageAccumulatorWithExtentFormatColorSpace(CoreFoundation.CGRect extent, int format, void* colorSpace) =>
+        public static CIImageAccumulator ImageAccumulatorWithExtentFormatColorSpace(CoreFoundation.CGRect extent, int format, CoreGraphics.CGColorSpaceRef colorSpace) =>
             new CIImageAccumulator(PommeAppKitDispatch.msg_nint_nint_CoreFoundation_CGRect_int_ptr_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ImageAccumulatorWithExtentFormatColorSpace.Value, Native.Library, "imageAccumulatorWithExtent:format:colorSpace:"u8), extent, format, colorSpace));
         private static class Cache_InitWithExtentFormat { internal static nint Value; }
         public CIImageAccumulator InitWithExtentFormat(CoreFoundation.CGRect extent, int format) =>
             new CIImageAccumulator(PommeAppKitDispatch.msg_nint_nint_CoreFoundation_CGRect_int_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithExtentFormat.Value, Native.Library, "initWithExtent:format:"u8), extent, format));
         private static class Cache_InitWithExtentFormatColorSpace { internal static nint Value; }
-        public CIImageAccumulator InitWithExtentFormatColorSpace(CoreFoundation.CGRect extent, int format, void* colorSpace) =>
+        public CIImageAccumulator InitWithExtentFormatColorSpace(CoreFoundation.CGRect extent, int format, CoreGraphics.CGColorSpaceRef colorSpace) =>
             new CIImageAccumulator(PommeAppKitDispatch.msg_nint_nint_CoreFoundation_CGRect_int_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithExtentFormatColorSpace.Value, Native.Library, "initWithExtent:format:colorSpace:"u8), extent, format, colorSpace));
         private static class Cache_Image { internal static nint Value; }
         public CoreImage.CIImage Image() =>
@@ -1798,7 +1798,7 @@ public static unsafe partial class CoreImage
         public static CIRAWFilter FilterWithImageDataIdentifierHint(Foundation.NSData data, Foundation.NSString identifierHint) =>
             new CIRAWFilter(PommeAppKitDispatch.msg_nint_nint_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_FilterWithImageDataIdentifierHint.Value, Native.Library, "filterWithImageData:identifierHint:"u8), data.Handle, identifierHint.Handle));
         private static class Cache_FilterWithCVPixelBufferProperties { internal static nint Value; }
-        public static CIRAWFilter FilterWithCVPixelBufferProperties(void* buffer, Foundation.NSDictionary properties) =>
+        public static CIRAWFilter FilterWithCVPixelBufferProperties(CoreVideo.CVBufferRef buffer, Foundation.NSDictionary properties) =>
             new CIRAWFilter(PommeAppKitDispatch.msg_nint_nint_ptr_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_FilterWithCVPixelBufferProperties.Value, Native.Library, "filterWithCVPixelBuffer:properties:"u8), buffer, properties.Handle));
         private static class Cache_SupportedCameraModels { internal static nint Value; }
         public static Foundation.NSArray SupportedCameraModels() =>
@@ -2033,7 +2033,7 @@ public static unsafe partial class CoreImage
         public static CIRenderDestination New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithPixelBuffer { internal static nint Value; }
-        public CIRenderDestination InitWithPixelBuffer(void* pixelBuffer) =>
+        public CIRenderDestination InitWithPixelBuffer(CoreVideo.CVBufferRef pixelBuffer) =>
             new CIRenderDestination(PommeAppKitDispatch.msg_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithPixelBuffer.Value, Native.Library, "initWithPixelBuffer:"u8), pixelBuffer));
         private static class Cache_InitWithIOSurface { internal static nint Value; }
         public CIRenderDestination InitWithIOSurface(IOSurface.IOSurfaceObject surface) =>
@@ -2081,10 +2081,10 @@ public static unsafe partial class CoreImage
         public void SetClamped(bool clamped) =>
             PommeAppKitDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetClamped.Value, Native.Library, "setClamped:"u8), clamped);
         private static class Cache_ColorSpace { internal static nint Value; }
-        public void* ColorSpace() =>
-            PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_ColorSpace.Value, Native.Library, "colorSpace"u8));
+        public CoreGraphics.CGColorSpaceRef ColorSpace() =>
+            (CoreGraphics.CGColorSpaceRef)PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_ColorSpace.Value, Native.Library, "colorSpace"u8));
         private static class Cache_SetColorSpace { internal static nint Value; }
-        public void SetColorSpace(void* colorSpace) =>
+        public void SetColorSpace(CoreGraphics.CGColorSpaceRef colorSpace) =>
             PommeAppKitDispatch.msg_nint_nint_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_SetColorSpace.Value, Native.Library, "setColorSpace:"u8), colorSpace);
         private static class Cache_BlendKernel { internal static nint Value; }
         public CoreImage.CIBlendKernel BlendKernel() =>

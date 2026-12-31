@@ -15,7 +15,7 @@ internal sealed partial class GeneratorApp
         CppQualifiedType q => Map(q.ElementType),
         CppTypedef { Name: "NSInteger" } => "nint",
         CppTypedef { Name: "NSUInteger" or "size_t" } => "nuint",
-        CppTypedef t => Map(t.ElementType),
+        CppTypedef t => _types.TryGetValue(t, out var reference) ? reference : Map(t.ElementType),
         CppPrimitiveType { Kind: CppPrimitiveKind.Void } => "void",
         CppPrimitiveType { Kind: CppPrimitiveKind.Bool } => "bool",
         CppPrimitiveType { Kind: CppPrimitiveKind.Float } => "float",
@@ -61,6 +61,24 @@ internal sealed partial class GeneratorApp
         "MTLIndirectCommandBufferExecutionRangeMake", "MTL4BufferRangeMake", "MTLPackedFloat3Make",
         "MTLPackedFloatQuaternionMake"
     ];
+
+    // Only named SDK handles whose pointee is incomplete. Never manufacture a
+    // by-value layout, reinterpret an Objective-C object, or erase an extra '*'.
+    private bool IsOpaqueReference(CppTypedef type) =>
+        type.Name.EndsWith("Ref", StringComparison.Ordinal) && PublicSymbol(type.Name) && !Unavailable(type) &&
+        type.ElementType is CppPointerType pointer &&
+        Unwrap(pointer.ElementType) is CppClass { ClassKind: CppClassKind.Struct, IsDefinition: false };
+
+    private void WriteOpaqueReference(string name)
+    {
+        _writer.WriteLine("/// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>");
+        _writer.WriteLine($"public readonly partial record struct {name}(nint Handle)");
+        _writer.OpenBraceBlock();
+        _writer.WriteLine("public bool IsNull => Handle == 0;");
+        _writer.WriteLine($"public static implicit operator void*({name} value) => (void*)value.Handle;");
+        _writer.WriteLine($"public static explicit operator {name}(void* pointer) => new((nint)pointer);");
+        _writer.CloseBraceBlock();
+    }
 
     private static bool PackedFloat3(CppClass c) =>
         c.Name == "_MTLPackedFloat3" && c.SizeOf == 12 && c.AlignOf == 4 && Framework(c) == "Metal";

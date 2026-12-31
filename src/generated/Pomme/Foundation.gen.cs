@@ -8256,8 +8256,8 @@ public static unsafe partial class Foundation
         public static NSRunLoop New() => new(PommeDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_GetCFRunLoop { internal static nint Value; }
-        public void* GetCFRunLoop() =>
-            PommeDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_GetCFRunLoop.Value, Native.Library, "getCFRunLoop"u8));
+        public CoreFoundation.CFRunLoopRef GetCFRunLoop() =>
+            (CoreFoundation.CFRunLoopRef)PommeDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_GetCFRunLoop.Value, Native.Library, "getCFRunLoop"u8));
         private static class Cache_AddTimerForMode { internal static nint Value; }
         public void AddTimerForMode(Foundation.NSTimer timer, Foundation.NSString mode) =>
             PommeDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_AddTimerForMode.Value, Native.Library, "addTimer:forMode:"u8), timer.Handle, mode.Handle);
@@ -13388,22 +13388,22 @@ public static unsafe partial class Foundation
         public bool HasPassword() =>
             PommeDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_HasPassword.Value, Native.Library, "hasPassword"u8));
         private static class Cache_InitWithIdentityCertificatesPersistence { internal static nint Value; }
-        public NSURLCredential InitWithIdentityCertificatesPersistence(void* identity, Foundation.NSArray certArray, Foundation.NSURLCredentialPersistence persistence) =>
+        public NSURLCredential InitWithIdentityCertificatesPersistence(Security.SecIdentityRef identity, Foundation.NSArray certArray, Foundation.NSURLCredentialPersistence persistence) =>
             new NSURLCredential(PommeDispatch.msg_nint_nint_ptr_nint_ulong_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithIdentityCertificatesPersistence.Value, Native.Library, "initWithIdentity:certificates:persistence:"u8), identity, certArray.Handle, (ulong)persistence));
         private static class Cache_CredentialWithIdentityCertificatesPersistence { internal static nint Value; }
-        public static Foundation.NSURLCredential CredentialWithIdentityCertificatesPersistence(void* identity, Foundation.NSArray certArray, Foundation.NSURLCredentialPersistence persistence) =>
+        public static Foundation.NSURLCredential CredentialWithIdentityCertificatesPersistence(Security.SecIdentityRef identity, Foundation.NSArray certArray, Foundation.NSURLCredentialPersistence persistence) =>
             new Foundation.NSURLCredential(PommeDispatch.msg_nint_nint_ptr_nint_ulong_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CredentialWithIdentityCertificatesPersistence.Value, Native.Library, "credentialWithIdentity:certificates:persistence:"u8), identity, certArray.Handle, (ulong)persistence));
         private static class Cache_Identity { internal static nint Value; }
-        public void* Identity() =>
-            PommeDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_Identity.Value, Native.Library, "identity"u8));
+        public Security.SecIdentityRef Identity() =>
+            (Security.SecIdentityRef)PommeDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_Identity.Value, Native.Library, "identity"u8));
         private static class Cache_Certificates { internal static nint Value; }
         public Foundation.NSArray Certificates() =>
             new Foundation.NSArray(PommeDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Certificates.Value, Native.Library, "certificates"u8)));
         private static class Cache_InitWithTrust { internal static nint Value; }
-        public NSURLCredential InitWithTrust(void* trust) =>
+        public NSURLCredential InitWithTrust(Security.SecTrustRef trust) =>
             new NSURLCredential(PommeDispatch.msg_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithTrust.Value, Native.Library, "initWithTrust:"u8), trust));
         private static class Cache_CredentialForTrust { internal static nint Value; }
-        public static Foundation.NSURLCredential CredentialForTrust(void* trust) =>
+        public static Foundation.NSURLCredential CredentialForTrust(Security.SecTrustRef trust) =>
             new Foundation.NSURLCredential(PommeDispatch.msg_nint_nint_ptr_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_CredentialForTrust.Value, Native.Library, "credentialForTrust:"u8), trust));
     }
     public readonly partial struct NSURLAuthenticationChallenge(nint handle) : ObjCRuntime.IObjCObject, IEquatable<NSURLAuthenticationChallenge>
@@ -13510,8 +13510,8 @@ public static unsafe partial class Foundation
         public Foundation.NSArray DistinguishedNames() =>
             new Foundation.NSArray(PommeDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_DistinguishedNames.Value, Native.Library, "distinguishedNames"u8)));
         private static class Cache_ServerTrust { internal static nint Value; }
-        public void* ServerTrust() =>
-            PommeDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_ServerTrust.Value, Native.Library, "serverTrust"u8));
+        public Security.SecTrustRef ServerTrust() =>
+            (Security.SecTrustRef)PommeDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_ServerTrust.Value, Native.Library, "serverTrust"u8));
     }
     public readonly partial struct NSCachedURLResponse(nint handle) : ObjCRuntime.IObjCObject, IEquatable<NSCachedURLResponse>
     {

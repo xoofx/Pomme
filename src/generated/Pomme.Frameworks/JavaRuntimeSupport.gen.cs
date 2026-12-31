@@ -516,19 +516,19 @@ public static unsafe partial class JavaRuntimeSupport
     public static bool JRSFontStyleIsAntialiased(uint style) =>
         PommeFrameworksDispatch.call_uint_bool(ObjCRuntime.Export(ref Cache_JRSFontStyleIsAntialiased.Value, Native.Library, "JRSFontStyleIsAntialiased"), style, "JRSFontStyleIsAntialiased");
     private static class Cache_JRSFontGetRenderingStyleForContext { internal static nint Value; }
-    public static uint JRSFontGetRenderingStyleForContext(void* context) =>
+    public static uint JRSFontGetRenderingStyleForContext(CoreGraphics.CGContextRef context) =>
         PommeFrameworksDispatch.call_ptr_uint(ObjCRuntime.Export(ref Cache_JRSFontGetRenderingStyleForContext.Value, Native.Library, "JRSFontGetRenderingStyleForContext"), context, "JRSFontGetRenderingStyleForContext");
     private static class Cache_JRSFontSetRenderingStyleOnContext { internal static nint Value; }
-    public static void JRSFontSetRenderingStyleOnContext(void* context, uint style) =>
+    public static void JRSFontSetRenderingStyleOnContext(CoreGraphics.CGContextRef context, uint style) =>
         PommeFrameworksDispatch.call_ptr_uint_void(ObjCRuntime.Export(ref Cache_JRSFontSetRenderingStyleOnContext.Value, Native.Library, "JRSFontSetRenderingStyleOnContext"), context, style, "JRSFontSetRenderingStyleOnContext");
     private static class Cache_JRSFontCreateFallbackFontForCharacters { internal static nint Value; }
-    public static void* JRSFontCreateFallbackFontForCharacters(void* font, ushort* unichars, long length) =>
-        PommeFrameworksDispatch.call_ptr_ptr_long_ptr(ObjCRuntime.Export(ref Cache_JRSFontCreateFallbackFontForCharacters.Value, Native.Library, "JRSFontCreateFallbackFontForCharacters"), font, unichars, length, "JRSFontCreateFallbackFontForCharacters");
+    public static CoreText.CTFontRef JRSFontCreateFallbackFontForCharacters(CoreText.CTFontRef font, ushort* unichars, long length) =>
+        (CoreText.CTFontRef)PommeFrameworksDispatch.call_ptr_ptr_long_ptr(ObjCRuntime.Export(ref Cache_JRSFontCreateFallbackFontForCharacters.Value, Native.Library, "JRSFontCreateFallbackFontForCharacters"), font, unichars, length, "JRSFontCreateFallbackFontForCharacters");
     private static class Cache_JRSFontGetAdvancesForGlyphsAndStyle { internal static nint Value; }
-    public static double JRSFontGetAdvancesForGlyphsAndStyle(void* font, CoreFoundation.CGAffineTransform* tx, uint style, ushort* glyphs, nuint count, CoreFoundation.CGSize* advances) =>
+    public static double JRSFontGetAdvancesForGlyphsAndStyle(CoreText.CTFontRef font, CoreFoundation.CGAffineTransform* tx, uint style, ushort* glyphs, nuint count, CoreFoundation.CGSize* advances) =>
         PommeFrameworksDispatch.call_ptr_ptr_uint_ptr_nuint_ptr_double(ObjCRuntime.Export(ref Cache_JRSFontGetAdvancesForGlyphsAndStyle.Value, Native.Library, "JRSFontGetAdvancesForGlyphsAndStyle"), font, tx, style, glyphs, count, advances, "JRSFontGetAdvancesForGlyphsAndStyle");
     private static class Cache_JRSFontGetBoundingBoxesForGlyphsAndStyle { internal static nint Value; }
-    public static CoreFoundation.CGRect JRSFontGetBoundingBoxesForGlyphsAndStyle(void* font, CoreFoundation.CGAffineTransform* tx, uint style, ushort* glyphs, nuint count, CoreFoundation.CGRect* bboxes) =>
+    public static CoreFoundation.CGRect JRSFontGetBoundingBoxesForGlyphsAndStyle(CoreText.CTFontRef font, CoreFoundation.CGAffineTransform* tx, uint style, ushort* glyphs, nuint count, CoreFoundation.CGRect* bboxes) =>
         PommeFrameworksDispatch.call_ptr_ptr_uint_ptr_nuint_ptr_CoreFoundation_CGRect(ObjCRuntime.Export(ref Cache_JRSFontGetBoundingBoxesForGlyphsAndStyle.Value, Native.Library, "JRSFontGetBoundingBoxesForGlyphsAndStyle"), font, tx, style, glyphs, count, bboxes, "JRSFontGetBoundingBoxesForGlyphsAndStyle");
     private static class Cache_JRSUIRendererCreate { internal static nint Value; }
     public static void* JRSUIRendererCreate() =>
@@ -543,7 +543,7 @@ public static unsafe partial class JavaRuntimeSupport
     public static void JRSUIControlRelease(void* control) =>
         PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_JRSUIControlRelease.Value, Native.Library, "JRSUIControlRelease"), control, "JRSUIControlRelease");
     private static class Cache_JRSUIControlDraw { internal static nint Value; }
-    public static void JRSUIControlDraw(void* renderer, void* control, void* context, CoreFoundation.CGRect bounds) =>
+    public static void JRSUIControlDraw(void* renderer, void* control, CoreGraphics.CGContextRef context, CoreFoundation.CGRect bounds) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_CoreFoundation_CGRect_void(ObjCRuntime.Export(ref Cache_JRSUIControlDraw.Value, Native.Library, "JRSUIControlDraw"), renderer, control, context, bounds, "JRSUIControlDraw");
     private static class Cache_JRSUIGetKey { internal static nint Value; }
     public static void* JRSUIGetKey(long value) =>

@@ -675,7 +675,7 @@ public static unsafe partial class SpriteKit
         public static SKTexture TextureNoiseWithSmoothnessSizeGrayscale(double smoothness, CoreFoundation.CGSize size, bool grayscale) =>
             new SKTexture(PommeFrameworksDispatch.msg_nint_nint_double_CoreFoundation_CGSize_bool_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TextureNoiseWithSmoothnessSizeGrayscale.Value, Native.Library, "textureNoiseWithSmoothness:size:grayscale:"u8), smoothness, size, grayscale));
         private static class Cache_TextureWithCGImage { internal static nint Value; }
-        public static SKTexture TextureWithCGImage(void* image) =>
+        public static SKTexture TextureWithCGImage(CoreGraphics.CGImageRef image) =>
             new SKTexture(PommeFrameworksDispatch.msg_nint_nint_ptr_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_TextureWithCGImage.Value, Native.Library, "textureWithCGImage:"u8), image));
         private static class Cache_TextureWithImage { internal static nint Value; }
         public static SKTexture TextureWithImage(AppKit.NSImage image) =>
@@ -705,8 +705,8 @@ public static unsafe partial class SpriteKit
         public CoreFoundation.CGSize Size() =>
             PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGSize(Handle, ObjCRuntime.Selector(ref Cache_Size.Value, Native.Library, "size"u8));
         private static class Cache_CGImage { internal static nint Value; }
-        public void* CGImage() =>
-            PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_CGImage.Value, Native.Library, "CGImage"u8));
+        public CoreGraphics.CGImageRef CGImage() =>
+            (CoreGraphics.CGImageRef)PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_CGImage.Value, Native.Library, "CGImage"u8));
         private static class Cache_PreloadTexturesWithCompletionHandler { internal static nint Value; }
         public static void PreloadTexturesWithCompletionHandler(Foundation.NSArray textures, nint completionHandler) =>
             PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_PreloadTexturesWithCompletionHandler.Value, Native.Library, "preloadTextures:withCompletionHandler:"u8), textures.Handle, completionHandler);
@@ -1028,16 +1028,16 @@ public static unsafe partial class SpriteKit
         public static SpriteKit.SKPhysicsBody BodyWithRectangleOfSizeCenter(CoreFoundation.CGSize s, CoreFoundation.CGPoint center) =>
             new SpriteKit.SKPhysicsBody(PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGSize_CoreFoundation_CGPoint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_BodyWithRectangleOfSizeCenter.Value, Native.Library, "bodyWithRectangleOfSize:center:"u8), s, center));
         private static class Cache_BodyWithPolygonFromPath { internal static nint Value; }
-        public static SpriteKit.SKPhysicsBody BodyWithPolygonFromPath(void* path) =>
+        public static SpriteKit.SKPhysicsBody BodyWithPolygonFromPath(CoreGraphics.CGPathRef path) =>
             new SpriteKit.SKPhysicsBody(PommeFrameworksDispatch.msg_nint_nint_ptr_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_BodyWithPolygonFromPath.Value, Native.Library, "bodyWithPolygonFromPath:"u8), path));
         private static class Cache_BodyWithEdgeFromPointToPoint { internal static nint Value; }
         public static SpriteKit.SKPhysicsBody BodyWithEdgeFromPointToPoint(CoreFoundation.CGPoint p1, CoreFoundation.CGPoint p2) =>
             new SpriteKit.SKPhysicsBody(PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGPoint_CoreFoundation_CGPoint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_BodyWithEdgeFromPointToPoint.Value, Native.Library, "bodyWithEdgeFromPoint:toPoint:"u8), p1, p2));
         private static class Cache_BodyWithEdgeChainFromPath { internal static nint Value; }
-        public static SpriteKit.SKPhysicsBody BodyWithEdgeChainFromPath(void* path) =>
+        public static SpriteKit.SKPhysicsBody BodyWithEdgeChainFromPath(CoreGraphics.CGPathRef path) =>
             new SpriteKit.SKPhysicsBody(PommeFrameworksDispatch.msg_nint_nint_ptr_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_BodyWithEdgeChainFromPath.Value, Native.Library, "bodyWithEdgeChainFromPath:"u8), path));
         private static class Cache_BodyWithEdgeLoopFromPath { internal static nint Value; }
-        public static SpriteKit.SKPhysicsBody BodyWithEdgeLoopFromPath(void* path) =>
+        public static SpriteKit.SKPhysicsBody BodyWithEdgeLoopFromPath(CoreGraphics.CGPathRef path) =>
             new SpriteKit.SKPhysicsBody(PommeFrameworksDispatch.msg_nint_nint_ptr_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_BodyWithEdgeLoopFromPath.Value, Native.Library, "bodyWithEdgeLoopFromPath:"u8), path));
         private static class Cache_BodyWithEdgeLoopFromRect { internal static nint Value; }
         public static SpriteKit.SKPhysicsBody BodyWithEdgeLoopFromRect(CoreFoundation.CGRect rect) =>
@@ -1812,16 +1812,16 @@ public static unsafe partial class SpriteKit
         public static SpriteKit.SKAction FalloffByDuration(float falloff, double duration) =>
             new SpriteKit.SKAction(PommeFrameworksDispatch.msg_nint_nint_float_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_FalloffByDuration.Value, Native.Library, "falloffBy:duration:"u8), falloff, duration));
         private static class Cache_FollowPathDuration { internal static nint Value; }
-        public static SpriteKit.SKAction FollowPathDuration(void* path, double duration) =>
+        public static SpriteKit.SKAction FollowPathDuration(CoreGraphics.CGPathRef path, double duration) =>
             new SpriteKit.SKAction(PommeFrameworksDispatch.msg_nint_nint_ptr_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_FollowPathDuration.Value, Native.Library, "followPath:duration:"u8), path, duration));
         private static class Cache_FollowPathAsOffsetOrientToPathDuration { internal static nint Value; }
-        public static SpriteKit.SKAction FollowPathAsOffsetOrientToPathDuration(void* path, bool offset, bool orient, double duration) =>
+        public static SpriteKit.SKAction FollowPathAsOffsetOrientToPathDuration(CoreGraphics.CGPathRef path, bool offset, bool orient, double duration) =>
             new SpriteKit.SKAction(PommeFrameworksDispatch.msg_nint_nint_ptr_bool_bool_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_FollowPathAsOffsetOrientToPathDuration.Value, Native.Library, "followPath:asOffset:orientToPath:duration:"u8), path, offset, orient, duration));
         private static class Cache_FollowPathSpeed { internal static nint Value; }
-        public static SpriteKit.SKAction FollowPathSpeed(void* path, double speed) =>
+        public static SpriteKit.SKAction FollowPathSpeed(CoreGraphics.CGPathRef path, double speed) =>
             new SpriteKit.SKAction(PommeFrameworksDispatch.msg_nint_nint_ptr_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_FollowPathSpeed.Value, Native.Library, "followPath:speed:"u8), path, speed));
         private static class Cache_FollowPathAsOffsetOrientToPathSpeed { internal static nint Value; }
-        public static SpriteKit.SKAction FollowPathAsOffsetOrientToPathSpeed(void* path, bool offset, bool orient, double speed) =>
+        public static SpriteKit.SKAction FollowPathAsOffsetOrientToPathSpeed(CoreGraphics.CGPathRef path, bool offset, bool orient, double speed) =>
             new SpriteKit.SKAction(PommeFrameworksDispatch.msg_nint_nint_ptr_bool_bool_double_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_FollowPathAsOffsetOrientToPathSpeed.Value, Native.Library, "followPath:asOffset:orientToPath:speed:"u8), path, offset, orient, speed));
         private static class Cache_SpeedByDuration { internal static nint Value; }
         public static SpriteKit.SKAction SpeedByDuration(double speed, double duration) =>
@@ -2613,10 +2613,10 @@ public static unsafe partial class SpriteKit
         public static SKShapeNode New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
         public SpriteKit.SKNode AsSKNode => new(Handle);
         private static class Cache_ShapeNodeWithPath { internal static nint Value; }
-        public static SKShapeNode ShapeNodeWithPath(void* path) =>
+        public static SKShapeNode ShapeNodeWithPath(CoreGraphics.CGPathRef path) =>
             new SKShapeNode(PommeFrameworksDispatch.msg_nint_nint_ptr_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ShapeNodeWithPath.Value, Native.Library, "shapeNodeWithPath:"u8), path));
         private static class Cache_ShapeNodeWithPathCentered { internal static nint Value; }
-        public static SKShapeNode ShapeNodeWithPathCentered(void* path, bool centered) =>
+        public static SKShapeNode ShapeNodeWithPathCentered(CoreGraphics.CGPathRef path, bool centered) =>
             new SKShapeNode(PommeFrameworksDispatch.msg_nint_nint_ptr_bool_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ShapeNodeWithPathCentered.Value, Native.Library, "shapeNodeWithPath:centered:"u8), path, centered));
         private static class Cache_ShapeNodeWithRect { internal static nint Value; }
         public static SKShapeNode ShapeNodeWithRect(CoreFoundation.CGRect rect) =>
@@ -2652,10 +2652,10 @@ public static unsafe partial class SpriteKit
         public void SetValueForAttributeNamed(SpriteKit.SKAttributeValue value, Foundation.NSString key) =>
             PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetValueForAttributeNamed.Value, Native.Library, "setValue:forAttributeNamed:"u8), value.Handle, key.Handle);
         private static class Cache_Path { internal static nint Value; }
-        public void* Path() =>
-            PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_Path.Value, Native.Library, "path"u8));
+        public CoreGraphics.CGPathRef Path() =>
+            (CoreGraphics.CGPathRef)PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_Path.Value, Native.Library, "path"u8));
         private static class Cache_SetPath { internal static nint Value; }
-        public void SetPath(void* path) =>
+        public void SetPath(CoreGraphics.CGPathRef path) =>
             PommeFrameworksDispatch.msg_nint_nint_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_SetPath.Value, Native.Library, "setPath:"u8), path);
         private static class Cache_StrokeColor { internal static nint Value; }
         public AppKit.NSColor StrokeColor() =>
@@ -2890,7 +2890,7 @@ public static unsafe partial class SpriteKit
         public SKRegion InitWithSize(CoreFoundation.CGSize size) =>
             new SKRegion(PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGSize_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithSize.Value, Native.Library, "initWithSize:"u8), size));
         private static class Cache_InitWithPath { internal static nint Value; }
-        public SKRegion InitWithPath(void* path) =>
+        public SKRegion InitWithPath(CoreGraphics.CGPathRef path) =>
             new SKRegion(PommeFrameworksDispatch.msg_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithPath.Value, Native.Library, "initWithPath:"u8), path));
         private static class Cache_InverseRegion { internal static nint Value; }
         public SKRegion InverseRegion() =>
@@ -2908,8 +2908,8 @@ public static unsafe partial class SpriteKit
         public bool ContainsPoint(CoreFoundation.CGPoint point) =>
             PommeFrameworksDispatch.msg_nint_nint_CoreFoundation_CGPoint_bool(Handle, ObjCRuntime.Selector(ref Cache_ContainsPoint.Value, Native.Library, "containsPoint:"u8), point);
         private static class Cache_Path { internal static nint Value; }
-        public void* Path() =>
-            PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_Path.Value, Native.Library, "path"u8));
+        public CoreGraphics.CGPathRef Path() =>
+            (CoreGraphics.CGPathRef)PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_Path.Value, Native.Library, "path"u8));
     }
     public readonly partial struct SKLabelNode(nint handle) : ObjCRuntime.IObjCObject, IEquatable<SKLabelNode>
     {

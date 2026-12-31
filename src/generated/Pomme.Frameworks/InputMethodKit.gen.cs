@@ -242,11 +242,11 @@ public static unsafe partial class InputMethodKit
         public Foundation.NSArray SelectionKeys() =>
             new Foundation.NSArray(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SelectionKeys.Value, Native.Library, "selectionKeys"u8)));
         private static class Cache_SetSelectionKeysKeylayout { internal static nint Value; }
-        public void SetSelectionKeysKeylayout(void* layout) =>
+        public void SetSelectionKeysKeylayout(Carbon.TISInputSourceRef layout) =>
             PommeFrameworksDispatch.msg_nint_nint_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_SetSelectionKeysKeylayout.Value, Native.Library, "setSelectionKeysKeylayout:"u8), layout);
         private static class Cache_SelectionKeysKeylayout { internal static nint Value; }
-        public void* SelectionKeysKeylayout() =>
-            PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_SelectionKeysKeylayout.Value, Native.Library, "selectionKeysKeylayout"u8));
+        public Carbon.TISInputSourceRef SelectionKeysKeylayout() =>
+            (Carbon.TISInputSourceRef)PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_SelectionKeysKeylayout.Value, Native.Library, "selectionKeysKeylayout"u8));
         private static class Cache_SetAttributes { internal static nint Value; }
         public void SetAttributes(Foundation.NSDictionary attributes) =>
             PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetAttributes.Value, Native.Library, "setAttributes:"u8), attributes.Handle);

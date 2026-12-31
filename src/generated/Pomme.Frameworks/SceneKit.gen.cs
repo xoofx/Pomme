@@ -3099,8 +3099,8 @@ public static unsafe partial class SceneKit
         public SceneKit.SCNRenderingAPI RenderingAPI() =>
             (SceneKit.SCNRenderingAPI)PommeFrameworksDispatch.msg_nint_nint_ulong(Handle, ObjCRuntime.Selector(ref Cache_RenderingAPI.Value, Native.Library, "renderingAPI"u8));
         private static class Cache_WorkingColorSpace { internal static nint Value; }
-        public void* WorkingColorSpace() =>
-            PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_WorkingColorSpace.Value, Native.Library, "workingColorSpace"u8));
+        public CoreGraphics.CGColorSpaceRef WorkingColorSpace() =>
+            (CoreGraphics.CGColorSpaceRef)PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_WorkingColorSpace.Value, Native.Library, "workingColorSpace"u8));
         private static class Cache_Context { internal static nint Value; }
         public void* Context() =>
             PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_Context.Value, Native.Library, "context"u8));

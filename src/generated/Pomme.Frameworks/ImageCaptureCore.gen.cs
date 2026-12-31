@@ -75,8 +75,8 @@ public static unsafe partial class ImageCaptureCore
         public Foundation.NSString ProductKind() =>
             new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ProductKind.Value, Native.Library, "productKind"u8)));
         private static class Cache_Icon { internal static nint Value; }
-        public void* Icon() =>
-            PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_Icon.Value, Native.Library, "icon"u8));
+        public CoreGraphics.CGImageRef Icon() =>
+            (CoreGraphics.CGImageRef)PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_Icon.Value, Native.Library, "icon"u8));
         private static class Cache_SystemSymbolName { internal static nint Value; }
         public Foundation.NSString SystemSymbolName() =>
             new Foundation.NSString(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_SystemSymbolName.Value, Native.Library, "systemSymbolName"u8)));
@@ -247,8 +247,8 @@ public static unsafe partial class ImageCaptureCore
         public Foundation.NSDate ModificationDate() =>
             new Foundation.NSDate(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_ModificationDate.Value, Native.Library, "modificationDate"u8)));
         private static class Cache_Thumbnail { internal static nint Value; }
-        public void* Thumbnail() =>
-            PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_Thumbnail.Value, Native.Library, "thumbnail"u8));
+        public CoreGraphics.CGImageRef Thumbnail() =>
+            (CoreGraphics.CGImageRef)PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_Thumbnail.Value, Native.Library, "thumbnail"u8));
         private static class Cache_Metadata { internal static nint Value; }
         public Foundation.NSDictionary Metadata() =>
             new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Metadata.Value, Native.Library, "metadata"u8)));
@@ -572,7 +572,7 @@ public static unsafe partial class ImageCaptureCore
         public void CameraDeviceDidRemoveItems(ImageCaptureCore.ICCameraDevice camera, Foundation.NSArray items) =>
             PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_CameraDeviceDidRemoveItems.Value, Native.Library, "cameraDevice:didRemoveItems:"u8), camera.Handle, items.Handle);
         private static class Cache_CameraDeviceDidReceiveThumbnailForItemError { internal static nint Value; }
-        public void CameraDeviceDidReceiveThumbnailForItemError(ImageCaptureCore.ICCameraDevice camera, void* thumbnail, ImageCaptureCore.ICCameraItem item, Foundation.NSError error) =>
+        public void CameraDeviceDidReceiveThumbnailForItemError(ImageCaptureCore.ICCameraDevice camera, CoreGraphics.CGImageRef thumbnail, ImageCaptureCore.ICCameraItem item, Foundation.NSError error) =>
             PommeFrameworksDispatch.msg_nint_nint_nint_ptr_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_CameraDeviceDidReceiveThumbnailForItemError.Value, Native.Library, "cameraDevice:didReceiveThumbnail:forItem:error:"u8), camera.Handle, thumbnail, item.Handle, error.Handle);
         private static class Cache_CameraDeviceDidReceiveMetadataForItemError { internal static nint Value; }
         public void CameraDeviceDidReceiveMetadataForItemError(ImageCaptureCore.ICCameraDevice camera, Foundation.NSDictionary metadata, ImageCaptureCore.ICCameraItem item, Foundation.NSError error) =>
@@ -1022,8 +1022,8 @@ public static unsafe partial class ImageCaptureCore
         public bool OverviewScanInProgress() =>
             PommeFrameworksDispatch.msg_nint_nint_bool(Handle, ObjCRuntime.Selector(ref Cache_OverviewScanInProgress.Value, Native.Library, "overviewScanInProgress"u8));
         private static class Cache_OverviewImage { internal static nint Value; }
-        public void* OverviewImage() =>
-            PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_OverviewImage.Value, Native.Library, "overviewImage"u8));
+        public CoreGraphics.CGImageRef OverviewImage() =>
+            (CoreGraphics.CGImageRef)PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_OverviewImage.Value, Native.Library, "overviewImage"u8));
         private static class Cache_OverviewResolution { internal static nint Value; }
         public nuint OverviewResolution() =>
             PommeFrameworksDispatch.msg_nint_nint_nuint(Handle, ObjCRuntime.Selector(ref Cache_OverviewResolution.Value, Native.Library, "overviewResolution"u8));

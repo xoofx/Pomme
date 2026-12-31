@@ -9,18 +9,18 @@ public static unsafe partial class NetFS
     internal const string NetFSLibraryName = "/System/Library/Frameworks/NetFS.framework/NetFS";
     internal static class Native { internal static readonly nint Library = ObjCRuntime.LoadLibrary(NetFSLibraryName); }
     private static class Cache_NetFSMountURLSync { internal static nint Value; }
-    public static int NetFSMountURLSync(void* url, void* mountpath, void* user, void* passwd, void* open_options, void* mount_options, void** mountpoints) =>
+    public static int NetFSMountURLSync(CoreFoundation.CFURLRef url, CoreFoundation.CFURLRef mountpath, CoreFoundation.CFStringRef user, CoreFoundation.CFStringRef passwd, CoreFoundation.CFMutableDictionaryRef open_options, CoreFoundation.CFMutableDictionaryRef mount_options, CoreFoundation.CFArrayRef* mountpoints) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_NetFSMountURLSync.Value, Native.Library, "NetFSMountURLSync"), url, mountpath, user, passwd, open_options, mount_options, mountpoints, "NetFSMountURLSync");
     private static class Cache_NetFSMountURLAsync { internal static nint Value; }
-    public static int NetFSMountURLAsync(void* url, void* mountpath, void* user, void* passwd, void* open_options, void* mount_options, void** requestID, ObjCRuntime.NSObject dispatchq, nint mount_report) =>
+    public static int NetFSMountURLAsync(CoreFoundation.CFURLRef url, CoreFoundation.CFURLRef mountpath, CoreFoundation.CFStringRef user, CoreFoundation.CFStringRef passwd, CoreFoundation.CFMutableDictionaryRef open_options, CoreFoundation.CFMutableDictionaryRef mount_options, void** requestID, ObjCRuntime.NSObject dispatchq, nint mount_report) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_ptr_ptr_ptr_nint_nint_int(ObjCRuntime.Export(ref Cache_NetFSMountURLAsync.Value, Native.Library, "NetFSMountURLAsync"), url, mountpath, user, passwd, open_options, mount_options, requestID, dispatchq.Handle, mount_report, "NetFSMountURLAsync");
     private static class Cache_NetFSMountURLCancel { internal static nint Value; }
     public static int NetFSMountURLCancel(void* requestID) =>
         PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_NetFSMountURLCancel.Value, Native.Library, "NetFSMountURLCancel"), requestID, "NetFSMountURLCancel");
     private static class Cache_NetFSMountURLProbe { internal static nint Value; }
-    public static void* NetFSMountURLProbe(void* hostname) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_NetFSMountURLProbe.Value, Native.Library, "NetFSMountURLProbe"), hostname, "NetFSMountURLProbe");
+    public static CoreFoundation.CFStringRef NetFSMountURLProbe(CoreFoundation.CFStringRef hostname) =>
+        (CoreFoundation.CFStringRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_NetFSMountURLProbe.Value, Native.Library, "NetFSMountURLProbe"), hostname, "NetFSMountURLProbe");
     private static class Cache_NetFSCopyURLForRemountingVolume { internal static nint Value; }
-    public static void* NetFSCopyURLForRemountingVolume(void* localPathURL) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_NetFSCopyURLForRemountingVolume.Value, Native.Library, "NetFSCopyURLForRemountingVolume"), localPathURL, "NetFSCopyURLForRemountingVolume");
+    public static CoreFoundation.CFURLRef NetFSCopyURLForRemountingVolume(CoreFoundation.CFURLRef localPathURL) =>
+        (CoreFoundation.CFURLRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_NetFSCopyURLForRemountingVolume.Value, Native.Library, "NetFSCopyURLForRemountingVolume"), localPathURL, "NetFSCopyURLForRemountingVolume");
 }

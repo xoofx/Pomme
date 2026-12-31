@@ -212,7 +212,7 @@ public static unsafe partial class OpenGL
     public static void* CGLGetDeviceFromGLRenderer(int rendererID) =>
         PommeFrameworksDispatch.call_int_ptr(ObjCRuntime.Export(ref Cache_CGLGetDeviceFromGLRenderer.Value, Native.Library, "CGLGetDeviceFromGLRenderer"), rendererID, "CGLGetDeviceFromGLRenderer");
     private static class Cache_CGLTexImageIOSurface2D { internal static nint Value; }
-    public static OpenGL._CGLError CGLTexImageIOSurface2D(void* ctx, uint target, uint internal_format, int width, int height, uint format, uint type, void* ioSurface, uint plane) =>
+    public static OpenGL._CGLError CGLTexImageIOSurface2D(void* ctx, uint target, uint internal_format, int width, int height, uint format, uint type, CoreGraphics.IOSurfaceRef ioSurface, uint plane) =>
         (OpenGL._CGLError)PommeFrameworksDispatch.call_ptr_uint_uint_int_int_uint_uint_ptr_uint_uint(ObjCRuntime.Export(ref Cache_CGLTexImageIOSurface2D.Value, Native.Library, "CGLTexImageIOSurface2D"), ctx, target, internal_format, width, height, format, type, ioSurface, plane, "CGLTexImageIOSurface2D");
     private static class Cache_CGLChoosePixelFormat { internal static nint Value; }
     public static OpenGL._CGLError CGLChoosePixelFormat(OpenGL._CGLPixelFormatAttribute* attribs, void** pix, int* npix) =>

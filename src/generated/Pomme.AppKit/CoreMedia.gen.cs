@@ -66,7 +66,7 @@ public static unsafe partial class CoreMedia
         [FieldOffset(28)] public void* getDuration;
         [FieldOffset(36)] public void* isDataReady;
         [FieldOffset(44)] public void* compare;
-        [FieldOffset(52)] public void* dataBecameReadyNotification;
+        [FieldOffset(52)] public CoreFoundation.CFStringRef dataBecameReadyNotification;
         [FieldOffset(60)] public void* getSize;
     }
     public enum CMTimeFlags : uint
@@ -159,6 +159,83 @@ public static unsafe partial class CoreMedia
         kCMTaggedBufferGroupError_ParamErr = unchecked((int)-15780),
         kCMTaggedBufferGroupError_AllocationFailed = unchecked((int)-15781),
         kCMTaggedBufferGroupError_InternalError = unchecked((int)-15782),
+    }
+    /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
+    public readonly partial record struct CMFormatDescriptionRef(nint Handle)
+    {
+        public bool IsNull => Handle == 0;
+        public static implicit operator void*(CMFormatDescriptionRef value) => (void*)value.Handle;
+        public static explicit operator CMFormatDescriptionRef(void* pointer) => new((nint)pointer);
+    }
+    /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
+    public readonly partial record struct CMBlockBufferRef(nint Handle)
+    {
+        public bool IsNull => Handle == 0;
+        public static implicit operator void*(CMBlockBufferRef value) => (void*)value.Handle;
+        public static explicit operator CMBlockBufferRef(void* pointer) => new((nint)pointer);
+    }
+    /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
+    public readonly partial record struct CMSampleBufferRef(nint Handle)
+    {
+        public bool IsNull => Handle == 0;
+        public static implicit operator void*(CMSampleBufferRef value) => (void*)value.Handle;
+        public static explicit operator CMSampleBufferRef(void* pointer) => new((nint)pointer);
+    }
+    /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
+    public readonly partial record struct CMTagCollectionRef(nint Handle)
+    {
+        public bool IsNull => Handle == 0;
+        public static implicit operator void*(CMTagCollectionRef value) => (void*)value.Handle;
+        public static explicit operator CMTagCollectionRef(void* pointer) => new((nint)pointer);
+    }
+    /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
+    public readonly partial record struct CMMutableTagCollectionRef(nint Handle)
+    {
+        public bool IsNull => Handle == 0;
+        public static implicit operator void*(CMMutableTagCollectionRef value) => (void*)value.Handle;
+        public static explicit operator CMMutableTagCollectionRef(void* pointer) => new((nint)pointer);
+    }
+    /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
+    public readonly partial record struct CMTaggedBufferGroupRef(nint Handle)
+    {
+        public bool IsNull => Handle == 0;
+        public static implicit operator void*(CMTaggedBufferGroupRef value) => (void*)value.Handle;
+        public static explicit operator CMTaggedBufferGroupRef(void* pointer) => new((nint)pointer);
+    }
+    /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
+    public readonly partial record struct CMClockRef(nint Handle)
+    {
+        public bool IsNull => Handle == 0;
+        public static implicit operator void*(CMClockRef value) => (void*)value.Handle;
+        public static explicit operator CMClockRef(void* pointer) => new((nint)pointer);
+    }
+    /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
+    public readonly partial record struct CMTimebaseRef(nint Handle)
+    {
+        public bool IsNull => Handle == 0;
+        public static implicit operator void*(CMTimebaseRef value) => (void*)value.Handle;
+        public static explicit operator CMTimebaseRef(void* pointer) => new((nint)pointer);
+    }
+    /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
+    public readonly partial record struct CMBufferQueueRef(nint Handle)
+    {
+        public bool IsNull => Handle == 0;
+        public static implicit operator void*(CMBufferQueueRef value) => (void*)value.Handle;
+        public static explicit operator CMBufferQueueRef(void* pointer) => new((nint)pointer);
+    }
+    /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
+    public readonly partial record struct CMSimpleQueueRef(nint Handle)
+    {
+        public bool IsNull => Handle == 0;
+        public static implicit operator void*(CMSimpleQueueRef value) => (void*)value.Handle;
+        public static explicit operator CMSimpleQueueRef(void* pointer) => new((nint)pointer);
+    }
+    /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
+    public readonly partial record struct CMMemoryPoolRef(nint Handle)
+    {
+        public bool IsNull => Handle == 0;
+        public static implicit operator void*(CMMemoryPoolRef value) => (void*)value.Handle;
+        public static explicit operator CMMemoryPoolRef(void* pointer) => new((nint)pointer);
     }
     public const int kCMPersistentTrackID_Invalid = unchecked((int)0);
     public const int kCMFormatDescriptionError_InvalidParameter = unchecked((int)-12710);
@@ -455,367 +532,367 @@ public static unsafe partial class CoreMedia
     public static CoreMedia.CMTime CMTimeAbsoluteValue(CoreMedia.CMTime time) =>
         PommeAppKitDispatch.call_CoreMedia_CMTime_CoreMedia_CMTime(ObjCRuntime.Export(ref Cache_CMTimeAbsoluteValue.Value, Native.Library, "CMTimeAbsoluteValue"), time, "CMTimeAbsoluteValue");
     private static class Cache_CMTimeCopyAsDictionary { internal static nint Value; }
-    public static void* CMTimeCopyAsDictionary(CoreMedia.CMTime time, void* allocator) =>
-        PommeAppKitDispatch.call_CoreMedia_CMTime_ptr_ptr(ObjCRuntime.Export(ref Cache_CMTimeCopyAsDictionary.Value, Native.Library, "CMTimeCopyAsDictionary"), time, allocator, "CMTimeCopyAsDictionary");
+    public static CoreFoundation.CFDictionaryRef CMTimeCopyAsDictionary(CoreMedia.CMTime time, CoreFoundation.CFAllocatorRef allocator) =>
+        (CoreFoundation.CFDictionaryRef)PommeAppKitDispatch.call_CoreMedia_CMTime_ptr_ptr(ObjCRuntime.Export(ref Cache_CMTimeCopyAsDictionary.Value, Native.Library, "CMTimeCopyAsDictionary"), time, allocator, "CMTimeCopyAsDictionary");
     private static class Cache_CMTimeMakeFromDictionary { internal static nint Value; }
-    public static CoreMedia.CMTime CMTimeMakeFromDictionary(void* dictionaryRepresentation) =>
+    public static CoreMedia.CMTime CMTimeMakeFromDictionary(CoreFoundation.CFDictionaryRef dictionaryRepresentation) =>
         PommeAppKitDispatch.call_ptr_CoreMedia_CMTime(ObjCRuntime.Export(ref Cache_CMTimeMakeFromDictionary.Value, Native.Library, "CMTimeMakeFromDictionary"), dictionaryRepresentation, "CMTimeMakeFromDictionary");
     private static class Cache_CMTimeCopyDescription { internal static nint Value; }
-    public static void* CMTimeCopyDescription(void* allocator, CoreMedia.CMTime time) =>
-        PommeAppKitDispatch.call_ptr_CoreMedia_CMTime_ptr(ObjCRuntime.Export(ref Cache_CMTimeCopyDescription.Value, Native.Library, "CMTimeCopyDescription"), allocator, time, "CMTimeCopyDescription");
+    public static CoreFoundation.CFStringRef CMTimeCopyDescription(CoreFoundation.CFAllocatorRef allocator, CoreMedia.CMTime time) =>
+        (CoreFoundation.CFStringRef)PommeAppKitDispatch.call_ptr_CoreMedia_CMTime_ptr(ObjCRuntime.Export(ref Cache_CMTimeCopyDescription.Value, Native.Library, "CMTimeCopyDescription"), allocator, time, "CMTimeCopyDescription");
     private static class Cache_CMTimeShow { internal static nint Value; }
     public static void CMTimeShow(CoreMedia.CMTime time) =>
         PommeAppKitDispatch.call_CoreMedia_CMTime_void(ObjCRuntime.Export(ref Cache_CMTimeShow.Value, Native.Library, "CMTimeShow"), time, "CMTimeShow");
     private static class Cache_CMFormatDescriptionCreate { internal static nint Value; }
-    public static int CMFormatDescriptionCreate(void* allocator, uint mediaType, uint mediaSubType, void* extensions, void** formatDescriptionOut) =>
+    public static int CMFormatDescriptionCreate(CoreFoundation.CFAllocatorRef allocator, uint mediaType, uint mediaSubType, CoreFoundation.CFDictionaryRef extensions, CoreMedia.CMFormatDescriptionRef* formatDescriptionOut) =>
         PommeAppKitDispatch.call_ptr_uint_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CMFormatDescriptionCreate.Value, Native.Library, "CMFormatDescriptionCreate"), allocator, mediaType, mediaSubType, extensions, formatDescriptionOut, "CMFormatDescriptionCreate");
     private static class Cache_CMFormatDescriptionGetTypeID { internal static nint Value; }
     public static ulong CMFormatDescriptionGetTypeID() =>
         PommeAppKitDispatch.call_ulong(ObjCRuntime.Export(ref Cache_CMFormatDescriptionGetTypeID.Value, Native.Library, "CMFormatDescriptionGetTypeID"), "CMFormatDescriptionGetTypeID");
     private static class Cache_CMFormatDescriptionEqual { internal static nint Value; }
-    public static byte CMFormatDescriptionEqual(void* formatDescription, void* otherFormatDescription) =>
+    public static byte CMFormatDescriptionEqual(CoreMedia.CMFormatDescriptionRef formatDescription, CoreMedia.CMFormatDescriptionRef otherFormatDescription) =>
         PommeAppKitDispatch.call_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_CMFormatDescriptionEqual.Value, Native.Library, "CMFormatDescriptionEqual"), formatDescription, otherFormatDescription, "CMFormatDescriptionEqual");
     private static class Cache_CMFormatDescriptionEqualIgnoringExtensionKeys { internal static nint Value; }
-    public static byte CMFormatDescriptionEqualIgnoringExtensionKeys(void* formatDescription, void* otherFormatDescription, void* formatDescriptionExtensionKeysToIgnore, void* sampleDescriptionExtensionAtomKeysToIgnore) =>
+    public static byte CMFormatDescriptionEqualIgnoringExtensionKeys(CoreMedia.CMFormatDescriptionRef formatDescription, CoreMedia.CMFormatDescriptionRef otherFormatDescription, void* formatDescriptionExtensionKeysToIgnore, void* sampleDescriptionExtensionAtomKeysToIgnore) =>
         PommeAppKitDispatch.call_ptr_ptr_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_CMFormatDescriptionEqualIgnoringExtensionKeys.Value, Native.Library, "CMFormatDescriptionEqualIgnoringExtensionKeys"), formatDescription, otherFormatDescription, formatDescriptionExtensionKeysToIgnore, sampleDescriptionExtensionAtomKeysToIgnore, "CMFormatDescriptionEqualIgnoringExtensionKeys");
     private static class Cache_CMFormatDescriptionGetMediaType { internal static nint Value; }
-    public static uint CMFormatDescriptionGetMediaType(void* desc) =>
+    public static uint CMFormatDescriptionGetMediaType(CoreMedia.CMFormatDescriptionRef desc) =>
         PommeAppKitDispatch.call_ptr_uint(ObjCRuntime.Export(ref Cache_CMFormatDescriptionGetMediaType.Value, Native.Library, "CMFormatDescriptionGetMediaType"), desc, "CMFormatDescriptionGetMediaType");
     private static class Cache_CMFormatDescriptionGetMediaSubType { internal static nint Value; }
-    public static uint CMFormatDescriptionGetMediaSubType(void* desc) =>
+    public static uint CMFormatDescriptionGetMediaSubType(CoreMedia.CMFormatDescriptionRef desc) =>
         PommeAppKitDispatch.call_ptr_uint(ObjCRuntime.Export(ref Cache_CMFormatDescriptionGetMediaSubType.Value, Native.Library, "CMFormatDescriptionGetMediaSubType"), desc, "CMFormatDescriptionGetMediaSubType");
     private static class Cache_CMFormatDescriptionGetExtensions { internal static nint Value; }
-    public static void* CMFormatDescriptionGetExtensions(void* desc) =>
-        PommeAppKitDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CMFormatDescriptionGetExtensions.Value, Native.Library, "CMFormatDescriptionGetExtensions"), desc, "CMFormatDescriptionGetExtensions");
+    public static CoreFoundation.CFDictionaryRef CMFormatDescriptionGetExtensions(CoreMedia.CMFormatDescriptionRef desc) =>
+        (CoreFoundation.CFDictionaryRef)PommeAppKitDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CMFormatDescriptionGetExtensions.Value, Native.Library, "CMFormatDescriptionGetExtensions"), desc, "CMFormatDescriptionGetExtensions");
     private static class Cache_CMFormatDescriptionGetExtension { internal static nint Value; }
-    public static void* CMFormatDescriptionGetExtension(void* desc, void* extensionKey) =>
+    public static void* CMFormatDescriptionGetExtension(CoreMedia.CMFormatDescriptionRef desc, CoreFoundation.CFStringRef extensionKey) =>
         PommeAppKitDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CMFormatDescriptionGetExtension.Value, Native.Library, "CMFormatDescriptionGetExtension"), desc, extensionKey, "CMFormatDescriptionGetExtension");
     private static class Cache_CMAudioFormatDescriptionCreate { internal static nint Value; }
-    public static int CMAudioFormatDescriptionCreate(void* allocator, CoreAudioTypes.AudioStreamBasicDescription* asbd, nuint layoutSize, CoreAudioTypes.AudioChannelLayout* layout, nuint magicCookieSize, void* magicCookie, void* extensions, void** formatDescriptionOut) =>
+    public static int CMAudioFormatDescriptionCreate(CoreFoundation.CFAllocatorRef allocator, CoreAudioTypes.AudioStreamBasicDescription* asbd, nuint layoutSize, CoreAudioTypes.AudioChannelLayout* layout, nuint magicCookieSize, void* magicCookie, CoreFoundation.CFDictionaryRef extensions, CoreMedia.CMFormatDescriptionRef* formatDescriptionOut) =>
         PommeAppKitDispatch.call_ptr_ptr_nuint_ptr_nuint_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CMAudioFormatDescriptionCreate.Value, Native.Library, "CMAudioFormatDescriptionCreate"), allocator, asbd, layoutSize, layout, magicCookieSize, magicCookie, extensions, formatDescriptionOut, "CMAudioFormatDescriptionCreate");
     private static class Cache_CMAudioFormatDescriptionGetStreamBasicDescription { internal static nint Value; }
-    public static CoreAudioTypes.AudioStreamBasicDescription* CMAudioFormatDescriptionGetStreamBasicDescription(void* desc) =>
+    public static CoreAudioTypes.AudioStreamBasicDescription* CMAudioFormatDescriptionGetStreamBasicDescription(CoreMedia.CMFormatDescriptionRef desc) =>
         (CoreAudioTypes.AudioStreamBasicDescription*)PommeAppKitDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CMAudioFormatDescriptionGetStreamBasicDescription.Value, Native.Library, "CMAudioFormatDescriptionGetStreamBasicDescription"), desc, "CMAudioFormatDescriptionGetStreamBasicDescription");
     private static class Cache_CMAudioFormatDescriptionGetMagicCookie { internal static nint Value; }
-    public static void* CMAudioFormatDescriptionGetMagicCookie(void* desc, nuint* sizeOut) =>
+    public static void* CMAudioFormatDescriptionGetMagicCookie(CoreMedia.CMFormatDescriptionRef desc, nuint* sizeOut) =>
         PommeAppKitDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CMAudioFormatDescriptionGetMagicCookie.Value, Native.Library, "CMAudioFormatDescriptionGetMagicCookie"), desc, sizeOut, "CMAudioFormatDescriptionGetMagicCookie");
     private static class Cache_CMAudioFormatDescriptionGetChannelLayout { internal static nint Value; }
-    public static CoreAudioTypes.AudioChannelLayout* CMAudioFormatDescriptionGetChannelLayout(void* desc, nuint* sizeOut) =>
+    public static CoreAudioTypes.AudioChannelLayout* CMAudioFormatDescriptionGetChannelLayout(CoreMedia.CMFormatDescriptionRef desc, nuint* sizeOut) =>
         (CoreAudioTypes.AudioChannelLayout*)PommeAppKitDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CMAudioFormatDescriptionGetChannelLayout.Value, Native.Library, "CMAudioFormatDescriptionGetChannelLayout"), desc, sizeOut, "CMAudioFormatDescriptionGetChannelLayout");
     private static class Cache_CMAudioFormatDescriptionGetFormatList { internal static nint Value; }
-    public static CoreAudioTypes.AudioFormatListItem* CMAudioFormatDescriptionGetFormatList(void* desc, nuint* sizeOut) =>
+    public static CoreAudioTypes.AudioFormatListItem* CMAudioFormatDescriptionGetFormatList(CoreMedia.CMFormatDescriptionRef desc, nuint* sizeOut) =>
         (CoreAudioTypes.AudioFormatListItem*)PommeAppKitDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CMAudioFormatDescriptionGetFormatList.Value, Native.Library, "CMAudioFormatDescriptionGetFormatList"), desc, sizeOut, "CMAudioFormatDescriptionGetFormatList");
     private static class Cache_CMAudioFormatDescriptionGetRichestDecodableFormat { internal static nint Value; }
-    public static CoreAudioTypes.AudioFormatListItem* CMAudioFormatDescriptionGetRichestDecodableFormat(void* desc) =>
+    public static CoreAudioTypes.AudioFormatListItem* CMAudioFormatDescriptionGetRichestDecodableFormat(CoreMedia.CMFormatDescriptionRef desc) =>
         (CoreAudioTypes.AudioFormatListItem*)PommeAppKitDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CMAudioFormatDescriptionGetRichestDecodableFormat.Value, Native.Library, "CMAudioFormatDescriptionGetRichestDecodableFormat"), desc, "CMAudioFormatDescriptionGetRichestDecodableFormat");
     private static class Cache_CMAudioFormatDescriptionGetMostCompatibleFormat { internal static nint Value; }
-    public static CoreAudioTypes.AudioFormatListItem* CMAudioFormatDescriptionGetMostCompatibleFormat(void* desc) =>
+    public static CoreAudioTypes.AudioFormatListItem* CMAudioFormatDescriptionGetMostCompatibleFormat(CoreMedia.CMFormatDescriptionRef desc) =>
         (CoreAudioTypes.AudioFormatListItem*)PommeAppKitDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CMAudioFormatDescriptionGetMostCompatibleFormat.Value, Native.Library, "CMAudioFormatDescriptionGetMostCompatibleFormat"), desc, "CMAudioFormatDescriptionGetMostCompatibleFormat");
     private static class Cache_CMAudioFormatDescriptionCreateSummary { internal static nint Value; }
-    public static int CMAudioFormatDescriptionCreateSummary(void* allocator, void* formatDescriptionArray, uint flags, void** formatDescriptionOut) =>
+    public static int CMAudioFormatDescriptionCreateSummary(CoreFoundation.CFAllocatorRef allocator, CoreFoundation.CFArrayRef formatDescriptionArray, uint flags, CoreMedia.CMFormatDescriptionRef* formatDescriptionOut) =>
         PommeAppKitDispatch.call_ptr_ptr_uint_ptr_int(ObjCRuntime.Export(ref Cache_CMAudioFormatDescriptionCreateSummary.Value, Native.Library, "CMAudioFormatDescriptionCreateSummary"), allocator, formatDescriptionArray, flags, formatDescriptionOut, "CMAudioFormatDescriptionCreateSummary");
     private static class Cache_CMAudioFormatDescriptionEqual { internal static nint Value; }
-    public static byte CMAudioFormatDescriptionEqual(void* formatDescription, void* otherFormatDescription, uint equalityMask, uint* equalityMaskOut) =>
+    public static byte CMAudioFormatDescriptionEqual(CoreMedia.CMFormatDescriptionRef formatDescription, CoreMedia.CMFormatDescriptionRef otherFormatDescription, uint equalityMask, uint* equalityMaskOut) =>
         PommeAppKitDispatch.call_ptr_ptr_uint_ptr_byte(ObjCRuntime.Export(ref Cache_CMAudioFormatDescriptionEqual.Value, Native.Library, "CMAudioFormatDescriptionEqual"), formatDescription, otherFormatDescription, equalityMask, equalityMaskOut, "CMAudioFormatDescriptionEqual");
     private static class Cache_CMVideoFormatDescriptionCreate { internal static nint Value; }
-    public static int CMVideoFormatDescriptionCreate(void* allocator, uint codecType, int width, int height, void* extensions, void** formatDescriptionOut) =>
+    public static int CMVideoFormatDescriptionCreate(CoreFoundation.CFAllocatorRef allocator, uint codecType, int width, int height, CoreFoundation.CFDictionaryRef extensions, CoreMedia.CMFormatDescriptionRef* formatDescriptionOut) =>
         PommeAppKitDispatch.call_ptr_uint_int_int_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CMVideoFormatDescriptionCreate.Value, Native.Library, "CMVideoFormatDescriptionCreate"), allocator, codecType, width, height, extensions, formatDescriptionOut, "CMVideoFormatDescriptionCreate");
     private static class Cache_CMVideoFormatDescriptionCreateForImageBuffer { internal static nint Value; }
-    public static int CMVideoFormatDescriptionCreateForImageBuffer(void* allocator, void* imageBuffer, void** formatDescriptionOut) =>
+    public static int CMVideoFormatDescriptionCreateForImageBuffer(CoreFoundation.CFAllocatorRef allocator, CoreVideo.CVBufferRef imageBuffer, CoreMedia.CMFormatDescriptionRef* formatDescriptionOut) =>
         PommeAppKitDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CMVideoFormatDescriptionCreateForImageBuffer.Value, Native.Library, "CMVideoFormatDescriptionCreateForImageBuffer"), allocator, imageBuffer, formatDescriptionOut, "CMVideoFormatDescriptionCreateForImageBuffer");
     private static class Cache_CMVideoFormatDescriptionCreateFromH264ParameterSets { internal static nint Value; }
-    public static int CMVideoFormatDescriptionCreateFromH264ParameterSets(void* allocator, nuint parameterSetCount, byte** parameterSetPointers, nuint* parameterSetSizes, int NALUnitHeaderLength, void** formatDescriptionOut) =>
+    public static int CMVideoFormatDescriptionCreateFromH264ParameterSets(CoreFoundation.CFAllocatorRef allocator, nuint parameterSetCount, byte** parameterSetPointers, nuint* parameterSetSizes, int NALUnitHeaderLength, CoreMedia.CMFormatDescriptionRef* formatDescriptionOut) =>
         PommeAppKitDispatch.call_ptr_nuint_ptr_ptr_int_ptr_int(ObjCRuntime.Export(ref Cache_CMVideoFormatDescriptionCreateFromH264ParameterSets.Value, Native.Library, "CMVideoFormatDescriptionCreateFromH264ParameterSets"), allocator, parameterSetCount, parameterSetPointers, parameterSetSizes, NALUnitHeaderLength, formatDescriptionOut, "CMVideoFormatDescriptionCreateFromH264ParameterSets");
     private static class Cache_CMVideoFormatDescriptionCreateFromHEVCParameterSets { internal static nint Value; }
-    public static int CMVideoFormatDescriptionCreateFromHEVCParameterSets(void* allocator, nuint parameterSetCount, byte** parameterSetPointers, nuint* parameterSetSizes, int NALUnitHeaderLength, void* extensions, void** formatDescriptionOut) =>
+    public static int CMVideoFormatDescriptionCreateFromHEVCParameterSets(CoreFoundation.CFAllocatorRef allocator, nuint parameterSetCount, byte** parameterSetPointers, nuint* parameterSetSizes, int NALUnitHeaderLength, CoreFoundation.CFDictionaryRef extensions, CoreMedia.CMFormatDescriptionRef* formatDescriptionOut) =>
         PommeAppKitDispatch.call_ptr_nuint_ptr_ptr_int_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CMVideoFormatDescriptionCreateFromHEVCParameterSets.Value, Native.Library, "CMVideoFormatDescriptionCreateFromHEVCParameterSets"), allocator, parameterSetCount, parameterSetPointers, parameterSetSizes, NALUnitHeaderLength, extensions, formatDescriptionOut, "CMVideoFormatDescriptionCreateFromHEVCParameterSets");
     private static class Cache_CMVideoFormatDescriptionGetH264ParameterSetAtIndex { internal static nint Value; }
-    public static int CMVideoFormatDescriptionGetH264ParameterSetAtIndex(void* videoDesc, nuint parameterSetIndex, byte** parameterSetPointerOut, nuint* parameterSetSizeOut, nuint* parameterSetCountOut, int* NALUnitHeaderLengthOut) =>
+    public static int CMVideoFormatDescriptionGetH264ParameterSetAtIndex(CoreMedia.CMFormatDescriptionRef videoDesc, nuint parameterSetIndex, byte** parameterSetPointerOut, nuint* parameterSetSizeOut, nuint* parameterSetCountOut, int* NALUnitHeaderLengthOut) =>
         PommeAppKitDispatch.call_ptr_nuint_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CMVideoFormatDescriptionGetH264ParameterSetAtIndex.Value, Native.Library, "CMVideoFormatDescriptionGetH264ParameterSetAtIndex"), videoDesc, parameterSetIndex, parameterSetPointerOut, parameterSetSizeOut, parameterSetCountOut, NALUnitHeaderLengthOut, "CMVideoFormatDescriptionGetH264ParameterSetAtIndex");
     private static class Cache_CMVideoFormatDescriptionGetHEVCParameterSetAtIndex { internal static nint Value; }
-    public static int CMVideoFormatDescriptionGetHEVCParameterSetAtIndex(void* videoDesc, nuint parameterSetIndex, byte** parameterSetPointerOut, nuint* parameterSetSizeOut, nuint* parameterSetCountOut, int* NALUnitHeaderLengthOut) =>
+    public static int CMVideoFormatDescriptionGetHEVCParameterSetAtIndex(CoreMedia.CMFormatDescriptionRef videoDesc, nuint parameterSetIndex, byte** parameterSetPointerOut, nuint* parameterSetSizeOut, nuint* parameterSetCountOut, int* NALUnitHeaderLengthOut) =>
         PommeAppKitDispatch.call_ptr_nuint_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CMVideoFormatDescriptionGetHEVCParameterSetAtIndex.Value, Native.Library, "CMVideoFormatDescriptionGetHEVCParameterSetAtIndex"), videoDesc, parameterSetIndex, parameterSetPointerOut, parameterSetSizeOut, parameterSetCountOut, NALUnitHeaderLengthOut, "CMVideoFormatDescriptionGetHEVCParameterSetAtIndex");
     private static class Cache_CMVideoFormatDescriptionGetDimensions { internal static nint Value; }
-    public static CoreMedia.CMVideoDimensions CMVideoFormatDescriptionGetDimensions(void* videoDesc) =>
+    public static CoreMedia.CMVideoDimensions CMVideoFormatDescriptionGetDimensions(CoreMedia.CMFormatDescriptionRef videoDesc) =>
         PommeAppKitDispatch.call_ptr_CoreMedia_CMVideoDimensions(ObjCRuntime.Export(ref Cache_CMVideoFormatDescriptionGetDimensions.Value, Native.Library, "CMVideoFormatDescriptionGetDimensions"), videoDesc, "CMVideoFormatDescriptionGetDimensions");
     private static class Cache_CMVideoFormatDescriptionGetPresentationDimensions { internal static nint Value; }
-    public static CoreFoundation.CGSize CMVideoFormatDescriptionGetPresentationDimensions(void* videoDesc, byte usePixelAspectRatio, byte useCleanAperture) =>
+    public static CoreFoundation.CGSize CMVideoFormatDescriptionGetPresentationDimensions(CoreMedia.CMFormatDescriptionRef videoDesc, byte usePixelAspectRatio, byte useCleanAperture) =>
         PommeAppKitDispatch.call_ptr_byte_byte_CoreFoundation_CGSize(ObjCRuntime.Export(ref Cache_CMVideoFormatDescriptionGetPresentationDimensions.Value, Native.Library, "CMVideoFormatDescriptionGetPresentationDimensions"), videoDesc, usePixelAspectRatio, useCleanAperture, "CMVideoFormatDescriptionGetPresentationDimensions");
     private static class Cache_CMVideoFormatDescriptionGetCleanAperture { internal static nint Value; }
-    public static CoreFoundation.CGRect CMVideoFormatDescriptionGetCleanAperture(void* videoDesc, byte originIsAtTopLeft) =>
+    public static CoreFoundation.CGRect CMVideoFormatDescriptionGetCleanAperture(CoreMedia.CMFormatDescriptionRef videoDesc, byte originIsAtTopLeft) =>
         PommeAppKitDispatch.call_ptr_byte_CoreFoundation_CGRect(ObjCRuntime.Export(ref Cache_CMVideoFormatDescriptionGetCleanAperture.Value, Native.Library, "CMVideoFormatDescriptionGetCleanAperture"), videoDesc, originIsAtTopLeft, "CMVideoFormatDescriptionGetCleanAperture");
     private static class Cache_CMVideoFormatDescriptionGetExtensionKeysCommonWithImageBuffers { internal static nint Value; }
-    public static void* CMVideoFormatDescriptionGetExtensionKeysCommonWithImageBuffers() =>
-        PommeAppKitDispatch.call_ptr(ObjCRuntime.Export(ref Cache_CMVideoFormatDescriptionGetExtensionKeysCommonWithImageBuffers.Value, Native.Library, "CMVideoFormatDescriptionGetExtensionKeysCommonWithImageBuffers"), "CMVideoFormatDescriptionGetExtensionKeysCommonWithImageBuffers");
+    public static CoreFoundation.CFArrayRef CMVideoFormatDescriptionGetExtensionKeysCommonWithImageBuffers() =>
+        (CoreFoundation.CFArrayRef)PommeAppKitDispatch.call_ptr(ObjCRuntime.Export(ref Cache_CMVideoFormatDescriptionGetExtensionKeysCommonWithImageBuffers.Value, Native.Library, "CMVideoFormatDescriptionGetExtensionKeysCommonWithImageBuffers"), "CMVideoFormatDescriptionGetExtensionKeysCommonWithImageBuffers");
     private static class Cache_CMVideoFormatDescriptionMatchesImageBuffer { internal static nint Value; }
-    public static byte CMVideoFormatDescriptionMatchesImageBuffer(void* desc, void* imageBuffer) =>
+    public static byte CMVideoFormatDescriptionMatchesImageBuffer(CoreMedia.CMFormatDescriptionRef desc, CoreVideo.CVBufferRef imageBuffer) =>
         PommeAppKitDispatch.call_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_CMVideoFormatDescriptionMatchesImageBuffer.Value, Native.Library, "CMVideoFormatDescriptionMatchesImageBuffer"), desc, imageBuffer, "CMVideoFormatDescriptionMatchesImageBuffer");
     private static class Cache_CMVideoFormatDescriptionCopyTagCollectionArray { internal static nint Value; }
-    public static int CMVideoFormatDescriptionCopyTagCollectionArray(void* formatDescription, void** tagCollectionsOut) =>
+    public static int CMVideoFormatDescriptionCopyTagCollectionArray(CoreMedia.CMFormatDescriptionRef formatDescription, CoreFoundation.CFArrayRef* tagCollectionsOut) =>
         PommeAppKitDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CMVideoFormatDescriptionCopyTagCollectionArray.Value, Native.Library, "CMVideoFormatDescriptionCopyTagCollectionArray"), formatDescription, tagCollectionsOut, "CMVideoFormatDescriptionCopyTagCollectionArray");
     private static class Cache_CMMuxedFormatDescriptionCreate { internal static nint Value; }
-    public static int CMMuxedFormatDescriptionCreate(void* allocator, uint muxType, void* extensions, void** formatDescriptionOut) =>
+    public static int CMMuxedFormatDescriptionCreate(CoreFoundation.CFAllocatorRef allocator, uint muxType, CoreFoundation.CFDictionaryRef extensions, CoreMedia.CMFormatDescriptionRef* formatDescriptionOut) =>
         PommeAppKitDispatch.call_ptr_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CMMuxedFormatDescriptionCreate.Value, Native.Library, "CMMuxedFormatDescriptionCreate"), allocator, muxType, extensions, formatDescriptionOut, "CMMuxedFormatDescriptionCreate");
     private static class Cache_CMTextFormatDescriptionGetDisplayFlags { internal static nint Value; }
-    public static int CMTextFormatDescriptionGetDisplayFlags(void* desc, uint* displayFlagsOut) =>
+    public static int CMTextFormatDescriptionGetDisplayFlags(CoreMedia.CMFormatDescriptionRef desc, uint* displayFlagsOut) =>
         PommeAppKitDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CMTextFormatDescriptionGetDisplayFlags.Value, Native.Library, "CMTextFormatDescriptionGetDisplayFlags"), desc, displayFlagsOut, "CMTextFormatDescriptionGetDisplayFlags");
     private static class Cache_CMTextFormatDescriptionGetJustification { internal static nint Value; }
-    public static int CMTextFormatDescriptionGetJustification(void* desc, sbyte* horizontaJustificationlOut, sbyte* verticalJustificationOut) =>
+    public static int CMTextFormatDescriptionGetJustification(CoreMedia.CMFormatDescriptionRef desc, sbyte* horizontaJustificationlOut, sbyte* verticalJustificationOut) =>
         PommeAppKitDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CMTextFormatDescriptionGetJustification.Value, Native.Library, "CMTextFormatDescriptionGetJustification"), desc, horizontaJustificationlOut, verticalJustificationOut, "CMTextFormatDescriptionGetJustification");
     private static class Cache_CMTextFormatDescriptionGetDefaultTextBox { internal static nint Value; }
-    public static int CMTextFormatDescriptionGetDefaultTextBox(void* desc, byte originIsAtTopLeft, double heightOfTextTrack, CoreFoundation.CGRect* defaultTextBoxOut) =>
+    public static int CMTextFormatDescriptionGetDefaultTextBox(CoreMedia.CMFormatDescriptionRef desc, byte originIsAtTopLeft, double heightOfTextTrack, CoreFoundation.CGRect* defaultTextBoxOut) =>
         PommeAppKitDispatch.call_ptr_byte_double_ptr_int(ObjCRuntime.Export(ref Cache_CMTextFormatDescriptionGetDefaultTextBox.Value, Native.Library, "CMTextFormatDescriptionGetDefaultTextBox"), desc, originIsAtTopLeft, heightOfTextTrack, defaultTextBoxOut, "CMTextFormatDescriptionGetDefaultTextBox");
     private static class Cache_CMTextFormatDescriptionGetDefaultStyle { internal static nint Value; }
-    public static int CMTextFormatDescriptionGetDefaultStyle(void* desc, ushort* localFontIDOut, byte* boldOut, byte* italicOut, byte* underlineOut, double* fontSizeOut, double* colorComponentsOut) =>
+    public static int CMTextFormatDescriptionGetDefaultStyle(CoreMedia.CMFormatDescriptionRef desc, ushort* localFontIDOut, byte* boldOut, byte* italicOut, byte* underlineOut, double* fontSizeOut, double* colorComponentsOut) =>
         PommeAppKitDispatch.call_ptr_ptr_ptr_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CMTextFormatDescriptionGetDefaultStyle.Value, Native.Library, "CMTextFormatDescriptionGetDefaultStyle"), desc, localFontIDOut, boldOut, italicOut, underlineOut, fontSizeOut, colorComponentsOut, "CMTextFormatDescriptionGetDefaultStyle");
     private static class Cache_CMTextFormatDescriptionGetFontName { internal static nint Value; }
-    public static int CMTextFormatDescriptionGetFontName(void* desc, ushort localFontID, void** fontNameOut) =>
+    public static int CMTextFormatDescriptionGetFontName(CoreMedia.CMFormatDescriptionRef desc, ushort localFontID, CoreFoundation.CFStringRef* fontNameOut) =>
         PommeAppKitDispatch.call_ptr_ushort_ptr_int(ObjCRuntime.Export(ref Cache_CMTextFormatDescriptionGetFontName.Value, Native.Library, "CMTextFormatDescriptionGetFontName"), desc, localFontID, fontNameOut, "CMTextFormatDescriptionGetFontName");
     private static class Cache_CMTimeCodeFormatDescriptionCreate { internal static nint Value; }
-    public static int CMTimeCodeFormatDescriptionCreate(void* allocator, uint timeCodeFormatType, CoreMedia.CMTime frameDuration, uint frameQuanta, uint flags, void* extensions, void** formatDescriptionOut) =>
+    public static int CMTimeCodeFormatDescriptionCreate(CoreFoundation.CFAllocatorRef allocator, uint timeCodeFormatType, CoreMedia.CMTime frameDuration, uint frameQuanta, uint flags, CoreFoundation.CFDictionaryRef extensions, CoreMedia.CMFormatDescriptionRef* formatDescriptionOut) =>
         PommeAppKitDispatch.call_ptr_uint_CoreMedia_CMTime_uint_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CMTimeCodeFormatDescriptionCreate.Value, Native.Library, "CMTimeCodeFormatDescriptionCreate"), allocator, timeCodeFormatType, frameDuration, frameQuanta, flags, extensions, formatDescriptionOut, "CMTimeCodeFormatDescriptionCreate");
     private static class Cache_CMTimeCodeFormatDescriptionGetFrameDuration { internal static nint Value; }
-    public static CoreMedia.CMTime CMTimeCodeFormatDescriptionGetFrameDuration(void* timeCodeFormatDescription) =>
+    public static CoreMedia.CMTime CMTimeCodeFormatDescriptionGetFrameDuration(CoreMedia.CMFormatDescriptionRef timeCodeFormatDescription) =>
         PommeAppKitDispatch.call_ptr_CoreMedia_CMTime(ObjCRuntime.Export(ref Cache_CMTimeCodeFormatDescriptionGetFrameDuration.Value, Native.Library, "CMTimeCodeFormatDescriptionGetFrameDuration"), timeCodeFormatDescription, "CMTimeCodeFormatDescriptionGetFrameDuration");
     private static class Cache_CMTimeCodeFormatDescriptionGetFrameQuanta { internal static nint Value; }
-    public static uint CMTimeCodeFormatDescriptionGetFrameQuanta(void* timeCodeFormatDescription) =>
+    public static uint CMTimeCodeFormatDescriptionGetFrameQuanta(CoreMedia.CMFormatDescriptionRef timeCodeFormatDescription) =>
         PommeAppKitDispatch.call_ptr_uint(ObjCRuntime.Export(ref Cache_CMTimeCodeFormatDescriptionGetFrameQuanta.Value, Native.Library, "CMTimeCodeFormatDescriptionGetFrameQuanta"), timeCodeFormatDescription, "CMTimeCodeFormatDescriptionGetFrameQuanta");
     private static class Cache_CMTimeCodeFormatDescriptionGetTimeCodeFlags { internal static nint Value; }
-    public static uint CMTimeCodeFormatDescriptionGetTimeCodeFlags(void* desc) =>
+    public static uint CMTimeCodeFormatDescriptionGetTimeCodeFlags(CoreMedia.CMFormatDescriptionRef desc) =>
         PommeAppKitDispatch.call_ptr_uint(ObjCRuntime.Export(ref Cache_CMTimeCodeFormatDescriptionGetTimeCodeFlags.Value, Native.Library, "CMTimeCodeFormatDescriptionGetTimeCodeFlags"), desc, "CMTimeCodeFormatDescriptionGetTimeCodeFlags");
     private static class Cache_CMMetadataFormatDescriptionCreateWithKeys { internal static nint Value; }
-    public static int CMMetadataFormatDescriptionCreateWithKeys(void* allocator, uint metadataType, void* keys, void** formatDescriptionOut) =>
+    public static int CMMetadataFormatDescriptionCreateWithKeys(CoreFoundation.CFAllocatorRef allocator, uint metadataType, CoreFoundation.CFArrayRef keys, CoreMedia.CMFormatDescriptionRef* formatDescriptionOut) =>
         PommeAppKitDispatch.call_ptr_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CMMetadataFormatDescriptionCreateWithKeys.Value, Native.Library, "CMMetadataFormatDescriptionCreateWithKeys"), allocator, metadataType, keys, formatDescriptionOut, "CMMetadataFormatDescriptionCreateWithKeys");
     private static class Cache_CMMetadataFormatDescriptionCreateWithMetadataSpecifications { internal static nint Value; }
-    public static int CMMetadataFormatDescriptionCreateWithMetadataSpecifications(void* allocator, uint metadataType, void* metadataSpecifications, void** formatDescriptionOut) =>
+    public static int CMMetadataFormatDescriptionCreateWithMetadataSpecifications(CoreFoundation.CFAllocatorRef allocator, uint metadataType, CoreFoundation.CFArrayRef metadataSpecifications, CoreMedia.CMFormatDescriptionRef* formatDescriptionOut) =>
         PommeAppKitDispatch.call_ptr_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CMMetadataFormatDescriptionCreateWithMetadataSpecifications.Value, Native.Library, "CMMetadataFormatDescriptionCreateWithMetadataSpecifications"), allocator, metadataType, metadataSpecifications, formatDescriptionOut, "CMMetadataFormatDescriptionCreateWithMetadataSpecifications");
     private static class Cache_CMMetadataFormatDescriptionCreateWithMetadataFormatDescriptionAndMetadataSpecifications { internal static nint Value; }
-    public static int CMMetadataFormatDescriptionCreateWithMetadataFormatDescriptionAndMetadataSpecifications(void* allocator, void* sourceDescription, void* metadataSpecifications, void** formatDescriptionOut) =>
+    public static int CMMetadataFormatDescriptionCreateWithMetadataFormatDescriptionAndMetadataSpecifications(CoreFoundation.CFAllocatorRef allocator, CoreMedia.CMFormatDescriptionRef sourceDescription, CoreFoundation.CFArrayRef metadataSpecifications, CoreMedia.CMFormatDescriptionRef* formatDescriptionOut) =>
         PommeAppKitDispatch.call_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CMMetadataFormatDescriptionCreateWithMetadataFormatDescriptionAndMetadataSpecifications.Value, Native.Library, "CMMetadataFormatDescriptionCreateWithMetadataFormatDescriptionAndMetadataSpecifications"), allocator, sourceDescription, metadataSpecifications, formatDescriptionOut, "CMMetadataFormatDescriptionCreateWithMetadataFormatDescriptionAndMetadataSpecifications");
     private static class Cache_CMMetadataFormatDescriptionCreateByMergingMetadataFormatDescriptions { internal static nint Value; }
-    public static int CMMetadataFormatDescriptionCreateByMergingMetadataFormatDescriptions(void* allocator, void* sourceDescription, void* otherSourceDescription, void** formatDescriptionOut) =>
+    public static int CMMetadataFormatDescriptionCreateByMergingMetadataFormatDescriptions(CoreFoundation.CFAllocatorRef allocator, CoreMedia.CMFormatDescriptionRef sourceDescription, CoreMedia.CMFormatDescriptionRef otherSourceDescription, CoreMedia.CMFormatDescriptionRef* formatDescriptionOut) =>
         PommeAppKitDispatch.call_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CMMetadataFormatDescriptionCreateByMergingMetadataFormatDescriptions.Value, Native.Library, "CMMetadataFormatDescriptionCreateByMergingMetadataFormatDescriptions"), allocator, sourceDescription, otherSourceDescription, formatDescriptionOut, "CMMetadataFormatDescriptionCreateByMergingMetadataFormatDescriptions");
     private static class Cache_CMMetadataFormatDescriptionGetKeyWithLocalID { internal static nint Value; }
-    public static void* CMMetadataFormatDescriptionGetKeyWithLocalID(void* desc, uint localKeyID) =>
-        PommeAppKitDispatch.call_ptr_uint_ptr(ObjCRuntime.Export(ref Cache_CMMetadataFormatDescriptionGetKeyWithLocalID.Value, Native.Library, "CMMetadataFormatDescriptionGetKeyWithLocalID"), desc, localKeyID, "CMMetadataFormatDescriptionGetKeyWithLocalID");
+    public static CoreFoundation.CFDictionaryRef CMMetadataFormatDescriptionGetKeyWithLocalID(CoreMedia.CMFormatDescriptionRef desc, uint localKeyID) =>
+        (CoreFoundation.CFDictionaryRef)PommeAppKitDispatch.call_ptr_uint_ptr(ObjCRuntime.Export(ref Cache_CMMetadataFormatDescriptionGetKeyWithLocalID.Value, Native.Library, "CMMetadataFormatDescriptionGetKeyWithLocalID"), desc, localKeyID, "CMMetadataFormatDescriptionGetKeyWithLocalID");
     private static class Cache_CMMetadataFormatDescriptionGetIdentifiers { internal static nint Value; }
-    public static void* CMMetadataFormatDescriptionGetIdentifiers(void* desc) =>
-        PommeAppKitDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CMMetadataFormatDescriptionGetIdentifiers.Value, Native.Library, "CMMetadataFormatDescriptionGetIdentifiers"), desc, "CMMetadataFormatDescriptionGetIdentifiers");
+    public static CoreFoundation.CFArrayRef CMMetadataFormatDescriptionGetIdentifiers(CoreMedia.CMFormatDescriptionRef desc) =>
+        (CoreFoundation.CFArrayRef)PommeAppKitDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CMMetadataFormatDescriptionGetIdentifiers.Value, Native.Library, "CMMetadataFormatDescriptionGetIdentifiers"), desc, "CMMetadataFormatDescriptionGetIdentifiers");
     private static class Cache_CMSetAttachment { internal static nint Value; }
-    public static void CMSetAttachment(void* target, void* key, void* value, uint attachmentMode) =>
+    public static void CMSetAttachment(void* target, CoreFoundation.CFStringRef key, void* value, uint attachmentMode) =>
         PommeAppKitDispatch.call_ptr_ptr_ptr_uint_void(ObjCRuntime.Export(ref Cache_CMSetAttachment.Value, Native.Library, "CMSetAttachment"), target, key, value, attachmentMode, "CMSetAttachment");
     private static class Cache_CMGetAttachment { internal static nint Value; }
-    public static void* CMGetAttachment(void* target, void* key, uint* attachmentModeOut) =>
+    public static void* CMGetAttachment(void* target, CoreFoundation.CFStringRef key, uint* attachmentModeOut) =>
         PommeAppKitDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CMGetAttachment.Value, Native.Library, "CMGetAttachment"), target, key, attachmentModeOut, "CMGetAttachment");
     private static class Cache_CMRemoveAttachment { internal static nint Value; }
-    public static void CMRemoveAttachment(void* target, void* key) =>
+    public static void CMRemoveAttachment(void* target, CoreFoundation.CFStringRef key) =>
         PommeAppKitDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CMRemoveAttachment.Value, Native.Library, "CMRemoveAttachment"), target, key, "CMRemoveAttachment");
     private static class Cache_CMRemoveAllAttachments { internal static nint Value; }
     public static void CMRemoveAllAttachments(void* target) =>
         PommeAppKitDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_CMRemoveAllAttachments.Value, Native.Library, "CMRemoveAllAttachments"), target, "CMRemoveAllAttachments");
     private static class Cache_CMCopyDictionaryOfAttachments { internal static nint Value; }
-    public static void* CMCopyDictionaryOfAttachments(void* allocator, void* target, uint attachmentMode) =>
-        PommeAppKitDispatch.call_ptr_ptr_uint_ptr(ObjCRuntime.Export(ref Cache_CMCopyDictionaryOfAttachments.Value, Native.Library, "CMCopyDictionaryOfAttachments"), allocator, target, attachmentMode, "CMCopyDictionaryOfAttachments");
+    public static CoreFoundation.CFDictionaryRef CMCopyDictionaryOfAttachments(CoreFoundation.CFAllocatorRef allocator, void* target, uint attachmentMode) =>
+        (CoreFoundation.CFDictionaryRef)PommeAppKitDispatch.call_ptr_ptr_uint_ptr(ObjCRuntime.Export(ref Cache_CMCopyDictionaryOfAttachments.Value, Native.Library, "CMCopyDictionaryOfAttachments"), allocator, target, attachmentMode, "CMCopyDictionaryOfAttachments");
     private static class Cache_CMSetAttachments { internal static nint Value; }
-    public static void CMSetAttachments(void* target, void* theAttachments, uint attachmentMode) =>
+    public static void CMSetAttachments(void* target, CoreFoundation.CFDictionaryRef theAttachments, uint attachmentMode) =>
         PommeAppKitDispatch.call_ptr_ptr_uint_void(ObjCRuntime.Export(ref Cache_CMSetAttachments.Value, Native.Library, "CMSetAttachments"), target, theAttachments, attachmentMode, "CMSetAttachments");
     private static class Cache_CMPropagateAttachments { internal static nint Value; }
     public static void CMPropagateAttachments(void* source, void* destination) =>
         PommeAppKitDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CMPropagateAttachments.Value, Native.Library, "CMPropagateAttachments"), source, destination, "CMPropagateAttachments");
     private static class Cache_CMBlockBufferCreateEmpty { internal static nint Value; }
-    public static int CMBlockBufferCreateEmpty(void* structureAllocator, uint subBlockCapacity, uint flags, void** blockBufferOut) =>
+    public static int CMBlockBufferCreateEmpty(CoreFoundation.CFAllocatorRef structureAllocator, uint subBlockCapacity, uint flags, CoreMedia.CMBlockBufferRef* blockBufferOut) =>
         PommeAppKitDispatch.call_ptr_uint_uint_ptr_int(ObjCRuntime.Export(ref Cache_CMBlockBufferCreateEmpty.Value, Native.Library, "CMBlockBufferCreateEmpty"), structureAllocator, subBlockCapacity, flags, blockBufferOut, "CMBlockBufferCreateEmpty");
     private static class Cache_CMBlockBufferCreateWithMemoryBlock { internal static nint Value; }
-    public static int CMBlockBufferCreateWithMemoryBlock(void* structureAllocator, void* memoryBlock, nuint blockLength, void* blockAllocator, CoreMedia.CMBlockBufferCustomBlockSource* customBlockSource, nuint offsetToData, nuint dataLength, uint flags, void** blockBufferOut) =>
+    public static int CMBlockBufferCreateWithMemoryBlock(CoreFoundation.CFAllocatorRef structureAllocator, void* memoryBlock, nuint blockLength, CoreFoundation.CFAllocatorRef blockAllocator, CoreMedia.CMBlockBufferCustomBlockSource* customBlockSource, nuint offsetToData, nuint dataLength, uint flags, CoreMedia.CMBlockBufferRef* blockBufferOut) =>
         PommeAppKitDispatch.call_ptr_ptr_nuint_ptr_ptr_nuint_nuint_uint_ptr_int(ObjCRuntime.Export(ref Cache_CMBlockBufferCreateWithMemoryBlock.Value, Native.Library, "CMBlockBufferCreateWithMemoryBlock"), structureAllocator, memoryBlock, blockLength, blockAllocator, customBlockSource, offsetToData, dataLength, flags, blockBufferOut, "CMBlockBufferCreateWithMemoryBlock");
     private static class Cache_CMBlockBufferCreateWithBufferReference { internal static nint Value; }
-    public static int CMBlockBufferCreateWithBufferReference(void* structureAllocator, void* bufferReference, nuint offsetToData, nuint dataLength, uint flags, void** blockBufferOut) =>
+    public static int CMBlockBufferCreateWithBufferReference(CoreFoundation.CFAllocatorRef structureAllocator, CoreMedia.CMBlockBufferRef bufferReference, nuint offsetToData, nuint dataLength, uint flags, CoreMedia.CMBlockBufferRef* blockBufferOut) =>
         PommeAppKitDispatch.call_ptr_ptr_nuint_nuint_uint_ptr_int(ObjCRuntime.Export(ref Cache_CMBlockBufferCreateWithBufferReference.Value, Native.Library, "CMBlockBufferCreateWithBufferReference"), structureAllocator, bufferReference, offsetToData, dataLength, flags, blockBufferOut, "CMBlockBufferCreateWithBufferReference");
     private static class Cache_CMBlockBufferCreateContiguous { internal static nint Value; }
-    public static int CMBlockBufferCreateContiguous(void* structureAllocator, void* sourceBuffer, void* blockAllocator, CoreMedia.CMBlockBufferCustomBlockSource* customBlockSource, nuint offsetToData, nuint dataLength, uint flags, void** blockBufferOut) =>
+    public static int CMBlockBufferCreateContiguous(CoreFoundation.CFAllocatorRef structureAllocator, CoreMedia.CMBlockBufferRef sourceBuffer, CoreFoundation.CFAllocatorRef blockAllocator, CoreMedia.CMBlockBufferCustomBlockSource* customBlockSource, nuint offsetToData, nuint dataLength, uint flags, CoreMedia.CMBlockBufferRef* blockBufferOut) =>
         PommeAppKitDispatch.call_ptr_ptr_ptr_ptr_nuint_nuint_uint_ptr_int(ObjCRuntime.Export(ref Cache_CMBlockBufferCreateContiguous.Value, Native.Library, "CMBlockBufferCreateContiguous"), structureAllocator, sourceBuffer, blockAllocator, customBlockSource, offsetToData, dataLength, flags, blockBufferOut, "CMBlockBufferCreateContiguous");
     private static class Cache_CMBlockBufferGetTypeID { internal static nint Value; }
     public static ulong CMBlockBufferGetTypeID() =>
         PommeAppKitDispatch.call_ulong(ObjCRuntime.Export(ref Cache_CMBlockBufferGetTypeID.Value, Native.Library, "CMBlockBufferGetTypeID"), "CMBlockBufferGetTypeID");
     private static class Cache_CMBlockBufferAppendMemoryBlock { internal static nint Value; }
-    public static int CMBlockBufferAppendMemoryBlock(void* theBuffer, void* memoryBlock, nuint blockLength, void* blockAllocator, CoreMedia.CMBlockBufferCustomBlockSource* customBlockSource, nuint offsetToData, nuint dataLength, uint flags) =>
+    public static int CMBlockBufferAppendMemoryBlock(CoreMedia.CMBlockBufferRef theBuffer, void* memoryBlock, nuint blockLength, CoreFoundation.CFAllocatorRef blockAllocator, CoreMedia.CMBlockBufferCustomBlockSource* customBlockSource, nuint offsetToData, nuint dataLength, uint flags) =>
         PommeAppKitDispatch.call_ptr_ptr_nuint_ptr_ptr_nuint_nuint_uint_int(ObjCRuntime.Export(ref Cache_CMBlockBufferAppendMemoryBlock.Value, Native.Library, "CMBlockBufferAppendMemoryBlock"), theBuffer, memoryBlock, blockLength, blockAllocator, customBlockSource, offsetToData, dataLength, flags, "CMBlockBufferAppendMemoryBlock");
     private static class Cache_CMBlockBufferAppendBufferReference { internal static nint Value; }
-    public static int CMBlockBufferAppendBufferReference(void* theBuffer, void* targetBBuf, nuint offsetToData, nuint dataLength, uint flags) =>
+    public static int CMBlockBufferAppendBufferReference(CoreMedia.CMBlockBufferRef theBuffer, CoreMedia.CMBlockBufferRef targetBBuf, nuint offsetToData, nuint dataLength, uint flags) =>
         PommeAppKitDispatch.call_ptr_ptr_nuint_nuint_uint_int(ObjCRuntime.Export(ref Cache_CMBlockBufferAppendBufferReference.Value, Native.Library, "CMBlockBufferAppendBufferReference"), theBuffer, targetBBuf, offsetToData, dataLength, flags, "CMBlockBufferAppendBufferReference");
     private static class Cache_CMBlockBufferAssureBlockMemory { internal static nint Value; }
-    public static int CMBlockBufferAssureBlockMemory(void* theBuffer) =>
+    public static int CMBlockBufferAssureBlockMemory(CoreMedia.CMBlockBufferRef theBuffer) =>
         PommeAppKitDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_CMBlockBufferAssureBlockMemory.Value, Native.Library, "CMBlockBufferAssureBlockMemory"), theBuffer, "CMBlockBufferAssureBlockMemory");
     private static class Cache_CMBlockBufferAccessDataBytes { internal static nint Value; }
-    public static int CMBlockBufferAccessDataBytes(void* theBuffer, nuint offset, nuint length, void* temporaryBlock, sbyte** returnedPointerOut) =>
+    public static int CMBlockBufferAccessDataBytes(CoreMedia.CMBlockBufferRef theBuffer, nuint offset, nuint length, void* temporaryBlock, sbyte** returnedPointerOut) =>
         PommeAppKitDispatch.call_ptr_nuint_nuint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CMBlockBufferAccessDataBytes.Value, Native.Library, "CMBlockBufferAccessDataBytes"), theBuffer, offset, length, temporaryBlock, returnedPointerOut, "CMBlockBufferAccessDataBytes");
     private static class Cache_CMBlockBufferCopyDataBytes { internal static nint Value; }
-    public static int CMBlockBufferCopyDataBytes(void* theSourceBuffer, nuint offsetToData, nuint dataLength, void* destination) =>
+    public static int CMBlockBufferCopyDataBytes(CoreMedia.CMBlockBufferRef theSourceBuffer, nuint offsetToData, nuint dataLength, void* destination) =>
         PommeAppKitDispatch.call_ptr_nuint_nuint_ptr_int(ObjCRuntime.Export(ref Cache_CMBlockBufferCopyDataBytes.Value, Native.Library, "CMBlockBufferCopyDataBytes"), theSourceBuffer, offsetToData, dataLength, destination, "CMBlockBufferCopyDataBytes");
     private static class Cache_CMBlockBufferReplaceDataBytes { internal static nint Value; }
-    public static int CMBlockBufferReplaceDataBytes(void* sourceBytes, void* destinationBuffer, nuint offsetIntoDestination, nuint dataLength) =>
+    public static int CMBlockBufferReplaceDataBytes(void* sourceBytes, CoreMedia.CMBlockBufferRef destinationBuffer, nuint offsetIntoDestination, nuint dataLength) =>
         PommeAppKitDispatch.call_ptr_ptr_nuint_nuint_int(ObjCRuntime.Export(ref Cache_CMBlockBufferReplaceDataBytes.Value, Native.Library, "CMBlockBufferReplaceDataBytes"), sourceBytes, destinationBuffer, offsetIntoDestination, dataLength, "CMBlockBufferReplaceDataBytes");
     private static class Cache_CMBlockBufferFillDataBytes { internal static nint Value; }
-    public static int CMBlockBufferFillDataBytes(sbyte fillByte, void* destinationBuffer, nuint offsetIntoDestination, nuint dataLength) =>
+    public static int CMBlockBufferFillDataBytes(sbyte fillByte, CoreMedia.CMBlockBufferRef destinationBuffer, nuint offsetIntoDestination, nuint dataLength) =>
         PommeAppKitDispatch.call_sbyte_ptr_nuint_nuint_int(ObjCRuntime.Export(ref Cache_CMBlockBufferFillDataBytes.Value, Native.Library, "CMBlockBufferFillDataBytes"), fillByte, destinationBuffer, offsetIntoDestination, dataLength, "CMBlockBufferFillDataBytes");
     private static class Cache_CMBlockBufferGetDataPointer { internal static nint Value; }
-    public static int CMBlockBufferGetDataPointer(void* theBuffer, nuint offset, nuint* lengthAtOffsetOut, nuint* totalLengthOut, sbyte** dataPointerOut) =>
+    public static int CMBlockBufferGetDataPointer(CoreMedia.CMBlockBufferRef theBuffer, nuint offset, nuint* lengthAtOffsetOut, nuint* totalLengthOut, sbyte** dataPointerOut) =>
         PommeAppKitDispatch.call_ptr_nuint_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CMBlockBufferGetDataPointer.Value, Native.Library, "CMBlockBufferGetDataPointer"), theBuffer, offset, lengthAtOffsetOut, totalLengthOut, dataPointerOut, "CMBlockBufferGetDataPointer");
     private static class Cache_CMBlockBufferGetDataLength { internal static nint Value; }
-    public static nuint CMBlockBufferGetDataLength(void* theBuffer) =>
+    public static nuint CMBlockBufferGetDataLength(CoreMedia.CMBlockBufferRef theBuffer) =>
         PommeAppKitDispatch.call_ptr_nuint(ObjCRuntime.Export(ref Cache_CMBlockBufferGetDataLength.Value, Native.Library, "CMBlockBufferGetDataLength"), theBuffer, "CMBlockBufferGetDataLength");
     private static class Cache_CMBlockBufferIsRangeContiguous { internal static nint Value; }
-    public static byte CMBlockBufferIsRangeContiguous(void* theBuffer, nuint offset, nuint length) =>
+    public static byte CMBlockBufferIsRangeContiguous(CoreMedia.CMBlockBufferRef theBuffer, nuint offset, nuint length) =>
         PommeAppKitDispatch.call_ptr_nuint_nuint_byte(ObjCRuntime.Export(ref Cache_CMBlockBufferIsRangeContiguous.Value, Native.Library, "CMBlockBufferIsRangeContiguous"), theBuffer, offset, length, "CMBlockBufferIsRangeContiguous");
     private static class Cache_CMBlockBufferIsEmpty { internal static nint Value; }
-    public static byte CMBlockBufferIsEmpty(void* theBuffer) =>
+    public static byte CMBlockBufferIsEmpty(CoreMedia.CMBlockBufferRef theBuffer) =>
         PommeAppKitDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_CMBlockBufferIsEmpty.Value, Native.Library, "CMBlockBufferIsEmpty"), theBuffer, "CMBlockBufferIsEmpty");
     private static class Cache_CMSampleBufferCreate { internal static nint Value; }
-    public static int CMSampleBufferCreate(void* allocator, void* dataBuffer, byte dataReady, void* makeDataReadyCallback, void* makeDataReadyRefcon, void* formatDescription, long numSamples, long numSampleTimingEntries, CoreMedia.CMSampleTimingInfo* sampleTimingArray, long numSampleSizeEntries, nuint* sampleSizeArray, void** sampleBufferOut) =>
+    public static int CMSampleBufferCreate(CoreFoundation.CFAllocatorRef allocator, CoreMedia.CMBlockBufferRef dataBuffer, byte dataReady, void* makeDataReadyCallback, void* makeDataReadyRefcon, CoreMedia.CMFormatDescriptionRef formatDescription, long numSamples, long numSampleTimingEntries, CoreMedia.CMSampleTimingInfo* sampleTimingArray, long numSampleSizeEntries, nuint* sampleSizeArray, CoreMedia.CMSampleBufferRef* sampleBufferOut) =>
         PommeAppKitDispatch.call_ptr_ptr_byte_ptr_ptr_ptr_long_long_ptr_long_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CMSampleBufferCreate.Value, Native.Library, "CMSampleBufferCreate"), allocator, dataBuffer, dataReady, makeDataReadyCallback, makeDataReadyRefcon, formatDescription, numSamples, numSampleTimingEntries, sampleTimingArray, numSampleSizeEntries, sampleSizeArray, sampleBufferOut, "CMSampleBufferCreate");
     private static class Cache_CMSampleBufferCreateWithMakeDataReadyHandler { internal static nint Value; }
-    public static int CMSampleBufferCreateWithMakeDataReadyHandler(void* allocator, void* dataBuffer, byte dataReady, void* formatDescription, long numSamples, long numSampleTimingEntries, CoreMedia.CMSampleTimingInfo* sampleTimingArray, long numSampleSizeEntries, nuint* sampleSizeArray, void** sampleBufferOut, nint makeDataReadyHandler) =>
+    public static int CMSampleBufferCreateWithMakeDataReadyHandler(CoreFoundation.CFAllocatorRef allocator, CoreMedia.CMBlockBufferRef dataBuffer, byte dataReady, CoreMedia.CMFormatDescriptionRef formatDescription, long numSamples, long numSampleTimingEntries, CoreMedia.CMSampleTimingInfo* sampleTimingArray, long numSampleSizeEntries, nuint* sampleSizeArray, CoreMedia.CMSampleBufferRef* sampleBufferOut, nint makeDataReadyHandler) =>
         PommeAppKitDispatch.call_ptr_ptr_byte_ptr_long_long_ptr_long_ptr_ptr_nint_int(ObjCRuntime.Export(ref Cache_CMSampleBufferCreateWithMakeDataReadyHandler.Value, Native.Library, "CMSampleBufferCreateWithMakeDataReadyHandler"), allocator, dataBuffer, dataReady, formatDescription, numSamples, numSampleTimingEntries, sampleTimingArray, numSampleSizeEntries, sampleSizeArray, sampleBufferOut, makeDataReadyHandler, "CMSampleBufferCreateWithMakeDataReadyHandler");
     private static class Cache_CMSampleBufferCreateReady { internal static nint Value; }
-    public static int CMSampleBufferCreateReady(void* allocator, void* dataBuffer, void* formatDescription, long numSamples, long numSampleTimingEntries, CoreMedia.CMSampleTimingInfo* sampleTimingArray, long numSampleSizeEntries, nuint* sampleSizeArray, void** sampleBufferOut) =>
+    public static int CMSampleBufferCreateReady(CoreFoundation.CFAllocatorRef allocator, CoreMedia.CMBlockBufferRef dataBuffer, CoreMedia.CMFormatDescriptionRef formatDescription, long numSamples, long numSampleTimingEntries, CoreMedia.CMSampleTimingInfo* sampleTimingArray, long numSampleSizeEntries, nuint* sampleSizeArray, CoreMedia.CMSampleBufferRef* sampleBufferOut) =>
         PommeAppKitDispatch.call_ptr_ptr_ptr_long_long_ptr_long_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CMSampleBufferCreateReady.Value, Native.Library, "CMSampleBufferCreateReady"), allocator, dataBuffer, formatDescription, numSamples, numSampleTimingEntries, sampleTimingArray, numSampleSizeEntries, sampleSizeArray, sampleBufferOut, "CMSampleBufferCreateReady");
     private static class Cache_CMAudioSampleBufferCreateWithPacketDescriptions { internal static nint Value; }
-    public static int CMAudioSampleBufferCreateWithPacketDescriptions(void* allocator, void* dataBuffer, byte dataReady, void* makeDataReadyCallback, void* makeDataReadyRefcon, void* formatDescription, long numSamples, CoreMedia.CMTime presentationTimeStamp, CoreAudioTypes.AudioStreamPacketDescription* packetDescriptions, void** sampleBufferOut) =>
+    public static int CMAudioSampleBufferCreateWithPacketDescriptions(CoreFoundation.CFAllocatorRef allocator, CoreMedia.CMBlockBufferRef dataBuffer, byte dataReady, void* makeDataReadyCallback, void* makeDataReadyRefcon, CoreMedia.CMFormatDescriptionRef formatDescription, long numSamples, CoreMedia.CMTime presentationTimeStamp, CoreAudioTypes.AudioStreamPacketDescription* packetDescriptions, CoreMedia.CMSampleBufferRef* sampleBufferOut) =>
         PommeAppKitDispatch.call_ptr_ptr_byte_ptr_ptr_ptr_long_CoreMedia_CMTime_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CMAudioSampleBufferCreateWithPacketDescriptions.Value, Native.Library, "CMAudioSampleBufferCreateWithPacketDescriptions"), allocator, dataBuffer, dataReady, makeDataReadyCallback, makeDataReadyRefcon, formatDescription, numSamples, presentationTimeStamp, packetDescriptions, sampleBufferOut, "CMAudioSampleBufferCreateWithPacketDescriptions");
     private static class Cache_CMAudioSampleBufferCreateWithPacketDescriptionsAndMakeDataReadyHandler { internal static nint Value; }
-    public static int CMAudioSampleBufferCreateWithPacketDescriptionsAndMakeDataReadyHandler(void* allocator, void* dataBuffer, byte dataReady, void* formatDescription, long numSamples, CoreMedia.CMTime presentationTimeStamp, CoreAudioTypes.AudioStreamPacketDescription* packetDescriptions, void** sampleBufferOut, nint makeDataReadyHandler) =>
+    public static int CMAudioSampleBufferCreateWithPacketDescriptionsAndMakeDataReadyHandler(CoreFoundation.CFAllocatorRef allocator, CoreMedia.CMBlockBufferRef dataBuffer, byte dataReady, CoreMedia.CMFormatDescriptionRef formatDescription, long numSamples, CoreMedia.CMTime presentationTimeStamp, CoreAudioTypes.AudioStreamPacketDescription* packetDescriptions, CoreMedia.CMSampleBufferRef* sampleBufferOut, nint makeDataReadyHandler) =>
         PommeAppKitDispatch.call_ptr_ptr_byte_ptr_long_CoreMedia_CMTime_ptr_ptr_nint_int(ObjCRuntime.Export(ref Cache_CMAudioSampleBufferCreateWithPacketDescriptionsAndMakeDataReadyHandler.Value, Native.Library, "CMAudioSampleBufferCreateWithPacketDescriptionsAndMakeDataReadyHandler"), allocator, dataBuffer, dataReady, formatDescription, numSamples, presentationTimeStamp, packetDescriptions, sampleBufferOut, makeDataReadyHandler, "CMAudioSampleBufferCreateWithPacketDescriptionsAndMakeDataReadyHandler");
     private static class Cache_CMAudioSampleBufferCreateReadyWithPacketDescriptions { internal static nint Value; }
-    public static int CMAudioSampleBufferCreateReadyWithPacketDescriptions(void* allocator, void* dataBuffer, void* formatDescription, long numSamples, CoreMedia.CMTime presentationTimeStamp, CoreAudioTypes.AudioStreamPacketDescription* packetDescriptions, void** sampleBufferOut) =>
+    public static int CMAudioSampleBufferCreateReadyWithPacketDescriptions(CoreFoundation.CFAllocatorRef allocator, CoreMedia.CMBlockBufferRef dataBuffer, CoreMedia.CMFormatDescriptionRef formatDescription, long numSamples, CoreMedia.CMTime presentationTimeStamp, CoreAudioTypes.AudioStreamPacketDescription* packetDescriptions, CoreMedia.CMSampleBufferRef* sampleBufferOut) =>
         PommeAppKitDispatch.call_ptr_ptr_ptr_long_CoreMedia_CMTime_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CMAudioSampleBufferCreateReadyWithPacketDescriptions.Value, Native.Library, "CMAudioSampleBufferCreateReadyWithPacketDescriptions"), allocator, dataBuffer, formatDescription, numSamples, presentationTimeStamp, packetDescriptions, sampleBufferOut, "CMAudioSampleBufferCreateReadyWithPacketDescriptions");
     private static class Cache_CMSampleBufferCreateForImageBuffer { internal static nint Value; }
-    public static int CMSampleBufferCreateForImageBuffer(void* allocator, void* imageBuffer, byte dataReady, void* makeDataReadyCallback, void* makeDataReadyRefcon, void* formatDescription, CoreMedia.CMSampleTimingInfo* sampleTiming, void** sampleBufferOut) =>
+    public static int CMSampleBufferCreateForImageBuffer(CoreFoundation.CFAllocatorRef allocator, CoreVideo.CVBufferRef imageBuffer, byte dataReady, void* makeDataReadyCallback, void* makeDataReadyRefcon, CoreMedia.CMFormatDescriptionRef formatDescription, CoreMedia.CMSampleTimingInfo* sampleTiming, CoreMedia.CMSampleBufferRef* sampleBufferOut) =>
         PommeAppKitDispatch.call_ptr_ptr_byte_ptr_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CMSampleBufferCreateForImageBuffer.Value, Native.Library, "CMSampleBufferCreateForImageBuffer"), allocator, imageBuffer, dataReady, makeDataReadyCallback, makeDataReadyRefcon, formatDescription, sampleTiming, sampleBufferOut, "CMSampleBufferCreateForImageBuffer");
     private static class Cache_CMSampleBufferCreateForImageBufferWithMakeDataReadyHandler { internal static nint Value; }
-    public static int CMSampleBufferCreateForImageBufferWithMakeDataReadyHandler(void* allocator, void* imageBuffer, byte dataReady, void* formatDescription, CoreMedia.CMSampleTimingInfo* sampleTiming, void** sampleBufferOut, nint makeDataReadyHandler) =>
+    public static int CMSampleBufferCreateForImageBufferWithMakeDataReadyHandler(CoreFoundation.CFAllocatorRef allocator, CoreVideo.CVBufferRef imageBuffer, byte dataReady, CoreMedia.CMFormatDescriptionRef formatDescription, CoreMedia.CMSampleTimingInfo* sampleTiming, CoreMedia.CMSampleBufferRef* sampleBufferOut, nint makeDataReadyHandler) =>
         PommeAppKitDispatch.call_ptr_ptr_byte_ptr_ptr_ptr_nint_int(ObjCRuntime.Export(ref Cache_CMSampleBufferCreateForImageBufferWithMakeDataReadyHandler.Value, Native.Library, "CMSampleBufferCreateForImageBufferWithMakeDataReadyHandler"), allocator, imageBuffer, dataReady, formatDescription, sampleTiming, sampleBufferOut, makeDataReadyHandler, "CMSampleBufferCreateForImageBufferWithMakeDataReadyHandler");
     private static class Cache_CMSampleBufferCreateReadyWithImageBuffer { internal static nint Value; }
-    public static int CMSampleBufferCreateReadyWithImageBuffer(void* allocator, void* imageBuffer, void* formatDescription, CoreMedia.CMSampleTimingInfo* sampleTiming, void** sampleBufferOut) =>
+    public static int CMSampleBufferCreateReadyWithImageBuffer(CoreFoundation.CFAllocatorRef allocator, CoreVideo.CVBufferRef imageBuffer, CoreMedia.CMFormatDescriptionRef formatDescription, CoreMedia.CMSampleTimingInfo* sampleTiming, CoreMedia.CMSampleBufferRef* sampleBufferOut) =>
         PommeAppKitDispatch.call_ptr_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CMSampleBufferCreateReadyWithImageBuffer.Value, Native.Library, "CMSampleBufferCreateReadyWithImageBuffer"), allocator, imageBuffer, formatDescription, sampleTiming, sampleBufferOut, "CMSampleBufferCreateReadyWithImageBuffer");
     private static class Cache_CMSampleBufferCreateCopy { internal static nint Value; }
-    public static int CMSampleBufferCreateCopy(void* allocator, void* sbuf, void** sampleBufferOut) =>
+    public static int CMSampleBufferCreateCopy(CoreFoundation.CFAllocatorRef allocator, CoreMedia.CMSampleBufferRef sbuf, CoreMedia.CMSampleBufferRef* sampleBufferOut) =>
         PommeAppKitDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CMSampleBufferCreateCopy.Value, Native.Library, "CMSampleBufferCreateCopy"), allocator, sbuf, sampleBufferOut, "CMSampleBufferCreateCopy");
     private static class Cache_CMSampleBufferCreateCopyWithNewTiming { internal static nint Value; }
-    public static int CMSampleBufferCreateCopyWithNewTiming(void* allocator, void* originalSBuf, long numSampleTimingEntries, CoreMedia.CMSampleTimingInfo* sampleTimingArray, void** sampleBufferOut) =>
+    public static int CMSampleBufferCreateCopyWithNewTiming(CoreFoundation.CFAllocatorRef allocator, CoreMedia.CMSampleBufferRef originalSBuf, long numSampleTimingEntries, CoreMedia.CMSampleTimingInfo* sampleTimingArray, CoreMedia.CMSampleBufferRef* sampleBufferOut) =>
         PommeAppKitDispatch.call_ptr_ptr_long_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CMSampleBufferCreateCopyWithNewTiming.Value, Native.Library, "CMSampleBufferCreateCopyWithNewTiming"), allocator, originalSBuf, numSampleTimingEntries, sampleTimingArray, sampleBufferOut, "CMSampleBufferCreateCopyWithNewTiming");
     private static class Cache_CMSampleBufferCopySampleBufferForRange { internal static nint Value; }
-    public static int CMSampleBufferCopySampleBufferForRange(void* allocator, void* sbuf, CoreFoundation.CFRange sampleRange, void** sampleBufferOut) =>
+    public static int CMSampleBufferCopySampleBufferForRange(CoreFoundation.CFAllocatorRef allocator, CoreMedia.CMSampleBufferRef sbuf, CoreFoundation.CFRange sampleRange, CoreMedia.CMSampleBufferRef* sampleBufferOut) =>
         PommeAppKitDispatch.call_ptr_ptr_CoreFoundation_CFRange_ptr_int(ObjCRuntime.Export(ref Cache_CMSampleBufferCopySampleBufferForRange.Value, Native.Library, "CMSampleBufferCopySampleBufferForRange"), allocator, sbuf, sampleRange, sampleBufferOut, "CMSampleBufferCopySampleBufferForRange");
     private static class Cache_CMSampleBufferGetTypeID { internal static nint Value; }
     public static ulong CMSampleBufferGetTypeID() =>
         PommeAppKitDispatch.call_ulong(ObjCRuntime.Export(ref Cache_CMSampleBufferGetTypeID.Value, Native.Library, "CMSampleBufferGetTypeID"), "CMSampleBufferGetTypeID");
     private static class Cache_CMSampleBufferSetDataBuffer { internal static nint Value; }
-    public static int CMSampleBufferSetDataBuffer(void* sbuf, void* dataBuffer) =>
+    public static int CMSampleBufferSetDataBuffer(CoreMedia.CMSampleBufferRef sbuf, CoreMedia.CMBlockBufferRef dataBuffer) =>
         PommeAppKitDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CMSampleBufferSetDataBuffer.Value, Native.Library, "CMSampleBufferSetDataBuffer"), sbuf, dataBuffer, "CMSampleBufferSetDataBuffer");
     private static class Cache_CMSampleBufferGetDataBuffer { internal static nint Value; }
-    public static void* CMSampleBufferGetDataBuffer(void* sbuf) =>
-        PommeAppKitDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CMSampleBufferGetDataBuffer.Value, Native.Library, "CMSampleBufferGetDataBuffer"), sbuf, "CMSampleBufferGetDataBuffer");
+    public static CoreMedia.CMBlockBufferRef CMSampleBufferGetDataBuffer(CoreMedia.CMSampleBufferRef sbuf) =>
+        (CoreMedia.CMBlockBufferRef)PommeAppKitDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CMSampleBufferGetDataBuffer.Value, Native.Library, "CMSampleBufferGetDataBuffer"), sbuf, "CMSampleBufferGetDataBuffer");
     private static class Cache_CMSampleBufferGetImageBuffer { internal static nint Value; }
-    public static void* CMSampleBufferGetImageBuffer(void* sbuf) =>
-        PommeAppKitDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CMSampleBufferGetImageBuffer.Value, Native.Library, "CMSampleBufferGetImageBuffer"), sbuf, "CMSampleBufferGetImageBuffer");
+    public static CoreVideo.CVBufferRef CMSampleBufferGetImageBuffer(CoreMedia.CMSampleBufferRef sbuf) =>
+        (CoreVideo.CVBufferRef)PommeAppKitDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CMSampleBufferGetImageBuffer.Value, Native.Library, "CMSampleBufferGetImageBuffer"), sbuf, "CMSampleBufferGetImageBuffer");
     private static class Cache_CMSampleBufferSetDataBufferFromAudioBufferList { internal static nint Value; }
-    public static int CMSampleBufferSetDataBufferFromAudioBufferList(void* sbuf, void* blockBufferStructureAllocator, void* blockBufferBlockAllocator, uint flags, CoreAudioTypes.AudioBufferList* bufferList) =>
+    public static int CMSampleBufferSetDataBufferFromAudioBufferList(CoreMedia.CMSampleBufferRef sbuf, CoreFoundation.CFAllocatorRef blockBufferStructureAllocator, CoreFoundation.CFAllocatorRef blockBufferBlockAllocator, uint flags, CoreAudioTypes.AudioBufferList* bufferList) =>
         PommeAppKitDispatch.call_ptr_ptr_ptr_uint_ptr_int(ObjCRuntime.Export(ref Cache_CMSampleBufferSetDataBufferFromAudioBufferList.Value, Native.Library, "CMSampleBufferSetDataBufferFromAudioBufferList"), sbuf, blockBufferStructureAllocator, blockBufferBlockAllocator, flags, bufferList, "CMSampleBufferSetDataBufferFromAudioBufferList");
     private static class Cache_CMSampleBufferGetAudioBufferListWithRetainedBlockBuffer { internal static nint Value; }
-    public static int CMSampleBufferGetAudioBufferListWithRetainedBlockBuffer(void* sbuf, nuint* bufferListSizeNeededOut, CoreAudioTypes.AudioBufferList* bufferListOut, nuint bufferListSize, void* blockBufferStructureAllocator, void* blockBufferBlockAllocator, uint flags, void** blockBufferOut) =>
+    public static int CMSampleBufferGetAudioBufferListWithRetainedBlockBuffer(CoreMedia.CMSampleBufferRef sbuf, nuint* bufferListSizeNeededOut, CoreAudioTypes.AudioBufferList* bufferListOut, nuint bufferListSize, CoreFoundation.CFAllocatorRef blockBufferStructureAllocator, CoreFoundation.CFAllocatorRef blockBufferBlockAllocator, uint flags, CoreMedia.CMBlockBufferRef* blockBufferOut) =>
         PommeAppKitDispatch.call_ptr_ptr_ptr_nuint_ptr_ptr_uint_ptr_int(ObjCRuntime.Export(ref Cache_CMSampleBufferGetAudioBufferListWithRetainedBlockBuffer.Value, Native.Library, "CMSampleBufferGetAudioBufferListWithRetainedBlockBuffer"), sbuf, bufferListSizeNeededOut, bufferListOut, bufferListSize, blockBufferStructureAllocator, blockBufferBlockAllocator, flags, blockBufferOut, "CMSampleBufferGetAudioBufferListWithRetainedBlockBuffer");
     private static class Cache_CMSampleBufferGetAudioStreamPacketDescriptions { internal static nint Value; }
-    public static int CMSampleBufferGetAudioStreamPacketDescriptions(void* sbuf, nuint packetDescriptionsSize, CoreAudioTypes.AudioStreamPacketDescription* packetDescriptionsOut, nuint* packetDescriptionsSizeNeededOut) =>
+    public static int CMSampleBufferGetAudioStreamPacketDescriptions(CoreMedia.CMSampleBufferRef sbuf, nuint packetDescriptionsSize, CoreAudioTypes.AudioStreamPacketDescription* packetDescriptionsOut, nuint* packetDescriptionsSizeNeededOut) =>
         PommeAppKitDispatch.call_ptr_nuint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CMSampleBufferGetAudioStreamPacketDescriptions.Value, Native.Library, "CMSampleBufferGetAudioStreamPacketDescriptions"), sbuf, packetDescriptionsSize, packetDescriptionsOut, packetDescriptionsSizeNeededOut, "CMSampleBufferGetAudioStreamPacketDescriptions");
     private static class Cache_CMSampleBufferGetAudioStreamPacketDescriptionsPtr { internal static nint Value; }
-    public static int CMSampleBufferGetAudioStreamPacketDescriptionsPtr(void* sbuf, CoreAudioTypes.AudioStreamPacketDescription** packetDescriptionsPointerOut, nuint* packetDescriptionsSizeOut) =>
+    public static int CMSampleBufferGetAudioStreamPacketDescriptionsPtr(CoreMedia.CMSampleBufferRef sbuf, CoreAudioTypes.AudioStreamPacketDescription** packetDescriptionsPointerOut, nuint* packetDescriptionsSizeOut) =>
         PommeAppKitDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CMSampleBufferGetAudioStreamPacketDescriptionsPtr.Value, Native.Library, "CMSampleBufferGetAudioStreamPacketDescriptionsPtr"), sbuf, packetDescriptionsPointerOut, packetDescriptionsSizeOut, "CMSampleBufferGetAudioStreamPacketDescriptionsPtr");
     private static class Cache_CMSampleBufferCopyPCMDataIntoAudioBufferList { internal static nint Value; }
-    public static int CMSampleBufferCopyPCMDataIntoAudioBufferList(void* sbuf, int frameOffset, int numFrames, CoreAudioTypes.AudioBufferList* bufferList) =>
+    public static int CMSampleBufferCopyPCMDataIntoAudioBufferList(CoreMedia.CMSampleBufferRef sbuf, int frameOffset, int numFrames, CoreAudioTypes.AudioBufferList* bufferList) =>
         PommeAppKitDispatch.call_ptr_int_int_ptr_int(ObjCRuntime.Export(ref Cache_CMSampleBufferCopyPCMDataIntoAudioBufferList.Value, Native.Library, "CMSampleBufferCopyPCMDataIntoAudioBufferList"), sbuf, frameOffset, numFrames, bufferList, "CMSampleBufferCopyPCMDataIntoAudioBufferList");
     private static class Cache_CMSampleBufferSetDataReady { internal static nint Value; }
-    public static int CMSampleBufferSetDataReady(void* sbuf) =>
+    public static int CMSampleBufferSetDataReady(CoreMedia.CMSampleBufferRef sbuf) =>
         PommeAppKitDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_CMSampleBufferSetDataReady.Value, Native.Library, "CMSampleBufferSetDataReady"), sbuf, "CMSampleBufferSetDataReady");
     private static class Cache_CMSampleBufferDataIsReady { internal static nint Value; }
-    public static byte CMSampleBufferDataIsReady(void* sbuf) =>
+    public static byte CMSampleBufferDataIsReady(CoreMedia.CMSampleBufferRef sbuf) =>
         PommeAppKitDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_CMSampleBufferDataIsReady.Value, Native.Library, "CMSampleBufferDataIsReady"), sbuf, "CMSampleBufferDataIsReady");
     private static class Cache_CMSampleBufferSetDataFailed { internal static nint Value; }
-    public static int CMSampleBufferSetDataFailed(void* sbuf, int status) =>
+    public static int CMSampleBufferSetDataFailed(CoreMedia.CMSampleBufferRef sbuf, int status) =>
         PommeAppKitDispatch.call_ptr_int_int(ObjCRuntime.Export(ref Cache_CMSampleBufferSetDataFailed.Value, Native.Library, "CMSampleBufferSetDataFailed"), sbuf, status, "CMSampleBufferSetDataFailed");
     private static class Cache_CMSampleBufferHasDataFailed { internal static nint Value; }
-    public static byte CMSampleBufferHasDataFailed(void* sbuf, int* statusOut) =>
+    public static byte CMSampleBufferHasDataFailed(CoreMedia.CMSampleBufferRef sbuf, int* statusOut) =>
         PommeAppKitDispatch.call_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_CMSampleBufferHasDataFailed.Value, Native.Library, "CMSampleBufferHasDataFailed"), sbuf, statusOut, "CMSampleBufferHasDataFailed");
     private static class Cache_CMSampleBufferMakeDataReady { internal static nint Value; }
-    public static int CMSampleBufferMakeDataReady(void* sbuf) =>
+    public static int CMSampleBufferMakeDataReady(CoreMedia.CMSampleBufferRef sbuf) =>
         PommeAppKitDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_CMSampleBufferMakeDataReady.Value, Native.Library, "CMSampleBufferMakeDataReady"), sbuf, "CMSampleBufferMakeDataReady");
     private static class Cache_CMSampleBufferTrackDataReadiness { internal static nint Value; }
-    public static int CMSampleBufferTrackDataReadiness(void* sbuf, void* sampleBufferToTrack) =>
+    public static int CMSampleBufferTrackDataReadiness(CoreMedia.CMSampleBufferRef sbuf, CoreMedia.CMSampleBufferRef sampleBufferToTrack) =>
         PommeAppKitDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CMSampleBufferTrackDataReadiness.Value, Native.Library, "CMSampleBufferTrackDataReadiness"), sbuf, sampleBufferToTrack, "CMSampleBufferTrackDataReadiness");
     private static class Cache_CMSampleBufferInvalidate { internal static nint Value; }
-    public static int CMSampleBufferInvalidate(void* sbuf) =>
+    public static int CMSampleBufferInvalidate(CoreMedia.CMSampleBufferRef sbuf) =>
         PommeAppKitDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_CMSampleBufferInvalidate.Value, Native.Library, "CMSampleBufferInvalidate"), sbuf, "CMSampleBufferInvalidate");
     private static class Cache_CMSampleBufferSetInvalidateCallback { internal static nint Value; }
-    public static int CMSampleBufferSetInvalidateCallback(void* sbuf, void* invalidateCallback, ulong invalidateRefCon) =>
+    public static int CMSampleBufferSetInvalidateCallback(CoreMedia.CMSampleBufferRef sbuf, void* invalidateCallback, ulong invalidateRefCon) =>
         PommeAppKitDispatch.call_ptr_ptr_ulong_int(ObjCRuntime.Export(ref Cache_CMSampleBufferSetInvalidateCallback.Value, Native.Library, "CMSampleBufferSetInvalidateCallback"), sbuf, invalidateCallback, invalidateRefCon, "CMSampleBufferSetInvalidateCallback");
     private static class Cache_CMSampleBufferSetInvalidateHandler { internal static nint Value; }
-    public static int CMSampleBufferSetInvalidateHandler(void* sbuf, nint invalidateHandler) =>
+    public static int CMSampleBufferSetInvalidateHandler(CoreMedia.CMSampleBufferRef sbuf, nint invalidateHandler) =>
         PommeAppKitDispatch.call_ptr_nint_int(ObjCRuntime.Export(ref Cache_CMSampleBufferSetInvalidateHandler.Value, Native.Library, "CMSampleBufferSetInvalidateHandler"), sbuf, invalidateHandler, "CMSampleBufferSetInvalidateHandler");
     private static class Cache_CMSampleBufferIsValid { internal static nint Value; }
-    public static byte CMSampleBufferIsValid(void* sbuf) =>
+    public static byte CMSampleBufferIsValid(CoreMedia.CMSampleBufferRef sbuf) =>
         PommeAppKitDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_CMSampleBufferIsValid.Value, Native.Library, "CMSampleBufferIsValid"), sbuf, "CMSampleBufferIsValid");
     private static class Cache_CMSampleBufferGetNumSamples { internal static nint Value; }
-    public static long CMSampleBufferGetNumSamples(void* sbuf) =>
+    public static long CMSampleBufferGetNumSamples(CoreMedia.CMSampleBufferRef sbuf) =>
         PommeAppKitDispatch.call_ptr_long(ObjCRuntime.Export(ref Cache_CMSampleBufferGetNumSamples.Value, Native.Library, "CMSampleBufferGetNumSamples"), sbuf, "CMSampleBufferGetNumSamples");
     private static class Cache_CMSampleBufferGetDuration { internal static nint Value; }
-    public static CoreMedia.CMTime CMSampleBufferGetDuration(void* sbuf) =>
+    public static CoreMedia.CMTime CMSampleBufferGetDuration(CoreMedia.CMSampleBufferRef sbuf) =>
         PommeAppKitDispatch.call_ptr_CoreMedia_CMTime(ObjCRuntime.Export(ref Cache_CMSampleBufferGetDuration.Value, Native.Library, "CMSampleBufferGetDuration"), sbuf, "CMSampleBufferGetDuration");
     private static class Cache_CMSampleBufferGetPresentationTimeStamp { internal static nint Value; }
-    public static CoreMedia.CMTime CMSampleBufferGetPresentationTimeStamp(void* sbuf) =>
+    public static CoreMedia.CMTime CMSampleBufferGetPresentationTimeStamp(CoreMedia.CMSampleBufferRef sbuf) =>
         PommeAppKitDispatch.call_ptr_CoreMedia_CMTime(ObjCRuntime.Export(ref Cache_CMSampleBufferGetPresentationTimeStamp.Value, Native.Library, "CMSampleBufferGetPresentationTimeStamp"), sbuf, "CMSampleBufferGetPresentationTimeStamp");
     private static class Cache_CMSampleBufferGetDecodeTimeStamp { internal static nint Value; }
-    public static CoreMedia.CMTime CMSampleBufferGetDecodeTimeStamp(void* sbuf) =>
+    public static CoreMedia.CMTime CMSampleBufferGetDecodeTimeStamp(CoreMedia.CMSampleBufferRef sbuf) =>
         PommeAppKitDispatch.call_ptr_CoreMedia_CMTime(ObjCRuntime.Export(ref Cache_CMSampleBufferGetDecodeTimeStamp.Value, Native.Library, "CMSampleBufferGetDecodeTimeStamp"), sbuf, "CMSampleBufferGetDecodeTimeStamp");
     private static class Cache_CMSampleBufferGetOutputDuration { internal static nint Value; }
-    public static CoreMedia.CMTime CMSampleBufferGetOutputDuration(void* sbuf) =>
+    public static CoreMedia.CMTime CMSampleBufferGetOutputDuration(CoreMedia.CMSampleBufferRef sbuf) =>
         PommeAppKitDispatch.call_ptr_CoreMedia_CMTime(ObjCRuntime.Export(ref Cache_CMSampleBufferGetOutputDuration.Value, Native.Library, "CMSampleBufferGetOutputDuration"), sbuf, "CMSampleBufferGetOutputDuration");
     private static class Cache_CMSampleBufferGetOutputPresentationTimeStamp { internal static nint Value; }
-    public static CoreMedia.CMTime CMSampleBufferGetOutputPresentationTimeStamp(void* sbuf) =>
+    public static CoreMedia.CMTime CMSampleBufferGetOutputPresentationTimeStamp(CoreMedia.CMSampleBufferRef sbuf) =>
         PommeAppKitDispatch.call_ptr_CoreMedia_CMTime(ObjCRuntime.Export(ref Cache_CMSampleBufferGetOutputPresentationTimeStamp.Value, Native.Library, "CMSampleBufferGetOutputPresentationTimeStamp"), sbuf, "CMSampleBufferGetOutputPresentationTimeStamp");
     private static class Cache_CMSampleBufferSetOutputPresentationTimeStamp { internal static nint Value; }
-    public static int CMSampleBufferSetOutputPresentationTimeStamp(void* sbuf, CoreMedia.CMTime outputPresentationTimeStamp) =>
+    public static int CMSampleBufferSetOutputPresentationTimeStamp(CoreMedia.CMSampleBufferRef sbuf, CoreMedia.CMTime outputPresentationTimeStamp) =>
         PommeAppKitDispatch.call_ptr_CoreMedia_CMTime_int(ObjCRuntime.Export(ref Cache_CMSampleBufferSetOutputPresentationTimeStamp.Value, Native.Library, "CMSampleBufferSetOutputPresentationTimeStamp"), sbuf, outputPresentationTimeStamp, "CMSampleBufferSetOutputPresentationTimeStamp");
     private static class Cache_CMSampleBufferGetOutputDecodeTimeStamp { internal static nint Value; }
-    public static CoreMedia.CMTime CMSampleBufferGetOutputDecodeTimeStamp(void* sbuf) =>
+    public static CoreMedia.CMTime CMSampleBufferGetOutputDecodeTimeStamp(CoreMedia.CMSampleBufferRef sbuf) =>
         PommeAppKitDispatch.call_ptr_CoreMedia_CMTime(ObjCRuntime.Export(ref Cache_CMSampleBufferGetOutputDecodeTimeStamp.Value, Native.Library, "CMSampleBufferGetOutputDecodeTimeStamp"), sbuf, "CMSampleBufferGetOutputDecodeTimeStamp");
     private static class Cache_CMSampleBufferGetSampleTimingInfoArray { internal static nint Value; }
-    public static int CMSampleBufferGetSampleTimingInfoArray(void* sbuf, long numSampleTimingEntries, CoreMedia.CMSampleTimingInfo* timingArrayOut, long* timingArrayEntriesNeededOut) =>
+    public static int CMSampleBufferGetSampleTimingInfoArray(CoreMedia.CMSampleBufferRef sbuf, long numSampleTimingEntries, CoreMedia.CMSampleTimingInfo* timingArrayOut, long* timingArrayEntriesNeededOut) =>
         PommeAppKitDispatch.call_ptr_long_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CMSampleBufferGetSampleTimingInfoArray.Value, Native.Library, "CMSampleBufferGetSampleTimingInfoArray"), sbuf, numSampleTimingEntries, timingArrayOut, timingArrayEntriesNeededOut, "CMSampleBufferGetSampleTimingInfoArray");
     private static class Cache_CMSampleBufferGetOutputSampleTimingInfoArray { internal static nint Value; }
-    public static int CMSampleBufferGetOutputSampleTimingInfoArray(void* sbuf, long timingArrayEntries, CoreMedia.CMSampleTimingInfo* timingArrayOut, long* timingArrayEntriesNeededOut) =>
+    public static int CMSampleBufferGetOutputSampleTimingInfoArray(CoreMedia.CMSampleBufferRef sbuf, long timingArrayEntries, CoreMedia.CMSampleTimingInfo* timingArrayOut, long* timingArrayEntriesNeededOut) =>
         PommeAppKitDispatch.call_ptr_long_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CMSampleBufferGetOutputSampleTimingInfoArray.Value, Native.Library, "CMSampleBufferGetOutputSampleTimingInfoArray"), sbuf, timingArrayEntries, timingArrayOut, timingArrayEntriesNeededOut, "CMSampleBufferGetOutputSampleTimingInfoArray");
     private static class Cache_CMSampleBufferGetSampleTimingInfo { internal static nint Value; }
-    public static int CMSampleBufferGetSampleTimingInfo(void* sbuf, long sampleIndex, CoreMedia.CMSampleTimingInfo* timingInfoOut) =>
+    public static int CMSampleBufferGetSampleTimingInfo(CoreMedia.CMSampleBufferRef sbuf, long sampleIndex, CoreMedia.CMSampleTimingInfo* timingInfoOut) =>
         PommeAppKitDispatch.call_ptr_long_ptr_int(ObjCRuntime.Export(ref Cache_CMSampleBufferGetSampleTimingInfo.Value, Native.Library, "CMSampleBufferGetSampleTimingInfo"), sbuf, sampleIndex, timingInfoOut, "CMSampleBufferGetSampleTimingInfo");
     private static class Cache_CMSampleBufferGetSampleSizeArray { internal static nint Value; }
-    public static int CMSampleBufferGetSampleSizeArray(void* sbuf, long sizeArrayEntries, nuint* sizeArrayOut, long* sizeArrayEntriesNeededOut) =>
+    public static int CMSampleBufferGetSampleSizeArray(CoreMedia.CMSampleBufferRef sbuf, long sizeArrayEntries, nuint* sizeArrayOut, long* sizeArrayEntriesNeededOut) =>
         PommeAppKitDispatch.call_ptr_long_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CMSampleBufferGetSampleSizeArray.Value, Native.Library, "CMSampleBufferGetSampleSizeArray"), sbuf, sizeArrayEntries, sizeArrayOut, sizeArrayEntriesNeededOut, "CMSampleBufferGetSampleSizeArray");
     private static class Cache_CMSampleBufferGetSampleSize { internal static nint Value; }
-    public static nuint CMSampleBufferGetSampleSize(void* sbuf, long sampleIndex) =>
+    public static nuint CMSampleBufferGetSampleSize(CoreMedia.CMSampleBufferRef sbuf, long sampleIndex) =>
         PommeAppKitDispatch.call_ptr_long_nuint(ObjCRuntime.Export(ref Cache_CMSampleBufferGetSampleSize.Value, Native.Library, "CMSampleBufferGetSampleSize"), sbuf, sampleIndex, "CMSampleBufferGetSampleSize");
     private static class Cache_CMSampleBufferGetTotalSampleSize { internal static nint Value; }
-    public static nuint CMSampleBufferGetTotalSampleSize(void* sbuf) =>
+    public static nuint CMSampleBufferGetTotalSampleSize(CoreMedia.CMSampleBufferRef sbuf) =>
         PommeAppKitDispatch.call_ptr_nuint(ObjCRuntime.Export(ref Cache_CMSampleBufferGetTotalSampleSize.Value, Native.Library, "CMSampleBufferGetTotalSampleSize"), sbuf, "CMSampleBufferGetTotalSampleSize");
     private static class Cache_CMSampleBufferGetFormatDescription { internal static nint Value; }
-    public static void* CMSampleBufferGetFormatDescription(void* sbuf) =>
-        PommeAppKitDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CMSampleBufferGetFormatDescription.Value, Native.Library, "CMSampleBufferGetFormatDescription"), sbuf, "CMSampleBufferGetFormatDescription");
+    public static CoreMedia.CMFormatDescriptionRef CMSampleBufferGetFormatDescription(CoreMedia.CMSampleBufferRef sbuf) =>
+        (CoreMedia.CMFormatDescriptionRef)PommeAppKitDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CMSampleBufferGetFormatDescription.Value, Native.Library, "CMSampleBufferGetFormatDescription"), sbuf, "CMSampleBufferGetFormatDescription");
     private static class Cache_CMSampleBufferGetSampleAttachmentsArray { internal static nint Value; }
-    public static void* CMSampleBufferGetSampleAttachmentsArray(void* sbuf, byte createIfNecessary) =>
-        PommeAppKitDispatch.call_ptr_byte_ptr(ObjCRuntime.Export(ref Cache_CMSampleBufferGetSampleAttachmentsArray.Value, Native.Library, "CMSampleBufferGetSampleAttachmentsArray"), sbuf, createIfNecessary, "CMSampleBufferGetSampleAttachmentsArray");
+    public static CoreFoundation.CFArrayRef CMSampleBufferGetSampleAttachmentsArray(CoreMedia.CMSampleBufferRef sbuf, byte createIfNecessary) =>
+        (CoreFoundation.CFArrayRef)PommeAppKitDispatch.call_ptr_byte_ptr(ObjCRuntime.Export(ref Cache_CMSampleBufferGetSampleAttachmentsArray.Value, Native.Library, "CMSampleBufferGetSampleAttachmentsArray"), sbuf, createIfNecessary, "CMSampleBufferGetSampleAttachmentsArray");
     private static class Cache_CMSampleBufferCallForEachSample { internal static nint Value; }
-    public static int CMSampleBufferCallForEachSample(void* sbuf, void* callback, void* refcon) =>
+    public static int CMSampleBufferCallForEachSample(CoreMedia.CMSampleBufferRef sbuf, void* callback, void* refcon) =>
         PommeAppKitDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CMSampleBufferCallForEachSample.Value, Native.Library, "CMSampleBufferCallForEachSample"), sbuf, callback, refcon, "CMSampleBufferCallForEachSample");
     private static class Cache_CMSampleBufferCallBlockForEachSample { internal static nint Value; }
-    public static int CMSampleBufferCallBlockForEachSample(void* sbuf, nint handler) =>
+    public static int CMSampleBufferCallBlockForEachSample(CoreMedia.CMSampleBufferRef sbuf, nint handler) =>
         PommeAppKitDispatch.call_ptr_nint_int(ObjCRuntime.Export(ref Cache_CMSampleBufferCallBlockForEachSample.Value, Native.Library, "CMSampleBufferCallBlockForEachSample"), sbuf, handler, "CMSampleBufferCallBlockForEachSample");
     private static class Cache_CMTagGetValueDataType { internal static nint Value; }
     public static CoreMedia.CMTagDataType CMTagGetValueDataType(CoreMedia.CMTag tag) =>
@@ -866,13 +943,13 @@ public static unsafe partial class CoreMedia
     public static ulong CMTagHash(CoreMedia.CMTag tag) =>
         PommeAppKitDispatch.call_CoreMedia_CMTag_ulong(ObjCRuntime.Export(ref Cache_CMTagHash.Value, Native.Library, "CMTagHash"), tag, "CMTagHash");
     private static class Cache_CMTagCopyDescription { internal static nint Value; }
-    public static void* CMTagCopyDescription(void* allocator, CoreMedia.CMTag tag) =>
-        PommeAppKitDispatch.call_ptr_CoreMedia_CMTag_ptr(ObjCRuntime.Export(ref Cache_CMTagCopyDescription.Value, Native.Library, "CMTagCopyDescription"), allocator, tag, "CMTagCopyDescription");
+    public static CoreFoundation.CFStringRef CMTagCopyDescription(CoreFoundation.CFAllocatorRef allocator, CoreMedia.CMTag tag) =>
+        (CoreFoundation.CFStringRef)PommeAppKitDispatch.call_ptr_CoreMedia_CMTag_ptr(ObjCRuntime.Export(ref Cache_CMTagCopyDescription.Value, Native.Library, "CMTagCopyDescription"), allocator, tag, "CMTagCopyDescription");
     private static class Cache_CMTagCopyAsDictionary { internal static nint Value; }
-    public static void* CMTagCopyAsDictionary(CoreMedia.CMTag tag, void* allocator) =>
-        PommeAppKitDispatch.call_CoreMedia_CMTag_ptr_ptr(ObjCRuntime.Export(ref Cache_CMTagCopyAsDictionary.Value, Native.Library, "CMTagCopyAsDictionary"), tag, allocator, "CMTagCopyAsDictionary");
+    public static CoreFoundation.CFDictionaryRef CMTagCopyAsDictionary(CoreMedia.CMTag tag, CoreFoundation.CFAllocatorRef allocator) =>
+        (CoreFoundation.CFDictionaryRef)PommeAppKitDispatch.call_CoreMedia_CMTag_ptr_ptr(ObjCRuntime.Export(ref Cache_CMTagCopyAsDictionary.Value, Native.Library, "CMTagCopyAsDictionary"), tag, allocator, "CMTagCopyAsDictionary");
     private static class Cache_CMTagMakeFromDictionary { internal static nint Value; }
-    public static CoreMedia.CMTag CMTagMakeFromDictionary(void* dict) =>
+    public static CoreMedia.CMTag CMTagMakeFromDictionary(CoreFoundation.CFDictionaryRef dict) =>
         PommeAppKitDispatch.call_ptr_CoreMedia_CMTag(ObjCRuntime.Export(ref Cache_CMTagMakeFromDictionary.Value, Native.Library, "CMTagMakeFromDictionary"), dict, "CMTagMakeFromDictionary");
     private static class Cache_CMTimeRangeMake { internal static nint Value; }
     public static CoreMedia.CMTimeRange CMTimeRangeMake(CoreMedia.CMTime start, CoreMedia.CMTime duration) =>
@@ -911,14 +988,14 @@ public static unsafe partial class CoreMedia
     public static CoreMedia.CMTimeRange CMTimeRangeFromTimeToTime(CoreMedia.CMTime start, CoreMedia.CMTime end) =>
         PommeAppKitDispatch.call_CoreMedia_CMTime_CoreMedia_CMTime_CoreMedia_CMTimeRange(ObjCRuntime.Export(ref Cache_CMTimeRangeFromTimeToTime.Value, Native.Library, "CMTimeRangeFromTimeToTime"), start, end, "CMTimeRangeFromTimeToTime");
     private static class Cache_CMTimeRangeCopyAsDictionary { internal static nint Value; }
-    public static void* CMTimeRangeCopyAsDictionary(CoreMedia.CMTimeRange range, void* allocator) =>
-        PommeAppKitDispatch.call_CoreMedia_CMTimeRange_ptr_ptr(ObjCRuntime.Export(ref Cache_CMTimeRangeCopyAsDictionary.Value, Native.Library, "CMTimeRangeCopyAsDictionary"), range, allocator, "CMTimeRangeCopyAsDictionary");
+    public static CoreFoundation.CFDictionaryRef CMTimeRangeCopyAsDictionary(CoreMedia.CMTimeRange range, CoreFoundation.CFAllocatorRef allocator) =>
+        (CoreFoundation.CFDictionaryRef)PommeAppKitDispatch.call_CoreMedia_CMTimeRange_ptr_ptr(ObjCRuntime.Export(ref Cache_CMTimeRangeCopyAsDictionary.Value, Native.Library, "CMTimeRangeCopyAsDictionary"), range, allocator, "CMTimeRangeCopyAsDictionary");
     private static class Cache_CMTimeRangeMakeFromDictionary { internal static nint Value; }
-    public static CoreMedia.CMTimeRange CMTimeRangeMakeFromDictionary(void* dictionaryRepresentation) =>
+    public static CoreMedia.CMTimeRange CMTimeRangeMakeFromDictionary(CoreFoundation.CFDictionaryRef dictionaryRepresentation) =>
         PommeAppKitDispatch.call_ptr_CoreMedia_CMTimeRange(ObjCRuntime.Export(ref Cache_CMTimeRangeMakeFromDictionary.Value, Native.Library, "CMTimeRangeMakeFromDictionary"), dictionaryRepresentation, "CMTimeRangeMakeFromDictionary");
     private static class Cache_CMTimeRangeCopyDescription { internal static nint Value; }
-    public static void* CMTimeRangeCopyDescription(void* allocator, CoreMedia.CMTimeRange range) =>
-        PommeAppKitDispatch.call_ptr_CoreMedia_CMTimeRange_ptr(ObjCRuntime.Export(ref Cache_CMTimeRangeCopyDescription.Value, Native.Library, "CMTimeRangeCopyDescription"), allocator, range, "CMTimeRangeCopyDescription");
+    public static CoreFoundation.CFStringRef CMTimeRangeCopyDescription(CoreFoundation.CFAllocatorRef allocator, CoreMedia.CMTimeRange range) =>
+        (CoreFoundation.CFStringRef)PommeAppKitDispatch.call_ptr_CoreMedia_CMTimeRange_ptr(ObjCRuntime.Export(ref Cache_CMTimeRangeCopyDescription.Value, Native.Library, "CMTimeRangeCopyDescription"), allocator, range, "CMTimeRangeCopyDescription");
     private static class Cache_CMTimeRangeShow { internal static nint Value; }
     public static void CMTimeRangeShow(CoreMedia.CMTimeRange range) =>
         PommeAppKitDispatch.call_CoreMedia_CMTimeRange_void(ObjCRuntime.Export(ref Cache_CMTimeRangeShow.Value, Native.Library, "CMTimeRangeShow"), range, "CMTimeRangeShow");
@@ -929,14 +1006,14 @@ public static unsafe partial class CoreMedia
     public static CoreMedia.CMTimeMapping CMTimeMappingMakeEmpty(CoreMedia.CMTimeRange target) =>
         PommeAppKitDispatch.call_CoreMedia_CMTimeRange_CoreMedia_CMTimeMapping(ObjCRuntime.Export(ref Cache_CMTimeMappingMakeEmpty.Value, Native.Library, "CMTimeMappingMakeEmpty"), target, "CMTimeMappingMakeEmpty");
     private static class Cache_CMTimeMappingCopyAsDictionary { internal static nint Value; }
-    public static void* CMTimeMappingCopyAsDictionary(CoreMedia.CMTimeMapping mapping, void* allocator) =>
-        PommeAppKitDispatch.call_CoreMedia_CMTimeMapping_ptr_ptr(ObjCRuntime.Export(ref Cache_CMTimeMappingCopyAsDictionary.Value, Native.Library, "CMTimeMappingCopyAsDictionary"), mapping, allocator, "CMTimeMappingCopyAsDictionary");
+    public static CoreFoundation.CFDictionaryRef CMTimeMappingCopyAsDictionary(CoreMedia.CMTimeMapping mapping, CoreFoundation.CFAllocatorRef allocator) =>
+        (CoreFoundation.CFDictionaryRef)PommeAppKitDispatch.call_CoreMedia_CMTimeMapping_ptr_ptr(ObjCRuntime.Export(ref Cache_CMTimeMappingCopyAsDictionary.Value, Native.Library, "CMTimeMappingCopyAsDictionary"), mapping, allocator, "CMTimeMappingCopyAsDictionary");
     private static class Cache_CMTimeMappingMakeFromDictionary { internal static nint Value; }
-    public static CoreMedia.CMTimeMapping CMTimeMappingMakeFromDictionary(void* dictionaryRepresentation) =>
+    public static CoreMedia.CMTimeMapping CMTimeMappingMakeFromDictionary(CoreFoundation.CFDictionaryRef dictionaryRepresentation) =>
         PommeAppKitDispatch.call_ptr_CoreMedia_CMTimeMapping(ObjCRuntime.Export(ref Cache_CMTimeMappingMakeFromDictionary.Value, Native.Library, "CMTimeMappingMakeFromDictionary"), dictionaryRepresentation, "CMTimeMappingMakeFromDictionary");
     private static class Cache_CMTimeMappingCopyDescription { internal static nint Value; }
-    public static void* CMTimeMappingCopyDescription(void* allocator, CoreMedia.CMTimeMapping mapping) =>
-        PommeAppKitDispatch.call_ptr_CoreMedia_CMTimeMapping_ptr(ObjCRuntime.Export(ref Cache_CMTimeMappingCopyDescription.Value, Native.Library, "CMTimeMappingCopyDescription"), allocator, mapping, "CMTimeMappingCopyDescription");
+    public static CoreFoundation.CFStringRef CMTimeMappingCopyDescription(CoreFoundation.CFAllocatorRef allocator, CoreMedia.CMTimeMapping mapping) =>
+        (CoreFoundation.CFStringRef)PommeAppKitDispatch.call_ptr_CoreMedia_CMTimeMapping_ptr(ObjCRuntime.Export(ref Cache_CMTimeMappingCopyDescription.Value, Native.Library, "CMTimeMappingCopyDescription"), allocator, mapping, "CMTimeMappingCopyDescription");
     private static class Cache_CMTimeMappingShow { internal static nint Value; }
     public static void CMTimeMappingShow(CoreMedia.CMTimeMapping mapping) =>
         PommeAppKitDispatch.call_CoreMedia_CMTimeMapping_void(ObjCRuntime.Export(ref Cache_CMTimeMappingShow.Value, Native.Library, "CMTimeMappingShow"), mapping, "CMTimeMappingShow");
@@ -944,161 +1021,161 @@ public static unsafe partial class CoreMedia
     public static ulong CMTagCollectionGetTypeID() =>
         PommeAppKitDispatch.call_ulong(ObjCRuntime.Export(ref Cache_CMTagCollectionGetTypeID.Value, Native.Library, "CMTagCollectionGetTypeID"), "CMTagCollectionGetTypeID");
     private static class Cache_CMTagCollectionCreate { internal static nint Value; }
-    public static int CMTagCollectionCreate(void* allocator, CoreMedia.CMTag* tags, long tagCount, void** newCollectionOut) =>
+    public static int CMTagCollectionCreate(CoreFoundation.CFAllocatorRef allocator, CoreMedia.CMTag* tags, long tagCount, CoreMedia.CMTagCollectionRef* newCollectionOut) =>
         PommeAppKitDispatch.call_ptr_ptr_long_ptr_int(ObjCRuntime.Export(ref Cache_CMTagCollectionCreate.Value, Native.Library, "CMTagCollectionCreate"), allocator, tags, tagCount, newCollectionOut, "CMTagCollectionCreate");
     private static class Cache_CMTagCollectionCreateMutable { internal static nint Value; }
-    public static int CMTagCollectionCreateMutable(void* allocator, long capacity, void** newMutableCollectionOut) =>
+    public static int CMTagCollectionCreateMutable(CoreFoundation.CFAllocatorRef allocator, long capacity, CoreMedia.CMMutableTagCollectionRef* newMutableCollectionOut) =>
         PommeAppKitDispatch.call_ptr_long_ptr_int(ObjCRuntime.Export(ref Cache_CMTagCollectionCreateMutable.Value, Native.Library, "CMTagCollectionCreateMutable"), allocator, capacity, newMutableCollectionOut, "CMTagCollectionCreateMutable");
     private static class Cache_CMTagCollectionCreateCopy { internal static nint Value; }
-    public static int CMTagCollectionCreateCopy(void* tagCollection, void* allocator, void** newCollectionCopyOut) =>
+    public static int CMTagCollectionCreateCopy(CoreMedia.CMTagCollectionRef tagCollection, CoreFoundation.CFAllocatorRef allocator, CoreMedia.CMTagCollectionRef* newCollectionCopyOut) =>
         PommeAppKitDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CMTagCollectionCreateCopy.Value, Native.Library, "CMTagCollectionCreateCopy"), tagCollection, allocator, newCollectionCopyOut, "CMTagCollectionCreateCopy");
     private static class Cache_CMTagCollectionCreateMutableCopy { internal static nint Value; }
-    public static int CMTagCollectionCreateMutableCopy(void* tagCollection, void* allocator, void** newMutableCollectionCopyOut) =>
+    public static int CMTagCollectionCreateMutableCopy(CoreMedia.CMTagCollectionRef tagCollection, CoreFoundation.CFAllocatorRef allocator, CoreMedia.CMMutableTagCollectionRef* newMutableCollectionCopyOut) =>
         PommeAppKitDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CMTagCollectionCreateMutableCopy.Value, Native.Library, "CMTagCollectionCreateMutableCopy"), tagCollection, allocator, newMutableCollectionCopyOut, "CMTagCollectionCreateMutableCopy");
     private static class Cache_CMTagCollectionCopyDescription { internal static nint Value; }
-    public static void* CMTagCollectionCopyDescription(void* allocator, void* tagCollection) =>
-        PommeAppKitDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CMTagCollectionCopyDescription.Value, Native.Library, "CMTagCollectionCopyDescription"), allocator, tagCollection, "CMTagCollectionCopyDescription");
+    public static CoreFoundation.CFStringRef CMTagCollectionCopyDescription(CoreFoundation.CFAllocatorRef allocator, CoreMedia.CMTagCollectionRef tagCollection) =>
+        (CoreFoundation.CFStringRef)PommeAppKitDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CMTagCollectionCopyDescription.Value, Native.Library, "CMTagCollectionCopyDescription"), allocator, tagCollection, "CMTagCollectionCopyDescription");
     private static class Cache_CMTagCollectionGetCount { internal static nint Value; }
-    public static long CMTagCollectionGetCount(void* tagCollection) =>
+    public static long CMTagCollectionGetCount(CoreMedia.CMTagCollectionRef tagCollection) =>
         PommeAppKitDispatch.call_ptr_long(ObjCRuntime.Export(ref Cache_CMTagCollectionGetCount.Value, Native.Library, "CMTagCollectionGetCount"), tagCollection, "CMTagCollectionGetCount");
     private static class Cache_CMTagCollectionContainsTag { internal static nint Value; }
-    public static byte CMTagCollectionContainsTag(void* tagCollection, CoreMedia.CMTag tag) =>
+    public static byte CMTagCollectionContainsTag(CoreMedia.CMTagCollectionRef tagCollection, CoreMedia.CMTag tag) =>
         PommeAppKitDispatch.call_ptr_CoreMedia_CMTag_byte(ObjCRuntime.Export(ref Cache_CMTagCollectionContainsTag.Value, Native.Library, "CMTagCollectionContainsTag"), tagCollection, tag, "CMTagCollectionContainsTag");
     private static class Cache_CMTagCollectionContainsTagsOfCollection { internal static nint Value; }
-    public static byte CMTagCollectionContainsTagsOfCollection(void* tagCollection, void* containedTagCollection) =>
+    public static byte CMTagCollectionContainsTagsOfCollection(CoreMedia.CMTagCollectionRef tagCollection, CoreMedia.CMTagCollectionRef containedTagCollection) =>
         PommeAppKitDispatch.call_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_CMTagCollectionContainsTagsOfCollection.Value, Native.Library, "CMTagCollectionContainsTagsOfCollection"), tagCollection, containedTagCollection, "CMTagCollectionContainsTagsOfCollection");
     private static class Cache_CMTagCollectionContainsSpecifiedTags { internal static nint Value; }
-    public static byte CMTagCollectionContainsSpecifiedTags(void* tagCollection, CoreMedia.CMTag* containedTags, long containedTagCount) =>
+    public static byte CMTagCollectionContainsSpecifiedTags(CoreMedia.CMTagCollectionRef tagCollection, CoreMedia.CMTag* containedTags, long containedTagCount) =>
         PommeAppKitDispatch.call_ptr_ptr_long_byte(ObjCRuntime.Export(ref Cache_CMTagCollectionContainsSpecifiedTags.Value, Native.Library, "CMTagCollectionContainsSpecifiedTags"), tagCollection, containedTags, containedTagCount, "CMTagCollectionContainsSpecifiedTags");
     private static class Cache_CMTagCollectionContainsCategory { internal static nint Value; }
-    public static byte CMTagCollectionContainsCategory(void* tagCollection, CoreMedia.CMTagCategory category) =>
+    public static byte CMTagCollectionContainsCategory(CoreMedia.CMTagCollectionRef tagCollection, CoreMedia.CMTagCategory category) =>
         PommeAppKitDispatch.call_ptr_uint_byte(ObjCRuntime.Export(ref Cache_CMTagCollectionContainsCategory.Value, Native.Library, "CMTagCollectionContainsCategory"), tagCollection, (uint)category, "CMTagCollectionContainsCategory");
     private static class Cache_CMTagCollectionGetCountOfCategory { internal static nint Value; }
-    public static long CMTagCollectionGetCountOfCategory(void* tagCollection, CoreMedia.CMTagCategory category) =>
+    public static long CMTagCollectionGetCountOfCategory(CoreMedia.CMTagCollectionRef tagCollection, CoreMedia.CMTagCategory category) =>
         PommeAppKitDispatch.call_ptr_uint_long(ObjCRuntime.Export(ref Cache_CMTagCollectionGetCountOfCategory.Value, Native.Library, "CMTagCollectionGetCountOfCategory"), tagCollection, (uint)category, "CMTagCollectionGetCountOfCategory");
     private static class Cache_CMTagCollectionGetTags { internal static nint Value; }
-    public static int CMTagCollectionGetTags(void* tagCollection, CoreMedia.CMTag* tagBuffer, long tagBufferCount, long* numberOfTagsCopied) =>
+    public static int CMTagCollectionGetTags(CoreMedia.CMTagCollectionRef tagCollection, CoreMedia.CMTag* tagBuffer, long tagBufferCount, long* numberOfTagsCopied) =>
         PommeAppKitDispatch.call_ptr_ptr_long_ptr_int(ObjCRuntime.Export(ref Cache_CMTagCollectionGetTags.Value, Native.Library, "CMTagCollectionGetTags"), tagCollection, tagBuffer, tagBufferCount, numberOfTagsCopied, "CMTagCollectionGetTags");
     private static class Cache_CMTagCollectionGetTagsWithCategory { internal static nint Value; }
-    public static int CMTagCollectionGetTagsWithCategory(void* tagCollection, CoreMedia.CMTagCategory category, CoreMedia.CMTag* tagBuffer, long tagBufferCount, long* numberOfTagsCopied) =>
+    public static int CMTagCollectionGetTagsWithCategory(CoreMedia.CMTagCollectionRef tagCollection, CoreMedia.CMTagCategory category, CoreMedia.CMTag* tagBuffer, long tagBufferCount, long* numberOfTagsCopied) =>
         PommeAppKitDispatch.call_ptr_uint_ptr_long_ptr_int(ObjCRuntime.Export(ref Cache_CMTagCollectionGetTagsWithCategory.Value, Native.Library, "CMTagCollectionGetTagsWithCategory"), tagCollection, (uint)category, tagBuffer, tagBufferCount, numberOfTagsCopied, "CMTagCollectionGetTagsWithCategory");
     private static class Cache_CMTagCollectionCountTagsWithFilterFunction { internal static nint Value; }
-    public static long CMTagCollectionCountTagsWithFilterFunction(void* tagCollection, void* filterApplier, void* context) =>
+    public static long CMTagCollectionCountTagsWithFilterFunction(CoreMedia.CMTagCollectionRef tagCollection, void* filterApplier, void* context) =>
         PommeAppKitDispatch.call_ptr_ptr_ptr_long(ObjCRuntime.Export(ref Cache_CMTagCollectionCountTagsWithFilterFunction.Value, Native.Library, "CMTagCollectionCountTagsWithFilterFunction"), tagCollection, filterApplier, context, "CMTagCollectionCountTagsWithFilterFunction");
     private static class Cache_CMTagCollectionGetTagsWithFilterFunction { internal static nint Value; }
-    public static int CMTagCollectionGetTagsWithFilterFunction(void* tagCollection, CoreMedia.CMTag* tagBuffer, long tagBufferCount, long* numberOfTagsCopied, void* filter, void* context) =>
+    public static int CMTagCollectionGetTagsWithFilterFunction(CoreMedia.CMTagCollectionRef tagCollection, CoreMedia.CMTag* tagBuffer, long tagBufferCount, long* numberOfTagsCopied, void* filter, void* context) =>
         PommeAppKitDispatch.call_ptr_ptr_long_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CMTagCollectionGetTagsWithFilterFunction.Value, Native.Library, "CMTagCollectionGetTagsWithFilterFunction"), tagCollection, tagBuffer, tagBufferCount, numberOfTagsCopied, filter, context, "CMTagCollectionGetTagsWithFilterFunction");
     private static class Cache_CMTagCollectionCopyTagsOfCategories { internal static nint Value; }
-    public static int CMTagCollectionCopyTagsOfCategories(void* allocator, void* tagCollection, CoreMedia.CMTagCategory* categories, long categoriesCount, void** collectionWithTagsOfCategories) =>
+    public static int CMTagCollectionCopyTagsOfCategories(CoreFoundation.CFAllocatorRef allocator, CoreMedia.CMTagCollectionRef tagCollection, CoreMedia.CMTagCategory* categories, long categoriesCount, CoreMedia.CMTagCollectionRef* collectionWithTagsOfCategories) =>
         PommeAppKitDispatch.call_ptr_ptr_ptr_long_ptr_int(ObjCRuntime.Export(ref Cache_CMTagCollectionCopyTagsOfCategories.Value, Native.Library, "CMTagCollectionCopyTagsOfCategories"), allocator, tagCollection, categories, categoriesCount, collectionWithTagsOfCategories, "CMTagCollectionCopyTagsOfCategories");
     private static class Cache_CMTagCollectionApply { internal static nint Value; }
-    public static void CMTagCollectionApply(void* tagCollection, void* applier, void* context) =>
+    public static void CMTagCollectionApply(CoreMedia.CMTagCollectionRef tagCollection, void* applier, void* context) =>
         PommeAppKitDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_CMTagCollectionApply.Value, Native.Library, "CMTagCollectionApply"), tagCollection, applier, context, "CMTagCollectionApply");
     private static class Cache_CMTagCollectionApplyUntil { internal static nint Value; }
-    public static CoreMedia.CMTag CMTagCollectionApplyUntil(void* tagCollection, void* applier, void* context) =>
+    public static CoreMedia.CMTag CMTagCollectionApplyUntil(CoreMedia.CMTagCollectionRef tagCollection, void* applier, void* context) =>
         PommeAppKitDispatch.call_ptr_ptr_ptr_CoreMedia_CMTag(ObjCRuntime.Export(ref Cache_CMTagCollectionApplyUntil.Value, Native.Library, "CMTagCollectionApplyUntil"), tagCollection, applier, context, "CMTagCollectionApplyUntil");
     private static class Cache_CMTagCollectionIsEmpty { internal static nint Value; }
-    public static byte CMTagCollectionIsEmpty(void* tagCollection) =>
+    public static byte CMTagCollectionIsEmpty(CoreMedia.CMTagCollectionRef tagCollection) =>
         PommeAppKitDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_CMTagCollectionIsEmpty.Value, Native.Library, "CMTagCollectionIsEmpty"), tagCollection, "CMTagCollectionIsEmpty");
     private static class Cache_CMTagCollectionCreateIntersection { internal static nint Value; }
-    public static int CMTagCollectionCreateIntersection(void* tagCollection1, void* tagCollection2, void** tagCollectionOut) =>
+    public static int CMTagCollectionCreateIntersection(CoreMedia.CMTagCollectionRef tagCollection1, CoreMedia.CMTagCollectionRef tagCollection2, CoreMedia.CMTagCollectionRef* tagCollectionOut) =>
         PommeAppKitDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CMTagCollectionCreateIntersection.Value, Native.Library, "CMTagCollectionCreateIntersection"), tagCollection1, tagCollection2, tagCollectionOut, "CMTagCollectionCreateIntersection");
     private static class Cache_CMTagCollectionCreateUnion { internal static nint Value; }
-    public static int CMTagCollectionCreateUnion(void* tagCollection1, void* tagCollection2, void** tagCollectionOut) =>
+    public static int CMTagCollectionCreateUnion(CoreMedia.CMTagCollectionRef tagCollection1, CoreMedia.CMTagCollectionRef tagCollection2, CoreMedia.CMTagCollectionRef* tagCollectionOut) =>
         PommeAppKitDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CMTagCollectionCreateUnion.Value, Native.Library, "CMTagCollectionCreateUnion"), tagCollection1, tagCollection2, tagCollectionOut, "CMTagCollectionCreateUnion");
     private static class Cache_CMTagCollectionCreateDifference { internal static nint Value; }
-    public static int CMTagCollectionCreateDifference(void* tagCollectionMinuend, void* tagCollectionSubtrahend, void** tagCollectionOut) =>
+    public static int CMTagCollectionCreateDifference(CoreMedia.CMTagCollectionRef tagCollectionMinuend, CoreMedia.CMTagCollectionRef tagCollectionSubtrahend, CoreMedia.CMTagCollectionRef* tagCollectionOut) =>
         PommeAppKitDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CMTagCollectionCreateDifference.Value, Native.Library, "CMTagCollectionCreateDifference"), tagCollectionMinuend, tagCollectionSubtrahend, tagCollectionOut, "CMTagCollectionCreateDifference");
     private static class Cache_CMTagCollectionCreateExclusiveOr { internal static nint Value; }
-    public static int CMTagCollectionCreateExclusiveOr(void* tagCollection1, void* tagCollection2, void** tagCollectionOut) =>
+    public static int CMTagCollectionCreateExclusiveOr(CoreMedia.CMTagCollectionRef tagCollection1, CoreMedia.CMTagCollectionRef tagCollection2, CoreMedia.CMTagCollectionRef* tagCollectionOut) =>
         PommeAppKitDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CMTagCollectionCreateExclusiveOr.Value, Native.Library, "CMTagCollectionCreateExclusiveOr"), tagCollection1, tagCollection2, tagCollectionOut, "CMTagCollectionCreateExclusiveOr");
     private static class Cache_CMTagCollectionAddTag { internal static nint Value; }
-    public static int CMTagCollectionAddTag(void* tagCollection, CoreMedia.CMTag tagToAdd) =>
+    public static int CMTagCollectionAddTag(CoreMedia.CMMutableTagCollectionRef tagCollection, CoreMedia.CMTag tagToAdd) =>
         PommeAppKitDispatch.call_ptr_CoreMedia_CMTag_int(ObjCRuntime.Export(ref Cache_CMTagCollectionAddTag.Value, Native.Library, "CMTagCollectionAddTag"), tagCollection, tagToAdd, "CMTagCollectionAddTag");
     private static class Cache_CMTagCollectionRemoveTag { internal static nint Value; }
-    public static int CMTagCollectionRemoveTag(void* tagCollection, CoreMedia.CMTag tagToRemove) =>
+    public static int CMTagCollectionRemoveTag(CoreMedia.CMMutableTagCollectionRef tagCollection, CoreMedia.CMTag tagToRemove) =>
         PommeAppKitDispatch.call_ptr_CoreMedia_CMTag_int(ObjCRuntime.Export(ref Cache_CMTagCollectionRemoveTag.Value, Native.Library, "CMTagCollectionRemoveTag"), tagCollection, tagToRemove, "CMTagCollectionRemoveTag");
     private static class Cache_CMTagCollectionRemoveAllTags { internal static nint Value; }
-    public static int CMTagCollectionRemoveAllTags(void* tagCollection) =>
+    public static int CMTagCollectionRemoveAllTags(CoreMedia.CMMutableTagCollectionRef tagCollection) =>
         PommeAppKitDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_CMTagCollectionRemoveAllTags.Value, Native.Library, "CMTagCollectionRemoveAllTags"), tagCollection, "CMTagCollectionRemoveAllTags");
     private static class Cache_CMTagCollectionRemoveAllTagsOfCategory { internal static nint Value; }
-    public static int CMTagCollectionRemoveAllTagsOfCategory(void* tagCollection, CoreMedia.CMTagCategory category) =>
+    public static int CMTagCollectionRemoveAllTagsOfCategory(CoreMedia.CMMutableTagCollectionRef tagCollection, CoreMedia.CMTagCategory category) =>
         PommeAppKitDispatch.call_ptr_uint_int(ObjCRuntime.Export(ref Cache_CMTagCollectionRemoveAllTagsOfCategory.Value, Native.Library, "CMTagCollectionRemoveAllTagsOfCategory"), tagCollection, (uint)category, "CMTagCollectionRemoveAllTagsOfCategory");
     private static class Cache_CMTagCollectionAddTagsFromCollection { internal static nint Value; }
-    public static int CMTagCollectionAddTagsFromCollection(void* tagCollection, void* collectionWithTagsToAdd) =>
+    public static int CMTagCollectionAddTagsFromCollection(CoreMedia.CMMutableTagCollectionRef tagCollection, CoreMedia.CMTagCollectionRef collectionWithTagsToAdd) =>
         PommeAppKitDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CMTagCollectionAddTagsFromCollection.Value, Native.Library, "CMTagCollectionAddTagsFromCollection"), tagCollection, collectionWithTagsToAdd, "CMTagCollectionAddTagsFromCollection");
     private static class Cache_CMTagCollectionAddTagsFromArray { internal static nint Value; }
-    public static int CMTagCollectionAddTagsFromArray(void* tagCollection, CoreMedia.CMTag* tags, long tagCount) =>
+    public static int CMTagCollectionAddTagsFromArray(CoreMedia.CMMutableTagCollectionRef tagCollection, CoreMedia.CMTag* tags, long tagCount) =>
         PommeAppKitDispatch.call_ptr_ptr_long_int(ObjCRuntime.Export(ref Cache_CMTagCollectionAddTagsFromArray.Value, Native.Library, "CMTagCollectionAddTagsFromArray"), tagCollection, tags, tagCount, "CMTagCollectionAddTagsFromArray");
     private static class Cache_CMTagCollectionCopyAsDictionary { internal static nint Value; }
-    public static void* CMTagCollectionCopyAsDictionary(void* tagCollection, void* allocator) =>
-        PommeAppKitDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CMTagCollectionCopyAsDictionary.Value, Native.Library, "CMTagCollectionCopyAsDictionary"), tagCollection, allocator, "CMTagCollectionCopyAsDictionary");
+    public static CoreFoundation.CFDictionaryRef CMTagCollectionCopyAsDictionary(CoreMedia.CMTagCollectionRef tagCollection, CoreFoundation.CFAllocatorRef allocator) =>
+        (CoreFoundation.CFDictionaryRef)PommeAppKitDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CMTagCollectionCopyAsDictionary.Value, Native.Library, "CMTagCollectionCopyAsDictionary"), tagCollection, allocator, "CMTagCollectionCopyAsDictionary");
     private static class Cache_CMTagCollectionCreateFromDictionary { internal static nint Value; }
-    public static int CMTagCollectionCreateFromDictionary(void* dict, void* allocator, void** newCollectionOut) =>
+    public static int CMTagCollectionCreateFromDictionary(CoreFoundation.CFDictionaryRef dict, CoreFoundation.CFAllocatorRef allocator, CoreMedia.CMTagCollectionRef* newCollectionOut) =>
         PommeAppKitDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CMTagCollectionCreateFromDictionary.Value, Native.Library, "CMTagCollectionCreateFromDictionary"), dict, allocator, newCollectionOut, "CMTagCollectionCreateFromDictionary");
     private static class Cache_CMTagCollectionCopyAsData { internal static nint Value; }
-    public static void* CMTagCollectionCopyAsData(void* tagCollection, void* allocator) =>
-        PommeAppKitDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CMTagCollectionCopyAsData.Value, Native.Library, "CMTagCollectionCopyAsData"), tagCollection, allocator, "CMTagCollectionCopyAsData");
+    public static CoreFoundation.CFDataRef CMTagCollectionCopyAsData(CoreMedia.CMTagCollectionRef tagCollection, CoreFoundation.CFAllocatorRef allocator) =>
+        (CoreFoundation.CFDataRef)PommeAppKitDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CMTagCollectionCopyAsData.Value, Native.Library, "CMTagCollectionCopyAsData"), tagCollection, allocator, "CMTagCollectionCopyAsData");
     private static class Cache_CMTagCollectionCreateFromData { internal static nint Value; }
-    public static int CMTagCollectionCreateFromData(void* data, void* allocator, void** newCollectionOut) =>
+    public static int CMTagCollectionCreateFromData(CoreFoundation.CFDataRef data, CoreFoundation.CFAllocatorRef allocator, CoreMedia.CMTagCollectionRef* newCollectionOut) =>
         PommeAppKitDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CMTagCollectionCreateFromData.Value, Native.Library, "CMTagCollectionCreateFromData"), data, allocator, newCollectionOut, "CMTagCollectionCreateFromData");
     private static class Cache_CMTaggedBufferGroupGetTypeID { internal static nint Value; }
     public static ulong CMTaggedBufferGroupGetTypeID() =>
         PommeAppKitDispatch.call_ulong(ObjCRuntime.Export(ref Cache_CMTaggedBufferGroupGetTypeID.Value, Native.Library, "CMTaggedBufferGroupGetTypeID"), "CMTaggedBufferGroupGetTypeID");
     private static class Cache_CMTaggedBufferGroupCreate { internal static nint Value; }
-    public static int CMTaggedBufferGroupCreate(void* allocator, void* tagCollections, void* buffers, void** groupOut) =>
+    public static int CMTaggedBufferGroupCreate(CoreFoundation.CFAllocatorRef allocator, CoreFoundation.CFArrayRef tagCollections, CoreFoundation.CFArrayRef buffers, CoreMedia.CMTaggedBufferGroupRef* groupOut) =>
         PommeAppKitDispatch.call_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CMTaggedBufferGroupCreate.Value, Native.Library, "CMTaggedBufferGroupCreate"), allocator, tagCollections, buffers, groupOut, "CMTaggedBufferGroupCreate");
     private static class Cache_CMTaggedBufferGroupCreateCombined { internal static nint Value; }
-    public static int CMTaggedBufferGroupCreateCombined(void* allocator, void* taggedBufferGroups, void** groupOut) =>
+    public static int CMTaggedBufferGroupCreateCombined(CoreFoundation.CFAllocatorRef allocator, CoreFoundation.CFArrayRef taggedBufferGroups, CoreMedia.CMTaggedBufferGroupRef* groupOut) =>
         PommeAppKitDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CMTaggedBufferGroupCreateCombined.Value, Native.Library, "CMTaggedBufferGroupCreateCombined"), allocator, taggedBufferGroups, groupOut, "CMTaggedBufferGroupCreateCombined");
     private static class Cache_CMTaggedBufferGroupGetCount { internal static nint Value; }
-    public static long CMTaggedBufferGroupGetCount(void* group) =>
+    public static long CMTaggedBufferGroupGetCount(CoreMedia.CMTaggedBufferGroupRef group) =>
         PommeAppKitDispatch.call_ptr_long(ObjCRuntime.Export(ref Cache_CMTaggedBufferGroupGetCount.Value, Native.Library, "CMTaggedBufferGroupGetCount"), group, "CMTaggedBufferGroupGetCount");
     private static class Cache_CMTaggedBufferGroupGetTagCollectionAtIndex { internal static nint Value; }
-    public static void* CMTaggedBufferGroupGetTagCollectionAtIndex(void* group, long index) =>
-        PommeAppKitDispatch.call_ptr_long_ptr(ObjCRuntime.Export(ref Cache_CMTaggedBufferGroupGetTagCollectionAtIndex.Value, Native.Library, "CMTaggedBufferGroupGetTagCollectionAtIndex"), group, index, "CMTaggedBufferGroupGetTagCollectionAtIndex");
+    public static CoreMedia.CMTagCollectionRef CMTaggedBufferGroupGetTagCollectionAtIndex(CoreMedia.CMTaggedBufferGroupRef group, long index) =>
+        (CoreMedia.CMTagCollectionRef)PommeAppKitDispatch.call_ptr_long_ptr(ObjCRuntime.Export(ref Cache_CMTaggedBufferGroupGetTagCollectionAtIndex.Value, Native.Library, "CMTaggedBufferGroupGetTagCollectionAtIndex"), group, index, "CMTaggedBufferGroupGetTagCollectionAtIndex");
     private static class Cache_CMTaggedBufferGroupGetCVPixelBufferAtIndex { internal static nint Value; }
-    public static void* CMTaggedBufferGroupGetCVPixelBufferAtIndex(void* group, long index) =>
-        PommeAppKitDispatch.call_ptr_long_ptr(ObjCRuntime.Export(ref Cache_CMTaggedBufferGroupGetCVPixelBufferAtIndex.Value, Native.Library, "CMTaggedBufferGroupGetCVPixelBufferAtIndex"), group, index, "CMTaggedBufferGroupGetCVPixelBufferAtIndex");
+    public static CoreVideo.CVBufferRef CMTaggedBufferGroupGetCVPixelBufferAtIndex(CoreMedia.CMTaggedBufferGroupRef group, long index) =>
+        (CoreVideo.CVBufferRef)PommeAppKitDispatch.call_ptr_long_ptr(ObjCRuntime.Export(ref Cache_CMTaggedBufferGroupGetCVPixelBufferAtIndex.Value, Native.Library, "CMTaggedBufferGroupGetCVPixelBufferAtIndex"), group, index, "CMTaggedBufferGroupGetCVPixelBufferAtIndex");
     private static class Cache_CMTaggedBufferGroupGetCVPixelBufferForTag { internal static nint Value; }
-    public static void* CMTaggedBufferGroupGetCVPixelBufferForTag(void* group, CoreMedia.CMTag tag, long* indexOut) =>
-        PommeAppKitDispatch.call_ptr_CoreMedia_CMTag_ptr_ptr(ObjCRuntime.Export(ref Cache_CMTaggedBufferGroupGetCVPixelBufferForTag.Value, Native.Library, "CMTaggedBufferGroupGetCVPixelBufferForTag"), group, tag, indexOut, "CMTaggedBufferGroupGetCVPixelBufferForTag");
+    public static CoreVideo.CVBufferRef CMTaggedBufferGroupGetCVPixelBufferForTag(CoreMedia.CMTaggedBufferGroupRef group, CoreMedia.CMTag tag, long* indexOut) =>
+        (CoreVideo.CVBufferRef)PommeAppKitDispatch.call_ptr_CoreMedia_CMTag_ptr_ptr(ObjCRuntime.Export(ref Cache_CMTaggedBufferGroupGetCVPixelBufferForTag.Value, Native.Library, "CMTaggedBufferGroupGetCVPixelBufferForTag"), group, tag, indexOut, "CMTaggedBufferGroupGetCVPixelBufferForTag");
     private static class Cache_CMTaggedBufferGroupGetCVPixelBufferForTagCollection { internal static nint Value; }
-    public static void* CMTaggedBufferGroupGetCVPixelBufferForTagCollection(void* group, void* tagCollection, long* indexOut) =>
-        PommeAppKitDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CMTaggedBufferGroupGetCVPixelBufferForTagCollection.Value, Native.Library, "CMTaggedBufferGroupGetCVPixelBufferForTagCollection"), group, tagCollection, indexOut, "CMTaggedBufferGroupGetCVPixelBufferForTagCollection");
+    public static CoreVideo.CVBufferRef CMTaggedBufferGroupGetCVPixelBufferForTagCollection(CoreMedia.CMTaggedBufferGroupRef group, CoreMedia.CMTagCollectionRef tagCollection, long* indexOut) =>
+        (CoreVideo.CVBufferRef)PommeAppKitDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CMTaggedBufferGroupGetCVPixelBufferForTagCollection.Value, Native.Library, "CMTaggedBufferGroupGetCVPixelBufferForTagCollection"), group, tagCollection, indexOut, "CMTaggedBufferGroupGetCVPixelBufferForTagCollection");
     private static class Cache_CMTaggedBufferGroupGetCMSampleBufferAtIndex { internal static nint Value; }
-    public static void* CMTaggedBufferGroupGetCMSampleBufferAtIndex(void* group, long index) =>
-        PommeAppKitDispatch.call_ptr_long_ptr(ObjCRuntime.Export(ref Cache_CMTaggedBufferGroupGetCMSampleBufferAtIndex.Value, Native.Library, "CMTaggedBufferGroupGetCMSampleBufferAtIndex"), group, index, "CMTaggedBufferGroupGetCMSampleBufferAtIndex");
+    public static CoreMedia.CMSampleBufferRef CMTaggedBufferGroupGetCMSampleBufferAtIndex(CoreMedia.CMTaggedBufferGroupRef group, long index) =>
+        (CoreMedia.CMSampleBufferRef)PommeAppKitDispatch.call_ptr_long_ptr(ObjCRuntime.Export(ref Cache_CMTaggedBufferGroupGetCMSampleBufferAtIndex.Value, Native.Library, "CMTaggedBufferGroupGetCMSampleBufferAtIndex"), group, index, "CMTaggedBufferGroupGetCMSampleBufferAtIndex");
     private static class Cache_CMTaggedBufferGroupGetCMSampleBufferForTag { internal static nint Value; }
-    public static void* CMTaggedBufferGroupGetCMSampleBufferForTag(void* group, CoreMedia.CMTag tag, long* indexOut) =>
-        PommeAppKitDispatch.call_ptr_CoreMedia_CMTag_ptr_ptr(ObjCRuntime.Export(ref Cache_CMTaggedBufferGroupGetCMSampleBufferForTag.Value, Native.Library, "CMTaggedBufferGroupGetCMSampleBufferForTag"), group, tag, indexOut, "CMTaggedBufferGroupGetCMSampleBufferForTag");
+    public static CoreMedia.CMSampleBufferRef CMTaggedBufferGroupGetCMSampleBufferForTag(CoreMedia.CMTaggedBufferGroupRef group, CoreMedia.CMTag tag, long* indexOut) =>
+        (CoreMedia.CMSampleBufferRef)PommeAppKitDispatch.call_ptr_CoreMedia_CMTag_ptr_ptr(ObjCRuntime.Export(ref Cache_CMTaggedBufferGroupGetCMSampleBufferForTag.Value, Native.Library, "CMTaggedBufferGroupGetCMSampleBufferForTag"), group, tag, indexOut, "CMTaggedBufferGroupGetCMSampleBufferForTag");
     private static class Cache_CMTaggedBufferGroupGetCMSampleBufferForTagCollection { internal static nint Value; }
-    public static void* CMTaggedBufferGroupGetCMSampleBufferForTagCollection(void* group, void* tagCollection, long* indexOut) =>
-        PommeAppKitDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CMTaggedBufferGroupGetCMSampleBufferForTagCollection.Value, Native.Library, "CMTaggedBufferGroupGetCMSampleBufferForTagCollection"), group, tagCollection, indexOut, "CMTaggedBufferGroupGetCMSampleBufferForTagCollection");
+    public static CoreMedia.CMSampleBufferRef CMTaggedBufferGroupGetCMSampleBufferForTagCollection(CoreMedia.CMTaggedBufferGroupRef group, CoreMedia.CMTagCollectionRef tagCollection, long* indexOut) =>
+        (CoreMedia.CMSampleBufferRef)PommeAppKitDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_CMTaggedBufferGroupGetCMSampleBufferForTagCollection.Value, Native.Library, "CMTaggedBufferGroupGetCMSampleBufferForTagCollection"), group, tagCollection, indexOut, "CMTaggedBufferGroupGetCMSampleBufferForTagCollection");
     private static class Cache_CMTaggedBufferGroupGetNumberOfMatchesForTagCollection { internal static nint Value; }
-    public static long CMTaggedBufferGroupGetNumberOfMatchesForTagCollection(void* group, void* tagCollection) =>
+    public static long CMTaggedBufferGroupGetNumberOfMatchesForTagCollection(CoreMedia.CMTaggedBufferGroupRef group, CoreMedia.CMTagCollectionRef tagCollection) =>
         PommeAppKitDispatch.call_ptr_ptr_long(ObjCRuntime.Export(ref Cache_CMTaggedBufferGroupGetNumberOfMatchesForTagCollection.Value, Native.Library, "CMTaggedBufferGroupGetNumberOfMatchesForTagCollection"), group, tagCollection, "CMTaggedBufferGroupGetNumberOfMatchesForTagCollection");
     private static class Cache_CMTaggedBufferGroupFormatDescriptionCreateForTaggedBufferGroup { internal static nint Value; }
-    public static int CMTaggedBufferGroupFormatDescriptionCreateForTaggedBufferGroup(void* allocator, void* taggedBufferGroup, void** formatDescriptionOut) =>
+    public static int CMTaggedBufferGroupFormatDescriptionCreateForTaggedBufferGroup(CoreFoundation.CFAllocatorRef allocator, CoreMedia.CMTaggedBufferGroupRef taggedBufferGroup, CoreMedia.CMFormatDescriptionRef* formatDescriptionOut) =>
         PommeAppKitDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CMTaggedBufferGroupFormatDescriptionCreateForTaggedBufferGroup.Value, Native.Library, "CMTaggedBufferGroupFormatDescriptionCreateForTaggedBufferGroup"), allocator, taggedBufferGroup, formatDescriptionOut, "CMTaggedBufferGroupFormatDescriptionCreateForTaggedBufferGroup");
     private static class Cache_CMTaggedBufferGroupFormatDescriptionCreateForTaggedBufferGroupWithExtensions { internal static nint Value; }
-    public static int CMTaggedBufferGroupFormatDescriptionCreateForTaggedBufferGroupWithExtensions(void* allocator, void* taggedBufferGroup, void* extensions, void** formatDescriptionOut) =>
+    public static int CMTaggedBufferGroupFormatDescriptionCreateForTaggedBufferGroupWithExtensions(CoreFoundation.CFAllocatorRef allocator, CoreMedia.CMTaggedBufferGroupRef taggedBufferGroup, CoreFoundation.CFDictionaryRef extensions, CoreMedia.CMFormatDescriptionRef* formatDescriptionOut) =>
         PommeAppKitDispatch.call_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CMTaggedBufferGroupFormatDescriptionCreateForTaggedBufferGroupWithExtensions.Value, Native.Library, "CMTaggedBufferGroupFormatDescriptionCreateForTaggedBufferGroupWithExtensions"), allocator, taggedBufferGroup, extensions, formatDescriptionOut, "CMTaggedBufferGroupFormatDescriptionCreateForTaggedBufferGroupWithExtensions");
     private static class Cache_CMTaggedBufferGroupFormatDescriptionMatchesTaggedBufferGroup { internal static nint Value; }
-    public static byte CMTaggedBufferGroupFormatDescriptionMatchesTaggedBufferGroup(void* desc, void* taggedBufferGroup) =>
+    public static byte CMTaggedBufferGroupFormatDescriptionMatchesTaggedBufferGroup(CoreMedia.CMFormatDescriptionRef desc, CoreMedia.CMTaggedBufferGroupRef taggedBufferGroup) =>
         PommeAppKitDispatch.call_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_CMTaggedBufferGroupFormatDescriptionMatchesTaggedBufferGroup.Value, Native.Library, "CMTaggedBufferGroupFormatDescriptionMatchesTaggedBufferGroup"), desc, taggedBufferGroup, "CMTaggedBufferGroupFormatDescriptionMatchesTaggedBufferGroup");
     private static class Cache_CMSampleBufferCreateForTaggedBufferGroup { internal static nint Value; }
-    public static int CMSampleBufferCreateForTaggedBufferGroup(void* allocator, void* taggedBufferGroup, CoreMedia.CMTime sbufPTS, CoreMedia.CMTime sbufDuration, void* formatDescription, void** sBufOut) =>
+    public static int CMSampleBufferCreateForTaggedBufferGroup(CoreFoundation.CFAllocatorRef allocator, CoreMedia.CMTaggedBufferGroupRef taggedBufferGroup, CoreMedia.CMTime sbufPTS, CoreMedia.CMTime sbufDuration, CoreMedia.CMFormatDescriptionRef formatDescription, CoreMedia.CMSampleBufferRef* sBufOut) =>
         PommeAppKitDispatch.call_ptr_ptr_CoreMedia_CMTime_CoreMedia_CMTime_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CMSampleBufferCreateForTaggedBufferGroup.Value, Native.Library, "CMSampleBufferCreateForTaggedBufferGroup"), allocator, taggedBufferGroup, sbufPTS, sbufDuration, formatDescription, sBufOut, "CMSampleBufferCreateForTaggedBufferGroup");
     private static class Cache_CMSampleBufferGetTaggedBufferGroup { internal static nint Value; }
-    public static void* CMSampleBufferGetTaggedBufferGroup(void* sbuf) =>
-        PommeAppKitDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CMSampleBufferGetTaggedBufferGroup.Value, Native.Library, "CMSampleBufferGetTaggedBufferGroup"), sbuf, "CMSampleBufferGetTaggedBufferGroup");
+    public static CoreMedia.CMTaggedBufferGroupRef CMSampleBufferGetTaggedBufferGroup(CoreMedia.CMSampleBufferRef sbuf) =>
+        (CoreMedia.CMTaggedBufferGroupRef)PommeAppKitDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CMSampleBufferGetTaggedBufferGroup.Value, Native.Library, "CMSampleBufferGetTaggedBufferGroup"), sbuf, "CMSampleBufferGetTaggedBufferGroup");
     private static class Cache_CMClockGetTypeID { internal static nint Value; }
     public static ulong CMClockGetTypeID() =>
         PommeAppKitDispatch.call_ulong(ObjCRuntime.Export(ref Cache_CMClockGetTypeID.Value, Native.Library, "CMClockGetTypeID"), "CMClockGetTypeID");
     private static class Cache_CMClockGetHostTimeClock { internal static nint Value; }
-    public static void* CMClockGetHostTimeClock() =>
-        PommeAppKitDispatch.call_ptr(ObjCRuntime.Export(ref Cache_CMClockGetHostTimeClock.Value, Native.Library, "CMClockGetHostTimeClock"), "CMClockGetHostTimeClock");
+    public static CoreMedia.CMClockRef CMClockGetHostTimeClock() =>
+        (CoreMedia.CMClockRef)PommeAppKitDispatch.call_ptr(ObjCRuntime.Export(ref Cache_CMClockGetHostTimeClock.Value, Native.Library, "CMClockGetHostTimeClock"), "CMClockGetHostTimeClock");
     private static class Cache_CMClockConvertHostTimeToSystemUnits { internal static nint Value; }
     public static ulong CMClockConvertHostTimeToSystemUnits(CoreMedia.CMTime hostTime) =>
         PommeAppKitDispatch.call_CoreMedia_CMTime_ulong(ObjCRuntime.Export(ref Cache_CMClockConvertHostTimeToSystemUnits.Value, Native.Library, "CMClockConvertHostTimeToSystemUnits"), hostTime, "CMClockConvertHostTimeToSystemUnits");
@@ -1106,106 +1183,106 @@ public static unsafe partial class CoreMedia
     public static CoreMedia.CMTime CMClockMakeHostTimeFromSystemUnits(ulong hostTime) =>
         PommeAppKitDispatch.call_ulong_CoreMedia_CMTime(ObjCRuntime.Export(ref Cache_CMClockMakeHostTimeFromSystemUnits.Value, Native.Library, "CMClockMakeHostTimeFromSystemUnits"), hostTime, "CMClockMakeHostTimeFromSystemUnits");
     private static class Cache_CMClockGetTime { internal static nint Value; }
-    public static CoreMedia.CMTime CMClockGetTime(void* clock) =>
+    public static CoreMedia.CMTime CMClockGetTime(CoreMedia.CMClockRef clock) =>
         PommeAppKitDispatch.call_ptr_CoreMedia_CMTime(ObjCRuntime.Export(ref Cache_CMClockGetTime.Value, Native.Library, "CMClockGetTime"), clock, "CMClockGetTime");
     private static class Cache_CMClockGetAnchorTime { internal static nint Value; }
-    public static int CMClockGetAnchorTime(void* clock, CoreMedia.CMTime* clockTimeOut, CoreMedia.CMTime* referenceClockTimeOut) =>
+    public static int CMClockGetAnchorTime(CoreMedia.CMClockRef clock, CoreMedia.CMTime* clockTimeOut, CoreMedia.CMTime* referenceClockTimeOut) =>
         PommeAppKitDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CMClockGetAnchorTime.Value, Native.Library, "CMClockGetAnchorTime"), clock, clockTimeOut, referenceClockTimeOut, "CMClockGetAnchorTime");
     private static class Cache_CMClockMightDrift { internal static nint Value; }
-    public static byte CMClockMightDrift(void* clock, void* otherClock) =>
+    public static byte CMClockMightDrift(CoreMedia.CMClockRef clock, CoreMedia.CMClockRef otherClock) =>
         PommeAppKitDispatch.call_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_CMClockMightDrift.Value, Native.Library, "CMClockMightDrift"), clock, otherClock, "CMClockMightDrift");
     private static class Cache_CMClockInvalidate { internal static nint Value; }
-    public static void CMClockInvalidate(void* clock) =>
+    public static void CMClockInvalidate(CoreMedia.CMClockRef clock) =>
         PommeAppKitDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_CMClockInvalidate.Value, Native.Library, "CMClockInvalidate"), clock, "CMClockInvalidate");
     private static class Cache_CMTimebaseGetTypeID { internal static nint Value; }
     public static ulong CMTimebaseGetTypeID() =>
         PommeAppKitDispatch.call_ulong(ObjCRuntime.Export(ref Cache_CMTimebaseGetTypeID.Value, Native.Library, "CMTimebaseGetTypeID"), "CMTimebaseGetTypeID");
     private static class Cache_CMTimebaseCreateWithSourceClock { internal static nint Value; }
-    public static int CMTimebaseCreateWithSourceClock(void* allocator, void* sourceClock, void** timebaseOut) =>
+    public static int CMTimebaseCreateWithSourceClock(CoreFoundation.CFAllocatorRef allocator, CoreMedia.CMClockRef sourceClock, CoreMedia.CMTimebaseRef* timebaseOut) =>
         PommeAppKitDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CMTimebaseCreateWithSourceClock.Value, Native.Library, "CMTimebaseCreateWithSourceClock"), allocator, sourceClock, timebaseOut, "CMTimebaseCreateWithSourceClock");
     private static class Cache_CMTimebaseCreateWithSourceTimebase { internal static nint Value; }
-    public static int CMTimebaseCreateWithSourceTimebase(void* allocator, void* sourceTimebase, void** timebaseOut) =>
+    public static int CMTimebaseCreateWithSourceTimebase(CoreFoundation.CFAllocatorRef allocator, CoreMedia.CMTimebaseRef sourceTimebase, CoreMedia.CMTimebaseRef* timebaseOut) =>
         PommeAppKitDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CMTimebaseCreateWithSourceTimebase.Value, Native.Library, "CMTimebaseCreateWithSourceTimebase"), allocator, sourceTimebase, timebaseOut, "CMTimebaseCreateWithSourceTimebase");
     private static class Cache_CMTimebaseCopySourceTimebase { internal static nint Value; }
-    public static void* CMTimebaseCopySourceTimebase(void* timebase) =>
-        PommeAppKitDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CMTimebaseCopySourceTimebase.Value, Native.Library, "CMTimebaseCopySourceTimebase"), timebase, "CMTimebaseCopySourceTimebase");
+    public static CoreMedia.CMTimebaseRef CMTimebaseCopySourceTimebase(CoreMedia.CMTimebaseRef timebase) =>
+        (CoreMedia.CMTimebaseRef)PommeAppKitDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CMTimebaseCopySourceTimebase.Value, Native.Library, "CMTimebaseCopySourceTimebase"), timebase, "CMTimebaseCopySourceTimebase");
     private static class Cache_CMTimebaseCopySourceClock { internal static nint Value; }
-    public static void* CMTimebaseCopySourceClock(void* timebase) =>
-        PommeAppKitDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CMTimebaseCopySourceClock.Value, Native.Library, "CMTimebaseCopySourceClock"), timebase, "CMTimebaseCopySourceClock");
+    public static CoreMedia.CMClockRef CMTimebaseCopySourceClock(CoreMedia.CMTimebaseRef timebase) =>
+        (CoreMedia.CMClockRef)PommeAppKitDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CMTimebaseCopySourceClock.Value, Native.Library, "CMTimebaseCopySourceClock"), timebase, "CMTimebaseCopySourceClock");
     private static class Cache_CMTimebaseCopySource { internal static nint Value; }
-    public static void* CMTimebaseCopySource(void* timebase) =>
+    public static void* CMTimebaseCopySource(CoreMedia.CMTimebaseRef timebase) =>
         PommeAppKitDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CMTimebaseCopySource.Value, Native.Library, "CMTimebaseCopySource"), timebase, "CMTimebaseCopySource");
     private static class Cache_CMTimebaseCopyUltimateSourceClock { internal static nint Value; }
-    public static void* CMTimebaseCopyUltimateSourceClock(void* timebase) =>
-        PommeAppKitDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CMTimebaseCopyUltimateSourceClock.Value, Native.Library, "CMTimebaseCopyUltimateSourceClock"), timebase, "CMTimebaseCopyUltimateSourceClock");
+    public static CoreMedia.CMClockRef CMTimebaseCopyUltimateSourceClock(CoreMedia.CMTimebaseRef timebase) =>
+        (CoreMedia.CMClockRef)PommeAppKitDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CMTimebaseCopyUltimateSourceClock.Value, Native.Library, "CMTimebaseCopyUltimateSourceClock"), timebase, "CMTimebaseCopyUltimateSourceClock");
     private static class Cache_CMTimebaseGetMasterTimebase { internal static nint Value; }
-    public static void* CMTimebaseGetMasterTimebase(void* timebase) =>
-        PommeAppKitDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CMTimebaseGetMasterTimebase.Value, Native.Library, "CMTimebaseGetMasterTimebase"), timebase, "CMTimebaseGetMasterTimebase");
+    public static CoreMedia.CMTimebaseRef CMTimebaseGetMasterTimebase(CoreMedia.CMTimebaseRef timebase) =>
+        (CoreMedia.CMTimebaseRef)PommeAppKitDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CMTimebaseGetMasterTimebase.Value, Native.Library, "CMTimebaseGetMasterTimebase"), timebase, "CMTimebaseGetMasterTimebase");
     private static class Cache_CMTimebaseGetMasterClock { internal static nint Value; }
-    public static void* CMTimebaseGetMasterClock(void* timebase) =>
-        PommeAppKitDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CMTimebaseGetMasterClock.Value, Native.Library, "CMTimebaseGetMasterClock"), timebase, "CMTimebaseGetMasterClock");
+    public static CoreMedia.CMClockRef CMTimebaseGetMasterClock(CoreMedia.CMTimebaseRef timebase) =>
+        (CoreMedia.CMClockRef)PommeAppKitDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CMTimebaseGetMasterClock.Value, Native.Library, "CMTimebaseGetMasterClock"), timebase, "CMTimebaseGetMasterClock");
     private static class Cache_CMTimebaseGetMaster { internal static nint Value; }
-    public static void* CMTimebaseGetMaster(void* timebase) =>
+    public static void* CMTimebaseGetMaster(CoreMedia.CMTimebaseRef timebase) =>
         PommeAppKitDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CMTimebaseGetMaster.Value, Native.Library, "CMTimebaseGetMaster"), timebase, "CMTimebaseGetMaster");
     private static class Cache_CMTimebaseGetUltimateMasterClock { internal static nint Value; }
-    public static void* CMTimebaseGetUltimateMasterClock(void* timebase) =>
-        PommeAppKitDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CMTimebaseGetUltimateMasterClock.Value, Native.Library, "CMTimebaseGetUltimateMasterClock"), timebase, "CMTimebaseGetUltimateMasterClock");
+    public static CoreMedia.CMClockRef CMTimebaseGetUltimateMasterClock(CoreMedia.CMTimebaseRef timebase) =>
+        (CoreMedia.CMClockRef)PommeAppKitDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CMTimebaseGetUltimateMasterClock.Value, Native.Library, "CMTimebaseGetUltimateMasterClock"), timebase, "CMTimebaseGetUltimateMasterClock");
     private static class Cache_CMTimebaseSetSourceClock { internal static nint Value; }
-    public static int CMTimebaseSetSourceClock(void* timebase, void* newSourceClock) =>
+    public static int CMTimebaseSetSourceClock(CoreMedia.CMTimebaseRef timebase, CoreMedia.CMClockRef newSourceClock) =>
         PommeAppKitDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CMTimebaseSetSourceClock.Value, Native.Library, "CMTimebaseSetSourceClock"), timebase, newSourceClock, "CMTimebaseSetSourceClock");
     private static class Cache_CMTimebaseSetSourceTimebase { internal static nint Value; }
-    public static int CMTimebaseSetSourceTimebase(void* timebase, void* newSourceTimebase) =>
+    public static int CMTimebaseSetSourceTimebase(CoreMedia.CMTimebaseRef timebase, CoreMedia.CMTimebaseRef newSourceTimebase) =>
         PommeAppKitDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CMTimebaseSetSourceTimebase.Value, Native.Library, "CMTimebaseSetSourceTimebase"), timebase, newSourceTimebase, "CMTimebaseSetSourceTimebase");
     private static class Cache_CMTimebaseGetTime { internal static nint Value; }
-    public static CoreMedia.CMTime CMTimebaseGetTime(void* timebase) =>
+    public static CoreMedia.CMTime CMTimebaseGetTime(CoreMedia.CMTimebaseRef timebase) =>
         PommeAppKitDispatch.call_ptr_CoreMedia_CMTime(ObjCRuntime.Export(ref Cache_CMTimebaseGetTime.Value, Native.Library, "CMTimebaseGetTime"), timebase, "CMTimebaseGetTime");
     private static class Cache_CMTimebaseGetTimeWithTimeScale { internal static nint Value; }
-    public static CoreMedia.CMTime CMTimebaseGetTimeWithTimeScale(void* timebase, int timescale, CoreMedia.CMTimeRoundingMethod method) =>
+    public static CoreMedia.CMTime CMTimebaseGetTimeWithTimeScale(CoreMedia.CMTimebaseRef timebase, int timescale, CoreMedia.CMTimeRoundingMethod method) =>
         PommeAppKitDispatch.call_ptr_int_uint_CoreMedia_CMTime(ObjCRuntime.Export(ref Cache_CMTimebaseGetTimeWithTimeScale.Value, Native.Library, "CMTimebaseGetTimeWithTimeScale"), timebase, timescale, (uint)method, "CMTimebaseGetTimeWithTimeScale");
     private static class Cache_CMTimebaseSetTime { internal static nint Value; }
-    public static int CMTimebaseSetTime(void* timebase, CoreMedia.CMTime time) =>
+    public static int CMTimebaseSetTime(CoreMedia.CMTimebaseRef timebase, CoreMedia.CMTime time) =>
         PommeAppKitDispatch.call_ptr_CoreMedia_CMTime_int(ObjCRuntime.Export(ref Cache_CMTimebaseSetTime.Value, Native.Library, "CMTimebaseSetTime"), timebase, time, "CMTimebaseSetTime");
     private static class Cache_CMTimebaseSetAnchorTime { internal static nint Value; }
-    public static int CMTimebaseSetAnchorTime(void* timebase, CoreMedia.CMTime timebaseTime, CoreMedia.CMTime immediateSourceTime) =>
+    public static int CMTimebaseSetAnchorTime(CoreMedia.CMTimebaseRef timebase, CoreMedia.CMTime timebaseTime, CoreMedia.CMTime immediateSourceTime) =>
         PommeAppKitDispatch.call_ptr_CoreMedia_CMTime_CoreMedia_CMTime_int(ObjCRuntime.Export(ref Cache_CMTimebaseSetAnchorTime.Value, Native.Library, "CMTimebaseSetAnchorTime"), timebase, timebaseTime, immediateSourceTime, "CMTimebaseSetAnchorTime");
     private static class Cache_CMTimebaseGetRate { internal static nint Value; }
-    public static double CMTimebaseGetRate(void* timebase) =>
+    public static double CMTimebaseGetRate(CoreMedia.CMTimebaseRef timebase) =>
         PommeAppKitDispatch.call_ptr_double(ObjCRuntime.Export(ref Cache_CMTimebaseGetRate.Value, Native.Library, "CMTimebaseGetRate"), timebase, "CMTimebaseGetRate");
     private static class Cache_CMTimebaseGetTimeAndRate { internal static nint Value; }
-    public static int CMTimebaseGetTimeAndRate(void* timebase, CoreMedia.CMTime* timeOut, double* rateOut) =>
+    public static int CMTimebaseGetTimeAndRate(CoreMedia.CMTimebaseRef timebase, CoreMedia.CMTime* timeOut, double* rateOut) =>
         PommeAppKitDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CMTimebaseGetTimeAndRate.Value, Native.Library, "CMTimebaseGetTimeAndRate"), timebase, timeOut, rateOut, "CMTimebaseGetTimeAndRate");
     private static class Cache_CMTimebaseSetRate { internal static nint Value; }
-    public static int CMTimebaseSetRate(void* timebase, double rate) =>
+    public static int CMTimebaseSetRate(CoreMedia.CMTimebaseRef timebase, double rate) =>
         PommeAppKitDispatch.call_ptr_double_int(ObjCRuntime.Export(ref Cache_CMTimebaseSetRate.Value, Native.Library, "CMTimebaseSetRate"), timebase, rate, "CMTimebaseSetRate");
     private static class Cache_CMTimebaseSetRateAndAnchorTime { internal static nint Value; }
-    public static int CMTimebaseSetRateAndAnchorTime(void* timebase, double rate, CoreMedia.CMTime timebaseTime, CoreMedia.CMTime immediateSourceTime) =>
+    public static int CMTimebaseSetRateAndAnchorTime(CoreMedia.CMTimebaseRef timebase, double rate, CoreMedia.CMTime timebaseTime, CoreMedia.CMTime immediateSourceTime) =>
         PommeAppKitDispatch.call_ptr_double_CoreMedia_CMTime_CoreMedia_CMTime_int(ObjCRuntime.Export(ref Cache_CMTimebaseSetRateAndAnchorTime.Value, Native.Library, "CMTimebaseSetRateAndAnchorTime"), timebase, rate, timebaseTime, immediateSourceTime, "CMTimebaseSetRateAndAnchorTime");
     private static class Cache_CMTimebaseGetEffectiveRate { internal static nint Value; }
-    public static double CMTimebaseGetEffectiveRate(void* timebase) =>
+    public static double CMTimebaseGetEffectiveRate(CoreMedia.CMTimebaseRef timebase) =>
         PommeAppKitDispatch.call_ptr_double(ObjCRuntime.Export(ref Cache_CMTimebaseGetEffectiveRate.Value, Native.Library, "CMTimebaseGetEffectiveRate"), timebase, "CMTimebaseGetEffectiveRate");
     private static class Cache_CMTimebaseAddTimer { internal static nint Value; }
-    public static int CMTimebaseAddTimer(void* timebase, void* timer, void* runloop) =>
+    public static int CMTimebaseAddTimer(CoreMedia.CMTimebaseRef timebase, CoreFoundation.CFRunLoopTimerRef timer, CoreFoundation.CFRunLoopRef runloop) =>
         PommeAppKitDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CMTimebaseAddTimer.Value, Native.Library, "CMTimebaseAddTimer"), timebase, timer, runloop, "CMTimebaseAddTimer");
     private static class Cache_CMTimebaseRemoveTimer { internal static nint Value; }
-    public static int CMTimebaseRemoveTimer(void* timebase, void* timer) =>
+    public static int CMTimebaseRemoveTimer(CoreMedia.CMTimebaseRef timebase, CoreFoundation.CFRunLoopTimerRef timer) =>
         PommeAppKitDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CMTimebaseRemoveTimer.Value, Native.Library, "CMTimebaseRemoveTimer"), timebase, timer, "CMTimebaseRemoveTimer");
     private static class Cache_CMTimebaseSetTimerNextFireTime { internal static nint Value; }
-    public static int CMTimebaseSetTimerNextFireTime(void* timebase, void* timer, CoreMedia.CMTime fireTime, uint flags) =>
+    public static int CMTimebaseSetTimerNextFireTime(CoreMedia.CMTimebaseRef timebase, CoreFoundation.CFRunLoopTimerRef timer, CoreMedia.CMTime fireTime, uint flags) =>
         PommeAppKitDispatch.call_ptr_ptr_CoreMedia_CMTime_uint_int(ObjCRuntime.Export(ref Cache_CMTimebaseSetTimerNextFireTime.Value, Native.Library, "CMTimebaseSetTimerNextFireTime"), timebase, timer, fireTime, flags, "CMTimebaseSetTimerNextFireTime");
     private static class Cache_CMTimebaseSetTimerToFireImmediately { internal static nint Value; }
-    public static int CMTimebaseSetTimerToFireImmediately(void* timebase, void* timer) =>
+    public static int CMTimebaseSetTimerToFireImmediately(CoreMedia.CMTimebaseRef timebase, CoreFoundation.CFRunLoopTimerRef timer) =>
         PommeAppKitDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CMTimebaseSetTimerToFireImmediately.Value, Native.Library, "CMTimebaseSetTimerToFireImmediately"), timebase, timer, "CMTimebaseSetTimerToFireImmediately");
     private static class Cache_CMTimebaseAddTimerDispatchSource { internal static nint Value; }
-    public static int CMTimebaseAddTimerDispatchSource(void* timebase, ObjCRuntime.NSObject timerSource) =>
+    public static int CMTimebaseAddTimerDispatchSource(CoreMedia.CMTimebaseRef timebase, ObjCRuntime.NSObject timerSource) =>
         PommeAppKitDispatch.call_ptr_nint_int(ObjCRuntime.Export(ref Cache_CMTimebaseAddTimerDispatchSource.Value, Native.Library, "CMTimebaseAddTimerDispatchSource"), timebase, timerSource.Handle, "CMTimebaseAddTimerDispatchSource");
     private static class Cache_CMTimebaseRemoveTimerDispatchSource { internal static nint Value; }
-    public static int CMTimebaseRemoveTimerDispatchSource(void* timebase, ObjCRuntime.NSObject timerSource) =>
+    public static int CMTimebaseRemoveTimerDispatchSource(CoreMedia.CMTimebaseRef timebase, ObjCRuntime.NSObject timerSource) =>
         PommeAppKitDispatch.call_ptr_nint_int(ObjCRuntime.Export(ref Cache_CMTimebaseRemoveTimerDispatchSource.Value, Native.Library, "CMTimebaseRemoveTimerDispatchSource"), timebase, timerSource.Handle, "CMTimebaseRemoveTimerDispatchSource");
     private static class Cache_CMTimebaseSetTimerDispatchSourceNextFireTime { internal static nint Value; }
-    public static int CMTimebaseSetTimerDispatchSourceNextFireTime(void* timebase, ObjCRuntime.NSObject timerSource, CoreMedia.CMTime fireTime, uint flags) =>
+    public static int CMTimebaseSetTimerDispatchSourceNextFireTime(CoreMedia.CMTimebaseRef timebase, ObjCRuntime.NSObject timerSource, CoreMedia.CMTime fireTime, uint flags) =>
         PommeAppKitDispatch.call_ptr_nint_CoreMedia_CMTime_uint_int(ObjCRuntime.Export(ref Cache_CMTimebaseSetTimerDispatchSourceNextFireTime.Value, Native.Library, "CMTimebaseSetTimerDispatchSourceNextFireTime"), timebase, timerSource.Handle, fireTime, flags, "CMTimebaseSetTimerDispatchSourceNextFireTime");
     private static class Cache_CMTimebaseSetTimerDispatchSourceToFireImmediately { internal static nint Value; }
-    public static int CMTimebaseSetTimerDispatchSourceToFireImmediately(void* timebase, ObjCRuntime.NSObject timerSource) =>
+    public static int CMTimebaseSetTimerDispatchSourceToFireImmediately(CoreMedia.CMTimebaseRef timebase, ObjCRuntime.NSObject timerSource) =>
         PommeAppKitDispatch.call_ptr_nint_int(ObjCRuntime.Export(ref Cache_CMTimebaseSetTimerDispatchSourceToFireImmediately.Value, Native.Library, "CMTimebaseSetTimerDispatchSourceToFireImmediately"), timebase, timerSource.Handle, "CMTimebaseSetTimerDispatchSourceToFireImmediately");
     private static class Cache_CMSyncGetRelativeRate { internal static nint Value; }
     public static double CMSyncGetRelativeRate(void* ofClockOrTimebase, void* relativeToClockOrTimebase) =>
@@ -1223,16 +1300,16 @@ public static unsafe partial class CoreMedia
     public static CoreMedia.CMTime CMSyncGetTime(void* clockOrTimebase) =>
         PommeAppKitDispatch.call_ptr_CoreMedia_CMTime(ObjCRuntime.Export(ref Cache_CMSyncGetTime.Value, Native.Library, "CMSyncGetTime"), clockOrTimebase, "CMSyncGetTime");
     private static class Cache_CMTimebaseNotificationBarrier { internal static nint Value; }
-    public static int CMTimebaseNotificationBarrier(void* timebase) =>
+    public static int CMTimebaseNotificationBarrier(CoreMedia.CMTimebaseRef timebase) =>
         PommeAppKitDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_CMTimebaseNotificationBarrier.Value, Native.Library, "CMTimebaseNotificationBarrier"), timebase, "CMTimebaseNotificationBarrier");
     private static class Cache_CMVideoFormatDescriptionCreateFromBigEndianImageDescriptionData { internal static nint Value; }
-    public static int CMVideoFormatDescriptionCreateFromBigEndianImageDescriptionData(void* allocator, byte* imageDescriptionData, nuint size, uint stringEncoding, void* flavor, void** formatDescriptionOut) =>
+    public static int CMVideoFormatDescriptionCreateFromBigEndianImageDescriptionData(CoreFoundation.CFAllocatorRef allocator, byte* imageDescriptionData, nuint size, uint stringEncoding, CoreFoundation.CFStringRef flavor, CoreMedia.CMFormatDescriptionRef* formatDescriptionOut) =>
         PommeAppKitDispatch.call_ptr_ptr_nuint_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CMVideoFormatDescriptionCreateFromBigEndianImageDescriptionData.Value, Native.Library, "CMVideoFormatDescriptionCreateFromBigEndianImageDescriptionData"), allocator, imageDescriptionData, size, stringEncoding, flavor, formatDescriptionOut, "CMVideoFormatDescriptionCreateFromBigEndianImageDescriptionData");
     private static class Cache_CMVideoFormatDescriptionCreateFromBigEndianImageDescriptionBlockBuffer { internal static nint Value; }
-    public static int CMVideoFormatDescriptionCreateFromBigEndianImageDescriptionBlockBuffer(void* allocator, void* imageDescriptionBlockBuffer, uint stringEncoding, void* flavor, void** formatDescriptionOut) =>
+    public static int CMVideoFormatDescriptionCreateFromBigEndianImageDescriptionBlockBuffer(CoreFoundation.CFAllocatorRef allocator, CoreMedia.CMBlockBufferRef imageDescriptionBlockBuffer, uint stringEncoding, CoreFoundation.CFStringRef flavor, CoreMedia.CMFormatDescriptionRef* formatDescriptionOut) =>
         PommeAppKitDispatch.call_ptr_ptr_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CMVideoFormatDescriptionCreateFromBigEndianImageDescriptionBlockBuffer.Value, Native.Library, "CMVideoFormatDescriptionCreateFromBigEndianImageDescriptionBlockBuffer"), allocator, imageDescriptionBlockBuffer, stringEncoding, flavor, formatDescriptionOut, "CMVideoFormatDescriptionCreateFromBigEndianImageDescriptionBlockBuffer");
     private static class Cache_CMVideoFormatDescriptionCopyAsBigEndianImageDescriptionBlockBuffer { internal static nint Value; }
-    public static int CMVideoFormatDescriptionCopyAsBigEndianImageDescriptionBlockBuffer(void* allocator, void* videoFormatDescription, uint stringEncoding, void* flavor, void** blockBufferOut) =>
+    public static int CMVideoFormatDescriptionCopyAsBigEndianImageDescriptionBlockBuffer(CoreFoundation.CFAllocatorRef allocator, CoreMedia.CMFormatDescriptionRef videoFormatDescription, uint stringEncoding, CoreFoundation.CFStringRef flavor, CoreMedia.CMBlockBufferRef* blockBufferOut) =>
         PommeAppKitDispatch.call_ptr_ptr_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CMVideoFormatDescriptionCopyAsBigEndianImageDescriptionBlockBuffer.Value, Native.Library, "CMVideoFormatDescriptionCopyAsBigEndianImageDescriptionBlockBuffer"), allocator, videoFormatDescription, stringEncoding, flavor, blockBufferOut, "CMVideoFormatDescriptionCopyAsBigEndianImageDescriptionBlockBuffer");
     private static class Cache_CMSwapBigEndianImageDescriptionToHost { internal static nint Value; }
     public static int CMSwapBigEndianImageDescriptionToHost(byte* imageDescriptionData, nuint imageDescriptionSize) =>
@@ -1241,16 +1318,16 @@ public static unsafe partial class CoreMedia
     public static int CMSwapHostEndianImageDescriptionToBig(byte* imageDescriptionData, nuint imageDescriptionSize) =>
         PommeAppKitDispatch.call_ptr_nuint_int(ObjCRuntime.Export(ref Cache_CMSwapHostEndianImageDescriptionToBig.Value, Native.Library, "CMSwapHostEndianImageDescriptionToBig"), imageDescriptionData, imageDescriptionSize, "CMSwapHostEndianImageDescriptionToBig");
     private static class Cache_CMAudioFormatDescriptionCreateFromBigEndianSoundDescriptionData { internal static nint Value; }
-    public static int CMAudioFormatDescriptionCreateFromBigEndianSoundDescriptionData(void* allocator, byte* soundDescriptionData, nuint size, void* flavor, void** formatDescriptionOut) =>
+    public static int CMAudioFormatDescriptionCreateFromBigEndianSoundDescriptionData(CoreFoundation.CFAllocatorRef allocator, byte* soundDescriptionData, nuint size, CoreFoundation.CFStringRef flavor, CoreMedia.CMFormatDescriptionRef* formatDescriptionOut) =>
         PommeAppKitDispatch.call_ptr_ptr_nuint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CMAudioFormatDescriptionCreateFromBigEndianSoundDescriptionData.Value, Native.Library, "CMAudioFormatDescriptionCreateFromBigEndianSoundDescriptionData"), allocator, soundDescriptionData, size, flavor, formatDescriptionOut, "CMAudioFormatDescriptionCreateFromBigEndianSoundDescriptionData");
     private static class Cache_CMAudioFormatDescriptionCreateFromBigEndianSoundDescriptionBlockBuffer { internal static nint Value; }
-    public static int CMAudioFormatDescriptionCreateFromBigEndianSoundDescriptionBlockBuffer(void* allocator, void* soundDescriptionBlockBuffer, void* flavor, void** formatDescriptionOut) =>
+    public static int CMAudioFormatDescriptionCreateFromBigEndianSoundDescriptionBlockBuffer(CoreFoundation.CFAllocatorRef allocator, CoreMedia.CMBlockBufferRef soundDescriptionBlockBuffer, CoreFoundation.CFStringRef flavor, CoreMedia.CMFormatDescriptionRef* formatDescriptionOut) =>
         PommeAppKitDispatch.call_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CMAudioFormatDescriptionCreateFromBigEndianSoundDescriptionBlockBuffer.Value, Native.Library, "CMAudioFormatDescriptionCreateFromBigEndianSoundDescriptionBlockBuffer"), allocator, soundDescriptionBlockBuffer, flavor, formatDescriptionOut, "CMAudioFormatDescriptionCreateFromBigEndianSoundDescriptionBlockBuffer");
     private static class Cache_CMAudioFormatDescriptionCopyAsBigEndianSoundDescriptionBlockBuffer { internal static nint Value; }
-    public static int CMAudioFormatDescriptionCopyAsBigEndianSoundDescriptionBlockBuffer(void* allocator, void* audioFormatDescription, void* flavor, void** blockBufferOut) =>
+    public static int CMAudioFormatDescriptionCopyAsBigEndianSoundDescriptionBlockBuffer(CoreFoundation.CFAllocatorRef allocator, CoreMedia.CMFormatDescriptionRef audioFormatDescription, CoreFoundation.CFStringRef flavor, CoreMedia.CMBlockBufferRef* blockBufferOut) =>
         PommeAppKitDispatch.call_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CMAudioFormatDescriptionCopyAsBigEndianSoundDescriptionBlockBuffer.Value, Native.Library, "CMAudioFormatDescriptionCopyAsBigEndianSoundDescriptionBlockBuffer"), allocator, audioFormatDescription, flavor, blockBufferOut, "CMAudioFormatDescriptionCopyAsBigEndianSoundDescriptionBlockBuffer");
     private static class Cache_CMDoesBigEndianSoundDescriptionRequireLegacyCBRSampleTableLayout { internal static nint Value; }
-    public static byte CMDoesBigEndianSoundDescriptionRequireLegacyCBRSampleTableLayout(void* soundDescriptionBlockBuffer, void* flavor) =>
+    public static byte CMDoesBigEndianSoundDescriptionRequireLegacyCBRSampleTableLayout(CoreMedia.CMBlockBufferRef soundDescriptionBlockBuffer, CoreFoundation.CFStringRef flavor) =>
         PommeAppKitDispatch.call_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_CMDoesBigEndianSoundDescriptionRequireLegacyCBRSampleTableLayout.Value, Native.Library, "CMDoesBigEndianSoundDescriptionRequireLegacyCBRSampleTableLayout"), soundDescriptionBlockBuffer, flavor, "CMDoesBigEndianSoundDescriptionRequireLegacyCBRSampleTableLayout");
     private static class Cache_CMSwapBigEndianSoundDescriptionToHost { internal static nint Value; }
     public static int CMSwapBigEndianSoundDescriptionToHost(byte* soundDescriptionData, nuint soundDescriptionSize) =>
@@ -1259,13 +1336,13 @@ public static unsafe partial class CoreMedia
     public static int CMSwapHostEndianSoundDescriptionToBig(byte* soundDescriptionData, nuint soundDescriptionSize) =>
         PommeAppKitDispatch.call_ptr_nuint_int(ObjCRuntime.Export(ref Cache_CMSwapHostEndianSoundDescriptionToBig.Value, Native.Library, "CMSwapHostEndianSoundDescriptionToBig"), soundDescriptionData, soundDescriptionSize, "CMSwapHostEndianSoundDescriptionToBig");
     private static class Cache_CMTextFormatDescriptionCreateFromBigEndianTextDescriptionData { internal static nint Value; }
-    public static int CMTextFormatDescriptionCreateFromBigEndianTextDescriptionData(void* allocator, byte* textDescriptionData, nuint size, void* flavor, uint mediaType, void** formatDescriptionOut) =>
+    public static int CMTextFormatDescriptionCreateFromBigEndianTextDescriptionData(CoreFoundation.CFAllocatorRef allocator, byte* textDescriptionData, nuint size, CoreFoundation.CFStringRef flavor, uint mediaType, CoreMedia.CMFormatDescriptionRef* formatDescriptionOut) =>
         PommeAppKitDispatch.call_ptr_ptr_nuint_ptr_uint_ptr_int(ObjCRuntime.Export(ref Cache_CMTextFormatDescriptionCreateFromBigEndianTextDescriptionData.Value, Native.Library, "CMTextFormatDescriptionCreateFromBigEndianTextDescriptionData"), allocator, textDescriptionData, size, flavor, mediaType, formatDescriptionOut, "CMTextFormatDescriptionCreateFromBigEndianTextDescriptionData");
     private static class Cache_CMTextFormatDescriptionCreateFromBigEndianTextDescriptionBlockBuffer { internal static nint Value; }
-    public static int CMTextFormatDescriptionCreateFromBigEndianTextDescriptionBlockBuffer(void* allocator, void* textDescriptionBlockBuffer, void* flavor, uint mediaType, void** formatDescriptionOut) =>
+    public static int CMTextFormatDescriptionCreateFromBigEndianTextDescriptionBlockBuffer(CoreFoundation.CFAllocatorRef allocator, CoreMedia.CMBlockBufferRef textDescriptionBlockBuffer, CoreFoundation.CFStringRef flavor, uint mediaType, CoreMedia.CMFormatDescriptionRef* formatDescriptionOut) =>
         PommeAppKitDispatch.call_ptr_ptr_ptr_uint_ptr_int(ObjCRuntime.Export(ref Cache_CMTextFormatDescriptionCreateFromBigEndianTextDescriptionBlockBuffer.Value, Native.Library, "CMTextFormatDescriptionCreateFromBigEndianTextDescriptionBlockBuffer"), allocator, textDescriptionBlockBuffer, flavor, mediaType, formatDescriptionOut, "CMTextFormatDescriptionCreateFromBigEndianTextDescriptionBlockBuffer");
     private static class Cache_CMTextFormatDescriptionCopyAsBigEndianTextDescriptionBlockBuffer { internal static nint Value; }
-    public static int CMTextFormatDescriptionCopyAsBigEndianTextDescriptionBlockBuffer(void* allocator, void* textFormatDescription, void* flavor, void** blockBufferOut) =>
+    public static int CMTextFormatDescriptionCopyAsBigEndianTextDescriptionBlockBuffer(CoreFoundation.CFAllocatorRef allocator, CoreMedia.CMFormatDescriptionRef textFormatDescription, CoreFoundation.CFStringRef flavor, CoreMedia.CMBlockBufferRef* blockBufferOut) =>
         PommeAppKitDispatch.call_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CMTextFormatDescriptionCopyAsBigEndianTextDescriptionBlockBuffer.Value, Native.Library, "CMTextFormatDescriptionCopyAsBigEndianTextDescriptionBlockBuffer"), allocator, textFormatDescription, flavor, blockBufferOut, "CMTextFormatDescriptionCopyAsBigEndianTextDescriptionBlockBuffer");
     private static class Cache_CMSwapBigEndianTextDescriptionToHost { internal static nint Value; }
     public static int CMSwapBigEndianTextDescriptionToHost(byte* textDescriptionData, nuint textDescriptionSize) =>
@@ -1274,13 +1351,13 @@ public static unsafe partial class CoreMedia
     public static int CMSwapHostEndianTextDescriptionToBig(byte* textDescriptionData, nuint textDescriptionSize) =>
         PommeAppKitDispatch.call_ptr_nuint_int(ObjCRuntime.Export(ref Cache_CMSwapHostEndianTextDescriptionToBig.Value, Native.Library, "CMSwapHostEndianTextDescriptionToBig"), textDescriptionData, textDescriptionSize, "CMSwapHostEndianTextDescriptionToBig");
     private static class Cache_CMClosedCaptionFormatDescriptionCreateFromBigEndianClosedCaptionDescriptionData { internal static nint Value; }
-    public static int CMClosedCaptionFormatDescriptionCreateFromBigEndianClosedCaptionDescriptionData(void* allocator, byte* closedCaptionDescriptionData, nuint size, void* flavor, void** formatDescriptionOut) =>
+    public static int CMClosedCaptionFormatDescriptionCreateFromBigEndianClosedCaptionDescriptionData(CoreFoundation.CFAllocatorRef allocator, byte* closedCaptionDescriptionData, nuint size, CoreFoundation.CFStringRef flavor, CoreMedia.CMFormatDescriptionRef* formatDescriptionOut) =>
         PommeAppKitDispatch.call_ptr_ptr_nuint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CMClosedCaptionFormatDescriptionCreateFromBigEndianClosedCaptionDescriptionData.Value, Native.Library, "CMClosedCaptionFormatDescriptionCreateFromBigEndianClosedCaptionDescriptionData"), allocator, closedCaptionDescriptionData, size, flavor, formatDescriptionOut, "CMClosedCaptionFormatDescriptionCreateFromBigEndianClosedCaptionDescriptionData");
     private static class Cache_CMClosedCaptionFormatDescriptionCreateFromBigEndianClosedCaptionDescriptionBlockBuffer { internal static nint Value; }
-    public static int CMClosedCaptionFormatDescriptionCreateFromBigEndianClosedCaptionDescriptionBlockBuffer(void* allocator, void* closedCaptionDescriptionBlockBuffer, void* flavor, void** formatDescriptionOut) =>
+    public static int CMClosedCaptionFormatDescriptionCreateFromBigEndianClosedCaptionDescriptionBlockBuffer(CoreFoundation.CFAllocatorRef allocator, CoreMedia.CMBlockBufferRef closedCaptionDescriptionBlockBuffer, CoreFoundation.CFStringRef flavor, CoreMedia.CMFormatDescriptionRef* formatDescriptionOut) =>
         PommeAppKitDispatch.call_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CMClosedCaptionFormatDescriptionCreateFromBigEndianClosedCaptionDescriptionBlockBuffer.Value, Native.Library, "CMClosedCaptionFormatDescriptionCreateFromBigEndianClosedCaptionDescriptionBlockBuffer"), allocator, closedCaptionDescriptionBlockBuffer, flavor, formatDescriptionOut, "CMClosedCaptionFormatDescriptionCreateFromBigEndianClosedCaptionDescriptionBlockBuffer");
     private static class Cache_CMClosedCaptionFormatDescriptionCopyAsBigEndianClosedCaptionDescriptionBlockBuffer { internal static nint Value; }
-    public static int CMClosedCaptionFormatDescriptionCopyAsBigEndianClosedCaptionDescriptionBlockBuffer(void* allocator, void* closedCaptionFormatDescription, void* flavor, void** blockBufferOut) =>
+    public static int CMClosedCaptionFormatDescriptionCopyAsBigEndianClosedCaptionDescriptionBlockBuffer(CoreFoundation.CFAllocatorRef allocator, CoreMedia.CMFormatDescriptionRef closedCaptionFormatDescription, CoreFoundation.CFStringRef flavor, CoreMedia.CMBlockBufferRef* blockBufferOut) =>
         PommeAppKitDispatch.call_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CMClosedCaptionFormatDescriptionCopyAsBigEndianClosedCaptionDescriptionBlockBuffer.Value, Native.Library, "CMClosedCaptionFormatDescriptionCopyAsBigEndianClosedCaptionDescriptionBlockBuffer"), allocator, closedCaptionFormatDescription, flavor, blockBufferOut, "CMClosedCaptionFormatDescriptionCopyAsBigEndianClosedCaptionDescriptionBlockBuffer");
     private static class Cache_CMSwapBigEndianClosedCaptionDescriptionToHost { internal static nint Value; }
     public static int CMSwapBigEndianClosedCaptionDescriptionToHost(byte* closedCaptionDescriptionData, nuint closedCaptionDescriptionSize) =>
@@ -1289,13 +1366,13 @@ public static unsafe partial class CoreMedia
     public static int CMSwapHostEndianClosedCaptionDescriptionToBig(byte* closedCaptionDescriptionData, nuint closedCaptionDescriptionSize) =>
         PommeAppKitDispatch.call_ptr_nuint_int(ObjCRuntime.Export(ref Cache_CMSwapHostEndianClosedCaptionDescriptionToBig.Value, Native.Library, "CMSwapHostEndianClosedCaptionDescriptionToBig"), closedCaptionDescriptionData, closedCaptionDescriptionSize, "CMSwapHostEndianClosedCaptionDescriptionToBig");
     private static class Cache_CMTimeCodeFormatDescriptionCreateFromBigEndianTimeCodeDescriptionData { internal static nint Value; }
-    public static int CMTimeCodeFormatDescriptionCreateFromBigEndianTimeCodeDescriptionData(void* allocator, byte* timeCodeDescriptionData, nuint size, void* flavor, void** formatDescriptionOut) =>
+    public static int CMTimeCodeFormatDescriptionCreateFromBigEndianTimeCodeDescriptionData(CoreFoundation.CFAllocatorRef allocator, byte* timeCodeDescriptionData, nuint size, CoreFoundation.CFStringRef flavor, CoreMedia.CMFormatDescriptionRef* formatDescriptionOut) =>
         PommeAppKitDispatch.call_ptr_ptr_nuint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CMTimeCodeFormatDescriptionCreateFromBigEndianTimeCodeDescriptionData.Value, Native.Library, "CMTimeCodeFormatDescriptionCreateFromBigEndianTimeCodeDescriptionData"), allocator, timeCodeDescriptionData, size, flavor, formatDescriptionOut, "CMTimeCodeFormatDescriptionCreateFromBigEndianTimeCodeDescriptionData");
     private static class Cache_CMTimeCodeFormatDescriptionCreateFromBigEndianTimeCodeDescriptionBlockBuffer { internal static nint Value; }
-    public static int CMTimeCodeFormatDescriptionCreateFromBigEndianTimeCodeDescriptionBlockBuffer(void* allocator, void* timeCodeDescriptionBlockBuffer, void* flavor, void** formatDescriptionOut) =>
+    public static int CMTimeCodeFormatDescriptionCreateFromBigEndianTimeCodeDescriptionBlockBuffer(CoreFoundation.CFAllocatorRef allocator, CoreMedia.CMBlockBufferRef timeCodeDescriptionBlockBuffer, CoreFoundation.CFStringRef flavor, CoreMedia.CMFormatDescriptionRef* formatDescriptionOut) =>
         PommeAppKitDispatch.call_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CMTimeCodeFormatDescriptionCreateFromBigEndianTimeCodeDescriptionBlockBuffer.Value, Native.Library, "CMTimeCodeFormatDescriptionCreateFromBigEndianTimeCodeDescriptionBlockBuffer"), allocator, timeCodeDescriptionBlockBuffer, flavor, formatDescriptionOut, "CMTimeCodeFormatDescriptionCreateFromBigEndianTimeCodeDescriptionBlockBuffer");
     private static class Cache_CMTimeCodeFormatDescriptionCopyAsBigEndianTimeCodeDescriptionBlockBuffer { internal static nint Value; }
-    public static int CMTimeCodeFormatDescriptionCopyAsBigEndianTimeCodeDescriptionBlockBuffer(void* allocator, void* timeCodeFormatDescription, void* flavor, void** blockBufferOut) =>
+    public static int CMTimeCodeFormatDescriptionCopyAsBigEndianTimeCodeDescriptionBlockBuffer(CoreFoundation.CFAllocatorRef allocator, CoreMedia.CMFormatDescriptionRef timeCodeFormatDescription, CoreFoundation.CFStringRef flavor, CoreMedia.CMBlockBufferRef* blockBufferOut) =>
         PommeAppKitDispatch.call_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CMTimeCodeFormatDescriptionCopyAsBigEndianTimeCodeDescriptionBlockBuffer.Value, Native.Library, "CMTimeCodeFormatDescriptionCopyAsBigEndianTimeCodeDescriptionBlockBuffer"), allocator, timeCodeFormatDescription, flavor, blockBufferOut, "CMTimeCodeFormatDescriptionCopyAsBigEndianTimeCodeDescriptionBlockBuffer");
     private static class Cache_CMSwapBigEndianTimeCodeDescriptionToHost { internal static nint Value; }
     public static int CMSwapBigEndianTimeCodeDescriptionToHost(byte* timeCodeDescriptionData, nuint timeCodeDescriptionSize) =>
@@ -1304,13 +1381,13 @@ public static unsafe partial class CoreMedia
     public static int CMSwapHostEndianTimeCodeDescriptionToBig(byte* timeCodeDescriptionData, nuint timeCodeDescriptionSize) =>
         PommeAppKitDispatch.call_ptr_nuint_int(ObjCRuntime.Export(ref Cache_CMSwapHostEndianTimeCodeDescriptionToBig.Value, Native.Library, "CMSwapHostEndianTimeCodeDescriptionToBig"), timeCodeDescriptionData, timeCodeDescriptionSize, "CMSwapHostEndianTimeCodeDescriptionToBig");
     private static class Cache_CMMetadataFormatDescriptionCreateFromBigEndianMetadataDescriptionData { internal static nint Value; }
-    public static int CMMetadataFormatDescriptionCreateFromBigEndianMetadataDescriptionData(void* allocator, byte* metadataDescriptionData, nuint size, void* flavor, void** formatDescriptionOut) =>
+    public static int CMMetadataFormatDescriptionCreateFromBigEndianMetadataDescriptionData(CoreFoundation.CFAllocatorRef allocator, byte* metadataDescriptionData, nuint size, CoreFoundation.CFStringRef flavor, CoreMedia.CMFormatDescriptionRef* formatDescriptionOut) =>
         PommeAppKitDispatch.call_ptr_ptr_nuint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CMMetadataFormatDescriptionCreateFromBigEndianMetadataDescriptionData.Value, Native.Library, "CMMetadataFormatDescriptionCreateFromBigEndianMetadataDescriptionData"), allocator, metadataDescriptionData, size, flavor, formatDescriptionOut, "CMMetadataFormatDescriptionCreateFromBigEndianMetadataDescriptionData");
     private static class Cache_CMMetadataFormatDescriptionCreateFromBigEndianMetadataDescriptionBlockBuffer { internal static nint Value; }
-    public static int CMMetadataFormatDescriptionCreateFromBigEndianMetadataDescriptionBlockBuffer(void* allocator, void* metadataDescriptionBlockBuffer, void* flavor, void** formatDescriptionOut) =>
+    public static int CMMetadataFormatDescriptionCreateFromBigEndianMetadataDescriptionBlockBuffer(CoreFoundation.CFAllocatorRef allocator, CoreMedia.CMBlockBufferRef metadataDescriptionBlockBuffer, CoreFoundation.CFStringRef flavor, CoreMedia.CMFormatDescriptionRef* formatDescriptionOut) =>
         PommeAppKitDispatch.call_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CMMetadataFormatDescriptionCreateFromBigEndianMetadataDescriptionBlockBuffer.Value, Native.Library, "CMMetadataFormatDescriptionCreateFromBigEndianMetadataDescriptionBlockBuffer"), allocator, metadataDescriptionBlockBuffer, flavor, formatDescriptionOut, "CMMetadataFormatDescriptionCreateFromBigEndianMetadataDescriptionBlockBuffer");
     private static class Cache_CMMetadataFormatDescriptionCopyAsBigEndianMetadataDescriptionBlockBuffer { internal static nint Value; }
-    public static int CMMetadataFormatDescriptionCopyAsBigEndianMetadataDescriptionBlockBuffer(void* allocator, void* metadataFormatDescription, void* flavor, void** blockBufferOut) =>
+    public static int CMMetadataFormatDescriptionCopyAsBigEndianMetadataDescriptionBlockBuffer(CoreFoundation.CFAllocatorRef allocator, CoreMedia.CMFormatDescriptionRef metadataFormatDescription, CoreFoundation.CFStringRef flavor, CoreMedia.CMBlockBufferRef* blockBufferOut) =>
         PommeAppKitDispatch.call_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CMMetadataFormatDescriptionCopyAsBigEndianMetadataDescriptionBlockBuffer.Value, Native.Library, "CMMetadataFormatDescriptionCopyAsBigEndianMetadataDescriptionBlockBuffer"), allocator, metadataFormatDescription, flavor, blockBufferOut, "CMMetadataFormatDescriptionCopyAsBigEndianMetadataDescriptionBlockBuffer");
     private static class Cache_CMSwapBigEndianMetadataDescriptionToHost { internal static nint Value; }
     public static int CMSwapBigEndianMetadataDescriptionToHost(byte* metadataDescriptionData, nuint metadataDescriptionSize) =>
@@ -1325,190 +1402,190 @@ public static unsafe partial class CoreMedia
     public static CoreMedia.CMBufferCallbacks* CMBufferQueueGetCallbacksForSampleBuffersSortedByOutputPTS() =>
         (CoreMedia.CMBufferCallbacks*)PommeAppKitDispatch.call_ptr(ObjCRuntime.Export(ref Cache_CMBufferQueueGetCallbacksForSampleBuffersSortedByOutputPTS.Value, Native.Library, "CMBufferQueueGetCallbacksForSampleBuffersSortedByOutputPTS"), "CMBufferQueueGetCallbacksForSampleBuffersSortedByOutputPTS");
     private static class Cache_CMBufferQueueCreate { internal static nint Value; }
-    public static int CMBufferQueueCreate(void* allocator, long capacity, CoreMedia.CMBufferCallbacks* callbacks, void** queueOut) =>
+    public static int CMBufferQueueCreate(CoreFoundation.CFAllocatorRef allocator, long capacity, CoreMedia.CMBufferCallbacks* callbacks, CoreMedia.CMBufferQueueRef* queueOut) =>
         PommeAppKitDispatch.call_ptr_long_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CMBufferQueueCreate.Value, Native.Library, "CMBufferQueueCreate"), allocator, capacity, callbacks, queueOut, "CMBufferQueueCreate");
     private static class Cache_CMBufferQueueCreateWithHandlers { internal static nint Value; }
-    public static int CMBufferQueueCreateWithHandlers(void* allocator, long capacity, void* handlers, void** queueOut) =>
+    public static int CMBufferQueueCreateWithHandlers(CoreFoundation.CFAllocatorRef allocator, long capacity, void* handlers, CoreMedia.CMBufferQueueRef* queueOut) =>
         PommeAppKitDispatch.call_ptr_long_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CMBufferQueueCreateWithHandlers.Value, Native.Library, "CMBufferQueueCreateWithHandlers"), allocator, capacity, handlers, queueOut, "CMBufferQueueCreateWithHandlers");
     private static class Cache_CMBufferQueueGetTypeID { internal static nint Value; }
     public static ulong CMBufferQueueGetTypeID() =>
         PommeAppKitDispatch.call_ulong(ObjCRuntime.Export(ref Cache_CMBufferQueueGetTypeID.Value, Native.Library, "CMBufferQueueGetTypeID"), "CMBufferQueueGetTypeID");
     private static class Cache_CMBufferQueueEnqueue { internal static nint Value; }
-    public static int CMBufferQueueEnqueue(void* queue, void* buf) =>
+    public static int CMBufferQueueEnqueue(CoreMedia.CMBufferQueueRef queue, void* buf) =>
         PommeAppKitDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CMBufferQueueEnqueue.Value, Native.Library, "CMBufferQueueEnqueue"), queue, buf, "CMBufferQueueEnqueue");
     private static class Cache_CMBufferQueueDequeueAndRetain { internal static nint Value; }
-    public static void* CMBufferQueueDequeueAndRetain(void* queue) =>
+    public static void* CMBufferQueueDequeueAndRetain(CoreMedia.CMBufferQueueRef queue) =>
         PommeAppKitDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CMBufferQueueDequeueAndRetain.Value, Native.Library, "CMBufferQueueDequeueAndRetain"), queue, "CMBufferQueueDequeueAndRetain");
     private static class Cache_CMBufferQueueDequeueIfDataReadyAndRetain { internal static nint Value; }
-    public static void* CMBufferQueueDequeueIfDataReadyAndRetain(void* queue) =>
+    public static void* CMBufferQueueDequeueIfDataReadyAndRetain(CoreMedia.CMBufferQueueRef queue) =>
         PommeAppKitDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CMBufferQueueDequeueIfDataReadyAndRetain.Value, Native.Library, "CMBufferQueueDequeueIfDataReadyAndRetain"), queue, "CMBufferQueueDequeueIfDataReadyAndRetain");
     private static class Cache_CMBufferQueueGetHead { internal static nint Value; }
-    public static void* CMBufferQueueGetHead(void* queue) =>
+    public static void* CMBufferQueueGetHead(CoreMedia.CMBufferQueueRef queue) =>
         PommeAppKitDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CMBufferQueueGetHead.Value, Native.Library, "CMBufferQueueGetHead"), queue, "CMBufferQueueGetHead");
     private static class Cache_CMBufferQueueCopyHead { internal static nint Value; }
-    public static void* CMBufferQueueCopyHead(void* queue) =>
+    public static void* CMBufferQueueCopyHead(CoreMedia.CMBufferQueueRef queue) =>
         PommeAppKitDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CMBufferQueueCopyHead.Value, Native.Library, "CMBufferQueueCopyHead"), queue, "CMBufferQueueCopyHead");
     private static class Cache_CMBufferQueueIsEmpty { internal static nint Value; }
-    public static byte CMBufferQueueIsEmpty(void* queue) =>
+    public static byte CMBufferQueueIsEmpty(CoreMedia.CMBufferQueueRef queue) =>
         PommeAppKitDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_CMBufferQueueIsEmpty.Value, Native.Library, "CMBufferQueueIsEmpty"), queue, "CMBufferQueueIsEmpty");
     private static class Cache_CMBufferQueueMarkEndOfData { internal static nint Value; }
-    public static int CMBufferQueueMarkEndOfData(void* queue) =>
+    public static int CMBufferQueueMarkEndOfData(CoreMedia.CMBufferQueueRef queue) =>
         PommeAppKitDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_CMBufferQueueMarkEndOfData.Value, Native.Library, "CMBufferQueueMarkEndOfData"), queue, "CMBufferQueueMarkEndOfData");
     private static class Cache_CMBufferQueueContainsEndOfData { internal static nint Value; }
-    public static byte CMBufferQueueContainsEndOfData(void* queue) =>
+    public static byte CMBufferQueueContainsEndOfData(CoreMedia.CMBufferQueueRef queue) =>
         PommeAppKitDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_CMBufferQueueContainsEndOfData.Value, Native.Library, "CMBufferQueueContainsEndOfData"), queue, "CMBufferQueueContainsEndOfData");
     private static class Cache_CMBufferQueueIsAtEndOfData { internal static nint Value; }
-    public static byte CMBufferQueueIsAtEndOfData(void* queue) =>
+    public static byte CMBufferQueueIsAtEndOfData(CoreMedia.CMBufferQueueRef queue) =>
         PommeAppKitDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_CMBufferQueueIsAtEndOfData.Value, Native.Library, "CMBufferQueueIsAtEndOfData"), queue, "CMBufferQueueIsAtEndOfData");
     private static class Cache_CMBufferQueueReset { internal static nint Value; }
-    public static int CMBufferQueueReset(void* queue) =>
+    public static int CMBufferQueueReset(CoreMedia.CMBufferQueueRef queue) =>
         PommeAppKitDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_CMBufferQueueReset.Value, Native.Library, "CMBufferQueueReset"), queue, "CMBufferQueueReset");
     private static class Cache_CMBufferQueueResetWithCallback { internal static nint Value; }
-    public static int CMBufferQueueResetWithCallback(void* queue, void* callback, void* refcon) =>
+    public static int CMBufferQueueResetWithCallback(CoreMedia.CMBufferQueueRef queue, void* callback, void* refcon) =>
         PommeAppKitDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CMBufferQueueResetWithCallback.Value, Native.Library, "CMBufferQueueResetWithCallback"), queue, callback, refcon, "CMBufferQueueResetWithCallback");
     private static class Cache_CMBufferQueueGetBufferCount { internal static nint Value; }
-    public static long CMBufferQueueGetBufferCount(void* queue) =>
+    public static long CMBufferQueueGetBufferCount(CoreMedia.CMBufferQueueRef queue) =>
         PommeAppKitDispatch.call_ptr_long(ObjCRuntime.Export(ref Cache_CMBufferQueueGetBufferCount.Value, Native.Library, "CMBufferQueueGetBufferCount"), queue, "CMBufferQueueGetBufferCount");
     private static class Cache_CMBufferQueueGetDuration { internal static nint Value; }
-    public static CoreMedia.CMTime CMBufferQueueGetDuration(void* queue) =>
+    public static CoreMedia.CMTime CMBufferQueueGetDuration(CoreMedia.CMBufferQueueRef queue) =>
         PommeAppKitDispatch.call_ptr_CoreMedia_CMTime(ObjCRuntime.Export(ref Cache_CMBufferQueueGetDuration.Value, Native.Library, "CMBufferQueueGetDuration"), queue, "CMBufferQueueGetDuration");
     private static class Cache_CMBufferQueueGetMinDecodeTimeStamp { internal static nint Value; }
-    public static CoreMedia.CMTime CMBufferQueueGetMinDecodeTimeStamp(void* queue) =>
+    public static CoreMedia.CMTime CMBufferQueueGetMinDecodeTimeStamp(CoreMedia.CMBufferQueueRef queue) =>
         PommeAppKitDispatch.call_ptr_CoreMedia_CMTime(ObjCRuntime.Export(ref Cache_CMBufferQueueGetMinDecodeTimeStamp.Value, Native.Library, "CMBufferQueueGetMinDecodeTimeStamp"), queue, "CMBufferQueueGetMinDecodeTimeStamp");
     private static class Cache_CMBufferQueueGetFirstDecodeTimeStamp { internal static nint Value; }
-    public static CoreMedia.CMTime CMBufferQueueGetFirstDecodeTimeStamp(void* queue) =>
+    public static CoreMedia.CMTime CMBufferQueueGetFirstDecodeTimeStamp(CoreMedia.CMBufferQueueRef queue) =>
         PommeAppKitDispatch.call_ptr_CoreMedia_CMTime(ObjCRuntime.Export(ref Cache_CMBufferQueueGetFirstDecodeTimeStamp.Value, Native.Library, "CMBufferQueueGetFirstDecodeTimeStamp"), queue, "CMBufferQueueGetFirstDecodeTimeStamp");
     private static class Cache_CMBufferQueueGetMinPresentationTimeStamp { internal static nint Value; }
-    public static CoreMedia.CMTime CMBufferQueueGetMinPresentationTimeStamp(void* queue) =>
+    public static CoreMedia.CMTime CMBufferQueueGetMinPresentationTimeStamp(CoreMedia.CMBufferQueueRef queue) =>
         PommeAppKitDispatch.call_ptr_CoreMedia_CMTime(ObjCRuntime.Export(ref Cache_CMBufferQueueGetMinPresentationTimeStamp.Value, Native.Library, "CMBufferQueueGetMinPresentationTimeStamp"), queue, "CMBufferQueueGetMinPresentationTimeStamp");
     private static class Cache_CMBufferQueueGetFirstPresentationTimeStamp { internal static nint Value; }
-    public static CoreMedia.CMTime CMBufferQueueGetFirstPresentationTimeStamp(void* queue) =>
+    public static CoreMedia.CMTime CMBufferQueueGetFirstPresentationTimeStamp(CoreMedia.CMBufferQueueRef queue) =>
         PommeAppKitDispatch.call_ptr_CoreMedia_CMTime(ObjCRuntime.Export(ref Cache_CMBufferQueueGetFirstPresentationTimeStamp.Value, Native.Library, "CMBufferQueueGetFirstPresentationTimeStamp"), queue, "CMBufferQueueGetFirstPresentationTimeStamp");
     private static class Cache_CMBufferQueueGetMaxPresentationTimeStamp { internal static nint Value; }
-    public static CoreMedia.CMTime CMBufferQueueGetMaxPresentationTimeStamp(void* queue) =>
+    public static CoreMedia.CMTime CMBufferQueueGetMaxPresentationTimeStamp(CoreMedia.CMBufferQueueRef queue) =>
         PommeAppKitDispatch.call_ptr_CoreMedia_CMTime(ObjCRuntime.Export(ref Cache_CMBufferQueueGetMaxPresentationTimeStamp.Value, Native.Library, "CMBufferQueueGetMaxPresentationTimeStamp"), queue, "CMBufferQueueGetMaxPresentationTimeStamp");
     private static class Cache_CMBufferQueueGetEndPresentationTimeStamp { internal static nint Value; }
-    public static CoreMedia.CMTime CMBufferQueueGetEndPresentationTimeStamp(void* queue) =>
+    public static CoreMedia.CMTime CMBufferQueueGetEndPresentationTimeStamp(CoreMedia.CMBufferQueueRef queue) =>
         PommeAppKitDispatch.call_ptr_CoreMedia_CMTime(ObjCRuntime.Export(ref Cache_CMBufferQueueGetEndPresentationTimeStamp.Value, Native.Library, "CMBufferQueueGetEndPresentationTimeStamp"), queue, "CMBufferQueueGetEndPresentationTimeStamp");
     private static class Cache_CMBufferQueueGetTotalSize { internal static nint Value; }
-    public static nuint CMBufferQueueGetTotalSize(void* queue) =>
+    public static nuint CMBufferQueueGetTotalSize(CoreMedia.CMBufferQueueRef queue) =>
         PommeAppKitDispatch.call_ptr_nuint(ObjCRuntime.Export(ref Cache_CMBufferQueueGetTotalSize.Value, Native.Library, "CMBufferQueueGetTotalSize"), queue, "CMBufferQueueGetTotalSize");
     private static class Cache_CMBufferQueueInstallTrigger { internal static nint Value; }
-    public static int CMBufferQueueInstallTrigger(void* queue, void* callback, void* refcon, int condition, CoreMedia.CMTime time, void** triggerTokenOut) =>
+    public static int CMBufferQueueInstallTrigger(CoreMedia.CMBufferQueueRef queue, void* callback, void* refcon, int condition, CoreMedia.CMTime time, void** triggerTokenOut) =>
         PommeAppKitDispatch.call_ptr_ptr_ptr_int_CoreMedia_CMTime_ptr_int(ObjCRuntime.Export(ref Cache_CMBufferQueueInstallTrigger.Value, Native.Library, "CMBufferQueueInstallTrigger"), queue, callback, refcon, condition, time, triggerTokenOut, "CMBufferQueueInstallTrigger");
     private static class Cache_CMBufferQueueInstallTriggerWithIntegerThreshold { internal static nint Value; }
-    public static int CMBufferQueueInstallTriggerWithIntegerThreshold(void* queue, void* callback, void* refcon, int condition, long threshold, void** triggerTokenOut) =>
+    public static int CMBufferQueueInstallTriggerWithIntegerThreshold(CoreMedia.CMBufferQueueRef queue, void* callback, void* refcon, int condition, long threshold, void** triggerTokenOut) =>
         PommeAppKitDispatch.call_ptr_ptr_ptr_int_long_ptr_int(ObjCRuntime.Export(ref Cache_CMBufferQueueInstallTriggerWithIntegerThreshold.Value, Native.Library, "CMBufferQueueInstallTriggerWithIntegerThreshold"), queue, callback, refcon, condition, threshold, triggerTokenOut, "CMBufferQueueInstallTriggerWithIntegerThreshold");
     private static class Cache_CMBufferQueueInstallTriggerHandler { internal static nint Value; }
-    public static int CMBufferQueueInstallTriggerHandler(void* queue, int condition, CoreMedia.CMTime time, void** triggerTokenOut, nint handler) =>
+    public static int CMBufferQueueInstallTriggerHandler(CoreMedia.CMBufferQueueRef queue, int condition, CoreMedia.CMTime time, void** triggerTokenOut, nint handler) =>
         PommeAppKitDispatch.call_ptr_int_CoreMedia_CMTime_ptr_nint_int(ObjCRuntime.Export(ref Cache_CMBufferQueueInstallTriggerHandler.Value, Native.Library, "CMBufferQueueInstallTriggerHandler"), queue, condition, time, triggerTokenOut, handler, "CMBufferQueueInstallTriggerHandler");
     private static class Cache_CMBufferQueueInstallTriggerHandlerWithIntegerThreshold { internal static nint Value; }
-    public static int CMBufferQueueInstallTriggerHandlerWithIntegerThreshold(void* queue, int condition, long threshold, void** triggerTokenOut, nint handler) =>
+    public static int CMBufferQueueInstallTriggerHandlerWithIntegerThreshold(CoreMedia.CMBufferQueueRef queue, int condition, long threshold, void** triggerTokenOut, nint handler) =>
         PommeAppKitDispatch.call_ptr_int_long_ptr_nint_int(ObjCRuntime.Export(ref Cache_CMBufferQueueInstallTriggerHandlerWithIntegerThreshold.Value, Native.Library, "CMBufferQueueInstallTriggerHandlerWithIntegerThreshold"), queue, condition, threshold, triggerTokenOut, handler, "CMBufferQueueInstallTriggerHandlerWithIntegerThreshold");
     private static class Cache_CMBufferQueueRemoveTrigger { internal static nint Value; }
-    public static int CMBufferQueueRemoveTrigger(void* queue, void* triggerToken) =>
+    public static int CMBufferQueueRemoveTrigger(CoreMedia.CMBufferQueueRef queue, void* triggerToken) =>
         PommeAppKitDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CMBufferQueueRemoveTrigger.Value, Native.Library, "CMBufferQueueRemoveTrigger"), queue, triggerToken, "CMBufferQueueRemoveTrigger");
     private static class Cache_CMBufferQueueTestTrigger { internal static nint Value; }
-    public static byte CMBufferQueueTestTrigger(void* queue, void* triggerToken) =>
+    public static byte CMBufferQueueTestTrigger(CoreMedia.CMBufferQueueRef queue, void* triggerToken) =>
         PommeAppKitDispatch.call_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_CMBufferQueueTestTrigger.Value, Native.Library, "CMBufferQueueTestTrigger"), queue, triggerToken, "CMBufferQueueTestTrigger");
     private static class Cache_CMBufferQueueCallForEachBuffer { internal static nint Value; }
-    public static int CMBufferQueueCallForEachBuffer(void* queue, void* callback, void* refcon) =>
+    public static int CMBufferQueueCallForEachBuffer(CoreMedia.CMBufferQueueRef queue, void* callback, void* refcon) =>
         PommeAppKitDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CMBufferQueueCallForEachBuffer.Value, Native.Library, "CMBufferQueueCallForEachBuffer"), queue, callback, refcon, "CMBufferQueueCallForEachBuffer");
     private static class Cache_CMBufferQueueSetValidationCallback { internal static nint Value; }
-    public static int CMBufferQueueSetValidationCallback(void* queue, void* callback, void* refcon) =>
+    public static int CMBufferQueueSetValidationCallback(CoreMedia.CMBufferQueueRef queue, void* callback, void* refcon) =>
         PommeAppKitDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CMBufferQueueSetValidationCallback.Value, Native.Library, "CMBufferQueueSetValidationCallback"), queue, callback, refcon, "CMBufferQueueSetValidationCallback");
     private static class Cache_CMBufferQueueSetValidationHandler { internal static nint Value; }
-    public static int CMBufferQueueSetValidationHandler(void* queue, nint handler) =>
+    public static int CMBufferQueueSetValidationHandler(CoreMedia.CMBufferQueueRef queue, nint handler) =>
         PommeAppKitDispatch.call_ptr_nint_int(ObjCRuntime.Export(ref Cache_CMBufferQueueSetValidationHandler.Value, Native.Library, "CMBufferQueueSetValidationHandler"), queue, handler, "CMBufferQueueSetValidationHandler");
     private static class Cache_CMSimpleQueueGetTypeID { internal static nint Value; }
     public static ulong CMSimpleQueueGetTypeID() =>
         PommeAppKitDispatch.call_ulong(ObjCRuntime.Export(ref Cache_CMSimpleQueueGetTypeID.Value, Native.Library, "CMSimpleQueueGetTypeID"), "CMSimpleQueueGetTypeID");
     private static class Cache_CMSimpleQueueCreate { internal static nint Value; }
-    public static int CMSimpleQueueCreate(void* allocator, int capacity, void** queueOut) =>
+    public static int CMSimpleQueueCreate(CoreFoundation.CFAllocatorRef allocator, int capacity, CoreMedia.CMSimpleQueueRef* queueOut) =>
         PommeAppKitDispatch.call_ptr_int_ptr_int(ObjCRuntime.Export(ref Cache_CMSimpleQueueCreate.Value, Native.Library, "CMSimpleQueueCreate"), allocator, capacity, queueOut, "CMSimpleQueueCreate");
     private static class Cache_CMSimpleQueueEnqueue { internal static nint Value; }
-    public static int CMSimpleQueueEnqueue(void* queue, void* element) =>
+    public static int CMSimpleQueueEnqueue(CoreMedia.CMSimpleQueueRef queue, void* element) =>
         PommeAppKitDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CMSimpleQueueEnqueue.Value, Native.Library, "CMSimpleQueueEnqueue"), queue, element, "CMSimpleQueueEnqueue");
     private static class Cache_CMSimpleQueueDequeue { internal static nint Value; }
-    public static void* CMSimpleQueueDequeue(void* queue) =>
+    public static void* CMSimpleQueueDequeue(CoreMedia.CMSimpleQueueRef queue) =>
         PommeAppKitDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CMSimpleQueueDequeue.Value, Native.Library, "CMSimpleQueueDequeue"), queue, "CMSimpleQueueDequeue");
     private static class Cache_CMSimpleQueueGetHead { internal static nint Value; }
-    public static void* CMSimpleQueueGetHead(void* queue) =>
+    public static void* CMSimpleQueueGetHead(CoreMedia.CMSimpleQueueRef queue) =>
         PommeAppKitDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CMSimpleQueueGetHead.Value, Native.Library, "CMSimpleQueueGetHead"), queue, "CMSimpleQueueGetHead");
     private static class Cache_CMSimpleQueueReset { internal static nint Value; }
-    public static int CMSimpleQueueReset(void* queue) =>
+    public static int CMSimpleQueueReset(CoreMedia.CMSimpleQueueRef queue) =>
         PommeAppKitDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_CMSimpleQueueReset.Value, Native.Library, "CMSimpleQueueReset"), queue, "CMSimpleQueueReset");
     private static class Cache_CMSimpleQueueGetCapacity { internal static nint Value; }
-    public static int CMSimpleQueueGetCapacity(void* queue) =>
+    public static int CMSimpleQueueGetCapacity(CoreMedia.CMSimpleQueueRef queue) =>
         PommeAppKitDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_CMSimpleQueueGetCapacity.Value, Native.Library, "CMSimpleQueueGetCapacity"), queue, "CMSimpleQueueGetCapacity");
     private static class Cache_CMSimpleQueueGetCount { internal static nint Value; }
-    public static int CMSimpleQueueGetCount(void* queue) =>
+    public static int CMSimpleQueueGetCount(CoreMedia.CMSimpleQueueRef queue) =>
         PommeAppKitDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_CMSimpleQueueGetCount.Value, Native.Library, "CMSimpleQueueGetCount"), queue, "CMSimpleQueueGetCount");
     private static class Cache_CMMemoryPoolGetTypeID { internal static nint Value; }
     public static ulong CMMemoryPoolGetTypeID() =>
         PommeAppKitDispatch.call_ulong(ObjCRuntime.Export(ref Cache_CMMemoryPoolGetTypeID.Value, Native.Library, "CMMemoryPoolGetTypeID"), "CMMemoryPoolGetTypeID");
     private static class Cache_CMMemoryPoolCreate { internal static nint Value; }
-    public static void* CMMemoryPoolCreate(void* options) =>
-        PommeAppKitDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CMMemoryPoolCreate.Value, Native.Library, "CMMemoryPoolCreate"), options, "CMMemoryPoolCreate");
+    public static CoreMedia.CMMemoryPoolRef CMMemoryPoolCreate(CoreFoundation.CFDictionaryRef options) =>
+        (CoreMedia.CMMemoryPoolRef)PommeAppKitDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CMMemoryPoolCreate.Value, Native.Library, "CMMemoryPoolCreate"), options, "CMMemoryPoolCreate");
     private static class Cache_CMMemoryPoolGetAllocator { internal static nint Value; }
-    public static void* CMMemoryPoolGetAllocator(void* pool) =>
-        PommeAppKitDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CMMemoryPoolGetAllocator.Value, Native.Library, "CMMemoryPoolGetAllocator"), pool, "CMMemoryPoolGetAllocator");
+    public static CoreFoundation.CFAllocatorRef CMMemoryPoolGetAllocator(CoreMedia.CMMemoryPoolRef pool) =>
+        (CoreFoundation.CFAllocatorRef)PommeAppKitDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CMMemoryPoolGetAllocator.Value, Native.Library, "CMMemoryPoolGetAllocator"), pool, "CMMemoryPoolGetAllocator");
     private static class Cache_CMMemoryPoolFlush { internal static nint Value; }
-    public static void CMMemoryPoolFlush(void* pool) =>
+    public static void CMMemoryPoolFlush(CoreMedia.CMMemoryPoolRef pool) =>
         PommeAppKitDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_CMMemoryPoolFlush.Value, Native.Library, "CMMemoryPoolFlush"), pool, "CMMemoryPoolFlush");
     private static class Cache_CMMemoryPoolInvalidate { internal static nint Value; }
-    public static void CMMemoryPoolInvalidate(void* pool) =>
+    public static void CMMemoryPoolInvalidate(CoreMedia.CMMemoryPoolRef pool) =>
         PommeAppKitDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_CMMemoryPoolInvalidate.Value, Native.Library, "CMMemoryPoolInvalidate"), pool, "CMMemoryPoolInvalidate");
     private static class Cache_CMMetadataCreateIdentifierForKeyAndKeySpace { internal static nint Value; }
-    public static int CMMetadataCreateIdentifierForKeyAndKeySpace(void* allocator, void* key, void* keySpace, void** identifierOut) =>
+    public static int CMMetadataCreateIdentifierForKeyAndKeySpace(CoreFoundation.CFAllocatorRef allocator, void* key, CoreFoundation.CFStringRef keySpace, CoreFoundation.CFStringRef* identifierOut) =>
         PommeAppKitDispatch.call_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CMMetadataCreateIdentifierForKeyAndKeySpace.Value, Native.Library, "CMMetadataCreateIdentifierForKeyAndKeySpace"), allocator, key, keySpace, identifierOut, "CMMetadataCreateIdentifierForKeyAndKeySpace");
     private static class Cache_CMMetadataCreateKeyFromIdentifier { internal static nint Value; }
-    public static int CMMetadataCreateKeyFromIdentifier(void* allocator, void* identifier, void** keyOut) =>
+    public static int CMMetadataCreateKeyFromIdentifier(CoreFoundation.CFAllocatorRef allocator, CoreFoundation.CFStringRef identifier, void** keyOut) =>
         PommeAppKitDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CMMetadataCreateKeyFromIdentifier.Value, Native.Library, "CMMetadataCreateKeyFromIdentifier"), allocator, identifier, keyOut, "CMMetadataCreateKeyFromIdentifier");
     private static class Cache_CMMetadataCreateKeyFromIdentifierAsCFData { internal static nint Value; }
-    public static int CMMetadataCreateKeyFromIdentifierAsCFData(void* allocator, void* identifier, void** keyOut) =>
+    public static int CMMetadataCreateKeyFromIdentifierAsCFData(CoreFoundation.CFAllocatorRef allocator, CoreFoundation.CFStringRef identifier, CoreFoundation.CFDataRef* keyOut) =>
         PommeAppKitDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CMMetadataCreateKeyFromIdentifierAsCFData.Value, Native.Library, "CMMetadataCreateKeyFromIdentifierAsCFData"), allocator, identifier, keyOut, "CMMetadataCreateKeyFromIdentifierAsCFData");
     private static class Cache_CMMetadataCreateKeySpaceFromIdentifier { internal static nint Value; }
-    public static int CMMetadataCreateKeySpaceFromIdentifier(void* allocator, void* identifier, void** keySpaceOut) =>
+    public static int CMMetadataCreateKeySpaceFromIdentifier(CoreFoundation.CFAllocatorRef allocator, CoreFoundation.CFStringRef identifier, CoreFoundation.CFStringRef* keySpaceOut) =>
         PommeAppKitDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CMMetadataCreateKeySpaceFromIdentifier.Value, Native.Library, "CMMetadataCreateKeySpaceFromIdentifier"), allocator, identifier, keySpaceOut, "CMMetadataCreateKeySpaceFromIdentifier");
     private static class Cache_CMMetadataDataTypeRegistryRegisterDataType { internal static nint Value; }
-    public static int CMMetadataDataTypeRegistryRegisterDataType(void* dataType, void* description, void* conformingDataTypes) =>
+    public static int CMMetadataDataTypeRegistryRegisterDataType(CoreFoundation.CFStringRef dataType, CoreFoundation.CFStringRef description, CoreFoundation.CFArrayRef conformingDataTypes) =>
         PommeAppKitDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CMMetadataDataTypeRegistryRegisterDataType.Value, Native.Library, "CMMetadataDataTypeRegistryRegisterDataType"), dataType, description, conformingDataTypes, "CMMetadataDataTypeRegistryRegisterDataType");
     private static class Cache_CMMetadataDataTypeRegistryDataTypeIsRegistered { internal static nint Value; }
-    public static byte CMMetadataDataTypeRegistryDataTypeIsRegistered(void* dataType) =>
+    public static byte CMMetadataDataTypeRegistryDataTypeIsRegistered(CoreFoundation.CFStringRef dataType) =>
         PommeAppKitDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_CMMetadataDataTypeRegistryDataTypeIsRegistered.Value, Native.Library, "CMMetadataDataTypeRegistryDataTypeIsRegistered"), dataType, "CMMetadataDataTypeRegistryDataTypeIsRegistered");
     private static class Cache_CMMetadataDataTypeRegistryGetDataTypeDescription { internal static nint Value; }
-    public static void* CMMetadataDataTypeRegistryGetDataTypeDescription(void* dataType) =>
-        PommeAppKitDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CMMetadataDataTypeRegistryGetDataTypeDescription.Value, Native.Library, "CMMetadataDataTypeRegistryGetDataTypeDescription"), dataType, "CMMetadataDataTypeRegistryGetDataTypeDescription");
+    public static CoreFoundation.CFStringRef CMMetadataDataTypeRegistryGetDataTypeDescription(CoreFoundation.CFStringRef dataType) =>
+        (CoreFoundation.CFStringRef)PommeAppKitDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CMMetadataDataTypeRegistryGetDataTypeDescription.Value, Native.Library, "CMMetadataDataTypeRegistryGetDataTypeDescription"), dataType, "CMMetadataDataTypeRegistryGetDataTypeDescription");
     private static class Cache_CMMetadataDataTypeRegistryGetConformingDataTypes { internal static nint Value; }
-    public static void* CMMetadataDataTypeRegistryGetConformingDataTypes(void* dataType) =>
-        PommeAppKitDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CMMetadataDataTypeRegistryGetConformingDataTypes.Value, Native.Library, "CMMetadataDataTypeRegistryGetConformingDataTypes"), dataType, "CMMetadataDataTypeRegistryGetConformingDataTypes");
+    public static CoreFoundation.CFArrayRef CMMetadataDataTypeRegistryGetConformingDataTypes(CoreFoundation.CFStringRef dataType) =>
+        (CoreFoundation.CFArrayRef)PommeAppKitDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CMMetadataDataTypeRegistryGetConformingDataTypes.Value, Native.Library, "CMMetadataDataTypeRegistryGetConformingDataTypes"), dataType, "CMMetadataDataTypeRegistryGetConformingDataTypes");
     private static class Cache_CMMetadataDataTypeRegistryDataTypeConformsToDataType { internal static nint Value; }
-    public static byte CMMetadataDataTypeRegistryDataTypeConformsToDataType(void* dataType, void* conformsToDataType) =>
+    public static byte CMMetadataDataTypeRegistryDataTypeConformsToDataType(CoreFoundation.CFStringRef dataType, CoreFoundation.CFStringRef conformsToDataType) =>
         PommeAppKitDispatch.call_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_CMMetadataDataTypeRegistryDataTypeConformsToDataType.Value, Native.Library, "CMMetadataDataTypeRegistryDataTypeConformsToDataType"), dataType, conformsToDataType, "CMMetadataDataTypeRegistryDataTypeConformsToDataType");
     private static class Cache_CMMetadataDataTypeRegistryGetBaseDataTypes { internal static nint Value; }
-    public static void* CMMetadataDataTypeRegistryGetBaseDataTypes() =>
-        PommeAppKitDispatch.call_ptr(ObjCRuntime.Export(ref Cache_CMMetadataDataTypeRegistryGetBaseDataTypes.Value, Native.Library, "CMMetadataDataTypeRegistryGetBaseDataTypes"), "CMMetadataDataTypeRegistryGetBaseDataTypes");
+    public static CoreFoundation.CFArrayRef CMMetadataDataTypeRegistryGetBaseDataTypes() =>
+        (CoreFoundation.CFArrayRef)PommeAppKitDispatch.call_ptr(ObjCRuntime.Export(ref Cache_CMMetadataDataTypeRegistryGetBaseDataTypes.Value, Native.Library, "CMMetadataDataTypeRegistryGetBaseDataTypes"), "CMMetadataDataTypeRegistryGetBaseDataTypes");
     private static class Cache_CMMetadataDataTypeRegistryDataTypeIsBaseDataType { internal static nint Value; }
-    public static byte CMMetadataDataTypeRegistryDataTypeIsBaseDataType(void* dataType) =>
+    public static byte CMMetadataDataTypeRegistryDataTypeIsBaseDataType(CoreFoundation.CFStringRef dataType) =>
         PommeAppKitDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_CMMetadataDataTypeRegistryDataTypeIsBaseDataType.Value, Native.Library, "CMMetadataDataTypeRegistryDataTypeIsBaseDataType"), dataType, "CMMetadataDataTypeRegistryDataTypeIsBaseDataType");
     private static class Cache_CMMetadataDataTypeRegistryGetBaseDataTypeForConformingDataType { internal static nint Value; }
-    public static void* CMMetadataDataTypeRegistryGetBaseDataTypeForConformingDataType(void* dataType) =>
-        PommeAppKitDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CMMetadataDataTypeRegistryGetBaseDataTypeForConformingDataType.Value, Native.Library, "CMMetadataDataTypeRegistryGetBaseDataTypeForConformingDataType"), dataType, "CMMetadataDataTypeRegistryGetBaseDataTypeForConformingDataType");
+    public static CoreFoundation.CFStringRef CMMetadataDataTypeRegistryGetBaseDataTypeForConformingDataType(CoreFoundation.CFStringRef dataType) =>
+        (CoreFoundation.CFStringRef)PommeAppKitDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_CMMetadataDataTypeRegistryGetBaseDataTypeForConformingDataType.Value, Native.Library, "CMMetadataDataTypeRegistryGetBaseDataTypeForConformingDataType"), dataType, "CMMetadataDataTypeRegistryGetBaseDataTypeForConformingDataType");
     private static class Cache_CMAudioDeviceClockCreate { internal static nint Value; }
-    public static int CMAudioDeviceClockCreate(void* allocator, void* deviceUID, void** clockOut) =>
+    public static int CMAudioDeviceClockCreate(CoreFoundation.CFAllocatorRef allocator, CoreFoundation.CFStringRef deviceUID, CoreMedia.CMClockRef* clockOut) =>
         PommeAppKitDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CMAudioDeviceClockCreate.Value, Native.Library, "CMAudioDeviceClockCreate"), allocator, deviceUID, clockOut, "CMAudioDeviceClockCreate");
     private static class Cache_CMAudioDeviceClockCreateFromAudioDeviceID { internal static nint Value; }
-    public static int CMAudioDeviceClockCreateFromAudioDeviceID(void* allocator, uint deviceID, void** clockOut) =>
+    public static int CMAudioDeviceClockCreateFromAudioDeviceID(CoreFoundation.CFAllocatorRef allocator, uint deviceID, CoreMedia.CMClockRef* clockOut) =>
         PommeAppKitDispatch.call_ptr_uint_ptr_int(ObjCRuntime.Export(ref Cache_CMAudioDeviceClockCreateFromAudioDeviceID.Value, Native.Library, "CMAudioDeviceClockCreateFromAudioDeviceID"), allocator, deviceID, clockOut, "CMAudioDeviceClockCreateFromAudioDeviceID");
     private static class Cache_CMAudioDeviceClockSetAudioDeviceUID { internal static nint Value; }
-    public static int CMAudioDeviceClockSetAudioDeviceUID(void* clock, void* deviceUID) =>
+    public static int CMAudioDeviceClockSetAudioDeviceUID(CoreMedia.CMClockRef clock, CoreFoundation.CFStringRef deviceUID) =>
         PommeAppKitDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CMAudioDeviceClockSetAudioDeviceUID.Value, Native.Library, "CMAudioDeviceClockSetAudioDeviceUID"), clock, deviceUID, "CMAudioDeviceClockSetAudioDeviceUID");
     private static class Cache_CMAudioDeviceClockSetAudioDeviceID { internal static nint Value; }
-    public static int CMAudioDeviceClockSetAudioDeviceID(void* clock, uint deviceID) =>
+    public static int CMAudioDeviceClockSetAudioDeviceID(CoreMedia.CMClockRef clock, uint deviceID) =>
         PommeAppKitDispatch.call_ptr_uint_int(ObjCRuntime.Export(ref Cache_CMAudioDeviceClockSetAudioDeviceID.Value, Native.Library, "CMAudioDeviceClockSetAudioDeviceID"), clock, deviceID, "CMAudioDeviceClockSetAudioDeviceID");
     private static class Cache_CMAudioDeviceClockGetAudioDevice { internal static nint Value; }
-    public static int CMAudioDeviceClockGetAudioDevice(void* clock, void** deviceUIDOut, uint* deviceIDOut, byte* trackingDefaultDeviceOut) =>
+    public static int CMAudioDeviceClockGetAudioDevice(CoreMedia.CMClockRef clock, CoreFoundation.CFStringRef* deviceUIDOut, uint* deviceIDOut, byte* trackingDefaultDeviceOut) =>
         PommeAppKitDispatch.call_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_CMAudioDeviceClockGetAudioDevice.Value, Native.Library, "CMAudioDeviceClockGetAudioDevice"), clock, deviceUIDOut, deviceIDOut, trackingDefaultDeviceOut, "CMAudioDeviceClockGetAudioDevice");
     private static class Cache_kCMTimeInvalid { internal static nint Value; }
     public static CoreMedia.CMTime kCMTimeInvalid => *(CoreMedia.CMTime*)ObjCRuntime.Export(ref Cache_kCMTimeInvalid.Value, Native.Library, "kCMTimeInvalid");
@@ -1521,471 +1598,471 @@ public static unsafe partial class CoreMedia
     private static class Cache_kCMTimeZero { internal static nint Value; }
     public static CoreMedia.CMTime kCMTimeZero => *(CoreMedia.CMTime*)ObjCRuntime.Export(ref Cache_kCMTimeZero.Value, Native.Library, "kCMTimeZero");
     private static class Cache_kCMTimeValueKey { internal static nint Value; }
-    public static void* kCMTimeValueKey => *(void**)ObjCRuntime.Export(ref Cache_kCMTimeValueKey.Value, Native.Library, "kCMTimeValueKey");
+    public static CoreFoundation.CFStringRef kCMTimeValueKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMTimeValueKey.Value, Native.Library, "kCMTimeValueKey");
     private static class Cache_kCMTimeScaleKey { internal static nint Value; }
-    public static void* kCMTimeScaleKey => *(void**)ObjCRuntime.Export(ref Cache_kCMTimeScaleKey.Value, Native.Library, "kCMTimeScaleKey");
+    public static CoreFoundation.CFStringRef kCMTimeScaleKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMTimeScaleKey.Value, Native.Library, "kCMTimeScaleKey");
     private static class Cache_kCMTimeEpochKey { internal static nint Value; }
-    public static void* kCMTimeEpochKey => *(void**)ObjCRuntime.Export(ref Cache_kCMTimeEpochKey.Value, Native.Library, "kCMTimeEpochKey");
+    public static CoreFoundation.CFStringRef kCMTimeEpochKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMTimeEpochKey.Value, Native.Library, "kCMTimeEpochKey");
     private static class Cache_kCMTimeFlagsKey { internal static nint Value; }
-    public static void* kCMTimeFlagsKey => *(void**)ObjCRuntime.Export(ref Cache_kCMTimeFlagsKey.Value, Native.Library, "kCMTimeFlagsKey");
+    public static CoreFoundation.CFStringRef kCMTimeFlagsKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMTimeFlagsKey.Value, Native.Library, "kCMTimeFlagsKey");
     private static class Cache_kCMFormatDescriptionExtension_OriginalCompressionSettings { internal static nint Value; }
-    public static void* kCMFormatDescriptionExtension_OriginalCompressionSettings => *(void**)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionExtension_OriginalCompressionSettings.Value, Native.Library, "kCMFormatDescriptionExtension_OriginalCompressionSettings");
+    public static CoreFoundation.CFStringRef kCMFormatDescriptionExtension_OriginalCompressionSettings => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionExtension_OriginalCompressionSettings.Value, Native.Library, "kCMFormatDescriptionExtension_OriginalCompressionSettings");
     private static class Cache_kCMFormatDescriptionExtension_SampleDescriptionExtensionAtoms { internal static nint Value; }
-    public static void* kCMFormatDescriptionExtension_SampleDescriptionExtensionAtoms => *(void**)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionExtension_SampleDescriptionExtensionAtoms.Value, Native.Library, "kCMFormatDescriptionExtension_SampleDescriptionExtensionAtoms");
+    public static CoreFoundation.CFStringRef kCMFormatDescriptionExtension_SampleDescriptionExtensionAtoms => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionExtension_SampleDescriptionExtensionAtoms.Value, Native.Library, "kCMFormatDescriptionExtension_SampleDescriptionExtensionAtoms");
     private static class Cache_kCMFormatDescriptionExtension_VerbatimSampleDescription { internal static nint Value; }
-    public static void* kCMFormatDescriptionExtension_VerbatimSampleDescription => *(void**)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionExtension_VerbatimSampleDescription.Value, Native.Library, "kCMFormatDescriptionExtension_VerbatimSampleDescription");
+    public static CoreFoundation.CFStringRef kCMFormatDescriptionExtension_VerbatimSampleDescription => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionExtension_VerbatimSampleDescription.Value, Native.Library, "kCMFormatDescriptionExtension_VerbatimSampleDescription");
     private static class Cache_kCMFormatDescriptionExtension_VerbatimISOSampleEntry { internal static nint Value; }
-    public static void* kCMFormatDescriptionExtension_VerbatimISOSampleEntry => *(void**)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionExtension_VerbatimISOSampleEntry.Value, Native.Library, "kCMFormatDescriptionExtension_VerbatimISOSampleEntry");
+    public static CoreFoundation.CFStringRef kCMFormatDescriptionExtension_VerbatimISOSampleEntry => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionExtension_VerbatimISOSampleEntry.Value, Native.Library, "kCMFormatDescriptionExtension_VerbatimISOSampleEntry");
     private static class Cache_kCMFormatDescriptionExtension_FormatName { internal static nint Value; }
-    public static void* kCMFormatDescriptionExtension_FormatName => *(void**)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionExtension_FormatName.Value, Native.Library, "kCMFormatDescriptionExtension_FormatName");
+    public static CoreFoundation.CFStringRef kCMFormatDescriptionExtension_FormatName => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionExtension_FormatName.Value, Native.Library, "kCMFormatDescriptionExtension_FormatName");
     private static class Cache_kCMFormatDescriptionExtension_Depth { internal static nint Value; }
-    public static void* kCMFormatDescriptionExtension_Depth => *(void**)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionExtension_Depth.Value, Native.Library, "kCMFormatDescriptionExtension_Depth");
+    public static CoreFoundation.CFStringRef kCMFormatDescriptionExtension_Depth => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionExtension_Depth.Value, Native.Library, "kCMFormatDescriptionExtension_Depth");
     private static class Cache_kCMFormatDescriptionExtension_CleanAperture { internal static nint Value; }
-    public static void* kCMFormatDescriptionExtension_CleanAperture => *(void**)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionExtension_CleanAperture.Value, Native.Library, "kCMFormatDescriptionExtension_CleanAperture");
+    public static CoreFoundation.CFStringRef kCMFormatDescriptionExtension_CleanAperture => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionExtension_CleanAperture.Value, Native.Library, "kCMFormatDescriptionExtension_CleanAperture");
     private static class Cache_kCMFormatDescriptionKey_CleanApertureWidth { internal static nint Value; }
-    public static void* kCMFormatDescriptionKey_CleanApertureWidth => *(void**)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionKey_CleanApertureWidth.Value, Native.Library, "kCMFormatDescriptionKey_CleanApertureWidth");
+    public static CoreFoundation.CFStringRef kCMFormatDescriptionKey_CleanApertureWidth => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionKey_CleanApertureWidth.Value, Native.Library, "kCMFormatDescriptionKey_CleanApertureWidth");
     private static class Cache_kCMFormatDescriptionKey_CleanApertureHeight { internal static nint Value; }
-    public static void* kCMFormatDescriptionKey_CleanApertureHeight => *(void**)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionKey_CleanApertureHeight.Value, Native.Library, "kCMFormatDescriptionKey_CleanApertureHeight");
+    public static CoreFoundation.CFStringRef kCMFormatDescriptionKey_CleanApertureHeight => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionKey_CleanApertureHeight.Value, Native.Library, "kCMFormatDescriptionKey_CleanApertureHeight");
     private static class Cache_kCMFormatDescriptionKey_CleanApertureHorizontalOffset { internal static nint Value; }
-    public static void* kCMFormatDescriptionKey_CleanApertureHorizontalOffset => *(void**)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionKey_CleanApertureHorizontalOffset.Value, Native.Library, "kCMFormatDescriptionKey_CleanApertureHorizontalOffset");
+    public static CoreFoundation.CFStringRef kCMFormatDescriptionKey_CleanApertureHorizontalOffset => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionKey_CleanApertureHorizontalOffset.Value, Native.Library, "kCMFormatDescriptionKey_CleanApertureHorizontalOffset");
     private static class Cache_kCMFormatDescriptionKey_CleanApertureVerticalOffset { internal static nint Value; }
-    public static void* kCMFormatDescriptionKey_CleanApertureVerticalOffset => *(void**)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionKey_CleanApertureVerticalOffset.Value, Native.Library, "kCMFormatDescriptionKey_CleanApertureVerticalOffset");
+    public static CoreFoundation.CFStringRef kCMFormatDescriptionKey_CleanApertureVerticalOffset => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionKey_CleanApertureVerticalOffset.Value, Native.Library, "kCMFormatDescriptionKey_CleanApertureVerticalOffset");
     private static class Cache_kCMFormatDescriptionKey_CleanApertureWidthRational { internal static nint Value; }
-    public static void* kCMFormatDescriptionKey_CleanApertureWidthRational => *(void**)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionKey_CleanApertureWidthRational.Value, Native.Library, "kCMFormatDescriptionKey_CleanApertureWidthRational");
+    public static CoreFoundation.CFStringRef kCMFormatDescriptionKey_CleanApertureWidthRational => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionKey_CleanApertureWidthRational.Value, Native.Library, "kCMFormatDescriptionKey_CleanApertureWidthRational");
     private static class Cache_kCMFormatDescriptionKey_CleanApertureHeightRational { internal static nint Value; }
-    public static void* kCMFormatDescriptionKey_CleanApertureHeightRational => *(void**)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionKey_CleanApertureHeightRational.Value, Native.Library, "kCMFormatDescriptionKey_CleanApertureHeightRational");
+    public static CoreFoundation.CFStringRef kCMFormatDescriptionKey_CleanApertureHeightRational => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionKey_CleanApertureHeightRational.Value, Native.Library, "kCMFormatDescriptionKey_CleanApertureHeightRational");
     private static class Cache_kCMFormatDescriptionKey_CleanApertureHorizontalOffsetRational { internal static nint Value; }
-    public static void* kCMFormatDescriptionKey_CleanApertureHorizontalOffsetRational => *(void**)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionKey_CleanApertureHorizontalOffsetRational.Value, Native.Library, "kCMFormatDescriptionKey_CleanApertureHorizontalOffsetRational");
+    public static CoreFoundation.CFStringRef kCMFormatDescriptionKey_CleanApertureHorizontalOffsetRational => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionKey_CleanApertureHorizontalOffsetRational.Value, Native.Library, "kCMFormatDescriptionKey_CleanApertureHorizontalOffsetRational");
     private static class Cache_kCMFormatDescriptionKey_CleanApertureVerticalOffsetRational { internal static nint Value; }
-    public static void* kCMFormatDescriptionKey_CleanApertureVerticalOffsetRational => *(void**)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionKey_CleanApertureVerticalOffsetRational.Value, Native.Library, "kCMFormatDescriptionKey_CleanApertureVerticalOffsetRational");
+    public static CoreFoundation.CFStringRef kCMFormatDescriptionKey_CleanApertureVerticalOffsetRational => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionKey_CleanApertureVerticalOffsetRational.Value, Native.Library, "kCMFormatDescriptionKey_CleanApertureVerticalOffsetRational");
     private static class Cache_kCMFormatDescriptionExtension_FieldCount { internal static nint Value; }
-    public static void* kCMFormatDescriptionExtension_FieldCount => *(void**)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionExtension_FieldCount.Value, Native.Library, "kCMFormatDescriptionExtension_FieldCount");
+    public static CoreFoundation.CFStringRef kCMFormatDescriptionExtension_FieldCount => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionExtension_FieldCount.Value, Native.Library, "kCMFormatDescriptionExtension_FieldCount");
     private static class Cache_kCMFormatDescriptionExtension_FieldDetail { internal static nint Value; }
-    public static void* kCMFormatDescriptionExtension_FieldDetail => *(void**)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionExtension_FieldDetail.Value, Native.Library, "kCMFormatDescriptionExtension_FieldDetail");
+    public static CoreFoundation.CFStringRef kCMFormatDescriptionExtension_FieldDetail => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionExtension_FieldDetail.Value, Native.Library, "kCMFormatDescriptionExtension_FieldDetail");
     private static class Cache_kCMFormatDescriptionFieldDetail_TemporalTopFirst { internal static nint Value; }
-    public static void* kCMFormatDescriptionFieldDetail_TemporalTopFirst => *(void**)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionFieldDetail_TemporalTopFirst.Value, Native.Library, "kCMFormatDescriptionFieldDetail_TemporalTopFirst");
+    public static CoreFoundation.CFStringRef kCMFormatDescriptionFieldDetail_TemporalTopFirst => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionFieldDetail_TemporalTopFirst.Value, Native.Library, "kCMFormatDescriptionFieldDetail_TemporalTopFirst");
     private static class Cache_kCMFormatDescriptionFieldDetail_TemporalBottomFirst { internal static nint Value; }
-    public static void* kCMFormatDescriptionFieldDetail_TemporalBottomFirst => *(void**)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionFieldDetail_TemporalBottomFirst.Value, Native.Library, "kCMFormatDescriptionFieldDetail_TemporalBottomFirst");
+    public static CoreFoundation.CFStringRef kCMFormatDescriptionFieldDetail_TemporalBottomFirst => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionFieldDetail_TemporalBottomFirst.Value, Native.Library, "kCMFormatDescriptionFieldDetail_TemporalBottomFirst");
     private static class Cache_kCMFormatDescriptionFieldDetail_SpatialFirstLineEarly { internal static nint Value; }
-    public static void* kCMFormatDescriptionFieldDetail_SpatialFirstLineEarly => *(void**)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionFieldDetail_SpatialFirstLineEarly.Value, Native.Library, "kCMFormatDescriptionFieldDetail_SpatialFirstLineEarly");
+    public static CoreFoundation.CFStringRef kCMFormatDescriptionFieldDetail_SpatialFirstLineEarly => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionFieldDetail_SpatialFirstLineEarly.Value, Native.Library, "kCMFormatDescriptionFieldDetail_SpatialFirstLineEarly");
     private static class Cache_kCMFormatDescriptionFieldDetail_SpatialFirstLineLate { internal static nint Value; }
-    public static void* kCMFormatDescriptionFieldDetail_SpatialFirstLineLate => *(void**)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionFieldDetail_SpatialFirstLineLate.Value, Native.Library, "kCMFormatDescriptionFieldDetail_SpatialFirstLineLate");
+    public static CoreFoundation.CFStringRef kCMFormatDescriptionFieldDetail_SpatialFirstLineLate => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionFieldDetail_SpatialFirstLineLate.Value, Native.Library, "kCMFormatDescriptionFieldDetail_SpatialFirstLineLate");
     private static class Cache_kCMFormatDescriptionExtension_PixelAspectRatio { internal static nint Value; }
-    public static void* kCMFormatDescriptionExtension_PixelAspectRatio => *(void**)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionExtension_PixelAspectRatio.Value, Native.Library, "kCMFormatDescriptionExtension_PixelAspectRatio");
+    public static CoreFoundation.CFStringRef kCMFormatDescriptionExtension_PixelAspectRatio => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionExtension_PixelAspectRatio.Value, Native.Library, "kCMFormatDescriptionExtension_PixelAspectRatio");
     private static class Cache_kCMFormatDescriptionKey_PixelAspectRatioHorizontalSpacing { internal static nint Value; }
-    public static void* kCMFormatDescriptionKey_PixelAspectRatioHorizontalSpacing => *(void**)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionKey_PixelAspectRatioHorizontalSpacing.Value, Native.Library, "kCMFormatDescriptionKey_PixelAspectRatioHorizontalSpacing");
+    public static CoreFoundation.CFStringRef kCMFormatDescriptionKey_PixelAspectRatioHorizontalSpacing => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionKey_PixelAspectRatioHorizontalSpacing.Value, Native.Library, "kCMFormatDescriptionKey_PixelAspectRatioHorizontalSpacing");
     private static class Cache_kCMFormatDescriptionKey_PixelAspectRatioVerticalSpacing { internal static nint Value; }
-    public static void* kCMFormatDescriptionKey_PixelAspectRatioVerticalSpacing => *(void**)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionKey_PixelAspectRatioVerticalSpacing.Value, Native.Library, "kCMFormatDescriptionKey_PixelAspectRatioVerticalSpacing");
+    public static CoreFoundation.CFStringRef kCMFormatDescriptionKey_PixelAspectRatioVerticalSpacing => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionKey_PixelAspectRatioVerticalSpacing.Value, Native.Library, "kCMFormatDescriptionKey_PixelAspectRatioVerticalSpacing");
     private static class Cache_kCMFormatDescriptionExtension_ColorPrimaries { internal static nint Value; }
-    public static void* kCMFormatDescriptionExtension_ColorPrimaries => *(void**)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionExtension_ColorPrimaries.Value, Native.Library, "kCMFormatDescriptionExtension_ColorPrimaries");
+    public static CoreFoundation.CFStringRef kCMFormatDescriptionExtension_ColorPrimaries => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionExtension_ColorPrimaries.Value, Native.Library, "kCMFormatDescriptionExtension_ColorPrimaries");
     private static class Cache_kCMFormatDescriptionColorPrimaries_ITU_R_709_2 { internal static nint Value; }
-    public static void* kCMFormatDescriptionColorPrimaries_ITU_R_709_2 => *(void**)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionColorPrimaries_ITU_R_709_2.Value, Native.Library, "kCMFormatDescriptionColorPrimaries_ITU_R_709_2");
+    public static CoreFoundation.CFStringRef kCMFormatDescriptionColorPrimaries_ITU_R_709_2 => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionColorPrimaries_ITU_R_709_2.Value, Native.Library, "kCMFormatDescriptionColorPrimaries_ITU_R_709_2");
     private static class Cache_kCMFormatDescriptionColorPrimaries_EBU_3213 { internal static nint Value; }
-    public static void* kCMFormatDescriptionColorPrimaries_EBU_3213 => *(void**)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionColorPrimaries_EBU_3213.Value, Native.Library, "kCMFormatDescriptionColorPrimaries_EBU_3213");
+    public static CoreFoundation.CFStringRef kCMFormatDescriptionColorPrimaries_EBU_3213 => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionColorPrimaries_EBU_3213.Value, Native.Library, "kCMFormatDescriptionColorPrimaries_EBU_3213");
     private static class Cache_kCMFormatDescriptionColorPrimaries_SMPTE_C { internal static nint Value; }
-    public static void* kCMFormatDescriptionColorPrimaries_SMPTE_C => *(void**)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionColorPrimaries_SMPTE_C.Value, Native.Library, "kCMFormatDescriptionColorPrimaries_SMPTE_C");
+    public static CoreFoundation.CFStringRef kCMFormatDescriptionColorPrimaries_SMPTE_C => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionColorPrimaries_SMPTE_C.Value, Native.Library, "kCMFormatDescriptionColorPrimaries_SMPTE_C");
     private static class Cache_kCMFormatDescriptionColorPrimaries_DCI_P3 { internal static nint Value; }
-    public static void* kCMFormatDescriptionColorPrimaries_DCI_P3 => *(void**)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionColorPrimaries_DCI_P3.Value, Native.Library, "kCMFormatDescriptionColorPrimaries_DCI_P3");
+    public static CoreFoundation.CFStringRef kCMFormatDescriptionColorPrimaries_DCI_P3 => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionColorPrimaries_DCI_P3.Value, Native.Library, "kCMFormatDescriptionColorPrimaries_DCI_P3");
     private static class Cache_kCMFormatDescriptionColorPrimaries_P3_D65 { internal static nint Value; }
-    public static void* kCMFormatDescriptionColorPrimaries_P3_D65 => *(void**)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionColorPrimaries_P3_D65.Value, Native.Library, "kCMFormatDescriptionColorPrimaries_P3_D65");
+    public static CoreFoundation.CFStringRef kCMFormatDescriptionColorPrimaries_P3_D65 => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionColorPrimaries_P3_D65.Value, Native.Library, "kCMFormatDescriptionColorPrimaries_P3_D65");
     private static class Cache_kCMFormatDescriptionColorPrimaries_ITU_R_2020 { internal static nint Value; }
-    public static void* kCMFormatDescriptionColorPrimaries_ITU_R_2020 => *(void**)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionColorPrimaries_ITU_R_2020.Value, Native.Library, "kCMFormatDescriptionColorPrimaries_ITU_R_2020");
+    public static CoreFoundation.CFStringRef kCMFormatDescriptionColorPrimaries_ITU_R_2020 => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionColorPrimaries_ITU_R_2020.Value, Native.Library, "kCMFormatDescriptionColorPrimaries_ITU_R_2020");
     private static class Cache_kCMFormatDescriptionColorPrimaries_P22 { internal static nint Value; }
-    public static void* kCMFormatDescriptionColorPrimaries_P22 => *(void**)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionColorPrimaries_P22.Value, Native.Library, "kCMFormatDescriptionColorPrimaries_P22");
+    public static CoreFoundation.CFStringRef kCMFormatDescriptionColorPrimaries_P22 => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionColorPrimaries_P22.Value, Native.Library, "kCMFormatDescriptionColorPrimaries_P22");
     private static class Cache_kCMFormatDescriptionExtension_TransferFunction { internal static nint Value; }
-    public static void* kCMFormatDescriptionExtension_TransferFunction => *(void**)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionExtension_TransferFunction.Value, Native.Library, "kCMFormatDescriptionExtension_TransferFunction");
+    public static CoreFoundation.CFStringRef kCMFormatDescriptionExtension_TransferFunction => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionExtension_TransferFunction.Value, Native.Library, "kCMFormatDescriptionExtension_TransferFunction");
     private static class Cache_kCMFormatDescriptionTransferFunction_ITU_R_709_2 { internal static nint Value; }
-    public static void* kCMFormatDescriptionTransferFunction_ITU_R_709_2 => *(void**)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionTransferFunction_ITU_R_709_2.Value, Native.Library, "kCMFormatDescriptionTransferFunction_ITU_R_709_2");
+    public static CoreFoundation.CFStringRef kCMFormatDescriptionTransferFunction_ITU_R_709_2 => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionTransferFunction_ITU_R_709_2.Value, Native.Library, "kCMFormatDescriptionTransferFunction_ITU_R_709_2");
     private static class Cache_kCMFormatDescriptionTransferFunction_SMPTE_240M_1995 { internal static nint Value; }
-    public static void* kCMFormatDescriptionTransferFunction_SMPTE_240M_1995 => *(void**)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionTransferFunction_SMPTE_240M_1995.Value, Native.Library, "kCMFormatDescriptionTransferFunction_SMPTE_240M_1995");
+    public static CoreFoundation.CFStringRef kCMFormatDescriptionTransferFunction_SMPTE_240M_1995 => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionTransferFunction_SMPTE_240M_1995.Value, Native.Library, "kCMFormatDescriptionTransferFunction_SMPTE_240M_1995");
     private static class Cache_kCMFormatDescriptionTransferFunction_UseGamma { internal static nint Value; }
-    public static void* kCMFormatDescriptionTransferFunction_UseGamma => *(void**)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionTransferFunction_UseGamma.Value, Native.Library, "kCMFormatDescriptionTransferFunction_UseGamma");
+    public static CoreFoundation.CFStringRef kCMFormatDescriptionTransferFunction_UseGamma => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionTransferFunction_UseGamma.Value, Native.Library, "kCMFormatDescriptionTransferFunction_UseGamma");
     private static class Cache_kCMFormatDescriptionTransferFunction_ITU_R_2020 { internal static nint Value; }
-    public static void* kCMFormatDescriptionTransferFunction_ITU_R_2020 => *(void**)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionTransferFunction_ITU_R_2020.Value, Native.Library, "kCMFormatDescriptionTransferFunction_ITU_R_2020");
+    public static CoreFoundation.CFStringRef kCMFormatDescriptionTransferFunction_ITU_R_2020 => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionTransferFunction_ITU_R_2020.Value, Native.Library, "kCMFormatDescriptionTransferFunction_ITU_R_2020");
     private static class Cache_kCMFormatDescriptionTransferFunction_SMPTE_ST_428_1 { internal static nint Value; }
-    public static void* kCMFormatDescriptionTransferFunction_SMPTE_ST_428_1 => *(void**)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionTransferFunction_SMPTE_ST_428_1.Value, Native.Library, "kCMFormatDescriptionTransferFunction_SMPTE_ST_428_1");
+    public static CoreFoundation.CFStringRef kCMFormatDescriptionTransferFunction_SMPTE_ST_428_1 => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionTransferFunction_SMPTE_ST_428_1.Value, Native.Library, "kCMFormatDescriptionTransferFunction_SMPTE_ST_428_1");
     private static class Cache_kCMFormatDescriptionTransferFunction_SMPTE_ST_2084_PQ { internal static nint Value; }
-    public static void* kCMFormatDescriptionTransferFunction_SMPTE_ST_2084_PQ => *(void**)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionTransferFunction_SMPTE_ST_2084_PQ.Value, Native.Library, "kCMFormatDescriptionTransferFunction_SMPTE_ST_2084_PQ");
+    public static CoreFoundation.CFStringRef kCMFormatDescriptionTransferFunction_SMPTE_ST_2084_PQ => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionTransferFunction_SMPTE_ST_2084_PQ.Value, Native.Library, "kCMFormatDescriptionTransferFunction_SMPTE_ST_2084_PQ");
     private static class Cache_kCMFormatDescriptionTransferFunction_ITU_R_2100_HLG { internal static nint Value; }
-    public static void* kCMFormatDescriptionTransferFunction_ITU_R_2100_HLG => *(void**)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionTransferFunction_ITU_R_2100_HLG.Value, Native.Library, "kCMFormatDescriptionTransferFunction_ITU_R_2100_HLG");
+    public static CoreFoundation.CFStringRef kCMFormatDescriptionTransferFunction_ITU_R_2100_HLG => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionTransferFunction_ITU_R_2100_HLG.Value, Native.Library, "kCMFormatDescriptionTransferFunction_ITU_R_2100_HLG");
     private static class Cache_kCMFormatDescriptionTransferFunction_Linear { internal static nint Value; }
-    public static void* kCMFormatDescriptionTransferFunction_Linear => *(void**)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionTransferFunction_Linear.Value, Native.Library, "kCMFormatDescriptionTransferFunction_Linear");
+    public static CoreFoundation.CFStringRef kCMFormatDescriptionTransferFunction_Linear => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionTransferFunction_Linear.Value, Native.Library, "kCMFormatDescriptionTransferFunction_Linear");
     private static class Cache_kCMFormatDescriptionTransferFunction_sRGB { internal static nint Value; }
-    public static void* kCMFormatDescriptionTransferFunction_sRGB => *(void**)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionTransferFunction_sRGB.Value, Native.Library, "kCMFormatDescriptionTransferFunction_sRGB");
+    public static CoreFoundation.CFStringRef kCMFormatDescriptionTransferFunction_sRGB => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionTransferFunction_sRGB.Value, Native.Library, "kCMFormatDescriptionTransferFunction_sRGB");
     private static class Cache_kCMFormatDescriptionExtension_GammaLevel { internal static nint Value; }
-    public static void* kCMFormatDescriptionExtension_GammaLevel => *(void**)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionExtension_GammaLevel.Value, Native.Library, "kCMFormatDescriptionExtension_GammaLevel");
+    public static CoreFoundation.CFStringRef kCMFormatDescriptionExtension_GammaLevel => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionExtension_GammaLevel.Value, Native.Library, "kCMFormatDescriptionExtension_GammaLevel");
     private static class Cache_kCMFormatDescriptionExtension_YCbCrMatrix { internal static nint Value; }
-    public static void* kCMFormatDescriptionExtension_YCbCrMatrix => *(void**)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionExtension_YCbCrMatrix.Value, Native.Library, "kCMFormatDescriptionExtension_YCbCrMatrix");
+    public static CoreFoundation.CFStringRef kCMFormatDescriptionExtension_YCbCrMatrix => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionExtension_YCbCrMatrix.Value, Native.Library, "kCMFormatDescriptionExtension_YCbCrMatrix");
     private static class Cache_kCMFormatDescriptionYCbCrMatrix_ITU_R_709_2 { internal static nint Value; }
-    public static void* kCMFormatDescriptionYCbCrMatrix_ITU_R_709_2 => *(void**)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionYCbCrMatrix_ITU_R_709_2.Value, Native.Library, "kCMFormatDescriptionYCbCrMatrix_ITU_R_709_2");
+    public static CoreFoundation.CFStringRef kCMFormatDescriptionYCbCrMatrix_ITU_R_709_2 => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionYCbCrMatrix_ITU_R_709_2.Value, Native.Library, "kCMFormatDescriptionYCbCrMatrix_ITU_R_709_2");
     private static class Cache_kCMFormatDescriptionYCbCrMatrix_ITU_R_601_4 { internal static nint Value; }
-    public static void* kCMFormatDescriptionYCbCrMatrix_ITU_R_601_4 => *(void**)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionYCbCrMatrix_ITU_R_601_4.Value, Native.Library, "kCMFormatDescriptionYCbCrMatrix_ITU_R_601_4");
+    public static CoreFoundation.CFStringRef kCMFormatDescriptionYCbCrMatrix_ITU_R_601_4 => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionYCbCrMatrix_ITU_R_601_4.Value, Native.Library, "kCMFormatDescriptionYCbCrMatrix_ITU_R_601_4");
     private static class Cache_kCMFormatDescriptionYCbCrMatrix_SMPTE_240M_1995 { internal static nint Value; }
-    public static void* kCMFormatDescriptionYCbCrMatrix_SMPTE_240M_1995 => *(void**)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionYCbCrMatrix_SMPTE_240M_1995.Value, Native.Library, "kCMFormatDescriptionYCbCrMatrix_SMPTE_240M_1995");
+    public static CoreFoundation.CFStringRef kCMFormatDescriptionYCbCrMatrix_SMPTE_240M_1995 => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionYCbCrMatrix_SMPTE_240M_1995.Value, Native.Library, "kCMFormatDescriptionYCbCrMatrix_SMPTE_240M_1995");
     private static class Cache_kCMFormatDescriptionYCbCrMatrix_ITU_R_2020 { internal static nint Value; }
-    public static void* kCMFormatDescriptionYCbCrMatrix_ITU_R_2020 => *(void**)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionYCbCrMatrix_ITU_R_2020.Value, Native.Library, "kCMFormatDescriptionYCbCrMatrix_ITU_R_2020");
+    public static CoreFoundation.CFStringRef kCMFormatDescriptionYCbCrMatrix_ITU_R_2020 => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionYCbCrMatrix_ITU_R_2020.Value, Native.Library, "kCMFormatDescriptionYCbCrMatrix_ITU_R_2020");
     private static class Cache_kCMFormatDescriptionExtension_FullRangeVideo { internal static nint Value; }
-    public static void* kCMFormatDescriptionExtension_FullRangeVideo => *(void**)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionExtension_FullRangeVideo.Value, Native.Library, "kCMFormatDescriptionExtension_FullRangeVideo");
+    public static CoreFoundation.CFStringRef kCMFormatDescriptionExtension_FullRangeVideo => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionExtension_FullRangeVideo.Value, Native.Library, "kCMFormatDescriptionExtension_FullRangeVideo");
     private static class Cache_kCMFormatDescriptionExtension_ICCProfile { internal static nint Value; }
-    public static void* kCMFormatDescriptionExtension_ICCProfile => *(void**)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionExtension_ICCProfile.Value, Native.Library, "kCMFormatDescriptionExtension_ICCProfile");
+    public static CoreFoundation.CFStringRef kCMFormatDescriptionExtension_ICCProfile => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionExtension_ICCProfile.Value, Native.Library, "kCMFormatDescriptionExtension_ICCProfile");
     private static class Cache_kCMFormatDescriptionExtension_BytesPerRow { internal static nint Value; }
-    public static void* kCMFormatDescriptionExtension_BytesPerRow => *(void**)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionExtension_BytesPerRow.Value, Native.Library, "kCMFormatDescriptionExtension_BytesPerRow");
+    public static CoreFoundation.CFStringRef kCMFormatDescriptionExtension_BytesPerRow => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionExtension_BytesPerRow.Value, Native.Library, "kCMFormatDescriptionExtension_BytesPerRow");
     private static class Cache_kCMFormatDescriptionExtension_ChromaLocationTopField { internal static nint Value; }
-    public static void* kCMFormatDescriptionExtension_ChromaLocationTopField => *(void**)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionExtension_ChromaLocationTopField.Value, Native.Library, "kCMFormatDescriptionExtension_ChromaLocationTopField");
+    public static CoreFoundation.CFStringRef kCMFormatDescriptionExtension_ChromaLocationTopField => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionExtension_ChromaLocationTopField.Value, Native.Library, "kCMFormatDescriptionExtension_ChromaLocationTopField");
     private static class Cache_kCMFormatDescriptionExtension_ChromaLocationBottomField { internal static nint Value; }
-    public static void* kCMFormatDescriptionExtension_ChromaLocationBottomField => *(void**)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionExtension_ChromaLocationBottomField.Value, Native.Library, "kCMFormatDescriptionExtension_ChromaLocationBottomField");
+    public static CoreFoundation.CFStringRef kCMFormatDescriptionExtension_ChromaLocationBottomField => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionExtension_ChromaLocationBottomField.Value, Native.Library, "kCMFormatDescriptionExtension_ChromaLocationBottomField");
     private static class Cache_kCMFormatDescriptionChromaLocation_Left { internal static nint Value; }
-    public static void* kCMFormatDescriptionChromaLocation_Left => *(void**)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionChromaLocation_Left.Value, Native.Library, "kCMFormatDescriptionChromaLocation_Left");
+    public static CoreFoundation.CFStringRef kCMFormatDescriptionChromaLocation_Left => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionChromaLocation_Left.Value, Native.Library, "kCMFormatDescriptionChromaLocation_Left");
     private static class Cache_kCMFormatDescriptionChromaLocation_Center { internal static nint Value; }
-    public static void* kCMFormatDescriptionChromaLocation_Center => *(void**)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionChromaLocation_Center.Value, Native.Library, "kCMFormatDescriptionChromaLocation_Center");
+    public static CoreFoundation.CFStringRef kCMFormatDescriptionChromaLocation_Center => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionChromaLocation_Center.Value, Native.Library, "kCMFormatDescriptionChromaLocation_Center");
     private static class Cache_kCMFormatDescriptionChromaLocation_TopLeft { internal static nint Value; }
-    public static void* kCMFormatDescriptionChromaLocation_TopLeft => *(void**)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionChromaLocation_TopLeft.Value, Native.Library, "kCMFormatDescriptionChromaLocation_TopLeft");
+    public static CoreFoundation.CFStringRef kCMFormatDescriptionChromaLocation_TopLeft => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionChromaLocation_TopLeft.Value, Native.Library, "kCMFormatDescriptionChromaLocation_TopLeft");
     private static class Cache_kCMFormatDescriptionChromaLocation_Top { internal static nint Value; }
-    public static void* kCMFormatDescriptionChromaLocation_Top => *(void**)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionChromaLocation_Top.Value, Native.Library, "kCMFormatDescriptionChromaLocation_Top");
+    public static CoreFoundation.CFStringRef kCMFormatDescriptionChromaLocation_Top => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionChromaLocation_Top.Value, Native.Library, "kCMFormatDescriptionChromaLocation_Top");
     private static class Cache_kCMFormatDescriptionChromaLocation_BottomLeft { internal static nint Value; }
-    public static void* kCMFormatDescriptionChromaLocation_BottomLeft => *(void**)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionChromaLocation_BottomLeft.Value, Native.Library, "kCMFormatDescriptionChromaLocation_BottomLeft");
+    public static CoreFoundation.CFStringRef kCMFormatDescriptionChromaLocation_BottomLeft => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionChromaLocation_BottomLeft.Value, Native.Library, "kCMFormatDescriptionChromaLocation_BottomLeft");
     private static class Cache_kCMFormatDescriptionChromaLocation_Bottom { internal static nint Value; }
-    public static void* kCMFormatDescriptionChromaLocation_Bottom => *(void**)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionChromaLocation_Bottom.Value, Native.Library, "kCMFormatDescriptionChromaLocation_Bottom");
+    public static CoreFoundation.CFStringRef kCMFormatDescriptionChromaLocation_Bottom => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionChromaLocation_Bottom.Value, Native.Library, "kCMFormatDescriptionChromaLocation_Bottom");
     private static class Cache_kCMFormatDescriptionChromaLocation_DV420 { internal static nint Value; }
-    public static void* kCMFormatDescriptionChromaLocation_DV420 => *(void**)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionChromaLocation_DV420.Value, Native.Library, "kCMFormatDescriptionChromaLocation_DV420");
+    public static CoreFoundation.CFStringRef kCMFormatDescriptionChromaLocation_DV420 => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionChromaLocation_DV420.Value, Native.Library, "kCMFormatDescriptionChromaLocation_DV420");
     private static class Cache_kCMFormatDescriptionConformsToMPEG2VideoProfile { internal static nint Value; }
-    public static void* kCMFormatDescriptionConformsToMPEG2VideoProfile => *(void**)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionConformsToMPEG2VideoProfile.Value, Native.Library, "kCMFormatDescriptionConformsToMPEG2VideoProfile");
+    public static CoreFoundation.CFStringRef kCMFormatDescriptionConformsToMPEG2VideoProfile => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionConformsToMPEG2VideoProfile.Value, Native.Library, "kCMFormatDescriptionConformsToMPEG2VideoProfile");
     private static class Cache_kCMFormatDescriptionExtension_ProtectedContentOriginalFormat { internal static nint Value; }
-    public static void* kCMFormatDescriptionExtension_ProtectedContentOriginalFormat => *(void**)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionExtension_ProtectedContentOriginalFormat.Value, Native.Library, "kCMFormatDescriptionExtension_ProtectedContentOriginalFormat");
+    public static CoreFoundation.CFStringRef kCMFormatDescriptionExtension_ProtectedContentOriginalFormat => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionExtension_ProtectedContentOriginalFormat.Value, Native.Library, "kCMFormatDescriptionExtension_ProtectedContentOriginalFormat");
     private static class Cache_kCMFormatDescriptionExtension_TemporalQuality { internal static nint Value; }
-    public static void* kCMFormatDescriptionExtension_TemporalQuality => *(void**)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionExtension_TemporalQuality.Value, Native.Library, "kCMFormatDescriptionExtension_TemporalQuality");
+    public static CoreFoundation.CFStringRef kCMFormatDescriptionExtension_TemporalQuality => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionExtension_TemporalQuality.Value, Native.Library, "kCMFormatDescriptionExtension_TemporalQuality");
     private static class Cache_kCMFormatDescriptionExtension_SpatialQuality { internal static nint Value; }
-    public static void* kCMFormatDescriptionExtension_SpatialQuality => *(void**)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionExtension_SpatialQuality.Value, Native.Library, "kCMFormatDescriptionExtension_SpatialQuality");
+    public static CoreFoundation.CFStringRef kCMFormatDescriptionExtension_SpatialQuality => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionExtension_SpatialQuality.Value, Native.Library, "kCMFormatDescriptionExtension_SpatialQuality");
     private static class Cache_kCMFormatDescriptionExtension_VerbatimImageDescription { internal static nint Value; }
-    public static void* kCMFormatDescriptionExtension_VerbatimImageDescription => *(void**)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionExtension_VerbatimImageDescription.Value, Native.Library, "kCMFormatDescriptionExtension_VerbatimImageDescription");
+    public static CoreFoundation.CFStringRef kCMFormatDescriptionExtension_VerbatimImageDescription => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionExtension_VerbatimImageDescription.Value, Native.Library, "kCMFormatDescriptionExtension_VerbatimImageDescription");
     private static class Cache_kCMFormatDescriptionExtension_Version { internal static nint Value; }
-    public static void* kCMFormatDescriptionExtension_Version => *(void**)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionExtension_Version.Value, Native.Library, "kCMFormatDescriptionExtension_Version");
+    public static CoreFoundation.CFStringRef kCMFormatDescriptionExtension_Version => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionExtension_Version.Value, Native.Library, "kCMFormatDescriptionExtension_Version");
     private static class Cache_kCMFormatDescriptionExtension_RevisionLevel { internal static nint Value; }
-    public static void* kCMFormatDescriptionExtension_RevisionLevel => *(void**)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionExtension_RevisionLevel.Value, Native.Library, "kCMFormatDescriptionExtension_RevisionLevel");
+    public static CoreFoundation.CFStringRef kCMFormatDescriptionExtension_RevisionLevel => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionExtension_RevisionLevel.Value, Native.Library, "kCMFormatDescriptionExtension_RevisionLevel");
     private static class Cache_kCMFormatDescriptionExtension_Vendor { internal static nint Value; }
-    public static void* kCMFormatDescriptionExtension_Vendor => *(void**)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionExtension_Vendor.Value, Native.Library, "kCMFormatDescriptionExtension_Vendor");
+    public static CoreFoundation.CFStringRef kCMFormatDescriptionExtension_Vendor => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionExtension_Vendor.Value, Native.Library, "kCMFormatDescriptionExtension_Vendor");
     private static class Cache_kCMFormatDescriptionVendor_Apple { internal static nint Value; }
-    public static void* kCMFormatDescriptionVendor_Apple => *(void**)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionVendor_Apple.Value, Native.Library, "kCMFormatDescriptionVendor_Apple");
+    public static CoreFoundation.CFStringRef kCMFormatDescriptionVendor_Apple => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionVendor_Apple.Value, Native.Library, "kCMFormatDescriptionVendor_Apple");
     private static class Cache_kCMFormatDescriptionExtension_MasteringDisplayColorVolume { internal static nint Value; }
-    public static void* kCMFormatDescriptionExtension_MasteringDisplayColorVolume => *(void**)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionExtension_MasteringDisplayColorVolume.Value, Native.Library, "kCMFormatDescriptionExtension_MasteringDisplayColorVolume");
+    public static CoreFoundation.CFStringRef kCMFormatDescriptionExtension_MasteringDisplayColorVolume => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionExtension_MasteringDisplayColorVolume.Value, Native.Library, "kCMFormatDescriptionExtension_MasteringDisplayColorVolume");
     private static class Cache_kCMFormatDescriptionExtension_ContentLightLevelInfo { internal static nint Value; }
-    public static void* kCMFormatDescriptionExtension_ContentLightLevelInfo => *(void**)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionExtension_ContentLightLevelInfo.Value, Native.Library, "kCMFormatDescriptionExtension_ContentLightLevelInfo");
+    public static CoreFoundation.CFStringRef kCMFormatDescriptionExtension_ContentLightLevelInfo => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionExtension_ContentLightLevelInfo.Value, Native.Library, "kCMFormatDescriptionExtension_ContentLightLevelInfo");
     private static class Cache_kCMFormatDescriptionExtension_ContentColorVolume { internal static nint Value; }
-    public static void* kCMFormatDescriptionExtension_ContentColorVolume => *(void**)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionExtension_ContentColorVolume.Value, Native.Library, "kCMFormatDescriptionExtension_ContentColorVolume");
+    public static CoreFoundation.CFStringRef kCMFormatDescriptionExtension_ContentColorVolume => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionExtension_ContentColorVolume.Value, Native.Library, "kCMFormatDescriptionExtension_ContentColorVolume");
     private static class Cache_kCMFormatDescriptionExtension_AlternativeTransferCharacteristics { internal static nint Value; }
-    public static void* kCMFormatDescriptionExtension_AlternativeTransferCharacteristics => *(void**)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionExtension_AlternativeTransferCharacteristics.Value, Native.Library, "kCMFormatDescriptionExtension_AlternativeTransferCharacteristics");
+    public static CoreFoundation.CFStringRef kCMFormatDescriptionExtension_AlternativeTransferCharacteristics => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionExtension_AlternativeTransferCharacteristics.Value, Native.Library, "kCMFormatDescriptionExtension_AlternativeTransferCharacteristics");
     private static class Cache_kCMFormatDescriptionExtension_AuxiliaryTypeInfo { internal static nint Value; }
-    public static void* kCMFormatDescriptionExtension_AuxiliaryTypeInfo => *(void**)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionExtension_AuxiliaryTypeInfo.Value, Native.Library, "kCMFormatDescriptionExtension_AuxiliaryTypeInfo");
+    public static CoreFoundation.CFStringRef kCMFormatDescriptionExtension_AuxiliaryTypeInfo => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionExtension_AuxiliaryTypeInfo.Value, Native.Library, "kCMFormatDescriptionExtension_AuxiliaryTypeInfo");
     private static class Cache_kCMFormatDescriptionExtension_AlphaChannelMode { internal static nint Value; }
-    public static void* kCMFormatDescriptionExtension_AlphaChannelMode => *(void**)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionExtension_AlphaChannelMode.Value, Native.Library, "kCMFormatDescriptionExtension_AlphaChannelMode");
+    public static CoreFoundation.CFStringRef kCMFormatDescriptionExtension_AlphaChannelMode => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionExtension_AlphaChannelMode.Value, Native.Library, "kCMFormatDescriptionExtension_AlphaChannelMode");
     private static class Cache_kCMFormatDescriptionAlphaChannelMode_StraightAlpha { internal static nint Value; }
-    public static void* kCMFormatDescriptionAlphaChannelMode_StraightAlpha => *(void**)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionAlphaChannelMode_StraightAlpha.Value, Native.Library, "kCMFormatDescriptionAlphaChannelMode_StraightAlpha");
+    public static CoreFoundation.CFStringRef kCMFormatDescriptionAlphaChannelMode_StraightAlpha => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionAlphaChannelMode_StraightAlpha.Value, Native.Library, "kCMFormatDescriptionAlphaChannelMode_StraightAlpha");
     private static class Cache_kCMFormatDescriptionAlphaChannelMode_PremultipliedAlpha { internal static nint Value; }
-    public static void* kCMFormatDescriptionAlphaChannelMode_PremultipliedAlpha => *(void**)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionAlphaChannelMode_PremultipliedAlpha.Value, Native.Library, "kCMFormatDescriptionAlphaChannelMode_PremultipliedAlpha");
+    public static CoreFoundation.CFStringRef kCMFormatDescriptionAlphaChannelMode_PremultipliedAlpha => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionAlphaChannelMode_PremultipliedAlpha.Value, Native.Library, "kCMFormatDescriptionAlphaChannelMode_PremultipliedAlpha");
     private static class Cache_kCMFormatDescriptionExtension_ContainsAlphaChannel { internal static nint Value; }
-    public static void* kCMFormatDescriptionExtension_ContainsAlphaChannel => *(void**)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionExtension_ContainsAlphaChannel.Value, Native.Library, "kCMFormatDescriptionExtension_ContainsAlphaChannel");
+    public static CoreFoundation.CFStringRef kCMFormatDescriptionExtension_ContainsAlphaChannel => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionExtension_ContainsAlphaChannel.Value, Native.Library, "kCMFormatDescriptionExtension_ContainsAlphaChannel");
     private static class Cache_kCMFormatDescriptionExtension_BitsPerComponent { internal static nint Value; }
-    public static void* kCMFormatDescriptionExtension_BitsPerComponent => *(void**)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionExtension_BitsPerComponent.Value, Native.Library, "kCMFormatDescriptionExtension_BitsPerComponent");
+    public static CoreFoundation.CFStringRef kCMFormatDescriptionExtension_BitsPerComponent => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionExtension_BitsPerComponent.Value, Native.Library, "kCMFormatDescriptionExtension_BitsPerComponent");
     private static class Cache_kCMFormatDescriptionExtension_HorizontalFieldOfView { internal static nint Value; }
-    public static void* kCMFormatDescriptionExtension_HorizontalFieldOfView => *(void**)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionExtension_HorizontalFieldOfView.Value, Native.Library, "kCMFormatDescriptionExtension_HorizontalFieldOfView");
+    public static CoreFoundation.CFStringRef kCMFormatDescriptionExtension_HorizontalFieldOfView => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionExtension_HorizontalFieldOfView.Value, Native.Library, "kCMFormatDescriptionExtension_HorizontalFieldOfView");
     private static class Cache_kCMFormatDescriptionExtension_LogTransferFunction { internal static nint Value; }
-    public static void* kCMFormatDescriptionExtension_LogTransferFunction => *(void**)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionExtension_LogTransferFunction.Value, Native.Library, "kCMFormatDescriptionExtension_LogTransferFunction");
+    public static CoreFoundation.CFStringRef kCMFormatDescriptionExtension_LogTransferFunction => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionExtension_LogTransferFunction.Value, Native.Library, "kCMFormatDescriptionExtension_LogTransferFunction");
     private static class Cache_kCMFormatDescriptionLogTransferFunction_AppleLog { internal static nint Value; }
-    public static void* kCMFormatDescriptionLogTransferFunction_AppleLog => *(void**)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionLogTransferFunction_AppleLog.Value, Native.Library, "kCMFormatDescriptionLogTransferFunction_AppleLog");
+    public static CoreFoundation.CFStringRef kCMFormatDescriptionLogTransferFunction_AppleLog => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionLogTransferFunction_AppleLog.Value, Native.Library, "kCMFormatDescriptionLogTransferFunction_AppleLog");
     private static class Cache_kCMFormatDescriptionExtension_HeroEye { internal static nint Value; }
-    public static void* kCMFormatDescriptionExtension_HeroEye => *(void**)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionExtension_HeroEye.Value, Native.Library, "kCMFormatDescriptionExtension_HeroEye");
+    public static CoreFoundation.CFStringRef kCMFormatDescriptionExtension_HeroEye => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionExtension_HeroEye.Value, Native.Library, "kCMFormatDescriptionExtension_HeroEye");
     private static class Cache_kCMFormatDescriptionHeroEye_Left { internal static nint Value; }
-    public static void* kCMFormatDescriptionHeroEye_Left => *(void**)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionHeroEye_Left.Value, Native.Library, "kCMFormatDescriptionHeroEye_Left");
+    public static CoreFoundation.CFStringRef kCMFormatDescriptionHeroEye_Left => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionHeroEye_Left.Value, Native.Library, "kCMFormatDescriptionHeroEye_Left");
     private static class Cache_kCMFormatDescriptionHeroEye_Right { internal static nint Value; }
-    public static void* kCMFormatDescriptionHeroEye_Right => *(void**)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionHeroEye_Right.Value, Native.Library, "kCMFormatDescriptionHeroEye_Right");
+    public static CoreFoundation.CFStringRef kCMFormatDescriptionHeroEye_Right => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionHeroEye_Right.Value, Native.Library, "kCMFormatDescriptionHeroEye_Right");
     private static class Cache_kCMFormatDescriptionExtension_StereoCameraBaseline { internal static nint Value; }
-    public static void* kCMFormatDescriptionExtension_StereoCameraBaseline => *(void**)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionExtension_StereoCameraBaseline.Value, Native.Library, "kCMFormatDescriptionExtension_StereoCameraBaseline");
+    public static CoreFoundation.CFStringRef kCMFormatDescriptionExtension_StereoCameraBaseline => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionExtension_StereoCameraBaseline.Value, Native.Library, "kCMFormatDescriptionExtension_StereoCameraBaseline");
     private static class Cache_kCMFormatDescriptionExtension_HorizontalDisparityAdjustment { internal static nint Value; }
-    public static void* kCMFormatDescriptionExtension_HorizontalDisparityAdjustment => *(void**)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionExtension_HorizontalDisparityAdjustment.Value, Native.Library, "kCMFormatDescriptionExtension_HorizontalDisparityAdjustment");
+    public static CoreFoundation.CFStringRef kCMFormatDescriptionExtension_HorizontalDisparityAdjustment => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionExtension_HorizontalDisparityAdjustment.Value, Native.Library, "kCMFormatDescriptionExtension_HorizontalDisparityAdjustment");
     private static class Cache_kCMFormatDescriptionExtension_HasLeftStereoEyeView { internal static nint Value; }
-    public static void* kCMFormatDescriptionExtension_HasLeftStereoEyeView => *(void**)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionExtension_HasLeftStereoEyeView.Value, Native.Library, "kCMFormatDescriptionExtension_HasLeftStereoEyeView");
+    public static CoreFoundation.CFStringRef kCMFormatDescriptionExtension_HasLeftStereoEyeView => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionExtension_HasLeftStereoEyeView.Value, Native.Library, "kCMFormatDescriptionExtension_HasLeftStereoEyeView");
     private static class Cache_kCMFormatDescriptionExtension_HasRightStereoEyeView { internal static nint Value; }
-    public static void* kCMFormatDescriptionExtension_HasRightStereoEyeView => *(void**)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionExtension_HasRightStereoEyeView.Value, Native.Library, "kCMFormatDescriptionExtension_HasRightStereoEyeView");
+    public static CoreFoundation.CFStringRef kCMFormatDescriptionExtension_HasRightStereoEyeView => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionExtension_HasRightStereoEyeView.Value, Native.Library, "kCMFormatDescriptionExtension_HasRightStereoEyeView");
     private static class Cache_kCMFormatDescriptionExtension_HasAdditionalViews { internal static nint Value; }
-    public static void* kCMFormatDescriptionExtension_HasAdditionalViews => *(void**)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionExtension_HasAdditionalViews.Value, Native.Library, "kCMFormatDescriptionExtension_HasAdditionalViews");
+    public static CoreFoundation.CFStringRef kCMFormatDescriptionExtension_HasAdditionalViews => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionExtension_HasAdditionalViews.Value, Native.Library, "kCMFormatDescriptionExtension_HasAdditionalViews");
     private static class Cache_kCMFormatDescriptionExtension_ProjectionKind { internal static nint Value; }
-    public static void* kCMFormatDescriptionExtension_ProjectionKind => *(void**)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionExtension_ProjectionKind.Value, Native.Library, "kCMFormatDescriptionExtension_ProjectionKind");
+    public static CoreFoundation.CFStringRef kCMFormatDescriptionExtension_ProjectionKind => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionExtension_ProjectionKind.Value, Native.Library, "kCMFormatDescriptionExtension_ProjectionKind");
     private static class Cache_kCMFormatDescriptionProjectionKind_Rectilinear { internal static nint Value; }
-    public static void* kCMFormatDescriptionProjectionKind_Rectilinear => *(void**)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionProjectionKind_Rectilinear.Value, Native.Library, "kCMFormatDescriptionProjectionKind_Rectilinear");
+    public static CoreFoundation.CFStringRef kCMFormatDescriptionProjectionKind_Rectilinear => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionProjectionKind_Rectilinear.Value, Native.Library, "kCMFormatDescriptionProjectionKind_Rectilinear");
     private static class Cache_kCMFormatDescriptionProjectionKind_Equirectangular { internal static nint Value; }
-    public static void* kCMFormatDescriptionProjectionKind_Equirectangular => *(void**)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionProjectionKind_Equirectangular.Value, Native.Library, "kCMFormatDescriptionProjectionKind_Equirectangular");
+    public static CoreFoundation.CFStringRef kCMFormatDescriptionProjectionKind_Equirectangular => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionProjectionKind_Equirectangular.Value, Native.Library, "kCMFormatDescriptionProjectionKind_Equirectangular");
     private static class Cache_kCMFormatDescriptionProjectionKind_HalfEquirectangular { internal static nint Value; }
-    public static void* kCMFormatDescriptionProjectionKind_HalfEquirectangular => *(void**)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionProjectionKind_HalfEquirectangular.Value, Native.Library, "kCMFormatDescriptionProjectionKind_HalfEquirectangular");
+    public static CoreFoundation.CFStringRef kCMFormatDescriptionProjectionKind_HalfEquirectangular => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionProjectionKind_HalfEquirectangular.Value, Native.Library, "kCMFormatDescriptionProjectionKind_HalfEquirectangular");
     private static class Cache_kCMFormatDescriptionProjectionKind_ParametricImmersive { internal static nint Value; }
-    public static void* kCMFormatDescriptionProjectionKind_ParametricImmersive => *(void**)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionProjectionKind_ParametricImmersive.Value, Native.Library, "kCMFormatDescriptionProjectionKind_ParametricImmersive");
+    public static CoreFoundation.CFStringRef kCMFormatDescriptionProjectionKind_ParametricImmersive => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionProjectionKind_ParametricImmersive.Value, Native.Library, "kCMFormatDescriptionProjectionKind_ParametricImmersive");
     private static class Cache_kCMFormatDescriptionProjectionKind_AppleImmersiveVideo { internal static nint Value; }
-    public static void* kCMFormatDescriptionProjectionKind_AppleImmersiveVideo => *(void**)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionProjectionKind_AppleImmersiveVideo.Value, Native.Library, "kCMFormatDescriptionProjectionKind_AppleImmersiveVideo");
+    public static CoreFoundation.CFStringRef kCMFormatDescriptionProjectionKind_AppleImmersiveVideo => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionProjectionKind_AppleImmersiveVideo.Value, Native.Library, "kCMFormatDescriptionProjectionKind_AppleImmersiveVideo");
     private static class Cache_kCMFormatDescriptionExtension_ViewPackingKind { internal static nint Value; }
-    public static void* kCMFormatDescriptionExtension_ViewPackingKind => *(void**)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionExtension_ViewPackingKind.Value, Native.Library, "kCMFormatDescriptionExtension_ViewPackingKind");
+    public static CoreFoundation.CFStringRef kCMFormatDescriptionExtension_ViewPackingKind => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionExtension_ViewPackingKind.Value, Native.Library, "kCMFormatDescriptionExtension_ViewPackingKind");
     private static class Cache_kCMFormatDescriptionViewPackingKind_SideBySide { internal static nint Value; }
-    public static void* kCMFormatDescriptionViewPackingKind_SideBySide => *(void**)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionViewPackingKind_SideBySide.Value, Native.Library, "kCMFormatDescriptionViewPackingKind_SideBySide");
+    public static CoreFoundation.CFStringRef kCMFormatDescriptionViewPackingKind_SideBySide => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionViewPackingKind_SideBySide.Value, Native.Library, "kCMFormatDescriptionViewPackingKind_SideBySide");
     private static class Cache_kCMFormatDescriptionViewPackingKind_OverUnder { internal static nint Value; }
-    public static void* kCMFormatDescriptionViewPackingKind_OverUnder => *(void**)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionViewPackingKind_OverUnder.Value, Native.Library, "kCMFormatDescriptionViewPackingKind_OverUnder");
+    public static CoreFoundation.CFStringRef kCMFormatDescriptionViewPackingKind_OverUnder => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionViewPackingKind_OverUnder.Value, Native.Library, "kCMFormatDescriptionViewPackingKind_OverUnder");
     private static class Cache_kCMFormatDescriptionExtension_CameraCalibrationDataLensCollection { internal static nint Value; }
-    public static void* kCMFormatDescriptionExtension_CameraCalibrationDataLensCollection => *(void**)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionExtension_CameraCalibrationDataLensCollection.Value, Native.Library, "kCMFormatDescriptionExtension_CameraCalibrationDataLensCollection");
+    public static CoreFoundation.CFStringRef kCMFormatDescriptionExtension_CameraCalibrationDataLensCollection => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionExtension_CameraCalibrationDataLensCollection.Value, Native.Library, "kCMFormatDescriptionExtension_CameraCalibrationDataLensCollection");
     private static class Cache_kCMFormatDescriptionCameraCalibration_LensAlgorithmKind { internal static nint Value; }
-    public static void* kCMFormatDescriptionCameraCalibration_LensAlgorithmKind => *(void**)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionCameraCalibration_LensAlgorithmKind.Value, Native.Library, "kCMFormatDescriptionCameraCalibration_LensAlgorithmKind");
+    public static CoreFoundation.CFStringRef kCMFormatDescriptionCameraCalibration_LensAlgorithmKind => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionCameraCalibration_LensAlgorithmKind.Value, Native.Library, "kCMFormatDescriptionCameraCalibration_LensAlgorithmKind");
     private static class Cache_kCMFormatDescriptionCameraCalibrationLensAlgorithmKind_ParametricLens { internal static nint Value; }
-    public static void* kCMFormatDescriptionCameraCalibrationLensAlgorithmKind_ParametricLens => *(void**)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionCameraCalibrationLensAlgorithmKind_ParametricLens.Value, Native.Library, "kCMFormatDescriptionCameraCalibrationLensAlgorithmKind_ParametricLens");
+    public static CoreFoundation.CFStringRef kCMFormatDescriptionCameraCalibrationLensAlgorithmKind_ParametricLens => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionCameraCalibrationLensAlgorithmKind_ParametricLens.Value, Native.Library, "kCMFormatDescriptionCameraCalibrationLensAlgorithmKind_ParametricLens");
     private static class Cache_kCMFormatDescriptionCameraCalibration_LensDomain { internal static nint Value; }
-    public static void* kCMFormatDescriptionCameraCalibration_LensDomain => *(void**)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionCameraCalibration_LensDomain.Value, Native.Library, "kCMFormatDescriptionCameraCalibration_LensDomain");
+    public static CoreFoundation.CFStringRef kCMFormatDescriptionCameraCalibration_LensDomain => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionCameraCalibration_LensDomain.Value, Native.Library, "kCMFormatDescriptionCameraCalibration_LensDomain");
     private static class Cache_kCMFormatDescriptionCameraCalibrationLensDomain_Color { internal static nint Value; }
-    public static void* kCMFormatDescriptionCameraCalibrationLensDomain_Color => *(void**)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionCameraCalibrationLensDomain_Color.Value, Native.Library, "kCMFormatDescriptionCameraCalibrationLensDomain_Color");
+    public static CoreFoundation.CFStringRef kCMFormatDescriptionCameraCalibrationLensDomain_Color => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionCameraCalibrationLensDomain_Color.Value, Native.Library, "kCMFormatDescriptionCameraCalibrationLensDomain_Color");
     private static class Cache_kCMFormatDescriptionCameraCalibration_LensIdentifier { internal static nint Value; }
-    public static void* kCMFormatDescriptionCameraCalibration_LensIdentifier => *(void**)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionCameraCalibration_LensIdentifier.Value, Native.Library, "kCMFormatDescriptionCameraCalibration_LensIdentifier");
+    public static CoreFoundation.CFStringRef kCMFormatDescriptionCameraCalibration_LensIdentifier => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionCameraCalibration_LensIdentifier.Value, Native.Library, "kCMFormatDescriptionCameraCalibration_LensIdentifier");
     private static class Cache_kCMFormatDescriptionCameraCalibration_LensRole { internal static nint Value; }
-    public static void* kCMFormatDescriptionCameraCalibration_LensRole => *(void**)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionCameraCalibration_LensRole.Value, Native.Library, "kCMFormatDescriptionCameraCalibration_LensRole");
+    public static CoreFoundation.CFStringRef kCMFormatDescriptionCameraCalibration_LensRole => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionCameraCalibration_LensRole.Value, Native.Library, "kCMFormatDescriptionCameraCalibration_LensRole");
     private static class Cache_kCMFormatDescriptionCameraCalibrationLensRole_Mono { internal static nint Value; }
-    public static void* kCMFormatDescriptionCameraCalibrationLensRole_Mono => *(void**)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionCameraCalibrationLensRole_Mono.Value, Native.Library, "kCMFormatDescriptionCameraCalibrationLensRole_Mono");
+    public static CoreFoundation.CFStringRef kCMFormatDescriptionCameraCalibrationLensRole_Mono => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionCameraCalibrationLensRole_Mono.Value, Native.Library, "kCMFormatDescriptionCameraCalibrationLensRole_Mono");
     private static class Cache_kCMFormatDescriptionCameraCalibrationLensRole_Left { internal static nint Value; }
-    public static void* kCMFormatDescriptionCameraCalibrationLensRole_Left => *(void**)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionCameraCalibrationLensRole_Left.Value, Native.Library, "kCMFormatDescriptionCameraCalibrationLensRole_Left");
+    public static CoreFoundation.CFStringRef kCMFormatDescriptionCameraCalibrationLensRole_Left => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionCameraCalibrationLensRole_Left.Value, Native.Library, "kCMFormatDescriptionCameraCalibrationLensRole_Left");
     private static class Cache_kCMFormatDescriptionCameraCalibrationLensRole_Right { internal static nint Value; }
-    public static void* kCMFormatDescriptionCameraCalibrationLensRole_Right => *(void**)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionCameraCalibrationLensRole_Right.Value, Native.Library, "kCMFormatDescriptionCameraCalibrationLensRole_Right");
+    public static CoreFoundation.CFStringRef kCMFormatDescriptionCameraCalibrationLensRole_Right => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionCameraCalibrationLensRole_Right.Value, Native.Library, "kCMFormatDescriptionCameraCalibrationLensRole_Right");
     private static class Cache_kCMFormatDescriptionCameraCalibration_LensDistortions { internal static nint Value; }
-    public static void* kCMFormatDescriptionCameraCalibration_LensDistortions => *(void**)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionCameraCalibration_LensDistortions.Value, Native.Library, "kCMFormatDescriptionCameraCalibration_LensDistortions");
+    public static CoreFoundation.CFStringRef kCMFormatDescriptionCameraCalibration_LensDistortions => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionCameraCalibration_LensDistortions.Value, Native.Library, "kCMFormatDescriptionCameraCalibration_LensDistortions");
     private static class Cache_kCMFormatDescriptionCameraCalibration_LensFrameAdjustmentsPolynomialX { internal static nint Value; }
-    public static void* kCMFormatDescriptionCameraCalibration_LensFrameAdjustmentsPolynomialX => *(void**)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionCameraCalibration_LensFrameAdjustmentsPolynomialX.Value, Native.Library, "kCMFormatDescriptionCameraCalibration_LensFrameAdjustmentsPolynomialX");
+    public static CoreFoundation.CFStringRef kCMFormatDescriptionCameraCalibration_LensFrameAdjustmentsPolynomialX => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionCameraCalibration_LensFrameAdjustmentsPolynomialX.Value, Native.Library, "kCMFormatDescriptionCameraCalibration_LensFrameAdjustmentsPolynomialX");
     private static class Cache_kCMFormatDescriptionCameraCalibration_LensFrameAdjustmentsPolynomialY { internal static nint Value; }
-    public static void* kCMFormatDescriptionCameraCalibration_LensFrameAdjustmentsPolynomialY => *(void**)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionCameraCalibration_LensFrameAdjustmentsPolynomialY.Value, Native.Library, "kCMFormatDescriptionCameraCalibration_LensFrameAdjustmentsPolynomialY");
+    public static CoreFoundation.CFStringRef kCMFormatDescriptionCameraCalibration_LensFrameAdjustmentsPolynomialY => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionCameraCalibration_LensFrameAdjustmentsPolynomialY.Value, Native.Library, "kCMFormatDescriptionCameraCalibration_LensFrameAdjustmentsPolynomialY");
     private static class Cache_kCMFormatDescriptionCameraCalibration_RadialAngleLimit { internal static nint Value; }
-    public static void* kCMFormatDescriptionCameraCalibration_RadialAngleLimit => *(void**)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionCameraCalibration_RadialAngleLimit.Value, Native.Library, "kCMFormatDescriptionCameraCalibration_RadialAngleLimit");
+    public static CoreFoundation.CFStringRef kCMFormatDescriptionCameraCalibration_RadialAngleLimit => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionCameraCalibration_RadialAngleLimit.Value, Native.Library, "kCMFormatDescriptionCameraCalibration_RadialAngleLimit");
     private static class Cache_kCMFormatDescriptionCameraCalibration_IntrinsicMatrix { internal static nint Value; }
-    public static void* kCMFormatDescriptionCameraCalibration_IntrinsicMatrix => *(void**)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionCameraCalibration_IntrinsicMatrix.Value, Native.Library, "kCMFormatDescriptionCameraCalibration_IntrinsicMatrix");
+    public static CoreFoundation.CFStringRef kCMFormatDescriptionCameraCalibration_IntrinsicMatrix => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionCameraCalibration_IntrinsicMatrix.Value, Native.Library, "kCMFormatDescriptionCameraCalibration_IntrinsicMatrix");
     private static class Cache_kCMFormatDescriptionCameraCalibration_IntrinsicMatrixProjectionOffset { internal static nint Value; }
-    public static void* kCMFormatDescriptionCameraCalibration_IntrinsicMatrixProjectionOffset => *(void**)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionCameraCalibration_IntrinsicMatrixProjectionOffset.Value, Native.Library, "kCMFormatDescriptionCameraCalibration_IntrinsicMatrixProjectionOffset");
+    public static CoreFoundation.CFStringRef kCMFormatDescriptionCameraCalibration_IntrinsicMatrixProjectionOffset => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionCameraCalibration_IntrinsicMatrixProjectionOffset.Value, Native.Library, "kCMFormatDescriptionCameraCalibration_IntrinsicMatrixProjectionOffset");
     private static class Cache_kCMFormatDescriptionCameraCalibration_IntrinsicMatrixReferenceDimensions { internal static nint Value; }
-    public static void* kCMFormatDescriptionCameraCalibration_IntrinsicMatrixReferenceDimensions => *(void**)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionCameraCalibration_IntrinsicMatrixReferenceDimensions.Value, Native.Library, "kCMFormatDescriptionCameraCalibration_IntrinsicMatrixReferenceDimensions");
+    public static CoreFoundation.CFStringRef kCMFormatDescriptionCameraCalibration_IntrinsicMatrixReferenceDimensions => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionCameraCalibration_IntrinsicMatrixReferenceDimensions.Value, Native.Library, "kCMFormatDescriptionCameraCalibration_IntrinsicMatrixReferenceDimensions");
     private static class Cache_kCMFormatDescriptionCameraCalibration_ExtrinsicOriginSource { internal static nint Value; }
-    public static void* kCMFormatDescriptionCameraCalibration_ExtrinsicOriginSource => *(void**)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionCameraCalibration_ExtrinsicOriginSource.Value, Native.Library, "kCMFormatDescriptionCameraCalibration_ExtrinsicOriginSource");
+    public static CoreFoundation.CFStringRef kCMFormatDescriptionCameraCalibration_ExtrinsicOriginSource => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionCameraCalibration_ExtrinsicOriginSource.Value, Native.Library, "kCMFormatDescriptionCameraCalibration_ExtrinsicOriginSource");
     private static class Cache_kCMFormatDescriptionCameraCalibrationExtrinsicOriginSource_StereoCameraSystemBaseline { internal static nint Value; }
-    public static void* kCMFormatDescriptionCameraCalibrationExtrinsicOriginSource_StereoCameraSystemBaseline => *(void**)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionCameraCalibrationExtrinsicOriginSource_StereoCameraSystemBaseline.Value, Native.Library, "kCMFormatDescriptionCameraCalibrationExtrinsicOriginSource_StereoCameraSystemBaseline");
+    public static CoreFoundation.CFStringRef kCMFormatDescriptionCameraCalibrationExtrinsicOriginSource_StereoCameraSystemBaseline => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionCameraCalibrationExtrinsicOriginSource_StereoCameraSystemBaseline.Value, Native.Library, "kCMFormatDescriptionCameraCalibrationExtrinsicOriginSource_StereoCameraSystemBaseline");
     private static class Cache_kCMFormatDescriptionCameraCalibration_ExtrinsicOrientationQuaternion { internal static nint Value; }
-    public static void* kCMFormatDescriptionCameraCalibration_ExtrinsicOrientationQuaternion => *(void**)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionCameraCalibration_ExtrinsicOrientationQuaternion.Value, Native.Library, "kCMFormatDescriptionCameraCalibration_ExtrinsicOrientationQuaternion");
+    public static CoreFoundation.CFStringRef kCMFormatDescriptionCameraCalibration_ExtrinsicOrientationQuaternion => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionCameraCalibration_ExtrinsicOrientationQuaternion.Value, Native.Library, "kCMFormatDescriptionCameraCalibration_ExtrinsicOrientationQuaternion");
     private static class Cache_kCMFormatDescriptionExtension_ConvertedFromExternalSphericalTags { internal static nint Value; }
-    public static void* kCMFormatDescriptionExtension_ConvertedFromExternalSphericalTags => *(void**)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionExtension_ConvertedFromExternalSphericalTags.Value, Native.Library, "kCMFormatDescriptionExtension_ConvertedFromExternalSphericalTags");
+    public static CoreFoundation.CFStringRef kCMFormatDescriptionExtension_ConvertedFromExternalSphericalTags => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionExtension_ConvertedFromExternalSphericalTags.Value, Native.Library, "kCMFormatDescriptionExtension_ConvertedFromExternalSphericalTags");
     private static class Cache_kCMTextFormatDescriptionExtension_DisplayFlags { internal static nint Value; }
-    public static void* kCMTextFormatDescriptionExtension_DisplayFlags => *(void**)ObjCRuntime.Export(ref Cache_kCMTextFormatDescriptionExtension_DisplayFlags.Value, Native.Library, "kCMTextFormatDescriptionExtension_DisplayFlags");
+    public static CoreFoundation.CFStringRef kCMTextFormatDescriptionExtension_DisplayFlags => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMTextFormatDescriptionExtension_DisplayFlags.Value, Native.Library, "kCMTextFormatDescriptionExtension_DisplayFlags");
     private static class Cache_kCMTextFormatDescriptionExtension_BackgroundColor { internal static nint Value; }
-    public static void* kCMTextFormatDescriptionExtension_BackgroundColor => *(void**)ObjCRuntime.Export(ref Cache_kCMTextFormatDescriptionExtension_BackgroundColor.Value, Native.Library, "kCMTextFormatDescriptionExtension_BackgroundColor");
+    public static CoreFoundation.CFStringRef kCMTextFormatDescriptionExtension_BackgroundColor => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMTextFormatDescriptionExtension_BackgroundColor.Value, Native.Library, "kCMTextFormatDescriptionExtension_BackgroundColor");
     private static class Cache_kCMTextFormatDescriptionColor_Red { internal static nint Value; }
-    public static void* kCMTextFormatDescriptionColor_Red => *(void**)ObjCRuntime.Export(ref Cache_kCMTextFormatDescriptionColor_Red.Value, Native.Library, "kCMTextFormatDescriptionColor_Red");
+    public static CoreFoundation.CFStringRef kCMTextFormatDescriptionColor_Red => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMTextFormatDescriptionColor_Red.Value, Native.Library, "kCMTextFormatDescriptionColor_Red");
     private static class Cache_kCMTextFormatDescriptionColor_Green { internal static nint Value; }
-    public static void* kCMTextFormatDescriptionColor_Green => *(void**)ObjCRuntime.Export(ref Cache_kCMTextFormatDescriptionColor_Green.Value, Native.Library, "kCMTextFormatDescriptionColor_Green");
+    public static CoreFoundation.CFStringRef kCMTextFormatDescriptionColor_Green => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMTextFormatDescriptionColor_Green.Value, Native.Library, "kCMTextFormatDescriptionColor_Green");
     private static class Cache_kCMTextFormatDescriptionColor_Blue { internal static nint Value; }
-    public static void* kCMTextFormatDescriptionColor_Blue => *(void**)ObjCRuntime.Export(ref Cache_kCMTextFormatDescriptionColor_Blue.Value, Native.Library, "kCMTextFormatDescriptionColor_Blue");
+    public static CoreFoundation.CFStringRef kCMTextFormatDescriptionColor_Blue => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMTextFormatDescriptionColor_Blue.Value, Native.Library, "kCMTextFormatDescriptionColor_Blue");
     private static class Cache_kCMTextFormatDescriptionColor_Alpha { internal static nint Value; }
-    public static void* kCMTextFormatDescriptionColor_Alpha => *(void**)ObjCRuntime.Export(ref Cache_kCMTextFormatDescriptionColor_Alpha.Value, Native.Library, "kCMTextFormatDescriptionColor_Alpha");
+    public static CoreFoundation.CFStringRef kCMTextFormatDescriptionColor_Alpha => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMTextFormatDescriptionColor_Alpha.Value, Native.Library, "kCMTextFormatDescriptionColor_Alpha");
     private static class Cache_kCMTextFormatDescriptionExtension_DefaultTextBox { internal static nint Value; }
-    public static void* kCMTextFormatDescriptionExtension_DefaultTextBox => *(void**)ObjCRuntime.Export(ref Cache_kCMTextFormatDescriptionExtension_DefaultTextBox.Value, Native.Library, "kCMTextFormatDescriptionExtension_DefaultTextBox");
+    public static CoreFoundation.CFStringRef kCMTextFormatDescriptionExtension_DefaultTextBox => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMTextFormatDescriptionExtension_DefaultTextBox.Value, Native.Library, "kCMTextFormatDescriptionExtension_DefaultTextBox");
     private static class Cache_kCMTextFormatDescriptionRect_Top { internal static nint Value; }
-    public static void* kCMTextFormatDescriptionRect_Top => *(void**)ObjCRuntime.Export(ref Cache_kCMTextFormatDescriptionRect_Top.Value, Native.Library, "kCMTextFormatDescriptionRect_Top");
+    public static CoreFoundation.CFStringRef kCMTextFormatDescriptionRect_Top => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMTextFormatDescriptionRect_Top.Value, Native.Library, "kCMTextFormatDescriptionRect_Top");
     private static class Cache_kCMTextFormatDescriptionRect_Left { internal static nint Value; }
-    public static void* kCMTextFormatDescriptionRect_Left => *(void**)ObjCRuntime.Export(ref Cache_kCMTextFormatDescriptionRect_Left.Value, Native.Library, "kCMTextFormatDescriptionRect_Left");
+    public static CoreFoundation.CFStringRef kCMTextFormatDescriptionRect_Left => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMTextFormatDescriptionRect_Left.Value, Native.Library, "kCMTextFormatDescriptionRect_Left");
     private static class Cache_kCMTextFormatDescriptionRect_Bottom { internal static nint Value; }
-    public static void* kCMTextFormatDescriptionRect_Bottom => *(void**)ObjCRuntime.Export(ref Cache_kCMTextFormatDescriptionRect_Bottom.Value, Native.Library, "kCMTextFormatDescriptionRect_Bottom");
+    public static CoreFoundation.CFStringRef kCMTextFormatDescriptionRect_Bottom => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMTextFormatDescriptionRect_Bottom.Value, Native.Library, "kCMTextFormatDescriptionRect_Bottom");
     private static class Cache_kCMTextFormatDescriptionRect_Right { internal static nint Value; }
-    public static void* kCMTextFormatDescriptionRect_Right => *(void**)ObjCRuntime.Export(ref Cache_kCMTextFormatDescriptionRect_Right.Value, Native.Library, "kCMTextFormatDescriptionRect_Right");
+    public static CoreFoundation.CFStringRef kCMTextFormatDescriptionRect_Right => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMTextFormatDescriptionRect_Right.Value, Native.Library, "kCMTextFormatDescriptionRect_Right");
     private static class Cache_kCMTextFormatDescriptionExtension_DefaultStyle { internal static nint Value; }
-    public static void* kCMTextFormatDescriptionExtension_DefaultStyle => *(void**)ObjCRuntime.Export(ref Cache_kCMTextFormatDescriptionExtension_DefaultStyle.Value, Native.Library, "kCMTextFormatDescriptionExtension_DefaultStyle");
+    public static CoreFoundation.CFStringRef kCMTextFormatDescriptionExtension_DefaultStyle => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMTextFormatDescriptionExtension_DefaultStyle.Value, Native.Library, "kCMTextFormatDescriptionExtension_DefaultStyle");
     private static class Cache_kCMTextFormatDescriptionStyle_StartChar { internal static nint Value; }
-    public static void* kCMTextFormatDescriptionStyle_StartChar => *(void**)ObjCRuntime.Export(ref Cache_kCMTextFormatDescriptionStyle_StartChar.Value, Native.Library, "kCMTextFormatDescriptionStyle_StartChar");
+    public static CoreFoundation.CFStringRef kCMTextFormatDescriptionStyle_StartChar => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMTextFormatDescriptionStyle_StartChar.Value, Native.Library, "kCMTextFormatDescriptionStyle_StartChar");
     private static class Cache_kCMTextFormatDescriptionStyle_Font { internal static nint Value; }
-    public static void* kCMTextFormatDescriptionStyle_Font => *(void**)ObjCRuntime.Export(ref Cache_kCMTextFormatDescriptionStyle_Font.Value, Native.Library, "kCMTextFormatDescriptionStyle_Font");
+    public static CoreFoundation.CFStringRef kCMTextFormatDescriptionStyle_Font => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMTextFormatDescriptionStyle_Font.Value, Native.Library, "kCMTextFormatDescriptionStyle_Font");
     private static class Cache_kCMTextFormatDescriptionStyle_FontFace { internal static nint Value; }
-    public static void* kCMTextFormatDescriptionStyle_FontFace => *(void**)ObjCRuntime.Export(ref Cache_kCMTextFormatDescriptionStyle_FontFace.Value, Native.Library, "kCMTextFormatDescriptionStyle_FontFace");
+    public static CoreFoundation.CFStringRef kCMTextFormatDescriptionStyle_FontFace => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMTextFormatDescriptionStyle_FontFace.Value, Native.Library, "kCMTextFormatDescriptionStyle_FontFace");
     private static class Cache_kCMTextFormatDescriptionStyle_ForegroundColor { internal static nint Value; }
-    public static void* kCMTextFormatDescriptionStyle_ForegroundColor => *(void**)ObjCRuntime.Export(ref Cache_kCMTextFormatDescriptionStyle_ForegroundColor.Value, Native.Library, "kCMTextFormatDescriptionStyle_ForegroundColor");
+    public static CoreFoundation.CFStringRef kCMTextFormatDescriptionStyle_ForegroundColor => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMTextFormatDescriptionStyle_ForegroundColor.Value, Native.Library, "kCMTextFormatDescriptionStyle_ForegroundColor");
     private static class Cache_kCMTextFormatDescriptionStyle_FontSize { internal static nint Value; }
-    public static void* kCMTextFormatDescriptionStyle_FontSize => *(void**)ObjCRuntime.Export(ref Cache_kCMTextFormatDescriptionStyle_FontSize.Value, Native.Library, "kCMTextFormatDescriptionStyle_FontSize");
+    public static CoreFoundation.CFStringRef kCMTextFormatDescriptionStyle_FontSize => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMTextFormatDescriptionStyle_FontSize.Value, Native.Library, "kCMTextFormatDescriptionStyle_FontSize");
     private static class Cache_kCMTextFormatDescriptionExtension_HorizontalJustification { internal static nint Value; }
-    public static void* kCMTextFormatDescriptionExtension_HorizontalJustification => *(void**)ObjCRuntime.Export(ref Cache_kCMTextFormatDescriptionExtension_HorizontalJustification.Value, Native.Library, "kCMTextFormatDescriptionExtension_HorizontalJustification");
+    public static CoreFoundation.CFStringRef kCMTextFormatDescriptionExtension_HorizontalJustification => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMTextFormatDescriptionExtension_HorizontalJustification.Value, Native.Library, "kCMTextFormatDescriptionExtension_HorizontalJustification");
     private static class Cache_kCMTextFormatDescriptionExtension_VerticalJustification { internal static nint Value; }
-    public static void* kCMTextFormatDescriptionExtension_VerticalJustification => *(void**)ObjCRuntime.Export(ref Cache_kCMTextFormatDescriptionExtension_VerticalJustification.Value, Native.Library, "kCMTextFormatDescriptionExtension_VerticalJustification");
+    public static CoreFoundation.CFStringRef kCMTextFormatDescriptionExtension_VerticalJustification => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMTextFormatDescriptionExtension_VerticalJustification.Value, Native.Library, "kCMTextFormatDescriptionExtension_VerticalJustification");
     private static class Cache_kCMTextFormatDescriptionStyle_EndChar { internal static nint Value; }
-    public static void* kCMTextFormatDescriptionStyle_EndChar => *(void**)ObjCRuntime.Export(ref Cache_kCMTextFormatDescriptionStyle_EndChar.Value, Native.Library, "kCMTextFormatDescriptionStyle_EndChar");
+    public static CoreFoundation.CFStringRef kCMTextFormatDescriptionStyle_EndChar => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMTextFormatDescriptionStyle_EndChar.Value, Native.Library, "kCMTextFormatDescriptionStyle_EndChar");
     private static class Cache_kCMTextFormatDescriptionExtension_FontTable { internal static nint Value; }
-    public static void* kCMTextFormatDescriptionExtension_FontTable => *(void**)ObjCRuntime.Export(ref Cache_kCMTextFormatDescriptionExtension_FontTable.Value, Native.Library, "kCMTextFormatDescriptionExtension_FontTable");
+    public static CoreFoundation.CFStringRef kCMTextFormatDescriptionExtension_FontTable => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMTextFormatDescriptionExtension_FontTable.Value, Native.Library, "kCMTextFormatDescriptionExtension_FontTable");
     private static class Cache_kCMTextFormatDescriptionExtension_TextJustification { internal static nint Value; }
-    public static void* kCMTextFormatDescriptionExtension_TextJustification => *(void**)ObjCRuntime.Export(ref Cache_kCMTextFormatDescriptionExtension_TextJustification.Value, Native.Library, "kCMTextFormatDescriptionExtension_TextJustification");
+    public static CoreFoundation.CFStringRef kCMTextFormatDescriptionExtension_TextJustification => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMTextFormatDescriptionExtension_TextJustification.Value, Native.Library, "kCMTextFormatDescriptionExtension_TextJustification");
     private static class Cache_kCMTextFormatDescriptionStyle_Height { internal static nint Value; }
-    public static void* kCMTextFormatDescriptionStyle_Height => *(void**)ObjCRuntime.Export(ref Cache_kCMTextFormatDescriptionStyle_Height.Value, Native.Library, "kCMTextFormatDescriptionStyle_Height");
+    public static CoreFoundation.CFStringRef kCMTextFormatDescriptionStyle_Height => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMTextFormatDescriptionStyle_Height.Value, Native.Library, "kCMTextFormatDescriptionStyle_Height");
     private static class Cache_kCMTextFormatDescriptionStyle_Ascent { internal static nint Value; }
-    public static void* kCMTextFormatDescriptionStyle_Ascent => *(void**)ObjCRuntime.Export(ref Cache_kCMTextFormatDescriptionStyle_Ascent.Value, Native.Library, "kCMTextFormatDescriptionStyle_Ascent");
+    public static CoreFoundation.CFStringRef kCMTextFormatDescriptionStyle_Ascent => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMTextFormatDescriptionStyle_Ascent.Value, Native.Library, "kCMTextFormatDescriptionStyle_Ascent");
     private static class Cache_kCMTextFormatDescriptionExtension_DefaultFontName { internal static nint Value; }
-    public static void* kCMTextFormatDescriptionExtension_DefaultFontName => *(void**)ObjCRuntime.Export(ref Cache_kCMTextFormatDescriptionExtension_DefaultFontName.Value, Native.Library, "kCMTextFormatDescriptionExtension_DefaultFontName");
+    public static CoreFoundation.CFStringRef kCMTextFormatDescriptionExtension_DefaultFontName => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMTextFormatDescriptionExtension_DefaultFontName.Value, Native.Library, "kCMTextFormatDescriptionExtension_DefaultFontName");
     private static class Cache_kCMFormatDescriptionExtension_AmbientViewingEnvironment { internal static nint Value; }
-    public static void* kCMFormatDescriptionExtension_AmbientViewingEnvironment => *(void**)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionExtension_AmbientViewingEnvironment.Value, Native.Library, "kCMFormatDescriptionExtension_AmbientViewingEnvironment");
+    public static CoreFoundation.CFStringRef kCMFormatDescriptionExtension_AmbientViewingEnvironment => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionExtension_AmbientViewingEnvironment.Value, Native.Library, "kCMFormatDescriptionExtension_AmbientViewingEnvironment");
     private static class Cache_kCMTimeCodeFormatDescriptionExtension_SourceReferenceName { internal static nint Value; }
-    public static void* kCMTimeCodeFormatDescriptionExtension_SourceReferenceName => *(void**)ObjCRuntime.Export(ref Cache_kCMTimeCodeFormatDescriptionExtension_SourceReferenceName.Value, Native.Library, "kCMTimeCodeFormatDescriptionExtension_SourceReferenceName");
+    public static CoreFoundation.CFStringRef kCMTimeCodeFormatDescriptionExtension_SourceReferenceName => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMTimeCodeFormatDescriptionExtension_SourceReferenceName.Value, Native.Library, "kCMTimeCodeFormatDescriptionExtension_SourceReferenceName");
     private static class Cache_kCMTimeCodeFormatDescriptionKey_Value { internal static nint Value; }
-    public static void* kCMTimeCodeFormatDescriptionKey_Value => *(void**)ObjCRuntime.Export(ref Cache_kCMTimeCodeFormatDescriptionKey_Value.Value, Native.Library, "kCMTimeCodeFormatDescriptionKey_Value");
+    public static CoreFoundation.CFStringRef kCMTimeCodeFormatDescriptionKey_Value => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMTimeCodeFormatDescriptionKey_Value.Value, Native.Library, "kCMTimeCodeFormatDescriptionKey_Value");
     private static class Cache_kCMTimeCodeFormatDescriptionKey_LangCode { internal static nint Value; }
-    public static void* kCMTimeCodeFormatDescriptionKey_LangCode => *(void**)ObjCRuntime.Export(ref Cache_kCMTimeCodeFormatDescriptionKey_LangCode.Value, Native.Library, "kCMTimeCodeFormatDescriptionKey_LangCode");
+    public static CoreFoundation.CFStringRef kCMTimeCodeFormatDescriptionKey_LangCode => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMTimeCodeFormatDescriptionKey_LangCode.Value, Native.Library, "kCMTimeCodeFormatDescriptionKey_LangCode");
     private static class Cache_kCMFormatDescriptionExtensionKey_MetadataKeyTable { internal static nint Value; }
-    public static void* kCMFormatDescriptionExtensionKey_MetadataKeyTable => *(void**)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionExtensionKey_MetadataKeyTable.Value, Native.Library, "kCMFormatDescriptionExtensionKey_MetadataKeyTable");
+    public static CoreFoundation.CFStringRef kCMFormatDescriptionExtensionKey_MetadataKeyTable => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMFormatDescriptionExtensionKey_MetadataKeyTable.Value, Native.Library, "kCMFormatDescriptionExtensionKey_MetadataKeyTable");
     private static class Cache_kCMMetadataFormatDescriptionKey_Namespace { internal static nint Value; }
-    public static void* kCMMetadataFormatDescriptionKey_Namespace => *(void**)ObjCRuntime.Export(ref Cache_kCMMetadataFormatDescriptionKey_Namespace.Value, Native.Library, "kCMMetadataFormatDescriptionKey_Namespace");
+    public static CoreFoundation.CFStringRef kCMMetadataFormatDescriptionKey_Namespace => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMMetadataFormatDescriptionKey_Namespace.Value, Native.Library, "kCMMetadataFormatDescriptionKey_Namespace");
     private static class Cache_kCMMetadataFormatDescriptionKey_Value { internal static nint Value; }
-    public static void* kCMMetadataFormatDescriptionKey_Value => *(void**)ObjCRuntime.Export(ref Cache_kCMMetadataFormatDescriptionKey_Value.Value, Native.Library, "kCMMetadataFormatDescriptionKey_Value");
+    public static CoreFoundation.CFStringRef kCMMetadataFormatDescriptionKey_Value => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMMetadataFormatDescriptionKey_Value.Value, Native.Library, "kCMMetadataFormatDescriptionKey_Value");
     private static class Cache_kCMMetadataFormatDescriptionKey_LocalID { internal static nint Value; }
-    public static void* kCMMetadataFormatDescriptionKey_LocalID => *(void**)ObjCRuntime.Export(ref Cache_kCMMetadataFormatDescriptionKey_LocalID.Value, Native.Library, "kCMMetadataFormatDescriptionKey_LocalID");
+    public static CoreFoundation.CFStringRef kCMMetadataFormatDescriptionKey_LocalID => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMMetadataFormatDescriptionKey_LocalID.Value, Native.Library, "kCMMetadataFormatDescriptionKey_LocalID");
     private static class Cache_kCMMetadataFormatDescriptionKey_DataType { internal static nint Value; }
-    public static void* kCMMetadataFormatDescriptionKey_DataType => *(void**)ObjCRuntime.Export(ref Cache_kCMMetadataFormatDescriptionKey_DataType.Value, Native.Library, "kCMMetadataFormatDescriptionKey_DataType");
+    public static CoreFoundation.CFStringRef kCMMetadataFormatDescriptionKey_DataType => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMMetadataFormatDescriptionKey_DataType.Value, Native.Library, "kCMMetadataFormatDescriptionKey_DataType");
     private static class Cache_kCMMetadataFormatDescriptionKey_DataTypeNamespace { internal static nint Value; }
-    public static void* kCMMetadataFormatDescriptionKey_DataTypeNamespace => *(void**)ObjCRuntime.Export(ref Cache_kCMMetadataFormatDescriptionKey_DataTypeNamespace.Value, Native.Library, "kCMMetadataFormatDescriptionKey_DataTypeNamespace");
+    public static CoreFoundation.CFStringRef kCMMetadataFormatDescriptionKey_DataTypeNamespace => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMMetadataFormatDescriptionKey_DataTypeNamespace.Value, Native.Library, "kCMMetadataFormatDescriptionKey_DataTypeNamespace");
     private static class Cache_kCMMetadataFormatDescriptionKey_ConformingDataTypes { internal static nint Value; }
-    public static void* kCMMetadataFormatDescriptionKey_ConformingDataTypes => *(void**)ObjCRuntime.Export(ref Cache_kCMMetadataFormatDescriptionKey_ConformingDataTypes.Value, Native.Library, "kCMMetadataFormatDescriptionKey_ConformingDataTypes");
+    public static CoreFoundation.CFStringRef kCMMetadataFormatDescriptionKey_ConformingDataTypes => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMMetadataFormatDescriptionKey_ConformingDataTypes.Value, Native.Library, "kCMMetadataFormatDescriptionKey_ConformingDataTypes");
     private static class Cache_kCMMetadataFormatDescriptionKey_LanguageTag { internal static nint Value; }
-    public static void* kCMMetadataFormatDescriptionKey_LanguageTag => *(void**)ObjCRuntime.Export(ref Cache_kCMMetadataFormatDescriptionKey_LanguageTag.Value, Native.Library, "kCMMetadataFormatDescriptionKey_LanguageTag");
+    public static CoreFoundation.CFStringRef kCMMetadataFormatDescriptionKey_LanguageTag => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMMetadataFormatDescriptionKey_LanguageTag.Value, Native.Library, "kCMMetadataFormatDescriptionKey_LanguageTag");
     private static class Cache_kCMMetadataFormatDescriptionKey_StructuralDependency { internal static nint Value; }
-    public static void* kCMMetadataFormatDescriptionKey_StructuralDependency => *(void**)ObjCRuntime.Export(ref Cache_kCMMetadataFormatDescriptionKey_StructuralDependency.Value, Native.Library, "kCMMetadataFormatDescriptionKey_StructuralDependency");
+    public static CoreFoundation.CFStringRef kCMMetadataFormatDescriptionKey_StructuralDependency => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMMetadataFormatDescriptionKey_StructuralDependency.Value, Native.Library, "kCMMetadataFormatDescriptionKey_StructuralDependency");
     private static class Cache_kCMMetadataFormatDescriptionKey_SetupData { internal static nint Value; }
-    public static void* kCMMetadataFormatDescriptionKey_SetupData => *(void**)ObjCRuntime.Export(ref Cache_kCMMetadataFormatDescriptionKey_SetupData.Value, Native.Library, "kCMMetadataFormatDescriptionKey_SetupData");
+    public static CoreFoundation.CFStringRef kCMMetadataFormatDescriptionKey_SetupData => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMMetadataFormatDescriptionKey_SetupData.Value, Native.Library, "kCMMetadataFormatDescriptionKey_SetupData");
     private static class Cache_kCMMetadataFormatDescription_StructuralDependencyKey_DependencyIsInvalidFlag { internal static nint Value; }
-    public static void* kCMMetadataFormatDescription_StructuralDependencyKey_DependencyIsInvalidFlag => *(void**)ObjCRuntime.Export(ref Cache_kCMMetadataFormatDescription_StructuralDependencyKey_DependencyIsInvalidFlag.Value, Native.Library, "kCMMetadataFormatDescription_StructuralDependencyKey_DependencyIsInvalidFlag");
+    public static CoreFoundation.CFStringRef kCMMetadataFormatDescription_StructuralDependencyKey_DependencyIsInvalidFlag => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMMetadataFormatDescription_StructuralDependencyKey_DependencyIsInvalidFlag.Value, Native.Library, "kCMMetadataFormatDescription_StructuralDependencyKey_DependencyIsInvalidFlag");
     private static class Cache_kCMMetadataFormatDescriptionMetadataSpecificationKey_Identifier { internal static nint Value; }
-    public static void* kCMMetadataFormatDescriptionMetadataSpecificationKey_Identifier => *(void**)ObjCRuntime.Export(ref Cache_kCMMetadataFormatDescriptionMetadataSpecificationKey_Identifier.Value, Native.Library, "kCMMetadataFormatDescriptionMetadataSpecificationKey_Identifier");
+    public static CoreFoundation.CFStringRef kCMMetadataFormatDescriptionMetadataSpecificationKey_Identifier => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMMetadataFormatDescriptionMetadataSpecificationKey_Identifier.Value, Native.Library, "kCMMetadataFormatDescriptionMetadataSpecificationKey_Identifier");
     private static class Cache_kCMMetadataFormatDescriptionMetadataSpecificationKey_DataType { internal static nint Value; }
-    public static void* kCMMetadataFormatDescriptionMetadataSpecificationKey_DataType => *(void**)ObjCRuntime.Export(ref Cache_kCMMetadataFormatDescriptionMetadataSpecificationKey_DataType.Value, Native.Library, "kCMMetadataFormatDescriptionMetadataSpecificationKey_DataType");
+    public static CoreFoundation.CFStringRef kCMMetadataFormatDescriptionMetadataSpecificationKey_DataType => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMMetadataFormatDescriptionMetadataSpecificationKey_DataType.Value, Native.Library, "kCMMetadataFormatDescriptionMetadataSpecificationKey_DataType");
     private static class Cache_kCMMetadataFormatDescriptionMetadataSpecificationKey_ExtendedLanguageTag { internal static nint Value; }
-    public static void* kCMMetadataFormatDescriptionMetadataSpecificationKey_ExtendedLanguageTag => *(void**)ObjCRuntime.Export(ref Cache_kCMMetadataFormatDescriptionMetadataSpecificationKey_ExtendedLanguageTag.Value, Native.Library, "kCMMetadataFormatDescriptionMetadataSpecificationKey_ExtendedLanguageTag");
+    public static CoreFoundation.CFStringRef kCMMetadataFormatDescriptionMetadataSpecificationKey_ExtendedLanguageTag => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMMetadataFormatDescriptionMetadataSpecificationKey_ExtendedLanguageTag.Value, Native.Library, "kCMMetadataFormatDescriptionMetadataSpecificationKey_ExtendedLanguageTag");
     private static class Cache_kCMMetadataFormatDescriptionMetadataSpecificationKey_StructuralDependency { internal static nint Value; }
-    public static void* kCMMetadataFormatDescriptionMetadataSpecificationKey_StructuralDependency => *(void**)ObjCRuntime.Export(ref Cache_kCMMetadataFormatDescriptionMetadataSpecificationKey_StructuralDependency.Value, Native.Library, "kCMMetadataFormatDescriptionMetadataSpecificationKey_StructuralDependency");
+    public static CoreFoundation.CFStringRef kCMMetadataFormatDescriptionMetadataSpecificationKey_StructuralDependency => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMMetadataFormatDescriptionMetadataSpecificationKey_StructuralDependency.Value, Native.Library, "kCMMetadataFormatDescriptionMetadataSpecificationKey_StructuralDependency");
     private static class Cache_kCMMetadataFormatDescriptionMetadataSpecificationKey_SetupData { internal static nint Value; }
-    public static void* kCMMetadataFormatDescriptionMetadataSpecificationKey_SetupData => *(void**)ObjCRuntime.Export(ref Cache_kCMMetadataFormatDescriptionMetadataSpecificationKey_SetupData.Value, Native.Library, "kCMMetadataFormatDescriptionMetadataSpecificationKey_SetupData");
+    public static CoreFoundation.CFStringRef kCMMetadataFormatDescriptionMetadataSpecificationKey_SetupData => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMMetadataFormatDescriptionMetadataSpecificationKey_SetupData.Value, Native.Library, "kCMMetadataFormatDescriptionMetadataSpecificationKey_SetupData");
     private static class Cache_kCMTimingInfoInvalid { internal static nint Value; }
     public static CoreMedia.CMSampleTimingInfo kCMTimingInfoInvalid => *(CoreMedia.CMSampleTimingInfo*)ObjCRuntime.Export(ref Cache_kCMTimingInfoInvalid.Value, Native.Library, "kCMTimingInfoInvalid");
     private static class Cache_kCMSampleBufferNotification_DataBecameReady { internal static nint Value; }
-    public static void* kCMSampleBufferNotification_DataBecameReady => *(void**)ObjCRuntime.Export(ref Cache_kCMSampleBufferNotification_DataBecameReady.Value, Native.Library, "kCMSampleBufferNotification_DataBecameReady");
+    public static CoreFoundation.CFStringRef kCMSampleBufferNotification_DataBecameReady => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMSampleBufferNotification_DataBecameReady.Value, Native.Library, "kCMSampleBufferNotification_DataBecameReady");
     private static class Cache_kCMSampleBufferNotification_DataFailed { internal static nint Value; }
-    public static void* kCMSampleBufferNotification_DataFailed => *(void**)ObjCRuntime.Export(ref Cache_kCMSampleBufferNotification_DataFailed.Value, Native.Library, "kCMSampleBufferNotification_DataFailed");
+    public static CoreFoundation.CFStringRef kCMSampleBufferNotification_DataFailed => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMSampleBufferNotification_DataFailed.Value, Native.Library, "kCMSampleBufferNotification_DataFailed");
     private static class Cache_kCMSampleBufferNotificationParameter_OSStatus { internal static nint Value; }
-    public static void* kCMSampleBufferNotificationParameter_OSStatus => *(void**)ObjCRuntime.Export(ref Cache_kCMSampleBufferNotificationParameter_OSStatus.Value, Native.Library, "kCMSampleBufferNotificationParameter_OSStatus");
+    public static CoreFoundation.CFStringRef kCMSampleBufferNotificationParameter_OSStatus => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMSampleBufferNotificationParameter_OSStatus.Value, Native.Library, "kCMSampleBufferNotificationParameter_OSStatus");
     private static class Cache_kCMSampleBufferConduitNotification_InhibitOutputUntil { internal static nint Value; }
-    public static void* kCMSampleBufferConduitNotification_InhibitOutputUntil => *(void**)ObjCRuntime.Export(ref Cache_kCMSampleBufferConduitNotification_InhibitOutputUntil.Value, Native.Library, "kCMSampleBufferConduitNotification_InhibitOutputUntil");
+    public static CoreFoundation.CFStringRef kCMSampleBufferConduitNotification_InhibitOutputUntil => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMSampleBufferConduitNotification_InhibitOutputUntil.Value, Native.Library, "kCMSampleBufferConduitNotification_InhibitOutputUntil");
     private static class Cache_kCMSampleBufferConduitNotificationParameter_ResumeTag { internal static nint Value; }
-    public static void* kCMSampleBufferConduitNotificationParameter_ResumeTag => *(void**)ObjCRuntime.Export(ref Cache_kCMSampleBufferConduitNotificationParameter_ResumeTag.Value, Native.Library, "kCMSampleBufferConduitNotificationParameter_ResumeTag");
+    public static CoreFoundation.CFStringRef kCMSampleBufferConduitNotificationParameter_ResumeTag => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMSampleBufferConduitNotificationParameter_ResumeTag.Value, Native.Library, "kCMSampleBufferConduitNotificationParameter_ResumeTag");
     private static class Cache_kCMSampleBufferConduitNotification_ResetOutput { internal static nint Value; }
-    public static void* kCMSampleBufferConduitNotification_ResetOutput => *(void**)ObjCRuntime.Export(ref Cache_kCMSampleBufferConduitNotification_ResetOutput.Value, Native.Library, "kCMSampleBufferConduitNotification_ResetOutput");
+    public static CoreFoundation.CFStringRef kCMSampleBufferConduitNotification_ResetOutput => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMSampleBufferConduitNotification_ResetOutput.Value, Native.Library, "kCMSampleBufferConduitNotification_ResetOutput");
     private static class Cache_kCMSampleBufferConduitNotification_UpcomingOutputPTSRangeChanged { internal static nint Value; }
-    public static void* kCMSampleBufferConduitNotification_UpcomingOutputPTSRangeChanged => *(void**)ObjCRuntime.Export(ref Cache_kCMSampleBufferConduitNotification_UpcomingOutputPTSRangeChanged.Value, Native.Library, "kCMSampleBufferConduitNotification_UpcomingOutputPTSRangeChanged");
+    public static CoreFoundation.CFStringRef kCMSampleBufferConduitNotification_UpcomingOutputPTSRangeChanged => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMSampleBufferConduitNotification_UpcomingOutputPTSRangeChanged.Value, Native.Library, "kCMSampleBufferConduitNotification_UpcomingOutputPTSRangeChanged");
     private static class Cache_kCMSampleBufferConduitNotificationParameter_UpcomingOutputPTSRangeMayOverlapQueuedOutputPTSRange { internal static nint Value; }
-    public static void* kCMSampleBufferConduitNotificationParameter_UpcomingOutputPTSRangeMayOverlapQueuedOutputPTSRange => *(void**)ObjCRuntime.Export(ref Cache_kCMSampleBufferConduitNotificationParameter_UpcomingOutputPTSRangeMayOverlapQueuedOutputPTSRange.Value, Native.Library, "kCMSampleBufferConduitNotificationParameter_UpcomingOutputPTSRangeMayOverlapQueuedOutputPTSRange");
+    public static CoreFoundation.CFStringRef kCMSampleBufferConduitNotificationParameter_UpcomingOutputPTSRangeMayOverlapQueuedOutputPTSRange => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMSampleBufferConduitNotificationParameter_UpcomingOutputPTSRangeMayOverlapQueuedOutputPTSRange.Value, Native.Library, "kCMSampleBufferConduitNotificationParameter_UpcomingOutputPTSRangeMayOverlapQueuedOutputPTSRange");
     private static class Cache_kCMSampleBufferConduitNotificationParameter_MinUpcomingOutputPTS { internal static nint Value; }
-    public static void* kCMSampleBufferConduitNotificationParameter_MinUpcomingOutputPTS => *(void**)ObjCRuntime.Export(ref Cache_kCMSampleBufferConduitNotificationParameter_MinUpcomingOutputPTS.Value, Native.Library, "kCMSampleBufferConduitNotificationParameter_MinUpcomingOutputPTS");
+    public static CoreFoundation.CFStringRef kCMSampleBufferConduitNotificationParameter_MinUpcomingOutputPTS => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMSampleBufferConduitNotificationParameter_MinUpcomingOutputPTS.Value, Native.Library, "kCMSampleBufferConduitNotificationParameter_MinUpcomingOutputPTS");
     private static class Cache_kCMSampleBufferConduitNotificationParameter_MaxUpcomingOutputPTS { internal static nint Value; }
-    public static void* kCMSampleBufferConduitNotificationParameter_MaxUpcomingOutputPTS => *(void**)ObjCRuntime.Export(ref Cache_kCMSampleBufferConduitNotificationParameter_MaxUpcomingOutputPTS.Value, Native.Library, "kCMSampleBufferConduitNotificationParameter_MaxUpcomingOutputPTS");
+    public static CoreFoundation.CFStringRef kCMSampleBufferConduitNotificationParameter_MaxUpcomingOutputPTS => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMSampleBufferConduitNotificationParameter_MaxUpcomingOutputPTS.Value, Native.Library, "kCMSampleBufferConduitNotificationParameter_MaxUpcomingOutputPTS");
     private static class Cache_kCMSampleBufferConsumerNotification_BufferConsumed { internal static nint Value; }
-    public static void* kCMSampleBufferConsumerNotification_BufferConsumed => *(void**)ObjCRuntime.Export(ref Cache_kCMSampleBufferConsumerNotification_BufferConsumed.Value, Native.Library, "kCMSampleBufferConsumerNotification_BufferConsumed");
+    public static CoreFoundation.CFStringRef kCMSampleBufferConsumerNotification_BufferConsumed => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMSampleBufferConsumerNotification_BufferConsumed.Value, Native.Library, "kCMSampleBufferConsumerNotification_BufferConsumed");
     private static class Cache_kCMSampleAttachmentKey_NotSync { internal static nint Value; }
-    public static void* kCMSampleAttachmentKey_NotSync => *(void**)ObjCRuntime.Export(ref Cache_kCMSampleAttachmentKey_NotSync.Value, Native.Library, "kCMSampleAttachmentKey_NotSync");
+    public static CoreFoundation.CFStringRef kCMSampleAttachmentKey_NotSync => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMSampleAttachmentKey_NotSync.Value, Native.Library, "kCMSampleAttachmentKey_NotSync");
     private static class Cache_kCMSampleAttachmentKey_PartialSync { internal static nint Value; }
-    public static void* kCMSampleAttachmentKey_PartialSync => *(void**)ObjCRuntime.Export(ref Cache_kCMSampleAttachmentKey_PartialSync.Value, Native.Library, "kCMSampleAttachmentKey_PartialSync");
+    public static CoreFoundation.CFStringRef kCMSampleAttachmentKey_PartialSync => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMSampleAttachmentKey_PartialSync.Value, Native.Library, "kCMSampleAttachmentKey_PartialSync");
     private static class Cache_kCMSampleAttachmentKey_HasRedundantCoding { internal static nint Value; }
-    public static void* kCMSampleAttachmentKey_HasRedundantCoding => *(void**)ObjCRuntime.Export(ref Cache_kCMSampleAttachmentKey_HasRedundantCoding.Value, Native.Library, "kCMSampleAttachmentKey_HasRedundantCoding");
+    public static CoreFoundation.CFStringRef kCMSampleAttachmentKey_HasRedundantCoding => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMSampleAttachmentKey_HasRedundantCoding.Value, Native.Library, "kCMSampleAttachmentKey_HasRedundantCoding");
     private static class Cache_kCMSampleAttachmentKey_IsDependedOnByOthers { internal static nint Value; }
-    public static void* kCMSampleAttachmentKey_IsDependedOnByOthers => *(void**)ObjCRuntime.Export(ref Cache_kCMSampleAttachmentKey_IsDependedOnByOthers.Value, Native.Library, "kCMSampleAttachmentKey_IsDependedOnByOthers");
+    public static CoreFoundation.CFStringRef kCMSampleAttachmentKey_IsDependedOnByOthers => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMSampleAttachmentKey_IsDependedOnByOthers.Value, Native.Library, "kCMSampleAttachmentKey_IsDependedOnByOthers");
     private static class Cache_kCMSampleAttachmentKey_DependsOnOthers { internal static nint Value; }
-    public static void* kCMSampleAttachmentKey_DependsOnOthers => *(void**)ObjCRuntime.Export(ref Cache_kCMSampleAttachmentKey_DependsOnOthers.Value, Native.Library, "kCMSampleAttachmentKey_DependsOnOthers");
+    public static CoreFoundation.CFStringRef kCMSampleAttachmentKey_DependsOnOthers => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMSampleAttachmentKey_DependsOnOthers.Value, Native.Library, "kCMSampleAttachmentKey_DependsOnOthers");
     private static class Cache_kCMSampleAttachmentKey_EarlierDisplayTimesAllowed { internal static nint Value; }
-    public static void* kCMSampleAttachmentKey_EarlierDisplayTimesAllowed => *(void**)ObjCRuntime.Export(ref Cache_kCMSampleAttachmentKey_EarlierDisplayTimesAllowed.Value, Native.Library, "kCMSampleAttachmentKey_EarlierDisplayTimesAllowed");
+    public static CoreFoundation.CFStringRef kCMSampleAttachmentKey_EarlierDisplayTimesAllowed => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMSampleAttachmentKey_EarlierDisplayTimesAllowed.Value, Native.Library, "kCMSampleAttachmentKey_EarlierDisplayTimesAllowed");
     private static class Cache_kCMSampleAttachmentKey_DisplayImmediately { internal static nint Value; }
-    public static void* kCMSampleAttachmentKey_DisplayImmediately => *(void**)ObjCRuntime.Export(ref Cache_kCMSampleAttachmentKey_DisplayImmediately.Value, Native.Library, "kCMSampleAttachmentKey_DisplayImmediately");
+    public static CoreFoundation.CFStringRef kCMSampleAttachmentKey_DisplayImmediately => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMSampleAttachmentKey_DisplayImmediately.Value, Native.Library, "kCMSampleAttachmentKey_DisplayImmediately");
     private static class Cache_kCMSampleAttachmentKey_DoNotDisplay { internal static nint Value; }
-    public static void* kCMSampleAttachmentKey_DoNotDisplay => *(void**)ObjCRuntime.Export(ref Cache_kCMSampleAttachmentKey_DoNotDisplay.Value, Native.Library, "kCMSampleAttachmentKey_DoNotDisplay");
+    public static CoreFoundation.CFStringRef kCMSampleAttachmentKey_DoNotDisplay => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMSampleAttachmentKey_DoNotDisplay.Value, Native.Library, "kCMSampleAttachmentKey_DoNotDisplay");
     private static class Cache_kCMSampleBufferAttachmentKey_ResetDecoderBeforeDecoding { internal static nint Value; }
-    public static void* kCMSampleBufferAttachmentKey_ResetDecoderBeforeDecoding => *(void**)ObjCRuntime.Export(ref Cache_kCMSampleBufferAttachmentKey_ResetDecoderBeforeDecoding.Value, Native.Library, "kCMSampleBufferAttachmentKey_ResetDecoderBeforeDecoding");
+    public static CoreFoundation.CFStringRef kCMSampleBufferAttachmentKey_ResetDecoderBeforeDecoding => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMSampleBufferAttachmentKey_ResetDecoderBeforeDecoding.Value, Native.Library, "kCMSampleBufferAttachmentKey_ResetDecoderBeforeDecoding");
     private static class Cache_kCMSampleBufferAttachmentKey_DrainAfterDecoding { internal static nint Value; }
-    public static void* kCMSampleBufferAttachmentKey_DrainAfterDecoding => *(void**)ObjCRuntime.Export(ref Cache_kCMSampleBufferAttachmentKey_DrainAfterDecoding.Value, Native.Library, "kCMSampleBufferAttachmentKey_DrainAfterDecoding");
+    public static CoreFoundation.CFStringRef kCMSampleBufferAttachmentKey_DrainAfterDecoding => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMSampleBufferAttachmentKey_DrainAfterDecoding.Value, Native.Library, "kCMSampleBufferAttachmentKey_DrainAfterDecoding");
     private static class Cache_kCMSampleBufferAttachmentKey_PostNotificationWhenConsumed { internal static nint Value; }
-    public static void* kCMSampleBufferAttachmentKey_PostNotificationWhenConsumed => *(void**)ObjCRuntime.Export(ref Cache_kCMSampleBufferAttachmentKey_PostNotificationWhenConsumed.Value, Native.Library, "kCMSampleBufferAttachmentKey_PostNotificationWhenConsumed");
+    public static CoreFoundation.CFStringRef kCMSampleBufferAttachmentKey_PostNotificationWhenConsumed => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMSampleBufferAttachmentKey_PostNotificationWhenConsumed.Value, Native.Library, "kCMSampleBufferAttachmentKey_PostNotificationWhenConsumed");
     private static class Cache_kCMSampleBufferAttachmentKey_ResumeOutput { internal static nint Value; }
-    public static void* kCMSampleBufferAttachmentKey_ResumeOutput => *(void**)ObjCRuntime.Export(ref Cache_kCMSampleBufferAttachmentKey_ResumeOutput.Value, Native.Library, "kCMSampleBufferAttachmentKey_ResumeOutput");
+    public static CoreFoundation.CFStringRef kCMSampleBufferAttachmentKey_ResumeOutput => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMSampleBufferAttachmentKey_ResumeOutput.Value, Native.Library, "kCMSampleBufferAttachmentKey_ResumeOutput");
     private static class Cache_kCMSampleAttachmentKey_HEVCTemporalLevelInfo { internal static nint Value; }
-    public static void* kCMSampleAttachmentKey_HEVCTemporalLevelInfo => *(void**)ObjCRuntime.Export(ref Cache_kCMSampleAttachmentKey_HEVCTemporalLevelInfo.Value, Native.Library, "kCMSampleAttachmentKey_HEVCTemporalLevelInfo");
+    public static CoreFoundation.CFStringRef kCMSampleAttachmentKey_HEVCTemporalLevelInfo => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMSampleAttachmentKey_HEVCTemporalLevelInfo.Value, Native.Library, "kCMSampleAttachmentKey_HEVCTemporalLevelInfo");
     private static class Cache_kCMHEVCTemporalLevelInfoKey_TemporalLevel { internal static nint Value; }
-    public static void* kCMHEVCTemporalLevelInfoKey_TemporalLevel => *(void**)ObjCRuntime.Export(ref Cache_kCMHEVCTemporalLevelInfoKey_TemporalLevel.Value, Native.Library, "kCMHEVCTemporalLevelInfoKey_TemporalLevel");
+    public static CoreFoundation.CFStringRef kCMHEVCTemporalLevelInfoKey_TemporalLevel => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMHEVCTemporalLevelInfoKey_TemporalLevel.Value, Native.Library, "kCMHEVCTemporalLevelInfoKey_TemporalLevel");
     private static class Cache_kCMHEVCTemporalLevelInfoKey_ProfileSpace { internal static nint Value; }
-    public static void* kCMHEVCTemporalLevelInfoKey_ProfileSpace => *(void**)ObjCRuntime.Export(ref Cache_kCMHEVCTemporalLevelInfoKey_ProfileSpace.Value, Native.Library, "kCMHEVCTemporalLevelInfoKey_ProfileSpace");
+    public static CoreFoundation.CFStringRef kCMHEVCTemporalLevelInfoKey_ProfileSpace => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMHEVCTemporalLevelInfoKey_ProfileSpace.Value, Native.Library, "kCMHEVCTemporalLevelInfoKey_ProfileSpace");
     private static class Cache_kCMHEVCTemporalLevelInfoKey_TierFlag { internal static nint Value; }
-    public static void* kCMHEVCTemporalLevelInfoKey_TierFlag => *(void**)ObjCRuntime.Export(ref Cache_kCMHEVCTemporalLevelInfoKey_TierFlag.Value, Native.Library, "kCMHEVCTemporalLevelInfoKey_TierFlag");
+    public static CoreFoundation.CFStringRef kCMHEVCTemporalLevelInfoKey_TierFlag => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMHEVCTemporalLevelInfoKey_TierFlag.Value, Native.Library, "kCMHEVCTemporalLevelInfoKey_TierFlag");
     private static class Cache_kCMHEVCTemporalLevelInfoKey_ProfileIndex { internal static nint Value; }
-    public static void* kCMHEVCTemporalLevelInfoKey_ProfileIndex => *(void**)ObjCRuntime.Export(ref Cache_kCMHEVCTemporalLevelInfoKey_ProfileIndex.Value, Native.Library, "kCMHEVCTemporalLevelInfoKey_ProfileIndex");
+    public static CoreFoundation.CFStringRef kCMHEVCTemporalLevelInfoKey_ProfileIndex => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMHEVCTemporalLevelInfoKey_ProfileIndex.Value, Native.Library, "kCMHEVCTemporalLevelInfoKey_ProfileIndex");
     private static class Cache_kCMHEVCTemporalLevelInfoKey_ProfileCompatibilityFlags { internal static nint Value; }
-    public static void* kCMHEVCTemporalLevelInfoKey_ProfileCompatibilityFlags => *(void**)ObjCRuntime.Export(ref Cache_kCMHEVCTemporalLevelInfoKey_ProfileCompatibilityFlags.Value, Native.Library, "kCMHEVCTemporalLevelInfoKey_ProfileCompatibilityFlags");
+    public static CoreFoundation.CFStringRef kCMHEVCTemporalLevelInfoKey_ProfileCompatibilityFlags => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMHEVCTemporalLevelInfoKey_ProfileCompatibilityFlags.Value, Native.Library, "kCMHEVCTemporalLevelInfoKey_ProfileCompatibilityFlags");
     private static class Cache_kCMHEVCTemporalLevelInfoKey_ConstraintIndicatorFlags { internal static nint Value; }
-    public static void* kCMHEVCTemporalLevelInfoKey_ConstraintIndicatorFlags => *(void**)ObjCRuntime.Export(ref Cache_kCMHEVCTemporalLevelInfoKey_ConstraintIndicatorFlags.Value, Native.Library, "kCMHEVCTemporalLevelInfoKey_ConstraintIndicatorFlags");
+    public static CoreFoundation.CFStringRef kCMHEVCTemporalLevelInfoKey_ConstraintIndicatorFlags => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMHEVCTemporalLevelInfoKey_ConstraintIndicatorFlags.Value, Native.Library, "kCMHEVCTemporalLevelInfoKey_ConstraintIndicatorFlags");
     private static class Cache_kCMHEVCTemporalLevelInfoKey_LevelIndex { internal static nint Value; }
-    public static void* kCMHEVCTemporalLevelInfoKey_LevelIndex => *(void**)ObjCRuntime.Export(ref Cache_kCMHEVCTemporalLevelInfoKey_LevelIndex.Value, Native.Library, "kCMHEVCTemporalLevelInfoKey_LevelIndex");
+    public static CoreFoundation.CFStringRef kCMHEVCTemporalLevelInfoKey_LevelIndex => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMHEVCTemporalLevelInfoKey_LevelIndex.Value, Native.Library, "kCMHEVCTemporalLevelInfoKey_LevelIndex");
     private static class Cache_kCMSampleAttachmentKey_HEVCTemporalSubLayerAccess { internal static nint Value; }
-    public static void* kCMSampleAttachmentKey_HEVCTemporalSubLayerAccess => *(void**)ObjCRuntime.Export(ref Cache_kCMSampleAttachmentKey_HEVCTemporalSubLayerAccess.Value, Native.Library, "kCMSampleAttachmentKey_HEVCTemporalSubLayerAccess");
+    public static CoreFoundation.CFStringRef kCMSampleAttachmentKey_HEVCTemporalSubLayerAccess => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMSampleAttachmentKey_HEVCTemporalSubLayerAccess.Value, Native.Library, "kCMSampleAttachmentKey_HEVCTemporalSubLayerAccess");
     private static class Cache_kCMSampleAttachmentKey_HEVCStepwiseTemporalSubLayerAccess { internal static nint Value; }
-    public static void* kCMSampleAttachmentKey_HEVCStepwiseTemporalSubLayerAccess => *(void**)ObjCRuntime.Export(ref Cache_kCMSampleAttachmentKey_HEVCStepwiseTemporalSubLayerAccess.Value, Native.Library, "kCMSampleAttachmentKey_HEVCStepwiseTemporalSubLayerAccess");
+    public static CoreFoundation.CFStringRef kCMSampleAttachmentKey_HEVCStepwiseTemporalSubLayerAccess => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMSampleAttachmentKey_HEVCStepwiseTemporalSubLayerAccess.Value, Native.Library, "kCMSampleAttachmentKey_HEVCStepwiseTemporalSubLayerAccess");
     private static class Cache_kCMSampleAttachmentKey_HEVCSyncSampleNALUnitType { internal static nint Value; }
-    public static void* kCMSampleAttachmentKey_HEVCSyncSampleNALUnitType => *(void**)ObjCRuntime.Export(ref Cache_kCMSampleAttachmentKey_HEVCSyncSampleNALUnitType.Value, Native.Library, "kCMSampleAttachmentKey_HEVCSyncSampleNALUnitType");
+    public static CoreFoundation.CFStringRef kCMSampleAttachmentKey_HEVCSyncSampleNALUnitType => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMSampleAttachmentKey_HEVCSyncSampleNALUnitType.Value, Native.Library, "kCMSampleAttachmentKey_HEVCSyncSampleNALUnitType");
     private static class Cache_kCMSampleAttachmentKey_AudioIndependentSampleDecoderRefreshCount { internal static nint Value; }
-    public static void* kCMSampleAttachmentKey_AudioIndependentSampleDecoderRefreshCount => *(void**)ObjCRuntime.Export(ref Cache_kCMSampleAttachmentKey_AudioIndependentSampleDecoderRefreshCount.Value, Native.Library, "kCMSampleAttachmentKey_AudioIndependentSampleDecoderRefreshCount");
+    public static CoreFoundation.CFStringRef kCMSampleAttachmentKey_AudioIndependentSampleDecoderRefreshCount => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMSampleAttachmentKey_AudioIndependentSampleDecoderRefreshCount.Value, Native.Library, "kCMSampleAttachmentKey_AudioIndependentSampleDecoderRefreshCount");
     private static class Cache_kCMSampleBufferAttachmentKey_TransitionID { internal static nint Value; }
-    public static void* kCMSampleBufferAttachmentKey_TransitionID => *(void**)ObjCRuntime.Export(ref Cache_kCMSampleBufferAttachmentKey_TransitionID.Value, Native.Library, "kCMSampleBufferAttachmentKey_TransitionID");
+    public static CoreFoundation.CFStringRef kCMSampleBufferAttachmentKey_TransitionID => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMSampleBufferAttachmentKey_TransitionID.Value, Native.Library, "kCMSampleBufferAttachmentKey_TransitionID");
     private static class Cache_kCMSampleBufferAttachmentKey_TrimDurationAtStart { internal static nint Value; }
-    public static void* kCMSampleBufferAttachmentKey_TrimDurationAtStart => *(void**)ObjCRuntime.Export(ref Cache_kCMSampleBufferAttachmentKey_TrimDurationAtStart.Value, Native.Library, "kCMSampleBufferAttachmentKey_TrimDurationAtStart");
+    public static CoreFoundation.CFStringRef kCMSampleBufferAttachmentKey_TrimDurationAtStart => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMSampleBufferAttachmentKey_TrimDurationAtStart.Value, Native.Library, "kCMSampleBufferAttachmentKey_TrimDurationAtStart");
     private static class Cache_kCMSampleBufferAttachmentKey_TrimDurationAtEnd { internal static nint Value; }
-    public static void* kCMSampleBufferAttachmentKey_TrimDurationAtEnd => *(void**)ObjCRuntime.Export(ref Cache_kCMSampleBufferAttachmentKey_TrimDurationAtEnd.Value, Native.Library, "kCMSampleBufferAttachmentKey_TrimDurationAtEnd");
+    public static CoreFoundation.CFStringRef kCMSampleBufferAttachmentKey_TrimDurationAtEnd => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMSampleBufferAttachmentKey_TrimDurationAtEnd.Value, Native.Library, "kCMSampleBufferAttachmentKey_TrimDurationAtEnd");
     private static class Cache_kCMSampleBufferAttachmentKey_SpeedMultiplier { internal static nint Value; }
-    public static void* kCMSampleBufferAttachmentKey_SpeedMultiplier => *(void**)ObjCRuntime.Export(ref Cache_kCMSampleBufferAttachmentKey_SpeedMultiplier.Value, Native.Library, "kCMSampleBufferAttachmentKey_SpeedMultiplier");
+    public static CoreFoundation.CFStringRef kCMSampleBufferAttachmentKey_SpeedMultiplier => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMSampleBufferAttachmentKey_SpeedMultiplier.Value, Native.Library, "kCMSampleBufferAttachmentKey_SpeedMultiplier");
     private static class Cache_kCMSampleBufferAttachmentKey_Reverse { internal static nint Value; }
-    public static void* kCMSampleBufferAttachmentKey_Reverse => *(void**)ObjCRuntime.Export(ref Cache_kCMSampleBufferAttachmentKey_Reverse.Value, Native.Library, "kCMSampleBufferAttachmentKey_Reverse");
+    public static CoreFoundation.CFStringRef kCMSampleBufferAttachmentKey_Reverse => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMSampleBufferAttachmentKey_Reverse.Value, Native.Library, "kCMSampleBufferAttachmentKey_Reverse");
     private static class Cache_kCMSampleBufferAttachmentKey_FillDiscontinuitiesWithSilence { internal static nint Value; }
-    public static void* kCMSampleBufferAttachmentKey_FillDiscontinuitiesWithSilence => *(void**)ObjCRuntime.Export(ref Cache_kCMSampleBufferAttachmentKey_FillDiscontinuitiesWithSilence.Value, Native.Library, "kCMSampleBufferAttachmentKey_FillDiscontinuitiesWithSilence");
+    public static CoreFoundation.CFStringRef kCMSampleBufferAttachmentKey_FillDiscontinuitiesWithSilence => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMSampleBufferAttachmentKey_FillDiscontinuitiesWithSilence.Value, Native.Library, "kCMSampleBufferAttachmentKey_FillDiscontinuitiesWithSilence");
     private static class Cache_kCMSampleBufferAttachmentKey_EmptyMedia { internal static nint Value; }
-    public static void* kCMSampleBufferAttachmentKey_EmptyMedia => *(void**)ObjCRuntime.Export(ref Cache_kCMSampleBufferAttachmentKey_EmptyMedia.Value, Native.Library, "kCMSampleBufferAttachmentKey_EmptyMedia");
+    public static CoreFoundation.CFStringRef kCMSampleBufferAttachmentKey_EmptyMedia => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMSampleBufferAttachmentKey_EmptyMedia.Value, Native.Library, "kCMSampleBufferAttachmentKey_EmptyMedia");
     private static class Cache_kCMSampleBufferAttachmentKey_PermanentEmptyMedia { internal static nint Value; }
-    public static void* kCMSampleBufferAttachmentKey_PermanentEmptyMedia => *(void**)ObjCRuntime.Export(ref Cache_kCMSampleBufferAttachmentKey_PermanentEmptyMedia.Value, Native.Library, "kCMSampleBufferAttachmentKey_PermanentEmptyMedia");
+    public static CoreFoundation.CFStringRef kCMSampleBufferAttachmentKey_PermanentEmptyMedia => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMSampleBufferAttachmentKey_PermanentEmptyMedia.Value, Native.Library, "kCMSampleBufferAttachmentKey_PermanentEmptyMedia");
     private static class Cache_kCMSampleBufferAttachmentKey_DisplayEmptyMediaImmediately { internal static nint Value; }
-    public static void* kCMSampleBufferAttachmentKey_DisplayEmptyMediaImmediately => *(void**)ObjCRuntime.Export(ref Cache_kCMSampleBufferAttachmentKey_DisplayEmptyMediaImmediately.Value, Native.Library, "kCMSampleBufferAttachmentKey_DisplayEmptyMediaImmediately");
+    public static CoreFoundation.CFStringRef kCMSampleBufferAttachmentKey_DisplayEmptyMediaImmediately => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMSampleBufferAttachmentKey_DisplayEmptyMediaImmediately.Value, Native.Library, "kCMSampleBufferAttachmentKey_DisplayEmptyMediaImmediately");
     private static class Cache_kCMSampleBufferAttachmentKey_EndsPreviousSampleDuration { internal static nint Value; }
-    public static void* kCMSampleBufferAttachmentKey_EndsPreviousSampleDuration => *(void**)ObjCRuntime.Export(ref Cache_kCMSampleBufferAttachmentKey_EndsPreviousSampleDuration.Value, Native.Library, "kCMSampleBufferAttachmentKey_EndsPreviousSampleDuration");
+    public static CoreFoundation.CFStringRef kCMSampleBufferAttachmentKey_EndsPreviousSampleDuration => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMSampleBufferAttachmentKey_EndsPreviousSampleDuration.Value, Native.Library, "kCMSampleBufferAttachmentKey_EndsPreviousSampleDuration");
     private static class Cache_kCMSampleBufferAttachmentKey_SampleReferenceURL { internal static nint Value; }
-    public static void* kCMSampleBufferAttachmentKey_SampleReferenceURL => *(void**)ObjCRuntime.Export(ref Cache_kCMSampleBufferAttachmentKey_SampleReferenceURL.Value, Native.Library, "kCMSampleBufferAttachmentKey_SampleReferenceURL");
+    public static CoreFoundation.CFStringRef kCMSampleBufferAttachmentKey_SampleReferenceURL => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMSampleBufferAttachmentKey_SampleReferenceURL.Value, Native.Library, "kCMSampleBufferAttachmentKey_SampleReferenceURL");
     private static class Cache_kCMSampleBufferAttachmentKey_SampleReferenceByteOffset { internal static nint Value; }
-    public static void* kCMSampleBufferAttachmentKey_SampleReferenceByteOffset => *(void**)ObjCRuntime.Export(ref Cache_kCMSampleBufferAttachmentKey_SampleReferenceByteOffset.Value, Native.Library, "kCMSampleBufferAttachmentKey_SampleReferenceByteOffset");
+    public static CoreFoundation.CFStringRef kCMSampleBufferAttachmentKey_SampleReferenceByteOffset => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMSampleBufferAttachmentKey_SampleReferenceByteOffset.Value, Native.Library, "kCMSampleBufferAttachmentKey_SampleReferenceByteOffset");
     private static class Cache_kCMSampleBufferAttachmentKey_GradualDecoderRefresh { internal static nint Value; }
-    public static void* kCMSampleBufferAttachmentKey_GradualDecoderRefresh => *(void**)ObjCRuntime.Export(ref Cache_kCMSampleBufferAttachmentKey_GradualDecoderRefresh.Value, Native.Library, "kCMSampleBufferAttachmentKey_GradualDecoderRefresh");
+    public static CoreFoundation.CFStringRef kCMSampleBufferAttachmentKey_GradualDecoderRefresh => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMSampleBufferAttachmentKey_GradualDecoderRefresh.Value, Native.Library, "kCMSampleBufferAttachmentKey_GradualDecoderRefresh");
     private static class Cache_kCMSampleBufferAttachmentKey_DroppedFrameReason { internal static nint Value; }
-    public static void* kCMSampleBufferAttachmentKey_DroppedFrameReason => *(void**)ObjCRuntime.Export(ref Cache_kCMSampleBufferAttachmentKey_DroppedFrameReason.Value, Native.Library, "kCMSampleBufferAttachmentKey_DroppedFrameReason");
+    public static CoreFoundation.CFStringRef kCMSampleBufferAttachmentKey_DroppedFrameReason => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMSampleBufferAttachmentKey_DroppedFrameReason.Value, Native.Library, "kCMSampleBufferAttachmentKey_DroppedFrameReason");
     private static class Cache_kCMSampleBufferDroppedFrameReason_FrameWasLate { internal static nint Value; }
-    public static void* kCMSampleBufferDroppedFrameReason_FrameWasLate => *(void**)ObjCRuntime.Export(ref Cache_kCMSampleBufferDroppedFrameReason_FrameWasLate.Value, Native.Library, "kCMSampleBufferDroppedFrameReason_FrameWasLate");
+    public static CoreFoundation.CFStringRef kCMSampleBufferDroppedFrameReason_FrameWasLate => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMSampleBufferDroppedFrameReason_FrameWasLate.Value, Native.Library, "kCMSampleBufferDroppedFrameReason_FrameWasLate");
     private static class Cache_kCMSampleBufferDroppedFrameReason_OutOfBuffers { internal static nint Value; }
-    public static void* kCMSampleBufferDroppedFrameReason_OutOfBuffers => *(void**)ObjCRuntime.Export(ref Cache_kCMSampleBufferDroppedFrameReason_OutOfBuffers.Value, Native.Library, "kCMSampleBufferDroppedFrameReason_OutOfBuffers");
+    public static CoreFoundation.CFStringRef kCMSampleBufferDroppedFrameReason_OutOfBuffers => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMSampleBufferDroppedFrameReason_OutOfBuffers.Value, Native.Library, "kCMSampleBufferDroppedFrameReason_OutOfBuffers");
     private static class Cache_kCMSampleBufferDroppedFrameReason_Discontinuity { internal static nint Value; }
-    public static void* kCMSampleBufferDroppedFrameReason_Discontinuity => *(void**)ObjCRuntime.Export(ref Cache_kCMSampleBufferDroppedFrameReason_Discontinuity.Value, Native.Library, "kCMSampleBufferDroppedFrameReason_Discontinuity");
+    public static CoreFoundation.CFStringRef kCMSampleBufferDroppedFrameReason_Discontinuity => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMSampleBufferDroppedFrameReason_Discontinuity.Value, Native.Library, "kCMSampleBufferDroppedFrameReason_Discontinuity");
     private static class Cache_kCMSampleBufferAttachmentKey_DroppedFrameReasonInfo { internal static nint Value; }
-    public static void* kCMSampleBufferAttachmentKey_DroppedFrameReasonInfo => *(void**)ObjCRuntime.Export(ref Cache_kCMSampleBufferAttachmentKey_DroppedFrameReasonInfo.Value, Native.Library, "kCMSampleBufferAttachmentKey_DroppedFrameReasonInfo");
+    public static CoreFoundation.CFStringRef kCMSampleBufferAttachmentKey_DroppedFrameReasonInfo => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMSampleBufferAttachmentKey_DroppedFrameReasonInfo.Value, Native.Library, "kCMSampleBufferAttachmentKey_DroppedFrameReasonInfo");
     private static class Cache_kCMSampleBufferDroppedFrameReasonInfo_CameraModeSwitch { internal static nint Value; }
-    public static void* kCMSampleBufferDroppedFrameReasonInfo_CameraModeSwitch => *(void**)ObjCRuntime.Export(ref Cache_kCMSampleBufferDroppedFrameReasonInfo_CameraModeSwitch.Value, Native.Library, "kCMSampleBufferDroppedFrameReasonInfo_CameraModeSwitch");
+    public static CoreFoundation.CFStringRef kCMSampleBufferDroppedFrameReasonInfo_CameraModeSwitch => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMSampleBufferDroppedFrameReasonInfo_CameraModeSwitch.Value, Native.Library, "kCMSampleBufferDroppedFrameReasonInfo_CameraModeSwitch");
     private static class Cache_kCMSampleBufferAttachmentKey_StillImageLensStabilizationInfo { internal static nint Value; }
-    public static void* kCMSampleBufferAttachmentKey_StillImageLensStabilizationInfo => *(void**)ObjCRuntime.Export(ref Cache_kCMSampleBufferAttachmentKey_StillImageLensStabilizationInfo.Value, Native.Library, "kCMSampleBufferAttachmentKey_StillImageLensStabilizationInfo");
+    public static CoreFoundation.CFStringRef kCMSampleBufferAttachmentKey_StillImageLensStabilizationInfo => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMSampleBufferAttachmentKey_StillImageLensStabilizationInfo.Value, Native.Library, "kCMSampleBufferAttachmentKey_StillImageLensStabilizationInfo");
     private static class Cache_kCMSampleBufferLensStabilizationInfo_Active { internal static nint Value; }
-    public static void* kCMSampleBufferLensStabilizationInfo_Active => *(void**)ObjCRuntime.Export(ref Cache_kCMSampleBufferLensStabilizationInfo_Active.Value, Native.Library, "kCMSampleBufferLensStabilizationInfo_Active");
+    public static CoreFoundation.CFStringRef kCMSampleBufferLensStabilizationInfo_Active => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMSampleBufferLensStabilizationInfo_Active.Value, Native.Library, "kCMSampleBufferLensStabilizationInfo_Active");
     private static class Cache_kCMSampleBufferLensStabilizationInfo_OutOfRange { internal static nint Value; }
-    public static void* kCMSampleBufferLensStabilizationInfo_OutOfRange => *(void**)ObjCRuntime.Export(ref Cache_kCMSampleBufferLensStabilizationInfo_OutOfRange.Value, Native.Library, "kCMSampleBufferLensStabilizationInfo_OutOfRange");
+    public static CoreFoundation.CFStringRef kCMSampleBufferLensStabilizationInfo_OutOfRange => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMSampleBufferLensStabilizationInfo_OutOfRange.Value, Native.Library, "kCMSampleBufferLensStabilizationInfo_OutOfRange");
     private static class Cache_kCMSampleBufferLensStabilizationInfo_Unavailable { internal static nint Value; }
-    public static void* kCMSampleBufferLensStabilizationInfo_Unavailable => *(void**)ObjCRuntime.Export(ref Cache_kCMSampleBufferLensStabilizationInfo_Unavailable.Value, Native.Library, "kCMSampleBufferLensStabilizationInfo_Unavailable");
+    public static CoreFoundation.CFStringRef kCMSampleBufferLensStabilizationInfo_Unavailable => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMSampleBufferLensStabilizationInfo_Unavailable.Value, Native.Library, "kCMSampleBufferLensStabilizationInfo_Unavailable");
     private static class Cache_kCMSampleBufferLensStabilizationInfo_Off { internal static nint Value; }
-    public static void* kCMSampleBufferLensStabilizationInfo_Off => *(void**)ObjCRuntime.Export(ref Cache_kCMSampleBufferLensStabilizationInfo_Off.Value, Native.Library, "kCMSampleBufferLensStabilizationInfo_Off");
+    public static CoreFoundation.CFStringRef kCMSampleBufferLensStabilizationInfo_Off => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMSampleBufferLensStabilizationInfo_Off.Value, Native.Library, "kCMSampleBufferLensStabilizationInfo_Off");
     private static class Cache_kCMSampleBufferAttachmentKey_CameraIntrinsicMatrix { internal static nint Value; }
-    public static void* kCMSampleBufferAttachmentKey_CameraIntrinsicMatrix => *(void**)ObjCRuntime.Export(ref Cache_kCMSampleBufferAttachmentKey_CameraIntrinsicMatrix.Value, Native.Library, "kCMSampleBufferAttachmentKey_CameraIntrinsicMatrix");
+    public static CoreFoundation.CFStringRef kCMSampleBufferAttachmentKey_CameraIntrinsicMatrix => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMSampleBufferAttachmentKey_CameraIntrinsicMatrix.Value, Native.Library, "kCMSampleBufferAttachmentKey_CameraIntrinsicMatrix");
     private static class Cache_kCMSampleBufferAttachmentKey_ForceKeyFrame { internal static nint Value; }
-    public static void* kCMSampleBufferAttachmentKey_ForceKeyFrame => *(void**)ObjCRuntime.Export(ref Cache_kCMSampleBufferAttachmentKey_ForceKeyFrame.Value, Native.Library, "kCMSampleBufferAttachmentKey_ForceKeyFrame");
+    public static CoreFoundation.CFStringRef kCMSampleBufferAttachmentKey_ForceKeyFrame => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMSampleBufferAttachmentKey_ForceKeyFrame.Value, Native.Library, "kCMSampleBufferAttachmentKey_ForceKeyFrame");
     private static class Cache_kCMSampleAttachmentKey_CryptorSubsampleAuxiliaryData { internal static nint Value; }
-    public static void* kCMSampleAttachmentKey_CryptorSubsampleAuxiliaryData => *(void**)ObjCRuntime.Export(ref Cache_kCMSampleAttachmentKey_CryptorSubsampleAuxiliaryData.Value, Native.Library, "kCMSampleAttachmentKey_CryptorSubsampleAuxiliaryData");
+    public static CoreFoundation.CFStringRef kCMSampleAttachmentKey_CryptorSubsampleAuxiliaryData => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMSampleAttachmentKey_CryptorSubsampleAuxiliaryData.Value, Native.Library, "kCMSampleAttachmentKey_CryptorSubsampleAuxiliaryData");
     private static class Cache_kCMSampleAttachmentKey_HDR10PlusPerFrameData { internal static nint Value; }
-    public static void* kCMSampleAttachmentKey_HDR10PlusPerFrameData => *(void**)ObjCRuntime.Export(ref Cache_kCMSampleAttachmentKey_HDR10PlusPerFrameData.Value, Native.Library, "kCMSampleAttachmentKey_HDR10PlusPerFrameData");
+    public static CoreFoundation.CFStringRef kCMSampleAttachmentKey_HDR10PlusPerFrameData => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMSampleAttachmentKey_HDR10PlusPerFrameData.Value, Native.Library, "kCMSampleAttachmentKey_HDR10PlusPerFrameData");
     private static class Cache_kCMSampleAttachmentKey_PostDecodeProcessingMetadata { internal static nint Value; }
     public static void* kCMSampleAttachmentKey_PostDecodeProcessingMetadata => *(void**)ObjCRuntime.Export(ref Cache_kCMSampleAttachmentKey_PostDecodeProcessingMetadata.Value, Native.Library, "kCMSampleAttachmentKey_PostDecodeProcessingMetadata");
     private static class Cache_kCMTagInvalid { internal static nint Value; }
@@ -2035,223 +2112,223 @@ public static unsafe partial class CoreMedia
     private static class Cache_kCMTimeRangeInvalid { internal static nint Value; }
     public static CoreMedia.CMTimeRange kCMTimeRangeInvalid => *(CoreMedia.CMTimeRange*)ObjCRuntime.Export(ref Cache_kCMTimeRangeInvalid.Value, Native.Library, "kCMTimeRangeInvalid");
     private static class Cache_kCMTimeRangeStartKey { internal static nint Value; }
-    public static void* kCMTimeRangeStartKey => *(void**)ObjCRuntime.Export(ref Cache_kCMTimeRangeStartKey.Value, Native.Library, "kCMTimeRangeStartKey");
+    public static CoreFoundation.CFStringRef kCMTimeRangeStartKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMTimeRangeStartKey.Value, Native.Library, "kCMTimeRangeStartKey");
     private static class Cache_kCMTimeRangeDurationKey { internal static nint Value; }
-    public static void* kCMTimeRangeDurationKey => *(void**)ObjCRuntime.Export(ref Cache_kCMTimeRangeDurationKey.Value, Native.Library, "kCMTimeRangeDurationKey");
+    public static CoreFoundation.CFStringRef kCMTimeRangeDurationKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMTimeRangeDurationKey.Value, Native.Library, "kCMTimeRangeDurationKey");
     private static class Cache_kCMTimeMappingInvalid { internal static nint Value; }
     public static CoreMedia.CMTimeMapping kCMTimeMappingInvalid => *(CoreMedia.CMTimeMapping*)ObjCRuntime.Export(ref Cache_kCMTimeMappingInvalid.Value, Native.Library, "kCMTimeMappingInvalid");
     private static class Cache_kCMTimeMappingSourceKey { internal static nint Value; }
-    public static void* kCMTimeMappingSourceKey => *(void**)ObjCRuntime.Export(ref Cache_kCMTimeMappingSourceKey.Value, Native.Library, "kCMTimeMappingSourceKey");
+    public static CoreFoundation.CFStringRef kCMTimeMappingSourceKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMTimeMappingSourceKey.Value, Native.Library, "kCMTimeMappingSourceKey");
     private static class Cache_kCMTimeMappingTargetKey { internal static nint Value; }
-    public static void* kCMTimeMappingTargetKey => *(void**)ObjCRuntime.Export(ref Cache_kCMTimeMappingTargetKey.Value, Native.Library, "kCMTimeMappingTargetKey");
+    public static CoreFoundation.CFStringRef kCMTimeMappingTargetKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMTimeMappingTargetKey.Value, Native.Library, "kCMTimeMappingTargetKey");
     private static class Cache_kCMTagCollectionTagsArrayKey { internal static nint Value; }
     public static void* kCMTagCollectionTagsArrayKey => *(void**)ObjCRuntime.Export(ref Cache_kCMTagCollectionTagsArrayKey.Value, Native.Library, "kCMTagCollectionTagsArrayKey");
     private static class Cache_kCMTimebaseNotification_EffectiveRateChanged { internal static nint Value; }
-    public static void* kCMTimebaseNotification_EffectiveRateChanged => *(void**)ObjCRuntime.Export(ref Cache_kCMTimebaseNotification_EffectiveRateChanged.Value, Native.Library, "kCMTimebaseNotification_EffectiveRateChanged");
+    public static CoreFoundation.CFStringRef kCMTimebaseNotification_EffectiveRateChanged => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMTimebaseNotification_EffectiveRateChanged.Value, Native.Library, "kCMTimebaseNotification_EffectiveRateChanged");
     private static class Cache_kCMTimebaseNotification_TimeJumped { internal static nint Value; }
-    public static void* kCMTimebaseNotification_TimeJumped => *(void**)ObjCRuntime.Export(ref Cache_kCMTimebaseNotification_TimeJumped.Value, Native.Library, "kCMTimebaseNotification_TimeJumped");
+    public static CoreFoundation.CFStringRef kCMTimebaseNotification_TimeJumped => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMTimebaseNotification_TimeJumped.Value, Native.Library, "kCMTimebaseNotification_TimeJumped");
     private static class Cache_kCMTimebaseNotificationKey_EventTime { internal static nint Value; }
-    public static void* kCMTimebaseNotificationKey_EventTime => *(void**)ObjCRuntime.Export(ref Cache_kCMTimebaseNotificationKey_EventTime.Value, Native.Library, "kCMTimebaseNotificationKey_EventTime");
+    public static CoreFoundation.CFStringRef kCMTimebaseNotificationKey_EventTime => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMTimebaseNotificationKey_EventTime.Value, Native.Library, "kCMTimebaseNotificationKey_EventTime");
     private static class Cache_kCMImageDescriptionFlavor_QuickTimeMovie { internal static nint Value; }
-    public static void* kCMImageDescriptionFlavor_QuickTimeMovie => *(void**)ObjCRuntime.Export(ref Cache_kCMImageDescriptionFlavor_QuickTimeMovie.Value, Native.Library, "kCMImageDescriptionFlavor_QuickTimeMovie");
+    public static CoreFoundation.CFStringRef kCMImageDescriptionFlavor_QuickTimeMovie => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMImageDescriptionFlavor_QuickTimeMovie.Value, Native.Library, "kCMImageDescriptionFlavor_QuickTimeMovie");
     private static class Cache_kCMImageDescriptionFlavor_ISOFamily { internal static nint Value; }
-    public static void* kCMImageDescriptionFlavor_ISOFamily => *(void**)ObjCRuntime.Export(ref Cache_kCMImageDescriptionFlavor_ISOFamily.Value, Native.Library, "kCMImageDescriptionFlavor_ISOFamily");
+    public static CoreFoundation.CFStringRef kCMImageDescriptionFlavor_ISOFamily => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMImageDescriptionFlavor_ISOFamily.Value, Native.Library, "kCMImageDescriptionFlavor_ISOFamily");
     private static class Cache_kCMImageDescriptionFlavor_3GPFamily { internal static nint Value; }
-    public static void* kCMImageDescriptionFlavor_3GPFamily => *(void**)ObjCRuntime.Export(ref Cache_kCMImageDescriptionFlavor_3GPFamily.Value, Native.Library, "kCMImageDescriptionFlavor_3GPFamily");
+    public static CoreFoundation.CFStringRef kCMImageDescriptionFlavor_3GPFamily => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMImageDescriptionFlavor_3GPFamily.Value, Native.Library, "kCMImageDescriptionFlavor_3GPFamily");
     private static class Cache_kCMImageDescriptionFlavor_ISOFamilyWithAppleExtensions { internal static nint Value; }
-    public static void* kCMImageDescriptionFlavor_ISOFamilyWithAppleExtensions => *(void**)ObjCRuntime.Export(ref Cache_kCMImageDescriptionFlavor_ISOFamilyWithAppleExtensions.Value, Native.Library, "kCMImageDescriptionFlavor_ISOFamilyWithAppleExtensions");
+    public static CoreFoundation.CFStringRef kCMImageDescriptionFlavor_ISOFamilyWithAppleExtensions => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMImageDescriptionFlavor_ISOFamilyWithAppleExtensions.Value, Native.Library, "kCMImageDescriptionFlavor_ISOFamilyWithAppleExtensions");
     private static class Cache_kCMSoundDescriptionFlavor_QuickTimeMovie { internal static nint Value; }
-    public static void* kCMSoundDescriptionFlavor_QuickTimeMovie => *(void**)ObjCRuntime.Export(ref Cache_kCMSoundDescriptionFlavor_QuickTimeMovie.Value, Native.Library, "kCMSoundDescriptionFlavor_QuickTimeMovie");
+    public static CoreFoundation.CFStringRef kCMSoundDescriptionFlavor_QuickTimeMovie => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMSoundDescriptionFlavor_QuickTimeMovie.Value, Native.Library, "kCMSoundDescriptionFlavor_QuickTimeMovie");
     private static class Cache_kCMSoundDescriptionFlavor_QuickTimeMovieV2 { internal static nint Value; }
-    public static void* kCMSoundDescriptionFlavor_QuickTimeMovieV2 => *(void**)ObjCRuntime.Export(ref Cache_kCMSoundDescriptionFlavor_QuickTimeMovieV2.Value, Native.Library, "kCMSoundDescriptionFlavor_QuickTimeMovieV2");
+    public static CoreFoundation.CFStringRef kCMSoundDescriptionFlavor_QuickTimeMovieV2 => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMSoundDescriptionFlavor_QuickTimeMovieV2.Value, Native.Library, "kCMSoundDescriptionFlavor_QuickTimeMovieV2");
     private static class Cache_kCMSoundDescriptionFlavor_ISOFamily { internal static nint Value; }
-    public static void* kCMSoundDescriptionFlavor_ISOFamily => *(void**)ObjCRuntime.Export(ref Cache_kCMSoundDescriptionFlavor_ISOFamily.Value, Native.Library, "kCMSoundDescriptionFlavor_ISOFamily");
+    public static CoreFoundation.CFStringRef kCMSoundDescriptionFlavor_ISOFamily => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMSoundDescriptionFlavor_ISOFamily.Value, Native.Library, "kCMSoundDescriptionFlavor_ISOFamily");
     private static class Cache_kCMSoundDescriptionFlavor_3GPFamily { internal static nint Value; }
-    public static void* kCMSoundDescriptionFlavor_3GPFamily => *(void**)ObjCRuntime.Export(ref Cache_kCMSoundDescriptionFlavor_3GPFamily.Value, Native.Library, "kCMSoundDescriptionFlavor_3GPFamily");
+    public static CoreFoundation.CFStringRef kCMSoundDescriptionFlavor_3GPFamily => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMSoundDescriptionFlavor_3GPFamily.Value, Native.Library, "kCMSoundDescriptionFlavor_3GPFamily");
     private static class Cache_kCMMemoryPoolOption_AgeOutPeriod { internal static nint Value; }
-    public static void* kCMMemoryPoolOption_AgeOutPeriod => *(void**)ObjCRuntime.Export(ref Cache_kCMMemoryPoolOption_AgeOutPeriod.Value, Native.Library, "kCMMemoryPoolOption_AgeOutPeriod");
+    public static CoreFoundation.CFStringRef kCMMemoryPoolOption_AgeOutPeriod => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMMemoryPoolOption_AgeOutPeriod.Value, Native.Library, "kCMMemoryPoolOption_AgeOutPeriod");
     private static class Cache_kCMTextMarkupAttribute_ForegroundColorARGB { internal static nint Value; }
-    public static void* kCMTextMarkupAttribute_ForegroundColorARGB => *(void**)ObjCRuntime.Export(ref Cache_kCMTextMarkupAttribute_ForegroundColorARGB.Value, Native.Library, "kCMTextMarkupAttribute_ForegroundColorARGB");
+    public static CoreFoundation.CFStringRef kCMTextMarkupAttribute_ForegroundColorARGB => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMTextMarkupAttribute_ForegroundColorARGB.Value, Native.Library, "kCMTextMarkupAttribute_ForegroundColorARGB");
     private static class Cache_kCMTextMarkupAttribute_BackgroundColorARGB { internal static nint Value; }
-    public static void* kCMTextMarkupAttribute_BackgroundColorARGB => *(void**)ObjCRuntime.Export(ref Cache_kCMTextMarkupAttribute_BackgroundColorARGB.Value, Native.Library, "kCMTextMarkupAttribute_BackgroundColorARGB");
+    public static CoreFoundation.CFStringRef kCMTextMarkupAttribute_BackgroundColorARGB => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMTextMarkupAttribute_BackgroundColorARGB.Value, Native.Library, "kCMTextMarkupAttribute_BackgroundColorARGB");
     private static class Cache_kCMTextMarkupAttribute_CharacterBackgroundColorARGB { internal static nint Value; }
-    public static void* kCMTextMarkupAttribute_CharacterBackgroundColorARGB => *(void**)ObjCRuntime.Export(ref Cache_kCMTextMarkupAttribute_CharacterBackgroundColorARGB.Value, Native.Library, "kCMTextMarkupAttribute_CharacterBackgroundColorARGB");
+    public static CoreFoundation.CFStringRef kCMTextMarkupAttribute_CharacterBackgroundColorARGB => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMTextMarkupAttribute_CharacterBackgroundColorARGB.Value, Native.Library, "kCMTextMarkupAttribute_CharacterBackgroundColorARGB");
     private static class Cache_kCMTextMarkupAttribute_BoldStyle { internal static nint Value; }
-    public static void* kCMTextMarkupAttribute_BoldStyle => *(void**)ObjCRuntime.Export(ref Cache_kCMTextMarkupAttribute_BoldStyle.Value, Native.Library, "kCMTextMarkupAttribute_BoldStyle");
+    public static CoreFoundation.CFStringRef kCMTextMarkupAttribute_BoldStyle => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMTextMarkupAttribute_BoldStyle.Value, Native.Library, "kCMTextMarkupAttribute_BoldStyle");
     private static class Cache_kCMTextMarkupAttribute_ItalicStyle { internal static nint Value; }
-    public static void* kCMTextMarkupAttribute_ItalicStyle => *(void**)ObjCRuntime.Export(ref Cache_kCMTextMarkupAttribute_ItalicStyle.Value, Native.Library, "kCMTextMarkupAttribute_ItalicStyle");
+    public static CoreFoundation.CFStringRef kCMTextMarkupAttribute_ItalicStyle => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMTextMarkupAttribute_ItalicStyle.Value, Native.Library, "kCMTextMarkupAttribute_ItalicStyle");
     private static class Cache_kCMTextMarkupAttribute_UnderlineStyle { internal static nint Value; }
-    public static void* kCMTextMarkupAttribute_UnderlineStyle => *(void**)ObjCRuntime.Export(ref Cache_kCMTextMarkupAttribute_UnderlineStyle.Value, Native.Library, "kCMTextMarkupAttribute_UnderlineStyle");
+    public static CoreFoundation.CFStringRef kCMTextMarkupAttribute_UnderlineStyle => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMTextMarkupAttribute_UnderlineStyle.Value, Native.Library, "kCMTextMarkupAttribute_UnderlineStyle");
     private static class Cache_kCMTextMarkupAttribute_FontFamilyName { internal static nint Value; }
-    public static void* kCMTextMarkupAttribute_FontFamilyName => *(void**)ObjCRuntime.Export(ref Cache_kCMTextMarkupAttribute_FontFamilyName.Value, Native.Library, "kCMTextMarkupAttribute_FontFamilyName");
+    public static CoreFoundation.CFStringRef kCMTextMarkupAttribute_FontFamilyName => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMTextMarkupAttribute_FontFamilyName.Value, Native.Library, "kCMTextMarkupAttribute_FontFamilyName");
     private static class Cache_kCMTextMarkupAttribute_FontFamilyNameList { internal static nint Value; }
-    public static void* kCMTextMarkupAttribute_FontFamilyNameList => *(void**)ObjCRuntime.Export(ref Cache_kCMTextMarkupAttribute_FontFamilyNameList.Value, Native.Library, "kCMTextMarkupAttribute_FontFamilyNameList");
+    public static CoreFoundation.CFStringRef kCMTextMarkupAttribute_FontFamilyNameList => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMTextMarkupAttribute_FontFamilyNameList.Value, Native.Library, "kCMTextMarkupAttribute_FontFamilyNameList");
     private static class Cache_kCMTextMarkupAttribute_GenericFontFamilyName { internal static nint Value; }
-    public static void* kCMTextMarkupAttribute_GenericFontFamilyName => *(void**)ObjCRuntime.Export(ref Cache_kCMTextMarkupAttribute_GenericFontFamilyName.Value, Native.Library, "kCMTextMarkupAttribute_GenericFontFamilyName");
+    public static CoreFoundation.CFStringRef kCMTextMarkupAttribute_GenericFontFamilyName => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMTextMarkupAttribute_GenericFontFamilyName.Value, Native.Library, "kCMTextMarkupAttribute_GenericFontFamilyName");
     private static class Cache_kCMTextMarkupGenericFontName_Default { internal static nint Value; }
-    public static void* kCMTextMarkupGenericFontName_Default => *(void**)ObjCRuntime.Export(ref Cache_kCMTextMarkupGenericFontName_Default.Value, Native.Library, "kCMTextMarkupGenericFontName_Default");
+    public static CoreFoundation.CFStringRef kCMTextMarkupGenericFontName_Default => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMTextMarkupGenericFontName_Default.Value, Native.Library, "kCMTextMarkupGenericFontName_Default");
     private static class Cache_kCMTextMarkupGenericFontName_Serif { internal static nint Value; }
-    public static void* kCMTextMarkupGenericFontName_Serif => *(void**)ObjCRuntime.Export(ref Cache_kCMTextMarkupGenericFontName_Serif.Value, Native.Library, "kCMTextMarkupGenericFontName_Serif");
+    public static CoreFoundation.CFStringRef kCMTextMarkupGenericFontName_Serif => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMTextMarkupGenericFontName_Serif.Value, Native.Library, "kCMTextMarkupGenericFontName_Serif");
     private static class Cache_kCMTextMarkupGenericFontName_SansSerif { internal static nint Value; }
-    public static void* kCMTextMarkupGenericFontName_SansSerif => *(void**)ObjCRuntime.Export(ref Cache_kCMTextMarkupGenericFontName_SansSerif.Value, Native.Library, "kCMTextMarkupGenericFontName_SansSerif");
+    public static CoreFoundation.CFStringRef kCMTextMarkupGenericFontName_SansSerif => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMTextMarkupGenericFontName_SansSerif.Value, Native.Library, "kCMTextMarkupGenericFontName_SansSerif");
     private static class Cache_kCMTextMarkupGenericFontName_Monospace { internal static nint Value; }
-    public static void* kCMTextMarkupGenericFontName_Monospace => *(void**)ObjCRuntime.Export(ref Cache_kCMTextMarkupGenericFontName_Monospace.Value, Native.Library, "kCMTextMarkupGenericFontName_Monospace");
+    public static CoreFoundation.CFStringRef kCMTextMarkupGenericFontName_Monospace => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMTextMarkupGenericFontName_Monospace.Value, Native.Library, "kCMTextMarkupGenericFontName_Monospace");
     private static class Cache_kCMTextMarkupGenericFontName_ProportionalSerif { internal static nint Value; }
-    public static void* kCMTextMarkupGenericFontName_ProportionalSerif => *(void**)ObjCRuntime.Export(ref Cache_kCMTextMarkupGenericFontName_ProportionalSerif.Value, Native.Library, "kCMTextMarkupGenericFontName_ProportionalSerif");
+    public static CoreFoundation.CFStringRef kCMTextMarkupGenericFontName_ProportionalSerif => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMTextMarkupGenericFontName_ProportionalSerif.Value, Native.Library, "kCMTextMarkupGenericFontName_ProportionalSerif");
     private static class Cache_kCMTextMarkupGenericFontName_ProportionalSansSerif { internal static nint Value; }
-    public static void* kCMTextMarkupGenericFontName_ProportionalSansSerif => *(void**)ObjCRuntime.Export(ref Cache_kCMTextMarkupGenericFontName_ProportionalSansSerif.Value, Native.Library, "kCMTextMarkupGenericFontName_ProportionalSansSerif");
+    public static CoreFoundation.CFStringRef kCMTextMarkupGenericFontName_ProportionalSansSerif => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMTextMarkupGenericFontName_ProportionalSansSerif.Value, Native.Library, "kCMTextMarkupGenericFontName_ProportionalSansSerif");
     private static class Cache_kCMTextMarkupGenericFontName_MonospaceSerif { internal static nint Value; }
-    public static void* kCMTextMarkupGenericFontName_MonospaceSerif => *(void**)ObjCRuntime.Export(ref Cache_kCMTextMarkupGenericFontName_MonospaceSerif.Value, Native.Library, "kCMTextMarkupGenericFontName_MonospaceSerif");
+    public static CoreFoundation.CFStringRef kCMTextMarkupGenericFontName_MonospaceSerif => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMTextMarkupGenericFontName_MonospaceSerif.Value, Native.Library, "kCMTextMarkupGenericFontName_MonospaceSerif");
     private static class Cache_kCMTextMarkupGenericFontName_MonospaceSansSerif { internal static nint Value; }
-    public static void* kCMTextMarkupGenericFontName_MonospaceSansSerif => *(void**)ObjCRuntime.Export(ref Cache_kCMTextMarkupGenericFontName_MonospaceSansSerif.Value, Native.Library, "kCMTextMarkupGenericFontName_MonospaceSansSerif");
+    public static CoreFoundation.CFStringRef kCMTextMarkupGenericFontName_MonospaceSansSerif => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMTextMarkupGenericFontName_MonospaceSansSerif.Value, Native.Library, "kCMTextMarkupGenericFontName_MonospaceSansSerif");
     private static class Cache_kCMTextMarkupGenericFontName_Casual { internal static nint Value; }
-    public static void* kCMTextMarkupGenericFontName_Casual => *(void**)ObjCRuntime.Export(ref Cache_kCMTextMarkupGenericFontName_Casual.Value, Native.Library, "kCMTextMarkupGenericFontName_Casual");
+    public static CoreFoundation.CFStringRef kCMTextMarkupGenericFontName_Casual => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMTextMarkupGenericFontName_Casual.Value, Native.Library, "kCMTextMarkupGenericFontName_Casual");
     private static class Cache_kCMTextMarkupGenericFontName_Cursive { internal static nint Value; }
-    public static void* kCMTextMarkupGenericFontName_Cursive => *(void**)ObjCRuntime.Export(ref Cache_kCMTextMarkupGenericFontName_Cursive.Value, Native.Library, "kCMTextMarkupGenericFontName_Cursive");
+    public static CoreFoundation.CFStringRef kCMTextMarkupGenericFontName_Cursive => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMTextMarkupGenericFontName_Cursive.Value, Native.Library, "kCMTextMarkupGenericFontName_Cursive");
     private static class Cache_kCMTextMarkupGenericFontName_Fantasy { internal static nint Value; }
-    public static void* kCMTextMarkupGenericFontName_Fantasy => *(void**)ObjCRuntime.Export(ref Cache_kCMTextMarkupGenericFontName_Fantasy.Value, Native.Library, "kCMTextMarkupGenericFontName_Fantasy");
+    public static CoreFoundation.CFStringRef kCMTextMarkupGenericFontName_Fantasy => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMTextMarkupGenericFontName_Fantasy.Value, Native.Library, "kCMTextMarkupGenericFontName_Fantasy");
     private static class Cache_kCMTextMarkupGenericFontName_SmallCapital { internal static nint Value; }
-    public static void* kCMTextMarkupGenericFontName_SmallCapital => *(void**)ObjCRuntime.Export(ref Cache_kCMTextMarkupGenericFontName_SmallCapital.Value, Native.Library, "kCMTextMarkupGenericFontName_SmallCapital");
+    public static CoreFoundation.CFStringRef kCMTextMarkupGenericFontName_SmallCapital => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMTextMarkupGenericFontName_SmallCapital.Value, Native.Library, "kCMTextMarkupGenericFontName_SmallCapital");
     private static class Cache_kCMTextMarkupAttribute_BaseFontSizePercentageRelativeToVideoHeight { internal static nint Value; }
-    public static void* kCMTextMarkupAttribute_BaseFontSizePercentageRelativeToVideoHeight => *(void**)ObjCRuntime.Export(ref Cache_kCMTextMarkupAttribute_BaseFontSizePercentageRelativeToVideoHeight.Value, Native.Library, "kCMTextMarkupAttribute_BaseFontSizePercentageRelativeToVideoHeight");
+    public static CoreFoundation.CFStringRef kCMTextMarkupAttribute_BaseFontSizePercentageRelativeToVideoHeight => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMTextMarkupAttribute_BaseFontSizePercentageRelativeToVideoHeight.Value, Native.Library, "kCMTextMarkupAttribute_BaseFontSizePercentageRelativeToVideoHeight");
     private static class Cache_kCMTextMarkupAttribute_RelativeFontSize { internal static nint Value; }
-    public static void* kCMTextMarkupAttribute_RelativeFontSize => *(void**)ObjCRuntime.Export(ref Cache_kCMTextMarkupAttribute_RelativeFontSize.Value, Native.Library, "kCMTextMarkupAttribute_RelativeFontSize");
+    public static CoreFoundation.CFStringRef kCMTextMarkupAttribute_RelativeFontSize => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMTextMarkupAttribute_RelativeFontSize.Value, Native.Library, "kCMTextMarkupAttribute_RelativeFontSize");
     private static class Cache_kCMTextMarkupAttribute_VerticalLayout { internal static nint Value; }
-    public static void* kCMTextMarkupAttribute_VerticalLayout => *(void**)ObjCRuntime.Export(ref Cache_kCMTextMarkupAttribute_VerticalLayout.Value, Native.Library, "kCMTextMarkupAttribute_VerticalLayout");
+    public static CoreFoundation.CFStringRef kCMTextMarkupAttribute_VerticalLayout => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMTextMarkupAttribute_VerticalLayout.Value, Native.Library, "kCMTextMarkupAttribute_VerticalLayout");
     private static class Cache_kCMTextVerticalLayout_LeftToRight { internal static nint Value; }
-    public static void* kCMTextVerticalLayout_LeftToRight => *(void**)ObjCRuntime.Export(ref Cache_kCMTextVerticalLayout_LeftToRight.Value, Native.Library, "kCMTextVerticalLayout_LeftToRight");
+    public static CoreFoundation.CFStringRef kCMTextVerticalLayout_LeftToRight => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMTextVerticalLayout_LeftToRight.Value, Native.Library, "kCMTextVerticalLayout_LeftToRight");
     private static class Cache_kCMTextVerticalLayout_RightToLeft { internal static nint Value; }
-    public static void* kCMTextVerticalLayout_RightToLeft => *(void**)ObjCRuntime.Export(ref Cache_kCMTextVerticalLayout_RightToLeft.Value, Native.Library, "kCMTextVerticalLayout_RightToLeft");
+    public static CoreFoundation.CFStringRef kCMTextVerticalLayout_RightToLeft => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMTextVerticalLayout_RightToLeft.Value, Native.Library, "kCMTextVerticalLayout_RightToLeft");
     private static class Cache_kCMTextMarkupAttribute_Alignment { internal static nint Value; }
-    public static void* kCMTextMarkupAttribute_Alignment => *(void**)ObjCRuntime.Export(ref Cache_kCMTextMarkupAttribute_Alignment.Value, Native.Library, "kCMTextMarkupAttribute_Alignment");
+    public static CoreFoundation.CFStringRef kCMTextMarkupAttribute_Alignment => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMTextMarkupAttribute_Alignment.Value, Native.Library, "kCMTextMarkupAttribute_Alignment");
     private static class Cache_kCMTextMarkupAlignmentType_Start { internal static nint Value; }
-    public static void* kCMTextMarkupAlignmentType_Start => *(void**)ObjCRuntime.Export(ref Cache_kCMTextMarkupAlignmentType_Start.Value, Native.Library, "kCMTextMarkupAlignmentType_Start");
+    public static CoreFoundation.CFStringRef kCMTextMarkupAlignmentType_Start => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMTextMarkupAlignmentType_Start.Value, Native.Library, "kCMTextMarkupAlignmentType_Start");
     private static class Cache_kCMTextMarkupAlignmentType_Middle { internal static nint Value; }
-    public static void* kCMTextMarkupAlignmentType_Middle => *(void**)ObjCRuntime.Export(ref Cache_kCMTextMarkupAlignmentType_Middle.Value, Native.Library, "kCMTextMarkupAlignmentType_Middle");
+    public static CoreFoundation.CFStringRef kCMTextMarkupAlignmentType_Middle => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMTextMarkupAlignmentType_Middle.Value, Native.Library, "kCMTextMarkupAlignmentType_Middle");
     private static class Cache_kCMTextMarkupAlignmentType_End { internal static nint Value; }
-    public static void* kCMTextMarkupAlignmentType_End => *(void**)ObjCRuntime.Export(ref Cache_kCMTextMarkupAlignmentType_End.Value, Native.Library, "kCMTextMarkupAlignmentType_End");
+    public static CoreFoundation.CFStringRef kCMTextMarkupAlignmentType_End => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMTextMarkupAlignmentType_End.Value, Native.Library, "kCMTextMarkupAlignmentType_End");
     private static class Cache_kCMTextMarkupAlignmentType_Left { internal static nint Value; }
-    public static void* kCMTextMarkupAlignmentType_Left => *(void**)ObjCRuntime.Export(ref Cache_kCMTextMarkupAlignmentType_Left.Value, Native.Library, "kCMTextMarkupAlignmentType_Left");
+    public static CoreFoundation.CFStringRef kCMTextMarkupAlignmentType_Left => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMTextMarkupAlignmentType_Left.Value, Native.Library, "kCMTextMarkupAlignmentType_Left");
     private static class Cache_kCMTextMarkupAlignmentType_Right { internal static nint Value; }
-    public static void* kCMTextMarkupAlignmentType_Right => *(void**)ObjCRuntime.Export(ref Cache_kCMTextMarkupAlignmentType_Right.Value, Native.Library, "kCMTextMarkupAlignmentType_Right");
+    public static CoreFoundation.CFStringRef kCMTextMarkupAlignmentType_Right => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMTextMarkupAlignmentType_Right.Value, Native.Library, "kCMTextMarkupAlignmentType_Right");
     private static class Cache_kCMTextMarkupAttribute_TextPositionPercentageRelativeToWritingDirection { internal static nint Value; }
-    public static void* kCMTextMarkupAttribute_TextPositionPercentageRelativeToWritingDirection => *(void**)ObjCRuntime.Export(ref Cache_kCMTextMarkupAttribute_TextPositionPercentageRelativeToWritingDirection.Value, Native.Library, "kCMTextMarkupAttribute_TextPositionPercentageRelativeToWritingDirection");
+    public static CoreFoundation.CFStringRef kCMTextMarkupAttribute_TextPositionPercentageRelativeToWritingDirection => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMTextMarkupAttribute_TextPositionPercentageRelativeToWritingDirection.Value, Native.Library, "kCMTextMarkupAttribute_TextPositionPercentageRelativeToWritingDirection");
     private static class Cache_kCMTextMarkupAttribute_OrthogonalLinePositionPercentageRelativeToWritingDirection { internal static nint Value; }
-    public static void* kCMTextMarkupAttribute_OrthogonalLinePositionPercentageRelativeToWritingDirection => *(void**)ObjCRuntime.Export(ref Cache_kCMTextMarkupAttribute_OrthogonalLinePositionPercentageRelativeToWritingDirection.Value, Native.Library, "kCMTextMarkupAttribute_OrthogonalLinePositionPercentageRelativeToWritingDirection");
+    public static CoreFoundation.CFStringRef kCMTextMarkupAttribute_OrthogonalLinePositionPercentageRelativeToWritingDirection => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMTextMarkupAttribute_OrthogonalLinePositionPercentageRelativeToWritingDirection.Value, Native.Library, "kCMTextMarkupAttribute_OrthogonalLinePositionPercentageRelativeToWritingDirection");
     private static class Cache_kCMTextMarkupAttribute_WritingDirectionSizePercentage { internal static nint Value; }
-    public static void* kCMTextMarkupAttribute_WritingDirectionSizePercentage => *(void**)ObjCRuntime.Export(ref Cache_kCMTextMarkupAttribute_WritingDirectionSizePercentage.Value, Native.Library, "kCMTextMarkupAttribute_WritingDirectionSizePercentage");
+    public static CoreFoundation.CFStringRef kCMTextMarkupAttribute_WritingDirectionSizePercentage => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMTextMarkupAttribute_WritingDirectionSizePercentage.Value, Native.Library, "kCMTextMarkupAttribute_WritingDirectionSizePercentage");
     private static class Cache_kCMTextMarkupAttribute_CharacterEdgeStyle { internal static nint Value; }
-    public static void* kCMTextMarkupAttribute_CharacterEdgeStyle => *(void**)ObjCRuntime.Export(ref Cache_kCMTextMarkupAttribute_CharacterEdgeStyle.Value, Native.Library, "kCMTextMarkupAttribute_CharacterEdgeStyle");
+    public static CoreFoundation.CFStringRef kCMTextMarkupAttribute_CharacterEdgeStyle => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMTextMarkupAttribute_CharacterEdgeStyle.Value, Native.Library, "kCMTextMarkupAttribute_CharacterEdgeStyle");
     private static class Cache_kCMTextMarkupCharacterEdgeStyle_None { internal static nint Value; }
-    public static void* kCMTextMarkupCharacterEdgeStyle_None => *(void**)ObjCRuntime.Export(ref Cache_kCMTextMarkupCharacterEdgeStyle_None.Value, Native.Library, "kCMTextMarkupCharacterEdgeStyle_None");
+    public static CoreFoundation.CFStringRef kCMTextMarkupCharacterEdgeStyle_None => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMTextMarkupCharacterEdgeStyle_None.Value, Native.Library, "kCMTextMarkupCharacterEdgeStyle_None");
     private static class Cache_kCMTextMarkupCharacterEdgeStyle_Raised { internal static nint Value; }
-    public static void* kCMTextMarkupCharacterEdgeStyle_Raised => *(void**)ObjCRuntime.Export(ref Cache_kCMTextMarkupCharacterEdgeStyle_Raised.Value, Native.Library, "kCMTextMarkupCharacterEdgeStyle_Raised");
+    public static CoreFoundation.CFStringRef kCMTextMarkupCharacterEdgeStyle_Raised => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMTextMarkupCharacterEdgeStyle_Raised.Value, Native.Library, "kCMTextMarkupCharacterEdgeStyle_Raised");
     private static class Cache_kCMTextMarkupCharacterEdgeStyle_Depressed { internal static nint Value; }
-    public static void* kCMTextMarkupCharacterEdgeStyle_Depressed => *(void**)ObjCRuntime.Export(ref Cache_kCMTextMarkupCharacterEdgeStyle_Depressed.Value, Native.Library, "kCMTextMarkupCharacterEdgeStyle_Depressed");
+    public static CoreFoundation.CFStringRef kCMTextMarkupCharacterEdgeStyle_Depressed => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMTextMarkupCharacterEdgeStyle_Depressed.Value, Native.Library, "kCMTextMarkupCharacterEdgeStyle_Depressed");
     private static class Cache_kCMTextMarkupCharacterEdgeStyle_Uniform { internal static nint Value; }
-    public static void* kCMTextMarkupCharacterEdgeStyle_Uniform => *(void**)ObjCRuntime.Export(ref Cache_kCMTextMarkupCharacterEdgeStyle_Uniform.Value, Native.Library, "kCMTextMarkupCharacterEdgeStyle_Uniform");
+    public static CoreFoundation.CFStringRef kCMTextMarkupCharacterEdgeStyle_Uniform => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMTextMarkupCharacterEdgeStyle_Uniform.Value, Native.Library, "kCMTextMarkupCharacterEdgeStyle_Uniform");
     private static class Cache_kCMTextMarkupCharacterEdgeStyle_DropShadow { internal static nint Value; }
-    public static void* kCMTextMarkupCharacterEdgeStyle_DropShadow => *(void**)ObjCRuntime.Export(ref Cache_kCMTextMarkupCharacterEdgeStyle_DropShadow.Value, Native.Library, "kCMTextMarkupCharacterEdgeStyle_DropShadow");
+    public static CoreFoundation.CFStringRef kCMTextMarkupCharacterEdgeStyle_DropShadow => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMTextMarkupCharacterEdgeStyle_DropShadow.Value, Native.Library, "kCMTextMarkupCharacterEdgeStyle_DropShadow");
     private static class Cache_kCMMetadataKeySpace_QuickTimeUserData { internal static nint Value; }
-    public static void* kCMMetadataKeySpace_QuickTimeUserData => *(void**)ObjCRuntime.Export(ref Cache_kCMMetadataKeySpace_QuickTimeUserData.Value, Native.Library, "kCMMetadataKeySpace_QuickTimeUserData");
+    public static CoreFoundation.CFStringRef kCMMetadataKeySpace_QuickTimeUserData => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMMetadataKeySpace_QuickTimeUserData.Value, Native.Library, "kCMMetadataKeySpace_QuickTimeUserData");
     private static class Cache_kCMMetadataKeySpace_ISOUserData { internal static nint Value; }
-    public static void* kCMMetadataKeySpace_ISOUserData => *(void**)ObjCRuntime.Export(ref Cache_kCMMetadataKeySpace_ISOUserData.Value, Native.Library, "kCMMetadataKeySpace_ISOUserData");
+    public static CoreFoundation.CFStringRef kCMMetadataKeySpace_ISOUserData => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMMetadataKeySpace_ISOUserData.Value, Native.Library, "kCMMetadataKeySpace_ISOUserData");
     private static class Cache_kCMMetadataKeySpace_QuickTimeMetadata { internal static nint Value; }
-    public static void* kCMMetadataKeySpace_QuickTimeMetadata => *(void**)ObjCRuntime.Export(ref Cache_kCMMetadataKeySpace_QuickTimeMetadata.Value, Native.Library, "kCMMetadataKeySpace_QuickTimeMetadata");
+    public static CoreFoundation.CFStringRef kCMMetadataKeySpace_QuickTimeMetadata => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMMetadataKeySpace_QuickTimeMetadata.Value, Native.Library, "kCMMetadataKeySpace_QuickTimeMetadata");
     private static class Cache_kCMMetadataKeySpace_iTunes { internal static nint Value; }
-    public static void* kCMMetadataKeySpace_iTunes => *(void**)ObjCRuntime.Export(ref Cache_kCMMetadataKeySpace_iTunes.Value, Native.Library, "kCMMetadataKeySpace_iTunes");
+    public static CoreFoundation.CFStringRef kCMMetadataKeySpace_iTunes => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMMetadataKeySpace_iTunes.Value, Native.Library, "kCMMetadataKeySpace_iTunes");
     private static class Cache_kCMMetadataKeySpace_ID3 { internal static nint Value; }
-    public static void* kCMMetadataKeySpace_ID3 => *(void**)ObjCRuntime.Export(ref Cache_kCMMetadataKeySpace_ID3.Value, Native.Library, "kCMMetadataKeySpace_ID3");
+    public static CoreFoundation.CFStringRef kCMMetadataKeySpace_ID3 => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMMetadataKeySpace_ID3.Value, Native.Library, "kCMMetadataKeySpace_ID3");
     private static class Cache_kCMMetadataKeySpace_Icy { internal static nint Value; }
-    public static void* kCMMetadataKeySpace_Icy => *(void**)ObjCRuntime.Export(ref Cache_kCMMetadataKeySpace_Icy.Value, Native.Library, "kCMMetadataKeySpace_Icy");
+    public static CoreFoundation.CFStringRef kCMMetadataKeySpace_Icy => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMMetadataKeySpace_Icy.Value, Native.Library, "kCMMetadataKeySpace_Icy");
     private static class Cache_kCMMetadataKeySpace_HLSDateRange { internal static nint Value; }
-    public static void* kCMMetadataKeySpace_HLSDateRange => *(void**)ObjCRuntime.Export(ref Cache_kCMMetadataKeySpace_HLSDateRange.Value, Native.Library, "kCMMetadataKeySpace_HLSDateRange");
+    public static CoreFoundation.CFStringRef kCMMetadataKeySpace_HLSDateRange => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMMetadataKeySpace_HLSDateRange.Value, Native.Library, "kCMMetadataKeySpace_HLSDateRange");
     private static class Cache_kCMMetadataIdentifier_QuickTimeMetadataLocation_ISO6709 { internal static nint Value; }
-    public static void* kCMMetadataIdentifier_QuickTimeMetadataLocation_ISO6709 => *(void**)ObjCRuntime.Export(ref Cache_kCMMetadataIdentifier_QuickTimeMetadataLocation_ISO6709.Value, Native.Library, "kCMMetadataIdentifier_QuickTimeMetadataLocation_ISO6709");
+    public static CoreFoundation.CFStringRef kCMMetadataIdentifier_QuickTimeMetadataLocation_ISO6709 => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMMetadataIdentifier_QuickTimeMetadataLocation_ISO6709.Value, Native.Library, "kCMMetadataIdentifier_QuickTimeMetadataLocation_ISO6709");
     private static class Cache_kCMMetadataIdentifier_QuickTimeMetadataDirection_Facing { internal static nint Value; }
-    public static void* kCMMetadataIdentifier_QuickTimeMetadataDirection_Facing => *(void**)ObjCRuntime.Export(ref Cache_kCMMetadataIdentifier_QuickTimeMetadataDirection_Facing.Value, Native.Library, "kCMMetadataIdentifier_QuickTimeMetadataDirection_Facing");
+    public static CoreFoundation.CFStringRef kCMMetadataIdentifier_QuickTimeMetadataDirection_Facing => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMMetadataIdentifier_QuickTimeMetadataDirection_Facing.Value, Native.Library, "kCMMetadataIdentifier_QuickTimeMetadataDirection_Facing");
     private static class Cache_kCMMetadataIdentifier_QuickTimeMetadataPreferredAffineTransform { internal static nint Value; }
-    public static void* kCMMetadataIdentifier_QuickTimeMetadataPreferredAffineTransform => *(void**)ObjCRuntime.Export(ref Cache_kCMMetadataIdentifier_QuickTimeMetadataPreferredAffineTransform.Value, Native.Library, "kCMMetadataIdentifier_QuickTimeMetadataPreferredAffineTransform");
+    public static CoreFoundation.CFStringRef kCMMetadataIdentifier_QuickTimeMetadataPreferredAffineTransform => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMMetadataIdentifier_QuickTimeMetadataPreferredAffineTransform.Value, Native.Library, "kCMMetadataIdentifier_QuickTimeMetadataPreferredAffineTransform");
     private static class Cache_kCMMetadataIdentifier_QuickTimeMetadataVideoOrientation { internal static nint Value; }
-    public static void* kCMMetadataIdentifier_QuickTimeMetadataVideoOrientation => *(void**)ObjCRuntime.Export(ref Cache_kCMMetadataIdentifier_QuickTimeMetadataVideoOrientation.Value, Native.Library, "kCMMetadataIdentifier_QuickTimeMetadataVideoOrientation");
+    public static CoreFoundation.CFStringRef kCMMetadataIdentifier_QuickTimeMetadataVideoOrientation => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMMetadataIdentifier_QuickTimeMetadataVideoOrientation.Value, Native.Library, "kCMMetadataIdentifier_QuickTimeMetadataVideoOrientation");
     private static class Cache_kCMMetadataIdentifier_QuickTimeMetadataLivePhotoStillImageTransform { internal static nint Value; }
-    public static void* kCMMetadataIdentifier_QuickTimeMetadataLivePhotoStillImageTransform => *(void**)ObjCRuntime.Export(ref Cache_kCMMetadataIdentifier_QuickTimeMetadataLivePhotoStillImageTransform.Value, Native.Library, "kCMMetadataIdentifier_QuickTimeMetadataLivePhotoStillImageTransform");
+    public static CoreFoundation.CFStringRef kCMMetadataIdentifier_QuickTimeMetadataLivePhotoStillImageTransform => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMMetadataIdentifier_QuickTimeMetadataLivePhotoStillImageTransform.Value, Native.Library, "kCMMetadataIdentifier_QuickTimeMetadataLivePhotoStillImageTransform");
     private static class Cache_kCMMetadataIdentifier_QuickTimeMetadataLivePhotoStillImageTransformReferenceDimensions { internal static nint Value; }
-    public static void* kCMMetadataIdentifier_QuickTimeMetadataLivePhotoStillImageTransformReferenceDimensions => *(void**)ObjCRuntime.Export(ref Cache_kCMMetadataIdentifier_QuickTimeMetadataLivePhotoStillImageTransformReferenceDimensions.Value, Native.Library, "kCMMetadataIdentifier_QuickTimeMetadataLivePhotoStillImageTransformReferenceDimensions");
+    public static CoreFoundation.CFStringRef kCMMetadataIdentifier_QuickTimeMetadataLivePhotoStillImageTransformReferenceDimensions => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMMetadataIdentifier_QuickTimeMetadataLivePhotoStillImageTransformReferenceDimensions.Value, Native.Library, "kCMMetadataIdentifier_QuickTimeMetadataLivePhotoStillImageTransformReferenceDimensions");
     private static class Cache_kCMMetadataIdentifier_QuickTimeMetadataSegmentIdentifier { internal static nint Value; }
-    public static void* kCMMetadataIdentifier_QuickTimeMetadataSegmentIdentifier => *(void**)ObjCRuntime.Export(ref Cache_kCMMetadataIdentifier_QuickTimeMetadataSegmentIdentifier.Value, Native.Library, "kCMMetadataIdentifier_QuickTimeMetadataSegmentIdentifier");
+    public static CoreFoundation.CFStringRef kCMMetadataIdentifier_QuickTimeMetadataSegmentIdentifier => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMMetadataIdentifier_QuickTimeMetadataSegmentIdentifier.Value, Native.Library, "kCMMetadataIdentifier_QuickTimeMetadataSegmentIdentifier");
     private static class Cache_kCMMetadataIdentifier_QuickTimeMetadataSceneIlluminance { internal static nint Value; }
-    public static void* kCMMetadataIdentifier_QuickTimeMetadataSceneIlluminance => *(void**)ObjCRuntime.Export(ref Cache_kCMMetadataIdentifier_QuickTimeMetadataSceneIlluminance.Value, Native.Library, "kCMMetadataIdentifier_QuickTimeMetadataSceneIlluminance");
+    public static CoreFoundation.CFStringRef kCMMetadataIdentifier_QuickTimeMetadataSceneIlluminance => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMMetadataIdentifier_QuickTimeMetadataSceneIlluminance.Value, Native.Library, "kCMMetadataIdentifier_QuickTimeMetadataSceneIlluminance");
     private static class Cache_kCMMetadataIdentifier_QuickTimeMetadataSpatialAudioMix { internal static nint Value; }
-    public static void* kCMMetadataIdentifier_QuickTimeMetadataSpatialAudioMix => *(void**)ObjCRuntime.Export(ref Cache_kCMMetadataIdentifier_QuickTimeMetadataSpatialAudioMix.Value, Native.Library, "kCMMetadataIdentifier_QuickTimeMetadataSpatialAudioMix");
+    public static CoreFoundation.CFStringRef kCMMetadataIdentifier_QuickTimeMetadataSpatialAudioMix => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMMetadataIdentifier_QuickTimeMetadataSpatialAudioMix.Value, Native.Library, "kCMMetadataIdentifier_QuickTimeMetadataSpatialAudioMix");
     private static class Cache_kCMMetadataIdentifier_QuickTimeMetadataDisplayMaskRectangleMono { internal static nint Value; }
-    public static void* kCMMetadataIdentifier_QuickTimeMetadataDisplayMaskRectangleMono => *(void**)ObjCRuntime.Export(ref Cache_kCMMetadataIdentifier_QuickTimeMetadataDisplayMaskRectangleMono.Value, Native.Library, "kCMMetadataIdentifier_QuickTimeMetadataDisplayMaskRectangleMono");
+    public static CoreFoundation.CFStringRef kCMMetadataIdentifier_QuickTimeMetadataDisplayMaskRectangleMono => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMMetadataIdentifier_QuickTimeMetadataDisplayMaskRectangleMono.Value, Native.Library, "kCMMetadataIdentifier_QuickTimeMetadataDisplayMaskRectangleMono");
     private static class Cache_kCMMetadataIdentifier_QuickTimeMetadataDisplayMaskRectangleStereoLeft { internal static nint Value; }
-    public static void* kCMMetadataIdentifier_QuickTimeMetadataDisplayMaskRectangleStereoLeft => *(void**)ObjCRuntime.Export(ref Cache_kCMMetadataIdentifier_QuickTimeMetadataDisplayMaskRectangleStereoLeft.Value, Native.Library, "kCMMetadataIdentifier_QuickTimeMetadataDisplayMaskRectangleStereoLeft");
+    public static CoreFoundation.CFStringRef kCMMetadataIdentifier_QuickTimeMetadataDisplayMaskRectangleStereoLeft => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMMetadataIdentifier_QuickTimeMetadataDisplayMaskRectangleStereoLeft.Value, Native.Library, "kCMMetadataIdentifier_QuickTimeMetadataDisplayMaskRectangleStereoLeft");
     private static class Cache_kCMMetadataIdentifier_QuickTimeMetadataDisplayMaskRectangleStereoRight { internal static nint Value; }
-    public static void* kCMMetadataIdentifier_QuickTimeMetadataDisplayMaskRectangleStereoRight => *(void**)ObjCRuntime.Export(ref Cache_kCMMetadataIdentifier_QuickTimeMetadataDisplayMaskRectangleStereoRight.Value, Native.Library, "kCMMetadataIdentifier_QuickTimeMetadataDisplayMaskRectangleStereoRight");
+    public static CoreFoundation.CFStringRef kCMMetadataIdentifier_QuickTimeMetadataDisplayMaskRectangleStereoRight => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMMetadataIdentifier_QuickTimeMetadataDisplayMaskRectangleStereoRight.Value, Native.Library, "kCMMetadataIdentifier_QuickTimeMetadataDisplayMaskRectangleStereoRight");
     private static class Cache_kCMMetadataIdentifier_QuickTimeMetadataPresentationImmersiveMedia { internal static nint Value; }
-    public static void* kCMMetadataIdentifier_QuickTimeMetadataPresentationImmersiveMedia => *(void**)ObjCRuntime.Export(ref Cache_kCMMetadataIdentifier_QuickTimeMetadataPresentationImmersiveMedia.Value, Native.Library, "kCMMetadataIdentifier_QuickTimeMetadataPresentationImmersiveMedia");
+    public static CoreFoundation.CFStringRef kCMMetadataIdentifier_QuickTimeMetadataPresentationImmersiveMedia => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMMetadataIdentifier_QuickTimeMetadataPresentationImmersiveMedia.Value, Native.Library, "kCMMetadataIdentifier_QuickTimeMetadataPresentationImmersiveMedia");
     private static class Cache_kCMMetadataBaseDataType_RawData { internal static nint Value; }
-    public static void* kCMMetadataBaseDataType_RawData => *(void**)ObjCRuntime.Export(ref Cache_kCMMetadataBaseDataType_RawData.Value, Native.Library, "kCMMetadataBaseDataType_RawData");
+    public static CoreFoundation.CFStringRef kCMMetadataBaseDataType_RawData => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMMetadataBaseDataType_RawData.Value, Native.Library, "kCMMetadataBaseDataType_RawData");
     private static class Cache_kCMMetadataBaseDataType_UTF8 { internal static nint Value; }
-    public static void* kCMMetadataBaseDataType_UTF8 => *(void**)ObjCRuntime.Export(ref Cache_kCMMetadataBaseDataType_UTF8.Value, Native.Library, "kCMMetadataBaseDataType_UTF8");
+    public static CoreFoundation.CFStringRef kCMMetadataBaseDataType_UTF8 => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMMetadataBaseDataType_UTF8.Value, Native.Library, "kCMMetadataBaseDataType_UTF8");
     private static class Cache_kCMMetadataBaseDataType_UTF16 { internal static nint Value; }
-    public static void* kCMMetadataBaseDataType_UTF16 => *(void**)ObjCRuntime.Export(ref Cache_kCMMetadataBaseDataType_UTF16.Value, Native.Library, "kCMMetadataBaseDataType_UTF16");
+    public static CoreFoundation.CFStringRef kCMMetadataBaseDataType_UTF16 => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMMetadataBaseDataType_UTF16.Value, Native.Library, "kCMMetadataBaseDataType_UTF16");
     private static class Cache_kCMMetadataBaseDataType_GIF { internal static nint Value; }
-    public static void* kCMMetadataBaseDataType_GIF => *(void**)ObjCRuntime.Export(ref Cache_kCMMetadataBaseDataType_GIF.Value, Native.Library, "kCMMetadataBaseDataType_GIF");
+    public static CoreFoundation.CFStringRef kCMMetadataBaseDataType_GIF => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMMetadataBaseDataType_GIF.Value, Native.Library, "kCMMetadataBaseDataType_GIF");
     private static class Cache_kCMMetadataBaseDataType_JPEG { internal static nint Value; }
-    public static void* kCMMetadataBaseDataType_JPEG => *(void**)ObjCRuntime.Export(ref Cache_kCMMetadataBaseDataType_JPEG.Value, Native.Library, "kCMMetadataBaseDataType_JPEG");
+    public static CoreFoundation.CFStringRef kCMMetadataBaseDataType_JPEG => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMMetadataBaseDataType_JPEG.Value, Native.Library, "kCMMetadataBaseDataType_JPEG");
     private static class Cache_kCMMetadataBaseDataType_PNG { internal static nint Value; }
-    public static void* kCMMetadataBaseDataType_PNG => *(void**)ObjCRuntime.Export(ref Cache_kCMMetadataBaseDataType_PNG.Value, Native.Library, "kCMMetadataBaseDataType_PNG");
+    public static CoreFoundation.CFStringRef kCMMetadataBaseDataType_PNG => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMMetadataBaseDataType_PNG.Value, Native.Library, "kCMMetadataBaseDataType_PNG");
     private static class Cache_kCMMetadataBaseDataType_BMP { internal static nint Value; }
-    public static void* kCMMetadataBaseDataType_BMP => *(void**)ObjCRuntime.Export(ref Cache_kCMMetadataBaseDataType_BMP.Value, Native.Library, "kCMMetadataBaseDataType_BMP");
+    public static CoreFoundation.CFStringRef kCMMetadataBaseDataType_BMP => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMMetadataBaseDataType_BMP.Value, Native.Library, "kCMMetadataBaseDataType_BMP");
     private static class Cache_kCMMetadataBaseDataType_Float32 { internal static nint Value; }
-    public static void* kCMMetadataBaseDataType_Float32 => *(void**)ObjCRuntime.Export(ref Cache_kCMMetadataBaseDataType_Float32.Value, Native.Library, "kCMMetadataBaseDataType_Float32");
+    public static CoreFoundation.CFStringRef kCMMetadataBaseDataType_Float32 => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMMetadataBaseDataType_Float32.Value, Native.Library, "kCMMetadataBaseDataType_Float32");
     private static class Cache_kCMMetadataBaseDataType_Float64 { internal static nint Value; }
-    public static void* kCMMetadataBaseDataType_Float64 => *(void**)ObjCRuntime.Export(ref Cache_kCMMetadataBaseDataType_Float64.Value, Native.Library, "kCMMetadataBaseDataType_Float64");
+    public static CoreFoundation.CFStringRef kCMMetadataBaseDataType_Float64 => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMMetadataBaseDataType_Float64.Value, Native.Library, "kCMMetadataBaseDataType_Float64");
     private static class Cache_kCMMetadataBaseDataType_SInt8 { internal static nint Value; }
-    public static void* kCMMetadataBaseDataType_SInt8 => *(void**)ObjCRuntime.Export(ref Cache_kCMMetadataBaseDataType_SInt8.Value, Native.Library, "kCMMetadataBaseDataType_SInt8");
+    public static CoreFoundation.CFStringRef kCMMetadataBaseDataType_SInt8 => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMMetadataBaseDataType_SInt8.Value, Native.Library, "kCMMetadataBaseDataType_SInt8");
     private static class Cache_kCMMetadataBaseDataType_SInt16 { internal static nint Value; }
-    public static void* kCMMetadataBaseDataType_SInt16 => *(void**)ObjCRuntime.Export(ref Cache_kCMMetadataBaseDataType_SInt16.Value, Native.Library, "kCMMetadataBaseDataType_SInt16");
+    public static CoreFoundation.CFStringRef kCMMetadataBaseDataType_SInt16 => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMMetadataBaseDataType_SInt16.Value, Native.Library, "kCMMetadataBaseDataType_SInt16");
     private static class Cache_kCMMetadataBaseDataType_SInt32 { internal static nint Value; }
-    public static void* kCMMetadataBaseDataType_SInt32 => *(void**)ObjCRuntime.Export(ref Cache_kCMMetadataBaseDataType_SInt32.Value, Native.Library, "kCMMetadataBaseDataType_SInt32");
+    public static CoreFoundation.CFStringRef kCMMetadataBaseDataType_SInt32 => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMMetadataBaseDataType_SInt32.Value, Native.Library, "kCMMetadataBaseDataType_SInt32");
     private static class Cache_kCMMetadataBaseDataType_SInt64 { internal static nint Value; }
-    public static void* kCMMetadataBaseDataType_SInt64 => *(void**)ObjCRuntime.Export(ref Cache_kCMMetadataBaseDataType_SInt64.Value, Native.Library, "kCMMetadataBaseDataType_SInt64");
+    public static CoreFoundation.CFStringRef kCMMetadataBaseDataType_SInt64 => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMMetadataBaseDataType_SInt64.Value, Native.Library, "kCMMetadataBaseDataType_SInt64");
     private static class Cache_kCMMetadataBaseDataType_UInt8 { internal static nint Value; }
-    public static void* kCMMetadataBaseDataType_UInt8 => *(void**)ObjCRuntime.Export(ref Cache_kCMMetadataBaseDataType_UInt8.Value, Native.Library, "kCMMetadataBaseDataType_UInt8");
+    public static CoreFoundation.CFStringRef kCMMetadataBaseDataType_UInt8 => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMMetadataBaseDataType_UInt8.Value, Native.Library, "kCMMetadataBaseDataType_UInt8");
     private static class Cache_kCMMetadataBaseDataType_UInt16 { internal static nint Value; }
-    public static void* kCMMetadataBaseDataType_UInt16 => *(void**)ObjCRuntime.Export(ref Cache_kCMMetadataBaseDataType_UInt16.Value, Native.Library, "kCMMetadataBaseDataType_UInt16");
+    public static CoreFoundation.CFStringRef kCMMetadataBaseDataType_UInt16 => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMMetadataBaseDataType_UInt16.Value, Native.Library, "kCMMetadataBaseDataType_UInt16");
     private static class Cache_kCMMetadataBaseDataType_UInt32 { internal static nint Value; }
-    public static void* kCMMetadataBaseDataType_UInt32 => *(void**)ObjCRuntime.Export(ref Cache_kCMMetadataBaseDataType_UInt32.Value, Native.Library, "kCMMetadataBaseDataType_UInt32");
+    public static CoreFoundation.CFStringRef kCMMetadataBaseDataType_UInt32 => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMMetadataBaseDataType_UInt32.Value, Native.Library, "kCMMetadataBaseDataType_UInt32");
     private static class Cache_kCMMetadataBaseDataType_UInt64 { internal static nint Value; }
-    public static void* kCMMetadataBaseDataType_UInt64 => *(void**)ObjCRuntime.Export(ref Cache_kCMMetadataBaseDataType_UInt64.Value, Native.Library, "kCMMetadataBaseDataType_UInt64");
+    public static CoreFoundation.CFStringRef kCMMetadataBaseDataType_UInt64 => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMMetadataBaseDataType_UInt64.Value, Native.Library, "kCMMetadataBaseDataType_UInt64");
     private static class Cache_kCMMetadataBaseDataType_PointF32 { internal static nint Value; }
-    public static void* kCMMetadataBaseDataType_PointF32 => *(void**)ObjCRuntime.Export(ref Cache_kCMMetadataBaseDataType_PointF32.Value, Native.Library, "kCMMetadataBaseDataType_PointF32");
+    public static CoreFoundation.CFStringRef kCMMetadataBaseDataType_PointF32 => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMMetadataBaseDataType_PointF32.Value, Native.Library, "kCMMetadataBaseDataType_PointF32");
     private static class Cache_kCMMetadataBaseDataType_DimensionsF32 { internal static nint Value; }
-    public static void* kCMMetadataBaseDataType_DimensionsF32 => *(void**)ObjCRuntime.Export(ref Cache_kCMMetadataBaseDataType_DimensionsF32.Value, Native.Library, "kCMMetadataBaseDataType_DimensionsF32");
+    public static CoreFoundation.CFStringRef kCMMetadataBaseDataType_DimensionsF32 => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMMetadataBaseDataType_DimensionsF32.Value, Native.Library, "kCMMetadataBaseDataType_DimensionsF32");
     private static class Cache_kCMMetadataBaseDataType_RectF32 { internal static nint Value; }
-    public static void* kCMMetadataBaseDataType_RectF32 => *(void**)ObjCRuntime.Export(ref Cache_kCMMetadataBaseDataType_RectF32.Value, Native.Library, "kCMMetadataBaseDataType_RectF32");
+    public static CoreFoundation.CFStringRef kCMMetadataBaseDataType_RectF32 => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMMetadataBaseDataType_RectF32.Value, Native.Library, "kCMMetadataBaseDataType_RectF32");
     private static class Cache_kCMMetadataBaseDataType_AffineTransformF64 { internal static nint Value; }
-    public static void* kCMMetadataBaseDataType_AffineTransformF64 => *(void**)ObjCRuntime.Export(ref Cache_kCMMetadataBaseDataType_AffineTransformF64.Value, Native.Library, "kCMMetadataBaseDataType_AffineTransformF64");
+    public static CoreFoundation.CFStringRef kCMMetadataBaseDataType_AffineTransformF64 => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMMetadataBaseDataType_AffineTransformF64.Value, Native.Library, "kCMMetadataBaseDataType_AffineTransformF64");
     private static class Cache_kCMMetadataBaseDataType_PolygonF32 { internal static nint Value; }
-    public static void* kCMMetadataBaseDataType_PolygonF32 => *(void**)ObjCRuntime.Export(ref Cache_kCMMetadataBaseDataType_PolygonF32.Value, Native.Library, "kCMMetadataBaseDataType_PolygonF32");
+    public static CoreFoundation.CFStringRef kCMMetadataBaseDataType_PolygonF32 => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMMetadataBaseDataType_PolygonF32.Value, Native.Library, "kCMMetadataBaseDataType_PolygonF32");
     private static class Cache_kCMMetadataBaseDataType_PolylineF32 { internal static nint Value; }
-    public static void* kCMMetadataBaseDataType_PolylineF32 => *(void**)ObjCRuntime.Export(ref Cache_kCMMetadataBaseDataType_PolylineF32.Value, Native.Library, "kCMMetadataBaseDataType_PolylineF32");
+    public static CoreFoundation.CFStringRef kCMMetadataBaseDataType_PolylineF32 => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMMetadataBaseDataType_PolylineF32.Value, Native.Library, "kCMMetadataBaseDataType_PolylineF32");
     private static class Cache_kCMMetadataBaseDataType_JSON { internal static nint Value; }
-    public static void* kCMMetadataBaseDataType_JSON => *(void**)ObjCRuntime.Export(ref Cache_kCMMetadataBaseDataType_JSON.Value, Native.Library, "kCMMetadataBaseDataType_JSON");
+    public static CoreFoundation.CFStringRef kCMMetadataBaseDataType_JSON => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMMetadataBaseDataType_JSON.Value, Native.Library, "kCMMetadataBaseDataType_JSON");
     private static class Cache_kCMMetadataBaseDataType_PerspectiveTransformF64 { internal static nint Value; }
-    public static void* kCMMetadataBaseDataType_PerspectiveTransformF64 => *(void**)ObjCRuntime.Export(ref Cache_kCMMetadataBaseDataType_PerspectiveTransformF64.Value, Native.Library, "kCMMetadataBaseDataType_PerspectiveTransformF64");
+    public static CoreFoundation.CFStringRef kCMMetadataBaseDataType_PerspectiveTransformF64 => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMMetadataBaseDataType_PerspectiveTransformF64.Value, Native.Library, "kCMMetadataBaseDataType_PerspectiveTransformF64");
     private static class Cache_kCMMetadataBaseDataType_RasterRectangleValue { internal static nint Value; }
-    public static void* kCMMetadataBaseDataType_RasterRectangleValue => *(void**)ObjCRuntime.Export(ref Cache_kCMMetadataBaseDataType_RasterRectangleValue.Value, Native.Library, "kCMMetadataBaseDataType_RasterRectangleValue");
+    public static CoreFoundation.CFStringRef kCMMetadataBaseDataType_RasterRectangleValue => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMMetadataBaseDataType_RasterRectangleValue.Value, Native.Library, "kCMMetadataBaseDataType_RasterRectangleValue");
     private static class Cache_kCMMetadataBaseDataType_ExtendedRasterRectangleValue { internal static nint Value; }
-    public static void* kCMMetadataBaseDataType_ExtendedRasterRectangleValue => *(void**)ObjCRuntime.Export(ref Cache_kCMMetadataBaseDataType_ExtendedRasterRectangleValue.Value, Native.Library, "kCMMetadataBaseDataType_ExtendedRasterRectangleValue");
+    public static CoreFoundation.CFStringRef kCMMetadataBaseDataType_ExtendedRasterRectangleValue => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMMetadataBaseDataType_ExtendedRasterRectangleValue.Value, Native.Library, "kCMMetadataBaseDataType_ExtendedRasterRectangleValue");
     private static class Cache_kCMMetadataDataType_QuickTimeMetadataLocation_ISO6709 { internal static nint Value; }
-    public static void* kCMMetadataDataType_QuickTimeMetadataLocation_ISO6709 => *(void**)ObjCRuntime.Export(ref Cache_kCMMetadataDataType_QuickTimeMetadataLocation_ISO6709.Value, Native.Library, "kCMMetadataDataType_QuickTimeMetadataLocation_ISO6709");
+    public static CoreFoundation.CFStringRef kCMMetadataDataType_QuickTimeMetadataLocation_ISO6709 => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMMetadataDataType_QuickTimeMetadataLocation_ISO6709.Value, Native.Library, "kCMMetadataDataType_QuickTimeMetadataLocation_ISO6709");
     private static class Cache_kCMMetadataDataType_QuickTimeMetadataDirection { internal static nint Value; }
-    public static void* kCMMetadataDataType_QuickTimeMetadataDirection => *(void**)ObjCRuntime.Export(ref Cache_kCMMetadataDataType_QuickTimeMetadataDirection.Value, Native.Library, "kCMMetadataDataType_QuickTimeMetadataDirection");
+    public static CoreFoundation.CFStringRef kCMMetadataDataType_QuickTimeMetadataDirection => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMMetadataDataType_QuickTimeMetadataDirection.Value, Native.Library, "kCMMetadataDataType_QuickTimeMetadataDirection");
     private static class Cache_kCMMetadataDataType_QuickTimeMetadataUUID { internal static nint Value; }
-    public static void* kCMMetadataDataType_QuickTimeMetadataUUID => *(void**)ObjCRuntime.Export(ref Cache_kCMMetadataDataType_QuickTimeMetadataUUID.Value, Native.Library, "kCMMetadataDataType_QuickTimeMetadataUUID");
+    public static CoreFoundation.CFStringRef kCMMetadataDataType_QuickTimeMetadataUUID => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMMetadataDataType_QuickTimeMetadataUUID.Value, Native.Library, "kCMMetadataDataType_QuickTimeMetadataUUID");
     private static class Cache_kCMMetadataDataType_QuickTimeMetadataMilliLux { internal static nint Value; }
-    public static void* kCMMetadataDataType_QuickTimeMetadataMilliLux => *(void**)ObjCRuntime.Export(ref Cache_kCMMetadataDataType_QuickTimeMetadataMilliLux.Value, Native.Library, "kCMMetadataDataType_QuickTimeMetadataMilliLux");
+    public static CoreFoundation.CFStringRef kCMMetadataDataType_QuickTimeMetadataMilliLux => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCMMetadataDataType_QuickTimeMetadataMilliLux.Value, Native.Library, "kCMMetadataDataType_QuickTimeMetadataMilliLux");
 }

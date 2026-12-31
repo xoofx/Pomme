@@ -87,6 +87,69 @@ public static unsafe partial class SystemConfiguration
         kSCNetworkConnectionPPPSuspended = unchecked((int)12),
         kSCNetworkConnectionPPPWaitingForRedial = unchecked((int)13),
     }
+    /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
+    public readonly partial record struct SCDynamicStoreRef(nint Handle)
+    {
+        public bool IsNull => Handle == 0;
+        public static implicit operator void*(SCDynamicStoreRef value) => (void*)value.Handle;
+        public static explicit operator SCDynamicStoreRef(void* pointer) => new((nint)pointer);
+    }
+    /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
+    public readonly partial record struct SCPreferencesRef(nint Handle)
+    {
+        public bool IsNull => Handle == 0;
+        public static implicit operator void*(SCPreferencesRef value) => (void*)value.Handle;
+        public static explicit operator SCPreferencesRef(void* pointer) => new((nint)pointer);
+    }
+    /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
+    public readonly partial record struct SCNetworkInterfaceRef(nint Handle)
+    {
+        public bool IsNull => Handle == 0;
+        public static implicit operator void*(SCNetworkInterfaceRef value) => (void*)value.Handle;
+        public static explicit operator SCNetworkInterfaceRef(void* pointer) => new((nint)pointer);
+    }
+    /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
+    public readonly partial record struct SCBondStatusRef(nint Handle)
+    {
+        public bool IsNull => Handle == 0;
+        public static implicit operator void*(SCBondStatusRef value) => (void*)value.Handle;
+        public static explicit operator SCBondStatusRef(void* pointer) => new((nint)pointer);
+    }
+    /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
+    public readonly partial record struct SCNetworkProtocolRef(nint Handle)
+    {
+        public bool IsNull => Handle == 0;
+        public static implicit operator void*(SCNetworkProtocolRef value) => (void*)value.Handle;
+        public static explicit operator SCNetworkProtocolRef(void* pointer) => new((nint)pointer);
+    }
+    /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
+    public readonly partial record struct SCNetworkServiceRef(nint Handle)
+    {
+        public bool IsNull => Handle == 0;
+        public static implicit operator void*(SCNetworkServiceRef value) => (void*)value.Handle;
+        public static explicit operator SCNetworkServiceRef(void* pointer) => new((nint)pointer);
+    }
+    /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
+    public readonly partial record struct SCNetworkSetRef(nint Handle)
+    {
+        public bool IsNull => Handle == 0;
+        public static implicit operator void*(SCNetworkSetRef value) => (void*)value.Handle;
+        public static explicit operator SCNetworkSetRef(void* pointer) => new((nint)pointer);
+    }
+    /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
+    public readonly partial record struct SCNetworkReachabilityRef(nint Handle)
+    {
+        public bool IsNull => Handle == 0;
+        public static implicit operator void*(SCNetworkReachabilityRef value) => (void*)value.Handle;
+        public static explicit operator SCNetworkReachabilityRef(void* pointer) => new((nint)pointer);
+    }
+    /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
+    public readonly partial record struct SCNetworkConnectionRef(nint Handle)
+    {
+        public bool IsNull => Handle == 0;
+        public static implicit operator void*(SCNetworkConnectionRef value) => (void*)value.Handle;
+        public static explicit operator SCNetworkConnectionRef(void* pointer) => new((nint)pointer);
+    }
     public const uint kSCStatusOK = unchecked((uint)0);
     public const uint kSCStatusFailed = unchecked((uint)1001);
     public const uint kSCStatusInvalidArgument = unchecked((uint)1002);
@@ -123,415 +186,415 @@ public static unsafe partial class SystemConfiguration
     public static ulong SCDynamicStoreGetTypeID() =>
         PommeFrameworksDispatch.call_ulong(ObjCRuntime.Export(ref Cache_SCDynamicStoreGetTypeID.Value, Native.Library, "SCDynamicStoreGetTypeID"), "SCDynamicStoreGetTypeID");
     private static class Cache_SCDynamicStoreCreate { internal static nint Value; }
-    public static void* SCDynamicStoreCreate(void* allocator, void* name, void* callout, SystemConfiguration.SCDynamicStoreContext* context) =>
-        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_SCDynamicStoreCreate.Value, Native.Library, "SCDynamicStoreCreate"), allocator, name, callout, context, "SCDynamicStoreCreate");
+    public static SystemConfiguration.SCDynamicStoreRef SCDynamicStoreCreate(CoreFoundation.CFAllocatorRef allocator, CoreFoundation.CFStringRef name, void* callout, SystemConfiguration.SCDynamicStoreContext* context) =>
+        (SystemConfiguration.SCDynamicStoreRef)PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_SCDynamicStoreCreate.Value, Native.Library, "SCDynamicStoreCreate"), allocator, name, callout, context, "SCDynamicStoreCreate");
     private static class Cache_SCDynamicStoreCreateWithOptions { internal static nint Value; }
-    public static void* SCDynamicStoreCreateWithOptions(void* allocator, void* name, void* storeOptions, void* callout, SystemConfiguration.SCDynamicStoreContext* context) =>
-        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_SCDynamicStoreCreateWithOptions.Value, Native.Library, "SCDynamicStoreCreateWithOptions"), allocator, name, storeOptions, callout, context, "SCDynamicStoreCreateWithOptions");
+    public static SystemConfiguration.SCDynamicStoreRef SCDynamicStoreCreateWithOptions(CoreFoundation.CFAllocatorRef allocator, CoreFoundation.CFStringRef name, CoreFoundation.CFDictionaryRef storeOptions, void* callout, SystemConfiguration.SCDynamicStoreContext* context) =>
+        (SystemConfiguration.SCDynamicStoreRef)PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_SCDynamicStoreCreateWithOptions.Value, Native.Library, "SCDynamicStoreCreateWithOptions"), allocator, name, storeOptions, callout, context, "SCDynamicStoreCreateWithOptions");
     private static class Cache_SCDynamicStoreCreateRunLoopSource { internal static nint Value; }
-    public static void* SCDynamicStoreCreateRunLoopSource(void* allocator, void* store, long order) =>
-        PommeFrameworksDispatch.call_ptr_ptr_long_ptr(ObjCRuntime.Export(ref Cache_SCDynamicStoreCreateRunLoopSource.Value, Native.Library, "SCDynamicStoreCreateRunLoopSource"), allocator, store, order, "SCDynamicStoreCreateRunLoopSource");
+    public static CoreFoundation.CFRunLoopSourceRef SCDynamicStoreCreateRunLoopSource(CoreFoundation.CFAllocatorRef allocator, SystemConfiguration.SCDynamicStoreRef store, long order) =>
+        (CoreFoundation.CFRunLoopSourceRef)PommeFrameworksDispatch.call_ptr_ptr_long_ptr(ObjCRuntime.Export(ref Cache_SCDynamicStoreCreateRunLoopSource.Value, Native.Library, "SCDynamicStoreCreateRunLoopSource"), allocator, store, order, "SCDynamicStoreCreateRunLoopSource");
     private static class Cache_SCDynamicStoreSetDispatchQueue { internal static nint Value; }
-    public static byte SCDynamicStoreSetDispatchQueue(void* store, ObjCRuntime.NSObject queue) =>
+    public static byte SCDynamicStoreSetDispatchQueue(SystemConfiguration.SCDynamicStoreRef store, ObjCRuntime.NSObject queue) =>
         PommeFrameworksDispatch.call_ptr_nint_byte(ObjCRuntime.Export(ref Cache_SCDynamicStoreSetDispatchQueue.Value, Native.Library, "SCDynamicStoreSetDispatchQueue"), store, queue.Handle, "SCDynamicStoreSetDispatchQueue");
     private static class Cache_SCDynamicStoreCopyKeyList { internal static nint Value; }
-    public static void* SCDynamicStoreCopyKeyList(void* store, void* pattern) =>
-        PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_SCDynamicStoreCopyKeyList.Value, Native.Library, "SCDynamicStoreCopyKeyList"), store, pattern, "SCDynamicStoreCopyKeyList");
+    public static CoreFoundation.CFArrayRef SCDynamicStoreCopyKeyList(SystemConfiguration.SCDynamicStoreRef store, CoreFoundation.CFStringRef pattern) =>
+        (CoreFoundation.CFArrayRef)PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_SCDynamicStoreCopyKeyList.Value, Native.Library, "SCDynamicStoreCopyKeyList"), store, pattern, "SCDynamicStoreCopyKeyList");
     private static class Cache_SCDynamicStoreAddValue { internal static nint Value; }
-    public static byte SCDynamicStoreAddValue(void* store, void* key, void* value) =>
+    public static byte SCDynamicStoreAddValue(SystemConfiguration.SCDynamicStoreRef store, CoreFoundation.CFStringRef key, void* value) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_SCDynamicStoreAddValue.Value, Native.Library, "SCDynamicStoreAddValue"), store, key, value, "SCDynamicStoreAddValue");
     private static class Cache_SCDynamicStoreAddTemporaryValue { internal static nint Value; }
-    public static byte SCDynamicStoreAddTemporaryValue(void* store, void* key, void* value) =>
+    public static byte SCDynamicStoreAddTemporaryValue(SystemConfiguration.SCDynamicStoreRef store, CoreFoundation.CFStringRef key, void* value) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_SCDynamicStoreAddTemporaryValue.Value, Native.Library, "SCDynamicStoreAddTemporaryValue"), store, key, value, "SCDynamicStoreAddTemporaryValue");
     private static class Cache_SCDynamicStoreCopyValue { internal static nint Value; }
-    public static void* SCDynamicStoreCopyValue(void* store, void* key) =>
+    public static void* SCDynamicStoreCopyValue(SystemConfiguration.SCDynamicStoreRef store, CoreFoundation.CFStringRef key) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_SCDynamicStoreCopyValue.Value, Native.Library, "SCDynamicStoreCopyValue"), store, key, "SCDynamicStoreCopyValue");
     private static class Cache_SCDynamicStoreCopyMultiple { internal static nint Value; }
-    public static void* SCDynamicStoreCopyMultiple(void* store, void* keys, void* patterns) =>
-        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_SCDynamicStoreCopyMultiple.Value, Native.Library, "SCDynamicStoreCopyMultiple"), store, keys, patterns, "SCDynamicStoreCopyMultiple");
+    public static CoreFoundation.CFDictionaryRef SCDynamicStoreCopyMultiple(SystemConfiguration.SCDynamicStoreRef store, CoreFoundation.CFArrayRef keys, CoreFoundation.CFArrayRef patterns) =>
+        (CoreFoundation.CFDictionaryRef)PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_SCDynamicStoreCopyMultiple.Value, Native.Library, "SCDynamicStoreCopyMultiple"), store, keys, patterns, "SCDynamicStoreCopyMultiple");
     private static class Cache_SCDynamicStoreSetValue { internal static nint Value; }
-    public static byte SCDynamicStoreSetValue(void* store, void* key, void* value) =>
+    public static byte SCDynamicStoreSetValue(SystemConfiguration.SCDynamicStoreRef store, CoreFoundation.CFStringRef key, void* value) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_SCDynamicStoreSetValue.Value, Native.Library, "SCDynamicStoreSetValue"), store, key, value, "SCDynamicStoreSetValue");
     private static class Cache_SCDynamicStoreSetMultiple { internal static nint Value; }
-    public static byte SCDynamicStoreSetMultiple(void* store, void* keysToSet, void* keysToRemove, void* keysToNotify) =>
+    public static byte SCDynamicStoreSetMultiple(SystemConfiguration.SCDynamicStoreRef store, CoreFoundation.CFDictionaryRef keysToSet, CoreFoundation.CFArrayRef keysToRemove, CoreFoundation.CFArrayRef keysToNotify) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_SCDynamicStoreSetMultiple.Value, Native.Library, "SCDynamicStoreSetMultiple"), store, keysToSet, keysToRemove, keysToNotify, "SCDynamicStoreSetMultiple");
     private static class Cache_SCDynamicStoreRemoveValue { internal static nint Value; }
-    public static byte SCDynamicStoreRemoveValue(void* store, void* key) =>
+    public static byte SCDynamicStoreRemoveValue(SystemConfiguration.SCDynamicStoreRef store, CoreFoundation.CFStringRef key) =>
         PommeFrameworksDispatch.call_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_SCDynamicStoreRemoveValue.Value, Native.Library, "SCDynamicStoreRemoveValue"), store, key, "SCDynamicStoreRemoveValue");
     private static class Cache_SCDynamicStoreNotifyValue { internal static nint Value; }
-    public static byte SCDynamicStoreNotifyValue(void* store, void* key) =>
+    public static byte SCDynamicStoreNotifyValue(SystemConfiguration.SCDynamicStoreRef store, CoreFoundation.CFStringRef key) =>
         PommeFrameworksDispatch.call_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_SCDynamicStoreNotifyValue.Value, Native.Library, "SCDynamicStoreNotifyValue"), store, key, "SCDynamicStoreNotifyValue");
     private static class Cache_SCDynamicStoreSetNotificationKeys { internal static nint Value; }
-    public static byte SCDynamicStoreSetNotificationKeys(void* store, void* keys, void* patterns) =>
+    public static byte SCDynamicStoreSetNotificationKeys(SystemConfiguration.SCDynamicStoreRef store, CoreFoundation.CFArrayRef keys, CoreFoundation.CFArrayRef patterns) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_SCDynamicStoreSetNotificationKeys.Value, Native.Library, "SCDynamicStoreSetNotificationKeys"), store, keys, patterns, "SCDynamicStoreSetNotificationKeys");
     private static class Cache_SCDynamicStoreCopyNotifiedKeys { internal static nint Value; }
-    public static void* SCDynamicStoreCopyNotifiedKeys(void* store) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SCDynamicStoreCopyNotifiedKeys.Value, Native.Library, "SCDynamicStoreCopyNotifiedKeys"), store, "SCDynamicStoreCopyNotifiedKeys");
+    public static CoreFoundation.CFArrayRef SCDynamicStoreCopyNotifiedKeys(SystemConfiguration.SCDynamicStoreRef store) =>
+        (CoreFoundation.CFArrayRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SCDynamicStoreCopyNotifiedKeys.Value, Native.Library, "SCDynamicStoreCopyNotifiedKeys"), store, "SCDynamicStoreCopyNotifiedKeys");
     private static class Cache_SCDynamicStoreKeyCreateNetworkGlobalEntity { internal static nint Value; }
-    public static void* SCDynamicStoreKeyCreateNetworkGlobalEntity(void* allocator, void* domain, void* entity) =>
-        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_SCDynamicStoreKeyCreateNetworkGlobalEntity.Value, Native.Library, "SCDynamicStoreKeyCreateNetworkGlobalEntity"), allocator, domain, entity, "SCDynamicStoreKeyCreateNetworkGlobalEntity");
+    public static CoreFoundation.CFStringRef SCDynamicStoreKeyCreateNetworkGlobalEntity(CoreFoundation.CFAllocatorRef allocator, CoreFoundation.CFStringRef domain, CoreFoundation.CFStringRef entity) =>
+        (CoreFoundation.CFStringRef)PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_SCDynamicStoreKeyCreateNetworkGlobalEntity.Value, Native.Library, "SCDynamicStoreKeyCreateNetworkGlobalEntity"), allocator, domain, entity, "SCDynamicStoreKeyCreateNetworkGlobalEntity");
     private static class Cache_SCDynamicStoreKeyCreateNetworkInterface { internal static nint Value; }
-    public static void* SCDynamicStoreKeyCreateNetworkInterface(void* allocator, void* domain) =>
-        PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_SCDynamicStoreKeyCreateNetworkInterface.Value, Native.Library, "SCDynamicStoreKeyCreateNetworkInterface"), allocator, domain, "SCDynamicStoreKeyCreateNetworkInterface");
+    public static CoreFoundation.CFStringRef SCDynamicStoreKeyCreateNetworkInterface(CoreFoundation.CFAllocatorRef allocator, CoreFoundation.CFStringRef domain) =>
+        (CoreFoundation.CFStringRef)PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_SCDynamicStoreKeyCreateNetworkInterface.Value, Native.Library, "SCDynamicStoreKeyCreateNetworkInterface"), allocator, domain, "SCDynamicStoreKeyCreateNetworkInterface");
     private static class Cache_SCDynamicStoreKeyCreateNetworkInterfaceEntity { internal static nint Value; }
-    public static void* SCDynamicStoreKeyCreateNetworkInterfaceEntity(void* allocator, void* domain, void* ifname, void* entity) =>
-        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_SCDynamicStoreKeyCreateNetworkInterfaceEntity.Value, Native.Library, "SCDynamicStoreKeyCreateNetworkInterfaceEntity"), allocator, domain, ifname, entity, "SCDynamicStoreKeyCreateNetworkInterfaceEntity");
+    public static CoreFoundation.CFStringRef SCDynamicStoreKeyCreateNetworkInterfaceEntity(CoreFoundation.CFAllocatorRef allocator, CoreFoundation.CFStringRef domain, CoreFoundation.CFStringRef ifname, CoreFoundation.CFStringRef entity) =>
+        (CoreFoundation.CFStringRef)PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_SCDynamicStoreKeyCreateNetworkInterfaceEntity.Value, Native.Library, "SCDynamicStoreKeyCreateNetworkInterfaceEntity"), allocator, domain, ifname, entity, "SCDynamicStoreKeyCreateNetworkInterfaceEntity");
     private static class Cache_SCDynamicStoreKeyCreateNetworkServiceEntity { internal static nint Value; }
-    public static void* SCDynamicStoreKeyCreateNetworkServiceEntity(void* allocator, void* domain, void* serviceID, void* entity) =>
-        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_SCDynamicStoreKeyCreateNetworkServiceEntity.Value, Native.Library, "SCDynamicStoreKeyCreateNetworkServiceEntity"), allocator, domain, serviceID, entity, "SCDynamicStoreKeyCreateNetworkServiceEntity");
+    public static CoreFoundation.CFStringRef SCDynamicStoreKeyCreateNetworkServiceEntity(CoreFoundation.CFAllocatorRef allocator, CoreFoundation.CFStringRef domain, CoreFoundation.CFStringRef serviceID, CoreFoundation.CFStringRef entity) =>
+        (CoreFoundation.CFStringRef)PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_SCDynamicStoreKeyCreateNetworkServiceEntity.Value, Native.Library, "SCDynamicStoreKeyCreateNetworkServiceEntity"), allocator, domain, serviceID, entity, "SCDynamicStoreKeyCreateNetworkServiceEntity");
     private static class Cache_SCDynamicStoreKeyCreateComputerName { internal static nint Value; }
-    public static void* SCDynamicStoreKeyCreateComputerName(void* allocator) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SCDynamicStoreKeyCreateComputerName.Value, Native.Library, "SCDynamicStoreKeyCreateComputerName"), allocator, "SCDynamicStoreKeyCreateComputerName");
+    public static CoreFoundation.CFStringRef SCDynamicStoreKeyCreateComputerName(CoreFoundation.CFAllocatorRef allocator) =>
+        (CoreFoundation.CFStringRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SCDynamicStoreKeyCreateComputerName.Value, Native.Library, "SCDynamicStoreKeyCreateComputerName"), allocator, "SCDynamicStoreKeyCreateComputerName");
     private static class Cache_SCDynamicStoreKeyCreateConsoleUser { internal static nint Value; }
-    public static void* SCDynamicStoreKeyCreateConsoleUser(void* allocator) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SCDynamicStoreKeyCreateConsoleUser.Value, Native.Library, "SCDynamicStoreKeyCreateConsoleUser"), allocator, "SCDynamicStoreKeyCreateConsoleUser");
+    public static CoreFoundation.CFStringRef SCDynamicStoreKeyCreateConsoleUser(CoreFoundation.CFAllocatorRef allocator) =>
+        (CoreFoundation.CFStringRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SCDynamicStoreKeyCreateConsoleUser.Value, Native.Library, "SCDynamicStoreKeyCreateConsoleUser"), allocator, "SCDynamicStoreKeyCreateConsoleUser");
     private static class Cache_SCDynamicStoreKeyCreateHostNames { internal static nint Value; }
-    public static void* SCDynamicStoreKeyCreateHostNames(void* allocator) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SCDynamicStoreKeyCreateHostNames.Value, Native.Library, "SCDynamicStoreKeyCreateHostNames"), allocator, "SCDynamicStoreKeyCreateHostNames");
+    public static CoreFoundation.CFStringRef SCDynamicStoreKeyCreateHostNames(CoreFoundation.CFAllocatorRef allocator) =>
+        (CoreFoundation.CFStringRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SCDynamicStoreKeyCreateHostNames.Value, Native.Library, "SCDynamicStoreKeyCreateHostNames"), allocator, "SCDynamicStoreKeyCreateHostNames");
     private static class Cache_SCDynamicStoreKeyCreateLocation { internal static nint Value; }
-    public static void* SCDynamicStoreKeyCreateLocation(void* allocator) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SCDynamicStoreKeyCreateLocation.Value, Native.Library, "SCDynamicStoreKeyCreateLocation"), allocator, "SCDynamicStoreKeyCreateLocation");
+    public static CoreFoundation.CFStringRef SCDynamicStoreKeyCreateLocation(CoreFoundation.CFAllocatorRef allocator) =>
+        (CoreFoundation.CFStringRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SCDynamicStoreKeyCreateLocation.Value, Native.Library, "SCDynamicStoreKeyCreateLocation"), allocator, "SCDynamicStoreKeyCreateLocation");
     private static class Cache_SCDynamicStoreKeyCreateProxies { internal static nint Value; }
-    public static void* SCDynamicStoreKeyCreateProxies(void* allocator) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SCDynamicStoreKeyCreateProxies.Value, Native.Library, "SCDynamicStoreKeyCreateProxies"), allocator, "SCDynamicStoreKeyCreateProxies");
+    public static CoreFoundation.CFStringRef SCDynamicStoreKeyCreateProxies(CoreFoundation.CFAllocatorRef allocator) =>
+        (CoreFoundation.CFStringRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SCDynamicStoreKeyCreateProxies.Value, Native.Library, "SCDynamicStoreKeyCreateProxies"), allocator, "SCDynamicStoreKeyCreateProxies");
     private static class Cache_SCDynamicStoreCopyComputerName { internal static nint Value; }
-    public static void* SCDynamicStoreCopyComputerName(void* store, uint* nameEncoding) =>
-        PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_SCDynamicStoreCopyComputerName.Value, Native.Library, "SCDynamicStoreCopyComputerName"), store, nameEncoding, "SCDynamicStoreCopyComputerName");
+    public static CoreFoundation.CFStringRef SCDynamicStoreCopyComputerName(SystemConfiguration.SCDynamicStoreRef store, uint* nameEncoding) =>
+        (CoreFoundation.CFStringRef)PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_SCDynamicStoreCopyComputerName.Value, Native.Library, "SCDynamicStoreCopyComputerName"), store, nameEncoding, "SCDynamicStoreCopyComputerName");
     private static class Cache_SCDynamicStoreCopyConsoleUser { internal static nint Value; }
-    public static void* SCDynamicStoreCopyConsoleUser(void* store, uint* uid, uint* gid) =>
-        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_SCDynamicStoreCopyConsoleUser.Value, Native.Library, "SCDynamicStoreCopyConsoleUser"), store, uid, gid, "SCDynamicStoreCopyConsoleUser");
+    public static CoreFoundation.CFStringRef SCDynamicStoreCopyConsoleUser(SystemConfiguration.SCDynamicStoreRef store, uint* uid, uint* gid) =>
+        (CoreFoundation.CFStringRef)PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_SCDynamicStoreCopyConsoleUser.Value, Native.Library, "SCDynamicStoreCopyConsoleUser"), store, uid, gid, "SCDynamicStoreCopyConsoleUser");
     private static class Cache_SCDynamicStoreCopyLocalHostName { internal static nint Value; }
-    public static void* SCDynamicStoreCopyLocalHostName(void* store) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SCDynamicStoreCopyLocalHostName.Value, Native.Library, "SCDynamicStoreCopyLocalHostName"), store, "SCDynamicStoreCopyLocalHostName");
+    public static CoreFoundation.CFStringRef SCDynamicStoreCopyLocalHostName(SystemConfiguration.SCDynamicStoreRef store) =>
+        (CoreFoundation.CFStringRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SCDynamicStoreCopyLocalHostName.Value, Native.Library, "SCDynamicStoreCopyLocalHostName"), store, "SCDynamicStoreCopyLocalHostName");
     private static class Cache_SCDynamicStoreCopyLocation { internal static nint Value; }
-    public static void* SCDynamicStoreCopyLocation(void* store) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SCDynamicStoreCopyLocation.Value, Native.Library, "SCDynamicStoreCopyLocation"), store, "SCDynamicStoreCopyLocation");
+    public static CoreFoundation.CFStringRef SCDynamicStoreCopyLocation(SystemConfiguration.SCDynamicStoreRef store) =>
+        (CoreFoundation.CFStringRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SCDynamicStoreCopyLocation.Value, Native.Library, "SCDynamicStoreCopyLocation"), store, "SCDynamicStoreCopyLocation");
     private static class Cache_SCDynamicStoreCopyProxies { internal static nint Value; }
-    public static void* SCDynamicStoreCopyProxies(void* store) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SCDynamicStoreCopyProxies.Value, Native.Library, "SCDynamicStoreCopyProxies"), store, "SCDynamicStoreCopyProxies");
+    public static CoreFoundation.CFDictionaryRef SCDynamicStoreCopyProxies(SystemConfiguration.SCDynamicStoreRef store) =>
+        (CoreFoundation.CFDictionaryRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SCDynamicStoreCopyProxies.Value, Native.Library, "SCDynamicStoreCopyProxies"), store, "SCDynamicStoreCopyProxies");
     private static class Cache_SCPreferencesGetTypeID { internal static nint Value; }
     public static ulong SCPreferencesGetTypeID() =>
         PommeFrameworksDispatch.call_ulong(ObjCRuntime.Export(ref Cache_SCPreferencesGetTypeID.Value, Native.Library, "SCPreferencesGetTypeID"), "SCPreferencesGetTypeID");
     private static class Cache_SCPreferencesCreate { internal static nint Value; }
-    public static void* SCPreferencesCreate(void* allocator, void* name, void* prefsID) =>
-        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_SCPreferencesCreate.Value, Native.Library, "SCPreferencesCreate"), allocator, name, prefsID, "SCPreferencesCreate");
+    public static SystemConfiguration.SCPreferencesRef SCPreferencesCreate(CoreFoundation.CFAllocatorRef allocator, CoreFoundation.CFStringRef name, CoreFoundation.CFStringRef prefsID) =>
+        (SystemConfiguration.SCPreferencesRef)PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_SCPreferencesCreate.Value, Native.Library, "SCPreferencesCreate"), allocator, name, prefsID, "SCPreferencesCreate");
     private static class Cache_SCPreferencesCreateWithAuthorization { internal static nint Value; }
-    public static void* SCPreferencesCreateWithAuthorization(void* allocator, void* name, void* prefsID, void* authorization) =>
-        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_SCPreferencesCreateWithAuthorization.Value, Native.Library, "SCPreferencesCreateWithAuthorization"), allocator, name, prefsID, authorization, "SCPreferencesCreateWithAuthorization");
+    public static SystemConfiguration.SCPreferencesRef SCPreferencesCreateWithAuthorization(CoreFoundation.CFAllocatorRef allocator, CoreFoundation.CFStringRef name, CoreFoundation.CFStringRef prefsID, Security.AuthorizationRef authorization) =>
+        (SystemConfiguration.SCPreferencesRef)PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_SCPreferencesCreateWithAuthorization.Value, Native.Library, "SCPreferencesCreateWithAuthorization"), allocator, name, prefsID, authorization, "SCPreferencesCreateWithAuthorization");
     private static class Cache_SCPreferencesLock { internal static nint Value; }
-    public static byte SCPreferencesLock(void* prefs, byte wait) =>
+    public static byte SCPreferencesLock(SystemConfiguration.SCPreferencesRef prefs, byte wait) =>
         PommeFrameworksDispatch.call_ptr_byte_byte(ObjCRuntime.Export(ref Cache_SCPreferencesLock.Value, Native.Library, "SCPreferencesLock"), prefs, wait, "SCPreferencesLock");
     private static class Cache_SCPreferencesCommitChanges { internal static nint Value; }
-    public static byte SCPreferencesCommitChanges(void* prefs) =>
+    public static byte SCPreferencesCommitChanges(SystemConfiguration.SCPreferencesRef prefs) =>
         PommeFrameworksDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_SCPreferencesCommitChanges.Value, Native.Library, "SCPreferencesCommitChanges"), prefs, "SCPreferencesCommitChanges");
     private static class Cache_SCPreferencesApplyChanges { internal static nint Value; }
-    public static byte SCPreferencesApplyChanges(void* prefs) =>
+    public static byte SCPreferencesApplyChanges(SystemConfiguration.SCPreferencesRef prefs) =>
         PommeFrameworksDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_SCPreferencesApplyChanges.Value, Native.Library, "SCPreferencesApplyChanges"), prefs, "SCPreferencesApplyChanges");
     private static class Cache_SCPreferencesUnlock { internal static nint Value; }
-    public static byte SCPreferencesUnlock(void* prefs) =>
+    public static byte SCPreferencesUnlock(SystemConfiguration.SCPreferencesRef prefs) =>
         PommeFrameworksDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_SCPreferencesUnlock.Value, Native.Library, "SCPreferencesUnlock"), prefs, "SCPreferencesUnlock");
     private static class Cache_SCPreferencesGetSignature { internal static nint Value; }
-    public static void* SCPreferencesGetSignature(void* prefs) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SCPreferencesGetSignature.Value, Native.Library, "SCPreferencesGetSignature"), prefs, "SCPreferencesGetSignature");
+    public static CoreFoundation.CFDataRef SCPreferencesGetSignature(SystemConfiguration.SCPreferencesRef prefs) =>
+        (CoreFoundation.CFDataRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SCPreferencesGetSignature.Value, Native.Library, "SCPreferencesGetSignature"), prefs, "SCPreferencesGetSignature");
     private static class Cache_SCPreferencesCopyKeyList { internal static nint Value; }
-    public static void* SCPreferencesCopyKeyList(void* prefs) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SCPreferencesCopyKeyList.Value, Native.Library, "SCPreferencesCopyKeyList"), prefs, "SCPreferencesCopyKeyList");
+    public static CoreFoundation.CFArrayRef SCPreferencesCopyKeyList(SystemConfiguration.SCPreferencesRef prefs) =>
+        (CoreFoundation.CFArrayRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SCPreferencesCopyKeyList.Value, Native.Library, "SCPreferencesCopyKeyList"), prefs, "SCPreferencesCopyKeyList");
     private static class Cache_SCPreferencesGetValue { internal static nint Value; }
-    public static void* SCPreferencesGetValue(void* prefs, void* key) =>
+    public static void* SCPreferencesGetValue(SystemConfiguration.SCPreferencesRef prefs, CoreFoundation.CFStringRef key) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_SCPreferencesGetValue.Value, Native.Library, "SCPreferencesGetValue"), prefs, key, "SCPreferencesGetValue");
     private static class Cache_SCPreferencesAddValue { internal static nint Value; }
-    public static byte SCPreferencesAddValue(void* prefs, void* key, void* value) =>
+    public static byte SCPreferencesAddValue(SystemConfiguration.SCPreferencesRef prefs, CoreFoundation.CFStringRef key, void* value) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_SCPreferencesAddValue.Value, Native.Library, "SCPreferencesAddValue"), prefs, key, value, "SCPreferencesAddValue");
     private static class Cache_SCPreferencesSetValue { internal static nint Value; }
-    public static byte SCPreferencesSetValue(void* prefs, void* key, void* value) =>
+    public static byte SCPreferencesSetValue(SystemConfiguration.SCPreferencesRef prefs, CoreFoundation.CFStringRef key, void* value) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_SCPreferencesSetValue.Value, Native.Library, "SCPreferencesSetValue"), prefs, key, value, "SCPreferencesSetValue");
     private static class Cache_SCPreferencesRemoveValue { internal static nint Value; }
-    public static byte SCPreferencesRemoveValue(void* prefs, void* key) =>
+    public static byte SCPreferencesRemoveValue(SystemConfiguration.SCPreferencesRef prefs, CoreFoundation.CFStringRef key) =>
         PommeFrameworksDispatch.call_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_SCPreferencesRemoveValue.Value, Native.Library, "SCPreferencesRemoveValue"), prefs, key, "SCPreferencesRemoveValue");
     private static class Cache_SCPreferencesSetCallback { internal static nint Value; }
-    public static byte SCPreferencesSetCallback(void* prefs, void* callout, SystemConfiguration.SCPreferencesContext* context) =>
+    public static byte SCPreferencesSetCallback(SystemConfiguration.SCPreferencesRef prefs, void* callout, SystemConfiguration.SCPreferencesContext* context) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_SCPreferencesSetCallback.Value, Native.Library, "SCPreferencesSetCallback"), prefs, callout, context, "SCPreferencesSetCallback");
     private static class Cache_SCPreferencesScheduleWithRunLoop { internal static nint Value; }
-    public static byte SCPreferencesScheduleWithRunLoop(void* prefs, void* runLoop, void* runLoopMode) =>
+    public static byte SCPreferencesScheduleWithRunLoop(SystemConfiguration.SCPreferencesRef prefs, CoreFoundation.CFRunLoopRef runLoop, CoreFoundation.CFStringRef runLoopMode) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_SCPreferencesScheduleWithRunLoop.Value, Native.Library, "SCPreferencesScheduleWithRunLoop"), prefs, runLoop, runLoopMode, "SCPreferencesScheduleWithRunLoop");
     private static class Cache_SCPreferencesUnscheduleFromRunLoop { internal static nint Value; }
-    public static byte SCPreferencesUnscheduleFromRunLoop(void* prefs, void* runLoop, void* runLoopMode) =>
+    public static byte SCPreferencesUnscheduleFromRunLoop(SystemConfiguration.SCPreferencesRef prefs, CoreFoundation.CFRunLoopRef runLoop, CoreFoundation.CFStringRef runLoopMode) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_SCPreferencesUnscheduleFromRunLoop.Value, Native.Library, "SCPreferencesUnscheduleFromRunLoop"), prefs, runLoop, runLoopMode, "SCPreferencesUnscheduleFromRunLoop");
     private static class Cache_SCPreferencesSetDispatchQueue { internal static nint Value; }
-    public static byte SCPreferencesSetDispatchQueue(void* prefs, ObjCRuntime.NSObject queue) =>
+    public static byte SCPreferencesSetDispatchQueue(SystemConfiguration.SCPreferencesRef prefs, ObjCRuntime.NSObject queue) =>
         PommeFrameworksDispatch.call_ptr_nint_byte(ObjCRuntime.Export(ref Cache_SCPreferencesSetDispatchQueue.Value, Native.Library, "SCPreferencesSetDispatchQueue"), prefs, queue.Handle, "SCPreferencesSetDispatchQueue");
     private static class Cache_SCPreferencesSynchronize { internal static nint Value; }
-    public static void SCPreferencesSynchronize(void* prefs) =>
+    public static void SCPreferencesSynchronize(SystemConfiguration.SCPreferencesRef prefs) =>
         PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_SCPreferencesSynchronize.Value, Native.Library, "SCPreferencesSynchronize"), prefs, "SCPreferencesSynchronize");
     private static class Cache_SCPreferencesPathCreateUniqueChild { internal static nint Value; }
-    public static void* SCPreferencesPathCreateUniqueChild(void* prefs, void* prefix) =>
-        PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_SCPreferencesPathCreateUniqueChild.Value, Native.Library, "SCPreferencesPathCreateUniqueChild"), prefs, prefix, "SCPreferencesPathCreateUniqueChild");
+    public static CoreFoundation.CFStringRef SCPreferencesPathCreateUniqueChild(SystemConfiguration.SCPreferencesRef prefs, CoreFoundation.CFStringRef prefix) =>
+        (CoreFoundation.CFStringRef)PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_SCPreferencesPathCreateUniqueChild.Value, Native.Library, "SCPreferencesPathCreateUniqueChild"), prefs, prefix, "SCPreferencesPathCreateUniqueChild");
     private static class Cache_SCPreferencesPathGetValue { internal static nint Value; }
-    public static void* SCPreferencesPathGetValue(void* prefs, void* path) =>
-        PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_SCPreferencesPathGetValue.Value, Native.Library, "SCPreferencesPathGetValue"), prefs, path, "SCPreferencesPathGetValue");
+    public static CoreFoundation.CFDictionaryRef SCPreferencesPathGetValue(SystemConfiguration.SCPreferencesRef prefs, CoreFoundation.CFStringRef path) =>
+        (CoreFoundation.CFDictionaryRef)PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_SCPreferencesPathGetValue.Value, Native.Library, "SCPreferencesPathGetValue"), prefs, path, "SCPreferencesPathGetValue");
     private static class Cache_SCPreferencesPathGetLink { internal static nint Value; }
-    public static void* SCPreferencesPathGetLink(void* prefs, void* path) =>
-        PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_SCPreferencesPathGetLink.Value, Native.Library, "SCPreferencesPathGetLink"), prefs, path, "SCPreferencesPathGetLink");
+    public static CoreFoundation.CFStringRef SCPreferencesPathGetLink(SystemConfiguration.SCPreferencesRef prefs, CoreFoundation.CFStringRef path) =>
+        (CoreFoundation.CFStringRef)PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_SCPreferencesPathGetLink.Value, Native.Library, "SCPreferencesPathGetLink"), prefs, path, "SCPreferencesPathGetLink");
     private static class Cache_SCPreferencesPathSetValue { internal static nint Value; }
-    public static byte SCPreferencesPathSetValue(void* prefs, void* path, void* value) =>
+    public static byte SCPreferencesPathSetValue(SystemConfiguration.SCPreferencesRef prefs, CoreFoundation.CFStringRef path, CoreFoundation.CFDictionaryRef value) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_SCPreferencesPathSetValue.Value, Native.Library, "SCPreferencesPathSetValue"), prefs, path, value, "SCPreferencesPathSetValue");
     private static class Cache_SCPreferencesPathSetLink { internal static nint Value; }
-    public static byte SCPreferencesPathSetLink(void* prefs, void* path, void* link) =>
+    public static byte SCPreferencesPathSetLink(SystemConfiguration.SCPreferencesRef prefs, CoreFoundation.CFStringRef path, CoreFoundation.CFStringRef link) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_SCPreferencesPathSetLink.Value, Native.Library, "SCPreferencesPathSetLink"), prefs, path, link, "SCPreferencesPathSetLink");
     private static class Cache_SCPreferencesPathRemoveValue { internal static nint Value; }
-    public static byte SCPreferencesPathRemoveValue(void* prefs, void* path) =>
+    public static byte SCPreferencesPathRemoveValue(SystemConfiguration.SCPreferencesRef prefs, CoreFoundation.CFStringRef path) =>
         PommeFrameworksDispatch.call_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_SCPreferencesPathRemoveValue.Value, Native.Library, "SCPreferencesPathRemoveValue"), prefs, path, "SCPreferencesPathRemoveValue");
     private static class Cache_SCPreferencesSetComputerName { internal static nint Value; }
-    public static byte SCPreferencesSetComputerName(void* prefs, void* name, uint nameEncoding) =>
+    public static byte SCPreferencesSetComputerName(SystemConfiguration.SCPreferencesRef prefs, CoreFoundation.CFStringRef name, uint nameEncoding) =>
         PommeFrameworksDispatch.call_ptr_ptr_uint_byte(ObjCRuntime.Export(ref Cache_SCPreferencesSetComputerName.Value, Native.Library, "SCPreferencesSetComputerName"), prefs, name, nameEncoding, "SCPreferencesSetComputerName");
     private static class Cache_SCPreferencesSetLocalHostName { internal static nint Value; }
-    public static byte SCPreferencesSetLocalHostName(void* prefs, void* name) =>
+    public static byte SCPreferencesSetLocalHostName(SystemConfiguration.SCPreferencesRef prefs, CoreFoundation.CFStringRef name) =>
         PommeFrameworksDispatch.call_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_SCPreferencesSetLocalHostName.Value, Native.Library, "SCPreferencesSetLocalHostName"), prefs, name, "SCPreferencesSetLocalHostName");
     private static class Cache_SCNetworkInterfaceGetTypeID { internal static nint Value; }
     public static ulong SCNetworkInterfaceGetTypeID() =>
         PommeFrameworksDispatch.call_ulong(ObjCRuntime.Export(ref Cache_SCNetworkInterfaceGetTypeID.Value, Native.Library, "SCNetworkInterfaceGetTypeID"), "SCNetworkInterfaceGetTypeID");
     private static class Cache_SCNetworkInterfaceCopyAll { internal static nint Value; }
-    public static void* SCNetworkInterfaceCopyAll() =>
-        PommeFrameworksDispatch.call_ptr(ObjCRuntime.Export(ref Cache_SCNetworkInterfaceCopyAll.Value, Native.Library, "SCNetworkInterfaceCopyAll"), "SCNetworkInterfaceCopyAll");
+    public static CoreFoundation.CFArrayRef SCNetworkInterfaceCopyAll() =>
+        (CoreFoundation.CFArrayRef)PommeFrameworksDispatch.call_ptr(ObjCRuntime.Export(ref Cache_SCNetworkInterfaceCopyAll.Value, Native.Library, "SCNetworkInterfaceCopyAll"), "SCNetworkInterfaceCopyAll");
     private static class Cache_SCNetworkInterfaceGetSupportedInterfaceTypes { internal static nint Value; }
-    public static void* SCNetworkInterfaceGetSupportedInterfaceTypes(void* @interface) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SCNetworkInterfaceGetSupportedInterfaceTypes.Value, Native.Library, "SCNetworkInterfaceGetSupportedInterfaceTypes"), @interface, "SCNetworkInterfaceGetSupportedInterfaceTypes");
+    public static CoreFoundation.CFArrayRef SCNetworkInterfaceGetSupportedInterfaceTypes(SystemConfiguration.SCNetworkInterfaceRef @interface) =>
+        (CoreFoundation.CFArrayRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SCNetworkInterfaceGetSupportedInterfaceTypes.Value, Native.Library, "SCNetworkInterfaceGetSupportedInterfaceTypes"), @interface, "SCNetworkInterfaceGetSupportedInterfaceTypes");
     private static class Cache_SCNetworkInterfaceGetSupportedProtocolTypes { internal static nint Value; }
-    public static void* SCNetworkInterfaceGetSupportedProtocolTypes(void* @interface) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SCNetworkInterfaceGetSupportedProtocolTypes.Value, Native.Library, "SCNetworkInterfaceGetSupportedProtocolTypes"), @interface, "SCNetworkInterfaceGetSupportedProtocolTypes");
+    public static CoreFoundation.CFArrayRef SCNetworkInterfaceGetSupportedProtocolTypes(SystemConfiguration.SCNetworkInterfaceRef @interface) =>
+        (CoreFoundation.CFArrayRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SCNetworkInterfaceGetSupportedProtocolTypes.Value, Native.Library, "SCNetworkInterfaceGetSupportedProtocolTypes"), @interface, "SCNetworkInterfaceGetSupportedProtocolTypes");
     private static class Cache_SCNetworkInterfaceCreateWithInterface { internal static nint Value; }
-    public static void* SCNetworkInterfaceCreateWithInterface(void* @interface, void* interfaceType) =>
-        PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_SCNetworkInterfaceCreateWithInterface.Value, Native.Library, "SCNetworkInterfaceCreateWithInterface"), @interface, interfaceType, "SCNetworkInterfaceCreateWithInterface");
+    public static SystemConfiguration.SCNetworkInterfaceRef SCNetworkInterfaceCreateWithInterface(SystemConfiguration.SCNetworkInterfaceRef @interface, CoreFoundation.CFStringRef interfaceType) =>
+        (SystemConfiguration.SCNetworkInterfaceRef)PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_SCNetworkInterfaceCreateWithInterface.Value, Native.Library, "SCNetworkInterfaceCreateWithInterface"), @interface, interfaceType, "SCNetworkInterfaceCreateWithInterface");
     private static class Cache_SCNetworkInterfaceGetBSDName { internal static nint Value; }
-    public static void* SCNetworkInterfaceGetBSDName(void* @interface) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SCNetworkInterfaceGetBSDName.Value, Native.Library, "SCNetworkInterfaceGetBSDName"), @interface, "SCNetworkInterfaceGetBSDName");
+    public static CoreFoundation.CFStringRef SCNetworkInterfaceGetBSDName(SystemConfiguration.SCNetworkInterfaceRef @interface) =>
+        (CoreFoundation.CFStringRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SCNetworkInterfaceGetBSDName.Value, Native.Library, "SCNetworkInterfaceGetBSDName"), @interface, "SCNetworkInterfaceGetBSDName");
     private static class Cache_SCNetworkInterfaceGetConfiguration { internal static nint Value; }
-    public static void* SCNetworkInterfaceGetConfiguration(void* @interface) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SCNetworkInterfaceGetConfiguration.Value, Native.Library, "SCNetworkInterfaceGetConfiguration"), @interface, "SCNetworkInterfaceGetConfiguration");
+    public static CoreFoundation.CFDictionaryRef SCNetworkInterfaceGetConfiguration(SystemConfiguration.SCNetworkInterfaceRef @interface) =>
+        (CoreFoundation.CFDictionaryRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SCNetworkInterfaceGetConfiguration.Value, Native.Library, "SCNetworkInterfaceGetConfiguration"), @interface, "SCNetworkInterfaceGetConfiguration");
     private static class Cache_SCNetworkInterfaceGetExtendedConfiguration { internal static nint Value; }
-    public static void* SCNetworkInterfaceGetExtendedConfiguration(void* @interface, void* extendedType) =>
-        PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_SCNetworkInterfaceGetExtendedConfiguration.Value, Native.Library, "SCNetworkInterfaceGetExtendedConfiguration"), @interface, extendedType, "SCNetworkInterfaceGetExtendedConfiguration");
+    public static CoreFoundation.CFDictionaryRef SCNetworkInterfaceGetExtendedConfiguration(SystemConfiguration.SCNetworkInterfaceRef @interface, CoreFoundation.CFStringRef extendedType) =>
+        (CoreFoundation.CFDictionaryRef)PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_SCNetworkInterfaceGetExtendedConfiguration.Value, Native.Library, "SCNetworkInterfaceGetExtendedConfiguration"), @interface, extendedType, "SCNetworkInterfaceGetExtendedConfiguration");
     private static class Cache_SCNetworkInterfaceGetHardwareAddressString { internal static nint Value; }
-    public static void* SCNetworkInterfaceGetHardwareAddressString(void* @interface) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SCNetworkInterfaceGetHardwareAddressString.Value, Native.Library, "SCNetworkInterfaceGetHardwareAddressString"), @interface, "SCNetworkInterfaceGetHardwareAddressString");
+    public static CoreFoundation.CFStringRef SCNetworkInterfaceGetHardwareAddressString(SystemConfiguration.SCNetworkInterfaceRef @interface) =>
+        (CoreFoundation.CFStringRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SCNetworkInterfaceGetHardwareAddressString.Value, Native.Library, "SCNetworkInterfaceGetHardwareAddressString"), @interface, "SCNetworkInterfaceGetHardwareAddressString");
     private static class Cache_SCNetworkInterfaceGetInterface { internal static nint Value; }
-    public static void* SCNetworkInterfaceGetInterface(void* @interface) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SCNetworkInterfaceGetInterface.Value, Native.Library, "SCNetworkInterfaceGetInterface"), @interface, "SCNetworkInterfaceGetInterface");
+    public static SystemConfiguration.SCNetworkInterfaceRef SCNetworkInterfaceGetInterface(SystemConfiguration.SCNetworkInterfaceRef @interface) =>
+        (SystemConfiguration.SCNetworkInterfaceRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SCNetworkInterfaceGetInterface.Value, Native.Library, "SCNetworkInterfaceGetInterface"), @interface, "SCNetworkInterfaceGetInterface");
     private static class Cache_SCNetworkInterfaceGetInterfaceType { internal static nint Value; }
-    public static void* SCNetworkInterfaceGetInterfaceType(void* @interface) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SCNetworkInterfaceGetInterfaceType.Value, Native.Library, "SCNetworkInterfaceGetInterfaceType"), @interface, "SCNetworkInterfaceGetInterfaceType");
+    public static CoreFoundation.CFStringRef SCNetworkInterfaceGetInterfaceType(SystemConfiguration.SCNetworkInterfaceRef @interface) =>
+        (CoreFoundation.CFStringRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SCNetworkInterfaceGetInterfaceType.Value, Native.Library, "SCNetworkInterfaceGetInterfaceType"), @interface, "SCNetworkInterfaceGetInterfaceType");
     private static class Cache_SCNetworkInterfaceGetLocalizedDisplayName { internal static nint Value; }
-    public static void* SCNetworkInterfaceGetLocalizedDisplayName(void* @interface) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SCNetworkInterfaceGetLocalizedDisplayName.Value, Native.Library, "SCNetworkInterfaceGetLocalizedDisplayName"), @interface, "SCNetworkInterfaceGetLocalizedDisplayName");
+    public static CoreFoundation.CFStringRef SCNetworkInterfaceGetLocalizedDisplayName(SystemConfiguration.SCNetworkInterfaceRef @interface) =>
+        (CoreFoundation.CFStringRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SCNetworkInterfaceGetLocalizedDisplayName.Value, Native.Library, "SCNetworkInterfaceGetLocalizedDisplayName"), @interface, "SCNetworkInterfaceGetLocalizedDisplayName");
     private static class Cache_SCNetworkInterfaceSetConfiguration { internal static nint Value; }
-    public static byte SCNetworkInterfaceSetConfiguration(void* @interface, void* config) =>
+    public static byte SCNetworkInterfaceSetConfiguration(SystemConfiguration.SCNetworkInterfaceRef @interface, CoreFoundation.CFDictionaryRef config) =>
         PommeFrameworksDispatch.call_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_SCNetworkInterfaceSetConfiguration.Value, Native.Library, "SCNetworkInterfaceSetConfiguration"), @interface, config, "SCNetworkInterfaceSetConfiguration");
     private static class Cache_SCNetworkInterfaceSetExtendedConfiguration { internal static nint Value; }
-    public static byte SCNetworkInterfaceSetExtendedConfiguration(void* @interface, void* extendedType, void* config) =>
+    public static byte SCNetworkInterfaceSetExtendedConfiguration(SystemConfiguration.SCNetworkInterfaceRef @interface, CoreFoundation.CFStringRef extendedType, CoreFoundation.CFDictionaryRef config) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_SCNetworkInterfaceSetExtendedConfiguration.Value, Native.Library, "SCNetworkInterfaceSetExtendedConfiguration"), @interface, extendedType, config, "SCNetworkInterfaceSetExtendedConfiguration");
     private static class Cache_SCNetworkInterfaceCopyMediaOptions { internal static nint Value; }
-    public static byte SCNetworkInterfaceCopyMediaOptions(void* @interface, void** current, void** active, void** available, byte filter) =>
+    public static byte SCNetworkInterfaceCopyMediaOptions(SystemConfiguration.SCNetworkInterfaceRef @interface, CoreFoundation.CFDictionaryRef* current, CoreFoundation.CFDictionaryRef* active, CoreFoundation.CFArrayRef* available, byte filter) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_byte_byte(ObjCRuntime.Export(ref Cache_SCNetworkInterfaceCopyMediaOptions.Value, Native.Library, "SCNetworkInterfaceCopyMediaOptions"), @interface, current, active, available, filter, "SCNetworkInterfaceCopyMediaOptions");
     private static class Cache_SCNetworkInterfaceCopyMediaSubTypes { internal static nint Value; }
-    public static void* SCNetworkInterfaceCopyMediaSubTypes(void* available) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SCNetworkInterfaceCopyMediaSubTypes.Value, Native.Library, "SCNetworkInterfaceCopyMediaSubTypes"), available, "SCNetworkInterfaceCopyMediaSubTypes");
+    public static CoreFoundation.CFArrayRef SCNetworkInterfaceCopyMediaSubTypes(CoreFoundation.CFArrayRef available) =>
+        (CoreFoundation.CFArrayRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SCNetworkInterfaceCopyMediaSubTypes.Value, Native.Library, "SCNetworkInterfaceCopyMediaSubTypes"), available, "SCNetworkInterfaceCopyMediaSubTypes");
     private static class Cache_SCNetworkInterfaceCopyMediaSubTypeOptions { internal static nint Value; }
-    public static void* SCNetworkInterfaceCopyMediaSubTypeOptions(void* available, void* subType) =>
-        PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_SCNetworkInterfaceCopyMediaSubTypeOptions.Value, Native.Library, "SCNetworkInterfaceCopyMediaSubTypeOptions"), available, subType, "SCNetworkInterfaceCopyMediaSubTypeOptions");
+    public static CoreFoundation.CFArrayRef SCNetworkInterfaceCopyMediaSubTypeOptions(CoreFoundation.CFArrayRef available, CoreFoundation.CFStringRef subType) =>
+        (CoreFoundation.CFArrayRef)PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_SCNetworkInterfaceCopyMediaSubTypeOptions.Value, Native.Library, "SCNetworkInterfaceCopyMediaSubTypeOptions"), available, subType, "SCNetworkInterfaceCopyMediaSubTypeOptions");
     private static class Cache_SCNetworkInterfaceCopyMTU { internal static nint Value; }
-    public static byte SCNetworkInterfaceCopyMTU(void* @interface, int* mtu_cur, int* mtu_min, int* mtu_max) =>
+    public static byte SCNetworkInterfaceCopyMTU(SystemConfiguration.SCNetworkInterfaceRef @interface, int* mtu_cur, int* mtu_min, int* mtu_max) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_SCNetworkInterfaceCopyMTU.Value, Native.Library, "SCNetworkInterfaceCopyMTU"), @interface, mtu_cur, mtu_min, mtu_max, "SCNetworkInterfaceCopyMTU");
     private static class Cache_SCNetworkInterfaceSetMediaOptions { internal static nint Value; }
-    public static byte SCNetworkInterfaceSetMediaOptions(void* @interface, void* subtype, void* options) =>
+    public static byte SCNetworkInterfaceSetMediaOptions(SystemConfiguration.SCNetworkInterfaceRef @interface, CoreFoundation.CFStringRef subtype, CoreFoundation.CFArrayRef options) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_SCNetworkInterfaceSetMediaOptions.Value, Native.Library, "SCNetworkInterfaceSetMediaOptions"), @interface, subtype, options, "SCNetworkInterfaceSetMediaOptions");
     private static class Cache_SCNetworkInterfaceSetMTU { internal static nint Value; }
-    public static byte SCNetworkInterfaceSetMTU(void* @interface, int mtu) =>
+    public static byte SCNetworkInterfaceSetMTU(SystemConfiguration.SCNetworkInterfaceRef @interface, int mtu) =>
         PommeFrameworksDispatch.call_ptr_int_byte(ObjCRuntime.Export(ref Cache_SCNetworkInterfaceSetMTU.Value, Native.Library, "SCNetworkInterfaceSetMTU"), @interface, mtu, "SCNetworkInterfaceSetMTU");
     private static class Cache_SCNetworkInterfaceForceConfigurationRefresh { internal static nint Value; }
-    public static byte SCNetworkInterfaceForceConfigurationRefresh(void* @interface) =>
+    public static byte SCNetworkInterfaceForceConfigurationRefresh(SystemConfiguration.SCNetworkInterfaceRef @interface) =>
         PommeFrameworksDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_SCNetworkInterfaceForceConfigurationRefresh.Value, Native.Library, "SCNetworkInterfaceForceConfigurationRefresh"), @interface, "SCNetworkInterfaceForceConfigurationRefresh");
     private static class Cache_SCBondInterfaceCopyAll { internal static nint Value; }
-    public static void* SCBondInterfaceCopyAll(void* prefs) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SCBondInterfaceCopyAll.Value, Native.Library, "SCBondInterfaceCopyAll"), prefs, "SCBondInterfaceCopyAll");
+    public static CoreFoundation.CFArrayRef SCBondInterfaceCopyAll(SystemConfiguration.SCPreferencesRef prefs) =>
+        (CoreFoundation.CFArrayRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SCBondInterfaceCopyAll.Value, Native.Library, "SCBondInterfaceCopyAll"), prefs, "SCBondInterfaceCopyAll");
     private static class Cache_SCBondInterfaceCopyAvailableMemberInterfaces { internal static nint Value; }
-    public static void* SCBondInterfaceCopyAvailableMemberInterfaces(void* prefs) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SCBondInterfaceCopyAvailableMemberInterfaces.Value, Native.Library, "SCBondInterfaceCopyAvailableMemberInterfaces"), prefs, "SCBondInterfaceCopyAvailableMemberInterfaces");
+    public static CoreFoundation.CFArrayRef SCBondInterfaceCopyAvailableMemberInterfaces(SystemConfiguration.SCPreferencesRef prefs) =>
+        (CoreFoundation.CFArrayRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SCBondInterfaceCopyAvailableMemberInterfaces.Value, Native.Library, "SCBondInterfaceCopyAvailableMemberInterfaces"), prefs, "SCBondInterfaceCopyAvailableMemberInterfaces");
     private static class Cache_SCBondInterfaceCreate { internal static nint Value; }
-    public static void* SCBondInterfaceCreate(void* prefs) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SCBondInterfaceCreate.Value, Native.Library, "SCBondInterfaceCreate"), prefs, "SCBondInterfaceCreate");
+    public static SystemConfiguration.SCNetworkInterfaceRef SCBondInterfaceCreate(SystemConfiguration.SCPreferencesRef prefs) =>
+        (SystemConfiguration.SCNetworkInterfaceRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SCBondInterfaceCreate.Value, Native.Library, "SCBondInterfaceCreate"), prefs, "SCBondInterfaceCreate");
     private static class Cache_SCBondInterfaceRemove { internal static nint Value; }
-    public static byte SCBondInterfaceRemove(void* bond) =>
+    public static byte SCBondInterfaceRemove(SystemConfiguration.SCNetworkInterfaceRef bond) =>
         PommeFrameworksDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_SCBondInterfaceRemove.Value, Native.Library, "SCBondInterfaceRemove"), bond, "SCBondInterfaceRemove");
     private static class Cache_SCBondInterfaceGetMemberInterfaces { internal static nint Value; }
-    public static void* SCBondInterfaceGetMemberInterfaces(void* bond) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SCBondInterfaceGetMemberInterfaces.Value, Native.Library, "SCBondInterfaceGetMemberInterfaces"), bond, "SCBondInterfaceGetMemberInterfaces");
+    public static CoreFoundation.CFArrayRef SCBondInterfaceGetMemberInterfaces(SystemConfiguration.SCNetworkInterfaceRef bond) =>
+        (CoreFoundation.CFArrayRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SCBondInterfaceGetMemberInterfaces.Value, Native.Library, "SCBondInterfaceGetMemberInterfaces"), bond, "SCBondInterfaceGetMemberInterfaces");
     private static class Cache_SCBondInterfaceGetOptions { internal static nint Value; }
-    public static void* SCBondInterfaceGetOptions(void* bond) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SCBondInterfaceGetOptions.Value, Native.Library, "SCBondInterfaceGetOptions"), bond, "SCBondInterfaceGetOptions");
+    public static CoreFoundation.CFDictionaryRef SCBondInterfaceGetOptions(SystemConfiguration.SCNetworkInterfaceRef bond) =>
+        (CoreFoundation.CFDictionaryRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SCBondInterfaceGetOptions.Value, Native.Library, "SCBondInterfaceGetOptions"), bond, "SCBondInterfaceGetOptions");
     private static class Cache_SCBondInterfaceSetMemberInterfaces { internal static nint Value; }
-    public static byte SCBondInterfaceSetMemberInterfaces(void* bond, void* members) =>
+    public static byte SCBondInterfaceSetMemberInterfaces(SystemConfiguration.SCNetworkInterfaceRef bond, CoreFoundation.CFArrayRef members) =>
         PommeFrameworksDispatch.call_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_SCBondInterfaceSetMemberInterfaces.Value, Native.Library, "SCBondInterfaceSetMemberInterfaces"), bond, members, "SCBondInterfaceSetMemberInterfaces");
     private static class Cache_SCBondInterfaceSetLocalizedDisplayName { internal static nint Value; }
-    public static byte SCBondInterfaceSetLocalizedDisplayName(void* bond, void* newName) =>
+    public static byte SCBondInterfaceSetLocalizedDisplayName(SystemConfiguration.SCNetworkInterfaceRef bond, CoreFoundation.CFStringRef newName) =>
         PommeFrameworksDispatch.call_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_SCBondInterfaceSetLocalizedDisplayName.Value, Native.Library, "SCBondInterfaceSetLocalizedDisplayName"), bond, newName, "SCBondInterfaceSetLocalizedDisplayName");
     private static class Cache_SCBondInterfaceSetOptions { internal static nint Value; }
-    public static byte SCBondInterfaceSetOptions(void* bond, void* newOptions) =>
+    public static byte SCBondInterfaceSetOptions(SystemConfiguration.SCNetworkInterfaceRef bond, CoreFoundation.CFDictionaryRef newOptions) =>
         PommeFrameworksDispatch.call_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_SCBondInterfaceSetOptions.Value, Native.Library, "SCBondInterfaceSetOptions"), bond, newOptions, "SCBondInterfaceSetOptions");
     private static class Cache_SCBondInterfaceCopyStatus { internal static nint Value; }
-    public static void* SCBondInterfaceCopyStatus(void* bond) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SCBondInterfaceCopyStatus.Value, Native.Library, "SCBondInterfaceCopyStatus"), bond, "SCBondInterfaceCopyStatus");
+    public static SystemConfiguration.SCBondStatusRef SCBondInterfaceCopyStatus(SystemConfiguration.SCNetworkInterfaceRef bond) =>
+        (SystemConfiguration.SCBondStatusRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SCBondInterfaceCopyStatus.Value, Native.Library, "SCBondInterfaceCopyStatus"), bond, "SCBondInterfaceCopyStatus");
     private static class Cache_SCBondStatusGetTypeID { internal static nint Value; }
     public static ulong SCBondStatusGetTypeID() =>
         PommeFrameworksDispatch.call_ulong(ObjCRuntime.Export(ref Cache_SCBondStatusGetTypeID.Value, Native.Library, "SCBondStatusGetTypeID"), "SCBondStatusGetTypeID");
     private static class Cache_SCBondStatusGetMemberInterfaces { internal static nint Value; }
-    public static void* SCBondStatusGetMemberInterfaces(void* bondStatus) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SCBondStatusGetMemberInterfaces.Value, Native.Library, "SCBondStatusGetMemberInterfaces"), bondStatus, "SCBondStatusGetMemberInterfaces");
+    public static CoreFoundation.CFArrayRef SCBondStatusGetMemberInterfaces(SystemConfiguration.SCBondStatusRef bondStatus) =>
+        (CoreFoundation.CFArrayRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SCBondStatusGetMemberInterfaces.Value, Native.Library, "SCBondStatusGetMemberInterfaces"), bondStatus, "SCBondStatusGetMemberInterfaces");
     private static class Cache_SCBondStatusGetInterfaceStatus { internal static nint Value; }
-    public static void* SCBondStatusGetInterfaceStatus(void* bondStatus, void* @interface) =>
-        PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_SCBondStatusGetInterfaceStatus.Value, Native.Library, "SCBondStatusGetInterfaceStatus"), bondStatus, @interface, "SCBondStatusGetInterfaceStatus");
+    public static CoreFoundation.CFDictionaryRef SCBondStatusGetInterfaceStatus(SystemConfiguration.SCBondStatusRef bondStatus, SystemConfiguration.SCNetworkInterfaceRef @interface) =>
+        (CoreFoundation.CFDictionaryRef)PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_SCBondStatusGetInterfaceStatus.Value, Native.Library, "SCBondStatusGetInterfaceStatus"), bondStatus, @interface, "SCBondStatusGetInterfaceStatus");
     private static class Cache_SCVLANInterfaceCopyAll { internal static nint Value; }
-    public static void* SCVLANInterfaceCopyAll(void* prefs) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SCVLANInterfaceCopyAll.Value, Native.Library, "SCVLANInterfaceCopyAll"), prefs, "SCVLANInterfaceCopyAll");
+    public static CoreFoundation.CFArrayRef SCVLANInterfaceCopyAll(SystemConfiguration.SCPreferencesRef prefs) =>
+        (CoreFoundation.CFArrayRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SCVLANInterfaceCopyAll.Value, Native.Library, "SCVLANInterfaceCopyAll"), prefs, "SCVLANInterfaceCopyAll");
     private static class Cache_SCVLANInterfaceCopyAvailablePhysicalInterfaces { internal static nint Value; }
-    public static void* SCVLANInterfaceCopyAvailablePhysicalInterfaces() =>
-        PommeFrameworksDispatch.call_ptr(ObjCRuntime.Export(ref Cache_SCVLANInterfaceCopyAvailablePhysicalInterfaces.Value, Native.Library, "SCVLANInterfaceCopyAvailablePhysicalInterfaces"), "SCVLANInterfaceCopyAvailablePhysicalInterfaces");
+    public static CoreFoundation.CFArrayRef SCVLANInterfaceCopyAvailablePhysicalInterfaces() =>
+        (CoreFoundation.CFArrayRef)PommeFrameworksDispatch.call_ptr(ObjCRuntime.Export(ref Cache_SCVLANInterfaceCopyAvailablePhysicalInterfaces.Value, Native.Library, "SCVLANInterfaceCopyAvailablePhysicalInterfaces"), "SCVLANInterfaceCopyAvailablePhysicalInterfaces");
     private static class Cache_SCVLANInterfaceCreate { internal static nint Value; }
-    public static void* SCVLANInterfaceCreate(void* prefs, void* physical, void* tag) =>
-        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_SCVLANInterfaceCreate.Value, Native.Library, "SCVLANInterfaceCreate"), prefs, physical, tag, "SCVLANInterfaceCreate");
+    public static SystemConfiguration.SCNetworkInterfaceRef SCVLANInterfaceCreate(SystemConfiguration.SCPreferencesRef prefs, SystemConfiguration.SCNetworkInterfaceRef physical, CoreFoundation.CFNumberRef tag) =>
+        (SystemConfiguration.SCNetworkInterfaceRef)PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_SCVLANInterfaceCreate.Value, Native.Library, "SCVLANInterfaceCreate"), prefs, physical, tag, "SCVLANInterfaceCreate");
     private static class Cache_SCVLANInterfaceRemove { internal static nint Value; }
-    public static byte SCVLANInterfaceRemove(void* vlan) =>
+    public static byte SCVLANInterfaceRemove(SystemConfiguration.SCNetworkInterfaceRef vlan) =>
         PommeFrameworksDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_SCVLANInterfaceRemove.Value, Native.Library, "SCVLANInterfaceRemove"), vlan, "SCVLANInterfaceRemove");
     private static class Cache_SCVLANInterfaceGetPhysicalInterface { internal static nint Value; }
-    public static void* SCVLANInterfaceGetPhysicalInterface(void* vlan) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SCVLANInterfaceGetPhysicalInterface.Value, Native.Library, "SCVLANInterfaceGetPhysicalInterface"), vlan, "SCVLANInterfaceGetPhysicalInterface");
+    public static SystemConfiguration.SCNetworkInterfaceRef SCVLANInterfaceGetPhysicalInterface(SystemConfiguration.SCNetworkInterfaceRef vlan) =>
+        (SystemConfiguration.SCNetworkInterfaceRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SCVLANInterfaceGetPhysicalInterface.Value, Native.Library, "SCVLANInterfaceGetPhysicalInterface"), vlan, "SCVLANInterfaceGetPhysicalInterface");
     private static class Cache_SCVLANInterfaceGetTag { internal static nint Value; }
-    public static void* SCVLANInterfaceGetTag(void* vlan) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SCVLANInterfaceGetTag.Value, Native.Library, "SCVLANInterfaceGetTag"), vlan, "SCVLANInterfaceGetTag");
+    public static CoreFoundation.CFNumberRef SCVLANInterfaceGetTag(SystemConfiguration.SCNetworkInterfaceRef vlan) =>
+        (CoreFoundation.CFNumberRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SCVLANInterfaceGetTag.Value, Native.Library, "SCVLANInterfaceGetTag"), vlan, "SCVLANInterfaceGetTag");
     private static class Cache_SCVLANInterfaceGetOptions { internal static nint Value; }
-    public static void* SCVLANInterfaceGetOptions(void* vlan) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SCVLANInterfaceGetOptions.Value, Native.Library, "SCVLANInterfaceGetOptions"), vlan, "SCVLANInterfaceGetOptions");
+    public static CoreFoundation.CFDictionaryRef SCVLANInterfaceGetOptions(SystemConfiguration.SCNetworkInterfaceRef vlan) =>
+        (CoreFoundation.CFDictionaryRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SCVLANInterfaceGetOptions.Value, Native.Library, "SCVLANInterfaceGetOptions"), vlan, "SCVLANInterfaceGetOptions");
     private static class Cache_SCVLANInterfaceSetPhysicalInterfaceAndTag { internal static nint Value; }
-    public static byte SCVLANInterfaceSetPhysicalInterfaceAndTag(void* vlan, void* physical, void* tag) =>
+    public static byte SCVLANInterfaceSetPhysicalInterfaceAndTag(SystemConfiguration.SCNetworkInterfaceRef vlan, SystemConfiguration.SCNetworkInterfaceRef physical, CoreFoundation.CFNumberRef tag) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_SCVLANInterfaceSetPhysicalInterfaceAndTag.Value, Native.Library, "SCVLANInterfaceSetPhysicalInterfaceAndTag"), vlan, physical, tag, "SCVLANInterfaceSetPhysicalInterfaceAndTag");
     private static class Cache_SCVLANInterfaceSetLocalizedDisplayName { internal static nint Value; }
-    public static byte SCVLANInterfaceSetLocalizedDisplayName(void* vlan, void* newName) =>
+    public static byte SCVLANInterfaceSetLocalizedDisplayName(SystemConfiguration.SCNetworkInterfaceRef vlan, CoreFoundation.CFStringRef newName) =>
         PommeFrameworksDispatch.call_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_SCVLANInterfaceSetLocalizedDisplayName.Value, Native.Library, "SCVLANInterfaceSetLocalizedDisplayName"), vlan, newName, "SCVLANInterfaceSetLocalizedDisplayName");
     private static class Cache_SCVLANInterfaceSetOptions { internal static nint Value; }
-    public static byte SCVLANInterfaceSetOptions(void* vlan, void* newOptions) =>
+    public static byte SCVLANInterfaceSetOptions(SystemConfiguration.SCNetworkInterfaceRef vlan, CoreFoundation.CFDictionaryRef newOptions) =>
         PommeFrameworksDispatch.call_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_SCVLANInterfaceSetOptions.Value, Native.Library, "SCVLANInterfaceSetOptions"), vlan, newOptions, "SCVLANInterfaceSetOptions");
     private static class Cache_SCNetworkProtocolGetTypeID { internal static nint Value; }
     public static ulong SCNetworkProtocolGetTypeID() =>
         PommeFrameworksDispatch.call_ulong(ObjCRuntime.Export(ref Cache_SCNetworkProtocolGetTypeID.Value, Native.Library, "SCNetworkProtocolGetTypeID"), "SCNetworkProtocolGetTypeID");
     private static class Cache_SCNetworkProtocolGetConfiguration { internal static nint Value; }
-    public static void* SCNetworkProtocolGetConfiguration(void* protocol) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SCNetworkProtocolGetConfiguration.Value, Native.Library, "SCNetworkProtocolGetConfiguration"), protocol, "SCNetworkProtocolGetConfiguration");
+    public static CoreFoundation.CFDictionaryRef SCNetworkProtocolGetConfiguration(SystemConfiguration.SCNetworkProtocolRef protocol) =>
+        (CoreFoundation.CFDictionaryRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SCNetworkProtocolGetConfiguration.Value, Native.Library, "SCNetworkProtocolGetConfiguration"), protocol, "SCNetworkProtocolGetConfiguration");
     private static class Cache_SCNetworkProtocolGetEnabled { internal static nint Value; }
-    public static byte SCNetworkProtocolGetEnabled(void* protocol) =>
+    public static byte SCNetworkProtocolGetEnabled(SystemConfiguration.SCNetworkProtocolRef protocol) =>
         PommeFrameworksDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_SCNetworkProtocolGetEnabled.Value, Native.Library, "SCNetworkProtocolGetEnabled"), protocol, "SCNetworkProtocolGetEnabled");
     private static class Cache_SCNetworkProtocolGetProtocolType { internal static nint Value; }
-    public static void* SCNetworkProtocolGetProtocolType(void* protocol) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SCNetworkProtocolGetProtocolType.Value, Native.Library, "SCNetworkProtocolGetProtocolType"), protocol, "SCNetworkProtocolGetProtocolType");
+    public static CoreFoundation.CFStringRef SCNetworkProtocolGetProtocolType(SystemConfiguration.SCNetworkProtocolRef protocol) =>
+        (CoreFoundation.CFStringRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SCNetworkProtocolGetProtocolType.Value, Native.Library, "SCNetworkProtocolGetProtocolType"), protocol, "SCNetworkProtocolGetProtocolType");
     private static class Cache_SCNetworkProtocolSetConfiguration { internal static nint Value; }
-    public static byte SCNetworkProtocolSetConfiguration(void* protocol, void* config) =>
+    public static byte SCNetworkProtocolSetConfiguration(SystemConfiguration.SCNetworkProtocolRef protocol, CoreFoundation.CFDictionaryRef config) =>
         PommeFrameworksDispatch.call_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_SCNetworkProtocolSetConfiguration.Value, Native.Library, "SCNetworkProtocolSetConfiguration"), protocol, config, "SCNetworkProtocolSetConfiguration");
     private static class Cache_SCNetworkProtocolSetEnabled { internal static nint Value; }
-    public static byte SCNetworkProtocolSetEnabled(void* protocol, byte enabled) =>
+    public static byte SCNetworkProtocolSetEnabled(SystemConfiguration.SCNetworkProtocolRef protocol, byte enabled) =>
         PommeFrameworksDispatch.call_ptr_byte_byte(ObjCRuntime.Export(ref Cache_SCNetworkProtocolSetEnabled.Value, Native.Library, "SCNetworkProtocolSetEnabled"), protocol, enabled, "SCNetworkProtocolSetEnabled");
     private static class Cache_SCNetworkServiceGetTypeID { internal static nint Value; }
     public static ulong SCNetworkServiceGetTypeID() =>
         PommeFrameworksDispatch.call_ulong(ObjCRuntime.Export(ref Cache_SCNetworkServiceGetTypeID.Value, Native.Library, "SCNetworkServiceGetTypeID"), "SCNetworkServiceGetTypeID");
     private static class Cache_SCNetworkServiceAddProtocolType { internal static nint Value; }
-    public static byte SCNetworkServiceAddProtocolType(void* service, void* protocolType) =>
+    public static byte SCNetworkServiceAddProtocolType(SystemConfiguration.SCNetworkServiceRef service, CoreFoundation.CFStringRef protocolType) =>
         PommeFrameworksDispatch.call_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_SCNetworkServiceAddProtocolType.Value, Native.Library, "SCNetworkServiceAddProtocolType"), service, protocolType, "SCNetworkServiceAddProtocolType");
     private static class Cache_SCNetworkServiceCopyAll { internal static nint Value; }
-    public static void* SCNetworkServiceCopyAll(void* prefs) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SCNetworkServiceCopyAll.Value, Native.Library, "SCNetworkServiceCopyAll"), prefs, "SCNetworkServiceCopyAll");
+    public static CoreFoundation.CFArrayRef SCNetworkServiceCopyAll(SystemConfiguration.SCPreferencesRef prefs) =>
+        (CoreFoundation.CFArrayRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SCNetworkServiceCopyAll.Value, Native.Library, "SCNetworkServiceCopyAll"), prefs, "SCNetworkServiceCopyAll");
     private static class Cache_SCNetworkServiceCopyProtocols { internal static nint Value; }
-    public static void* SCNetworkServiceCopyProtocols(void* service) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SCNetworkServiceCopyProtocols.Value, Native.Library, "SCNetworkServiceCopyProtocols"), service, "SCNetworkServiceCopyProtocols");
+    public static CoreFoundation.CFArrayRef SCNetworkServiceCopyProtocols(SystemConfiguration.SCNetworkServiceRef service) =>
+        (CoreFoundation.CFArrayRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SCNetworkServiceCopyProtocols.Value, Native.Library, "SCNetworkServiceCopyProtocols"), service, "SCNetworkServiceCopyProtocols");
     private static class Cache_SCNetworkServiceCreate { internal static nint Value; }
-    public static void* SCNetworkServiceCreate(void* prefs, void* @interface) =>
-        PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_SCNetworkServiceCreate.Value, Native.Library, "SCNetworkServiceCreate"), prefs, @interface, "SCNetworkServiceCreate");
+    public static SystemConfiguration.SCNetworkServiceRef SCNetworkServiceCreate(SystemConfiguration.SCPreferencesRef prefs, SystemConfiguration.SCNetworkInterfaceRef @interface) =>
+        (SystemConfiguration.SCNetworkServiceRef)PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_SCNetworkServiceCreate.Value, Native.Library, "SCNetworkServiceCreate"), prefs, @interface, "SCNetworkServiceCreate");
     private static class Cache_SCNetworkServiceCopy { internal static nint Value; }
-    public static void* SCNetworkServiceCopy(void* prefs, void* serviceID) =>
-        PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_SCNetworkServiceCopy.Value, Native.Library, "SCNetworkServiceCopy"), prefs, serviceID, "SCNetworkServiceCopy");
+    public static SystemConfiguration.SCNetworkServiceRef SCNetworkServiceCopy(SystemConfiguration.SCPreferencesRef prefs, CoreFoundation.CFStringRef serviceID) =>
+        (SystemConfiguration.SCNetworkServiceRef)PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_SCNetworkServiceCopy.Value, Native.Library, "SCNetworkServiceCopy"), prefs, serviceID, "SCNetworkServiceCopy");
     private static class Cache_SCNetworkServiceEstablishDefaultConfiguration { internal static nint Value; }
-    public static byte SCNetworkServiceEstablishDefaultConfiguration(void* service) =>
+    public static byte SCNetworkServiceEstablishDefaultConfiguration(SystemConfiguration.SCNetworkServiceRef service) =>
         PommeFrameworksDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_SCNetworkServiceEstablishDefaultConfiguration.Value, Native.Library, "SCNetworkServiceEstablishDefaultConfiguration"), service, "SCNetworkServiceEstablishDefaultConfiguration");
     private static class Cache_SCNetworkServiceGetEnabled { internal static nint Value; }
-    public static byte SCNetworkServiceGetEnabled(void* service) =>
+    public static byte SCNetworkServiceGetEnabled(SystemConfiguration.SCNetworkServiceRef service) =>
         PommeFrameworksDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_SCNetworkServiceGetEnabled.Value, Native.Library, "SCNetworkServiceGetEnabled"), service, "SCNetworkServiceGetEnabled");
     private static class Cache_SCNetworkServiceGetInterface { internal static nint Value; }
-    public static void* SCNetworkServiceGetInterface(void* service) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SCNetworkServiceGetInterface.Value, Native.Library, "SCNetworkServiceGetInterface"), service, "SCNetworkServiceGetInterface");
+    public static SystemConfiguration.SCNetworkInterfaceRef SCNetworkServiceGetInterface(SystemConfiguration.SCNetworkServiceRef service) =>
+        (SystemConfiguration.SCNetworkInterfaceRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SCNetworkServiceGetInterface.Value, Native.Library, "SCNetworkServiceGetInterface"), service, "SCNetworkServiceGetInterface");
     private static class Cache_SCNetworkServiceGetName { internal static nint Value; }
-    public static void* SCNetworkServiceGetName(void* service) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SCNetworkServiceGetName.Value, Native.Library, "SCNetworkServiceGetName"), service, "SCNetworkServiceGetName");
+    public static CoreFoundation.CFStringRef SCNetworkServiceGetName(SystemConfiguration.SCNetworkServiceRef service) =>
+        (CoreFoundation.CFStringRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SCNetworkServiceGetName.Value, Native.Library, "SCNetworkServiceGetName"), service, "SCNetworkServiceGetName");
     private static class Cache_SCNetworkServiceCopyProtocol { internal static nint Value; }
-    public static void* SCNetworkServiceCopyProtocol(void* service, void* protocolType) =>
-        PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_SCNetworkServiceCopyProtocol.Value, Native.Library, "SCNetworkServiceCopyProtocol"), service, protocolType, "SCNetworkServiceCopyProtocol");
+    public static SystemConfiguration.SCNetworkProtocolRef SCNetworkServiceCopyProtocol(SystemConfiguration.SCNetworkServiceRef service, CoreFoundation.CFStringRef protocolType) =>
+        (SystemConfiguration.SCNetworkProtocolRef)PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_SCNetworkServiceCopyProtocol.Value, Native.Library, "SCNetworkServiceCopyProtocol"), service, protocolType, "SCNetworkServiceCopyProtocol");
     private static class Cache_SCNetworkServiceGetServiceID { internal static nint Value; }
-    public static void* SCNetworkServiceGetServiceID(void* service) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SCNetworkServiceGetServiceID.Value, Native.Library, "SCNetworkServiceGetServiceID"), service, "SCNetworkServiceGetServiceID");
+    public static CoreFoundation.CFStringRef SCNetworkServiceGetServiceID(SystemConfiguration.SCNetworkServiceRef service) =>
+        (CoreFoundation.CFStringRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SCNetworkServiceGetServiceID.Value, Native.Library, "SCNetworkServiceGetServiceID"), service, "SCNetworkServiceGetServiceID");
     private static class Cache_SCNetworkServiceRemove { internal static nint Value; }
-    public static byte SCNetworkServiceRemove(void* service) =>
+    public static byte SCNetworkServiceRemove(SystemConfiguration.SCNetworkServiceRef service) =>
         PommeFrameworksDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_SCNetworkServiceRemove.Value, Native.Library, "SCNetworkServiceRemove"), service, "SCNetworkServiceRemove");
     private static class Cache_SCNetworkServiceRemoveProtocolType { internal static nint Value; }
-    public static byte SCNetworkServiceRemoveProtocolType(void* service, void* protocolType) =>
+    public static byte SCNetworkServiceRemoveProtocolType(SystemConfiguration.SCNetworkServiceRef service, CoreFoundation.CFStringRef protocolType) =>
         PommeFrameworksDispatch.call_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_SCNetworkServiceRemoveProtocolType.Value, Native.Library, "SCNetworkServiceRemoveProtocolType"), service, protocolType, "SCNetworkServiceRemoveProtocolType");
     private static class Cache_SCNetworkServiceSetEnabled { internal static nint Value; }
-    public static byte SCNetworkServiceSetEnabled(void* service, byte enabled) =>
+    public static byte SCNetworkServiceSetEnabled(SystemConfiguration.SCNetworkServiceRef service, byte enabled) =>
         PommeFrameworksDispatch.call_ptr_byte_byte(ObjCRuntime.Export(ref Cache_SCNetworkServiceSetEnabled.Value, Native.Library, "SCNetworkServiceSetEnabled"), service, enabled, "SCNetworkServiceSetEnabled");
     private static class Cache_SCNetworkServiceSetName { internal static nint Value; }
-    public static byte SCNetworkServiceSetName(void* service, void* name) =>
+    public static byte SCNetworkServiceSetName(SystemConfiguration.SCNetworkServiceRef service, CoreFoundation.CFStringRef name) =>
         PommeFrameworksDispatch.call_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_SCNetworkServiceSetName.Value, Native.Library, "SCNetworkServiceSetName"), service, name, "SCNetworkServiceSetName");
     private static class Cache_SCNetworkSetGetTypeID { internal static nint Value; }
     public static ulong SCNetworkSetGetTypeID() =>
         PommeFrameworksDispatch.call_ulong(ObjCRuntime.Export(ref Cache_SCNetworkSetGetTypeID.Value, Native.Library, "SCNetworkSetGetTypeID"), "SCNetworkSetGetTypeID");
     private static class Cache_SCNetworkSetAddService { internal static nint Value; }
-    public static byte SCNetworkSetAddService(void* set, void* service) =>
+    public static byte SCNetworkSetAddService(SystemConfiguration.SCNetworkSetRef set, SystemConfiguration.SCNetworkServiceRef service) =>
         PommeFrameworksDispatch.call_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_SCNetworkSetAddService.Value, Native.Library, "SCNetworkSetAddService"), set, service, "SCNetworkSetAddService");
     private static class Cache_SCNetworkSetContainsInterface { internal static nint Value; }
-    public static byte SCNetworkSetContainsInterface(void* set, void* @interface) =>
+    public static byte SCNetworkSetContainsInterface(SystemConfiguration.SCNetworkSetRef set, SystemConfiguration.SCNetworkInterfaceRef @interface) =>
         PommeFrameworksDispatch.call_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_SCNetworkSetContainsInterface.Value, Native.Library, "SCNetworkSetContainsInterface"), set, @interface, "SCNetworkSetContainsInterface");
     private static class Cache_SCNetworkSetCopyAll { internal static nint Value; }
-    public static void* SCNetworkSetCopyAll(void* prefs) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SCNetworkSetCopyAll.Value, Native.Library, "SCNetworkSetCopyAll"), prefs, "SCNetworkSetCopyAll");
+    public static CoreFoundation.CFArrayRef SCNetworkSetCopyAll(SystemConfiguration.SCPreferencesRef prefs) =>
+        (CoreFoundation.CFArrayRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SCNetworkSetCopyAll.Value, Native.Library, "SCNetworkSetCopyAll"), prefs, "SCNetworkSetCopyAll");
     private static class Cache_SCNetworkSetCopyCurrent { internal static nint Value; }
-    public static void* SCNetworkSetCopyCurrent(void* prefs) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SCNetworkSetCopyCurrent.Value, Native.Library, "SCNetworkSetCopyCurrent"), prefs, "SCNetworkSetCopyCurrent");
+    public static SystemConfiguration.SCNetworkSetRef SCNetworkSetCopyCurrent(SystemConfiguration.SCPreferencesRef prefs) =>
+        (SystemConfiguration.SCNetworkSetRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SCNetworkSetCopyCurrent.Value, Native.Library, "SCNetworkSetCopyCurrent"), prefs, "SCNetworkSetCopyCurrent");
     private static class Cache_SCNetworkSetCopyServices { internal static nint Value; }
-    public static void* SCNetworkSetCopyServices(void* set) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SCNetworkSetCopyServices.Value, Native.Library, "SCNetworkSetCopyServices"), set, "SCNetworkSetCopyServices");
+    public static CoreFoundation.CFArrayRef SCNetworkSetCopyServices(SystemConfiguration.SCNetworkSetRef set) =>
+        (CoreFoundation.CFArrayRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SCNetworkSetCopyServices.Value, Native.Library, "SCNetworkSetCopyServices"), set, "SCNetworkSetCopyServices");
     private static class Cache_SCNetworkSetCreate { internal static nint Value; }
-    public static void* SCNetworkSetCreate(void* prefs) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SCNetworkSetCreate.Value, Native.Library, "SCNetworkSetCreate"), prefs, "SCNetworkSetCreate");
+    public static SystemConfiguration.SCNetworkSetRef SCNetworkSetCreate(SystemConfiguration.SCPreferencesRef prefs) =>
+        (SystemConfiguration.SCNetworkSetRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SCNetworkSetCreate.Value, Native.Library, "SCNetworkSetCreate"), prefs, "SCNetworkSetCreate");
     private static class Cache_SCNetworkSetCopy { internal static nint Value; }
-    public static void* SCNetworkSetCopy(void* prefs, void* setID) =>
-        PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_SCNetworkSetCopy.Value, Native.Library, "SCNetworkSetCopy"), prefs, setID, "SCNetworkSetCopy");
+    public static SystemConfiguration.SCNetworkSetRef SCNetworkSetCopy(SystemConfiguration.SCPreferencesRef prefs, CoreFoundation.CFStringRef setID) =>
+        (SystemConfiguration.SCNetworkSetRef)PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_SCNetworkSetCopy.Value, Native.Library, "SCNetworkSetCopy"), prefs, setID, "SCNetworkSetCopy");
     private static class Cache_SCNetworkSetGetName { internal static nint Value; }
-    public static void* SCNetworkSetGetName(void* set) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SCNetworkSetGetName.Value, Native.Library, "SCNetworkSetGetName"), set, "SCNetworkSetGetName");
+    public static CoreFoundation.CFStringRef SCNetworkSetGetName(SystemConfiguration.SCNetworkSetRef set) =>
+        (CoreFoundation.CFStringRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SCNetworkSetGetName.Value, Native.Library, "SCNetworkSetGetName"), set, "SCNetworkSetGetName");
     private static class Cache_SCNetworkSetGetSetID { internal static nint Value; }
-    public static void* SCNetworkSetGetSetID(void* set) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SCNetworkSetGetSetID.Value, Native.Library, "SCNetworkSetGetSetID"), set, "SCNetworkSetGetSetID");
+    public static CoreFoundation.CFStringRef SCNetworkSetGetSetID(SystemConfiguration.SCNetworkSetRef set) =>
+        (CoreFoundation.CFStringRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SCNetworkSetGetSetID.Value, Native.Library, "SCNetworkSetGetSetID"), set, "SCNetworkSetGetSetID");
     private static class Cache_SCNetworkSetGetServiceOrder { internal static nint Value; }
-    public static void* SCNetworkSetGetServiceOrder(void* set) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SCNetworkSetGetServiceOrder.Value, Native.Library, "SCNetworkSetGetServiceOrder"), set, "SCNetworkSetGetServiceOrder");
+    public static CoreFoundation.CFArrayRef SCNetworkSetGetServiceOrder(SystemConfiguration.SCNetworkSetRef set) =>
+        (CoreFoundation.CFArrayRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SCNetworkSetGetServiceOrder.Value, Native.Library, "SCNetworkSetGetServiceOrder"), set, "SCNetworkSetGetServiceOrder");
     private static class Cache_SCNetworkSetRemove { internal static nint Value; }
-    public static byte SCNetworkSetRemove(void* set) =>
+    public static byte SCNetworkSetRemove(SystemConfiguration.SCNetworkSetRef set) =>
         PommeFrameworksDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_SCNetworkSetRemove.Value, Native.Library, "SCNetworkSetRemove"), set, "SCNetworkSetRemove");
     private static class Cache_SCNetworkSetRemoveService { internal static nint Value; }
-    public static byte SCNetworkSetRemoveService(void* set, void* service) =>
+    public static byte SCNetworkSetRemoveService(SystemConfiguration.SCNetworkSetRef set, SystemConfiguration.SCNetworkServiceRef service) =>
         PommeFrameworksDispatch.call_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_SCNetworkSetRemoveService.Value, Native.Library, "SCNetworkSetRemoveService"), set, service, "SCNetworkSetRemoveService");
     private static class Cache_SCNetworkSetSetCurrent { internal static nint Value; }
-    public static byte SCNetworkSetSetCurrent(void* set) =>
+    public static byte SCNetworkSetSetCurrent(SystemConfiguration.SCNetworkSetRef set) =>
         PommeFrameworksDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_SCNetworkSetSetCurrent.Value, Native.Library, "SCNetworkSetSetCurrent"), set, "SCNetworkSetSetCurrent");
     private static class Cache_SCNetworkSetSetName { internal static nint Value; }
-    public static byte SCNetworkSetSetName(void* set, void* name) =>
+    public static byte SCNetworkSetSetName(SystemConfiguration.SCNetworkSetRef set, CoreFoundation.CFStringRef name) =>
         PommeFrameworksDispatch.call_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_SCNetworkSetSetName.Value, Native.Library, "SCNetworkSetSetName"), set, name, "SCNetworkSetSetName");
     private static class Cache_SCNetworkSetSetServiceOrder { internal static nint Value; }
-    public static byte SCNetworkSetSetServiceOrder(void* set, void* newOrder) =>
+    public static byte SCNetworkSetSetServiceOrder(SystemConfiguration.SCNetworkSetRef set, CoreFoundation.CFArrayRef newOrder) =>
         PommeFrameworksDispatch.call_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_SCNetworkSetSetServiceOrder.Value, Native.Library, "SCNetworkSetSetServiceOrder"), set, newOrder, "SCNetworkSetSetServiceOrder");
     private static class Cache_SCNetworkCheckReachabilityByAddress { internal static nint Value; }
     public static byte SCNetworkCheckReachabilityByAddress(void* address, uint addrlen, uint* flags) =>
@@ -540,77 +603,77 @@ public static unsafe partial class SystemConfiguration
     public static byte SCNetworkCheckReachabilityByName(sbyte* nodename, uint* flags) =>
         PommeFrameworksDispatch.call_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_SCNetworkCheckReachabilityByName.Value, Native.Library, "SCNetworkCheckReachabilityByName"), nodename, flags, "SCNetworkCheckReachabilityByName");
     private static class Cache_SCNetworkInterfaceRefreshConfiguration { internal static nint Value; }
-    public static byte SCNetworkInterfaceRefreshConfiguration(void* ifName) =>
+    public static byte SCNetworkInterfaceRefreshConfiguration(CoreFoundation.CFStringRef ifName) =>
         PommeFrameworksDispatch.call_ptr_byte(ObjCRuntime.Export(ref Cache_SCNetworkInterfaceRefreshConfiguration.Value, Native.Library, "SCNetworkInterfaceRefreshConfiguration"), ifName, "SCNetworkInterfaceRefreshConfiguration");
     private static class Cache_SCNetworkReachabilityCreateWithAddress { internal static nint Value; }
-    public static void* SCNetworkReachabilityCreateWithAddress(void* allocator, void* address) =>
-        PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_SCNetworkReachabilityCreateWithAddress.Value, Native.Library, "SCNetworkReachabilityCreateWithAddress"), allocator, address, "SCNetworkReachabilityCreateWithAddress");
+    public static SystemConfiguration.SCNetworkReachabilityRef SCNetworkReachabilityCreateWithAddress(CoreFoundation.CFAllocatorRef allocator, void* address) =>
+        (SystemConfiguration.SCNetworkReachabilityRef)PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_SCNetworkReachabilityCreateWithAddress.Value, Native.Library, "SCNetworkReachabilityCreateWithAddress"), allocator, address, "SCNetworkReachabilityCreateWithAddress");
     private static class Cache_SCNetworkReachabilityCreateWithAddressPair { internal static nint Value; }
-    public static void* SCNetworkReachabilityCreateWithAddressPair(void* allocator, void* localAddress, void* remoteAddress) =>
-        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_SCNetworkReachabilityCreateWithAddressPair.Value, Native.Library, "SCNetworkReachabilityCreateWithAddressPair"), allocator, localAddress, remoteAddress, "SCNetworkReachabilityCreateWithAddressPair");
+    public static SystemConfiguration.SCNetworkReachabilityRef SCNetworkReachabilityCreateWithAddressPair(CoreFoundation.CFAllocatorRef allocator, void* localAddress, void* remoteAddress) =>
+        (SystemConfiguration.SCNetworkReachabilityRef)PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_SCNetworkReachabilityCreateWithAddressPair.Value, Native.Library, "SCNetworkReachabilityCreateWithAddressPair"), allocator, localAddress, remoteAddress, "SCNetworkReachabilityCreateWithAddressPair");
     private static class Cache_SCNetworkReachabilityCreateWithName { internal static nint Value; }
-    public static void* SCNetworkReachabilityCreateWithName(void* allocator, sbyte* nodename) =>
-        PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_SCNetworkReachabilityCreateWithName.Value, Native.Library, "SCNetworkReachabilityCreateWithName"), allocator, nodename, "SCNetworkReachabilityCreateWithName");
+    public static SystemConfiguration.SCNetworkReachabilityRef SCNetworkReachabilityCreateWithName(CoreFoundation.CFAllocatorRef allocator, sbyte* nodename) =>
+        (SystemConfiguration.SCNetworkReachabilityRef)PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_SCNetworkReachabilityCreateWithName.Value, Native.Library, "SCNetworkReachabilityCreateWithName"), allocator, nodename, "SCNetworkReachabilityCreateWithName");
     private static class Cache_SCNetworkReachabilityGetTypeID { internal static nint Value; }
     public static ulong SCNetworkReachabilityGetTypeID() =>
         PommeFrameworksDispatch.call_ulong(ObjCRuntime.Export(ref Cache_SCNetworkReachabilityGetTypeID.Value, Native.Library, "SCNetworkReachabilityGetTypeID"), "SCNetworkReachabilityGetTypeID");
     private static class Cache_SCNetworkReachabilityGetFlags { internal static nint Value; }
-    public static byte SCNetworkReachabilityGetFlags(void* target, SystemConfiguration.SCNetworkReachabilityFlags* flags) =>
+    public static byte SCNetworkReachabilityGetFlags(SystemConfiguration.SCNetworkReachabilityRef target, SystemConfiguration.SCNetworkReachabilityFlags* flags) =>
         PommeFrameworksDispatch.call_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_SCNetworkReachabilityGetFlags.Value, Native.Library, "SCNetworkReachabilityGetFlags"), target, flags, "SCNetworkReachabilityGetFlags");
     private static class Cache_SCNetworkReachabilitySetCallback { internal static nint Value; }
-    public static byte SCNetworkReachabilitySetCallback(void* target, void* callout, SystemConfiguration.SCNetworkReachabilityContext* context) =>
+    public static byte SCNetworkReachabilitySetCallback(SystemConfiguration.SCNetworkReachabilityRef target, void* callout, SystemConfiguration.SCNetworkReachabilityContext* context) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_SCNetworkReachabilitySetCallback.Value, Native.Library, "SCNetworkReachabilitySetCallback"), target, callout, context, "SCNetworkReachabilitySetCallback");
     private static class Cache_SCNetworkReachabilityScheduleWithRunLoop { internal static nint Value; }
-    public static byte SCNetworkReachabilityScheduleWithRunLoop(void* target, void* runLoop, void* runLoopMode) =>
+    public static byte SCNetworkReachabilityScheduleWithRunLoop(SystemConfiguration.SCNetworkReachabilityRef target, CoreFoundation.CFRunLoopRef runLoop, CoreFoundation.CFStringRef runLoopMode) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_SCNetworkReachabilityScheduleWithRunLoop.Value, Native.Library, "SCNetworkReachabilityScheduleWithRunLoop"), target, runLoop, runLoopMode, "SCNetworkReachabilityScheduleWithRunLoop");
     private static class Cache_SCNetworkReachabilityUnscheduleFromRunLoop { internal static nint Value; }
-    public static byte SCNetworkReachabilityUnscheduleFromRunLoop(void* target, void* runLoop, void* runLoopMode) =>
+    public static byte SCNetworkReachabilityUnscheduleFromRunLoop(SystemConfiguration.SCNetworkReachabilityRef target, CoreFoundation.CFRunLoopRef runLoop, CoreFoundation.CFStringRef runLoopMode) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_SCNetworkReachabilityUnscheduleFromRunLoop.Value, Native.Library, "SCNetworkReachabilityUnscheduleFromRunLoop"), target, runLoop, runLoopMode, "SCNetworkReachabilityUnscheduleFromRunLoop");
     private static class Cache_SCNetworkReachabilitySetDispatchQueue { internal static nint Value; }
-    public static byte SCNetworkReachabilitySetDispatchQueue(void* target, ObjCRuntime.NSObject queue) =>
+    public static byte SCNetworkReachabilitySetDispatchQueue(SystemConfiguration.SCNetworkReachabilityRef target, ObjCRuntime.NSObject queue) =>
         PommeFrameworksDispatch.call_ptr_nint_byte(ObjCRuntime.Export(ref Cache_SCNetworkReachabilitySetDispatchQueue.Value, Native.Library, "SCNetworkReachabilitySetDispatchQueue"), target, queue.Handle, "SCNetworkReachabilitySetDispatchQueue");
     private static class Cache_SCNetworkConnectionGetTypeID { internal static nint Value; }
     public static ulong SCNetworkConnectionGetTypeID() =>
         PommeFrameworksDispatch.call_ulong(ObjCRuntime.Export(ref Cache_SCNetworkConnectionGetTypeID.Value, Native.Library, "SCNetworkConnectionGetTypeID"), "SCNetworkConnectionGetTypeID");
     private static class Cache_SCNetworkConnectionCopyUserPreferences { internal static nint Value; }
-    public static byte SCNetworkConnectionCopyUserPreferences(void* selectionOptions, void** serviceID, void** userOptions) =>
+    public static byte SCNetworkConnectionCopyUserPreferences(CoreFoundation.CFDictionaryRef selectionOptions, CoreFoundation.CFStringRef* serviceID, CoreFoundation.CFDictionaryRef* userOptions) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_SCNetworkConnectionCopyUserPreferences.Value, Native.Library, "SCNetworkConnectionCopyUserPreferences"), selectionOptions, serviceID, userOptions, "SCNetworkConnectionCopyUserPreferences");
     private static class Cache_SCNetworkConnectionCreateWithServiceID { internal static nint Value; }
-    public static void* SCNetworkConnectionCreateWithServiceID(void* allocator, void* serviceID, void* callout, SystemConfiguration.SCNetworkConnectionContext* context) =>
-        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_SCNetworkConnectionCreateWithServiceID.Value, Native.Library, "SCNetworkConnectionCreateWithServiceID"), allocator, serviceID, callout, context, "SCNetworkConnectionCreateWithServiceID");
+    public static SystemConfiguration.SCNetworkConnectionRef SCNetworkConnectionCreateWithServiceID(CoreFoundation.CFAllocatorRef allocator, CoreFoundation.CFStringRef serviceID, void* callout, SystemConfiguration.SCNetworkConnectionContext* context) =>
+        (SystemConfiguration.SCNetworkConnectionRef)PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_SCNetworkConnectionCreateWithServiceID.Value, Native.Library, "SCNetworkConnectionCreateWithServiceID"), allocator, serviceID, callout, context, "SCNetworkConnectionCreateWithServiceID");
     private static class Cache_SCNetworkConnectionCopyServiceID { internal static nint Value; }
-    public static void* SCNetworkConnectionCopyServiceID(void* connection) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SCNetworkConnectionCopyServiceID.Value, Native.Library, "SCNetworkConnectionCopyServiceID"), connection, "SCNetworkConnectionCopyServiceID");
+    public static CoreFoundation.CFStringRef SCNetworkConnectionCopyServiceID(SystemConfiguration.SCNetworkConnectionRef connection) =>
+        (CoreFoundation.CFStringRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SCNetworkConnectionCopyServiceID.Value, Native.Library, "SCNetworkConnectionCopyServiceID"), connection, "SCNetworkConnectionCopyServiceID");
     private static class Cache_SCNetworkConnectionGetStatus { internal static nint Value; }
-    public static SystemConfiguration.SCNetworkConnectionStatus SCNetworkConnectionGetStatus(void* connection) =>
+    public static SystemConfiguration.SCNetworkConnectionStatus SCNetworkConnectionGetStatus(SystemConfiguration.SCNetworkConnectionRef connection) =>
         (SystemConfiguration.SCNetworkConnectionStatus)PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_SCNetworkConnectionGetStatus.Value, Native.Library, "SCNetworkConnectionGetStatus"), connection, "SCNetworkConnectionGetStatus");
     private static class Cache_SCNetworkConnectionCopyExtendedStatus { internal static nint Value; }
-    public static void* SCNetworkConnectionCopyExtendedStatus(void* connection) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SCNetworkConnectionCopyExtendedStatus.Value, Native.Library, "SCNetworkConnectionCopyExtendedStatus"), connection, "SCNetworkConnectionCopyExtendedStatus");
+    public static CoreFoundation.CFDictionaryRef SCNetworkConnectionCopyExtendedStatus(SystemConfiguration.SCNetworkConnectionRef connection) =>
+        (CoreFoundation.CFDictionaryRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SCNetworkConnectionCopyExtendedStatus.Value, Native.Library, "SCNetworkConnectionCopyExtendedStatus"), connection, "SCNetworkConnectionCopyExtendedStatus");
     private static class Cache_SCNetworkConnectionCopyStatistics { internal static nint Value; }
-    public static void* SCNetworkConnectionCopyStatistics(void* connection) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SCNetworkConnectionCopyStatistics.Value, Native.Library, "SCNetworkConnectionCopyStatistics"), connection, "SCNetworkConnectionCopyStatistics");
+    public static CoreFoundation.CFDictionaryRef SCNetworkConnectionCopyStatistics(SystemConfiguration.SCNetworkConnectionRef connection) =>
+        (CoreFoundation.CFDictionaryRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SCNetworkConnectionCopyStatistics.Value, Native.Library, "SCNetworkConnectionCopyStatistics"), connection, "SCNetworkConnectionCopyStatistics");
     private static class Cache_SCNetworkConnectionStart { internal static nint Value; }
-    public static byte SCNetworkConnectionStart(void* connection, void* userOptions, byte linger) =>
+    public static byte SCNetworkConnectionStart(SystemConfiguration.SCNetworkConnectionRef connection, CoreFoundation.CFDictionaryRef userOptions, byte linger) =>
         PommeFrameworksDispatch.call_ptr_ptr_byte_byte(ObjCRuntime.Export(ref Cache_SCNetworkConnectionStart.Value, Native.Library, "SCNetworkConnectionStart"), connection, userOptions, linger, "SCNetworkConnectionStart");
     private static class Cache_SCNetworkConnectionStop { internal static nint Value; }
-    public static byte SCNetworkConnectionStop(void* connection, byte forceDisconnect) =>
+    public static byte SCNetworkConnectionStop(SystemConfiguration.SCNetworkConnectionRef connection, byte forceDisconnect) =>
         PommeFrameworksDispatch.call_ptr_byte_byte(ObjCRuntime.Export(ref Cache_SCNetworkConnectionStop.Value, Native.Library, "SCNetworkConnectionStop"), connection, forceDisconnect, "SCNetworkConnectionStop");
     private static class Cache_SCNetworkConnectionCopyUserOptions { internal static nint Value; }
-    public static void* SCNetworkConnectionCopyUserOptions(void* connection) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SCNetworkConnectionCopyUserOptions.Value, Native.Library, "SCNetworkConnectionCopyUserOptions"), connection, "SCNetworkConnectionCopyUserOptions");
+    public static CoreFoundation.CFDictionaryRef SCNetworkConnectionCopyUserOptions(SystemConfiguration.SCNetworkConnectionRef connection) =>
+        (CoreFoundation.CFDictionaryRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_SCNetworkConnectionCopyUserOptions.Value, Native.Library, "SCNetworkConnectionCopyUserOptions"), connection, "SCNetworkConnectionCopyUserOptions");
     private static class Cache_SCNetworkConnectionScheduleWithRunLoop { internal static nint Value; }
-    public static byte SCNetworkConnectionScheduleWithRunLoop(void* connection, void* runLoop, void* runLoopMode) =>
+    public static byte SCNetworkConnectionScheduleWithRunLoop(SystemConfiguration.SCNetworkConnectionRef connection, CoreFoundation.CFRunLoopRef runLoop, CoreFoundation.CFStringRef runLoopMode) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_SCNetworkConnectionScheduleWithRunLoop.Value, Native.Library, "SCNetworkConnectionScheduleWithRunLoop"), connection, runLoop, runLoopMode, "SCNetworkConnectionScheduleWithRunLoop");
     private static class Cache_SCNetworkConnectionUnscheduleFromRunLoop { internal static nint Value; }
-    public static byte SCNetworkConnectionUnscheduleFromRunLoop(void* connection, void* runLoop, void* runLoopMode) =>
+    public static byte SCNetworkConnectionUnscheduleFromRunLoop(SystemConfiguration.SCNetworkConnectionRef connection, CoreFoundation.CFRunLoopRef runLoop, CoreFoundation.CFStringRef runLoopMode) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_SCNetworkConnectionUnscheduleFromRunLoop.Value, Native.Library, "SCNetworkConnectionUnscheduleFromRunLoop"), connection, runLoop, runLoopMode, "SCNetworkConnectionUnscheduleFromRunLoop");
     private static class Cache_SCNetworkConnectionSetDispatchQueue { internal static nint Value; }
-    public static byte SCNetworkConnectionSetDispatchQueue(void* connection, ObjCRuntime.NSObject queue) =>
+    public static byte SCNetworkConnectionSetDispatchQueue(SystemConfiguration.SCNetworkConnectionRef connection, ObjCRuntime.NSObject queue) =>
         PommeFrameworksDispatch.call_ptr_nint_byte(ObjCRuntime.Export(ref Cache_SCNetworkConnectionSetDispatchQueue.Value, Native.Library, "SCNetworkConnectionSetDispatchQueue"), connection, queue.Handle, "SCNetworkConnectionSetDispatchQueue");
     private static class Cache_SCCopyLastError { internal static nint Value; }
-    public static void* SCCopyLastError() =>
-        PommeFrameworksDispatch.call_ptr(ObjCRuntime.Export(ref Cache_SCCopyLastError.Value, Native.Library, "SCCopyLastError"), "SCCopyLastError");
+    public static CoreFoundation.CFErrorRef SCCopyLastError() =>
+        (CoreFoundation.CFErrorRef)PommeFrameworksDispatch.call_ptr(ObjCRuntime.Export(ref Cache_SCCopyLastError.Value, Native.Library, "SCCopyLastError"), "SCCopyLastError");
     private static class Cache_SCError { internal static nint Value; }
     public static int SCError() =>
         PommeFrameworksDispatch.call_int(ObjCRuntime.Export(ref Cache_SCError.Value, Native.Library, "SCError"), "SCError");
@@ -1216,5 +1279,5 @@ public static unsafe partial class SystemConfiguration
     private static class Cache_kSCNetworkProtocolTypeSMB { internal static nint Value; }
     public static void* kSCNetworkProtocolTypeSMB => *(void**)ObjCRuntime.Export(ref Cache_kSCNetworkProtocolTypeSMB.Value, Native.Library, "kSCNetworkProtocolTypeSMB");
     private static class Cache_kCFErrorDomainSystemConfiguration { internal static nint Value; }
-    public static void* kCFErrorDomainSystemConfiguration => *(void**)ObjCRuntime.Export(ref Cache_kCFErrorDomainSystemConfiguration.Value, Native.Library, "kCFErrorDomainSystemConfiguration");
+    public static CoreFoundation.CFStringRef kCFErrorDomainSystemConfiguration => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kCFErrorDomainSystemConfiguration.Value, Native.Library, "kCFErrorDomainSystemConfiguration");
 }

@@ -371,8 +371,8 @@ public static unsafe partial class MediaExtension
         public CoreMedia.CMTime CurrentSampleDuration() =>
             PommeFrameworksDispatch.msg_nint_nint_CoreMedia_CMTime(Handle, ObjCRuntime.Selector(ref Cache_CurrentSampleDuration.Value, Native.Library, "currentSampleDuration"u8));
         private static class Cache_CurrentSampleFormatDescription { internal static nint Value; }
-        public void* CurrentSampleFormatDescription() =>
-            PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_CurrentSampleFormatDescription.Value, Native.Library, "currentSampleFormatDescription"u8));
+        public CoreMedia.CMFormatDescriptionRef CurrentSampleFormatDescription() =>
+            (CoreMedia.CMFormatDescriptionRef)PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_CurrentSampleFormatDescription.Value, Native.Library, "currentSampleFormatDescription"u8));
         private static class Cache_SyncInfo { internal static nint Value; }
         public bool CanInvoke_SyncInfo() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_SyncInfo.Value, Native.Library, "syncInfo"u8)));
@@ -585,7 +585,7 @@ public static unsafe partial class MediaExtension
         public MEVideoDecoderExtensionProtocol Init() =>
             new MEVideoDecoderExtensionProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8)));
         private static class Cache_VideoDecoderWithCodecTypeVideoFormatDescriptionVideoDecoderSpecificationsExtensionDecoderPixelBufferManagerError { internal static nint Value; }
-        public MediaExtension.MEVideoDecoderProtocol VideoDecoderWithCodecTypeVideoFormatDescriptionVideoDecoderSpecificationsExtensionDecoderPixelBufferManagerError(uint codecType, void* videoFormatDescription, Foundation.NSDictionary videoDecoderSpecifications, MediaExtension.MEVideoDecoderPixelBufferManager extensionDecoderPixelBufferManager, Foundation.NSError* error) =>
+        public MediaExtension.MEVideoDecoderProtocol VideoDecoderWithCodecTypeVideoFormatDescriptionVideoDecoderSpecificationsExtensionDecoderPixelBufferManagerError(uint codecType, CoreMedia.CMFormatDescriptionRef videoFormatDescription, Foundation.NSDictionary videoDecoderSpecifications, MediaExtension.MEVideoDecoderPixelBufferManager extensionDecoderPixelBufferManager, Foundation.NSError* error) =>
             new MediaExtension.MEVideoDecoderProtocol(PommeFrameworksDispatch.msg_nint_nint_uint_ptr_nint_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_VideoDecoderWithCodecTypeVideoFormatDescriptionVideoDecoderSpecificationsExtensionDecoderPixelBufferManagerError.Value, Native.Library, "videoDecoderWithCodecType:videoFormatDescription:videoDecoderSpecifications:extensionDecoderPixelBufferManager:error:"u8), codecType, videoFormatDescription, videoDecoderSpecifications.Handle, extensionDecoderPixelBufferManager.Handle, error));
     }
     public readonly partial struct MEVideoDecoderProtocol(nint handle) : ObjCRuntime.IObjCObject, IEquatable<MEVideoDecoderProtocol>
@@ -603,12 +603,12 @@ public static unsafe partial class MediaExtension
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MEVideoDecoder"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_DecodeFrameFromSampleBufferOptionsCompletionHandler { internal static nint Value; }
-        public void DecodeFrameFromSampleBufferOptionsCompletionHandler(void* sampleBuffer, MediaExtension.MEDecodeFrameOptions options, nint completionHandler) =>
+        public void DecodeFrameFromSampleBufferOptionsCompletionHandler(CoreMedia.CMSampleBufferRef sampleBuffer, MediaExtension.MEDecodeFrameOptions options, nint completionHandler) =>
             PommeFrameworksDispatch.msg_nint_nint_ptr_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_DecodeFrameFromSampleBufferOptionsCompletionHandler.Value, Native.Library, "decodeFrameFromSampleBuffer:options:completionHandler:"u8), sampleBuffer, options.Handle, completionHandler);
         private static class Cache_CanAcceptFormatDescription { internal static nint Value; }
         public bool CanInvoke_CanAcceptFormatDescription() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_CanAcceptFormatDescription.Value, Native.Library, "canAcceptFormatDescription:"u8)));
-        public bool CanAcceptFormatDescription(void* formatDescription) =>
+        public bool CanAcceptFormatDescription(CoreMedia.CMFormatDescriptionRef formatDescription) =>
             PommeFrameworksDispatch.msg_nint_nint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_CanAcceptFormatDescription.Value, Native.Library, "canAcceptFormatDescription:"u8), formatDescription);
         private static class Cache_ProducesRAWOutput { internal static nint Value; }
         public bool CanInvoke_ProducesRAWOutput() =>
@@ -681,8 +681,8 @@ public static unsafe partial class MediaExtension
         public static MEVideoDecoderPixelBufferManager New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_CreatePixelBufferAndReturnError { internal static nint Value; }
-        public void* CreatePixelBufferAndReturnError(Foundation.NSError* error) =>
-            PommeFrameworksDispatch.msg_nint_nint_ptr_ptr(Handle, ObjCRuntime.Selector(ref Cache_CreatePixelBufferAndReturnError.Value, Native.Library, "createPixelBufferAndReturnError:"u8), error);
+        public CoreVideo.CVBufferRef CreatePixelBufferAndReturnError(Foundation.NSError* error) =>
+            (CoreVideo.CVBufferRef)PommeFrameworksDispatch.msg_nint_nint_ptr_ptr(Handle, ObjCRuntime.Selector(ref Cache_CreatePixelBufferAndReturnError.Value, Native.Library, "createPixelBufferAndReturnError:"u8), error);
         private static class Cache_RegisterCustomPixelFormat { internal static nint Value; }
         public void RegisterCustomPixelFormat(Foundation.NSDictionary customPixelFormat) =>
             PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_RegisterCustomPixelFormat.Value, Native.Library, "registerCustomPixelFormat:"u8), customPixelFormat.Handle);
@@ -745,7 +745,7 @@ public static unsafe partial class MediaExtension
         public MERAWProcessorExtensionProtocol Init() =>
             new MERAWProcessorExtensionProtocol(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8)));
         private static class Cache_ProcessorWithFormatDescriptionExtensionPixelBufferManagerError { internal static nint Value; }
-        public MediaExtension.MERAWProcessorProtocol ProcessorWithFormatDescriptionExtensionPixelBufferManagerError(void* formatDescription, MediaExtension.MERAWProcessorPixelBufferManager extensionPixelBufferManager, Foundation.NSError* error) =>
+        public MediaExtension.MERAWProcessorProtocol ProcessorWithFormatDescriptionExtensionPixelBufferManagerError(CoreMedia.CMFormatDescriptionRef formatDescription, MediaExtension.MERAWProcessorPixelBufferManager extensionPixelBufferManager, Foundation.NSError* error) =>
             new MediaExtension.MERAWProcessorProtocol(PommeFrameworksDispatch.msg_nint_nint_ptr_nint_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_ProcessorWithFormatDescriptionExtensionPixelBufferManagerError.Value, Native.Library, "processorWithFormatDescription:extensionPixelBufferManager:error:"u8), formatDescription, extensionPixelBufferManager.Handle, error));
     }
     public readonly partial struct MERAWProcessorProtocol(nint handle) : ObjCRuntime.IObjCObject, IEquatable<MERAWProcessorProtocol>
@@ -763,7 +763,7 @@ public static unsafe partial class MediaExtension
         public static ObjCRuntime.ObjCProtocol Protocol => ObjCRuntime.GetProtocol(ref Cache_Protocol.Value, Native.Library, "MERAWProcessor"u8);
         public ObjCRuntime.NSObjectProtocol AsNSObjectProtocol => new(Handle);
         private static class Cache_ProcessFrameFromImageBufferCompletionHandler { internal static nint Value; }
-        public void ProcessFrameFromImageBufferCompletionHandler(void* inputFrame, nint completionHandler) =>
+        public void ProcessFrameFromImageBufferCompletionHandler(CoreVideo.CVBufferRef inputFrame, nint completionHandler) =>
             PommeFrameworksDispatch.msg_nint_nint_ptr_nint_void(Handle, ObjCRuntime.Selector(ref Cache_ProcessFrameFromImageBufferCompletionHandler.Value, Native.Library, "processFrameFromImageBuffer:completionHandler:"u8), inputFrame, completionHandler);
         private static class Cache_MetalDeviceRegistryID { internal static nint Value; }
         public bool CanInvoke_MetalDeviceRegistryID() =>
@@ -814,8 +814,8 @@ public static unsafe partial class MediaExtension
         public static MERAWProcessorPixelBufferManager New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_CreatePixelBufferAndReturnError { internal static nint Value; }
-        public void* CreatePixelBufferAndReturnError(Foundation.NSError* error) =>
-            PommeFrameworksDispatch.msg_nint_nint_ptr_ptr(Handle, ObjCRuntime.Selector(ref Cache_CreatePixelBufferAndReturnError.Value, Native.Library, "createPixelBufferAndReturnError:"u8), error);
+        public CoreVideo.CVBufferRef CreatePixelBufferAndReturnError(Foundation.NSError* error) =>
+            (CoreVideo.CVBufferRef)PommeFrameworksDispatch.msg_nint_nint_ptr_ptr(Handle, ObjCRuntime.Selector(ref Cache_CreatePixelBufferAndReturnError.Value, Native.Library, "createPixelBufferAndReturnError:"u8), error);
         private static class Cache_PixelBufferAttributes { internal static nint Value; }
         public Foundation.NSDictionary PixelBufferAttributes() =>
             new Foundation.NSDictionary(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_PixelBufferAttributes.Value, Native.Library, "pixelBufferAttributes"u8)));

@@ -90,11 +90,11 @@ public static unsafe partial class VideoToolbox
         public static VTFrameProcessorFrame Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithBufferPresentationTimeStamp { internal static nint Value; }
-        public VTFrameProcessorFrame InitWithBufferPresentationTimeStamp(void* buffer, CoreMedia.CMTime presentationTimeStamp) =>
+        public VTFrameProcessorFrame InitWithBufferPresentationTimeStamp(CoreVideo.CVBufferRef buffer, CoreMedia.CMTime presentationTimeStamp) =>
             new VTFrameProcessorFrame(PommeFrameworksDispatch.msg_nint_nint_ptr_CoreMedia_CMTime_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithBufferPresentationTimeStamp.Value, Native.Library, "initWithBuffer:presentationTimeStamp:"u8), buffer, presentationTimeStamp));
         private static class Cache_Buffer { internal static nint Value; }
-        public void* Buffer() =>
-            PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_Buffer.Value, Native.Library, "buffer"u8));
+        public CoreVideo.CVBufferRef Buffer() =>
+            (CoreVideo.CVBufferRef)PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_Buffer.Value, Native.Library, "buffer"u8));
         private static class Cache_PresentationTimeStamp { internal static nint Value; }
         public CoreMedia.CMTime PresentationTimeStamp() =>
             PommeFrameworksDispatch.msg_nint_nint_CoreMedia_CMTime(Handle, ObjCRuntime.Selector(ref Cache_PresentationTimeStamp.Value, Native.Library, "presentationTimeStamp"u8));
@@ -116,14 +116,14 @@ public static unsafe partial class VideoToolbox
         public static VTFrameProcessorOpticalFlow Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithForwardFlowBackwardFlow { internal static nint Value; }
-        public VTFrameProcessorOpticalFlow InitWithForwardFlowBackwardFlow(void* forwardFlow, void* backwardFlow) =>
+        public VTFrameProcessorOpticalFlow InitWithForwardFlowBackwardFlow(CoreVideo.CVBufferRef forwardFlow, CoreVideo.CVBufferRef backwardFlow) =>
             new VTFrameProcessorOpticalFlow(PommeFrameworksDispatch.msg_nint_nint_ptr_ptr_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithForwardFlowBackwardFlow.Value, Native.Library, "initWithForwardFlow:backwardFlow:"u8), forwardFlow, backwardFlow));
         private static class Cache_ForwardFlow { internal static nint Value; }
-        public void* ForwardFlow() =>
-            PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_ForwardFlow.Value, Native.Library, "forwardFlow"u8));
+        public CoreVideo.CVBufferRef ForwardFlow() =>
+            (CoreVideo.CVBufferRef)PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_ForwardFlow.Value, Native.Library, "forwardFlow"u8));
         private static class Cache_BackwardFlow { internal static nint Value; }
-        public void* BackwardFlow() =>
-            PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_BackwardFlow.Value, Native.Library, "backwardFlow"u8));
+        public CoreVideo.CVBufferRef BackwardFlow() =>
+            (CoreVideo.CVBufferRef)PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_BackwardFlow.Value, Native.Library, "backwardFlow"u8));
     }
     public readonly partial struct VTFrameProcessorParametersProtocol(nint handle) : ObjCRuntime.IObjCObject, IEquatable<VTFrameProcessorParametersProtocol>
     {
@@ -964,6 +964,69 @@ public static unsafe partial class VideoToolbox
         VTSuperResolutionScalerParametersSubmissionModeRandom = unchecked((long)1),
         VTSuperResolutionScalerParametersSubmissionModeSequential = unchecked((long)2),
     }
+    /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
+    public readonly partial record struct VTCompressionSessionRef(nint Handle)
+    {
+        public bool IsNull => Handle == 0;
+        public static implicit operator void*(VTCompressionSessionRef value) => (void*)value.Handle;
+        public static explicit operator VTCompressionSessionRef(void* pointer) => new((nint)pointer);
+    }
+    /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
+    public readonly partial record struct VTDecompressionSessionRef(nint Handle)
+    {
+        public bool IsNull => Handle == 0;
+        public static implicit operator void*(VTDecompressionSessionRef value) => (void*)value.Handle;
+        public static explicit operator VTDecompressionSessionRef(void* pointer) => new((nint)pointer);
+    }
+    /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
+    public readonly partial record struct VTFrameSiloRef(nint Handle)
+    {
+        public bool IsNull => Handle == 0;
+        public static implicit operator void*(VTFrameSiloRef value) => (void*)value.Handle;
+        public static explicit operator VTFrameSiloRef(void* pointer) => new((nint)pointer);
+    }
+    /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
+    public readonly partial record struct VTMultiPassStorageRef(nint Handle)
+    {
+        public bool IsNull => Handle == 0;
+        public static implicit operator void*(VTMultiPassStorageRef value) => (void*)value.Handle;
+        public static explicit operator VTMultiPassStorageRef(void* pointer) => new((nint)pointer);
+    }
+    /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
+    public readonly partial record struct VTPixelTransferSessionRef(nint Handle)
+    {
+        public bool IsNull => Handle == 0;
+        public static implicit operator void*(VTPixelTransferSessionRef value) => (void*)value.Handle;
+        public static explicit operator VTPixelTransferSessionRef(void* pointer) => new((nint)pointer);
+    }
+    /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
+    public readonly partial record struct VTPixelRotationSessionRef(nint Handle)
+    {
+        public bool IsNull => Handle == 0;
+        public static implicit operator void*(VTPixelRotationSessionRef value) => (void*)value.Handle;
+        public static explicit operator VTPixelRotationSessionRef(void* pointer) => new((nint)pointer);
+    }
+    /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
+    public readonly partial record struct VTRAWProcessingSessionRef(nint Handle)
+    {
+        public bool IsNull => Handle == 0;
+        public static implicit operator void*(VTRAWProcessingSessionRef value) => (void*)value.Handle;
+        public static explicit operator VTRAWProcessingSessionRef(void* pointer) => new((nint)pointer);
+    }
+    /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
+    public readonly partial record struct VTHDRPerFrameMetadataGenerationSessionRef(nint Handle)
+    {
+        public bool IsNull => Handle == 0;
+        public static implicit operator void*(VTHDRPerFrameMetadataGenerationSessionRef value) => (void*)value.Handle;
+        public static explicit operator VTHDRPerFrameMetadataGenerationSessionRef(void* pointer) => new((nint)pointer);
+    }
+    /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
+    public readonly partial record struct VTMotionEstimationSessionRef(nint Handle)
+    {
+        public bool IsNull => Handle == 0;
+        public static implicit operator void*(VTMotionEstimationSessionRef value) => (void*)value.Handle;
+        public static explicit operator VTMotionEstimationSessionRef(void* pointer) => new((nint)pointer);
+    }
     public const int kVTUnlimitedFrameDelayCount = unchecked((int)-1);
     public const int kVTQPModulationLevel_Default = unchecked((int)-1);
     public const int kVTQPModulationLevel_Disable = unchecked((int)0);
@@ -1012,88 +1075,88 @@ public static unsafe partial class VideoToolbox
     public const int kVTExtensionConflictErr = unchecked((int)-19511);
     public const int kVTVideoEncoderAutoWhiteBalanceNotLockedErr = unchecked((int)-19512);
     private static class Cache_VTSessionCopySupportedPropertyDictionary { internal static nint Value; }
-    public static int VTSessionCopySupportedPropertyDictionary(void* session, void** supportedPropertyDictionaryOut) =>
+    public static int VTSessionCopySupportedPropertyDictionary(void* session, CoreFoundation.CFDictionaryRef* supportedPropertyDictionaryOut) =>
         PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_VTSessionCopySupportedPropertyDictionary.Value, Native.Library, "VTSessionCopySupportedPropertyDictionary"), session, supportedPropertyDictionaryOut, "VTSessionCopySupportedPropertyDictionary");
     private static class Cache_VTSessionSetProperty { internal static nint Value; }
-    public static int VTSessionSetProperty(void* session, void* propertyKey, void* propertyValue) =>
+    public static int VTSessionSetProperty(void* session, CoreFoundation.CFStringRef propertyKey, void* propertyValue) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_VTSessionSetProperty.Value, Native.Library, "VTSessionSetProperty"), session, propertyKey, propertyValue, "VTSessionSetProperty");
     private static class Cache_VTSessionCopyProperty { internal static nint Value; }
-    public static int VTSessionCopyProperty(void* session, void* propertyKey, void* allocator, void* propertyValueOut) =>
+    public static int VTSessionCopyProperty(void* session, CoreFoundation.CFStringRef propertyKey, CoreFoundation.CFAllocatorRef allocator, void* propertyValueOut) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_VTSessionCopyProperty.Value, Native.Library, "VTSessionCopyProperty"), session, propertyKey, allocator, propertyValueOut, "VTSessionCopyProperty");
     private static class Cache_VTSessionSetProperties { internal static nint Value; }
-    public static int VTSessionSetProperties(void* session, void* propertyDictionary) =>
+    public static int VTSessionSetProperties(void* session, CoreFoundation.CFDictionaryRef propertyDictionary) =>
         PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_VTSessionSetProperties.Value, Native.Library, "VTSessionSetProperties"), session, propertyDictionary, "VTSessionSetProperties");
     private static class Cache_VTSessionCopySerializableProperties { internal static nint Value; }
-    public static int VTSessionCopySerializableProperties(void* session, void* allocator, void** dictionaryOut) =>
+    public static int VTSessionCopySerializableProperties(void* session, CoreFoundation.CFAllocatorRef allocator, CoreFoundation.CFDictionaryRef* dictionaryOut) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_VTSessionCopySerializableProperties.Value, Native.Library, "VTSessionCopySerializableProperties"), session, allocator, dictionaryOut, "VTSessionCopySerializableProperties");
     private static class Cache_VTCompressionSessionCreate { internal static nint Value; }
-    public static int VTCompressionSessionCreate(void* allocator, int width, int height, uint codecType, void* encoderSpecification, void* sourceImageBufferAttributes, void* compressedDataAllocator, void* outputCallback, void* outputCallbackRefCon, void** compressionSessionOut) =>
+    public static int VTCompressionSessionCreate(CoreFoundation.CFAllocatorRef allocator, int width, int height, uint codecType, CoreFoundation.CFDictionaryRef encoderSpecification, CoreFoundation.CFDictionaryRef sourceImageBufferAttributes, CoreFoundation.CFAllocatorRef compressedDataAllocator, void* outputCallback, void* outputCallbackRefCon, VideoToolbox.VTCompressionSessionRef* compressionSessionOut) =>
         PommeFrameworksDispatch.call_ptr_int_int_uint_ptr_ptr_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_VTCompressionSessionCreate.Value, Native.Library, "VTCompressionSessionCreate"), allocator, width, height, codecType, encoderSpecification, sourceImageBufferAttributes, compressedDataAllocator, outputCallback, outputCallbackRefCon, compressionSessionOut, "VTCompressionSessionCreate");
     private static class Cache_VTCompressionSessionInvalidate { internal static nint Value; }
-    public static void VTCompressionSessionInvalidate(void* session) =>
+    public static void VTCompressionSessionInvalidate(VideoToolbox.VTCompressionSessionRef session) =>
         PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_VTCompressionSessionInvalidate.Value, Native.Library, "VTCompressionSessionInvalidate"), session, "VTCompressionSessionInvalidate");
     private static class Cache_VTCompressionSessionGetTypeID { internal static nint Value; }
     public static ulong VTCompressionSessionGetTypeID() =>
         PommeFrameworksDispatch.call_ulong(ObjCRuntime.Export(ref Cache_VTCompressionSessionGetTypeID.Value, Native.Library, "VTCompressionSessionGetTypeID"), "VTCompressionSessionGetTypeID");
     private static class Cache_VTCompressionSessionGetPixelBufferPool { internal static nint Value; }
-    public static void* VTCompressionSessionGetPixelBufferPool(void* session) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_VTCompressionSessionGetPixelBufferPool.Value, Native.Library, "VTCompressionSessionGetPixelBufferPool"), session, "VTCompressionSessionGetPixelBufferPool");
+    public static CoreVideo.CVPixelBufferPoolRef VTCompressionSessionGetPixelBufferPool(VideoToolbox.VTCompressionSessionRef session) =>
+        (CoreVideo.CVPixelBufferPoolRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_VTCompressionSessionGetPixelBufferPool.Value, Native.Library, "VTCompressionSessionGetPixelBufferPool"), session, "VTCompressionSessionGetPixelBufferPool");
     private static class Cache_VTCompressionSessionPrepareToEncodeFrames { internal static nint Value; }
-    public static int VTCompressionSessionPrepareToEncodeFrames(void* session) =>
+    public static int VTCompressionSessionPrepareToEncodeFrames(VideoToolbox.VTCompressionSessionRef session) =>
         PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_VTCompressionSessionPrepareToEncodeFrames.Value, Native.Library, "VTCompressionSessionPrepareToEncodeFrames"), session, "VTCompressionSessionPrepareToEncodeFrames");
     private static class Cache_VTCompressionSessionEncodeFrame { internal static nint Value; }
-    public static int VTCompressionSessionEncodeFrame(void* session, void* imageBuffer, CoreMedia.CMTime presentationTimeStamp, CoreMedia.CMTime duration, void* frameProperties, void* sourceFrameRefcon, VideoToolbox.VTEncodeInfoFlags* infoFlagsOut) =>
+    public static int VTCompressionSessionEncodeFrame(VideoToolbox.VTCompressionSessionRef session, CoreVideo.CVBufferRef imageBuffer, CoreMedia.CMTime presentationTimeStamp, CoreMedia.CMTime duration, CoreFoundation.CFDictionaryRef frameProperties, void* sourceFrameRefcon, VideoToolbox.VTEncodeInfoFlags* infoFlagsOut) =>
         PommeFrameworksDispatch.call_ptr_ptr_CoreMedia_CMTime_CoreMedia_CMTime_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_VTCompressionSessionEncodeFrame.Value, Native.Library, "VTCompressionSessionEncodeFrame"), session, imageBuffer, presentationTimeStamp, duration, frameProperties, sourceFrameRefcon, infoFlagsOut, "VTCompressionSessionEncodeFrame");
     private static class Cache_VTCompressionSessionEncodeFrameWithOutputHandler { internal static nint Value; }
-    public static int VTCompressionSessionEncodeFrameWithOutputHandler(void* session, void* imageBuffer, CoreMedia.CMTime presentationTimeStamp, CoreMedia.CMTime duration, void* frameProperties, VideoToolbox.VTEncodeInfoFlags* infoFlagsOut, nint outputHandler) =>
+    public static int VTCompressionSessionEncodeFrameWithOutputHandler(VideoToolbox.VTCompressionSessionRef session, CoreVideo.CVBufferRef imageBuffer, CoreMedia.CMTime presentationTimeStamp, CoreMedia.CMTime duration, CoreFoundation.CFDictionaryRef frameProperties, VideoToolbox.VTEncodeInfoFlags* infoFlagsOut, nint outputHandler) =>
         PommeFrameworksDispatch.call_ptr_ptr_CoreMedia_CMTime_CoreMedia_CMTime_ptr_ptr_nint_int(ObjCRuntime.Export(ref Cache_VTCompressionSessionEncodeFrameWithOutputHandler.Value, Native.Library, "VTCompressionSessionEncodeFrameWithOutputHandler"), session, imageBuffer, presentationTimeStamp, duration, frameProperties, infoFlagsOut, outputHandler, "VTCompressionSessionEncodeFrameWithOutputHandler");
     private static class Cache_VTCompressionSessionCompleteFrames { internal static nint Value; }
-    public static int VTCompressionSessionCompleteFrames(void* session, CoreMedia.CMTime completeUntilPresentationTimeStamp) =>
+    public static int VTCompressionSessionCompleteFrames(VideoToolbox.VTCompressionSessionRef session, CoreMedia.CMTime completeUntilPresentationTimeStamp) =>
         PommeFrameworksDispatch.call_ptr_CoreMedia_CMTime_int(ObjCRuntime.Export(ref Cache_VTCompressionSessionCompleteFrames.Value, Native.Library, "VTCompressionSessionCompleteFrames"), session, completeUntilPresentationTimeStamp, "VTCompressionSessionCompleteFrames");
     private static class Cache_VTIsStereoMVHEVCEncodeSupported { internal static nint Value; }
     public static byte VTIsStereoMVHEVCEncodeSupported() =>
         PommeFrameworksDispatch.call_byte(ObjCRuntime.Export(ref Cache_VTIsStereoMVHEVCEncodeSupported.Value, Native.Library, "VTIsStereoMVHEVCEncodeSupported"), "VTIsStereoMVHEVCEncodeSupported");
     private static class Cache_VTCompressionSessionEncodeMultiImageFrame { internal static nint Value; }
-    public static int VTCompressionSessionEncodeMultiImageFrame(void* session, void* taggedBufferGroup, CoreMedia.CMTime presentationTimeStamp, CoreMedia.CMTime duration, void* frameProperties, void* sourceFrameRefcon, VideoToolbox.VTEncodeInfoFlags* infoFlagsOut) =>
+    public static int VTCompressionSessionEncodeMultiImageFrame(VideoToolbox.VTCompressionSessionRef session, CoreMedia.CMTaggedBufferGroupRef taggedBufferGroup, CoreMedia.CMTime presentationTimeStamp, CoreMedia.CMTime duration, CoreFoundation.CFDictionaryRef frameProperties, void* sourceFrameRefcon, VideoToolbox.VTEncodeInfoFlags* infoFlagsOut) =>
         PommeFrameworksDispatch.call_ptr_ptr_CoreMedia_CMTime_CoreMedia_CMTime_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_VTCompressionSessionEncodeMultiImageFrame.Value, Native.Library, "VTCompressionSessionEncodeMultiImageFrame"), session, taggedBufferGroup, presentationTimeStamp, duration, frameProperties, sourceFrameRefcon, infoFlagsOut, "VTCompressionSessionEncodeMultiImageFrame");
     private static class Cache_VTCompressionSessionEncodeMultiImageFrameWithOutputHandler { internal static nint Value; }
-    public static int VTCompressionSessionEncodeMultiImageFrameWithOutputHandler(void* session, void* taggedBufferGroup, CoreMedia.CMTime presentationTimeStamp, CoreMedia.CMTime duration, void* frameProperties, VideoToolbox.VTEncodeInfoFlags* infoFlagsOut, nint outputHandler) =>
+    public static int VTCompressionSessionEncodeMultiImageFrameWithOutputHandler(VideoToolbox.VTCompressionSessionRef session, CoreMedia.CMTaggedBufferGroupRef taggedBufferGroup, CoreMedia.CMTime presentationTimeStamp, CoreMedia.CMTime duration, CoreFoundation.CFDictionaryRef frameProperties, VideoToolbox.VTEncodeInfoFlags* infoFlagsOut, nint outputHandler) =>
         PommeFrameworksDispatch.call_ptr_ptr_CoreMedia_CMTime_CoreMedia_CMTime_ptr_ptr_nint_int(ObjCRuntime.Export(ref Cache_VTCompressionSessionEncodeMultiImageFrameWithOutputHandler.Value, Native.Library, "VTCompressionSessionEncodeMultiImageFrameWithOutputHandler"), session, taggedBufferGroup, presentationTimeStamp, duration, frameProperties, infoFlagsOut, outputHandler, "VTCompressionSessionEncodeMultiImageFrameWithOutputHandler");
     private static class Cache_VTCompressionSessionBeginPass { internal static nint Value; }
-    public static int VTCompressionSessionBeginPass(void* session, VideoToolbox.VTCompressionSessionOptionFlags beginPassFlags, uint* reserved) =>
+    public static int VTCompressionSessionBeginPass(VideoToolbox.VTCompressionSessionRef session, VideoToolbox.VTCompressionSessionOptionFlags beginPassFlags, uint* reserved) =>
         PommeFrameworksDispatch.call_ptr_uint_ptr_int(ObjCRuntime.Export(ref Cache_VTCompressionSessionBeginPass.Value, Native.Library, "VTCompressionSessionBeginPass"), session, (uint)beginPassFlags, reserved, "VTCompressionSessionBeginPass");
     private static class Cache_VTCompressionSessionEndPass { internal static nint Value; }
-    public static int VTCompressionSessionEndPass(void* session, byte* furtherPassesRequestedOut, uint* reserved) =>
+    public static int VTCompressionSessionEndPass(VideoToolbox.VTCompressionSessionRef session, byte* furtherPassesRequestedOut, uint* reserved) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_VTCompressionSessionEndPass.Value, Native.Library, "VTCompressionSessionEndPass"), session, furtherPassesRequestedOut, reserved, "VTCompressionSessionEndPass");
     private static class Cache_VTCompressionSessionGetTimeRangesForNextPass { internal static nint Value; }
-    public static int VTCompressionSessionGetTimeRangesForNextPass(void* session, long* timeRangeCountOut, CoreMedia.CMTimeRange** timeRangeArrayOut) =>
+    public static int VTCompressionSessionGetTimeRangesForNextPass(VideoToolbox.VTCompressionSessionRef session, long* timeRangeCountOut, CoreMedia.CMTimeRange** timeRangeArrayOut) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_VTCompressionSessionGetTimeRangesForNextPass.Value, Native.Library, "VTCompressionSessionGetTimeRangesForNextPass"), session, timeRangeCountOut, timeRangeArrayOut, "VTCompressionSessionGetTimeRangesForNextPass");
     private static class Cache_VTDecompressionSessionCreate { internal static nint Value; }
-    public static int VTDecompressionSessionCreate(void* allocator, void* videoFormatDescription, void* videoDecoderSpecification, void* destinationImageBufferAttributes, VideoToolbox.VTDecompressionOutputCallbackRecord* outputCallback, void** decompressionSessionOut) =>
+    public static int VTDecompressionSessionCreate(CoreFoundation.CFAllocatorRef allocator, CoreMedia.CMFormatDescriptionRef videoFormatDescription, CoreFoundation.CFDictionaryRef videoDecoderSpecification, CoreFoundation.CFDictionaryRef destinationImageBufferAttributes, VideoToolbox.VTDecompressionOutputCallbackRecord* outputCallback, VideoToolbox.VTDecompressionSessionRef* decompressionSessionOut) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_VTDecompressionSessionCreate.Value, Native.Library, "VTDecompressionSessionCreate"), allocator, videoFormatDescription, videoDecoderSpecification, destinationImageBufferAttributes, outputCallback, decompressionSessionOut, "VTDecompressionSessionCreate");
     private static class Cache_VTDecompressionSessionInvalidate { internal static nint Value; }
-    public static void VTDecompressionSessionInvalidate(void* session) =>
+    public static void VTDecompressionSessionInvalidate(VideoToolbox.VTDecompressionSessionRef session) =>
         PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_VTDecompressionSessionInvalidate.Value, Native.Library, "VTDecompressionSessionInvalidate"), session, "VTDecompressionSessionInvalidate");
     private static class Cache_VTDecompressionSessionGetTypeID { internal static nint Value; }
     public static ulong VTDecompressionSessionGetTypeID() =>
         PommeFrameworksDispatch.call_ulong(ObjCRuntime.Export(ref Cache_VTDecompressionSessionGetTypeID.Value, Native.Library, "VTDecompressionSessionGetTypeID"), "VTDecompressionSessionGetTypeID");
     private static class Cache_VTDecompressionSessionDecodeFrame { internal static nint Value; }
-    public static int VTDecompressionSessionDecodeFrame(void* session, void* sampleBuffer, VideoToolbox.VTDecodeFrameFlags decodeFlags, void* sourceFrameRefCon, VideoToolbox.VTDecodeInfoFlags* infoFlagsOut) =>
+    public static int VTDecompressionSessionDecodeFrame(VideoToolbox.VTDecompressionSessionRef session, CoreMedia.CMSampleBufferRef sampleBuffer, VideoToolbox.VTDecodeFrameFlags decodeFlags, void* sourceFrameRefCon, VideoToolbox.VTDecodeInfoFlags* infoFlagsOut) =>
         PommeFrameworksDispatch.call_ptr_ptr_uint_ptr_ptr_int(ObjCRuntime.Export(ref Cache_VTDecompressionSessionDecodeFrame.Value, Native.Library, "VTDecompressionSessionDecodeFrame"), session, sampleBuffer, (uint)decodeFlags, sourceFrameRefCon, infoFlagsOut, "VTDecompressionSessionDecodeFrame");
     private static class Cache_VTDecompressionSessionDecodeFrameWithOutputHandler { internal static nint Value; }
-    public static int VTDecompressionSessionDecodeFrameWithOutputHandler(void* session, void* sampleBuffer, VideoToolbox.VTDecodeFrameFlags decodeFlags, VideoToolbox.VTDecodeInfoFlags* infoFlagsOut, nint outputHandler) =>
+    public static int VTDecompressionSessionDecodeFrameWithOutputHandler(VideoToolbox.VTDecompressionSessionRef session, CoreMedia.CMSampleBufferRef sampleBuffer, VideoToolbox.VTDecodeFrameFlags decodeFlags, VideoToolbox.VTDecodeInfoFlags* infoFlagsOut, nint outputHandler) =>
         PommeFrameworksDispatch.call_ptr_ptr_uint_ptr_nint_int(ObjCRuntime.Export(ref Cache_VTDecompressionSessionDecodeFrameWithOutputHandler.Value, Native.Library, "VTDecompressionSessionDecodeFrameWithOutputHandler"), session, sampleBuffer, (uint)decodeFlags, infoFlagsOut, outputHandler, "VTDecompressionSessionDecodeFrameWithOutputHandler");
     private static class Cache_VTDecompressionSessionFinishDelayedFrames { internal static nint Value; }
-    public static int VTDecompressionSessionFinishDelayedFrames(void* session) =>
+    public static int VTDecompressionSessionFinishDelayedFrames(VideoToolbox.VTDecompressionSessionRef session) =>
         PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_VTDecompressionSessionFinishDelayedFrames.Value, Native.Library, "VTDecompressionSessionFinishDelayedFrames"), session, "VTDecompressionSessionFinishDelayedFrames");
     private static class Cache_VTDecompressionSessionCanAcceptFormatDescription { internal static nint Value; }
-    public static byte VTDecompressionSessionCanAcceptFormatDescription(void* session, void* newFormatDesc) =>
+    public static byte VTDecompressionSessionCanAcceptFormatDescription(VideoToolbox.VTDecompressionSessionRef session, CoreMedia.CMFormatDescriptionRef newFormatDesc) =>
         PommeFrameworksDispatch.call_ptr_ptr_byte(ObjCRuntime.Export(ref Cache_VTDecompressionSessionCanAcceptFormatDescription.Value, Native.Library, "VTDecompressionSessionCanAcceptFormatDescription"), session, newFormatDesc, "VTDecompressionSessionCanAcceptFormatDescription");
     private static class Cache_VTDecompressionSessionWaitForAsynchronousFrames { internal static nint Value; }
-    public static int VTDecompressionSessionWaitForAsynchronousFrames(void* session) =>
+    public static int VTDecompressionSessionWaitForAsynchronousFrames(VideoToolbox.VTDecompressionSessionRef session) =>
         PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_VTDecompressionSessionWaitForAsynchronousFrames.Value, Native.Library, "VTDecompressionSessionWaitForAsynchronousFrames"), session, "VTDecompressionSessionWaitForAsynchronousFrames");
     private static class Cache_VTDecompressionSessionCopyBlackPixelBuffer { internal static nint Value; }
-    public static int VTDecompressionSessionCopyBlackPixelBuffer(void* session, void** pixelBufferOut) =>
+    public static int VTDecompressionSessionCopyBlackPixelBuffer(VideoToolbox.VTDecompressionSessionRef session, CoreVideo.CVBufferRef* pixelBufferOut) =>
         PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_VTDecompressionSessionCopyBlackPixelBuffer.Value, Native.Library, "VTDecompressionSessionCopyBlackPixelBuffer"), session, pixelBufferOut, "VTDecompressionSessionCopyBlackPixelBuffer");
     private static class Cache_VTIsHardwareDecodeSupported { internal static nint Value; }
     public static byte VTIsHardwareDecodeSupported(uint codecType) =>
@@ -1102,115 +1165,115 @@ public static unsafe partial class VideoToolbox
     public static byte VTIsStereoMVHEVCDecodeSupported() =>
         PommeFrameworksDispatch.call_byte(ObjCRuntime.Export(ref Cache_VTIsStereoMVHEVCDecodeSupported.Value, Native.Library, "VTIsStereoMVHEVCDecodeSupported"), "VTIsStereoMVHEVCDecodeSupported");
     private static class Cache_VTDecompressionSessionSetMultiImageCallback { internal static nint Value; }
-    public static int VTDecompressionSessionSetMultiImageCallback(void* decompressionSession, void* outputMultiImageCallback, void* outputMultiImageRefcon) =>
+    public static int VTDecompressionSessionSetMultiImageCallback(VideoToolbox.VTDecompressionSessionRef decompressionSession, void* outputMultiImageCallback, void* outputMultiImageRefcon) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_VTDecompressionSessionSetMultiImageCallback.Value, Native.Library, "VTDecompressionSessionSetMultiImageCallback"), decompressionSession, outputMultiImageCallback, outputMultiImageRefcon, "VTDecompressionSessionSetMultiImageCallback");
     private static class Cache_VTDecompressionSessionDecodeFrameWithMultiImageCapableOutputHandler { internal static nint Value; }
-    public static int VTDecompressionSessionDecodeFrameWithMultiImageCapableOutputHandler(void* session, void* sampleBuffer, VideoToolbox.VTDecodeFrameFlags decodeFlags, VideoToolbox.VTDecodeInfoFlags* infoFlagsOut, nint multiImageCapableOutputHandler) =>
+    public static int VTDecompressionSessionDecodeFrameWithMultiImageCapableOutputHandler(VideoToolbox.VTDecompressionSessionRef session, CoreMedia.CMSampleBufferRef sampleBuffer, VideoToolbox.VTDecodeFrameFlags decodeFlags, VideoToolbox.VTDecodeInfoFlags* infoFlagsOut, nint multiImageCapableOutputHandler) =>
         PommeFrameworksDispatch.call_ptr_ptr_uint_ptr_nint_int(ObjCRuntime.Export(ref Cache_VTDecompressionSessionDecodeFrameWithMultiImageCapableOutputHandler.Value, Native.Library, "VTDecompressionSessionDecodeFrameWithMultiImageCapableOutputHandler"), session, sampleBuffer, (uint)decodeFlags, infoFlagsOut, multiImageCapableOutputHandler, "VTDecompressionSessionDecodeFrameWithMultiImageCapableOutputHandler");
     private static class Cache_VTDecompressionSessionDecodeFrameWithOptions { internal static nint Value; }
-    public static int VTDecompressionSessionDecodeFrameWithOptions(void* session, void* sampleBuffer, VideoToolbox.VTDecodeFrameFlags decodeFlags, void* frameOptions, void* sourceFrameRefCon, VideoToolbox.VTDecodeInfoFlags* infoFlagsOut) =>
+    public static int VTDecompressionSessionDecodeFrameWithOptions(VideoToolbox.VTDecompressionSessionRef session, CoreMedia.CMSampleBufferRef sampleBuffer, VideoToolbox.VTDecodeFrameFlags decodeFlags, CoreFoundation.CFDictionaryRef frameOptions, void* sourceFrameRefCon, VideoToolbox.VTDecodeInfoFlags* infoFlagsOut) =>
         PommeFrameworksDispatch.call_ptr_ptr_uint_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_VTDecompressionSessionDecodeFrameWithOptions.Value, Native.Library, "VTDecompressionSessionDecodeFrameWithOptions"), session, sampleBuffer, (uint)decodeFlags, frameOptions, sourceFrameRefCon, infoFlagsOut, "VTDecompressionSessionDecodeFrameWithOptions");
     private static class Cache_VTDecompressionSessionDecodeFrameWithOptionsAndOutputHandler { internal static nint Value; }
-    public static int VTDecompressionSessionDecodeFrameWithOptionsAndOutputHandler(void* session, void* sampleBuffer, VideoToolbox.VTDecodeFrameFlags decodeFlags, void* frameOptions, VideoToolbox.VTDecodeInfoFlags* infoFlagsOut, nint outputHandler) =>
+    public static int VTDecompressionSessionDecodeFrameWithOptionsAndOutputHandler(VideoToolbox.VTDecompressionSessionRef session, CoreMedia.CMSampleBufferRef sampleBuffer, VideoToolbox.VTDecodeFrameFlags decodeFlags, CoreFoundation.CFDictionaryRef frameOptions, VideoToolbox.VTDecodeInfoFlags* infoFlagsOut, nint outputHandler) =>
         PommeFrameworksDispatch.call_ptr_ptr_uint_ptr_ptr_nint_int(ObjCRuntime.Export(ref Cache_VTDecompressionSessionDecodeFrameWithOptionsAndOutputHandler.Value, Native.Library, "VTDecompressionSessionDecodeFrameWithOptionsAndOutputHandler"), session, sampleBuffer, (uint)decodeFlags, frameOptions, infoFlagsOut, outputHandler, "VTDecompressionSessionDecodeFrameWithOptionsAndOutputHandler");
     private static class Cache_VTFrameSiloGetTypeID { internal static nint Value; }
     public static ulong VTFrameSiloGetTypeID() =>
         PommeFrameworksDispatch.call_ulong(ObjCRuntime.Export(ref Cache_VTFrameSiloGetTypeID.Value, Native.Library, "VTFrameSiloGetTypeID"), "VTFrameSiloGetTypeID");
     private static class Cache_VTFrameSiloCreate { internal static nint Value; }
-    public static int VTFrameSiloCreate(void* allocator, void* fileURL, CoreMedia.CMTimeRange timeRange, void* options, void** frameSiloOut) =>
+    public static int VTFrameSiloCreate(CoreFoundation.CFAllocatorRef allocator, CoreFoundation.CFURLRef fileURL, CoreMedia.CMTimeRange timeRange, CoreFoundation.CFDictionaryRef options, VideoToolbox.VTFrameSiloRef* frameSiloOut) =>
         PommeFrameworksDispatch.call_ptr_ptr_CoreMedia_CMTimeRange_ptr_ptr_int(ObjCRuntime.Export(ref Cache_VTFrameSiloCreate.Value, Native.Library, "VTFrameSiloCreate"), allocator, fileURL, timeRange, options, frameSiloOut, "VTFrameSiloCreate");
     private static class Cache_VTFrameSiloAddSampleBuffer { internal static nint Value; }
-    public static int VTFrameSiloAddSampleBuffer(void* silo, void* sampleBuffer) =>
+    public static int VTFrameSiloAddSampleBuffer(VideoToolbox.VTFrameSiloRef silo, CoreMedia.CMSampleBufferRef sampleBuffer) =>
         PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_VTFrameSiloAddSampleBuffer.Value, Native.Library, "VTFrameSiloAddSampleBuffer"), silo, sampleBuffer, "VTFrameSiloAddSampleBuffer");
     private static class Cache_VTFrameSiloSetTimeRangesForNextPass { internal static nint Value; }
-    public static int VTFrameSiloSetTimeRangesForNextPass(void* silo, long timeRangeCount, CoreMedia.CMTimeRange* timeRangeArray) =>
+    public static int VTFrameSiloSetTimeRangesForNextPass(VideoToolbox.VTFrameSiloRef silo, long timeRangeCount, CoreMedia.CMTimeRange* timeRangeArray) =>
         PommeFrameworksDispatch.call_ptr_long_ptr_int(ObjCRuntime.Export(ref Cache_VTFrameSiloSetTimeRangesForNextPass.Value, Native.Library, "VTFrameSiloSetTimeRangesForNextPass"), silo, timeRangeCount, timeRangeArray, "VTFrameSiloSetTimeRangesForNextPass");
     private static class Cache_VTFrameSiloGetProgressOfCurrentPass { internal static nint Value; }
-    public static int VTFrameSiloGetProgressOfCurrentPass(void* silo, float* progressOut) =>
+    public static int VTFrameSiloGetProgressOfCurrentPass(VideoToolbox.VTFrameSiloRef silo, float* progressOut) =>
         PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_VTFrameSiloGetProgressOfCurrentPass.Value, Native.Library, "VTFrameSiloGetProgressOfCurrentPass"), silo, progressOut, "VTFrameSiloGetProgressOfCurrentPass");
     private static class Cache_VTFrameSiloCallFunctionForEachSampleBuffer { internal static nint Value; }
-    public static int VTFrameSiloCallFunctionForEachSampleBuffer(void* silo, CoreMedia.CMTimeRange timeRange, void* refcon, void* callback) =>
+    public static int VTFrameSiloCallFunctionForEachSampleBuffer(VideoToolbox.VTFrameSiloRef silo, CoreMedia.CMTimeRange timeRange, void* refcon, void* callback) =>
         PommeFrameworksDispatch.call_ptr_CoreMedia_CMTimeRange_ptr_ptr_int(ObjCRuntime.Export(ref Cache_VTFrameSiloCallFunctionForEachSampleBuffer.Value, Native.Library, "VTFrameSiloCallFunctionForEachSampleBuffer"), silo, timeRange, refcon, callback, "VTFrameSiloCallFunctionForEachSampleBuffer");
     private static class Cache_VTFrameSiloCallBlockForEachSampleBuffer { internal static nint Value; }
-    public static int VTFrameSiloCallBlockForEachSampleBuffer(void* silo, CoreMedia.CMTimeRange timeRange, nint handler) =>
+    public static int VTFrameSiloCallBlockForEachSampleBuffer(VideoToolbox.VTFrameSiloRef silo, CoreMedia.CMTimeRange timeRange, nint handler) =>
         PommeFrameworksDispatch.call_ptr_CoreMedia_CMTimeRange_nint_int(ObjCRuntime.Export(ref Cache_VTFrameSiloCallBlockForEachSampleBuffer.Value, Native.Library, "VTFrameSiloCallBlockForEachSampleBuffer"), silo, timeRange, handler, "VTFrameSiloCallBlockForEachSampleBuffer");
     private static class Cache_VTMultiPassStorageGetTypeID { internal static nint Value; }
     public static ulong VTMultiPassStorageGetTypeID() =>
         PommeFrameworksDispatch.call_ulong(ObjCRuntime.Export(ref Cache_VTMultiPassStorageGetTypeID.Value, Native.Library, "VTMultiPassStorageGetTypeID"), "VTMultiPassStorageGetTypeID");
     private static class Cache_VTMultiPassStorageCreate { internal static nint Value; }
-    public static int VTMultiPassStorageCreate(void* allocator, void* fileURL, CoreMedia.CMTimeRange timeRange, void* options, void** multiPassStorageOut) =>
+    public static int VTMultiPassStorageCreate(CoreFoundation.CFAllocatorRef allocator, CoreFoundation.CFURLRef fileURL, CoreMedia.CMTimeRange timeRange, CoreFoundation.CFDictionaryRef options, VideoToolbox.VTMultiPassStorageRef* multiPassStorageOut) =>
         PommeFrameworksDispatch.call_ptr_ptr_CoreMedia_CMTimeRange_ptr_ptr_int(ObjCRuntime.Export(ref Cache_VTMultiPassStorageCreate.Value, Native.Library, "VTMultiPassStorageCreate"), allocator, fileURL, timeRange, options, multiPassStorageOut, "VTMultiPassStorageCreate");
     private static class Cache_VTMultiPassStorageClose { internal static nint Value; }
-    public static int VTMultiPassStorageClose(void* multiPassStorage) =>
+    public static int VTMultiPassStorageClose(VideoToolbox.VTMultiPassStorageRef multiPassStorage) =>
         PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_VTMultiPassStorageClose.Value, Native.Library, "VTMultiPassStorageClose"), multiPassStorage, "VTMultiPassStorageClose");
     private static class Cache_VTCopyVideoEncoderList { internal static nint Value; }
-    public static int VTCopyVideoEncoderList(void* options, void** listOfVideoEncodersOut) =>
+    public static int VTCopyVideoEncoderList(CoreFoundation.CFDictionaryRef options, CoreFoundation.CFArrayRef* listOfVideoEncodersOut) =>
         PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_VTCopyVideoEncoderList.Value, Native.Library, "VTCopyVideoEncoderList"), options, listOfVideoEncodersOut, "VTCopyVideoEncoderList");
     private static class Cache_VTCopySupportedPropertyDictionaryForEncoder { internal static nint Value; }
-    public static int VTCopySupportedPropertyDictionaryForEncoder(int width, int height, uint codecType, void* encoderSpecification, void** encoderIDOut, void** supportedPropertiesOut) =>
+    public static int VTCopySupportedPropertyDictionaryForEncoder(int width, int height, uint codecType, CoreFoundation.CFDictionaryRef encoderSpecification, CoreFoundation.CFStringRef* encoderIDOut, CoreFoundation.CFDictionaryRef* supportedPropertiesOut) =>
         PommeFrameworksDispatch.call_int_int_uint_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_VTCopySupportedPropertyDictionaryForEncoder.Value, Native.Library, "VTCopySupportedPropertyDictionaryForEncoder"), width, height, codecType, encoderSpecification, encoderIDOut, supportedPropertiesOut, "VTCopySupportedPropertyDictionaryForEncoder");
     private static class Cache_VTCreateCGImageFromCVPixelBuffer { internal static nint Value; }
-    public static int VTCreateCGImageFromCVPixelBuffer(void* pixelBuffer, void* options, void** imageOut) =>
+    public static int VTCreateCGImageFromCVPixelBuffer(CoreVideo.CVBufferRef pixelBuffer, CoreFoundation.CFDictionaryRef options, CoreGraphics.CGImageRef* imageOut) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_VTCreateCGImageFromCVPixelBuffer.Value, Native.Library, "VTCreateCGImageFromCVPixelBuffer"), pixelBuffer, options, imageOut, "VTCreateCGImageFromCVPixelBuffer");
     private static class Cache_VTRegisterSupplementalVideoDecoderIfAvailable { internal static nint Value; }
     public static void VTRegisterSupplementalVideoDecoderIfAvailable(uint codecType) =>
         PommeFrameworksDispatch.call_uint_void(ObjCRuntime.Export(ref Cache_VTRegisterSupplementalVideoDecoderIfAvailable.Value, Native.Library, "VTRegisterSupplementalVideoDecoderIfAvailable"), codecType, "VTRegisterSupplementalVideoDecoderIfAvailable");
     private static class Cache_VTCopyVideoDecoderExtensionProperties { internal static nint Value; }
-    public static int VTCopyVideoDecoderExtensionProperties(void* formatDesc, void** mediaExtensionPropertiesOut) =>
+    public static int VTCopyVideoDecoderExtensionProperties(CoreMedia.CMFormatDescriptionRef formatDesc, CoreFoundation.CFDictionaryRef* mediaExtensionPropertiesOut) =>
         PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_VTCopyVideoDecoderExtensionProperties.Value, Native.Library, "VTCopyVideoDecoderExtensionProperties"), formatDesc, mediaExtensionPropertiesOut, "VTCopyVideoDecoderExtensionProperties");
     private static class Cache_VTCopyRAWProcessorExtensionProperties { internal static nint Value; }
-    public static int VTCopyRAWProcessorExtensionProperties(void* formatDesc, void** mediaExtensionPropertiesOut) =>
+    public static int VTCopyRAWProcessorExtensionProperties(CoreMedia.CMFormatDescriptionRef formatDesc, CoreFoundation.CFDictionaryRef* mediaExtensionPropertiesOut) =>
         PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_VTCopyRAWProcessorExtensionProperties.Value, Native.Library, "VTCopyRAWProcessorExtensionProperties"), formatDesc, mediaExtensionPropertiesOut, "VTCopyRAWProcessorExtensionProperties");
     private static class Cache_VTPixelTransferSessionCreate { internal static nint Value; }
-    public static int VTPixelTransferSessionCreate(void* allocator, void** pixelTransferSessionOut) =>
+    public static int VTPixelTransferSessionCreate(CoreFoundation.CFAllocatorRef allocator, VideoToolbox.VTPixelTransferSessionRef* pixelTransferSessionOut) =>
         PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_VTPixelTransferSessionCreate.Value, Native.Library, "VTPixelTransferSessionCreate"), allocator, pixelTransferSessionOut, "VTPixelTransferSessionCreate");
     private static class Cache_VTPixelTransferSessionInvalidate { internal static nint Value; }
-    public static void VTPixelTransferSessionInvalidate(void* session) =>
+    public static void VTPixelTransferSessionInvalidate(VideoToolbox.VTPixelTransferSessionRef session) =>
         PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_VTPixelTransferSessionInvalidate.Value, Native.Library, "VTPixelTransferSessionInvalidate"), session, "VTPixelTransferSessionInvalidate");
     private static class Cache_VTPixelTransferSessionGetTypeID { internal static nint Value; }
     public static ulong VTPixelTransferSessionGetTypeID() =>
         PommeFrameworksDispatch.call_ulong(ObjCRuntime.Export(ref Cache_VTPixelTransferSessionGetTypeID.Value, Native.Library, "VTPixelTransferSessionGetTypeID"), "VTPixelTransferSessionGetTypeID");
     private static class Cache_VTPixelTransferSessionTransferImage { internal static nint Value; }
-    public static int VTPixelTransferSessionTransferImage(void* session, void* sourceBuffer, void* destinationBuffer) =>
+    public static int VTPixelTransferSessionTransferImage(VideoToolbox.VTPixelTransferSessionRef session, CoreVideo.CVBufferRef sourceBuffer, CoreVideo.CVBufferRef destinationBuffer) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_VTPixelTransferSessionTransferImage.Value, Native.Library, "VTPixelTransferSessionTransferImage"), session, sourceBuffer, destinationBuffer, "VTPixelTransferSessionTransferImage");
     private static class Cache_VTPixelRotationSessionCreate { internal static nint Value; }
-    public static int VTPixelRotationSessionCreate(void* allocator, void** pixelRotationSessionOut) =>
+    public static int VTPixelRotationSessionCreate(CoreFoundation.CFAllocatorRef allocator, VideoToolbox.VTPixelRotationSessionRef* pixelRotationSessionOut) =>
         PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_VTPixelRotationSessionCreate.Value, Native.Library, "VTPixelRotationSessionCreate"), allocator, pixelRotationSessionOut, "VTPixelRotationSessionCreate");
     private static class Cache_VTPixelRotationSessionInvalidate { internal static nint Value; }
-    public static void VTPixelRotationSessionInvalidate(void* session) =>
+    public static void VTPixelRotationSessionInvalidate(VideoToolbox.VTPixelRotationSessionRef session) =>
         PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_VTPixelRotationSessionInvalidate.Value, Native.Library, "VTPixelRotationSessionInvalidate"), session, "VTPixelRotationSessionInvalidate");
     private static class Cache_VTPixelRotationSessionGetTypeID { internal static nint Value; }
     public static ulong VTPixelRotationSessionGetTypeID() =>
         PommeFrameworksDispatch.call_ulong(ObjCRuntime.Export(ref Cache_VTPixelRotationSessionGetTypeID.Value, Native.Library, "VTPixelRotationSessionGetTypeID"), "VTPixelRotationSessionGetTypeID");
     private static class Cache_VTPixelRotationSessionRotateImage { internal static nint Value; }
-    public static int VTPixelRotationSessionRotateImage(void* session, void* sourceBuffer, void* destinationBuffer) =>
+    public static int VTPixelRotationSessionRotateImage(VideoToolbox.VTPixelRotationSessionRef session, CoreVideo.CVBufferRef sourceBuffer, CoreVideo.CVBufferRef destinationBuffer) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_VTPixelRotationSessionRotateImage.Value, Native.Library, "VTPixelRotationSessionRotateImage"), session, sourceBuffer, destinationBuffer, "VTPixelRotationSessionRotateImage");
     private static class Cache_VTRAWProcessingSessionCreate { internal static nint Value; }
-    public static int VTRAWProcessingSessionCreate(void* allocator, void* formatDescription, void* outputPixelBufferAttributes, void* processingSessionOptions, void** processingSessionOut) =>
+    public static int VTRAWProcessingSessionCreate(CoreFoundation.CFAllocatorRef allocator, CoreMedia.CMFormatDescriptionRef formatDescription, CoreFoundation.CFDictionaryRef outputPixelBufferAttributes, CoreFoundation.CFDictionaryRef processingSessionOptions, VideoToolbox.VTRAWProcessingSessionRef* processingSessionOut) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_VTRAWProcessingSessionCreate.Value, Native.Library, "VTRAWProcessingSessionCreate"), allocator, formatDescription, outputPixelBufferAttributes, processingSessionOptions, processingSessionOut, "VTRAWProcessingSessionCreate");
     private static class Cache_VTRAWProcessingSessionInvalidate { internal static nint Value; }
-    public static void VTRAWProcessingSessionInvalidate(void* session) =>
+    public static void VTRAWProcessingSessionInvalidate(VideoToolbox.VTRAWProcessingSessionRef session) =>
         PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_VTRAWProcessingSessionInvalidate.Value, Native.Library, "VTRAWProcessingSessionInvalidate"), session, "VTRAWProcessingSessionInvalidate");
     private static class Cache_VTRAWProcessingSessionGetTypeID { internal static nint Value; }
     public static ulong VTRAWProcessingSessionGetTypeID() =>
         PommeFrameworksDispatch.call_ulong(ObjCRuntime.Export(ref Cache_VTRAWProcessingSessionGetTypeID.Value, Native.Library, "VTRAWProcessingSessionGetTypeID"), "VTRAWProcessingSessionGetTypeID");
     private static class Cache_VTRAWProcessingSessionSetParameterChangedHandler { internal static nint Value; }
-    public static int VTRAWProcessingSessionSetParameterChangedHandler(void* session, nint parameterChangeHandler) =>
+    public static int VTRAWProcessingSessionSetParameterChangedHandler(VideoToolbox.VTRAWProcessingSessionRef session, nint parameterChangeHandler) =>
         PommeFrameworksDispatch.call_ptr_nint_int(ObjCRuntime.Export(ref Cache_VTRAWProcessingSessionSetParameterChangedHandler.Value, Native.Library, "VTRAWProcessingSessionSetParameterChangedHandler"), session, parameterChangeHandler, "VTRAWProcessingSessionSetParameterChangedHandler");
     private static class Cache_VTRAWProcessingSessionSetParameterChangedHander { internal static nint Value; }
-    public static int VTRAWProcessingSessionSetParameterChangedHander(void* session, nint parameterChangeHandler) =>
+    public static int VTRAWProcessingSessionSetParameterChangedHander(VideoToolbox.VTRAWProcessingSessionRef session, nint parameterChangeHandler) =>
         PommeFrameworksDispatch.call_ptr_nint_int(ObjCRuntime.Export(ref Cache_VTRAWProcessingSessionSetParameterChangedHander.Value, Native.Library, "VTRAWProcessingSessionSetParameterChangedHander"), session, parameterChangeHandler, "VTRAWProcessingSessionSetParameterChangedHander");
     private static class Cache_VTRAWProcessingSessionProcessFrame { internal static nint Value; }
-    public static int VTRAWProcessingSessionProcessFrame(void* session, void* inputPixelBuffer, void* frameOptions, nint outputHandler) =>
+    public static int VTRAWProcessingSessionProcessFrame(VideoToolbox.VTRAWProcessingSessionRef session, CoreVideo.CVBufferRef inputPixelBuffer, CoreFoundation.CFDictionaryRef frameOptions, nint outputHandler) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_nint_int(ObjCRuntime.Export(ref Cache_VTRAWProcessingSessionProcessFrame.Value, Native.Library, "VTRAWProcessingSessionProcessFrame"), session, inputPixelBuffer, frameOptions, outputHandler, "VTRAWProcessingSessionProcessFrame");
     private static class Cache_VTRAWProcessingSessionCompleteFrames { internal static nint Value; }
-    public static int VTRAWProcessingSessionCompleteFrames(void* session) =>
+    public static int VTRAWProcessingSessionCompleteFrames(VideoToolbox.VTRAWProcessingSessionRef session) =>
         PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_VTRAWProcessingSessionCompleteFrames.Value, Native.Library, "VTRAWProcessingSessionCompleteFrames"), session, "VTRAWProcessingSessionCompleteFrames");
     private static class Cache_VTRAWProcessingSessionCopyProcessingParameters { internal static nint Value; }
-    public static int VTRAWProcessingSessionCopyProcessingParameters(void* session, void** outParameterArray) =>
+    public static int VTRAWProcessingSessionCopyProcessingParameters(VideoToolbox.VTRAWProcessingSessionRef session, CoreFoundation.CFArrayRef* outParameterArray) =>
         PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_VTRAWProcessingSessionCopyProcessingParameters.Value, Native.Library, "VTRAWProcessingSessionCopyProcessingParameters"), session, outParameterArray, "VTRAWProcessingSessionCopyProcessingParameters");
     private static class Cache_VTRAWProcessingSessionSetProcessingParameters { internal static nint Value; }
-    public static int VTRAWProcessingSessionSetProcessingParameters(void* session, void* processingParameters) =>
+    public static int VTRAWProcessingSessionSetProcessingParameters(VideoToolbox.VTRAWProcessingSessionRef session, CoreFoundation.CFDictionaryRef processingParameters) =>
         PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_VTRAWProcessingSessionSetProcessingParameters.Value, Native.Library, "VTRAWProcessingSessionSetProcessingParameters"), session, processingParameters, "VTRAWProcessingSessionSetProcessingParameters");
     private static class Cache_VTRegisterProfessionalVideoWorkflowVideoDecoders { internal static nint Value; }
     public static void VTRegisterProfessionalVideoWorkflowVideoDecoders() =>
@@ -1222,28 +1285,28 @@ public static unsafe partial class VideoToolbox
     public static ulong VTHDRPerFrameMetadataGenerationSessionGetTypeID() =>
         PommeFrameworksDispatch.call_ulong(ObjCRuntime.Export(ref Cache_VTHDRPerFrameMetadataGenerationSessionGetTypeID.Value, Native.Library, "VTHDRPerFrameMetadataGenerationSessionGetTypeID"), "VTHDRPerFrameMetadataGenerationSessionGetTypeID");
     private static class Cache_VTHDRPerFrameMetadataGenerationSessionCreate { internal static nint Value; }
-    public static int VTHDRPerFrameMetadataGenerationSessionCreate(void* allocator, float framesPerSecond, void* options, void** hdrPerFrameMetadataGenerationSessionOut) =>
+    public static int VTHDRPerFrameMetadataGenerationSessionCreate(CoreFoundation.CFAllocatorRef allocator, float framesPerSecond, CoreFoundation.CFDictionaryRef options, VideoToolbox.VTHDRPerFrameMetadataGenerationSessionRef* hdrPerFrameMetadataGenerationSessionOut) =>
         PommeFrameworksDispatch.call_ptr_float_ptr_ptr_int(ObjCRuntime.Export(ref Cache_VTHDRPerFrameMetadataGenerationSessionCreate.Value, Native.Library, "VTHDRPerFrameMetadataGenerationSessionCreate"), allocator, framesPerSecond, options, hdrPerFrameMetadataGenerationSessionOut, "VTHDRPerFrameMetadataGenerationSessionCreate");
     private static class Cache_VTHDRPerFrameMetadataGenerationSessionAttachMetadata { internal static nint Value; }
-    public static int VTHDRPerFrameMetadataGenerationSessionAttachMetadata(void* hdrPerFrameMetadataGenerationSession, void* pixelBuffer, byte sceneChange) =>
+    public static int VTHDRPerFrameMetadataGenerationSessionAttachMetadata(VideoToolbox.VTHDRPerFrameMetadataGenerationSessionRef hdrPerFrameMetadataGenerationSession, CoreVideo.CVBufferRef pixelBuffer, byte sceneChange) =>
         PommeFrameworksDispatch.call_ptr_ptr_byte_int(ObjCRuntime.Export(ref Cache_VTHDRPerFrameMetadataGenerationSessionAttachMetadata.Value, Native.Library, "VTHDRPerFrameMetadataGenerationSessionAttachMetadata"), hdrPerFrameMetadataGenerationSession, pixelBuffer, sceneChange, "VTHDRPerFrameMetadataGenerationSessionAttachMetadata");
     private static class Cache_VTMotionEstimationSessionGetTypeID { internal static nint Value; }
     public static ulong VTMotionEstimationSessionGetTypeID() =>
         PommeFrameworksDispatch.call_ulong(ObjCRuntime.Export(ref Cache_VTMotionEstimationSessionGetTypeID.Value, Native.Library, "VTMotionEstimationSessionGetTypeID"), "VTMotionEstimationSessionGetTypeID");
     private static class Cache_VTMotionEstimationSessionCreate { internal static nint Value; }
-    public static int VTMotionEstimationSessionCreate(void* allocator, void* motionVectorProcessorSelectionOptions, uint width, uint height, void** motionEstimationSessionOut) =>
+    public static int VTMotionEstimationSessionCreate(CoreFoundation.CFAllocatorRef allocator, CoreFoundation.CFDictionaryRef motionVectorProcessorSelectionOptions, uint width, uint height, VideoToolbox.VTMotionEstimationSessionRef* motionEstimationSessionOut) =>
         PommeFrameworksDispatch.call_ptr_ptr_uint_uint_ptr_int(ObjCRuntime.Export(ref Cache_VTMotionEstimationSessionCreate.Value, Native.Library, "VTMotionEstimationSessionCreate"), allocator, motionVectorProcessorSelectionOptions, width, height, motionEstimationSessionOut, "VTMotionEstimationSessionCreate");
     private static class Cache_VTMotionEstimationSessionCopySourcePixelBufferAttributes { internal static nint Value; }
-    public static int VTMotionEstimationSessionCopySourcePixelBufferAttributes(void* motionEstimationSession, void** attributesOut) =>
+    public static int VTMotionEstimationSessionCopySourcePixelBufferAttributes(VideoToolbox.VTMotionEstimationSessionRef motionEstimationSession, CoreFoundation.CFDictionaryRef* attributesOut) =>
         PommeFrameworksDispatch.call_ptr_ptr_int(ObjCRuntime.Export(ref Cache_VTMotionEstimationSessionCopySourcePixelBufferAttributes.Value, Native.Library, "VTMotionEstimationSessionCopySourcePixelBufferAttributes"), motionEstimationSession, attributesOut, "VTMotionEstimationSessionCopySourcePixelBufferAttributes");
     private static class Cache_VTMotionEstimationSessionInvalidate { internal static nint Value; }
-    public static void VTMotionEstimationSessionInvalidate(void* session) =>
+    public static void VTMotionEstimationSessionInvalidate(VideoToolbox.VTMotionEstimationSessionRef session) =>
         PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_VTMotionEstimationSessionInvalidate.Value, Native.Library, "VTMotionEstimationSessionInvalidate"), session, "VTMotionEstimationSessionInvalidate");
     private static class Cache_VTMotionEstimationSessionEstimateMotionVectors { internal static nint Value; }
-    public static int VTMotionEstimationSessionEstimateMotionVectors(void* session, void* referenceImage, void* currentImage, VideoToolbox.VTMotionEstimationFrameFlags motionEstimationFrameFlags, void* additionalFrameOptions, nint outputHandler) =>
+    public static int VTMotionEstimationSessionEstimateMotionVectors(VideoToolbox.VTMotionEstimationSessionRef session, CoreVideo.CVBufferRef referenceImage, CoreVideo.CVBufferRef currentImage, VideoToolbox.VTMotionEstimationFrameFlags motionEstimationFrameFlags, CoreFoundation.CFDictionaryRef additionalFrameOptions, nint outputHandler) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_uint_ptr_nint_int(ObjCRuntime.Export(ref Cache_VTMotionEstimationSessionEstimateMotionVectors.Value, Native.Library, "VTMotionEstimationSessionEstimateMotionVectors"), session, referenceImage, currentImage, (uint)motionEstimationFrameFlags, additionalFrameOptions, outputHandler, "VTMotionEstimationSessionEstimateMotionVectors");
     private static class Cache_VTMotionEstimationSessionCompleteFrames { internal static nint Value; }
-    public static int VTMotionEstimationSessionCompleteFrames(void* session) =>
+    public static int VTMotionEstimationSessionCompleteFrames(VideoToolbox.VTMotionEstimationSessionRef session) =>
         PommeFrameworksDispatch.call_ptr_int(ObjCRuntime.Export(ref Cache_VTMotionEstimationSessionCompleteFrames.Value, Native.Library, "VTMotionEstimationSessionCompleteFrames"), session, "VTMotionEstimationSessionCompleteFrames");
     private static class Cache_kVTCompressionPropertyKey_NumberOfPendingFrames { internal static nint Value; }
     public static void* kVTCompressionPropertyKey_NumberOfPendingFrames => *(void**)ObjCRuntime.Export(ref Cache_kVTCompressionPropertyKey_NumberOfPendingFrames.Value, Native.Library, "kVTCompressionPropertyKey_NumberOfPendingFrames");
@@ -1532,97 +1595,97 @@ public static unsafe partial class VideoToolbox
     private static class Cache_kVTSampleAttachmentKey_RequireLTRAcknowledgementToken { internal static nint Value; }
     public static void* kVTSampleAttachmentKey_RequireLTRAcknowledgementToken => *(void**)ObjCRuntime.Export(ref Cache_kVTSampleAttachmentKey_RequireLTRAcknowledgementToken.Value, Native.Library, "kVTSampleAttachmentKey_RequireLTRAcknowledgementToken");
     private static class Cache_kVTCompressionPropertyKey_MVHEVCVideoLayerIDs { internal static nint Value; }
-    public static void* kVTCompressionPropertyKey_MVHEVCVideoLayerIDs => *(void**)ObjCRuntime.Export(ref Cache_kVTCompressionPropertyKey_MVHEVCVideoLayerIDs.Value, Native.Library, "kVTCompressionPropertyKey_MVHEVCVideoLayerIDs");
+    public static CoreFoundation.CFStringRef kVTCompressionPropertyKey_MVHEVCVideoLayerIDs => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kVTCompressionPropertyKey_MVHEVCVideoLayerIDs.Value, Native.Library, "kVTCompressionPropertyKey_MVHEVCVideoLayerIDs");
     private static class Cache_kVTCompressionPropertyKey_MVHEVCViewIDs { internal static nint Value; }
-    public static void* kVTCompressionPropertyKey_MVHEVCViewIDs => *(void**)ObjCRuntime.Export(ref Cache_kVTCompressionPropertyKey_MVHEVCViewIDs.Value, Native.Library, "kVTCompressionPropertyKey_MVHEVCViewIDs");
+    public static CoreFoundation.CFStringRef kVTCompressionPropertyKey_MVHEVCViewIDs => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kVTCompressionPropertyKey_MVHEVCViewIDs.Value, Native.Library, "kVTCompressionPropertyKey_MVHEVCViewIDs");
     private static class Cache_kVTCompressionPropertyKey_MVHEVCLeftAndRightViewIDs { internal static nint Value; }
-    public static void* kVTCompressionPropertyKey_MVHEVCLeftAndRightViewIDs => *(void**)ObjCRuntime.Export(ref Cache_kVTCompressionPropertyKey_MVHEVCLeftAndRightViewIDs.Value, Native.Library, "kVTCompressionPropertyKey_MVHEVCLeftAndRightViewIDs");
+    public static CoreFoundation.CFStringRef kVTCompressionPropertyKey_MVHEVCLeftAndRightViewIDs => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kVTCompressionPropertyKey_MVHEVCLeftAndRightViewIDs.Value, Native.Library, "kVTCompressionPropertyKey_MVHEVCLeftAndRightViewIDs");
     private static class Cache_kVTCompressionPropertyKey_HeroEye { internal static nint Value; }
-    public static void* kVTCompressionPropertyKey_HeroEye => *(void**)ObjCRuntime.Export(ref Cache_kVTCompressionPropertyKey_HeroEye.Value, Native.Library, "kVTCompressionPropertyKey_HeroEye");
+    public static CoreFoundation.CFStringRef kVTCompressionPropertyKey_HeroEye => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kVTCompressionPropertyKey_HeroEye.Value, Native.Library, "kVTCompressionPropertyKey_HeroEye");
     private static class Cache_kVTHeroEye_Left { internal static nint Value; }
-    public static void* kVTHeroEye_Left => *(void**)ObjCRuntime.Export(ref Cache_kVTHeroEye_Left.Value, Native.Library, "kVTHeroEye_Left");
+    public static CoreFoundation.CFStringRef kVTHeroEye_Left => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kVTHeroEye_Left.Value, Native.Library, "kVTHeroEye_Left");
     private static class Cache_kVTHeroEye_Right { internal static nint Value; }
-    public static void* kVTHeroEye_Right => *(void**)ObjCRuntime.Export(ref Cache_kVTHeroEye_Right.Value, Native.Library, "kVTHeroEye_Right");
+    public static CoreFoundation.CFStringRef kVTHeroEye_Right => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kVTHeroEye_Right.Value, Native.Library, "kVTHeroEye_Right");
     private static class Cache_kVTCompressionPropertyKey_StereoCameraBaseline { internal static nint Value; }
-    public static void* kVTCompressionPropertyKey_StereoCameraBaseline => *(void**)ObjCRuntime.Export(ref Cache_kVTCompressionPropertyKey_StereoCameraBaseline.Value, Native.Library, "kVTCompressionPropertyKey_StereoCameraBaseline");
+    public static CoreFoundation.CFStringRef kVTCompressionPropertyKey_StereoCameraBaseline => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kVTCompressionPropertyKey_StereoCameraBaseline.Value, Native.Library, "kVTCompressionPropertyKey_StereoCameraBaseline");
     private static class Cache_kVTCompressionPropertyKey_HorizontalDisparityAdjustment { internal static nint Value; }
-    public static void* kVTCompressionPropertyKey_HorizontalDisparityAdjustment => *(void**)ObjCRuntime.Export(ref Cache_kVTCompressionPropertyKey_HorizontalDisparityAdjustment.Value, Native.Library, "kVTCompressionPropertyKey_HorizontalDisparityAdjustment");
+    public static CoreFoundation.CFStringRef kVTCompressionPropertyKey_HorizontalDisparityAdjustment => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kVTCompressionPropertyKey_HorizontalDisparityAdjustment.Value, Native.Library, "kVTCompressionPropertyKey_HorizontalDisparityAdjustment");
     private static class Cache_kVTCompressionPropertyKey_HasLeftStereoEyeView { internal static nint Value; }
-    public static void* kVTCompressionPropertyKey_HasLeftStereoEyeView => *(void**)ObjCRuntime.Export(ref Cache_kVTCompressionPropertyKey_HasLeftStereoEyeView.Value, Native.Library, "kVTCompressionPropertyKey_HasLeftStereoEyeView");
+    public static CoreFoundation.CFStringRef kVTCompressionPropertyKey_HasLeftStereoEyeView => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kVTCompressionPropertyKey_HasLeftStereoEyeView.Value, Native.Library, "kVTCompressionPropertyKey_HasLeftStereoEyeView");
     private static class Cache_kVTCompressionPropertyKey_HasRightStereoEyeView { internal static nint Value; }
-    public static void* kVTCompressionPropertyKey_HasRightStereoEyeView => *(void**)ObjCRuntime.Export(ref Cache_kVTCompressionPropertyKey_HasRightStereoEyeView.Value, Native.Library, "kVTCompressionPropertyKey_HasRightStereoEyeView");
+    public static CoreFoundation.CFStringRef kVTCompressionPropertyKey_HasRightStereoEyeView => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kVTCompressionPropertyKey_HasRightStereoEyeView.Value, Native.Library, "kVTCompressionPropertyKey_HasRightStereoEyeView");
     private static class Cache_kVTCompressionPropertyKey_HorizontalFieldOfView { internal static nint Value; }
-    public static void* kVTCompressionPropertyKey_HorizontalFieldOfView => *(void**)ObjCRuntime.Export(ref Cache_kVTCompressionPropertyKey_HorizontalFieldOfView.Value, Native.Library, "kVTCompressionPropertyKey_HorizontalFieldOfView");
+    public static CoreFoundation.CFStringRef kVTCompressionPropertyKey_HorizontalFieldOfView => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kVTCompressionPropertyKey_HorizontalFieldOfView.Value, Native.Library, "kVTCompressionPropertyKey_HorizontalFieldOfView");
     private static class Cache_kVTCompressionPropertyKey_ProjectionKind { internal static nint Value; }
-    public static void* kVTCompressionPropertyKey_ProjectionKind => *(void**)ObjCRuntime.Export(ref Cache_kVTCompressionPropertyKey_ProjectionKind.Value, Native.Library, "kVTCompressionPropertyKey_ProjectionKind");
+    public static CoreFoundation.CFStringRef kVTCompressionPropertyKey_ProjectionKind => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kVTCompressionPropertyKey_ProjectionKind.Value, Native.Library, "kVTCompressionPropertyKey_ProjectionKind");
     private static class Cache_kVTProjectionKind_Rectilinear { internal static nint Value; }
-    public static void* kVTProjectionKind_Rectilinear => *(void**)ObjCRuntime.Export(ref Cache_kVTProjectionKind_Rectilinear.Value, Native.Library, "kVTProjectionKind_Rectilinear");
+    public static CoreFoundation.CFStringRef kVTProjectionKind_Rectilinear => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kVTProjectionKind_Rectilinear.Value, Native.Library, "kVTProjectionKind_Rectilinear");
     private static class Cache_kVTProjectionKind_Equirectangular { internal static nint Value; }
-    public static void* kVTProjectionKind_Equirectangular => *(void**)ObjCRuntime.Export(ref Cache_kVTProjectionKind_Equirectangular.Value, Native.Library, "kVTProjectionKind_Equirectangular");
+    public static CoreFoundation.CFStringRef kVTProjectionKind_Equirectangular => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kVTProjectionKind_Equirectangular.Value, Native.Library, "kVTProjectionKind_Equirectangular");
     private static class Cache_kVTProjectionKind_HalfEquirectangular { internal static nint Value; }
-    public static void* kVTProjectionKind_HalfEquirectangular => *(void**)ObjCRuntime.Export(ref Cache_kVTProjectionKind_HalfEquirectangular.Value, Native.Library, "kVTProjectionKind_HalfEquirectangular");
+    public static CoreFoundation.CFStringRef kVTProjectionKind_HalfEquirectangular => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kVTProjectionKind_HalfEquirectangular.Value, Native.Library, "kVTProjectionKind_HalfEquirectangular");
     private static class Cache_kVTProjectionKind_ParametricImmersive { internal static nint Value; }
-    public static void* kVTProjectionKind_ParametricImmersive => *(void**)ObjCRuntime.Export(ref Cache_kVTProjectionKind_ParametricImmersive.Value, Native.Library, "kVTProjectionKind_ParametricImmersive");
+    public static CoreFoundation.CFStringRef kVTProjectionKind_ParametricImmersive => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kVTProjectionKind_ParametricImmersive.Value, Native.Library, "kVTProjectionKind_ParametricImmersive");
     private static class Cache_kVTCompressionPropertyKey_ViewPackingKind { internal static nint Value; }
-    public static void* kVTCompressionPropertyKey_ViewPackingKind => *(void**)ObjCRuntime.Export(ref Cache_kVTCompressionPropertyKey_ViewPackingKind.Value, Native.Library, "kVTCompressionPropertyKey_ViewPackingKind");
+    public static CoreFoundation.CFStringRef kVTCompressionPropertyKey_ViewPackingKind => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kVTCompressionPropertyKey_ViewPackingKind.Value, Native.Library, "kVTCompressionPropertyKey_ViewPackingKind");
     private static class Cache_kVTViewPackingKind_SideBySide { internal static nint Value; }
-    public static void* kVTViewPackingKind_SideBySide => *(void**)ObjCRuntime.Export(ref Cache_kVTViewPackingKind_SideBySide.Value, Native.Library, "kVTViewPackingKind_SideBySide");
+    public static CoreFoundation.CFStringRef kVTViewPackingKind_SideBySide => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kVTViewPackingKind_SideBySide.Value, Native.Library, "kVTViewPackingKind_SideBySide");
     private static class Cache_kVTViewPackingKind_OverUnder { internal static nint Value; }
-    public static void* kVTViewPackingKind_OverUnder => *(void**)ObjCRuntime.Export(ref Cache_kVTViewPackingKind_OverUnder.Value, Native.Library, "kVTViewPackingKind_OverUnder");
+    public static CoreFoundation.CFStringRef kVTViewPackingKind_OverUnder => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kVTViewPackingKind_OverUnder.Value, Native.Library, "kVTViewPackingKind_OverUnder");
     private static class Cache_kVTCompressionPropertyKey_CameraCalibrationDataLensCollection { internal static nint Value; }
-    public static void* kVTCompressionPropertyKey_CameraCalibrationDataLensCollection => *(void**)ObjCRuntime.Export(ref Cache_kVTCompressionPropertyKey_CameraCalibrationDataLensCollection.Value, Native.Library, "kVTCompressionPropertyKey_CameraCalibrationDataLensCollection");
+    public static CoreFoundation.CFStringRef kVTCompressionPropertyKey_CameraCalibrationDataLensCollection => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kVTCompressionPropertyKey_CameraCalibrationDataLensCollection.Value, Native.Library, "kVTCompressionPropertyKey_CameraCalibrationDataLensCollection");
     private static class Cache_kVTCompressionPropertyCameraCalibrationKey_LensAlgorithmKind { internal static nint Value; }
-    public static void* kVTCompressionPropertyCameraCalibrationKey_LensAlgorithmKind => *(void**)ObjCRuntime.Export(ref Cache_kVTCompressionPropertyCameraCalibrationKey_LensAlgorithmKind.Value, Native.Library, "kVTCompressionPropertyCameraCalibrationKey_LensAlgorithmKind");
+    public static CoreFoundation.CFStringRef kVTCompressionPropertyCameraCalibrationKey_LensAlgorithmKind => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kVTCompressionPropertyCameraCalibrationKey_LensAlgorithmKind.Value, Native.Library, "kVTCompressionPropertyCameraCalibrationKey_LensAlgorithmKind");
     private static class Cache_kVTCameraCalibrationLensAlgorithmKind_ParametricLens { internal static nint Value; }
-    public static void* kVTCameraCalibrationLensAlgorithmKind_ParametricLens => *(void**)ObjCRuntime.Export(ref Cache_kVTCameraCalibrationLensAlgorithmKind_ParametricLens.Value, Native.Library, "kVTCameraCalibrationLensAlgorithmKind_ParametricLens");
+    public static CoreFoundation.CFStringRef kVTCameraCalibrationLensAlgorithmKind_ParametricLens => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kVTCameraCalibrationLensAlgorithmKind_ParametricLens.Value, Native.Library, "kVTCameraCalibrationLensAlgorithmKind_ParametricLens");
     private static class Cache_kVTCompressionPropertyCameraCalibrationKey_LensDomain { internal static nint Value; }
-    public static void* kVTCompressionPropertyCameraCalibrationKey_LensDomain => *(void**)ObjCRuntime.Export(ref Cache_kVTCompressionPropertyCameraCalibrationKey_LensDomain.Value, Native.Library, "kVTCompressionPropertyCameraCalibrationKey_LensDomain");
+    public static CoreFoundation.CFStringRef kVTCompressionPropertyCameraCalibrationKey_LensDomain => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kVTCompressionPropertyCameraCalibrationKey_LensDomain.Value, Native.Library, "kVTCompressionPropertyCameraCalibrationKey_LensDomain");
     private static class Cache_kVTCameraCalibrationLensDomain_Color { internal static nint Value; }
-    public static void* kVTCameraCalibrationLensDomain_Color => *(void**)ObjCRuntime.Export(ref Cache_kVTCameraCalibrationLensDomain_Color.Value, Native.Library, "kVTCameraCalibrationLensDomain_Color");
+    public static CoreFoundation.CFStringRef kVTCameraCalibrationLensDomain_Color => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kVTCameraCalibrationLensDomain_Color.Value, Native.Library, "kVTCameraCalibrationLensDomain_Color");
     private static class Cache_kVTCompressionPropertyCameraCalibrationKey_LensIdentifier { internal static nint Value; }
-    public static void* kVTCompressionPropertyCameraCalibrationKey_LensIdentifier => *(void**)ObjCRuntime.Export(ref Cache_kVTCompressionPropertyCameraCalibrationKey_LensIdentifier.Value, Native.Library, "kVTCompressionPropertyCameraCalibrationKey_LensIdentifier");
+    public static CoreFoundation.CFStringRef kVTCompressionPropertyCameraCalibrationKey_LensIdentifier => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kVTCompressionPropertyCameraCalibrationKey_LensIdentifier.Value, Native.Library, "kVTCompressionPropertyCameraCalibrationKey_LensIdentifier");
     private static class Cache_kVTCompressionPropertyCameraCalibrationKey_LensRole { internal static nint Value; }
-    public static void* kVTCompressionPropertyCameraCalibrationKey_LensRole => *(void**)ObjCRuntime.Export(ref Cache_kVTCompressionPropertyCameraCalibrationKey_LensRole.Value, Native.Library, "kVTCompressionPropertyCameraCalibrationKey_LensRole");
+    public static CoreFoundation.CFStringRef kVTCompressionPropertyCameraCalibrationKey_LensRole => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kVTCompressionPropertyCameraCalibrationKey_LensRole.Value, Native.Library, "kVTCompressionPropertyCameraCalibrationKey_LensRole");
     private static class Cache_kVTCameraCalibrationLensRole_Mono { internal static nint Value; }
-    public static void* kVTCameraCalibrationLensRole_Mono => *(void**)ObjCRuntime.Export(ref Cache_kVTCameraCalibrationLensRole_Mono.Value, Native.Library, "kVTCameraCalibrationLensRole_Mono");
+    public static CoreFoundation.CFStringRef kVTCameraCalibrationLensRole_Mono => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kVTCameraCalibrationLensRole_Mono.Value, Native.Library, "kVTCameraCalibrationLensRole_Mono");
     private static class Cache_kVTCameraCalibrationLensRole_Left { internal static nint Value; }
-    public static void* kVTCameraCalibrationLensRole_Left => *(void**)ObjCRuntime.Export(ref Cache_kVTCameraCalibrationLensRole_Left.Value, Native.Library, "kVTCameraCalibrationLensRole_Left");
+    public static CoreFoundation.CFStringRef kVTCameraCalibrationLensRole_Left => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kVTCameraCalibrationLensRole_Left.Value, Native.Library, "kVTCameraCalibrationLensRole_Left");
     private static class Cache_kVTCameraCalibrationLensRole_Right { internal static nint Value; }
-    public static void* kVTCameraCalibrationLensRole_Right => *(void**)ObjCRuntime.Export(ref Cache_kVTCameraCalibrationLensRole_Right.Value, Native.Library, "kVTCameraCalibrationLensRole_Right");
+    public static CoreFoundation.CFStringRef kVTCameraCalibrationLensRole_Right => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kVTCameraCalibrationLensRole_Right.Value, Native.Library, "kVTCameraCalibrationLensRole_Right");
     private static class Cache_kVTCompressionPropertyCameraCalibrationKey_LensDistortions { internal static nint Value; }
-    public static void* kVTCompressionPropertyCameraCalibrationKey_LensDistortions => *(void**)ObjCRuntime.Export(ref Cache_kVTCompressionPropertyCameraCalibrationKey_LensDistortions.Value, Native.Library, "kVTCompressionPropertyCameraCalibrationKey_LensDistortions");
+    public static CoreFoundation.CFStringRef kVTCompressionPropertyCameraCalibrationKey_LensDistortions => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kVTCompressionPropertyCameraCalibrationKey_LensDistortions.Value, Native.Library, "kVTCompressionPropertyCameraCalibrationKey_LensDistortions");
     private static class Cache_kVTCompressionPropertyCameraCalibrationKey_RadialAngleLimit { internal static nint Value; }
-    public static void* kVTCompressionPropertyCameraCalibrationKey_RadialAngleLimit => *(void**)ObjCRuntime.Export(ref Cache_kVTCompressionPropertyCameraCalibrationKey_RadialAngleLimit.Value, Native.Library, "kVTCompressionPropertyCameraCalibrationKey_RadialAngleLimit");
+    public static CoreFoundation.CFStringRef kVTCompressionPropertyCameraCalibrationKey_RadialAngleLimit => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kVTCompressionPropertyCameraCalibrationKey_RadialAngleLimit.Value, Native.Library, "kVTCompressionPropertyCameraCalibrationKey_RadialAngleLimit");
     private static class Cache_kVTCompressionPropertyCameraCalibrationKey_LensFrameAdjustmentsPolynomialX { internal static nint Value; }
-    public static void* kVTCompressionPropertyCameraCalibrationKey_LensFrameAdjustmentsPolynomialX => *(void**)ObjCRuntime.Export(ref Cache_kVTCompressionPropertyCameraCalibrationKey_LensFrameAdjustmentsPolynomialX.Value, Native.Library, "kVTCompressionPropertyCameraCalibrationKey_LensFrameAdjustmentsPolynomialX");
+    public static CoreFoundation.CFStringRef kVTCompressionPropertyCameraCalibrationKey_LensFrameAdjustmentsPolynomialX => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kVTCompressionPropertyCameraCalibrationKey_LensFrameAdjustmentsPolynomialX.Value, Native.Library, "kVTCompressionPropertyCameraCalibrationKey_LensFrameAdjustmentsPolynomialX");
     private static class Cache_kVTCompressionPropertyCameraCalibrationKey_LensFrameAdjustmentsPolynomialY { internal static nint Value; }
-    public static void* kVTCompressionPropertyCameraCalibrationKey_LensFrameAdjustmentsPolynomialY => *(void**)ObjCRuntime.Export(ref Cache_kVTCompressionPropertyCameraCalibrationKey_LensFrameAdjustmentsPolynomialY.Value, Native.Library, "kVTCompressionPropertyCameraCalibrationKey_LensFrameAdjustmentsPolynomialY");
+    public static CoreFoundation.CFStringRef kVTCompressionPropertyCameraCalibrationKey_LensFrameAdjustmentsPolynomialY => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kVTCompressionPropertyCameraCalibrationKey_LensFrameAdjustmentsPolynomialY.Value, Native.Library, "kVTCompressionPropertyCameraCalibrationKey_LensFrameAdjustmentsPolynomialY");
     private static class Cache_kVTCompressionPropertyCameraCalibrationKey_IntrinsicMatrix { internal static nint Value; }
-    public static void* kVTCompressionPropertyCameraCalibrationKey_IntrinsicMatrix => *(void**)ObjCRuntime.Export(ref Cache_kVTCompressionPropertyCameraCalibrationKey_IntrinsicMatrix.Value, Native.Library, "kVTCompressionPropertyCameraCalibrationKey_IntrinsicMatrix");
+    public static CoreFoundation.CFStringRef kVTCompressionPropertyCameraCalibrationKey_IntrinsicMatrix => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kVTCompressionPropertyCameraCalibrationKey_IntrinsicMatrix.Value, Native.Library, "kVTCompressionPropertyCameraCalibrationKey_IntrinsicMatrix");
     private static class Cache_kVTCompressionPropertyCameraCalibrationKey_IntrinsicMatrixProjectionOffset { internal static nint Value; }
-    public static void* kVTCompressionPropertyCameraCalibrationKey_IntrinsicMatrixProjectionOffset => *(void**)ObjCRuntime.Export(ref Cache_kVTCompressionPropertyCameraCalibrationKey_IntrinsicMatrixProjectionOffset.Value, Native.Library, "kVTCompressionPropertyCameraCalibrationKey_IntrinsicMatrixProjectionOffset");
+    public static CoreFoundation.CFStringRef kVTCompressionPropertyCameraCalibrationKey_IntrinsicMatrixProjectionOffset => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kVTCompressionPropertyCameraCalibrationKey_IntrinsicMatrixProjectionOffset.Value, Native.Library, "kVTCompressionPropertyCameraCalibrationKey_IntrinsicMatrixProjectionOffset");
     private static class Cache_kVTCompressionPropertyCameraCalibrationKey_IntrinsicMatrixReferenceDimensions { internal static nint Value; }
-    public static void* kVTCompressionPropertyCameraCalibrationKey_IntrinsicMatrixReferenceDimensions => *(void**)ObjCRuntime.Export(ref Cache_kVTCompressionPropertyCameraCalibrationKey_IntrinsicMatrixReferenceDimensions.Value, Native.Library, "kVTCompressionPropertyCameraCalibrationKey_IntrinsicMatrixReferenceDimensions");
+    public static CoreFoundation.CFStringRef kVTCompressionPropertyCameraCalibrationKey_IntrinsicMatrixReferenceDimensions => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kVTCompressionPropertyCameraCalibrationKey_IntrinsicMatrixReferenceDimensions.Value, Native.Library, "kVTCompressionPropertyCameraCalibrationKey_IntrinsicMatrixReferenceDimensions");
     private static class Cache_kVTCompressionPropertyCameraCalibrationKey_ExtrinsicOriginSource { internal static nint Value; }
-    public static void* kVTCompressionPropertyCameraCalibrationKey_ExtrinsicOriginSource => *(void**)ObjCRuntime.Export(ref Cache_kVTCompressionPropertyCameraCalibrationKey_ExtrinsicOriginSource.Value, Native.Library, "kVTCompressionPropertyCameraCalibrationKey_ExtrinsicOriginSource");
+    public static CoreFoundation.CFStringRef kVTCompressionPropertyCameraCalibrationKey_ExtrinsicOriginSource => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kVTCompressionPropertyCameraCalibrationKey_ExtrinsicOriginSource.Value, Native.Library, "kVTCompressionPropertyCameraCalibrationKey_ExtrinsicOriginSource");
     private static class Cache_kVTCameraCalibrationExtrinsicOriginSource_StereoCameraSystemBaseline { internal static nint Value; }
-    public static void* kVTCameraCalibrationExtrinsicOriginSource_StereoCameraSystemBaseline => *(void**)ObjCRuntime.Export(ref Cache_kVTCameraCalibrationExtrinsicOriginSource_StereoCameraSystemBaseline.Value, Native.Library, "kVTCameraCalibrationExtrinsicOriginSource_StereoCameraSystemBaseline");
+    public static CoreFoundation.CFStringRef kVTCameraCalibrationExtrinsicOriginSource_StereoCameraSystemBaseline => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kVTCameraCalibrationExtrinsicOriginSource_StereoCameraSystemBaseline.Value, Native.Library, "kVTCameraCalibrationExtrinsicOriginSource_StereoCameraSystemBaseline");
     private static class Cache_kVTCompressionPropertyCameraCalibrationKey_ExtrinsicOrientationQuaternion { internal static nint Value; }
-    public static void* kVTCompressionPropertyCameraCalibrationKey_ExtrinsicOrientationQuaternion => *(void**)ObjCRuntime.Export(ref Cache_kVTCompressionPropertyCameraCalibrationKey_ExtrinsicOrientationQuaternion.Value, Native.Library, "kVTCompressionPropertyCameraCalibrationKey_ExtrinsicOrientationQuaternion");
+    public static CoreFoundation.CFStringRef kVTCompressionPropertyCameraCalibrationKey_ExtrinsicOrientationQuaternion => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kVTCompressionPropertyCameraCalibrationKey_ExtrinsicOrientationQuaternion.Value, Native.Library, "kVTCompressionPropertyCameraCalibrationKey_ExtrinsicOrientationQuaternion");
     private static class Cache_kVTCompressionPropertyKey_SuggestedLookAheadFrameCount { internal static nint Value; }
     public static void* kVTCompressionPropertyKey_SuggestedLookAheadFrameCount => *(void**)ObjCRuntime.Export(ref Cache_kVTCompressionPropertyKey_SuggestedLookAheadFrameCount.Value, Native.Library, "kVTCompressionPropertyKey_SuggestedLookAheadFrameCount");
     private static class Cache_kVTCompressionPropertyKey_SpatialAdaptiveQPLevel { internal static nint Value; }
     public static void* kVTCompressionPropertyKey_SpatialAdaptiveQPLevel => *(void**)ObjCRuntime.Export(ref Cache_kVTCompressionPropertyKey_SpatialAdaptiveQPLevel.Value, Native.Library, "kVTCompressionPropertyKey_SpatialAdaptiveQPLevel");
     private static class Cache_kVTCompressionPropertyKey_SupportedPresetDictionaries { internal static nint Value; }
-    public static void* kVTCompressionPropertyKey_SupportedPresetDictionaries => *(void**)ObjCRuntime.Export(ref Cache_kVTCompressionPropertyKey_SupportedPresetDictionaries.Value, Native.Library, "kVTCompressionPropertyKey_SupportedPresetDictionaries");
+    public static CoreFoundation.CFStringRef kVTCompressionPropertyKey_SupportedPresetDictionaries => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kVTCompressionPropertyKey_SupportedPresetDictionaries.Value, Native.Library, "kVTCompressionPropertyKey_SupportedPresetDictionaries");
     private static class Cache_kVTCompressionPreset_HighQuality { internal static nint Value; }
-    public static void* kVTCompressionPreset_HighQuality => *(void**)ObjCRuntime.Export(ref Cache_kVTCompressionPreset_HighQuality.Value, Native.Library, "kVTCompressionPreset_HighQuality");
+    public static CoreFoundation.CFStringRef kVTCompressionPreset_HighQuality => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kVTCompressionPreset_HighQuality.Value, Native.Library, "kVTCompressionPreset_HighQuality");
     private static class Cache_kVTCompressionPreset_Balanced { internal static nint Value; }
-    public static void* kVTCompressionPreset_Balanced => *(void**)ObjCRuntime.Export(ref Cache_kVTCompressionPreset_Balanced.Value, Native.Library, "kVTCompressionPreset_Balanced");
+    public static CoreFoundation.CFStringRef kVTCompressionPreset_Balanced => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kVTCompressionPreset_Balanced.Value, Native.Library, "kVTCompressionPreset_Balanced");
     private static class Cache_kVTCompressionPreset_HighSpeed { internal static nint Value; }
-    public static void* kVTCompressionPreset_HighSpeed => *(void**)ObjCRuntime.Export(ref Cache_kVTCompressionPreset_HighSpeed.Value, Native.Library, "kVTCompressionPreset_HighSpeed");
+    public static CoreFoundation.CFStringRef kVTCompressionPreset_HighSpeed => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kVTCompressionPreset_HighSpeed.Value, Native.Library, "kVTCompressionPreset_HighSpeed");
     private static class Cache_kVTCompressionPreset_VideoConferencing { internal static nint Value; }
-    public static void* kVTCompressionPreset_VideoConferencing => *(void**)ObjCRuntime.Export(ref Cache_kVTCompressionPreset_VideoConferencing.Value, Native.Library, "kVTCompressionPreset_VideoConferencing");
+    public static CoreFoundation.CFStringRef kVTCompressionPreset_VideoConferencing => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kVTCompressionPreset_VideoConferencing.Value, Native.Library, "kVTCompressionPreset_VideoConferencing");
     private static class Cache_kVTPropertyTypeKey { internal static nint Value; }
     public static void* kVTPropertyTypeKey => *(void**)ObjCRuntime.Export(ref Cache_kVTPropertyTypeKey.Value, Native.Library, "kVTPropertyTypeKey");
     private static class Cache_kVTPropertyType_Enumeration { internal static nint Value; }
@@ -1742,7 +1805,7 @@ public static unsafe partial class VideoToolbox
     private static class Cache_kVTDecompressionPropertyKey_RequestRAWOutput { internal static nint Value; }
     public static void* kVTDecompressionPropertyKey_RequestRAWOutput => *(void**)ObjCRuntime.Export(ref Cache_kVTDecompressionPropertyKey_RequestRAWOutput.Value, Native.Library, "kVTDecompressionPropertyKey_RequestRAWOutput");
     private static class Cache_kVTDecompressionPropertyKey_RequestedMVHEVCVideoLayerIDs { internal static nint Value; }
-    public static void* kVTDecompressionPropertyKey_RequestedMVHEVCVideoLayerIDs => *(void**)ObjCRuntime.Export(ref Cache_kVTDecompressionPropertyKey_RequestedMVHEVCVideoLayerIDs.Value, Native.Library, "kVTDecompressionPropertyKey_RequestedMVHEVCVideoLayerIDs");
+    public static CoreFoundation.CFStringRef kVTDecompressionPropertyKey_RequestedMVHEVCVideoLayerIDs => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kVTDecompressionPropertyKey_RequestedMVHEVCVideoLayerIDs.Value, Native.Library, "kVTDecompressionPropertyKey_RequestedMVHEVCVideoLayerIDs");
     private static class Cache_kVTDecodeFrameOptionKey_ContentAnalyzerRotation { internal static nint Value; }
     public static void* kVTDecodeFrameOptionKey_ContentAnalyzerRotation => *(void**)ObjCRuntime.Export(ref Cache_kVTDecodeFrameOptionKey_ContentAnalyzerRotation.Value, Native.Library, "kVTDecodeFrameOptionKey_ContentAnalyzerRotation");
     private static class Cache_kVTDecodeFrameOptionKey_ContentAnalyzerCropRectangle { internal static nint Value; }
@@ -1874,21 +1937,21 @@ public static unsafe partial class VideoToolbox
     private static class Cache_kVTRAWProcessingParameter_CurrentValue { internal static nint Value; }
     public static void* kVTRAWProcessingParameter_CurrentValue => *(void**)ObjCRuntime.Export(ref Cache_kVTRAWProcessingParameter_CurrentValue.Value, Native.Library, "kVTRAWProcessingParameter_CurrentValue");
     private static class Cache_kVTRAWProcessingPropertyKey_MetalDeviceRegistryID { internal static nint Value; }
-    public static void* kVTRAWProcessingPropertyKey_MetalDeviceRegistryID => *(void**)ObjCRuntime.Export(ref Cache_kVTRAWProcessingPropertyKey_MetalDeviceRegistryID.Value, Native.Library, "kVTRAWProcessingPropertyKey_MetalDeviceRegistryID");
+    public static CoreFoundation.CFStringRef kVTRAWProcessingPropertyKey_MetalDeviceRegistryID => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kVTRAWProcessingPropertyKey_MetalDeviceRegistryID.Value, Native.Library, "kVTRAWProcessingPropertyKey_MetalDeviceRegistryID");
     private static class Cache_kVTRAWProcessingPropertyKey_OutputColorAttachments { internal static nint Value; }
-    public static void* kVTRAWProcessingPropertyKey_OutputColorAttachments => *(void**)ObjCRuntime.Export(ref Cache_kVTRAWProcessingPropertyKey_OutputColorAttachments.Value, Native.Library, "kVTRAWProcessingPropertyKey_OutputColorAttachments");
+    public static CoreFoundation.CFStringRef kVTRAWProcessingPropertyKey_OutputColorAttachments => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kVTRAWProcessingPropertyKey_OutputColorAttachments.Value, Native.Library, "kVTRAWProcessingPropertyKey_OutputColorAttachments");
     private static class Cache_kVTRAWProcessingPropertyKey_MetadataForSidecarFile { internal static nint Value; }
-    public static void* kVTRAWProcessingPropertyKey_MetadataForSidecarFile => *(void**)ObjCRuntime.Export(ref Cache_kVTRAWProcessingPropertyKey_MetadataForSidecarFile.Value, Native.Library, "kVTRAWProcessingPropertyKey_MetadataForSidecarFile");
+    public static CoreFoundation.CFStringRef kVTRAWProcessingPropertyKey_MetadataForSidecarFile => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kVTRAWProcessingPropertyKey_MetadataForSidecarFile.Value, Native.Library, "kVTRAWProcessingPropertyKey_MetadataForSidecarFile");
     private static class Cache_kVTHDRPerFrameMetadataGenerationHDRFormatType_DolbyVision { internal static nint Value; }
     public static void* kVTHDRPerFrameMetadataGenerationHDRFormatType_DolbyVision => *(void**)ObjCRuntime.Export(ref Cache_kVTHDRPerFrameMetadataGenerationHDRFormatType_DolbyVision.Value, Native.Library, "kVTHDRPerFrameMetadataGenerationHDRFormatType_DolbyVision");
     private static class Cache_kVTHDRPerFrameMetadataGenerationOptionsKey_HDRFormats { internal static nint Value; }
     public static void* kVTHDRPerFrameMetadataGenerationOptionsKey_HDRFormats => *(void**)ObjCRuntime.Export(ref Cache_kVTHDRPerFrameMetadataGenerationOptionsKey_HDRFormats.Value, Native.Library, "kVTHDRPerFrameMetadataGenerationOptionsKey_HDRFormats");
     private static class Cache_kVTMotionEstimationSessionCreationOption_MotionVectorSize { internal static nint Value; }
-    public static void* kVTMotionEstimationSessionCreationOption_MotionVectorSize => *(void**)ObjCRuntime.Export(ref Cache_kVTMotionEstimationSessionCreationOption_MotionVectorSize.Value, Native.Library, "kVTMotionEstimationSessionCreationOption_MotionVectorSize");
+    public static CoreFoundation.CFStringRef kVTMotionEstimationSessionCreationOption_MotionVectorSize => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kVTMotionEstimationSessionCreationOption_MotionVectorSize.Value, Native.Library, "kVTMotionEstimationSessionCreationOption_MotionVectorSize");
     private static class Cache_kVTMotionEstimationSessionCreationOption_UseMultiPassSearch { internal static nint Value; }
-    public static void* kVTMotionEstimationSessionCreationOption_UseMultiPassSearch => *(void**)ObjCRuntime.Export(ref Cache_kVTMotionEstimationSessionCreationOption_UseMultiPassSearch.Value, Native.Library, "kVTMotionEstimationSessionCreationOption_UseMultiPassSearch");
+    public static CoreFoundation.CFStringRef kVTMotionEstimationSessionCreationOption_UseMultiPassSearch => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kVTMotionEstimationSessionCreationOption_UseMultiPassSearch.Value, Native.Library, "kVTMotionEstimationSessionCreationOption_UseMultiPassSearch");
     private static class Cache_kVTMotionEstimationSessionCreationOption_Label { internal static nint Value; }
-    public static void* kVTMotionEstimationSessionCreationOption_Label => *(void**)ObjCRuntime.Export(ref Cache_kVTMotionEstimationSessionCreationOption_Label.Value, Native.Library, "kVTMotionEstimationSessionCreationOption_Label");
+    public static CoreFoundation.CFStringRef kVTMotionEstimationSessionCreationOption_Label => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kVTMotionEstimationSessionCreationOption_Label.Value, Native.Library, "kVTMotionEstimationSessionCreationOption_Label");
     private static class Cache_VTFrameProcessorErrorDomain { internal static nint Value; }
     public static Foundation.NSString VTFrameProcessorErrorDomain => *(Foundation.NSString*)ObjCRuntime.Export(ref Cache_VTFrameProcessorErrorDomain.Value, Native.Library, "VTFrameProcessorErrorDomain");
 }

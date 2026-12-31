@@ -1833,7 +1833,7 @@ public static unsafe partial class MapKit
         public bool CanDrawMapRectZoomScale(MapKit.MKMapRect mapRect, double zoomScale) =>
             PommeAppKitDispatch.msg_nint_nint_MapKit_MKMapRect_double_bool(Handle, ObjCRuntime.Selector(ref Cache_CanDrawMapRectZoomScale.Value, Native.Library, "canDrawMapRect:zoomScale:"u8), mapRect, zoomScale);
         private static class Cache_DrawMapRectZoomScaleInContext { internal static nint Value; }
-        public void DrawMapRectZoomScaleInContext(MapKit.MKMapRect mapRect, double zoomScale, void* context) =>
+        public void DrawMapRectZoomScaleInContext(MapKit.MKMapRect mapRect, double zoomScale, CoreGraphics.CGContextRef context) =>
             PommeAppKitDispatch.msg_nint_nint_MapKit_MKMapRect_double_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_DrawMapRectZoomScaleInContext.Value, Native.Library, "drawMapRect:zoomScale:inContext:"u8), mapRect, zoomScale, context);
         private static class Cache_SetNeedsDisplay { internal static nint Value; }
         public void SetNeedsDisplay() =>
@@ -2947,16 +2947,16 @@ public static unsafe partial class MapKit
         public void InvalidatePath() =>
             PommeAppKitDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_InvalidatePath.Value, Native.Library, "invalidatePath"u8));
         private static class Cache_ApplyStrokePropertiesToContextAtZoomScale { internal static nint Value; }
-        public void ApplyStrokePropertiesToContextAtZoomScale(void* context, double zoomScale) =>
+        public void ApplyStrokePropertiesToContextAtZoomScale(CoreGraphics.CGContextRef context, double zoomScale) =>
             PommeAppKitDispatch.msg_nint_nint_ptr_double_void(Handle, ObjCRuntime.Selector(ref Cache_ApplyStrokePropertiesToContextAtZoomScale.Value, Native.Library, "applyStrokePropertiesToContext:atZoomScale:"u8), context, zoomScale);
         private static class Cache_ApplyFillPropertiesToContextAtZoomScale { internal static nint Value; }
-        public void ApplyFillPropertiesToContextAtZoomScale(void* context, double zoomScale) =>
+        public void ApplyFillPropertiesToContextAtZoomScale(CoreGraphics.CGContextRef context, double zoomScale) =>
             PommeAppKitDispatch.msg_nint_nint_ptr_double_void(Handle, ObjCRuntime.Selector(ref Cache_ApplyFillPropertiesToContextAtZoomScale.Value, Native.Library, "applyFillPropertiesToContext:atZoomScale:"u8), context, zoomScale);
         private static class Cache_StrokePathInContext { internal static nint Value; }
-        public void StrokePathInContext(void* path, void* context) =>
+        public void StrokePathInContext(CoreGraphics.CGPathRef path, CoreGraphics.CGContextRef context) =>
             PommeAppKitDispatch.msg_nint_nint_ptr_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_StrokePathInContext.Value, Native.Library, "strokePath:inContext:"u8), path, context);
         private static class Cache_FillPathInContext { internal static nint Value; }
-        public void FillPathInContext(void* path, void* context) =>
+        public void FillPathInContext(CoreGraphics.CGPathRef path, CoreGraphics.CGContextRef context) =>
             PommeAppKitDispatch.msg_nint_nint_ptr_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_FillPathInContext.Value, Native.Library, "fillPath:inContext:"u8), path, context);
         private static class Cache_FillColor { internal static nint Value; }
         public AppKit.NSColor FillColor() =>
@@ -3013,10 +3013,10 @@ public static unsafe partial class MapKit
         public void SetShouldRasterize(bool shouldRasterize) =>
             PommeAppKitDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetShouldRasterize.Value, Native.Library, "setShouldRasterize:"u8), shouldRasterize);
         private static class Cache_Path { internal static nint Value; }
-        public void* Path() =>
-            PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_Path.Value, Native.Library, "path"u8));
+        public CoreGraphics.CGPathRef Path() =>
+            (CoreGraphics.CGPathRef)PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_Path.Value, Native.Library, "path"u8));
         private static class Cache_SetPath { internal static nint Value; }
-        public void SetPath(void* path) =>
+        public void SetPath(CoreGraphics.CGPathRef path) =>
             PommeAppKitDispatch.msg_nint_nint_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_SetPath.Value, Native.Library, "setPath:"u8), path);
     }
     public readonly partial struct MKMultiPolygonRenderer(nint handle) : ObjCRuntime.IObjCObject, IEquatable<MKMultiPolygonRenderer>

@@ -88,11 +88,11 @@ public static unsafe partial class JavaScriptCore
         public void SetObjectForKeyedSubscript(ObjCRuntime.ObjCObject @object, ObjCRuntime.NSObject key) =>
             PommeFrameworksDispatch.msg_nint_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetObjectForKeyedSubscript.Value, Native.Library, "setObject:forKeyedSubscript:"u8), @object.Handle, key.Handle);
         private static class Cache_ContextWithJSGlobalContextRef { internal static nint Value; }
-        public static JavaScriptCore.JSContext ContextWithJSGlobalContextRef(void* jsGlobalContextRef) =>
+        public static JavaScriptCore.JSContext ContextWithJSGlobalContextRef(JavaScriptCore.JSGlobalContextRef jsGlobalContextRef) =>
             new JavaScriptCore.JSContext(PommeFrameworksDispatch.msg_nint_nint_ptr_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ContextWithJSGlobalContextRef.Value, Native.Library, "contextWithJSGlobalContextRef:"u8), jsGlobalContextRef));
         private static class Cache_JSGlobalContextRef { internal static nint Value; }
-        public void* JSGlobalContextRef() =>
-            PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_JSGlobalContextRef.Value, Native.Library, "JSGlobalContextRef"u8));
+        public JavaScriptCore.JSGlobalContextRef JSGlobalContextRef() =>
+            (JavaScriptCore.JSGlobalContextRef)PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_JSGlobalContextRef.Value, Native.Library, "JSGlobalContextRef"u8));
     }
     public readonly partial struct JSVirtualMachine(nint handle) : ObjCRuntime.IObjCObject, IEquatable<JSVirtualMachine>
     {
@@ -361,11 +361,11 @@ public static unsafe partial class JavaScriptCore
         public void SetObjectAtIndexedSubscript(ObjCRuntime.ObjCObject @object, nuint index) =>
             PommeFrameworksDispatch.msg_nint_nint_nint_nuint_void(Handle, ObjCRuntime.Selector(ref Cache_SetObjectAtIndexedSubscript.Value, Native.Library, "setObject:atIndexedSubscript:"u8), @object.Handle, index);
         private static class Cache_ValueWithJSValueRefInContext { internal static nint Value; }
-        public static JavaScriptCore.JSValue ValueWithJSValueRefInContext(void* value, JavaScriptCore.JSContext context) =>
+        public static JavaScriptCore.JSValue ValueWithJSValueRefInContext(JavaScriptCore.JSValueRef value, JavaScriptCore.JSContext context) =>
             new JavaScriptCore.JSValue(PommeFrameworksDispatch.msg_nint_nint_ptr_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_ValueWithJSValueRefInContext.Value, Native.Library, "valueWithJSValueRef:inContext:"u8), value, context.Handle));
         private static class Cache_JSValueRef { internal static nint Value; }
-        public void* JSValueRef() =>
-            PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_JSValueRef.Value, Native.Library, "JSValueRef"u8));
+        public JavaScriptCore.JSValueRef JSValueRef() =>
+            (JavaScriptCore.JSValueRef)PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_JSValueRef.Value, Native.Library, "JSValueRef"u8));
     }
     [StructLayout(LayoutKind.Explicit, Size = 32, Pack = 8)]
     public partial struct JSStaticValue
@@ -388,7 +388,7 @@ public static unsafe partial class JavaScriptCore
         [FieldOffset(0)] public int version;
         [FieldOffset(4)] public uint attributes;
         [FieldOffset(8)] public sbyte* className;
-        [FieldOffset(16)] public void* parentClass;
+        [FieldOffset(16)] public JavaScriptCore.JSClassRef parentClass;
         [FieldOffset(24)] public JavaScriptCore.JSStaticValue* staticValues;
         [FieldOffset(32)] public JavaScriptCore.JSStaticFunction* staticFunctions;
         [FieldOffset(40)] public void* initialize;
@@ -485,6 +485,69 @@ public static unsafe partial class JavaScriptCore
         kJSTypedArrayTypeBigInt64Array = unchecked((uint)11),
         kJSTypedArrayTypeBigUint64Array = unchecked((uint)12),
     }
+    /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
+    public readonly partial record struct JSContextGroupRef(nint Handle)
+    {
+        public bool IsNull => Handle == 0;
+        public static implicit operator void*(JSContextGroupRef value) => (void*)value.Handle;
+        public static explicit operator JSContextGroupRef(void* pointer) => new((nint)pointer);
+    }
+    /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
+    public readonly partial record struct JSContextRef(nint Handle)
+    {
+        public bool IsNull => Handle == 0;
+        public static implicit operator void*(JSContextRef value) => (void*)value.Handle;
+        public static explicit operator JSContextRef(void* pointer) => new((nint)pointer);
+    }
+    /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
+    public readonly partial record struct JSGlobalContextRef(nint Handle)
+    {
+        public bool IsNull => Handle == 0;
+        public static implicit operator void*(JSGlobalContextRef value) => (void*)value.Handle;
+        public static explicit operator JSGlobalContextRef(void* pointer) => new((nint)pointer);
+    }
+    /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
+    public readonly partial record struct JSStringRef(nint Handle)
+    {
+        public bool IsNull => Handle == 0;
+        public static implicit operator void*(JSStringRef value) => (void*)value.Handle;
+        public static explicit operator JSStringRef(void* pointer) => new((nint)pointer);
+    }
+    /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
+    public readonly partial record struct JSClassRef(nint Handle)
+    {
+        public bool IsNull => Handle == 0;
+        public static implicit operator void*(JSClassRef value) => (void*)value.Handle;
+        public static explicit operator JSClassRef(void* pointer) => new((nint)pointer);
+    }
+    /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
+    public readonly partial record struct JSPropertyNameArrayRef(nint Handle)
+    {
+        public bool IsNull => Handle == 0;
+        public static implicit operator void*(JSPropertyNameArrayRef value) => (void*)value.Handle;
+        public static explicit operator JSPropertyNameArrayRef(void* pointer) => new((nint)pointer);
+    }
+    /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
+    public readonly partial record struct JSPropertyNameAccumulatorRef(nint Handle)
+    {
+        public bool IsNull => Handle == 0;
+        public static implicit operator void*(JSPropertyNameAccumulatorRef value) => (void*)value.Handle;
+        public static explicit operator JSPropertyNameAccumulatorRef(void* pointer) => new((nint)pointer);
+    }
+    /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
+    public readonly partial record struct JSValueRef(nint Handle)
+    {
+        public bool IsNull => Handle == 0;
+        public static implicit operator void*(JSValueRef value) => (void*)value.Handle;
+        public static explicit operator JSValueRef(void* pointer) => new((nint)pointer);
+    }
+    /// <summary>Opaque native pointer. Copies do not retain. Follow the creating API's ownership rule.</summary>
+    public readonly partial record struct JSObjectRef(nint Handle)
+    {
+        public bool IsNull => Handle == 0;
+        public static implicit operator void*(JSObjectRef value) => (void*)value.Handle;
+        public static explicit operator JSObjectRef(void* pointer) => new((nint)pointer);
+    }
     public const uint kJSPropertyAttributeNone = unchecked((uint)0);
     public const uint kJSPropertyAttributeReadOnly = unchecked((uint)2);
     public const uint kJSPropertyAttributeDontEnum = unchecked((uint)4);
@@ -492,362 +555,362 @@ public static unsafe partial class JavaScriptCore
     public const uint kJSClassAttributeNone = unchecked((uint)0);
     public const uint kJSClassAttributeNoAutomaticPrototype = unchecked((uint)2);
     private static class Cache_JSEvaluateScript { internal static nint Value; }
-    public static void* JSEvaluateScript(void* ctx, void* script, void* thisObject, void* sourceURL, int startingLineNumber, void** exception) =>
-        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_int_ptr_ptr(ObjCRuntime.Export(ref Cache_JSEvaluateScript.Value, Native.Library, "JSEvaluateScript"), ctx, script, thisObject, sourceURL, startingLineNumber, exception, "JSEvaluateScript");
+    public static JavaScriptCore.JSValueRef JSEvaluateScript(JavaScriptCore.JSContextRef ctx, JavaScriptCore.JSStringRef script, JavaScriptCore.JSObjectRef thisObject, JavaScriptCore.JSStringRef sourceURL, int startingLineNumber, JavaScriptCore.JSValueRef* exception) =>
+        (JavaScriptCore.JSValueRef)PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_int_ptr_ptr(ObjCRuntime.Export(ref Cache_JSEvaluateScript.Value, Native.Library, "JSEvaluateScript"), ctx, script, thisObject, sourceURL, startingLineNumber, exception, "JSEvaluateScript");
     private static class Cache_JSCheckScriptSyntax { internal static nint Value; }
-    public static bool JSCheckScriptSyntax(void* ctx, void* script, void* sourceURL, int startingLineNumber, void** exception) =>
+    public static bool JSCheckScriptSyntax(JavaScriptCore.JSContextRef ctx, JavaScriptCore.JSStringRef script, JavaScriptCore.JSStringRef sourceURL, int startingLineNumber, JavaScriptCore.JSValueRef* exception) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_int_ptr_bool(ObjCRuntime.Export(ref Cache_JSCheckScriptSyntax.Value, Native.Library, "JSCheckScriptSyntax"), ctx, script, sourceURL, startingLineNumber, exception, "JSCheckScriptSyntax");
     private static class Cache_JSGarbageCollect { internal static nint Value; }
-    public static void JSGarbageCollect(void* ctx) =>
+    public static void JSGarbageCollect(JavaScriptCore.JSContextRef ctx) =>
         PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_JSGarbageCollect.Value, Native.Library, "JSGarbageCollect"), ctx, "JSGarbageCollect");
     private static class Cache_JSValueGetType { internal static nint Value; }
-    public static JavaScriptCore.JSType JSValueGetType(void* ctx, void* value) =>
+    public static JavaScriptCore.JSType JSValueGetType(JavaScriptCore.JSContextRef ctx, JavaScriptCore.JSValueRef value) =>
         (JavaScriptCore.JSType)PommeFrameworksDispatch.call_ptr_ptr_uint(ObjCRuntime.Export(ref Cache_JSValueGetType.Value, Native.Library, "JSValueGetType"), ctx, value, "JSValueGetType");
     private static class Cache_JSValueIsUndefined { internal static nint Value; }
-    public static bool JSValueIsUndefined(void* ctx, void* value) =>
+    public static bool JSValueIsUndefined(JavaScriptCore.JSContextRef ctx, JavaScriptCore.JSValueRef value) =>
         PommeFrameworksDispatch.call_ptr_ptr_bool(ObjCRuntime.Export(ref Cache_JSValueIsUndefined.Value, Native.Library, "JSValueIsUndefined"), ctx, value, "JSValueIsUndefined");
     private static class Cache_JSValueIsNull { internal static nint Value; }
-    public static bool JSValueIsNull(void* ctx, void* value) =>
+    public static bool JSValueIsNull(JavaScriptCore.JSContextRef ctx, JavaScriptCore.JSValueRef value) =>
         PommeFrameworksDispatch.call_ptr_ptr_bool(ObjCRuntime.Export(ref Cache_JSValueIsNull.Value, Native.Library, "JSValueIsNull"), ctx, value, "JSValueIsNull");
     private static class Cache_JSValueIsBoolean { internal static nint Value; }
-    public static bool JSValueIsBoolean(void* ctx, void* value) =>
+    public static bool JSValueIsBoolean(JavaScriptCore.JSContextRef ctx, JavaScriptCore.JSValueRef value) =>
         PommeFrameworksDispatch.call_ptr_ptr_bool(ObjCRuntime.Export(ref Cache_JSValueIsBoolean.Value, Native.Library, "JSValueIsBoolean"), ctx, value, "JSValueIsBoolean");
     private static class Cache_JSValueIsNumber { internal static nint Value; }
-    public static bool JSValueIsNumber(void* ctx, void* value) =>
+    public static bool JSValueIsNumber(JavaScriptCore.JSContextRef ctx, JavaScriptCore.JSValueRef value) =>
         PommeFrameworksDispatch.call_ptr_ptr_bool(ObjCRuntime.Export(ref Cache_JSValueIsNumber.Value, Native.Library, "JSValueIsNumber"), ctx, value, "JSValueIsNumber");
     private static class Cache_JSValueIsString { internal static nint Value; }
-    public static bool JSValueIsString(void* ctx, void* value) =>
+    public static bool JSValueIsString(JavaScriptCore.JSContextRef ctx, JavaScriptCore.JSValueRef value) =>
         PommeFrameworksDispatch.call_ptr_ptr_bool(ObjCRuntime.Export(ref Cache_JSValueIsString.Value, Native.Library, "JSValueIsString"), ctx, value, "JSValueIsString");
     private static class Cache_JSValueIsSymbol { internal static nint Value; }
-    public static bool JSValueIsSymbol(void* ctx, void* value) =>
+    public static bool JSValueIsSymbol(JavaScriptCore.JSContextRef ctx, JavaScriptCore.JSValueRef value) =>
         PommeFrameworksDispatch.call_ptr_ptr_bool(ObjCRuntime.Export(ref Cache_JSValueIsSymbol.Value, Native.Library, "JSValueIsSymbol"), ctx, value, "JSValueIsSymbol");
     private static class Cache_JSValueIsBigInt { internal static nint Value; }
-    public static bool JSValueIsBigInt(void* ctx, void* value) =>
+    public static bool JSValueIsBigInt(JavaScriptCore.JSContextRef ctx, JavaScriptCore.JSValueRef value) =>
         PommeFrameworksDispatch.call_ptr_ptr_bool(ObjCRuntime.Export(ref Cache_JSValueIsBigInt.Value, Native.Library, "JSValueIsBigInt"), ctx, value, "JSValueIsBigInt");
     private static class Cache_JSValueIsObject { internal static nint Value; }
-    public static bool JSValueIsObject(void* ctx, void* value) =>
+    public static bool JSValueIsObject(JavaScriptCore.JSContextRef ctx, JavaScriptCore.JSValueRef value) =>
         PommeFrameworksDispatch.call_ptr_ptr_bool(ObjCRuntime.Export(ref Cache_JSValueIsObject.Value, Native.Library, "JSValueIsObject"), ctx, value, "JSValueIsObject");
     private static class Cache_JSValueIsObjectOfClass { internal static nint Value; }
-    public static bool JSValueIsObjectOfClass(void* ctx, void* value, void* jsClass) =>
+    public static bool JSValueIsObjectOfClass(JavaScriptCore.JSContextRef ctx, JavaScriptCore.JSValueRef value, JavaScriptCore.JSClassRef jsClass) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_bool(ObjCRuntime.Export(ref Cache_JSValueIsObjectOfClass.Value, Native.Library, "JSValueIsObjectOfClass"), ctx, value, jsClass, "JSValueIsObjectOfClass");
     private static class Cache_JSValueIsArray { internal static nint Value; }
-    public static bool JSValueIsArray(void* ctx, void* value) =>
+    public static bool JSValueIsArray(JavaScriptCore.JSContextRef ctx, JavaScriptCore.JSValueRef value) =>
         PommeFrameworksDispatch.call_ptr_ptr_bool(ObjCRuntime.Export(ref Cache_JSValueIsArray.Value, Native.Library, "JSValueIsArray"), ctx, value, "JSValueIsArray");
     private static class Cache_JSValueIsDate { internal static nint Value; }
-    public static bool JSValueIsDate(void* ctx, void* value) =>
+    public static bool JSValueIsDate(JavaScriptCore.JSContextRef ctx, JavaScriptCore.JSValueRef value) =>
         PommeFrameworksDispatch.call_ptr_ptr_bool(ObjCRuntime.Export(ref Cache_JSValueIsDate.Value, Native.Library, "JSValueIsDate"), ctx, value, "JSValueIsDate");
     private static class Cache_JSValueGetTypedArrayType { internal static nint Value; }
-    public static JavaScriptCore.JSTypedArrayType JSValueGetTypedArrayType(void* ctx, void* value, void** exception) =>
+    public static JavaScriptCore.JSTypedArrayType JSValueGetTypedArrayType(JavaScriptCore.JSContextRef ctx, JavaScriptCore.JSValueRef value, JavaScriptCore.JSValueRef* exception) =>
         (JavaScriptCore.JSTypedArrayType)PommeFrameworksDispatch.call_ptr_ptr_ptr_uint(ObjCRuntime.Export(ref Cache_JSValueGetTypedArrayType.Value, Native.Library, "JSValueGetTypedArrayType"), ctx, value, exception, "JSValueGetTypedArrayType");
     private static class Cache_JSValueIsEqual { internal static nint Value; }
-    public static bool JSValueIsEqual(void* ctx, void* a, void* b, void** exception) =>
+    public static bool JSValueIsEqual(JavaScriptCore.JSContextRef ctx, JavaScriptCore.JSValueRef a, JavaScriptCore.JSValueRef b, JavaScriptCore.JSValueRef* exception) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_bool(ObjCRuntime.Export(ref Cache_JSValueIsEqual.Value, Native.Library, "JSValueIsEqual"), ctx, a, b, exception, "JSValueIsEqual");
     private static class Cache_JSValueIsStrictEqual { internal static nint Value; }
-    public static bool JSValueIsStrictEqual(void* ctx, void* a, void* b) =>
+    public static bool JSValueIsStrictEqual(JavaScriptCore.JSContextRef ctx, JavaScriptCore.JSValueRef a, JavaScriptCore.JSValueRef b) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_bool(ObjCRuntime.Export(ref Cache_JSValueIsStrictEqual.Value, Native.Library, "JSValueIsStrictEqual"), ctx, a, b, "JSValueIsStrictEqual");
     private static class Cache_JSValueIsInstanceOfConstructor { internal static nint Value; }
-    public static bool JSValueIsInstanceOfConstructor(void* ctx, void* value, void* constructor, void** exception) =>
+    public static bool JSValueIsInstanceOfConstructor(JavaScriptCore.JSContextRef ctx, JavaScriptCore.JSValueRef value, JavaScriptCore.JSObjectRef constructor, JavaScriptCore.JSValueRef* exception) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_bool(ObjCRuntime.Export(ref Cache_JSValueIsInstanceOfConstructor.Value, Native.Library, "JSValueIsInstanceOfConstructor"), ctx, value, constructor, exception, "JSValueIsInstanceOfConstructor");
     private static class Cache_JSValueCompare { internal static nint Value; }
-    public static JavaScriptCore.JSRelationCondition JSValueCompare(void* ctx, void* left, void* right, void** exception) =>
+    public static JavaScriptCore.JSRelationCondition JSValueCompare(JavaScriptCore.JSContextRef ctx, JavaScriptCore.JSValueRef left, JavaScriptCore.JSValueRef right, JavaScriptCore.JSValueRef* exception) =>
         (JavaScriptCore.JSRelationCondition)PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_uint(ObjCRuntime.Export(ref Cache_JSValueCompare.Value, Native.Library, "JSValueCompare"), ctx, left, right, exception, "JSValueCompare");
     private static class Cache_JSValueCompareInt64 { internal static nint Value; }
-    public static JavaScriptCore.JSRelationCondition JSValueCompareInt64(void* ctx, void* left, long right, void** exception) =>
+    public static JavaScriptCore.JSRelationCondition JSValueCompareInt64(JavaScriptCore.JSContextRef ctx, JavaScriptCore.JSValueRef left, long right, JavaScriptCore.JSValueRef* exception) =>
         (JavaScriptCore.JSRelationCondition)PommeFrameworksDispatch.call_ptr_ptr_long_ptr_uint(ObjCRuntime.Export(ref Cache_JSValueCompareInt64.Value, Native.Library, "JSValueCompareInt64"), ctx, left, right, exception, "JSValueCompareInt64");
     private static class Cache_JSValueCompareUInt64 { internal static nint Value; }
-    public static JavaScriptCore.JSRelationCondition JSValueCompareUInt64(void* ctx, void* left, ulong right, void** exception) =>
+    public static JavaScriptCore.JSRelationCondition JSValueCompareUInt64(JavaScriptCore.JSContextRef ctx, JavaScriptCore.JSValueRef left, ulong right, JavaScriptCore.JSValueRef* exception) =>
         (JavaScriptCore.JSRelationCondition)PommeFrameworksDispatch.call_ptr_ptr_ulong_ptr_uint(ObjCRuntime.Export(ref Cache_JSValueCompareUInt64.Value, Native.Library, "JSValueCompareUInt64"), ctx, left, right, exception, "JSValueCompareUInt64");
     private static class Cache_JSValueCompareDouble { internal static nint Value; }
-    public static JavaScriptCore.JSRelationCondition JSValueCompareDouble(void* ctx, void* left, double right, void** exception) =>
+    public static JavaScriptCore.JSRelationCondition JSValueCompareDouble(JavaScriptCore.JSContextRef ctx, JavaScriptCore.JSValueRef left, double right, JavaScriptCore.JSValueRef* exception) =>
         (JavaScriptCore.JSRelationCondition)PommeFrameworksDispatch.call_ptr_ptr_double_ptr_uint(ObjCRuntime.Export(ref Cache_JSValueCompareDouble.Value, Native.Library, "JSValueCompareDouble"), ctx, left, right, exception, "JSValueCompareDouble");
     private static class Cache_JSValueMakeUndefined { internal static nint Value; }
-    public static void* JSValueMakeUndefined(void* ctx) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_JSValueMakeUndefined.Value, Native.Library, "JSValueMakeUndefined"), ctx, "JSValueMakeUndefined");
+    public static JavaScriptCore.JSValueRef JSValueMakeUndefined(JavaScriptCore.JSContextRef ctx) =>
+        (JavaScriptCore.JSValueRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_JSValueMakeUndefined.Value, Native.Library, "JSValueMakeUndefined"), ctx, "JSValueMakeUndefined");
     private static class Cache_JSValueMakeNull { internal static nint Value; }
-    public static void* JSValueMakeNull(void* ctx) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_JSValueMakeNull.Value, Native.Library, "JSValueMakeNull"), ctx, "JSValueMakeNull");
+    public static JavaScriptCore.JSValueRef JSValueMakeNull(JavaScriptCore.JSContextRef ctx) =>
+        (JavaScriptCore.JSValueRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_JSValueMakeNull.Value, Native.Library, "JSValueMakeNull"), ctx, "JSValueMakeNull");
     private static class Cache_JSValueMakeBoolean { internal static nint Value; }
-    public static void* JSValueMakeBoolean(void* ctx, bool boolean) =>
-        PommeFrameworksDispatch.call_ptr_bool_ptr(ObjCRuntime.Export(ref Cache_JSValueMakeBoolean.Value, Native.Library, "JSValueMakeBoolean"), ctx, boolean, "JSValueMakeBoolean");
+    public static JavaScriptCore.JSValueRef JSValueMakeBoolean(JavaScriptCore.JSContextRef ctx, bool boolean) =>
+        (JavaScriptCore.JSValueRef)PommeFrameworksDispatch.call_ptr_bool_ptr(ObjCRuntime.Export(ref Cache_JSValueMakeBoolean.Value, Native.Library, "JSValueMakeBoolean"), ctx, boolean, "JSValueMakeBoolean");
     private static class Cache_JSValueMakeNumber { internal static nint Value; }
-    public static void* JSValueMakeNumber(void* ctx, double number) =>
-        PommeFrameworksDispatch.call_ptr_double_ptr(ObjCRuntime.Export(ref Cache_JSValueMakeNumber.Value, Native.Library, "JSValueMakeNumber"), ctx, number, "JSValueMakeNumber");
+    public static JavaScriptCore.JSValueRef JSValueMakeNumber(JavaScriptCore.JSContextRef ctx, double number) =>
+        (JavaScriptCore.JSValueRef)PommeFrameworksDispatch.call_ptr_double_ptr(ObjCRuntime.Export(ref Cache_JSValueMakeNumber.Value, Native.Library, "JSValueMakeNumber"), ctx, number, "JSValueMakeNumber");
     private static class Cache_JSValueMakeString { internal static nint Value; }
-    public static void* JSValueMakeString(void* ctx, void* @string) =>
-        PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_JSValueMakeString.Value, Native.Library, "JSValueMakeString"), ctx, @string, "JSValueMakeString");
+    public static JavaScriptCore.JSValueRef JSValueMakeString(JavaScriptCore.JSContextRef ctx, JavaScriptCore.JSStringRef @string) =>
+        (JavaScriptCore.JSValueRef)PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_JSValueMakeString.Value, Native.Library, "JSValueMakeString"), ctx, @string, "JSValueMakeString");
     private static class Cache_JSValueMakeSymbol { internal static nint Value; }
-    public static void* JSValueMakeSymbol(void* ctx, void* description) =>
-        PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_JSValueMakeSymbol.Value, Native.Library, "JSValueMakeSymbol"), ctx, description, "JSValueMakeSymbol");
+    public static JavaScriptCore.JSValueRef JSValueMakeSymbol(JavaScriptCore.JSContextRef ctx, JavaScriptCore.JSStringRef description) =>
+        (JavaScriptCore.JSValueRef)PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_JSValueMakeSymbol.Value, Native.Library, "JSValueMakeSymbol"), ctx, description, "JSValueMakeSymbol");
     private static class Cache_JSBigIntCreateWithDouble { internal static nint Value; }
-    public static void* JSBigIntCreateWithDouble(void* ctx, double value, void** exception) =>
-        PommeFrameworksDispatch.call_ptr_double_ptr_ptr(ObjCRuntime.Export(ref Cache_JSBigIntCreateWithDouble.Value, Native.Library, "JSBigIntCreateWithDouble"), ctx, value, exception, "JSBigIntCreateWithDouble");
+    public static JavaScriptCore.JSValueRef JSBigIntCreateWithDouble(JavaScriptCore.JSContextRef ctx, double value, JavaScriptCore.JSValueRef* exception) =>
+        (JavaScriptCore.JSValueRef)PommeFrameworksDispatch.call_ptr_double_ptr_ptr(ObjCRuntime.Export(ref Cache_JSBigIntCreateWithDouble.Value, Native.Library, "JSBigIntCreateWithDouble"), ctx, value, exception, "JSBigIntCreateWithDouble");
     private static class Cache_JSBigIntCreateWithInt64 { internal static nint Value; }
-    public static void* JSBigIntCreateWithInt64(void* ctx, long integer, void** exception) =>
-        PommeFrameworksDispatch.call_ptr_long_ptr_ptr(ObjCRuntime.Export(ref Cache_JSBigIntCreateWithInt64.Value, Native.Library, "JSBigIntCreateWithInt64"), ctx, integer, exception, "JSBigIntCreateWithInt64");
+    public static JavaScriptCore.JSValueRef JSBigIntCreateWithInt64(JavaScriptCore.JSContextRef ctx, long integer, JavaScriptCore.JSValueRef* exception) =>
+        (JavaScriptCore.JSValueRef)PommeFrameworksDispatch.call_ptr_long_ptr_ptr(ObjCRuntime.Export(ref Cache_JSBigIntCreateWithInt64.Value, Native.Library, "JSBigIntCreateWithInt64"), ctx, integer, exception, "JSBigIntCreateWithInt64");
     private static class Cache_JSBigIntCreateWithUInt64 { internal static nint Value; }
-    public static void* JSBigIntCreateWithUInt64(void* ctx, ulong integer, void** exception) =>
-        PommeFrameworksDispatch.call_ptr_ulong_ptr_ptr(ObjCRuntime.Export(ref Cache_JSBigIntCreateWithUInt64.Value, Native.Library, "JSBigIntCreateWithUInt64"), ctx, integer, exception, "JSBigIntCreateWithUInt64");
+    public static JavaScriptCore.JSValueRef JSBigIntCreateWithUInt64(JavaScriptCore.JSContextRef ctx, ulong integer, JavaScriptCore.JSValueRef* exception) =>
+        (JavaScriptCore.JSValueRef)PommeFrameworksDispatch.call_ptr_ulong_ptr_ptr(ObjCRuntime.Export(ref Cache_JSBigIntCreateWithUInt64.Value, Native.Library, "JSBigIntCreateWithUInt64"), ctx, integer, exception, "JSBigIntCreateWithUInt64");
     private static class Cache_JSBigIntCreateWithString { internal static nint Value; }
-    public static void* JSBigIntCreateWithString(void* ctx, void* @string, void** exception) =>
-        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_JSBigIntCreateWithString.Value, Native.Library, "JSBigIntCreateWithString"), ctx, @string, exception, "JSBigIntCreateWithString");
+    public static JavaScriptCore.JSValueRef JSBigIntCreateWithString(JavaScriptCore.JSContextRef ctx, JavaScriptCore.JSStringRef @string, JavaScriptCore.JSValueRef* exception) =>
+        (JavaScriptCore.JSValueRef)PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_JSBigIntCreateWithString.Value, Native.Library, "JSBigIntCreateWithString"), ctx, @string, exception, "JSBigIntCreateWithString");
     private static class Cache_JSValueMakeFromJSONString { internal static nint Value; }
-    public static void* JSValueMakeFromJSONString(void* ctx, void* @string) =>
-        PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_JSValueMakeFromJSONString.Value, Native.Library, "JSValueMakeFromJSONString"), ctx, @string, "JSValueMakeFromJSONString");
+    public static JavaScriptCore.JSValueRef JSValueMakeFromJSONString(JavaScriptCore.JSContextRef ctx, JavaScriptCore.JSStringRef @string) =>
+        (JavaScriptCore.JSValueRef)PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_JSValueMakeFromJSONString.Value, Native.Library, "JSValueMakeFromJSONString"), ctx, @string, "JSValueMakeFromJSONString");
     private static class Cache_JSValueCreateJSONString { internal static nint Value; }
-    public static void* JSValueCreateJSONString(void* ctx, void* value, uint indent, void** exception) =>
-        PommeFrameworksDispatch.call_ptr_ptr_uint_ptr_ptr(ObjCRuntime.Export(ref Cache_JSValueCreateJSONString.Value, Native.Library, "JSValueCreateJSONString"), ctx, value, indent, exception, "JSValueCreateJSONString");
+    public static JavaScriptCore.JSStringRef JSValueCreateJSONString(JavaScriptCore.JSContextRef ctx, JavaScriptCore.JSValueRef value, uint indent, JavaScriptCore.JSValueRef* exception) =>
+        (JavaScriptCore.JSStringRef)PommeFrameworksDispatch.call_ptr_ptr_uint_ptr_ptr(ObjCRuntime.Export(ref Cache_JSValueCreateJSONString.Value, Native.Library, "JSValueCreateJSONString"), ctx, value, indent, exception, "JSValueCreateJSONString");
     private static class Cache_JSValueToBoolean { internal static nint Value; }
-    public static bool JSValueToBoolean(void* ctx, void* value) =>
+    public static bool JSValueToBoolean(JavaScriptCore.JSContextRef ctx, JavaScriptCore.JSValueRef value) =>
         PommeFrameworksDispatch.call_ptr_ptr_bool(ObjCRuntime.Export(ref Cache_JSValueToBoolean.Value, Native.Library, "JSValueToBoolean"), ctx, value, "JSValueToBoolean");
     private static class Cache_JSValueToNumber { internal static nint Value; }
-    public static double JSValueToNumber(void* ctx, void* value, void** exception) =>
+    public static double JSValueToNumber(JavaScriptCore.JSContextRef ctx, JavaScriptCore.JSValueRef value, JavaScriptCore.JSValueRef* exception) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_double(ObjCRuntime.Export(ref Cache_JSValueToNumber.Value, Native.Library, "JSValueToNumber"), ctx, value, exception, "JSValueToNumber");
     private static class Cache_JSValueToInt32 { internal static nint Value; }
-    public static int JSValueToInt32(void* ctx, void* value, void** exception) =>
+    public static int JSValueToInt32(JavaScriptCore.JSContextRef ctx, JavaScriptCore.JSValueRef value, JavaScriptCore.JSValueRef* exception) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_int(ObjCRuntime.Export(ref Cache_JSValueToInt32.Value, Native.Library, "JSValueToInt32"), ctx, value, exception, "JSValueToInt32");
     private static class Cache_JSValueToUInt32 { internal static nint Value; }
-    public static uint JSValueToUInt32(void* ctx, void* value, void** exception) =>
+    public static uint JSValueToUInt32(JavaScriptCore.JSContextRef ctx, JavaScriptCore.JSValueRef value, JavaScriptCore.JSValueRef* exception) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_uint(ObjCRuntime.Export(ref Cache_JSValueToUInt32.Value, Native.Library, "JSValueToUInt32"), ctx, value, exception, "JSValueToUInt32");
     private static class Cache_JSValueToInt64 { internal static nint Value; }
-    public static long JSValueToInt64(void* ctx, void* value, void** exception) =>
+    public static long JSValueToInt64(JavaScriptCore.JSContextRef ctx, JavaScriptCore.JSValueRef value, JavaScriptCore.JSValueRef* exception) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_long(ObjCRuntime.Export(ref Cache_JSValueToInt64.Value, Native.Library, "JSValueToInt64"), ctx, value, exception, "JSValueToInt64");
     private static class Cache_JSValueToUInt64 { internal static nint Value; }
-    public static ulong JSValueToUInt64(void* ctx, void* value, void** exception) =>
+    public static ulong JSValueToUInt64(JavaScriptCore.JSContextRef ctx, JavaScriptCore.JSValueRef value, JavaScriptCore.JSValueRef* exception) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_ulong(ObjCRuntime.Export(ref Cache_JSValueToUInt64.Value, Native.Library, "JSValueToUInt64"), ctx, value, exception, "JSValueToUInt64");
     private static class Cache_JSValueToStringCopy { internal static nint Value; }
-    public static void* JSValueToStringCopy(void* ctx, void* value, void** exception) =>
-        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_JSValueToStringCopy.Value, Native.Library, "JSValueToStringCopy"), ctx, value, exception, "JSValueToStringCopy");
+    public static JavaScriptCore.JSStringRef JSValueToStringCopy(JavaScriptCore.JSContextRef ctx, JavaScriptCore.JSValueRef value, JavaScriptCore.JSValueRef* exception) =>
+        (JavaScriptCore.JSStringRef)PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_JSValueToStringCopy.Value, Native.Library, "JSValueToStringCopy"), ctx, value, exception, "JSValueToStringCopy");
     private static class Cache_JSValueToObject { internal static nint Value; }
-    public static void* JSValueToObject(void* ctx, void* value, void** exception) =>
-        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_JSValueToObject.Value, Native.Library, "JSValueToObject"), ctx, value, exception, "JSValueToObject");
+    public static JavaScriptCore.JSObjectRef JSValueToObject(JavaScriptCore.JSContextRef ctx, JavaScriptCore.JSValueRef value, JavaScriptCore.JSValueRef* exception) =>
+        (JavaScriptCore.JSObjectRef)PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_JSValueToObject.Value, Native.Library, "JSValueToObject"), ctx, value, exception, "JSValueToObject");
     private static class Cache_JSValueProtect { internal static nint Value; }
-    public static void JSValueProtect(void* ctx, void* value) =>
+    public static void JSValueProtect(JavaScriptCore.JSContextRef ctx, JavaScriptCore.JSValueRef value) =>
         PommeFrameworksDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_JSValueProtect.Value, Native.Library, "JSValueProtect"), ctx, value, "JSValueProtect");
     private static class Cache_JSValueUnprotect { internal static nint Value; }
-    public static void JSValueUnprotect(void* ctx, void* value) =>
+    public static void JSValueUnprotect(JavaScriptCore.JSContextRef ctx, JavaScriptCore.JSValueRef value) =>
         PommeFrameworksDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_JSValueUnprotect.Value, Native.Library, "JSValueUnprotect"), ctx, value, "JSValueUnprotect");
     private static class Cache_JSClassCreate { internal static nint Value; }
-    public static void* JSClassCreate(JavaScriptCore.JSClassDefinition* definition) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_JSClassCreate.Value, Native.Library, "JSClassCreate"), definition, "JSClassCreate");
+    public static JavaScriptCore.JSClassRef JSClassCreate(JavaScriptCore.JSClassDefinition* definition) =>
+        (JavaScriptCore.JSClassRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_JSClassCreate.Value, Native.Library, "JSClassCreate"), definition, "JSClassCreate");
     private static class Cache_JSClassRetain { internal static nint Value; }
-    public static void* JSClassRetain(void* jsClass) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_JSClassRetain.Value, Native.Library, "JSClassRetain"), jsClass, "JSClassRetain");
+    public static JavaScriptCore.JSClassRef JSClassRetain(JavaScriptCore.JSClassRef jsClass) =>
+        (JavaScriptCore.JSClassRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_JSClassRetain.Value, Native.Library, "JSClassRetain"), jsClass, "JSClassRetain");
     private static class Cache_JSClassRelease { internal static nint Value; }
-    public static void JSClassRelease(void* jsClass) =>
+    public static void JSClassRelease(JavaScriptCore.JSClassRef jsClass) =>
         PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_JSClassRelease.Value, Native.Library, "JSClassRelease"), jsClass, "JSClassRelease");
     private static class Cache_JSObjectMake { internal static nint Value; }
-    public static void* JSObjectMake(void* ctx, void* jsClass, void* data) =>
-        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_JSObjectMake.Value, Native.Library, "JSObjectMake"), ctx, jsClass, data, "JSObjectMake");
+    public static JavaScriptCore.JSObjectRef JSObjectMake(JavaScriptCore.JSContextRef ctx, JavaScriptCore.JSClassRef jsClass, void* data) =>
+        (JavaScriptCore.JSObjectRef)PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_JSObjectMake.Value, Native.Library, "JSObjectMake"), ctx, jsClass, data, "JSObjectMake");
     private static class Cache_JSObjectMakeFunctionWithCallback { internal static nint Value; }
-    public static void* JSObjectMakeFunctionWithCallback(void* ctx, void* name, void* callAsFunction) =>
-        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_JSObjectMakeFunctionWithCallback.Value, Native.Library, "JSObjectMakeFunctionWithCallback"), ctx, name, callAsFunction, "JSObjectMakeFunctionWithCallback");
+    public static JavaScriptCore.JSObjectRef JSObjectMakeFunctionWithCallback(JavaScriptCore.JSContextRef ctx, JavaScriptCore.JSStringRef name, void* callAsFunction) =>
+        (JavaScriptCore.JSObjectRef)PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_JSObjectMakeFunctionWithCallback.Value, Native.Library, "JSObjectMakeFunctionWithCallback"), ctx, name, callAsFunction, "JSObjectMakeFunctionWithCallback");
     private static class Cache_JSObjectMakeConstructor { internal static nint Value; }
-    public static void* JSObjectMakeConstructor(void* ctx, void* jsClass, void* callAsConstructor) =>
-        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_JSObjectMakeConstructor.Value, Native.Library, "JSObjectMakeConstructor"), ctx, jsClass, callAsConstructor, "JSObjectMakeConstructor");
+    public static JavaScriptCore.JSObjectRef JSObjectMakeConstructor(JavaScriptCore.JSContextRef ctx, JavaScriptCore.JSClassRef jsClass, void* callAsConstructor) =>
+        (JavaScriptCore.JSObjectRef)PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_JSObjectMakeConstructor.Value, Native.Library, "JSObjectMakeConstructor"), ctx, jsClass, callAsConstructor, "JSObjectMakeConstructor");
     private static class Cache_JSObjectMakeArray { internal static nint Value; }
-    public static void* JSObjectMakeArray(void* ctx, nuint argumentCount, void** arguments, void** exception) =>
-        PommeFrameworksDispatch.call_ptr_nuint_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_JSObjectMakeArray.Value, Native.Library, "JSObjectMakeArray"), ctx, argumentCount, arguments, exception, "JSObjectMakeArray");
+    public static JavaScriptCore.JSObjectRef JSObjectMakeArray(JavaScriptCore.JSContextRef ctx, nuint argumentCount, JavaScriptCore.JSValueRef* arguments, JavaScriptCore.JSValueRef* exception) =>
+        (JavaScriptCore.JSObjectRef)PommeFrameworksDispatch.call_ptr_nuint_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_JSObjectMakeArray.Value, Native.Library, "JSObjectMakeArray"), ctx, argumentCount, arguments, exception, "JSObjectMakeArray");
     private static class Cache_JSObjectMakeDate { internal static nint Value; }
-    public static void* JSObjectMakeDate(void* ctx, nuint argumentCount, void** arguments, void** exception) =>
-        PommeFrameworksDispatch.call_ptr_nuint_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_JSObjectMakeDate.Value, Native.Library, "JSObjectMakeDate"), ctx, argumentCount, arguments, exception, "JSObjectMakeDate");
+    public static JavaScriptCore.JSObjectRef JSObjectMakeDate(JavaScriptCore.JSContextRef ctx, nuint argumentCount, JavaScriptCore.JSValueRef* arguments, JavaScriptCore.JSValueRef* exception) =>
+        (JavaScriptCore.JSObjectRef)PommeFrameworksDispatch.call_ptr_nuint_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_JSObjectMakeDate.Value, Native.Library, "JSObjectMakeDate"), ctx, argumentCount, arguments, exception, "JSObjectMakeDate");
     private static class Cache_JSObjectMakeError { internal static nint Value; }
-    public static void* JSObjectMakeError(void* ctx, nuint argumentCount, void** arguments, void** exception) =>
-        PommeFrameworksDispatch.call_ptr_nuint_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_JSObjectMakeError.Value, Native.Library, "JSObjectMakeError"), ctx, argumentCount, arguments, exception, "JSObjectMakeError");
+    public static JavaScriptCore.JSObjectRef JSObjectMakeError(JavaScriptCore.JSContextRef ctx, nuint argumentCount, JavaScriptCore.JSValueRef* arguments, JavaScriptCore.JSValueRef* exception) =>
+        (JavaScriptCore.JSObjectRef)PommeFrameworksDispatch.call_ptr_nuint_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_JSObjectMakeError.Value, Native.Library, "JSObjectMakeError"), ctx, argumentCount, arguments, exception, "JSObjectMakeError");
     private static class Cache_JSObjectMakeRegExp { internal static nint Value; }
-    public static void* JSObjectMakeRegExp(void* ctx, nuint argumentCount, void** arguments, void** exception) =>
-        PommeFrameworksDispatch.call_ptr_nuint_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_JSObjectMakeRegExp.Value, Native.Library, "JSObjectMakeRegExp"), ctx, argumentCount, arguments, exception, "JSObjectMakeRegExp");
+    public static JavaScriptCore.JSObjectRef JSObjectMakeRegExp(JavaScriptCore.JSContextRef ctx, nuint argumentCount, JavaScriptCore.JSValueRef* arguments, JavaScriptCore.JSValueRef* exception) =>
+        (JavaScriptCore.JSObjectRef)PommeFrameworksDispatch.call_ptr_nuint_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_JSObjectMakeRegExp.Value, Native.Library, "JSObjectMakeRegExp"), ctx, argumentCount, arguments, exception, "JSObjectMakeRegExp");
     private static class Cache_JSObjectMakeDeferredPromise { internal static nint Value; }
-    public static void* JSObjectMakeDeferredPromise(void* ctx, void** resolve, void** reject, void** exception) =>
-        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_JSObjectMakeDeferredPromise.Value, Native.Library, "JSObjectMakeDeferredPromise"), ctx, resolve, reject, exception, "JSObjectMakeDeferredPromise");
+    public static JavaScriptCore.JSObjectRef JSObjectMakeDeferredPromise(JavaScriptCore.JSContextRef ctx, JavaScriptCore.JSObjectRef* resolve, JavaScriptCore.JSObjectRef* reject, JavaScriptCore.JSValueRef* exception) =>
+        (JavaScriptCore.JSObjectRef)PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_JSObjectMakeDeferredPromise.Value, Native.Library, "JSObjectMakeDeferredPromise"), ctx, resolve, reject, exception, "JSObjectMakeDeferredPromise");
     private static class Cache_JSObjectMakeFunction { internal static nint Value; }
-    public static void* JSObjectMakeFunction(void* ctx, void* name, uint parameterCount, void** parameterNames, void* body, void* sourceURL, int startingLineNumber, void** exception) =>
-        PommeFrameworksDispatch.call_ptr_ptr_uint_ptr_ptr_ptr_int_ptr_ptr(ObjCRuntime.Export(ref Cache_JSObjectMakeFunction.Value, Native.Library, "JSObjectMakeFunction"), ctx, name, parameterCount, parameterNames, body, sourceURL, startingLineNumber, exception, "JSObjectMakeFunction");
+    public static JavaScriptCore.JSObjectRef JSObjectMakeFunction(JavaScriptCore.JSContextRef ctx, JavaScriptCore.JSStringRef name, uint parameterCount, JavaScriptCore.JSStringRef* parameterNames, JavaScriptCore.JSStringRef body, JavaScriptCore.JSStringRef sourceURL, int startingLineNumber, JavaScriptCore.JSValueRef* exception) =>
+        (JavaScriptCore.JSObjectRef)PommeFrameworksDispatch.call_ptr_ptr_uint_ptr_ptr_ptr_int_ptr_ptr(ObjCRuntime.Export(ref Cache_JSObjectMakeFunction.Value, Native.Library, "JSObjectMakeFunction"), ctx, name, parameterCount, parameterNames, body, sourceURL, startingLineNumber, exception, "JSObjectMakeFunction");
     private static class Cache_JSObjectGetPrototype { internal static nint Value; }
-    public static void* JSObjectGetPrototype(void* ctx, void* @object) =>
-        PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_JSObjectGetPrototype.Value, Native.Library, "JSObjectGetPrototype"), ctx, @object, "JSObjectGetPrototype");
+    public static JavaScriptCore.JSValueRef JSObjectGetPrototype(JavaScriptCore.JSContextRef ctx, JavaScriptCore.JSObjectRef @object) =>
+        (JavaScriptCore.JSValueRef)PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_JSObjectGetPrototype.Value, Native.Library, "JSObjectGetPrototype"), ctx, @object, "JSObjectGetPrototype");
     private static class Cache_JSObjectSetPrototype { internal static nint Value; }
-    public static void JSObjectSetPrototype(void* ctx, void* @object, void* value) =>
+    public static void JSObjectSetPrototype(JavaScriptCore.JSContextRef ctx, JavaScriptCore.JSObjectRef @object, JavaScriptCore.JSValueRef value) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_void(ObjCRuntime.Export(ref Cache_JSObjectSetPrototype.Value, Native.Library, "JSObjectSetPrototype"), ctx, @object, value, "JSObjectSetPrototype");
     private static class Cache_JSObjectHasProperty { internal static nint Value; }
-    public static bool JSObjectHasProperty(void* ctx, void* @object, void* propertyName) =>
+    public static bool JSObjectHasProperty(JavaScriptCore.JSContextRef ctx, JavaScriptCore.JSObjectRef @object, JavaScriptCore.JSStringRef propertyName) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_bool(ObjCRuntime.Export(ref Cache_JSObjectHasProperty.Value, Native.Library, "JSObjectHasProperty"), ctx, @object, propertyName, "JSObjectHasProperty");
     private static class Cache_JSObjectGetProperty { internal static nint Value; }
-    public static void* JSObjectGetProperty(void* ctx, void* @object, void* propertyName, void** exception) =>
-        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_JSObjectGetProperty.Value, Native.Library, "JSObjectGetProperty"), ctx, @object, propertyName, exception, "JSObjectGetProperty");
+    public static JavaScriptCore.JSValueRef JSObjectGetProperty(JavaScriptCore.JSContextRef ctx, JavaScriptCore.JSObjectRef @object, JavaScriptCore.JSStringRef propertyName, JavaScriptCore.JSValueRef* exception) =>
+        (JavaScriptCore.JSValueRef)PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_JSObjectGetProperty.Value, Native.Library, "JSObjectGetProperty"), ctx, @object, propertyName, exception, "JSObjectGetProperty");
     private static class Cache_JSObjectSetProperty { internal static nint Value; }
-    public static void JSObjectSetProperty(void* ctx, void* @object, void* propertyName, void* value, uint attributes, void** exception) =>
+    public static void JSObjectSetProperty(JavaScriptCore.JSContextRef ctx, JavaScriptCore.JSObjectRef @object, JavaScriptCore.JSStringRef propertyName, JavaScriptCore.JSValueRef value, uint attributes, JavaScriptCore.JSValueRef* exception) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_uint_ptr_void(ObjCRuntime.Export(ref Cache_JSObjectSetProperty.Value, Native.Library, "JSObjectSetProperty"), ctx, @object, propertyName, value, attributes, exception, "JSObjectSetProperty");
     private static class Cache_JSObjectDeleteProperty { internal static nint Value; }
-    public static bool JSObjectDeleteProperty(void* ctx, void* @object, void* propertyName, void** exception) =>
+    public static bool JSObjectDeleteProperty(JavaScriptCore.JSContextRef ctx, JavaScriptCore.JSObjectRef @object, JavaScriptCore.JSStringRef propertyName, JavaScriptCore.JSValueRef* exception) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_bool(ObjCRuntime.Export(ref Cache_JSObjectDeleteProperty.Value, Native.Library, "JSObjectDeleteProperty"), ctx, @object, propertyName, exception, "JSObjectDeleteProperty");
     private static class Cache_JSObjectHasPropertyForKey { internal static nint Value; }
-    public static bool JSObjectHasPropertyForKey(void* ctx, void* @object, void* propertyKey, void** exception) =>
+    public static bool JSObjectHasPropertyForKey(JavaScriptCore.JSContextRef ctx, JavaScriptCore.JSObjectRef @object, JavaScriptCore.JSValueRef propertyKey, JavaScriptCore.JSValueRef* exception) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_bool(ObjCRuntime.Export(ref Cache_JSObjectHasPropertyForKey.Value, Native.Library, "JSObjectHasPropertyForKey"), ctx, @object, propertyKey, exception, "JSObjectHasPropertyForKey");
     private static class Cache_JSObjectGetPropertyForKey { internal static nint Value; }
-    public static void* JSObjectGetPropertyForKey(void* ctx, void* @object, void* propertyKey, void** exception) =>
-        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_JSObjectGetPropertyForKey.Value, Native.Library, "JSObjectGetPropertyForKey"), ctx, @object, propertyKey, exception, "JSObjectGetPropertyForKey");
+    public static JavaScriptCore.JSValueRef JSObjectGetPropertyForKey(JavaScriptCore.JSContextRef ctx, JavaScriptCore.JSObjectRef @object, JavaScriptCore.JSValueRef propertyKey, JavaScriptCore.JSValueRef* exception) =>
+        (JavaScriptCore.JSValueRef)PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_JSObjectGetPropertyForKey.Value, Native.Library, "JSObjectGetPropertyForKey"), ctx, @object, propertyKey, exception, "JSObjectGetPropertyForKey");
     private static class Cache_JSObjectSetPropertyForKey { internal static nint Value; }
-    public static void JSObjectSetPropertyForKey(void* ctx, void* @object, void* propertyKey, void* value, uint attributes, void** exception) =>
+    public static void JSObjectSetPropertyForKey(JavaScriptCore.JSContextRef ctx, JavaScriptCore.JSObjectRef @object, JavaScriptCore.JSValueRef propertyKey, JavaScriptCore.JSValueRef value, uint attributes, JavaScriptCore.JSValueRef* exception) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_uint_ptr_void(ObjCRuntime.Export(ref Cache_JSObjectSetPropertyForKey.Value, Native.Library, "JSObjectSetPropertyForKey"), ctx, @object, propertyKey, value, attributes, exception, "JSObjectSetPropertyForKey");
     private static class Cache_JSObjectDeletePropertyForKey { internal static nint Value; }
-    public static bool JSObjectDeletePropertyForKey(void* ctx, void* @object, void* propertyKey, void** exception) =>
+    public static bool JSObjectDeletePropertyForKey(JavaScriptCore.JSContextRef ctx, JavaScriptCore.JSObjectRef @object, JavaScriptCore.JSValueRef propertyKey, JavaScriptCore.JSValueRef* exception) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr_bool(ObjCRuntime.Export(ref Cache_JSObjectDeletePropertyForKey.Value, Native.Library, "JSObjectDeletePropertyForKey"), ctx, @object, propertyKey, exception, "JSObjectDeletePropertyForKey");
     private static class Cache_JSObjectGetPropertyAtIndex { internal static nint Value; }
-    public static void* JSObjectGetPropertyAtIndex(void* ctx, void* @object, uint propertyIndex, void** exception) =>
-        PommeFrameworksDispatch.call_ptr_ptr_uint_ptr_ptr(ObjCRuntime.Export(ref Cache_JSObjectGetPropertyAtIndex.Value, Native.Library, "JSObjectGetPropertyAtIndex"), ctx, @object, propertyIndex, exception, "JSObjectGetPropertyAtIndex");
+    public static JavaScriptCore.JSValueRef JSObjectGetPropertyAtIndex(JavaScriptCore.JSContextRef ctx, JavaScriptCore.JSObjectRef @object, uint propertyIndex, JavaScriptCore.JSValueRef* exception) =>
+        (JavaScriptCore.JSValueRef)PommeFrameworksDispatch.call_ptr_ptr_uint_ptr_ptr(ObjCRuntime.Export(ref Cache_JSObjectGetPropertyAtIndex.Value, Native.Library, "JSObjectGetPropertyAtIndex"), ctx, @object, propertyIndex, exception, "JSObjectGetPropertyAtIndex");
     private static class Cache_JSObjectSetPropertyAtIndex { internal static nint Value; }
-    public static void JSObjectSetPropertyAtIndex(void* ctx, void* @object, uint propertyIndex, void* value, void** exception) =>
+    public static void JSObjectSetPropertyAtIndex(JavaScriptCore.JSContextRef ctx, JavaScriptCore.JSObjectRef @object, uint propertyIndex, JavaScriptCore.JSValueRef value, JavaScriptCore.JSValueRef* exception) =>
         PommeFrameworksDispatch.call_ptr_ptr_uint_ptr_ptr_void(ObjCRuntime.Export(ref Cache_JSObjectSetPropertyAtIndex.Value, Native.Library, "JSObjectSetPropertyAtIndex"), ctx, @object, propertyIndex, value, exception, "JSObjectSetPropertyAtIndex");
     private static class Cache_JSObjectGetPrivate { internal static nint Value; }
-    public static void* JSObjectGetPrivate(void* @object) =>
+    public static void* JSObjectGetPrivate(JavaScriptCore.JSObjectRef @object) =>
         PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_JSObjectGetPrivate.Value, Native.Library, "JSObjectGetPrivate"), @object, "JSObjectGetPrivate");
     private static class Cache_JSObjectSetPrivate { internal static nint Value; }
-    public static bool JSObjectSetPrivate(void* @object, void* data) =>
+    public static bool JSObjectSetPrivate(JavaScriptCore.JSObjectRef @object, void* data) =>
         PommeFrameworksDispatch.call_ptr_ptr_bool(ObjCRuntime.Export(ref Cache_JSObjectSetPrivate.Value, Native.Library, "JSObjectSetPrivate"), @object, data, "JSObjectSetPrivate");
     private static class Cache_JSObjectIsFunction { internal static nint Value; }
-    public static bool JSObjectIsFunction(void* ctx, void* @object) =>
+    public static bool JSObjectIsFunction(JavaScriptCore.JSContextRef ctx, JavaScriptCore.JSObjectRef @object) =>
         PommeFrameworksDispatch.call_ptr_ptr_bool(ObjCRuntime.Export(ref Cache_JSObjectIsFunction.Value, Native.Library, "JSObjectIsFunction"), ctx, @object, "JSObjectIsFunction");
     private static class Cache_JSObjectCallAsFunction { internal static nint Value; }
-    public static void* JSObjectCallAsFunction(void* ctx, void* @object, void* thisObject, nuint argumentCount, void** arguments, void** exception) =>
-        PommeFrameworksDispatch.call_ptr_ptr_ptr_nuint_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_JSObjectCallAsFunction.Value, Native.Library, "JSObjectCallAsFunction"), ctx, @object, thisObject, argumentCount, arguments, exception, "JSObjectCallAsFunction");
+    public static JavaScriptCore.JSValueRef JSObjectCallAsFunction(JavaScriptCore.JSContextRef ctx, JavaScriptCore.JSObjectRef @object, JavaScriptCore.JSObjectRef thisObject, nuint argumentCount, JavaScriptCore.JSValueRef* arguments, JavaScriptCore.JSValueRef* exception) =>
+        (JavaScriptCore.JSValueRef)PommeFrameworksDispatch.call_ptr_ptr_ptr_nuint_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_JSObjectCallAsFunction.Value, Native.Library, "JSObjectCallAsFunction"), ctx, @object, thisObject, argumentCount, arguments, exception, "JSObjectCallAsFunction");
     private static class Cache_JSObjectIsConstructor { internal static nint Value; }
-    public static bool JSObjectIsConstructor(void* ctx, void* @object) =>
+    public static bool JSObjectIsConstructor(JavaScriptCore.JSContextRef ctx, JavaScriptCore.JSObjectRef @object) =>
         PommeFrameworksDispatch.call_ptr_ptr_bool(ObjCRuntime.Export(ref Cache_JSObjectIsConstructor.Value, Native.Library, "JSObjectIsConstructor"), ctx, @object, "JSObjectIsConstructor");
     private static class Cache_JSObjectCallAsConstructor { internal static nint Value; }
-    public static void* JSObjectCallAsConstructor(void* ctx, void* @object, nuint argumentCount, void** arguments, void** exception) =>
-        PommeFrameworksDispatch.call_ptr_ptr_nuint_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_JSObjectCallAsConstructor.Value, Native.Library, "JSObjectCallAsConstructor"), ctx, @object, argumentCount, arguments, exception, "JSObjectCallAsConstructor");
+    public static JavaScriptCore.JSObjectRef JSObjectCallAsConstructor(JavaScriptCore.JSContextRef ctx, JavaScriptCore.JSObjectRef @object, nuint argumentCount, JavaScriptCore.JSValueRef* arguments, JavaScriptCore.JSValueRef* exception) =>
+        (JavaScriptCore.JSObjectRef)PommeFrameworksDispatch.call_ptr_ptr_nuint_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_JSObjectCallAsConstructor.Value, Native.Library, "JSObjectCallAsConstructor"), ctx, @object, argumentCount, arguments, exception, "JSObjectCallAsConstructor");
     private static class Cache_JSObjectCopyPropertyNames { internal static nint Value; }
-    public static void* JSObjectCopyPropertyNames(void* ctx, void* @object) =>
-        PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_JSObjectCopyPropertyNames.Value, Native.Library, "JSObjectCopyPropertyNames"), ctx, @object, "JSObjectCopyPropertyNames");
+    public static JavaScriptCore.JSPropertyNameArrayRef JSObjectCopyPropertyNames(JavaScriptCore.JSContextRef ctx, JavaScriptCore.JSObjectRef @object) =>
+        (JavaScriptCore.JSPropertyNameArrayRef)PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_JSObjectCopyPropertyNames.Value, Native.Library, "JSObjectCopyPropertyNames"), ctx, @object, "JSObjectCopyPropertyNames");
     private static class Cache_JSPropertyNameArrayRetain { internal static nint Value; }
-    public static void* JSPropertyNameArrayRetain(void* array) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_JSPropertyNameArrayRetain.Value, Native.Library, "JSPropertyNameArrayRetain"), array, "JSPropertyNameArrayRetain");
+    public static JavaScriptCore.JSPropertyNameArrayRef JSPropertyNameArrayRetain(JavaScriptCore.JSPropertyNameArrayRef array) =>
+        (JavaScriptCore.JSPropertyNameArrayRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_JSPropertyNameArrayRetain.Value, Native.Library, "JSPropertyNameArrayRetain"), array, "JSPropertyNameArrayRetain");
     private static class Cache_JSPropertyNameArrayRelease { internal static nint Value; }
-    public static void JSPropertyNameArrayRelease(void* array) =>
+    public static void JSPropertyNameArrayRelease(JavaScriptCore.JSPropertyNameArrayRef array) =>
         PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_JSPropertyNameArrayRelease.Value, Native.Library, "JSPropertyNameArrayRelease"), array, "JSPropertyNameArrayRelease");
     private static class Cache_JSPropertyNameArrayGetCount { internal static nint Value; }
-    public static nuint JSPropertyNameArrayGetCount(void* array) =>
+    public static nuint JSPropertyNameArrayGetCount(JavaScriptCore.JSPropertyNameArrayRef array) =>
         PommeFrameworksDispatch.call_ptr_nuint(ObjCRuntime.Export(ref Cache_JSPropertyNameArrayGetCount.Value, Native.Library, "JSPropertyNameArrayGetCount"), array, "JSPropertyNameArrayGetCount");
     private static class Cache_JSPropertyNameArrayGetNameAtIndex { internal static nint Value; }
-    public static void* JSPropertyNameArrayGetNameAtIndex(void* array, nuint index) =>
-        PommeFrameworksDispatch.call_ptr_nuint_ptr(ObjCRuntime.Export(ref Cache_JSPropertyNameArrayGetNameAtIndex.Value, Native.Library, "JSPropertyNameArrayGetNameAtIndex"), array, index, "JSPropertyNameArrayGetNameAtIndex");
+    public static JavaScriptCore.JSStringRef JSPropertyNameArrayGetNameAtIndex(JavaScriptCore.JSPropertyNameArrayRef array, nuint index) =>
+        (JavaScriptCore.JSStringRef)PommeFrameworksDispatch.call_ptr_nuint_ptr(ObjCRuntime.Export(ref Cache_JSPropertyNameArrayGetNameAtIndex.Value, Native.Library, "JSPropertyNameArrayGetNameAtIndex"), array, index, "JSPropertyNameArrayGetNameAtIndex");
     private static class Cache_JSPropertyNameAccumulatorAddName { internal static nint Value; }
-    public static void JSPropertyNameAccumulatorAddName(void* accumulator, void* propertyName) =>
+    public static void JSPropertyNameAccumulatorAddName(JavaScriptCore.JSPropertyNameAccumulatorRef accumulator, JavaScriptCore.JSStringRef propertyName) =>
         PommeFrameworksDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_JSPropertyNameAccumulatorAddName.Value, Native.Library, "JSPropertyNameAccumulatorAddName"), accumulator, propertyName, "JSPropertyNameAccumulatorAddName");
     private static class Cache_JSContextGroupCreate { internal static nint Value; }
-    public static void* JSContextGroupCreate() =>
-        PommeFrameworksDispatch.call_ptr(ObjCRuntime.Export(ref Cache_JSContextGroupCreate.Value, Native.Library, "JSContextGroupCreate"), "JSContextGroupCreate");
+    public static JavaScriptCore.JSContextGroupRef JSContextGroupCreate() =>
+        (JavaScriptCore.JSContextGroupRef)PommeFrameworksDispatch.call_ptr(ObjCRuntime.Export(ref Cache_JSContextGroupCreate.Value, Native.Library, "JSContextGroupCreate"), "JSContextGroupCreate");
     private static class Cache_JSContextGroupRetain { internal static nint Value; }
-    public static void* JSContextGroupRetain(void* group) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_JSContextGroupRetain.Value, Native.Library, "JSContextGroupRetain"), group, "JSContextGroupRetain");
+    public static JavaScriptCore.JSContextGroupRef JSContextGroupRetain(JavaScriptCore.JSContextGroupRef group) =>
+        (JavaScriptCore.JSContextGroupRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_JSContextGroupRetain.Value, Native.Library, "JSContextGroupRetain"), group, "JSContextGroupRetain");
     private static class Cache_JSContextGroupRelease { internal static nint Value; }
-    public static void JSContextGroupRelease(void* group) =>
+    public static void JSContextGroupRelease(JavaScriptCore.JSContextGroupRef group) =>
         PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_JSContextGroupRelease.Value, Native.Library, "JSContextGroupRelease"), group, "JSContextGroupRelease");
     private static class Cache_JSGlobalContextCreate { internal static nint Value; }
-    public static void* JSGlobalContextCreate(void* globalObjectClass) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_JSGlobalContextCreate.Value, Native.Library, "JSGlobalContextCreate"), globalObjectClass, "JSGlobalContextCreate");
+    public static JavaScriptCore.JSGlobalContextRef JSGlobalContextCreate(JavaScriptCore.JSClassRef globalObjectClass) =>
+        (JavaScriptCore.JSGlobalContextRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_JSGlobalContextCreate.Value, Native.Library, "JSGlobalContextCreate"), globalObjectClass, "JSGlobalContextCreate");
     private static class Cache_JSGlobalContextCreateInGroup { internal static nint Value; }
-    public static void* JSGlobalContextCreateInGroup(void* group, void* globalObjectClass) =>
-        PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_JSGlobalContextCreateInGroup.Value, Native.Library, "JSGlobalContextCreateInGroup"), group, globalObjectClass, "JSGlobalContextCreateInGroup");
+    public static JavaScriptCore.JSGlobalContextRef JSGlobalContextCreateInGroup(JavaScriptCore.JSContextGroupRef group, JavaScriptCore.JSClassRef globalObjectClass) =>
+        (JavaScriptCore.JSGlobalContextRef)PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_JSGlobalContextCreateInGroup.Value, Native.Library, "JSGlobalContextCreateInGroup"), group, globalObjectClass, "JSGlobalContextCreateInGroup");
     private static class Cache_JSGlobalContextRetain { internal static nint Value; }
-    public static void* JSGlobalContextRetain(void* ctx) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_JSGlobalContextRetain.Value, Native.Library, "JSGlobalContextRetain"), ctx, "JSGlobalContextRetain");
+    public static JavaScriptCore.JSGlobalContextRef JSGlobalContextRetain(JavaScriptCore.JSGlobalContextRef ctx) =>
+        (JavaScriptCore.JSGlobalContextRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_JSGlobalContextRetain.Value, Native.Library, "JSGlobalContextRetain"), ctx, "JSGlobalContextRetain");
     private static class Cache_JSGlobalContextRelease { internal static nint Value; }
-    public static void JSGlobalContextRelease(void* ctx) =>
+    public static void JSGlobalContextRelease(JavaScriptCore.JSGlobalContextRef ctx) =>
         PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_JSGlobalContextRelease.Value, Native.Library, "JSGlobalContextRelease"), ctx, "JSGlobalContextRelease");
     private static class Cache_JSContextGetGlobalObject { internal static nint Value; }
-    public static void* JSContextGetGlobalObject(void* ctx) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_JSContextGetGlobalObject.Value, Native.Library, "JSContextGetGlobalObject"), ctx, "JSContextGetGlobalObject");
+    public static JavaScriptCore.JSObjectRef JSContextGetGlobalObject(JavaScriptCore.JSContextRef ctx) =>
+        (JavaScriptCore.JSObjectRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_JSContextGetGlobalObject.Value, Native.Library, "JSContextGetGlobalObject"), ctx, "JSContextGetGlobalObject");
     private static class Cache_JSContextGetGroup { internal static nint Value; }
-    public static void* JSContextGetGroup(void* ctx) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_JSContextGetGroup.Value, Native.Library, "JSContextGetGroup"), ctx, "JSContextGetGroup");
+    public static JavaScriptCore.JSContextGroupRef JSContextGetGroup(JavaScriptCore.JSContextRef ctx) =>
+        (JavaScriptCore.JSContextGroupRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_JSContextGetGroup.Value, Native.Library, "JSContextGetGroup"), ctx, "JSContextGetGroup");
     private static class Cache_JSContextGetGlobalContext { internal static nint Value; }
-    public static void* JSContextGetGlobalContext(void* ctx) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_JSContextGetGlobalContext.Value, Native.Library, "JSContextGetGlobalContext"), ctx, "JSContextGetGlobalContext");
+    public static JavaScriptCore.JSGlobalContextRef JSContextGetGlobalContext(JavaScriptCore.JSContextRef ctx) =>
+        (JavaScriptCore.JSGlobalContextRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_JSContextGetGlobalContext.Value, Native.Library, "JSContextGetGlobalContext"), ctx, "JSContextGetGlobalContext");
     private static class Cache_JSGlobalContextCopyName { internal static nint Value; }
-    public static void* JSGlobalContextCopyName(void* ctx) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_JSGlobalContextCopyName.Value, Native.Library, "JSGlobalContextCopyName"), ctx, "JSGlobalContextCopyName");
+    public static JavaScriptCore.JSStringRef JSGlobalContextCopyName(JavaScriptCore.JSGlobalContextRef ctx) =>
+        (JavaScriptCore.JSStringRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_JSGlobalContextCopyName.Value, Native.Library, "JSGlobalContextCopyName"), ctx, "JSGlobalContextCopyName");
     private static class Cache_JSGlobalContextSetName { internal static nint Value; }
-    public static void JSGlobalContextSetName(void* ctx, void* name) =>
+    public static void JSGlobalContextSetName(JavaScriptCore.JSGlobalContextRef ctx, JavaScriptCore.JSStringRef name) =>
         PommeFrameworksDispatch.call_ptr_ptr_void(ObjCRuntime.Export(ref Cache_JSGlobalContextSetName.Value, Native.Library, "JSGlobalContextSetName"), ctx, name, "JSGlobalContextSetName");
     private static class Cache_JSGlobalContextIsInspectable { internal static nint Value; }
-    public static bool JSGlobalContextIsInspectable(void* ctx) =>
+    public static bool JSGlobalContextIsInspectable(JavaScriptCore.JSGlobalContextRef ctx) =>
         PommeFrameworksDispatch.call_ptr_bool(ObjCRuntime.Export(ref Cache_JSGlobalContextIsInspectable.Value, Native.Library, "JSGlobalContextIsInspectable"), ctx, "JSGlobalContextIsInspectable");
     private static class Cache_JSGlobalContextSetInspectable { internal static nint Value; }
-    public static void JSGlobalContextSetInspectable(void* ctx, bool inspectable) =>
+    public static void JSGlobalContextSetInspectable(JavaScriptCore.JSGlobalContextRef ctx, bool inspectable) =>
         PommeFrameworksDispatch.call_ptr_bool_void(ObjCRuntime.Export(ref Cache_JSGlobalContextSetInspectable.Value, Native.Library, "JSGlobalContextSetInspectable"), ctx, inspectable, "JSGlobalContextSetInspectable");
     private static class Cache_JSStringCreateWithCharacters { internal static nint Value; }
-    public static void* JSStringCreateWithCharacters(ushort* chars, nuint numChars) =>
-        PommeFrameworksDispatch.call_ptr_nuint_ptr(ObjCRuntime.Export(ref Cache_JSStringCreateWithCharacters.Value, Native.Library, "JSStringCreateWithCharacters"), chars, numChars, "JSStringCreateWithCharacters");
+    public static JavaScriptCore.JSStringRef JSStringCreateWithCharacters(ushort* chars, nuint numChars) =>
+        (JavaScriptCore.JSStringRef)PommeFrameworksDispatch.call_ptr_nuint_ptr(ObjCRuntime.Export(ref Cache_JSStringCreateWithCharacters.Value, Native.Library, "JSStringCreateWithCharacters"), chars, numChars, "JSStringCreateWithCharacters");
     private static class Cache_JSStringCreateWithUTF8CString { internal static nint Value; }
-    public static void* JSStringCreateWithUTF8CString(sbyte* @string) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_JSStringCreateWithUTF8CString.Value, Native.Library, "JSStringCreateWithUTF8CString"), @string, "JSStringCreateWithUTF8CString");
+    public static JavaScriptCore.JSStringRef JSStringCreateWithUTF8CString(sbyte* @string) =>
+        (JavaScriptCore.JSStringRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_JSStringCreateWithUTF8CString.Value, Native.Library, "JSStringCreateWithUTF8CString"), @string, "JSStringCreateWithUTF8CString");
     private static class Cache_JSStringRetain { internal static nint Value; }
-    public static void* JSStringRetain(void* @string) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_JSStringRetain.Value, Native.Library, "JSStringRetain"), @string, "JSStringRetain");
+    public static JavaScriptCore.JSStringRef JSStringRetain(JavaScriptCore.JSStringRef @string) =>
+        (JavaScriptCore.JSStringRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_JSStringRetain.Value, Native.Library, "JSStringRetain"), @string, "JSStringRetain");
     private static class Cache_JSStringRelease { internal static nint Value; }
-    public static void JSStringRelease(void* @string) =>
+    public static void JSStringRelease(JavaScriptCore.JSStringRef @string) =>
         PommeFrameworksDispatch.call_ptr_void(ObjCRuntime.Export(ref Cache_JSStringRelease.Value, Native.Library, "JSStringRelease"), @string, "JSStringRelease");
     private static class Cache_JSStringGetLength { internal static nint Value; }
-    public static nuint JSStringGetLength(void* @string) =>
+    public static nuint JSStringGetLength(JavaScriptCore.JSStringRef @string) =>
         PommeFrameworksDispatch.call_ptr_nuint(ObjCRuntime.Export(ref Cache_JSStringGetLength.Value, Native.Library, "JSStringGetLength"), @string, "JSStringGetLength");
     private static class Cache_JSStringGetCharactersPtr { internal static nint Value; }
-    public static ushort* JSStringGetCharactersPtr(void* @string) =>
+    public static ushort* JSStringGetCharactersPtr(JavaScriptCore.JSStringRef @string) =>
         (ushort*)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_JSStringGetCharactersPtr.Value, Native.Library, "JSStringGetCharactersPtr"), @string, "JSStringGetCharactersPtr");
     private static class Cache_JSStringGetMaximumUTF8CStringSize { internal static nint Value; }
-    public static nuint JSStringGetMaximumUTF8CStringSize(void* @string) =>
+    public static nuint JSStringGetMaximumUTF8CStringSize(JavaScriptCore.JSStringRef @string) =>
         PommeFrameworksDispatch.call_ptr_nuint(ObjCRuntime.Export(ref Cache_JSStringGetMaximumUTF8CStringSize.Value, Native.Library, "JSStringGetMaximumUTF8CStringSize"), @string, "JSStringGetMaximumUTF8CStringSize");
     private static class Cache_JSStringGetUTF8CString { internal static nint Value; }
-    public static nuint JSStringGetUTF8CString(void* @string, sbyte* buffer, nuint bufferSize) =>
+    public static nuint JSStringGetUTF8CString(JavaScriptCore.JSStringRef @string, sbyte* buffer, nuint bufferSize) =>
         PommeFrameworksDispatch.call_ptr_ptr_nuint_nuint(ObjCRuntime.Export(ref Cache_JSStringGetUTF8CString.Value, Native.Library, "JSStringGetUTF8CString"), @string, buffer, bufferSize, "JSStringGetUTF8CString");
     private static class Cache_JSStringIsEqual { internal static nint Value; }
-    public static bool JSStringIsEqual(void* a, void* b) =>
+    public static bool JSStringIsEqual(JavaScriptCore.JSStringRef a, JavaScriptCore.JSStringRef b) =>
         PommeFrameworksDispatch.call_ptr_ptr_bool(ObjCRuntime.Export(ref Cache_JSStringIsEqual.Value, Native.Library, "JSStringIsEqual"), a, b, "JSStringIsEqual");
     private static class Cache_JSStringIsEqualToUTF8CString { internal static nint Value; }
-    public static bool JSStringIsEqualToUTF8CString(void* a, sbyte* b) =>
+    public static bool JSStringIsEqualToUTF8CString(JavaScriptCore.JSStringRef a, sbyte* b) =>
         PommeFrameworksDispatch.call_ptr_ptr_bool(ObjCRuntime.Export(ref Cache_JSStringIsEqualToUTF8CString.Value, Native.Library, "JSStringIsEqualToUTF8CString"), a, b, "JSStringIsEqualToUTF8CString");
     private static class Cache_JSObjectMakeTypedArray { internal static nint Value; }
-    public static void* JSObjectMakeTypedArray(void* ctx, JavaScriptCore.JSTypedArrayType arrayType, nuint length, void** exception) =>
-        PommeFrameworksDispatch.call_ptr_uint_nuint_ptr_ptr(ObjCRuntime.Export(ref Cache_JSObjectMakeTypedArray.Value, Native.Library, "JSObjectMakeTypedArray"), ctx, (uint)arrayType, length, exception, "JSObjectMakeTypedArray");
+    public static JavaScriptCore.JSObjectRef JSObjectMakeTypedArray(JavaScriptCore.JSContextRef ctx, JavaScriptCore.JSTypedArrayType arrayType, nuint length, JavaScriptCore.JSValueRef* exception) =>
+        (JavaScriptCore.JSObjectRef)PommeFrameworksDispatch.call_ptr_uint_nuint_ptr_ptr(ObjCRuntime.Export(ref Cache_JSObjectMakeTypedArray.Value, Native.Library, "JSObjectMakeTypedArray"), ctx, (uint)arrayType, length, exception, "JSObjectMakeTypedArray");
     private static class Cache_JSObjectMakeTypedArrayWithBytesNoCopy { internal static nint Value; }
-    public static void* JSObjectMakeTypedArrayWithBytesNoCopy(void* ctx, JavaScriptCore.JSTypedArrayType arrayType, void* bytes, nuint byteLength, void* bytesDeallocator, void* deallocatorContext, void** exception) =>
-        PommeFrameworksDispatch.call_ptr_uint_ptr_nuint_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_JSObjectMakeTypedArrayWithBytesNoCopy.Value, Native.Library, "JSObjectMakeTypedArrayWithBytesNoCopy"), ctx, (uint)arrayType, bytes, byteLength, bytesDeallocator, deallocatorContext, exception, "JSObjectMakeTypedArrayWithBytesNoCopy");
+    public static JavaScriptCore.JSObjectRef JSObjectMakeTypedArrayWithBytesNoCopy(JavaScriptCore.JSContextRef ctx, JavaScriptCore.JSTypedArrayType arrayType, void* bytes, nuint byteLength, void* bytesDeallocator, void* deallocatorContext, JavaScriptCore.JSValueRef* exception) =>
+        (JavaScriptCore.JSObjectRef)PommeFrameworksDispatch.call_ptr_uint_ptr_nuint_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_JSObjectMakeTypedArrayWithBytesNoCopy.Value, Native.Library, "JSObjectMakeTypedArrayWithBytesNoCopy"), ctx, (uint)arrayType, bytes, byteLength, bytesDeallocator, deallocatorContext, exception, "JSObjectMakeTypedArrayWithBytesNoCopy");
     private static class Cache_JSObjectMakeTypedArrayWithArrayBuffer { internal static nint Value; }
-    public static void* JSObjectMakeTypedArrayWithArrayBuffer(void* ctx, JavaScriptCore.JSTypedArrayType arrayType, void* buffer, void** exception) =>
-        PommeFrameworksDispatch.call_ptr_uint_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_JSObjectMakeTypedArrayWithArrayBuffer.Value, Native.Library, "JSObjectMakeTypedArrayWithArrayBuffer"), ctx, (uint)arrayType, buffer, exception, "JSObjectMakeTypedArrayWithArrayBuffer");
+    public static JavaScriptCore.JSObjectRef JSObjectMakeTypedArrayWithArrayBuffer(JavaScriptCore.JSContextRef ctx, JavaScriptCore.JSTypedArrayType arrayType, JavaScriptCore.JSObjectRef buffer, JavaScriptCore.JSValueRef* exception) =>
+        (JavaScriptCore.JSObjectRef)PommeFrameworksDispatch.call_ptr_uint_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_JSObjectMakeTypedArrayWithArrayBuffer.Value, Native.Library, "JSObjectMakeTypedArrayWithArrayBuffer"), ctx, (uint)arrayType, buffer, exception, "JSObjectMakeTypedArrayWithArrayBuffer");
     private static class Cache_JSObjectMakeTypedArrayWithArrayBufferAndOffset { internal static nint Value; }
-    public static void* JSObjectMakeTypedArrayWithArrayBufferAndOffset(void* ctx, JavaScriptCore.JSTypedArrayType arrayType, void* buffer, nuint byteOffset, nuint length, void** exception) =>
-        PommeFrameworksDispatch.call_ptr_uint_ptr_nuint_nuint_ptr_ptr(ObjCRuntime.Export(ref Cache_JSObjectMakeTypedArrayWithArrayBufferAndOffset.Value, Native.Library, "JSObjectMakeTypedArrayWithArrayBufferAndOffset"), ctx, (uint)arrayType, buffer, byteOffset, length, exception, "JSObjectMakeTypedArrayWithArrayBufferAndOffset");
+    public static JavaScriptCore.JSObjectRef JSObjectMakeTypedArrayWithArrayBufferAndOffset(JavaScriptCore.JSContextRef ctx, JavaScriptCore.JSTypedArrayType arrayType, JavaScriptCore.JSObjectRef buffer, nuint byteOffset, nuint length, JavaScriptCore.JSValueRef* exception) =>
+        (JavaScriptCore.JSObjectRef)PommeFrameworksDispatch.call_ptr_uint_ptr_nuint_nuint_ptr_ptr(ObjCRuntime.Export(ref Cache_JSObjectMakeTypedArrayWithArrayBufferAndOffset.Value, Native.Library, "JSObjectMakeTypedArrayWithArrayBufferAndOffset"), ctx, (uint)arrayType, buffer, byteOffset, length, exception, "JSObjectMakeTypedArrayWithArrayBufferAndOffset");
     private static class Cache_JSObjectGetTypedArrayBytesPtr { internal static nint Value; }
-    public static void* JSObjectGetTypedArrayBytesPtr(void* ctx, void* @object, void** exception) =>
+    public static void* JSObjectGetTypedArrayBytesPtr(JavaScriptCore.JSContextRef ctx, JavaScriptCore.JSObjectRef @object, JavaScriptCore.JSValueRef* exception) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_JSObjectGetTypedArrayBytesPtr.Value, Native.Library, "JSObjectGetTypedArrayBytesPtr"), ctx, @object, exception, "JSObjectGetTypedArrayBytesPtr");
     private static class Cache_JSObjectGetTypedArrayLength { internal static nint Value; }
-    public static nuint JSObjectGetTypedArrayLength(void* ctx, void* @object, void** exception) =>
+    public static nuint JSObjectGetTypedArrayLength(JavaScriptCore.JSContextRef ctx, JavaScriptCore.JSObjectRef @object, JavaScriptCore.JSValueRef* exception) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_nuint(ObjCRuntime.Export(ref Cache_JSObjectGetTypedArrayLength.Value, Native.Library, "JSObjectGetTypedArrayLength"), ctx, @object, exception, "JSObjectGetTypedArrayLength");
     private static class Cache_JSObjectGetTypedArrayByteLength { internal static nint Value; }
-    public static nuint JSObjectGetTypedArrayByteLength(void* ctx, void* @object, void** exception) =>
+    public static nuint JSObjectGetTypedArrayByteLength(JavaScriptCore.JSContextRef ctx, JavaScriptCore.JSObjectRef @object, JavaScriptCore.JSValueRef* exception) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_nuint(ObjCRuntime.Export(ref Cache_JSObjectGetTypedArrayByteLength.Value, Native.Library, "JSObjectGetTypedArrayByteLength"), ctx, @object, exception, "JSObjectGetTypedArrayByteLength");
     private static class Cache_JSObjectGetTypedArrayByteOffset { internal static nint Value; }
-    public static nuint JSObjectGetTypedArrayByteOffset(void* ctx, void* @object, void** exception) =>
+    public static nuint JSObjectGetTypedArrayByteOffset(JavaScriptCore.JSContextRef ctx, JavaScriptCore.JSObjectRef @object, JavaScriptCore.JSValueRef* exception) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_nuint(ObjCRuntime.Export(ref Cache_JSObjectGetTypedArrayByteOffset.Value, Native.Library, "JSObjectGetTypedArrayByteOffset"), ctx, @object, exception, "JSObjectGetTypedArrayByteOffset");
     private static class Cache_JSObjectGetTypedArrayBuffer { internal static nint Value; }
-    public static void* JSObjectGetTypedArrayBuffer(void* ctx, void* @object, void** exception) =>
-        PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_JSObjectGetTypedArrayBuffer.Value, Native.Library, "JSObjectGetTypedArrayBuffer"), ctx, @object, exception, "JSObjectGetTypedArrayBuffer");
+    public static JavaScriptCore.JSObjectRef JSObjectGetTypedArrayBuffer(JavaScriptCore.JSContextRef ctx, JavaScriptCore.JSObjectRef @object, JavaScriptCore.JSValueRef* exception) =>
+        (JavaScriptCore.JSObjectRef)PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_JSObjectGetTypedArrayBuffer.Value, Native.Library, "JSObjectGetTypedArrayBuffer"), ctx, @object, exception, "JSObjectGetTypedArrayBuffer");
     private static class Cache_JSObjectMakeArrayBufferWithBytesNoCopy { internal static nint Value; }
-    public static void* JSObjectMakeArrayBufferWithBytesNoCopy(void* ctx, void* bytes, nuint byteLength, void* bytesDeallocator, void* deallocatorContext, void** exception) =>
-        PommeFrameworksDispatch.call_ptr_ptr_nuint_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_JSObjectMakeArrayBufferWithBytesNoCopy.Value, Native.Library, "JSObjectMakeArrayBufferWithBytesNoCopy"), ctx, bytes, byteLength, bytesDeallocator, deallocatorContext, exception, "JSObjectMakeArrayBufferWithBytesNoCopy");
+    public static JavaScriptCore.JSObjectRef JSObjectMakeArrayBufferWithBytesNoCopy(JavaScriptCore.JSContextRef ctx, void* bytes, nuint byteLength, void* bytesDeallocator, void* deallocatorContext, JavaScriptCore.JSValueRef* exception) =>
+        (JavaScriptCore.JSObjectRef)PommeFrameworksDispatch.call_ptr_ptr_nuint_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_JSObjectMakeArrayBufferWithBytesNoCopy.Value, Native.Library, "JSObjectMakeArrayBufferWithBytesNoCopy"), ctx, bytes, byteLength, bytesDeallocator, deallocatorContext, exception, "JSObjectMakeArrayBufferWithBytesNoCopy");
     private static class Cache_JSObjectGetArrayBufferBytesPtr { internal static nint Value; }
-    public static void* JSObjectGetArrayBufferBytesPtr(void* ctx, void* @object, void** exception) =>
+    public static void* JSObjectGetArrayBufferBytesPtr(JavaScriptCore.JSContextRef ctx, JavaScriptCore.JSObjectRef @object, JavaScriptCore.JSValueRef* exception) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_JSObjectGetArrayBufferBytesPtr.Value, Native.Library, "JSObjectGetArrayBufferBytesPtr"), ctx, @object, exception, "JSObjectGetArrayBufferBytesPtr");
     private static class Cache_JSObjectGetArrayBufferByteLength { internal static nint Value; }
-    public static nuint JSObjectGetArrayBufferByteLength(void* ctx, void* @object, void** exception) =>
+    public static nuint JSObjectGetArrayBufferByteLength(JavaScriptCore.JSContextRef ctx, JavaScriptCore.JSObjectRef @object, JavaScriptCore.JSValueRef* exception) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_nuint(ObjCRuntime.Export(ref Cache_JSObjectGetArrayBufferByteLength.Value, Native.Library, "JSObjectGetArrayBufferByteLength"), ctx, @object, exception, "JSObjectGetArrayBufferByteLength");
     private static class Cache_JSStringCreateWithCFString { internal static nint Value; }
-    public static void* JSStringCreateWithCFString(void* @string) =>
-        PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_JSStringCreateWithCFString.Value, Native.Library, "JSStringCreateWithCFString"), @string, "JSStringCreateWithCFString");
+    public static JavaScriptCore.JSStringRef JSStringCreateWithCFString(CoreFoundation.CFStringRef @string) =>
+        (JavaScriptCore.JSStringRef)PommeFrameworksDispatch.call_ptr_ptr(ObjCRuntime.Export(ref Cache_JSStringCreateWithCFString.Value, Native.Library, "JSStringCreateWithCFString"), @string, "JSStringCreateWithCFString");
     private static class Cache_JSStringCopyCFString { internal static nint Value; }
-    public static void* JSStringCopyCFString(void* alloc, void* @string) =>
-        PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_JSStringCopyCFString.Value, Native.Library, "JSStringCopyCFString"), alloc, @string, "JSStringCopyCFString");
+    public static CoreFoundation.CFStringRef JSStringCopyCFString(CoreFoundation.CFAllocatorRef alloc, JavaScriptCore.JSStringRef @string) =>
+        (CoreFoundation.CFStringRef)PommeFrameworksDispatch.call_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_JSStringCopyCFString.Value, Native.Library, "JSStringCopyCFString"), alloc, @string, "JSStringCopyCFString");
     private static class Cache_kJSClassDefinitionEmpty { internal static nint Value; }
     public static JavaScriptCore.JSClassDefinition kJSClassDefinitionEmpty => *(JavaScriptCore.JSClassDefinition*)ObjCRuntime.Export(ref Cache_kJSClassDefinitionEmpty.Value, Native.Library, "kJSClassDefinitionEmpty");
     private static class Cache_JSPropertyDescriptorWritableKey { internal static nint Value; }

@@ -1137,14 +1137,14 @@ public static unsafe partial class Vision
         public static VNInstanceMaskObservation New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
         public Vision.VNObservation AsVNObservation => new(Handle);
         private static class Cache_GenerateMaskForInstancesError { internal static nint Value; }
-        public void* GenerateMaskForInstancesError(Foundation.NSIndexSet instances, Foundation.NSError* error) =>
-            PommeFrameworksDispatch.msg_nint_nint_nint_ptr_ptr(Handle, ObjCRuntime.Selector(ref Cache_GenerateMaskForInstancesError.Value, Native.Library, "generateMaskForInstances:error:"u8), instances.Handle, error);
+        public CoreVideo.CVBufferRef GenerateMaskForInstancesError(Foundation.NSIndexSet instances, Foundation.NSError* error) =>
+            (CoreVideo.CVBufferRef)PommeFrameworksDispatch.msg_nint_nint_nint_ptr_ptr(Handle, ObjCRuntime.Selector(ref Cache_GenerateMaskForInstancesError.Value, Native.Library, "generateMaskForInstances:error:"u8), instances.Handle, error);
         private static class Cache_GenerateMaskedImageOfInstancesFromRequestHandlerCroppedToInstancesExtentError { internal static nint Value; }
-        public void* GenerateMaskedImageOfInstancesFromRequestHandlerCroppedToInstancesExtentError(Foundation.NSIndexSet instances, Vision.VNImageRequestHandler requestHandler, bool cropResult, Foundation.NSError* error) =>
-            PommeFrameworksDispatch.msg_nint_nint_nint_nint_bool_ptr_ptr(Handle, ObjCRuntime.Selector(ref Cache_GenerateMaskedImageOfInstancesFromRequestHandlerCroppedToInstancesExtentError.Value, Native.Library, "generateMaskedImageOfInstances:fromRequestHandler:croppedToInstancesExtent:error:"u8), instances.Handle, requestHandler.Handle, cropResult, error);
+        public CoreVideo.CVBufferRef GenerateMaskedImageOfInstancesFromRequestHandlerCroppedToInstancesExtentError(Foundation.NSIndexSet instances, Vision.VNImageRequestHandler requestHandler, bool cropResult, Foundation.NSError* error) =>
+            (CoreVideo.CVBufferRef)PommeFrameworksDispatch.msg_nint_nint_nint_nint_bool_ptr_ptr(Handle, ObjCRuntime.Selector(ref Cache_GenerateMaskedImageOfInstancesFromRequestHandlerCroppedToInstancesExtentError.Value, Native.Library, "generateMaskedImageOfInstances:fromRequestHandler:croppedToInstancesExtent:error:"u8), instances.Handle, requestHandler.Handle, cropResult, error);
         private static class Cache_GenerateScaledMaskForImageForInstancesFromRequestHandlerError { internal static nint Value; }
-        public void* GenerateScaledMaskForImageForInstancesFromRequestHandlerError(Foundation.NSIndexSet instances, Vision.VNImageRequestHandler requestHandler, Foundation.NSError* error) =>
-            PommeFrameworksDispatch.msg_nint_nint_nint_nint_ptr_ptr(Handle, ObjCRuntime.Selector(ref Cache_GenerateScaledMaskForImageForInstancesFromRequestHandlerError.Value, Native.Library, "generateScaledMaskForImageForInstances:fromRequestHandler:error:"u8), instances.Handle, requestHandler.Handle, error);
+        public CoreVideo.CVBufferRef GenerateScaledMaskForImageForInstancesFromRequestHandlerError(Foundation.NSIndexSet instances, Vision.VNImageRequestHandler requestHandler, Foundation.NSError* error) =>
+            (CoreVideo.CVBufferRef)PommeFrameworksDispatch.msg_nint_nint_nint_nint_ptr_ptr(Handle, ObjCRuntime.Selector(ref Cache_GenerateScaledMaskForImageForInstancesFromRequestHandlerError.Value, Native.Library, "generateScaledMaskForImageForInstances:fromRequestHandler:error:"u8), instances.Handle, requestHandler.Handle, error);
         private static class Cache_InstanceMask { internal static nint Value; }
         public void* InstanceMask() =>
             PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_InstanceMask.Value, Native.Library, "instanceMask"u8));
@@ -1169,19 +1169,19 @@ public static unsafe partial class Vision
         public static VNImageRequestHandler Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_InitWithCVPixelBufferOptions { internal static nint Value; }
-        public VNImageRequestHandler InitWithCVPixelBufferOptions(void* pixelBuffer, Foundation.NSDictionary options) =>
+        public VNImageRequestHandler InitWithCVPixelBufferOptions(CoreVideo.CVBufferRef pixelBuffer, Foundation.NSDictionary options) =>
             new VNImageRequestHandler(PommeFrameworksDispatch.msg_nint_nint_ptr_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithCVPixelBufferOptions.Value, Native.Library, "initWithCVPixelBuffer:options:"u8), pixelBuffer, options.Handle));
         private static class Cache_InitWithCVPixelBufferOrientationOptions { internal static nint Value; }
-        public VNImageRequestHandler InitWithCVPixelBufferOrientationOptions(void* pixelBuffer, ImageIO.CGImagePropertyOrientation orientation, Foundation.NSDictionary options) =>
+        public VNImageRequestHandler InitWithCVPixelBufferOrientationOptions(CoreVideo.CVBufferRef pixelBuffer, ImageIO.CGImagePropertyOrientation orientation, Foundation.NSDictionary options) =>
             new VNImageRequestHandler(PommeFrameworksDispatch.msg_nint_nint_ptr_uint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithCVPixelBufferOrientationOptions.Value, Native.Library, "initWithCVPixelBuffer:orientation:options:"u8), pixelBuffer, (uint)orientation, options.Handle));
         private static class Cache_InitWithCVPixelBufferDepthDataOrientationOptions { internal static nint Value; }
-        public VNImageRequestHandler InitWithCVPixelBufferDepthDataOrientationOptions(void* pixelBuffer, AVFoundation.AVDepthData depthData, ImageIO.CGImagePropertyOrientation orientation, Foundation.NSDictionary options) =>
+        public VNImageRequestHandler InitWithCVPixelBufferDepthDataOrientationOptions(CoreVideo.CVBufferRef pixelBuffer, AVFoundation.AVDepthData depthData, ImageIO.CGImagePropertyOrientation orientation, Foundation.NSDictionary options) =>
             new VNImageRequestHandler(PommeFrameworksDispatch.msg_nint_nint_ptr_nint_uint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithCVPixelBufferDepthDataOrientationOptions.Value, Native.Library, "initWithCVPixelBuffer:depthData:orientation:options:"u8), pixelBuffer, depthData.Handle, (uint)orientation, options.Handle));
         private static class Cache_InitWithCGImageOptions { internal static nint Value; }
-        public VNImageRequestHandler InitWithCGImageOptions(void* image, Foundation.NSDictionary options) =>
+        public VNImageRequestHandler InitWithCGImageOptions(CoreGraphics.CGImageRef image, Foundation.NSDictionary options) =>
             new VNImageRequestHandler(PommeFrameworksDispatch.msg_nint_nint_ptr_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithCGImageOptions.Value, Native.Library, "initWithCGImage:options:"u8), image, options.Handle));
         private static class Cache_InitWithCGImageOrientationOptions { internal static nint Value; }
-        public VNImageRequestHandler InitWithCGImageOrientationOptions(void* image, ImageIO.CGImagePropertyOrientation orientation, Foundation.NSDictionary options) =>
+        public VNImageRequestHandler InitWithCGImageOrientationOptions(CoreGraphics.CGImageRef image, ImageIO.CGImagePropertyOrientation orientation, Foundation.NSDictionary options) =>
             new VNImageRequestHandler(PommeFrameworksDispatch.msg_nint_nint_ptr_uint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithCGImageOrientationOptions.Value, Native.Library, "initWithCGImage:orientation:options:"u8), image, (uint)orientation, options.Handle));
         private static class Cache_InitWithCIImageOptions { internal static nint Value; }
         public VNImageRequestHandler InitWithCIImageOptions(CoreImage.CIImage image, Foundation.NSDictionary options) =>
@@ -1202,13 +1202,13 @@ public static unsafe partial class Vision
         public VNImageRequestHandler InitWithDataOrientationOptions(Foundation.NSData imageData, ImageIO.CGImagePropertyOrientation orientation, Foundation.NSDictionary options) =>
             new VNImageRequestHandler(PommeFrameworksDispatch.msg_nint_nint_nint_uint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithDataOrientationOptions.Value, Native.Library, "initWithData:orientation:options:"u8), imageData.Handle, (uint)orientation, options.Handle));
         private static class Cache_InitWithCMSampleBufferOptions { internal static nint Value; }
-        public VNImageRequestHandler InitWithCMSampleBufferOptions(void* sampleBuffer, Foundation.NSDictionary options) =>
+        public VNImageRequestHandler InitWithCMSampleBufferOptions(CoreMedia.CMSampleBufferRef sampleBuffer, Foundation.NSDictionary options) =>
             new VNImageRequestHandler(PommeFrameworksDispatch.msg_nint_nint_ptr_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithCMSampleBufferOptions.Value, Native.Library, "initWithCMSampleBuffer:options:"u8), sampleBuffer, options.Handle));
         private static class Cache_InitWithCMSampleBufferOrientationOptions { internal static nint Value; }
-        public VNImageRequestHandler InitWithCMSampleBufferOrientationOptions(void* sampleBuffer, ImageIO.CGImagePropertyOrientation orientation, Foundation.NSDictionary options) =>
+        public VNImageRequestHandler InitWithCMSampleBufferOrientationOptions(CoreMedia.CMSampleBufferRef sampleBuffer, ImageIO.CGImagePropertyOrientation orientation, Foundation.NSDictionary options) =>
             new VNImageRequestHandler(PommeFrameworksDispatch.msg_nint_nint_ptr_uint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithCMSampleBufferOrientationOptions.Value, Native.Library, "initWithCMSampleBuffer:orientation:options:"u8), sampleBuffer, (uint)orientation, options.Handle));
         private static class Cache_InitWithCMSampleBufferDepthDataOrientationOptions { internal static nint Value; }
-        public VNImageRequestHandler InitWithCMSampleBufferDepthDataOrientationOptions(void* sampleBuffer, AVFoundation.AVDepthData depthData, ImageIO.CGImagePropertyOrientation orientation, Foundation.NSDictionary options) =>
+        public VNImageRequestHandler InitWithCMSampleBufferDepthDataOrientationOptions(CoreMedia.CMSampleBufferRef sampleBuffer, AVFoundation.AVDepthData depthData, ImageIO.CGImagePropertyOrientation orientation, Foundation.NSDictionary options) =>
             new VNImageRequestHandler(PommeFrameworksDispatch.msg_nint_nint_ptr_nint_uint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithCMSampleBufferDepthDataOrientationOptions.Value, Native.Library, "initWithCMSampleBuffer:depthData:orientation:options:"u8), sampleBuffer, depthData.Handle, (uint)orientation, options.Handle));
         private static class Cache_PerformRequestsError { internal static nint Value; }
         public bool PerformRequestsError(Foundation.NSArray requests, Foundation.NSError* error) =>
@@ -2037,16 +2037,16 @@ public static unsafe partial class Vision
         public VNSequenceRequestHandler Init() =>
             new VNSequenceRequestHandler(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_Init.Value, Native.Library, "init"u8)));
         private static class Cache_PerformRequestsOnCVPixelBufferError { internal static nint Value; }
-        public bool PerformRequestsOnCVPixelBufferError(Foundation.NSArray requests, void* pixelBuffer, Foundation.NSError* error) =>
+        public bool PerformRequestsOnCVPixelBufferError(Foundation.NSArray requests, CoreVideo.CVBufferRef pixelBuffer, Foundation.NSError* error) =>
             PommeFrameworksDispatch.msg_nint_nint_nint_ptr_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_PerformRequestsOnCVPixelBufferError.Value, Native.Library, "performRequests:onCVPixelBuffer:error:"u8), requests.Handle, pixelBuffer, error);
         private static class Cache_PerformRequestsOnCVPixelBufferOrientationError { internal static nint Value; }
-        public bool PerformRequestsOnCVPixelBufferOrientationError(Foundation.NSArray requests, void* pixelBuffer, ImageIO.CGImagePropertyOrientation orientation, Foundation.NSError* error) =>
+        public bool PerformRequestsOnCVPixelBufferOrientationError(Foundation.NSArray requests, CoreVideo.CVBufferRef pixelBuffer, ImageIO.CGImagePropertyOrientation orientation, Foundation.NSError* error) =>
             PommeFrameworksDispatch.msg_nint_nint_nint_ptr_uint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_PerformRequestsOnCVPixelBufferOrientationError.Value, Native.Library, "performRequests:onCVPixelBuffer:orientation:error:"u8), requests.Handle, pixelBuffer, (uint)orientation, error);
         private static class Cache_PerformRequestsOnCGImageError { internal static nint Value; }
-        public bool PerformRequestsOnCGImageError(Foundation.NSArray requests, void* image, Foundation.NSError* error) =>
+        public bool PerformRequestsOnCGImageError(Foundation.NSArray requests, CoreGraphics.CGImageRef image, Foundation.NSError* error) =>
             PommeFrameworksDispatch.msg_nint_nint_nint_ptr_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_PerformRequestsOnCGImageError.Value, Native.Library, "performRequests:onCGImage:error:"u8), requests.Handle, image, error);
         private static class Cache_PerformRequestsOnCGImageOrientationError { internal static nint Value; }
-        public bool PerformRequestsOnCGImageOrientationError(Foundation.NSArray requests, void* image, ImageIO.CGImagePropertyOrientation orientation, Foundation.NSError* error) =>
+        public bool PerformRequestsOnCGImageOrientationError(Foundation.NSArray requests, CoreGraphics.CGImageRef image, ImageIO.CGImagePropertyOrientation orientation, Foundation.NSError* error) =>
             PommeFrameworksDispatch.msg_nint_nint_nint_ptr_uint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_PerformRequestsOnCGImageOrientationError.Value, Native.Library, "performRequests:onCGImage:orientation:error:"u8), requests.Handle, image, (uint)orientation, error);
         private static class Cache_PerformRequestsOnCIImageError { internal static nint Value; }
         public bool PerformRequestsOnCIImageError(Foundation.NSArray requests, CoreImage.CIImage image, Foundation.NSError* error) =>
@@ -2067,10 +2067,10 @@ public static unsafe partial class Vision
         public bool PerformRequestsOnImageDataOrientationError(Foundation.NSArray requests, Foundation.NSData imageData, ImageIO.CGImagePropertyOrientation orientation, Foundation.NSError* error) =>
             PommeFrameworksDispatch.msg_nint_nint_nint_nint_uint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_PerformRequestsOnImageDataOrientationError.Value, Native.Library, "performRequests:onImageData:orientation:error:"u8), requests.Handle, imageData.Handle, (uint)orientation, error);
         private static class Cache_PerformRequestsOnCMSampleBufferError { internal static nint Value; }
-        public bool PerformRequestsOnCMSampleBufferError(Foundation.NSArray requests, void* sampleBuffer, Foundation.NSError* error) =>
+        public bool PerformRequestsOnCMSampleBufferError(Foundation.NSArray requests, CoreMedia.CMSampleBufferRef sampleBuffer, Foundation.NSError* error) =>
             PommeFrameworksDispatch.msg_nint_nint_nint_ptr_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_PerformRequestsOnCMSampleBufferError.Value, Native.Library, "performRequests:onCMSampleBuffer:error:"u8), requests.Handle, sampleBuffer, error);
         private static class Cache_PerformRequestsOnCMSampleBufferOrientationError { internal static nint Value; }
-        public bool PerformRequestsOnCMSampleBufferOrientationError(Foundation.NSArray requests, void* sampleBuffer, ImageIO.CGImagePropertyOrientation orientation, Foundation.NSError* error) =>
+        public bool PerformRequestsOnCMSampleBufferOrientationError(Foundation.NSArray requests, CoreMedia.CMSampleBufferRef sampleBuffer, ImageIO.CGImagePropertyOrientation orientation, Foundation.NSError* error) =>
             PommeFrameworksDispatch.msg_nint_nint_nint_ptr_uint_ptr_bool(Handle, ObjCRuntime.Selector(ref Cache_PerformRequestsOnCMSampleBufferOrientationError.Value, Native.Library, "performRequests:onCMSampleBuffer:orientation:error:"u8), requests.Handle, sampleBuffer, (uint)orientation, error);
     }
     public readonly partial struct VNTargetedImageRequest(nint handle) : ObjCRuntime.IObjCObject, IEquatable<VNTargetedImageRequest>
@@ -2090,28 +2090,28 @@ public static unsafe partial class Vision
         public static VNTargetedImageRequest Alloc() => new(ObjCRuntime.objc_alloc(ClassStatic).Handle);
         public Vision.VNImageBasedRequest AsVNImageBasedRequest => new(Handle);
         private static class Cache_InitWithTargetedCVPixelBufferOptions { internal static nint Value; }
-        public VNTargetedImageRequest InitWithTargetedCVPixelBufferOptions(void* pixelBuffer, Foundation.NSDictionary options) =>
+        public VNTargetedImageRequest InitWithTargetedCVPixelBufferOptions(CoreVideo.CVBufferRef pixelBuffer, Foundation.NSDictionary options) =>
             new VNTargetedImageRequest(PommeFrameworksDispatch.msg_nint_nint_ptr_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithTargetedCVPixelBufferOptions.Value, Native.Library, "initWithTargetedCVPixelBuffer:options:"u8), pixelBuffer, options.Handle));
         private static class Cache_InitWithTargetedCVPixelBufferOptionsCompletionHandler { internal static nint Value; }
-        public VNTargetedImageRequest InitWithTargetedCVPixelBufferOptionsCompletionHandler(void* pixelBuffer, Foundation.NSDictionary options, nint completionHandler) =>
+        public VNTargetedImageRequest InitWithTargetedCVPixelBufferOptionsCompletionHandler(CoreVideo.CVBufferRef pixelBuffer, Foundation.NSDictionary options, nint completionHandler) =>
             new VNTargetedImageRequest(PommeFrameworksDispatch.msg_nint_nint_ptr_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithTargetedCVPixelBufferOptionsCompletionHandler.Value, Native.Library, "initWithTargetedCVPixelBuffer:options:completionHandler:"u8), pixelBuffer, options.Handle, completionHandler));
         private static class Cache_InitWithTargetedCVPixelBufferOrientationOptions { internal static nint Value; }
-        public VNTargetedImageRequest InitWithTargetedCVPixelBufferOrientationOptions(void* pixelBuffer, ImageIO.CGImagePropertyOrientation orientation, Foundation.NSDictionary options) =>
+        public VNTargetedImageRequest InitWithTargetedCVPixelBufferOrientationOptions(CoreVideo.CVBufferRef pixelBuffer, ImageIO.CGImagePropertyOrientation orientation, Foundation.NSDictionary options) =>
             new VNTargetedImageRequest(PommeFrameworksDispatch.msg_nint_nint_ptr_uint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithTargetedCVPixelBufferOrientationOptions.Value, Native.Library, "initWithTargetedCVPixelBuffer:orientation:options:"u8), pixelBuffer, (uint)orientation, options.Handle));
         private static class Cache_InitWithTargetedCVPixelBufferOrientationOptionsCompletionHandler { internal static nint Value; }
-        public VNTargetedImageRequest InitWithTargetedCVPixelBufferOrientationOptionsCompletionHandler(void* pixelBuffer, ImageIO.CGImagePropertyOrientation orientation, Foundation.NSDictionary options, nint completionHandler) =>
+        public VNTargetedImageRequest InitWithTargetedCVPixelBufferOrientationOptionsCompletionHandler(CoreVideo.CVBufferRef pixelBuffer, ImageIO.CGImagePropertyOrientation orientation, Foundation.NSDictionary options, nint completionHandler) =>
             new VNTargetedImageRequest(PommeFrameworksDispatch.msg_nint_nint_ptr_uint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithTargetedCVPixelBufferOrientationOptionsCompletionHandler.Value, Native.Library, "initWithTargetedCVPixelBuffer:orientation:options:completionHandler:"u8), pixelBuffer, (uint)orientation, options.Handle, completionHandler));
         private static class Cache_InitWithTargetedCGImageOptions { internal static nint Value; }
-        public VNTargetedImageRequest InitWithTargetedCGImageOptions(void* cgImage, Foundation.NSDictionary options) =>
+        public VNTargetedImageRequest InitWithTargetedCGImageOptions(CoreGraphics.CGImageRef cgImage, Foundation.NSDictionary options) =>
             new VNTargetedImageRequest(PommeFrameworksDispatch.msg_nint_nint_ptr_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithTargetedCGImageOptions.Value, Native.Library, "initWithTargetedCGImage:options:"u8), cgImage, options.Handle));
         private static class Cache_InitWithTargetedCGImageOptionsCompletionHandler { internal static nint Value; }
-        public VNTargetedImageRequest InitWithTargetedCGImageOptionsCompletionHandler(void* cgImage, Foundation.NSDictionary options, nint completionHandler) =>
+        public VNTargetedImageRequest InitWithTargetedCGImageOptionsCompletionHandler(CoreGraphics.CGImageRef cgImage, Foundation.NSDictionary options, nint completionHandler) =>
             new VNTargetedImageRequest(PommeFrameworksDispatch.msg_nint_nint_ptr_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithTargetedCGImageOptionsCompletionHandler.Value, Native.Library, "initWithTargetedCGImage:options:completionHandler:"u8), cgImage, options.Handle, completionHandler));
         private static class Cache_InitWithTargetedCGImageOrientationOptions { internal static nint Value; }
-        public VNTargetedImageRequest InitWithTargetedCGImageOrientationOptions(void* cgImage, ImageIO.CGImagePropertyOrientation orientation, Foundation.NSDictionary options) =>
+        public VNTargetedImageRequest InitWithTargetedCGImageOrientationOptions(CoreGraphics.CGImageRef cgImage, ImageIO.CGImagePropertyOrientation orientation, Foundation.NSDictionary options) =>
             new VNTargetedImageRequest(PommeFrameworksDispatch.msg_nint_nint_ptr_uint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithTargetedCGImageOrientationOptions.Value, Native.Library, "initWithTargetedCGImage:orientation:options:"u8), cgImage, (uint)orientation, options.Handle));
         private static class Cache_InitWithTargetedCGImageOrientationOptionsCompletionHandler { internal static nint Value; }
-        public VNTargetedImageRequest InitWithTargetedCGImageOrientationOptionsCompletionHandler(void* cgImage, ImageIO.CGImagePropertyOrientation orientation, Foundation.NSDictionary options, nint completionHandler) =>
+        public VNTargetedImageRequest InitWithTargetedCGImageOrientationOptionsCompletionHandler(CoreGraphics.CGImageRef cgImage, ImageIO.CGImagePropertyOrientation orientation, Foundation.NSDictionary options, nint completionHandler) =>
             new VNTargetedImageRequest(PommeFrameworksDispatch.msg_nint_nint_ptr_uint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithTargetedCGImageOrientationOptionsCompletionHandler.Value, Native.Library, "initWithTargetedCGImage:orientation:options:completionHandler:"u8), cgImage, (uint)orientation, options.Handle, completionHandler));
         private static class Cache_InitWithTargetedCIImageOptions { internal static nint Value; }
         public VNTargetedImageRequest InitWithTargetedCIImageOptions(CoreImage.CIImage ciImage, Foundation.NSDictionary options) =>
@@ -2150,16 +2150,16 @@ public static unsafe partial class Vision
         public VNTargetedImageRequest InitWithTargetedImageDataOrientationOptionsCompletionHandler(Foundation.NSData imageData, ImageIO.CGImagePropertyOrientation orientation, Foundation.NSDictionary options, nint completionHandler) =>
             new VNTargetedImageRequest(PommeFrameworksDispatch.msg_nint_nint_nint_uint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithTargetedImageDataOrientationOptionsCompletionHandler.Value, Native.Library, "initWithTargetedImageData:orientation:options:completionHandler:"u8), imageData.Handle, (uint)orientation, options.Handle, completionHandler));
         private static class Cache_InitWithTargetedCMSampleBufferOptions { internal static nint Value; }
-        public VNTargetedImageRequest InitWithTargetedCMSampleBufferOptions(void* sampleBuffer, Foundation.NSDictionary options) =>
+        public VNTargetedImageRequest InitWithTargetedCMSampleBufferOptions(CoreMedia.CMSampleBufferRef sampleBuffer, Foundation.NSDictionary options) =>
             new VNTargetedImageRequest(PommeFrameworksDispatch.msg_nint_nint_ptr_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithTargetedCMSampleBufferOptions.Value, Native.Library, "initWithTargetedCMSampleBuffer:options:"u8), sampleBuffer, options.Handle));
         private static class Cache_InitWithTargetedCMSampleBufferOptionsCompletionHandler { internal static nint Value; }
-        public VNTargetedImageRequest InitWithTargetedCMSampleBufferOptionsCompletionHandler(void* sampleBuffer, Foundation.NSDictionary options, nint completionHandler) =>
+        public VNTargetedImageRequest InitWithTargetedCMSampleBufferOptionsCompletionHandler(CoreMedia.CMSampleBufferRef sampleBuffer, Foundation.NSDictionary options, nint completionHandler) =>
             new VNTargetedImageRequest(PommeFrameworksDispatch.msg_nint_nint_ptr_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithTargetedCMSampleBufferOptionsCompletionHandler.Value, Native.Library, "initWithTargetedCMSampleBuffer:options:completionHandler:"u8), sampleBuffer, options.Handle, completionHandler));
         private static class Cache_InitWithTargetedCMSampleBufferOrientationOptions { internal static nint Value; }
-        public VNTargetedImageRequest InitWithTargetedCMSampleBufferOrientationOptions(void* sampleBuffer, ImageIO.CGImagePropertyOrientation orientation, Foundation.NSDictionary options) =>
+        public VNTargetedImageRequest InitWithTargetedCMSampleBufferOrientationOptions(CoreMedia.CMSampleBufferRef sampleBuffer, ImageIO.CGImagePropertyOrientation orientation, Foundation.NSDictionary options) =>
             new VNTargetedImageRequest(PommeFrameworksDispatch.msg_nint_nint_ptr_uint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithTargetedCMSampleBufferOrientationOptions.Value, Native.Library, "initWithTargetedCMSampleBuffer:orientation:options:"u8), sampleBuffer, (uint)orientation, options.Handle));
         private static class Cache_InitWithTargetedCMSampleBufferOrientationOptionsCompletionHandler { internal static nint Value; }
-        public VNTargetedImageRequest InitWithTargetedCMSampleBufferOrientationOptionsCompletionHandler(void* sampleBuffer, ImageIO.CGImagePropertyOrientation orientation, Foundation.NSDictionary options, nint completionHandler) =>
+        public VNTargetedImageRequest InitWithTargetedCMSampleBufferOrientationOptionsCompletionHandler(CoreMedia.CMSampleBufferRef sampleBuffer, ImageIO.CGImagePropertyOrientation orientation, Foundation.NSDictionary options, nint completionHandler) =>
             new VNTargetedImageRequest(PommeFrameworksDispatch.msg_nint_nint_ptr_uint_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_InitWithTargetedCMSampleBufferOrientationOptionsCompletionHandler.Value, Native.Library, "initWithTargetedCMSampleBuffer:orientation:options:completionHandler:"u8), sampleBuffer, (uint)orientation, options.Handle, completionHandler));
     }
     public readonly partial struct VNImageRegistrationRequest(nint handle) : ObjCRuntime.IObjCObject, IEquatable<VNImageRegistrationRequest>

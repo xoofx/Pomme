@@ -54,24 +54,24 @@ public static unsafe partial class ICADevices
         [FieldOffset(0)] public ICADevices.ICAHeader header;
         [FieldOffset(10)] public uint deviceObject;
         [FieldOffset(14)] public uint flags;
-        [FieldOffset(18)] public void* supportedFileTypes;
+        [FieldOffset(18)] public CoreFoundation.CFArrayRef supportedFileTypes;
         [FieldOffset(26)] public void* filterProc;
-        [FieldOffset(34)] public void** importedImages;
+        [FieldOffset(34)] public CoreFoundation.CFArrayRef* importedImages;
     }
     [StructLayout(LayoutKind.Explicit, Size = 38, Pack = 2)]
     public partial struct ICARegisterForEventNotificationPB
     {
         [FieldOffset(0)] public ICADevices.ICAHeader header;
         [FieldOffset(10)] public uint objectOfInterest;
-        [FieldOffset(14)] public void* eventsOfInterest;
+        [FieldOffset(14)] public CoreFoundation.CFArrayRef eventsOfInterest;
         [FieldOffset(22)] public void* notificationProc;
-        [FieldOffset(30)] public void* options;
+        [FieldOffset(30)] public CoreFoundation.CFDictionaryRef options;
     }
     [StructLayout(LayoutKind.Explicit, Size = 22, Pack = 2)]
     public partial struct ICASendNotificationPB
     {
         [FieldOffset(0)] public ICADevices.ICAHeader header;
-        [FieldOffset(10)] public void* notificationDictionary;
+        [FieldOffset(10)] public CoreFoundation.CFMutableDictionaryRef notificationDictionary;
         [FieldOffset(18)] public uint replyCode;
     }
     [StructLayout(LayoutKind.Explicit, Size = 14, Pack = 2)]
@@ -85,7 +85,7 @@ public static unsafe partial class ICADevices
     {
         [FieldOffset(0)] public ICADevices.ICAHeader header;
         [FieldOffset(10)] public uint @object;
-        [FieldOffset(14)] public void** theDict;
+        [FieldOffset(14)] public CoreFoundation.CFDictionaryRef* theDict;
     }
     [StructLayout(LayoutKind.Explicit, Size = 26, Pack = 2)]
     public partial struct ICACopyObjectThumbnailPB
@@ -93,7 +93,7 @@ public static unsafe partial class ICADevices
         [FieldOffset(0)] public ICADevices.ICAHeader header;
         [FieldOffset(10)] public uint @object;
         [FieldOffset(14)] public uint thumbnailFormat;
-        [FieldOffset(18)] public void** thumbnailData;
+        [FieldOffset(18)] public CoreFoundation.CFDataRef* thumbnailData;
     }
     [StructLayout(LayoutKind.Explicit, Size = 38, Pack = 2)]
     public partial struct ICACopyObjectDataPB
@@ -102,7 +102,7 @@ public static unsafe partial class ICADevices
         [FieldOffset(10)] public uint @object;
         [FieldOffset(14)] public nuint startByte;
         [FieldOffset(22)] public nuint requestedSize;
-        [FieldOffset(30)] public void** data;
+        [FieldOffset(30)] public CoreFoundation.CFDataRef* data;
     }
     [StructLayout(LayoutKind.Explicit, Size = 24, Pack = 2)]
     public partial struct ICAMessage
@@ -145,7 +145,7 @@ public static unsafe partial class ICADevices
     public partial struct ICALoadDeviceModulePB
     {
         [FieldOffset(0)] public ICADevices.ICAHeader header;
-        [FieldOffset(10)] public void* paramDictionary;
+        [FieldOffset(10)] public CoreFoundation.CFDictionaryRef paramDictionary;
     }
     [StructLayout(LayoutKind.Explicit, Size = 14, Pack = 2)]
     public partial struct ICAUnloadDeviceModulePB
@@ -190,14 +190,14 @@ public static unsafe partial class ICADevices
     {
         [FieldOffset(0)] public ICADevices.ICAHeader header;
         [FieldOffset(10)] public uint sessionID;
-        [FieldOffset(14)] public void* theDict;
+        [FieldOffset(14)] public CoreFoundation.CFMutableDictionaryRef theDict;
     }
     [StructLayout(LayoutKind.Explicit, Size = 22, Pack = 2)]
     public partial struct ICAScannerSetParametersPB
     {
         [FieldOffset(0)] public ICADevices.ICAHeader header;
         [FieldOffset(10)] public uint sessionID;
-        [FieldOffset(14)] public void* theDict;
+        [FieldOffset(14)] public CoreFoundation.CFMutableDictionaryRef theDict;
     }
     [StructLayout(LayoutKind.Explicit, Size = 18, Pack = 2)]
     public partial struct ICAScannerStatusPB
@@ -359,7 +359,7 @@ public static unsafe partial class ICADevices
         [FieldOffset(14)] public ICADevices.ICAObjectInfo objectInfo;
         [FieldOffset(22)] public uint connectionID;
         [FieldOffset(26)] public uint sessionID;
-        [FieldOffset(30)] public void* theDict;
+        [FieldOffset(30)] public CoreFoundation.CFMutableDictionaryRef theDict;
     }
     [StructLayout(LayoutKind.Explicit, Size = 38, Pack = 2)]
     public partial struct ICD_ScannerSetParametersPB
@@ -369,7 +369,7 @@ public static unsafe partial class ICADevices
         [FieldOffset(14)] public ICADevices.ICAObjectInfo objectInfo;
         [FieldOffset(22)] public uint connectionID;
         [FieldOffset(26)] public uint sessionID;
-        [FieldOffset(30)] public void* theDict;
+        [FieldOffset(30)] public CoreFoundation.CFMutableDictionaryRef theDict;
     }
     [StructLayout(LayoutKind.Explicit, Size = 34, Pack = 2)]
     public partial struct ICD_ScannerStatusPB
@@ -567,7 +567,7 @@ public static unsafe partial class ICADevices
     public static short ICAImportImage(ICADevices.ICAImportImagePB* pb, void* completion) =>
         PommeFrameworksDispatch.call_ptr_ptr_short(ObjCRuntime.Export(ref Cache_ICAImportImage.Value, Native.Library, "ICAImportImage"), pb, completion, "ICAImportImage");
     private static class Cache_ICAShowDeviceBrowser { internal static nint Value; }
-    public static short ICAShowDeviceBrowser(void* options) =>
+    public static short ICAShowDeviceBrowser(CoreFoundation.CFDictionaryRef options) =>
         PommeFrameworksDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_ICAShowDeviceBrowser.Value, Native.Library, "ICAShowDeviceBrowser"), options, "ICAShowDeviceBrowser");
     private static class Cache_ICARegisterForEventNotification { internal static nint Value; }
     public static short ICARegisterForEventNotification(ICADevices.ICARegisterForEventNotificationPB* @params, void* completionProc) =>
@@ -651,13 +651,13 @@ public static unsafe partial class ICADevices
     public static short ICDNewObjectCreated(ICADevices.ObjectInfo* parentInfo, ICADevices.ObjectInfo* objectInfo, void* completion) =>
         PommeFrameworksDispatch.call_ptr_ptr_ptr_short(ObjCRuntime.Export(ref Cache_ICDNewObjectCreated.Value, Native.Library, "ICDNewObjectCreated"), parentInfo, objectInfo, completion, "ICDNewObjectCreated");
     private static class Cache_ICDCopyDeviceInfoDictionary { internal static nint Value; }
-    public static short ICDCopyDeviceInfoDictionary(sbyte* deviceName, void** theDict) =>
+    public static short ICDCopyDeviceInfoDictionary(sbyte* deviceName, CoreFoundation.CFDictionaryRef* theDict) =>
         PommeFrameworksDispatch.call_ptr_ptr_short(ObjCRuntime.Export(ref Cache_ICDCopyDeviceInfoDictionary.Value, Native.Library, "ICDCopyDeviceInfoDictionary"), deviceName, theDict, "ICDCopyDeviceInfoDictionary");
     private static class Cache_ICDCreateICAThumbnailFromICNS { internal static nint Value; }
     public static short ICDCreateICAThumbnailFromICNS(sbyte* fileName, void* thumbnail) =>
         PommeFrameworksDispatch.call_ptr_ptr_short(ObjCRuntime.Export(ref Cache_ICDCreateICAThumbnailFromICNS.Value, Native.Library, "ICDCreateICAThumbnailFromICNS"), fileName, thumbnail, "ICDCreateICAThumbnailFromICNS");
     private static class Cache_ICDCreateICAThumbnailFromIconRef { internal static nint Value; }
-    public static short ICDCreateICAThumbnailFromIconRef(void* iconRef, void* thumbnail) =>
+    public static short ICDCreateICAThumbnailFromIconRef(CoreServices.IconRef iconRef, void* thumbnail) =>
         PommeFrameworksDispatch.call_ptr_ptr_short(ObjCRuntime.Export(ref Cache_ICDCreateICAThumbnailFromIconRef.Value, Native.Library, "ICDCreateICAThumbnailFromIconRef"), iconRef, thumbnail, "ICDCreateICAThumbnailFromIconRef");
     private static class Cache_ICDInitiateNotificationCallback { internal static nint Value; }
     public static short ICDInitiateNotificationCallback(void* pb) =>
@@ -690,16 +690,16 @@ public static unsafe partial class ICADevices
     public static short ICDDisconnectFWDeviceWithIORegPath(ulong guid, sbyte* ioregPath) =>
         PommeFrameworksDispatch.call_ulong_ptr_short(ObjCRuntime.Export(ref Cache_ICDDisconnectFWDeviceWithIORegPath.Value, Native.Library, "ICDDisconnectFWDeviceWithIORegPath"), guid, ioregPath, "ICDDisconnectFWDeviceWithIORegPath");
     private static class Cache_ICDConnectBluetoothDevice { internal static nint Value; }
-    public static short ICDConnectBluetoothDevice(void* @params) =>
+    public static short ICDConnectBluetoothDevice(CoreFoundation.CFDictionaryRef @params) =>
         PommeFrameworksDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_ICDConnectBluetoothDevice.Value, Native.Library, "ICDConnectBluetoothDevice"), @params, "ICDConnectBluetoothDevice");
     private static class Cache_ICDDisconnectBluetoothDevice { internal static nint Value; }
-    public static short ICDDisconnectBluetoothDevice(void* @params) =>
+    public static short ICDDisconnectBluetoothDevice(CoreFoundation.CFDictionaryRef @params) =>
         PommeFrameworksDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_ICDDisconnectBluetoothDevice.Value, Native.Library, "ICDDisconnectBluetoothDevice"), @params, "ICDDisconnectBluetoothDevice");
     private static class Cache_ICDConnectTCPIPDevice { internal static nint Value; }
-    public static short ICDConnectTCPIPDevice(void* @params) =>
+    public static short ICDConnectTCPIPDevice(CoreFoundation.CFDictionaryRef @params) =>
         PommeFrameworksDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_ICDConnectTCPIPDevice.Value, Native.Library, "ICDConnectTCPIPDevice"), @params, "ICDConnectTCPIPDevice");
     private static class Cache_ICDDisconnectTCPIPDevice { internal static nint Value; }
-    public static short ICDDisconnectTCPIPDevice(void* @params) =>
+    public static short ICDDisconnectTCPIPDevice(CoreFoundation.CFDictionaryRef @params) =>
         PommeFrameworksDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_ICDDisconnectTCPIPDevice.Value, Native.Library, "ICDDisconnectTCPIPDevice"), @params, "ICDDisconnectTCPIPDevice");
     private static class Cache_ICD_ScannerMain { internal static nint Value; }
     public static int ICD_ScannerMain(int argc, sbyte** argv) =>
@@ -711,7 +711,7 @@ public static unsafe partial class ICADevices
     public static short ICDScannerNewObjectInfoCreated(ICADevices.ScannerObjectInfo* parentInfo, uint index, uint* newICAObject) =>
         PommeFrameworksDispatch.call_ptr_uint_ptr_short(ObjCRuntime.Export(ref Cache_ICDScannerNewObjectInfoCreated.Value, Native.Library, "ICDScannerNewObjectInfoCreated"), parentInfo, index, newICAObject, "ICDScannerNewObjectInfoCreated");
     private static class Cache_ICDScannerCopyDeviceInfoDictionary { internal static nint Value; }
-    public static short ICDScannerCopyDeviceInfoDictionary(sbyte* deviceName, void** theDict) =>
+    public static short ICDScannerCopyDeviceInfoDictionary(sbyte* deviceName, CoreFoundation.CFDictionaryRef* theDict) =>
         PommeFrameworksDispatch.call_ptr_ptr_short(ObjCRuntime.Export(ref Cache_ICDScannerCopyDeviceInfoDictionary.Value, Native.Library, "ICDScannerCopyDeviceInfoDictionary"), deviceName, theDict, "ICDScannerCopyDeviceInfoDictionary");
     private static class Cache_ICDScannerCreateICAThumbnailFromICNS { internal static nint Value; }
     public static short ICDScannerCreateICAThumbnailFromICNS(sbyte* fileName, void* thumbnail) =>
@@ -747,25 +747,25 @@ public static unsafe partial class ICADevices
     public static short ICDScannerDisconnectFWDeviceWithIORegPath(ulong guid, sbyte* ioregPath) =>
         PommeFrameworksDispatch.call_ulong_ptr_short(ObjCRuntime.Export(ref Cache_ICDScannerDisconnectFWDeviceWithIORegPath.Value, Native.Library, "ICDScannerDisconnectFWDeviceWithIORegPath"), guid, ioregPath, "ICDScannerDisconnectFWDeviceWithIORegPath");
     private static class Cache_ICDScannerConnectBluetoothDevice { internal static nint Value; }
-    public static short ICDScannerConnectBluetoothDevice(void* @params) =>
+    public static short ICDScannerConnectBluetoothDevice(CoreFoundation.CFDictionaryRef @params) =>
         PommeFrameworksDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_ICDScannerConnectBluetoothDevice.Value, Native.Library, "ICDScannerConnectBluetoothDevice"), @params, "ICDScannerConnectBluetoothDevice");
     private static class Cache_ICDScannerDisconnectBluetoothDevice { internal static nint Value; }
-    public static short ICDScannerDisconnectBluetoothDevice(void* @params) =>
+    public static short ICDScannerDisconnectBluetoothDevice(CoreFoundation.CFDictionaryRef @params) =>
         PommeFrameworksDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_ICDScannerDisconnectBluetoothDevice.Value, Native.Library, "ICDScannerDisconnectBluetoothDevice"), @params, "ICDScannerDisconnectBluetoothDevice");
     private static class Cache_ICDScannerConnectTCPIPDevice { internal static nint Value; }
-    public static short ICDScannerConnectTCPIPDevice(void* @params) =>
+    public static short ICDScannerConnectTCPIPDevice(CoreFoundation.CFDictionaryRef @params) =>
         PommeFrameworksDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_ICDScannerConnectTCPIPDevice.Value, Native.Library, "ICDScannerConnectTCPIPDevice"), @params, "ICDScannerConnectTCPIPDevice");
     private static class Cache_ICDScannerDisconnectTCPIPDevice { internal static nint Value; }
-    public static short ICDScannerDisconnectTCPIPDevice(void* @params) =>
+    public static short ICDScannerDisconnectTCPIPDevice(CoreFoundation.CFDictionaryRef @params) =>
         PommeFrameworksDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_ICDScannerDisconnectTCPIPDevice.Value, Native.Library, "ICDScannerDisconnectTCPIPDevice"), @params, "ICDScannerDisconnectTCPIPDevice");
     private static class Cache_ICDCreateColorSpace { internal static nint Value; }
-    public static void* ICDCreateColorSpace(uint bitsPerPixel, uint samplesPerPixel, uint icaObject, void* colorSyncMode, void* abstractProfile, sbyte* tmpProfilePath) =>
-        PommeFrameworksDispatch.call_uint_uint_uint_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_ICDCreateColorSpace.Value, Native.Library, "ICDCreateColorSpace"), bitsPerPixel, samplesPerPixel, icaObject, colorSyncMode, abstractProfile, tmpProfilePath, "ICDCreateColorSpace");
+    public static CoreGraphics.CGColorSpaceRef ICDCreateColorSpace(uint bitsPerPixel, uint samplesPerPixel, uint icaObject, CoreFoundation.CFStringRef colorSyncMode, CoreFoundation.CFDataRef abstractProfile, sbyte* tmpProfilePath) =>
+        (CoreGraphics.CGColorSpaceRef)PommeFrameworksDispatch.call_uint_uint_uint_ptr_ptr_ptr_ptr(ObjCRuntime.Export(ref Cache_ICDCreateColorSpace.Value, Native.Library, "ICDCreateColorSpace"), bitsPerPixel, samplesPerPixel, icaObject, colorSyncMode, abstractProfile, tmpProfilePath, "ICDCreateColorSpace");
     private static class Cache_ICDAddImageInfoToNotificationDictionary { internal static nint Value; }
-    public static short ICDAddImageInfoToNotificationDictionary(void* dict, uint width, uint height, uint bytesPerRow, uint dataStartRow, uint dataNumberOfRows, uint dataSize, void* dataBuffer) =>
+    public static short ICDAddImageInfoToNotificationDictionary(CoreFoundation.CFMutableDictionaryRef dict, uint width, uint height, uint bytesPerRow, uint dataStartRow, uint dataNumberOfRows, uint dataSize, void* dataBuffer) =>
         PommeFrameworksDispatch.call_ptr_uint_uint_uint_uint_uint_uint_ptr_short(ObjCRuntime.Export(ref Cache_ICDAddImageInfoToNotificationDictionary.Value, Native.Library, "ICDAddImageInfoToNotificationDictionary"), dict, width, height, bytesPerRow, dataStartRow, dataNumberOfRows, dataSize, dataBuffer, "ICDAddImageInfoToNotificationDictionary");
     private static class Cache_ICDAddBandInfoToNotificationDictionary { internal static nint Value; }
-    public static short ICDAddBandInfoToNotificationDictionary(void* dict, uint width, uint height, uint bitsPerPixel, uint bitsPerComponent, uint numComponents, uint endianness, uint pixelDataType, uint bytesPerRow, uint dataStartRow, uint dataNumberOfRows, uint dataSize, void* dataBuffer) =>
+    public static short ICDAddBandInfoToNotificationDictionary(CoreFoundation.CFMutableDictionaryRef dict, uint width, uint height, uint bitsPerPixel, uint bitsPerComponent, uint numComponents, uint endianness, uint pixelDataType, uint bytesPerRow, uint dataStartRow, uint dataNumberOfRows, uint dataSize, void* dataBuffer) =>
         PommeFrameworksDispatch.call_ptr_uint_uint_uint_uint_uint_uint_uint_uint_uint_uint_uint_ptr_short(ObjCRuntime.Export(ref Cache_ICDAddBandInfoToNotificationDictionary.Value, Native.Library, "ICDAddBandInfoToNotificationDictionary"), dict, width, height, bitsPerPixel, bitsPerComponent, numComponents, endianness, pixelDataType, bytesPerRow, dataStartRow, dataNumberOfRows, dataSize, dataBuffer, "ICDAddBandInfoToNotificationDictionary");
     private static class Cache_ICDSendNotification { internal static nint Value; }
     public static short ICDSendNotification(ICADevices.ICASendNotificationPB* pb) =>
@@ -774,295 +774,295 @@ public static unsafe partial class ICADevices
     public static short ICDSendNotificationAndWaitForReply(ICADevices.ICASendNotificationPB* pb) =>
         PommeFrameworksDispatch.call_ptr_short(ObjCRuntime.Export(ref Cache_ICDSendNotificationAndWaitForReply.Value, Native.Library, "ICDSendNotificationAndWaitForReply"), pb, "ICDSendNotificationAndWaitForReply");
     private static class Cache_kICADevicesArrayKey { internal static nint Value; }
-    public static void* kICADevicesArrayKey => *(void**)ObjCRuntime.Export(ref Cache_kICADevicesArrayKey.Value, Native.Library, "kICADevicesArrayKey");
+    public static CoreFoundation.CFStringRef kICADevicesArrayKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICADevicesArrayKey.Value, Native.Library, "kICADevicesArrayKey");
     private static class Cache_kICAObjectKey { internal static nint Value; }
-    public static void* kICAObjectKey => *(void**)ObjCRuntime.Export(ref Cache_kICAObjectKey.Value, Native.Library, "kICAObjectKey");
+    public static CoreFoundation.CFStringRef kICAObjectKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICAObjectKey.Value, Native.Library, "kICAObjectKey");
     private static class Cache_kICAObjectNameKey { internal static nint Value; }
-    public static void* kICAObjectNameKey => *(void**)ObjCRuntime.Export(ref Cache_kICAObjectNameKey.Value, Native.Library, "kICAObjectNameKey");
+    public static CoreFoundation.CFStringRef kICAObjectNameKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICAObjectNameKey.Value, Native.Library, "kICAObjectNameKey");
     private static class Cache_kICAUSBVendorIDKey { internal static nint Value; }
-    public static void* kICAUSBVendorIDKey => *(void**)ObjCRuntime.Export(ref Cache_kICAUSBVendorIDKey.Value, Native.Library, "kICAUSBVendorIDKey");
+    public static CoreFoundation.CFStringRef kICAUSBVendorIDKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICAUSBVendorIDKey.Value, Native.Library, "kICAUSBVendorIDKey");
     private static class Cache_kICAUSBProductIDKey { internal static nint Value; }
-    public static void* kICAUSBProductIDKey => *(void**)ObjCRuntime.Export(ref Cache_kICAUSBProductIDKey.Value, Native.Library, "kICAUSBProductIDKey");
+    public static CoreFoundation.CFStringRef kICAUSBProductIDKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICAUSBProductIDKey.Value, Native.Library, "kICAUSBProductIDKey");
     private static class Cache_kICADeviceTypeKey { internal static nint Value; }
-    public static void* kICADeviceTypeKey => *(void**)ObjCRuntime.Export(ref Cache_kICADeviceTypeKey.Value, Native.Library, "kICADeviceTypeKey");
+    public static CoreFoundation.CFStringRef kICADeviceTypeKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICADeviceTypeKey.Value, Native.Library, "kICADeviceTypeKey");
     private static class Cache_kICAExecutableArchitectureKey { internal static nint Value; }
-    public static void* kICAExecutableArchitectureKey => *(void**)ObjCRuntime.Export(ref Cache_kICAExecutableArchitectureKey.Value, Native.Library, "kICAExecutableArchitectureKey");
+    public static CoreFoundation.CFStringRef kICAExecutableArchitectureKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICAExecutableArchitectureKey.Value, Native.Library, "kICAExecutableArchitectureKey");
     private static class Cache_kICARemoteDeviceKey { internal static nint Value; }
-    public static void* kICARemoteDeviceKey => *(void**)ObjCRuntime.Export(ref Cache_kICARemoteDeviceKey.Value, Native.Library, "kICARemoteDeviceKey");
+    public static CoreFoundation.CFStringRef kICARemoteDeviceKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICARemoteDeviceKey.Value, Native.Library, "kICARemoteDeviceKey");
     private static class Cache_kICADeviceSharedKey { internal static nint Value; }
-    public static void* kICADeviceSharedKey => *(void**)ObjCRuntime.Export(ref Cache_kICADeviceSharedKey.Value, Native.Library, "kICADeviceSharedKey");
+    public static CoreFoundation.CFStringRef kICADeviceSharedKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICADeviceSharedKey.Value, Native.Library, "kICADeviceSharedKey");
     private static class Cache_kICADeviceWebSharedKey { internal static nint Value; }
-    public static void* kICADeviceWebSharedKey => *(void**)ObjCRuntime.Export(ref Cache_kICADeviceWebSharedKey.Value, Native.Library, "kICADeviceWebSharedKey");
+    public static CoreFoundation.CFStringRef kICADeviceWebSharedKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICADeviceWebSharedKey.Value, Native.Library, "kICADeviceWebSharedKey");
     private static class Cache_kICADeviceUsedKey { internal static nint Value; }
-    public static void* kICADeviceUsedKey => *(void**)ObjCRuntime.Export(ref Cache_kICADeviceUsedKey.Value, Native.Library, "kICADeviceUsedKey");
+    public static CoreFoundation.CFStringRef kICADeviceUsedKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICADeviceUsedKey.Value, Native.Library, "kICADeviceUsedKey");
     private static class Cache_kICABonjourServiceTypeKey { internal static nint Value; }
-    public static void* kICABonjourServiceTypeKey => *(void**)ObjCRuntime.Export(ref Cache_kICABonjourServiceTypeKey.Value, Native.Library, "kICABonjourServiceTypeKey");
+    public static CoreFoundation.CFStringRef kICABonjourServiceTypeKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICABonjourServiceTypeKey.Value, Native.Library, "kICABonjourServiceTypeKey");
     private static class Cache_kICABonjourServiceNameKey { internal static nint Value; }
-    public static void* kICABonjourServiceNameKey => *(void**)ObjCRuntime.Export(ref Cache_kICABonjourServiceNameKey.Value, Native.Library, "kICABonjourServiceNameKey");
+    public static CoreFoundation.CFStringRef kICABonjourServiceNameKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICABonjourServiceNameKey.Value, Native.Library, "kICABonjourServiceNameKey");
     private static class Cache_kICABonjourTXTRecordKey { internal static nint Value; }
-    public static void* kICABonjourTXTRecordKey => *(void**)ObjCRuntime.Export(ref Cache_kICABonjourTXTRecordKey.Value, Native.Library, "kICABonjourTXTRecordKey");
+    public static CoreFoundation.CFStringRef kICABonjourTXTRecordKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICABonjourTXTRecordKey.Value, Native.Library, "kICABonjourTXTRecordKey");
     private static class Cache_kICADeviceCapabilitiesKey { internal static nint Value; }
-    public static void* kICADeviceCapabilitiesKey => *(void**)ObjCRuntime.Export(ref Cache_kICADeviceCapabilitiesKey.Value, Native.Library, "kICADeviceCapabilitiesKey");
+    public static CoreFoundation.CFStringRef kICADeviceCapabilitiesKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICADeviceCapabilitiesKey.Value, Native.Library, "kICADeviceCapabilitiesKey");
     private static class Cache_kICALockStatusKey { internal static nint Value; }
-    public static void* kICALockStatusKey => *(void**)ObjCRuntime.Export(ref Cache_kICALockStatusKey.Value, Native.Library, "kICALockStatusKey");
+    public static CoreFoundation.CFStringRef kICALockStatusKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICALockStatusKey.Value, Native.Library, "kICALockStatusKey");
     private static class Cache_kICADataPropertyKey { internal static nint Value; }
-    public static void* kICADataPropertyKey => *(void**)ObjCRuntime.Export(ref Cache_kICADataPropertyKey.Value, Native.Library, "kICADataPropertyKey");
+    public static CoreFoundation.CFStringRef kICADataPropertyKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICADataPropertyKey.Value, Native.Library, "kICADataPropertyKey");
     private static class Cache_kICADataTypeKey { internal static nint Value; }
-    public static void* kICADataTypeKey => *(void**)ObjCRuntime.Export(ref Cache_kICADataTypeKey.Value, Native.Library, "kICADataTypeKey");
+    public static CoreFoundation.CFStringRef kICADataTypeKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICADataTypeKey.Value, Native.Library, "kICADataTypeKey");
     private static class Cache_kICADataSizeKey { internal static nint Value; }
-    public static void* kICADataSizeKey => *(void**)ObjCRuntime.Export(ref Cache_kICADataSizeKey.Value, Native.Library, "kICADataSizeKey");
+    public static CoreFoundation.CFStringRef kICADataSizeKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICADataSizeKey.Value, Native.Library, "kICADataSizeKey");
     private static class Cache_kICAThumbnailPropertyKey { internal static nint Value; }
-    public static void* kICAThumbnailPropertyKey => *(void**)ObjCRuntime.Export(ref Cache_kICAThumbnailPropertyKey.Value, Native.Library, "kICAThumbnailPropertyKey");
+    public static CoreFoundation.CFStringRef kICAThumbnailPropertyKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICAThumbnailPropertyKey.Value, Native.Library, "kICAThumbnailPropertyKey");
     private static class Cache_kICAThumbnailSizeKey { internal static nint Value; }
-    public static void* kICAThumbnailSizeKey => *(void**)ObjCRuntime.Export(ref Cache_kICAThumbnailSizeKey.Value, Native.Library, "kICAThumbnailSizeKey");
+    public static CoreFoundation.CFStringRef kICAThumbnailSizeKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICAThumbnailSizeKey.Value, Native.Library, "kICAThumbnailSizeKey");
     private static class Cache_kICARawKey { internal static nint Value; }
-    public static void* kICARawKey => *(void**)ObjCRuntime.Export(ref Cache_kICARawKey.Value, Native.Library, "kICARawKey");
+    public static CoreFoundation.CFStringRef kICARawKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICARawKey.Value, Native.Library, "kICARawKey");
     private static class Cache_kICAMediaHeightKey { internal static nint Value; }
-    public static void* kICAMediaHeightKey => *(void**)ObjCRuntime.Export(ref Cache_kICAMediaHeightKey.Value, Native.Library, "kICAMediaHeightKey");
+    public static CoreFoundation.CFStringRef kICAMediaHeightKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICAMediaHeightKey.Value, Native.Library, "kICAMediaHeightKey");
     private static class Cache_kICAMediaWidthKey { internal static nint Value; }
-    public static void* kICAMediaWidthKey => *(void**)ObjCRuntime.Export(ref Cache_kICAMediaWidthKey.Value, Native.Library, "kICAMediaWidthKey");
+    public static CoreFoundation.CFStringRef kICAMediaWidthKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICAMediaWidthKey.Value, Native.Library, "kICAMediaWidthKey");
     private static class Cache_kICACreationDateStringKey { internal static nint Value; }
-    public static void* kICACreationDateStringKey => *(void**)ObjCRuntime.Export(ref Cache_kICACreationDateStringKey.Value, Native.Library, "kICACreationDateStringKey");
+    public static CoreFoundation.CFStringRef kICACreationDateStringKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICACreationDateStringKey.Value, Native.Library, "kICACreationDateStringKey");
     private static class Cache_kICAModificationDateStringKey { internal static nint Value; }
-    public static void* kICAModificationDateStringKey => *(void**)ObjCRuntime.Export(ref Cache_kICAModificationDateStringKey.Value, Native.Library, "kICAModificationDateStringKey");
+    public static CoreFoundation.CFStringRef kICAModificationDateStringKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICAModificationDateStringKey.Value, Native.Library, "kICAModificationDateStringKey");
     private static class Cache_kMetaDataDictionaryKey { internal static nint Value; }
-    public static void* kMetaDataDictionaryKey => *(void**)ObjCRuntime.Export(ref Cache_kMetaDataDictionaryKey.Value, Native.Library, "kMetaDataDictionaryKey");
+    public static CoreFoundation.CFStringRef kMetaDataDictionaryKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kMetaDataDictionaryKey.Value, Native.Library, "kMetaDataDictionaryKey");
     private static class Cache_kICAMediaDurationInSecondsKey { internal static nint Value; }
-    public static void* kICAMediaDurationInSecondsKey => *(void**)ObjCRuntime.Export(ref Cache_kICAMediaDurationInSecondsKey.Value, Native.Library, "kICAMediaDurationInSecondsKey");
+    public static CoreFoundation.CFStringRef kICAMediaDurationInSecondsKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICAMediaDurationInSecondsKey.Value, Native.Library, "kICAMediaDurationInSecondsKey");
     private static class Cache_kICADeviceTypeCamera { internal static nint Value; }
-    public static void* kICADeviceTypeCamera => *(void**)ObjCRuntime.Export(ref Cache_kICADeviceTypeCamera.Value, Native.Library, "kICADeviceTypeCamera");
+    public static CoreFoundation.CFStringRef kICADeviceTypeCamera => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICADeviceTypeCamera.Value, Native.Library, "kICADeviceTypeCamera");
     private static class Cache_kICADeviceTypeScanner { internal static nint Value; }
-    public static void* kICADeviceTypeScanner => *(void**)ObjCRuntime.Export(ref Cache_kICADeviceTypeScanner.Value, Native.Library, "kICADeviceTypeScanner");
+    public static CoreFoundation.CFStringRef kICADeviceTypeScanner => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICADeviceTypeScanner.Value, Native.Library, "kICADeviceTypeScanner");
     private static class Cache_kICAUSBTransportType { internal static nint Value; }
-    public static void* kICAUSBTransportType => *(void**)ObjCRuntime.Export(ref Cache_kICAUSBTransportType.Value, Native.Library, "kICAUSBTransportType");
+    public static CoreFoundation.CFStringRef kICAUSBTransportType => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICAUSBTransportType.Value, Native.Library, "kICAUSBTransportType");
     private static class Cache_kICAFireWireTransportType { internal static nint Value; }
-    public static void* kICAFireWireTransportType => *(void**)ObjCRuntime.Export(ref Cache_kICAFireWireTransportType.Value, Native.Library, "kICAFireWireTransportType");
+    public static CoreFoundation.CFStringRef kICAFireWireTransportType => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICAFireWireTransportType.Value, Native.Library, "kICAFireWireTransportType");
     private static class Cache_kICABluetoothTransportType { internal static nint Value; }
-    public static void* kICABluetoothTransportType => *(void**)ObjCRuntime.Export(ref Cache_kICABluetoothTransportType.Value, Native.Library, "kICABluetoothTransportType");
+    public static CoreFoundation.CFStringRef kICABluetoothTransportType => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICABluetoothTransportType.Value, Native.Library, "kICABluetoothTransportType");
     private static class Cache_kICATCPIPTransportType { internal static nint Value; }
-    public static void* kICATCPIPTransportType => *(void**)ObjCRuntime.Export(ref Cache_kICATCPIPTransportType.Value, Native.Library, "kICATCPIPTransportType");
+    public static CoreFoundation.CFStringRef kICATCPIPTransportType => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICATCPIPTransportType.Value, Native.Library, "kICATCPIPTransportType");
     private static class Cache_kICASCSITransportType { internal static nint Value; }
-    public static void* kICASCSITransportType => *(void**)ObjCRuntime.Export(ref Cache_kICASCSITransportType.Value, Native.Library, "kICASCSITransportType");
+    public static CoreFoundation.CFStringRef kICASCSITransportType => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICASCSITransportType.Value, Native.Library, "kICASCSITransportType");
     private static class Cache_kICATWAINTransportType { internal static nint Value; }
-    public static void* kICATWAINTransportType => *(void**)ObjCRuntime.Export(ref Cache_kICATWAINTransportType.Value, Native.Library, "kICATWAINTransportType");
+    public static CoreFoundation.CFStringRef kICATWAINTransportType => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICATWAINTransportType.Value, Native.Library, "kICATWAINTransportType");
     private static class Cache_kICADeviceBrowserDeviceRefKey { internal static nint Value; }
-    public static void* kICADeviceBrowserDeviceRefKey => *(void**)ObjCRuntime.Export(ref Cache_kICADeviceBrowserDeviceRefKey.Value, Native.Library, "kICADeviceBrowserDeviceRefKey");
+    public static CoreFoundation.CFStringRef kICADeviceBrowserDeviceRefKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICADeviceBrowserDeviceRefKey.Value, Native.Library, "kICADeviceBrowserDeviceRefKey");
     private static class Cache_kICADeviceModulePathKey { internal static nint Value; }
-    public static void* kICADeviceModulePathKey => *(void**)ObjCRuntime.Export(ref Cache_kICADeviceModulePathKey.Value, Native.Library, "kICADeviceModulePathKey");
+    public static CoreFoundation.CFStringRef kICADeviceModulePathKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICADeviceModulePathKey.Value, Native.Library, "kICADeviceModulePathKey");
     private static class Cache_kICADeviceIconPathKey { internal static nint Value; }
-    public static void* kICADeviceIconPathKey => *(void**)ObjCRuntime.Export(ref Cache_kICADeviceIconPathKey.Value, Native.Library, "kICADeviceIconPathKey");
+    public static CoreFoundation.CFStringRef kICADeviceIconPathKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICADeviceIconPathKey.Value, Native.Library, "kICADeviceIconPathKey");
     private static class Cache_kICATransportTypeKey { internal static nint Value; }
-    public static void* kICATransportTypeKey => *(void**)ObjCRuntime.Export(ref Cache_kICATransportTypeKey.Value, Native.Library, "kICATransportTypeKey");
+    public static CoreFoundation.CFStringRef kICATransportTypeKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICATransportTypeKey.Value, Native.Library, "kICATransportTypeKey");
     private static class Cache_kICABluetoothAddressKey { internal static nint Value; }
-    public static void* kICABluetoothAddressKey => *(void**)ObjCRuntime.Export(ref Cache_kICABluetoothAddressKey.Value, Native.Library, "kICABluetoothAddressKey");
+    public static CoreFoundation.CFStringRef kICABluetoothAddressKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICABluetoothAddressKey.Value, Native.Library, "kICABluetoothAddressKey");
     private static class Cache_kICAUSBLocationIDKey { internal static nint Value; }
-    public static void* kICAUSBLocationIDKey => *(void**)ObjCRuntime.Export(ref Cache_kICAUSBLocationIDKey.Value, Native.Library, "kICAUSBLocationIDKey");
+    public static CoreFoundation.CFStringRef kICAUSBLocationIDKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICAUSBLocationIDKey.Value, Native.Library, "kICAUSBLocationIDKey");
     private static class Cache_kICAFireWireGUIDKey { internal static nint Value; }
-    public static void* kICAFireWireGUIDKey => *(void**)ObjCRuntime.Export(ref Cache_kICAFireWireGUIDKey.Value, Native.Library, "kICAFireWireGUIDKey");
+    public static CoreFoundation.CFStringRef kICAFireWireGUIDKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICAFireWireGUIDKey.Value, Native.Library, "kICAFireWireGUIDKey");
     private static class Cache_kICAIOServicePathKey { internal static nint Value; }
-    public static void* kICAIOServicePathKey => *(void**)ObjCRuntime.Export(ref Cache_kICAIOServicePathKey.Value, Native.Library, "kICAIOServicePathKey");
+    public static CoreFoundation.CFStringRef kICAIOServicePathKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICAIOServicePathKey.Value, Native.Library, "kICAIOServicePathKey");
     private static class Cache_kICAIPAddressKey { internal static nint Value; }
-    public static void* kICAIPAddressKey => *(void**)ObjCRuntime.Export(ref Cache_kICAIPAddressKey.Value, Native.Library, "kICAIPAddressKey");
+    public static CoreFoundation.CFStringRef kICAIPAddressKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICAIPAddressKey.Value, Native.Library, "kICAIPAddressKey");
     private static class Cache_kICAIPPortKey { internal static nint Value; }
-    public static void* kICAIPPortKey => *(void**)ObjCRuntime.Export(ref Cache_kICAIPPortKey.Value, Native.Library, "kICAIPPortKey");
+    public static CoreFoundation.CFStringRef kICAIPPortKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICAIPPortKey.Value, Native.Library, "kICAIPPortKey");
     private static class Cache_kICAIPNameKey { internal static nint Value; }
-    public static void* kICAIPNameKey => *(void**)ObjCRuntime.Export(ref Cache_kICAIPNameKey.Value, Native.Library, "kICAIPNameKey");
+    public static CoreFoundation.CFStringRef kICAIPNameKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICAIPNameKey.Value, Native.Library, "kICAIPNameKey");
     private static class Cache_kICAIPGUIDKey { internal static nint Value; }
-    public static void* kICAIPGUIDKey => *(void**)ObjCRuntime.Export(ref Cache_kICAIPGUIDKey.Value, Native.Library, "kICAIPGUIDKey");
+    public static CoreFoundation.CFStringRef kICAIPGUIDKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICAIPGUIDKey.Value, Native.Library, "kICAIPGUIDKey");
     private static class Cache_kICATWAINDSPathKey { internal static nint Value; }
-    public static void* kICATWAINDSPathKey => *(void**)ObjCRuntime.Export(ref Cache_kICATWAINDSPathKey.Value, Native.Library, "kICATWAINDSPathKey");
+    public static CoreFoundation.CFStringRef kICATWAINDSPathKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICATWAINDSPathKey.Value, Native.Library, "kICATWAINDSPathKey");
     private static class Cache_kICAUserAssignedDeviceNameKey { internal static nint Value; }
-    public static void* kICAUserAssignedDeviceNameKey => *(void**)ObjCRuntime.Export(ref Cache_kICAUserAssignedDeviceNameKey.Value, Native.Library, "kICAUserAssignedDeviceNameKey");
+    public static CoreFoundation.CFStringRef kICAUserAssignedDeviceNameKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICAUserAssignedDeviceNameKey.Value, Native.Library, "kICAUserAssignedDeviceNameKey");
     private static class Cache_kICANotificationTypeObjectAdded { internal static nint Value; }
-    public static void* kICANotificationTypeObjectAdded => *(void**)ObjCRuntime.Export(ref Cache_kICANotificationTypeObjectAdded.Value, Native.Library, "kICANotificationTypeObjectAdded");
+    public static CoreFoundation.CFStringRef kICANotificationTypeObjectAdded => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICANotificationTypeObjectAdded.Value, Native.Library, "kICANotificationTypeObjectAdded");
     private static class Cache_kICANotificationTypeObjectRemoved { internal static nint Value; }
-    public static void* kICANotificationTypeObjectRemoved => *(void**)ObjCRuntime.Export(ref Cache_kICANotificationTypeObjectRemoved.Value, Native.Library, "kICANotificationTypeObjectRemoved");
+    public static CoreFoundation.CFStringRef kICANotificationTypeObjectRemoved => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICANotificationTypeObjectRemoved.Value, Native.Library, "kICANotificationTypeObjectRemoved");
     private static class Cache_kICANotificationTypeObjectInfoChanged { internal static nint Value; }
-    public static void* kICANotificationTypeObjectInfoChanged => *(void**)ObjCRuntime.Export(ref Cache_kICANotificationTypeObjectInfoChanged.Value, Native.Library, "kICANotificationTypeObjectInfoChanged");
+    public static CoreFoundation.CFStringRef kICANotificationTypeObjectInfoChanged => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICANotificationTypeObjectInfoChanged.Value, Native.Library, "kICANotificationTypeObjectInfoChanged");
     private static class Cache_kICANotificationTypeStoreAdded { internal static nint Value; }
-    public static void* kICANotificationTypeStoreAdded => *(void**)ObjCRuntime.Export(ref Cache_kICANotificationTypeStoreAdded.Value, Native.Library, "kICANotificationTypeStoreAdded");
+    public static CoreFoundation.CFStringRef kICANotificationTypeStoreAdded => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICANotificationTypeStoreAdded.Value, Native.Library, "kICANotificationTypeStoreAdded");
     private static class Cache_kICANotificationTypeStoreRemoved { internal static nint Value; }
-    public static void* kICANotificationTypeStoreRemoved => *(void**)ObjCRuntime.Export(ref Cache_kICANotificationTypeStoreRemoved.Value, Native.Library, "kICANotificationTypeStoreRemoved");
+    public static CoreFoundation.CFStringRef kICANotificationTypeStoreRemoved => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICANotificationTypeStoreRemoved.Value, Native.Library, "kICANotificationTypeStoreRemoved");
     private static class Cache_kICANotificationTypeStoreFull { internal static nint Value; }
-    public static void* kICANotificationTypeStoreFull => *(void**)ObjCRuntime.Export(ref Cache_kICANotificationTypeStoreFull.Value, Native.Library, "kICANotificationTypeStoreFull");
+    public static CoreFoundation.CFStringRef kICANotificationTypeStoreFull => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICANotificationTypeStoreFull.Value, Native.Library, "kICANotificationTypeStoreFull");
     private static class Cache_kICANotificationTypeStoreInfoChanged { internal static nint Value; }
-    public static void* kICANotificationTypeStoreInfoChanged => *(void**)ObjCRuntime.Export(ref Cache_kICANotificationTypeStoreInfoChanged.Value, Native.Library, "kICANotificationTypeStoreInfoChanged");
+    public static CoreFoundation.CFStringRef kICANotificationTypeStoreInfoChanged => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICANotificationTypeStoreInfoChanged.Value, Native.Library, "kICANotificationTypeStoreInfoChanged");
     private static class Cache_kICANotificationTypeDeviceAdded { internal static nint Value; }
-    public static void* kICANotificationTypeDeviceAdded => *(void**)ObjCRuntime.Export(ref Cache_kICANotificationTypeDeviceAdded.Value, Native.Library, "kICANotificationTypeDeviceAdded");
+    public static CoreFoundation.CFStringRef kICANotificationTypeDeviceAdded => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICANotificationTypeDeviceAdded.Value, Native.Library, "kICANotificationTypeDeviceAdded");
     private static class Cache_kICANotificationTypeDeviceRemoved { internal static nint Value; }
-    public static void* kICANotificationTypeDeviceRemoved => *(void**)ObjCRuntime.Export(ref Cache_kICANotificationTypeDeviceRemoved.Value, Native.Library, "kICANotificationTypeDeviceRemoved");
+    public static CoreFoundation.CFStringRef kICANotificationTypeDeviceRemoved => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICANotificationTypeDeviceRemoved.Value, Native.Library, "kICANotificationTypeDeviceRemoved");
     private static class Cache_kICANotificationTypeDeviceInfoChanged { internal static nint Value; }
-    public static void* kICANotificationTypeDeviceInfoChanged => *(void**)ObjCRuntime.Export(ref Cache_kICANotificationTypeDeviceInfoChanged.Value, Native.Library, "kICANotificationTypeDeviceInfoChanged");
+    public static CoreFoundation.CFStringRef kICANotificationTypeDeviceInfoChanged => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICANotificationTypeDeviceInfoChanged.Value, Native.Library, "kICANotificationTypeDeviceInfoChanged");
     private static class Cache_kICANotificationTypeDevicePropertyChanged { internal static nint Value; }
-    public static void* kICANotificationTypeDevicePropertyChanged => *(void**)ObjCRuntime.Export(ref Cache_kICANotificationTypeDevicePropertyChanged.Value, Native.Library, "kICANotificationTypeDevicePropertyChanged");
+    public static CoreFoundation.CFStringRef kICANotificationTypeDevicePropertyChanged => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICANotificationTypeDevicePropertyChanged.Value, Native.Library, "kICANotificationTypeDevicePropertyChanged");
     private static class Cache_kICANotificationTypeDeviceWasReset { internal static nint Value; }
-    public static void* kICANotificationTypeDeviceWasReset => *(void**)ObjCRuntime.Export(ref Cache_kICANotificationTypeDeviceWasReset.Value, Native.Library, "kICANotificationTypeDeviceWasReset");
+    public static CoreFoundation.CFStringRef kICANotificationTypeDeviceWasReset => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICANotificationTypeDeviceWasReset.Value, Native.Library, "kICANotificationTypeDeviceWasReset");
     private static class Cache_kICANotificationTypeDeviceStatusInfo { internal static nint Value; }
-    public static void* kICANotificationTypeDeviceStatusInfo => *(void**)ObjCRuntime.Export(ref Cache_kICANotificationTypeDeviceStatusInfo.Value, Native.Library, "kICANotificationTypeDeviceStatusInfo");
+    public static CoreFoundation.CFStringRef kICANotificationTypeDeviceStatusInfo => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICANotificationTypeDeviceStatusInfo.Value, Native.Library, "kICANotificationTypeDeviceStatusInfo");
     private static class Cache_kICANotificationTypeDeviceStatusError { internal static nint Value; }
-    public static void* kICANotificationTypeDeviceStatusError => *(void**)ObjCRuntime.Export(ref Cache_kICANotificationTypeDeviceStatusError.Value, Native.Library, "kICANotificationTypeDeviceStatusError");
+    public static CoreFoundation.CFStringRef kICANotificationTypeDeviceStatusError => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICANotificationTypeDeviceStatusError.Value, Native.Library, "kICANotificationTypeDeviceStatusError");
     private static class Cache_kICANotificationTypeCaptureComplete { internal static nint Value; }
-    public static void* kICANotificationTypeCaptureComplete => *(void**)ObjCRuntime.Export(ref Cache_kICANotificationTypeCaptureComplete.Value, Native.Library, "kICANotificationTypeCaptureComplete");
+    public static CoreFoundation.CFStringRef kICANotificationTypeCaptureComplete => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICANotificationTypeCaptureComplete.Value, Native.Library, "kICANotificationTypeCaptureComplete");
     private static class Cache_kICANotificationTypeRequestObjectTransfer { internal static nint Value; }
-    public static void* kICANotificationTypeRequestObjectTransfer => *(void**)ObjCRuntime.Export(ref Cache_kICANotificationTypeRequestObjectTransfer.Value, Native.Library, "kICANotificationTypeRequestObjectTransfer");
+    public static CoreFoundation.CFStringRef kICANotificationTypeRequestObjectTransfer => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICANotificationTypeRequestObjectTransfer.Value, Native.Library, "kICANotificationTypeRequestObjectTransfer");
     private static class Cache_kICANotificationTypeTransactionCanceled { internal static nint Value; }
-    public static void* kICANotificationTypeTransactionCanceled => *(void**)ObjCRuntime.Export(ref Cache_kICANotificationTypeTransactionCanceled.Value, Native.Library, "kICANotificationTypeTransactionCanceled");
+    public static CoreFoundation.CFStringRef kICANotificationTypeTransactionCanceled => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICANotificationTypeTransactionCanceled.Value, Native.Library, "kICANotificationTypeTransactionCanceled");
     private static class Cache_kICANotificationTypeUnreportedStatus { internal static nint Value; }
-    public static void* kICANotificationTypeUnreportedStatus => *(void**)ObjCRuntime.Export(ref Cache_kICANotificationTypeUnreportedStatus.Value, Native.Library, "kICANotificationTypeUnreportedStatus");
+    public static CoreFoundation.CFStringRef kICANotificationTypeUnreportedStatus => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICANotificationTypeUnreportedStatus.Value, Native.Library, "kICANotificationTypeUnreportedStatus");
     private static class Cache_kICANotificationTypeProprietary { internal static nint Value; }
-    public static void* kICANotificationTypeProprietary => *(void**)ObjCRuntime.Export(ref Cache_kICANotificationTypeProprietary.Value, Native.Library, "kICANotificationTypeProprietary");
+    public static CoreFoundation.CFStringRef kICANotificationTypeProprietary => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICANotificationTypeProprietary.Value, Native.Library, "kICANotificationTypeProprietary");
     private static class Cache_kICANotificationTypeDeviceConnectionProgress { internal static nint Value; }
-    public static void* kICANotificationTypeDeviceConnectionProgress => *(void**)ObjCRuntime.Export(ref Cache_kICANotificationTypeDeviceConnectionProgress.Value, Native.Library, "kICANotificationTypeDeviceConnectionProgress");
+    public static CoreFoundation.CFStringRef kICANotificationTypeDeviceConnectionProgress => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICANotificationTypeDeviceConnectionProgress.Value, Native.Library, "kICANotificationTypeDeviceConnectionProgress");
     private static class Cache_kICANotificationTypeDownloadProgressStatus { internal static nint Value; }
-    public static void* kICANotificationTypeDownloadProgressStatus => *(void**)ObjCRuntime.Export(ref Cache_kICANotificationTypeDownloadProgressStatus.Value, Native.Library, "kICANotificationTypeDownloadProgressStatus");
+    public static CoreFoundation.CFStringRef kICANotificationTypeDownloadProgressStatus => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICANotificationTypeDownloadProgressStatus.Value, Native.Library, "kICANotificationTypeDownloadProgressStatus");
     private static class Cache_kICANotificationTypeScanProgressStatus { internal static nint Value; }
-    public static void* kICANotificationTypeScanProgressStatus => *(void**)ObjCRuntime.Export(ref Cache_kICANotificationTypeScanProgressStatus.Value, Native.Library, "kICANotificationTypeScanProgressStatus");
+    public static CoreFoundation.CFStringRef kICANotificationTypeScanProgressStatus => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICANotificationTypeScanProgressStatus.Value, Native.Library, "kICANotificationTypeScanProgressStatus");
     private static class Cache_kICANotificationTypeScannerSessionClosed { internal static nint Value; }
-    public static void* kICANotificationTypeScannerSessionClosed => *(void**)ObjCRuntime.Export(ref Cache_kICANotificationTypeScannerSessionClosed.Value, Native.Library, "kICANotificationTypeScannerSessionClosed");
+    public static CoreFoundation.CFStringRef kICANotificationTypeScannerSessionClosed => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICANotificationTypeScannerSessionClosed.Value, Native.Library, "kICANotificationTypeScannerSessionClosed");
     private static class Cache_kICANotificationTypeScannerScanDone { internal static nint Value; }
-    public static void* kICANotificationTypeScannerScanDone => *(void**)ObjCRuntime.Export(ref Cache_kICANotificationTypeScannerScanDone.Value, Native.Library, "kICANotificationTypeScannerScanDone");
+    public static CoreFoundation.CFStringRef kICANotificationTypeScannerScanDone => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICANotificationTypeScannerScanDone.Value, Native.Library, "kICANotificationTypeScannerScanDone");
     private static class Cache_kICANotificationTypeScannerPageDone { internal static nint Value; }
-    public static void* kICANotificationTypeScannerPageDone => *(void**)ObjCRuntime.Export(ref Cache_kICANotificationTypeScannerPageDone.Value, Native.Library, "kICANotificationTypeScannerPageDone");
+    public static CoreFoundation.CFStringRef kICANotificationTypeScannerPageDone => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICANotificationTypeScannerPageDone.Value, Native.Library, "kICANotificationTypeScannerPageDone");
     private static class Cache_kICANotificationTypeScannerButtonPressed { internal static nint Value; }
-    public static void* kICANotificationTypeScannerButtonPressed => *(void**)ObjCRuntime.Export(ref Cache_kICANotificationTypeScannerButtonPressed.Value, Native.Library, "kICANotificationTypeScannerButtonPressed");
+    public static CoreFoundation.CFStringRef kICANotificationTypeScannerButtonPressed => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICANotificationTypeScannerButtonPressed.Value, Native.Library, "kICANotificationTypeScannerButtonPressed");
     private static class Cache_kICANotificationTypeScannerOverviewOverlayAvailable { internal static nint Value; }
-    public static void* kICANotificationTypeScannerOverviewOverlayAvailable => *(void**)ObjCRuntime.Export(ref Cache_kICANotificationTypeScannerOverviewOverlayAvailable.Value, Native.Library, "kICANotificationTypeScannerOverviewOverlayAvailable");
+    public static CoreFoundation.CFStringRef kICANotificationTypeScannerOverviewOverlayAvailable => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICANotificationTypeScannerOverviewOverlayAvailable.Value, Native.Library, "kICANotificationTypeScannerOverviewOverlayAvailable");
     private static class Cache_kICAErrorKey { internal static nint Value; }
-    public static void* kICAErrorKey => *(void**)ObjCRuntime.Export(ref Cache_kICAErrorKey.Value, Native.Library, "kICAErrorKey");
+    public static CoreFoundation.CFStringRef kICAErrorKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICAErrorKey.Value, Native.Library, "kICAErrorKey");
     private static class Cache_kICARefconKey { internal static nint Value; }
-    public static void* kICARefconKey => *(void**)ObjCRuntime.Export(ref Cache_kICARefconKey.Value, Native.Library, "kICARefconKey");
+    public static CoreFoundation.CFStringRef kICARefconKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICARefconKey.Value, Native.Library, "kICARefconKey");
     private static class Cache_kICANotificationICAObjectKey { internal static nint Value; }
-    public static void* kICANotificationICAObjectKey => *(void**)ObjCRuntime.Export(ref Cache_kICANotificationICAObjectKey.Value, Native.Library, "kICANotificationICAObjectKey");
+    public static CoreFoundation.CFStringRef kICANotificationICAObjectKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICANotificationICAObjectKey.Value, Native.Library, "kICANotificationICAObjectKey");
     private static class Cache_kICANotificationDeviceICAObjectKey { internal static nint Value; }
-    public static void* kICANotificationDeviceICAObjectKey => *(void**)ObjCRuntime.Export(ref Cache_kICANotificationDeviceICAObjectKey.Value, Native.Library, "kICANotificationDeviceICAObjectKey");
+    public static CoreFoundation.CFStringRef kICANotificationDeviceICAObjectKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICANotificationDeviceICAObjectKey.Value, Native.Library, "kICANotificationDeviceICAObjectKey");
     private static class Cache_kICANotificationDeviceListICAObjectKey { internal static nint Value; }
-    public static void* kICANotificationDeviceListICAObjectKey => *(void**)ObjCRuntime.Export(ref Cache_kICANotificationDeviceListICAObjectKey.Value, Native.Library, "kICANotificationDeviceListICAObjectKey");
+    public static CoreFoundation.CFStringRef kICANotificationDeviceListICAObjectKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICANotificationDeviceListICAObjectKey.Value, Native.Library, "kICANotificationDeviceListICAObjectKey");
     private static class Cache_kICANotificationClassKey { internal static nint Value; }
-    public static void* kICANotificationClassKey => *(void**)ObjCRuntime.Export(ref Cache_kICANotificationClassKey.Value, Native.Library, "kICANotificationClassKey");
+    public static CoreFoundation.CFStringRef kICANotificationClassKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICANotificationClassKey.Value, Native.Library, "kICANotificationClassKey");
     private static class Cache_kICANotificationTypeKey { internal static nint Value; }
-    public static void* kICANotificationTypeKey => *(void**)ObjCRuntime.Export(ref Cache_kICANotificationTypeKey.Value, Native.Library, "kICANotificationTypeKey");
+    public static CoreFoundation.CFStringRef kICANotificationTypeKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICANotificationTypeKey.Value, Native.Library, "kICANotificationTypeKey");
     private static class Cache_kICANotificationRawEventKey { internal static nint Value; }
-    public static void* kICANotificationRawEventKey => *(void**)ObjCRuntime.Export(ref Cache_kICANotificationRawEventKey.Value, Native.Library, "kICANotificationRawEventKey");
+    public static CoreFoundation.CFStringRef kICANotificationRawEventKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICANotificationRawEventKey.Value, Native.Library, "kICANotificationRawEventKey");
     private static class Cache_kICANotificationDataKey { internal static nint Value; }
-    public static void* kICANotificationDataKey => *(void**)ObjCRuntime.Export(ref Cache_kICANotificationDataKey.Value, Native.Library, "kICANotificationDataKey");
+    public static CoreFoundation.CFStringRef kICANotificationDataKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICANotificationDataKey.Value, Native.Library, "kICANotificationDataKey");
     private static class Cache_kICANotificationDataSizeKey { internal static nint Value; }
-    public static void* kICANotificationDataSizeKey => *(void**)ObjCRuntime.Export(ref Cache_kICANotificationDataSizeKey.Value, Native.Library, "kICANotificationDataSizeKey");
+    public static CoreFoundation.CFStringRef kICANotificationDataSizeKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICANotificationDataSizeKey.Value, Native.Library, "kICANotificationDataSizeKey");
     private static class Cache_kICANotificationDataCookieKey { internal static nint Value; }
-    public static void* kICANotificationDataCookieKey => *(void**)ObjCRuntime.Export(ref Cache_kICANotificationDataCookieKey.Value, Native.Library, "kICANotificationDataCookieKey");
+    public static CoreFoundation.CFStringRef kICANotificationDataCookieKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICANotificationDataCookieKey.Value, Native.Library, "kICANotificationDataCookieKey");
     private static class Cache_kICANotificationImageKey { internal static nint Value; }
-    public static void* kICANotificationImageKey => *(void**)ObjCRuntime.Export(ref Cache_kICANotificationImageKey.Value, Native.Library, "kICANotificationImageKey");
+    public static CoreFoundation.CFStringRef kICANotificationImageKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICANotificationImageKey.Value, Native.Library, "kICANotificationImageKey");
     private static class Cache_kICANotificationImageWidthKey { internal static nint Value; }
-    public static void* kICANotificationImageWidthKey => *(void**)ObjCRuntime.Export(ref Cache_kICANotificationImageWidthKey.Value, Native.Library, "kICANotificationImageWidthKey");
+    public static CoreFoundation.CFStringRef kICANotificationImageWidthKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICANotificationImageWidthKey.Value, Native.Library, "kICANotificationImageWidthKey");
     private static class Cache_kICANotificationImageHeightKey { internal static nint Value; }
-    public static void* kICANotificationImageHeightKey => *(void**)ObjCRuntime.Export(ref Cache_kICANotificationImageHeightKey.Value, Native.Library, "kICANotificationImageHeightKey");
+    public static CoreFoundation.CFStringRef kICANotificationImageHeightKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICANotificationImageHeightKey.Value, Native.Library, "kICANotificationImageHeightKey");
     private static class Cache_kICANotificationImageBytesPerRowKey { internal static nint Value; }
-    public static void* kICANotificationImageBytesPerRowKey => *(void**)ObjCRuntime.Export(ref Cache_kICANotificationImageBytesPerRowKey.Value, Native.Library, "kICANotificationImageBytesPerRowKey");
+    public static CoreFoundation.CFStringRef kICANotificationImageBytesPerRowKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICANotificationImageBytesPerRowKey.Value, Native.Library, "kICANotificationImageBytesPerRowKey");
     private static class Cache_kICANotificationImageStartRowKey { internal static nint Value; }
-    public static void* kICANotificationImageStartRowKey => *(void**)ObjCRuntime.Export(ref Cache_kICANotificationImageStartRowKey.Value, Native.Library, "kICANotificationImageStartRowKey");
+    public static CoreFoundation.CFStringRef kICANotificationImageStartRowKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICANotificationImageStartRowKey.Value, Native.Library, "kICANotificationImageStartRowKey");
     private static class Cache_kICANotificationImageNumberOfRowsKey { internal static nint Value; }
-    public static void* kICANotificationImageNumberOfRowsKey => *(void**)ObjCRuntime.Export(ref Cache_kICANotificationImageNumberOfRowsKey.Value, Native.Library, "kICANotificationImageNumberOfRowsKey");
+    public static CoreFoundation.CFStringRef kICANotificationImageNumberOfRowsKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICANotificationImageNumberOfRowsKey.Value, Native.Library, "kICANotificationImageNumberOfRowsKey");
     private static class Cache_kICANotificationImageDataKey { internal static nint Value; }
-    public static void* kICANotificationImageDataKey => *(void**)ObjCRuntime.Export(ref Cache_kICANotificationImageDataKey.Value, Native.Library, "kICANotificationImageDataKey");
+    public static CoreFoundation.CFStringRef kICANotificationImageDataKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICANotificationImageDataKey.Value, Native.Library, "kICANotificationImageDataKey");
     private static class Cache_kICANotificationImageDataSizeKey { internal static nint Value; }
-    public static void* kICANotificationImageDataSizeKey => *(void**)ObjCRuntime.Export(ref Cache_kICANotificationImageDataSizeKey.Value, Native.Library, "kICANotificationImageDataSizeKey");
+    public static CoreFoundation.CFStringRef kICANotificationImageDataSizeKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICANotificationImageDataSizeKey.Value, Native.Library, "kICANotificationImageDataSizeKey");
     private static class Cache_kICANotificationDataIsBigEndianKey { internal static nint Value; }
-    public static void* kICANotificationDataIsBigEndianKey => *(void**)ObjCRuntime.Export(ref Cache_kICANotificationDataIsBigEndianKey.Value, Native.Library, "kICANotificationDataIsBigEndianKey");
+    public static CoreFoundation.CFStringRef kICANotificationDataIsBigEndianKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICANotificationDataIsBigEndianKey.Value, Native.Library, "kICANotificationDataIsBigEndianKey");
     private static class Cache_kICANotificationScannerDocumentNameKey { internal static nint Value; }
-    public static void* kICANotificationScannerDocumentNameKey => *(void**)ObjCRuntime.Export(ref Cache_kICANotificationScannerDocumentNameKey.Value, Native.Library, "kICANotificationScannerDocumentNameKey");
+    public static CoreFoundation.CFStringRef kICANotificationScannerDocumentNameKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICANotificationScannerDocumentNameKey.Value, Native.Library, "kICANotificationScannerDocumentNameKey");
     private static class Cache_kICANotificationScannerButtonTypeKey { internal static nint Value; }
-    public static void* kICANotificationScannerButtonTypeKey => *(void**)ObjCRuntime.Export(ref Cache_kICANotificationScannerButtonTypeKey.Value, Native.Library, "kICANotificationScannerButtonTypeKey");
+    public static CoreFoundation.CFStringRef kICANotificationScannerButtonTypeKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICANotificationScannerButtonTypeKey.Value, Native.Library, "kICANotificationScannerButtonTypeKey");
     private static class Cache_kICANotificationNumerOfImagesRemainingKey { internal static nint Value; }
-    public static void* kICANotificationNumerOfImagesRemainingKey => *(void**)ObjCRuntime.Export(ref Cache_kICANotificationNumerOfImagesRemainingKey.Value, Native.Library, "kICANotificationNumerOfImagesRemainingKey");
+    public static CoreFoundation.CFStringRef kICANotificationNumerOfImagesRemainingKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICANotificationNumerOfImagesRemainingKey.Value, Native.Library, "kICANotificationNumerOfImagesRemainingKey");
     private static class Cache_kICANotificationPercentDownloadedKey { internal static nint Value; }
-    public static void* kICANotificationPercentDownloadedKey => *(void**)ObjCRuntime.Export(ref Cache_kICANotificationPercentDownloadedKey.Value, Native.Library, "kICANotificationPercentDownloadedKey");
+    public static CoreFoundation.CFStringRef kICANotificationPercentDownloadedKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICANotificationPercentDownloadedKey.Value, Native.Library, "kICANotificationPercentDownloadedKey");
     private static class Cache_kICANotificationSubTypeKey { internal static nint Value; }
-    public static void* kICANotificationSubTypeKey => *(void**)ObjCRuntime.Export(ref Cache_kICANotificationSubTypeKey.Value, Native.Library, "kICANotificationSubTypeKey");
+    public static CoreFoundation.CFStringRef kICANotificationSubTypeKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICANotificationSubTypeKey.Value, Native.Library, "kICANotificationSubTypeKey");
     private static class Cache_kICANotificationSubTypeWarmUpStarted { internal static nint Value; }
-    public static void* kICANotificationSubTypeWarmUpStarted => *(void**)ObjCRuntime.Export(ref Cache_kICANotificationSubTypeWarmUpStarted.Value, Native.Library, "kICANotificationSubTypeWarmUpStarted");
+    public static CoreFoundation.CFStringRef kICANotificationSubTypeWarmUpStarted => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICANotificationSubTypeWarmUpStarted.Value, Native.Library, "kICANotificationSubTypeWarmUpStarted");
     private static class Cache_kICANotificationSubTypeWarmUpDone { internal static nint Value; }
-    public static void* kICANotificationSubTypeWarmUpDone => *(void**)ObjCRuntime.Export(ref Cache_kICANotificationSubTypeWarmUpDone.Value, Native.Library, "kICANotificationSubTypeWarmUpDone");
+    public static CoreFoundation.CFStringRef kICANotificationSubTypeWarmUpDone => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICANotificationSubTypeWarmUpDone.Value, Native.Library, "kICANotificationSubTypeWarmUpDone");
     private static class Cache_kICANotificationVendorErrorCodeKey { internal static nint Value; }
-    public static void* kICANotificationVendorErrorCodeKey => *(void**)ObjCRuntime.Export(ref Cache_kICANotificationVendorErrorCodeKey.Value, Native.Library, "kICANotificationVendorErrorCodeKey");
+    public static CoreFoundation.CFStringRef kICANotificationVendorErrorCodeKey => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICANotificationVendorErrorCodeKey.Value, Native.Library, "kICANotificationVendorErrorCodeKey");
     private static class Cache_kICANotificationSubTypePerformOverviewScan { internal static nint Value; }
-    public static void* kICANotificationSubTypePerformOverviewScan => *(void**)ObjCRuntime.Export(ref Cache_kICANotificationSubTypePerformOverviewScan.Value, Native.Library, "kICANotificationSubTypePerformOverviewScan");
+    public static CoreFoundation.CFStringRef kICANotificationSubTypePerformOverviewScan => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICANotificationSubTypePerformOverviewScan.Value, Native.Library, "kICANotificationSubTypePerformOverviewScan");
     private static class Cache_kICANotificationSubTypeDocumentLoaded { internal static nint Value; }
-    public static void* kICANotificationSubTypeDocumentLoaded => *(void**)ObjCRuntime.Export(ref Cache_kICANotificationSubTypeDocumentLoaded.Value, Native.Library, "kICANotificationSubTypeDocumentLoaded");
+    public static CoreFoundation.CFStringRef kICANotificationSubTypeDocumentLoaded => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICANotificationSubTypeDocumentLoaded.Value, Native.Library, "kICANotificationSubTypeDocumentLoaded");
     private static class Cache_kICANotificationSubTypeDocumentNotLoaded { internal static nint Value; }
-    public static void* kICANotificationSubTypeDocumentNotLoaded => *(void**)ObjCRuntime.Export(ref Cache_kICANotificationSubTypeDocumentNotLoaded.Value, Native.Library, "kICANotificationSubTypeDocumentNotLoaded");
+    public static CoreFoundation.CFStringRef kICANotificationSubTypeDocumentNotLoaded => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICANotificationSubTypeDocumentNotLoaded.Value, Native.Library, "kICANotificationSubTypeDocumentNotLoaded");
     private static class Cache_kICANotificationClassPTPStandard { internal static nint Value; }
-    public static void* kICANotificationClassPTPStandard => *(void**)ObjCRuntime.Export(ref Cache_kICANotificationClassPTPStandard.Value, Native.Library, "kICANotificationClassPTPStandard");
+    public static CoreFoundation.CFStringRef kICANotificationClassPTPStandard => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICANotificationClassPTPStandard.Value, Native.Library, "kICANotificationClassPTPStandard");
     private static class Cache_kICANotificationClassPTPVendor { internal static nint Value; }
-    public static void* kICANotificationClassPTPVendor => *(void**)ObjCRuntime.Export(ref Cache_kICANotificationClassPTPVendor.Value, Native.Library, "kICANotificationClassPTPVendor");
+    public static CoreFoundation.CFStringRef kICANotificationClassPTPVendor => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICANotificationClassPTPVendor.Value, Native.Library, "kICANotificationClassPTPVendor");
     private static class Cache_kICANotificationClassProprietary { internal static nint Value; }
-    public static void* kICANotificationClassProprietary => *(void**)ObjCRuntime.Export(ref Cache_kICANotificationClassProprietary.Value, Native.Library, "kICANotificationClassProprietary");
+    public static CoreFoundation.CFStringRef kICANotificationClassProprietary => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICANotificationClassProprietary.Value, Native.Library, "kICANotificationClassProprietary");
     private static class Cache_kICADevicePropUndefined { internal static nint Value; }
-    public static void* kICADevicePropUndefined => *(void**)ObjCRuntime.Export(ref Cache_kICADevicePropUndefined.Value, Native.Library, "kICADevicePropUndefined");
+    public static CoreFoundation.CFStringRef kICADevicePropUndefined => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICADevicePropUndefined.Value, Native.Library, "kICADevicePropUndefined");
     private static class Cache_kICADevicePropBatteryLevel { internal static nint Value; }
-    public static void* kICADevicePropBatteryLevel => *(void**)ObjCRuntime.Export(ref Cache_kICADevicePropBatteryLevel.Value, Native.Library, "kICADevicePropBatteryLevel");
+    public static CoreFoundation.CFStringRef kICADevicePropBatteryLevel => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICADevicePropBatteryLevel.Value, Native.Library, "kICADevicePropBatteryLevel");
     private static class Cache_kICADevicePropFunctionalMode { internal static nint Value; }
-    public static void* kICADevicePropFunctionalMode => *(void**)ObjCRuntime.Export(ref Cache_kICADevicePropFunctionalMode.Value, Native.Library, "kICADevicePropFunctionalMode");
+    public static CoreFoundation.CFStringRef kICADevicePropFunctionalMode => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICADevicePropFunctionalMode.Value, Native.Library, "kICADevicePropFunctionalMode");
     private static class Cache_kICADevicePropImageSize { internal static nint Value; }
-    public static void* kICADevicePropImageSize => *(void**)ObjCRuntime.Export(ref Cache_kICADevicePropImageSize.Value, Native.Library, "kICADevicePropImageSize");
+    public static CoreFoundation.CFStringRef kICADevicePropImageSize => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICADevicePropImageSize.Value, Native.Library, "kICADevicePropImageSize");
     private static class Cache_kICADevicePropCompressionSetting { internal static nint Value; }
-    public static void* kICADevicePropCompressionSetting => *(void**)ObjCRuntime.Export(ref Cache_kICADevicePropCompressionSetting.Value, Native.Library, "kICADevicePropCompressionSetting");
+    public static CoreFoundation.CFStringRef kICADevicePropCompressionSetting => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICADevicePropCompressionSetting.Value, Native.Library, "kICADevicePropCompressionSetting");
     private static class Cache_kICADevicePropWhiteBalance { internal static nint Value; }
-    public static void* kICADevicePropWhiteBalance => *(void**)ObjCRuntime.Export(ref Cache_kICADevicePropWhiteBalance.Value, Native.Library, "kICADevicePropWhiteBalance");
+    public static CoreFoundation.CFStringRef kICADevicePropWhiteBalance => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICADevicePropWhiteBalance.Value, Native.Library, "kICADevicePropWhiteBalance");
     private static class Cache_kICADevicePropRGBGain { internal static nint Value; }
-    public static void* kICADevicePropRGBGain => *(void**)ObjCRuntime.Export(ref Cache_kICADevicePropRGBGain.Value, Native.Library, "kICADevicePropRGBGain");
+    public static CoreFoundation.CFStringRef kICADevicePropRGBGain => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICADevicePropRGBGain.Value, Native.Library, "kICADevicePropRGBGain");
     private static class Cache_kICADevicePropFNumber { internal static nint Value; }
-    public static void* kICADevicePropFNumber => *(void**)ObjCRuntime.Export(ref Cache_kICADevicePropFNumber.Value, Native.Library, "kICADevicePropFNumber");
+    public static CoreFoundation.CFStringRef kICADevicePropFNumber => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICADevicePropFNumber.Value, Native.Library, "kICADevicePropFNumber");
     private static class Cache_kICADevicePropFocalLength { internal static nint Value; }
-    public static void* kICADevicePropFocalLength => *(void**)ObjCRuntime.Export(ref Cache_kICADevicePropFocalLength.Value, Native.Library, "kICADevicePropFocalLength");
+    public static CoreFoundation.CFStringRef kICADevicePropFocalLength => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICADevicePropFocalLength.Value, Native.Library, "kICADevicePropFocalLength");
     private static class Cache_kICADevicePropFocusDistance { internal static nint Value; }
-    public static void* kICADevicePropFocusDistance => *(void**)ObjCRuntime.Export(ref Cache_kICADevicePropFocusDistance.Value, Native.Library, "kICADevicePropFocusDistance");
+    public static CoreFoundation.CFStringRef kICADevicePropFocusDistance => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICADevicePropFocusDistance.Value, Native.Library, "kICADevicePropFocusDistance");
     private static class Cache_kICADevicePropFocusMode { internal static nint Value; }
-    public static void* kICADevicePropFocusMode => *(void**)ObjCRuntime.Export(ref Cache_kICADevicePropFocusMode.Value, Native.Library, "kICADevicePropFocusMode");
+    public static CoreFoundation.CFStringRef kICADevicePropFocusMode => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICADevicePropFocusMode.Value, Native.Library, "kICADevicePropFocusMode");
     private static class Cache_kICADevicePropExposureMeteringMode { internal static nint Value; }
-    public static void* kICADevicePropExposureMeteringMode => *(void**)ObjCRuntime.Export(ref Cache_kICADevicePropExposureMeteringMode.Value, Native.Library, "kICADevicePropExposureMeteringMode");
+    public static CoreFoundation.CFStringRef kICADevicePropExposureMeteringMode => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICADevicePropExposureMeteringMode.Value, Native.Library, "kICADevicePropExposureMeteringMode");
     private static class Cache_kICADevicePropFlashMode { internal static nint Value; }
-    public static void* kICADevicePropFlashMode => *(void**)ObjCRuntime.Export(ref Cache_kICADevicePropFlashMode.Value, Native.Library, "kICADevicePropFlashMode");
+    public static CoreFoundation.CFStringRef kICADevicePropFlashMode => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICADevicePropFlashMode.Value, Native.Library, "kICADevicePropFlashMode");
     private static class Cache_kICADevicePropExposureTime { internal static nint Value; }
-    public static void* kICADevicePropExposureTime => *(void**)ObjCRuntime.Export(ref Cache_kICADevicePropExposureTime.Value, Native.Library, "kICADevicePropExposureTime");
+    public static CoreFoundation.CFStringRef kICADevicePropExposureTime => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICADevicePropExposureTime.Value, Native.Library, "kICADevicePropExposureTime");
     private static class Cache_kICADevicePropExposureProgramMode { internal static nint Value; }
-    public static void* kICADevicePropExposureProgramMode => *(void**)ObjCRuntime.Export(ref Cache_kICADevicePropExposureProgramMode.Value, Native.Library, "kICADevicePropExposureProgramMode");
+    public static CoreFoundation.CFStringRef kICADevicePropExposureProgramMode => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICADevicePropExposureProgramMode.Value, Native.Library, "kICADevicePropExposureProgramMode");
     private static class Cache_kICADevicePropExposureIndex { internal static nint Value; }
-    public static void* kICADevicePropExposureIndex => *(void**)ObjCRuntime.Export(ref Cache_kICADevicePropExposureIndex.Value, Native.Library, "kICADevicePropExposureIndex");
+    public static CoreFoundation.CFStringRef kICADevicePropExposureIndex => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICADevicePropExposureIndex.Value, Native.Library, "kICADevicePropExposureIndex");
     private static class Cache_kICADevicePropExposureBiasCompensation { internal static nint Value; }
-    public static void* kICADevicePropExposureBiasCompensation => *(void**)ObjCRuntime.Export(ref Cache_kICADevicePropExposureBiasCompensation.Value, Native.Library, "kICADevicePropExposureBiasCompensation");
+    public static CoreFoundation.CFStringRef kICADevicePropExposureBiasCompensation => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICADevicePropExposureBiasCompensation.Value, Native.Library, "kICADevicePropExposureBiasCompensation");
     private static class Cache_kICADevicePropDateTime { internal static nint Value; }
-    public static void* kICADevicePropDateTime => *(void**)ObjCRuntime.Export(ref Cache_kICADevicePropDateTime.Value, Native.Library, "kICADevicePropDateTime");
+    public static CoreFoundation.CFStringRef kICADevicePropDateTime => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICADevicePropDateTime.Value, Native.Library, "kICADevicePropDateTime");
     private static class Cache_kICADevicePropCaptureDelay { internal static nint Value; }
-    public static void* kICADevicePropCaptureDelay => *(void**)ObjCRuntime.Export(ref Cache_kICADevicePropCaptureDelay.Value, Native.Library, "kICADevicePropCaptureDelay");
+    public static CoreFoundation.CFStringRef kICADevicePropCaptureDelay => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICADevicePropCaptureDelay.Value, Native.Library, "kICADevicePropCaptureDelay");
     private static class Cache_kICADevicePropStillCaptureMode { internal static nint Value; }
-    public static void* kICADevicePropStillCaptureMode => *(void**)ObjCRuntime.Export(ref Cache_kICADevicePropStillCaptureMode.Value, Native.Library, "kICADevicePropStillCaptureMode");
+    public static CoreFoundation.CFStringRef kICADevicePropStillCaptureMode => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICADevicePropStillCaptureMode.Value, Native.Library, "kICADevicePropStillCaptureMode");
     private static class Cache_kICADevicePropContrast { internal static nint Value; }
-    public static void* kICADevicePropContrast => *(void**)ObjCRuntime.Export(ref Cache_kICADevicePropContrast.Value, Native.Library, "kICADevicePropContrast");
+    public static CoreFoundation.CFStringRef kICADevicePropContrast => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICADevicePropContrast.Value, Native.Library, "kICADevicePropContrast");
     private static class Cache_kICADevicePropSharpness { internal static nint Value; }
-    public static void* kICADevicePropSharpness => *(void**)ObjCRuntime.Export(ref Cache_kICADevicePropSharpness.Value, Native.Library, "kICADevicePropSharpness");
+    public static CoreFoundation.CFStringRef kICADevicePropSharpness => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICADevicePropSharpness.Value, Native.Library, "kICADevicePropSharpness");
     private static class Cache_kICADevicePropDigitalZoom { internal static nint Value; }
-    public static void* kICADevicePropDigitalZoom => *(void**)ObjCRuntime.Export(ref Cache_kICADevicePropDigitalZoom.Value, Native.Library, "kICADevicePropDigitalZoom");
+    public static CoreFoundation.CFStringRef kICADevicePropDigitalZoom => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICADevicePropDigitalZoom.Value, Native.Library, "kICADevicePropDigitalZoom");
     private static class Cache_kICADevicePropEffectMode { internal static nint Value; }
-    public static void* kICADevicePropEffectMode => *(void**)ObjCRuntime.Export(ref Cache_kICADevicePropEffectMode.Value, Native.Library, "kICADevicePropEffectMode");
+    public static CoreFoundation.CFStringRef kICADevicePropEffectMode => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICADevicePropEffectMode.Value, Native.Library, "kICADevicePropEffectMode");
     private static class Cache_kICADevicePropBurstNumber { internal static nint Value; }
-    public static void* kICADevicePropBurstNumber => *(void**)ObjCRuntime.Export(ref Cache_kICADevicePropBurstNumber.Value, Native.Library, "kICADevicePropBurstNumber");
+    public static CoreFoundation.CFStringRef kICADevicePropBurstNumber => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICADevicePropBurstNumber.Value, Native.Library, "kICADevicePropBurstNumber");
     private static class Cache_kICADevicePropBurstInterval { internal static nint Value; }
-    public static void* kICADevicePropBurstInterval => *(void**)ObjCRuntime.Export(ref Cache_kICADevicePropBurstInterval.Value, Native.Library, "kICADevicePropBurstInterval");
+    public static CoreFoundation.CFStringRef kICADevicePropBurstInterval => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICADevicePropBurstInterval.Value, Native.Library, "kICADevicePropBurstInterval");
     private static class Cache_kICADevicePropTimelapseNumber { internal static nint Value; }
-    public static void* kICADevicePropTimelapseNumber => *(void**)ObjCRuntime.Export(ref Cache_kICADevicePropTimelapseNumber.Value, Native.Library, "kICADevicePropTimelapseNumber");
+    public static CoreFoundation.CFStringRef kICADevicePropTimelapseNumber => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICADevicePropTimelapseNumber.Value, Native.Library, "kICADevicePropTimelapseNumber");
     private static class Cache_kICADevicePropTimelapseInterval { internal static nint Value; }
-    public static void* kICADevicePropTimelapseInterval => *(void**)ObjCRuntime.Export(ref Cache_kICADevicePropTimelapseInterval.Value, Native.Library, "kICADevicePropTimelapseInterval");
+    public static CoreFoundation.CFStringRef kICADevicePropTimelapseInterval => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICADevicePropTimelapseInterval.Value, Native.Library, "kICADevicePropTimelapseInterval");
     private static class Cache_kICADevicePropFocusMeteringMode { internal static nint Value; }
-    public static void* kICADevicePropFocusMeteringMode => *(void**)ObjCRuntime.Export(ref Cache_kICADevicePropFocusMeteringMode.Value, Native.Library, "kICADevicePropFocusMeteringMode");
+    public static CoreFoundation.CFStringRef kICADevicePropFocusMeteringMode => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICADevicePropFocusMeteringMode.Value, Native.Library, "kICADevicePropFocusMeteringMode");
     private static class Cache_kICADevicePropUploadURL { internal static nint Value; }
-    public static void* kICADevicePropUploadURL => *(void**)ObjCRuntime.Export(ref Cache_kICADevicePropUploadURL.Value, Native.Library, "kICADevicePropUploadURL");
+    public static CoreFoundation.CFStringRef kICADevicePropUploadURL => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICADevicePropUploadURL.Value, Native.Library, "kICADevicePropUploadURL");
     private static class Cache_kICADevicePropArtist { internal static nint Value; }
-    public static void* kICADevicePropArtist => *(void**)ObjCRuntime.Export(ref Cache_kICADevicePropArtist.Value, Native.Library, "kICADevicePropArtist");
+    public static CoreFoundation.CFStringRef kICADevicePropArtist => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICADevicePropArtist.Value, Native.Library, "kICADevicePropArtist");
     private static class Cache_kICADevicePropCopyrightInfo { internal static nint Value; }
-    public static void* kICADevicePropCopyrightInfo => *(void**)ObjCRuntime.Export(ref Cache_kICADevicePropCopyrightInfo.Value, Native.Library, "kICADevicePropCopyrightInfo");
+    public static CoreFoundation.CFStringRef kICADevicePropCopyrightInfo => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICADevicePropCopyrightInfo.Value, Native.Library, "kICADevicePropCopyrightInfo");
     private static class Cache_gICDCallbackFunctions { internal static nint Value; }
     public static ICADevices.ICD_callback_functions gICDCallbackFunctions => *(ICADevices.ICD_callback_functions*)ObjCRuntime.Export(ref Cache_gICDCallbackFunctions.Value, Native.Library, "gICDCallbackFunctions");
     private static class Cache_gICDScannerCallbackFunctions { internal static nint Value; }
     public static ICADevices.ICD_Scannerscanner_callback_functions gICDScannerCallbackFunctions => *(ICADevices.ICD_Scannerscanner_callback_functions*)ObjCRuntime.Export(ref Cache_gICDScannerCallbackFunctions.Value, Native.Library, "gICDScannerCallbackFunctions");
     private static class Cache_kICUTTypeRaw { internal static nint Value; }
-    public static void* kICUTTypeRaw => *(void**)ObjCRuntime.Export(ref Cache_kICUTTypeRaw.Value, Native.Library, "kICUTTypeRaw");
+    public static CoreFoundation.CFStringRef kICUTTypeRaw => *(CoreFoundation.CFStringRef*)ObjCRuntime.Export(ref Cache_kICUTTypeRaw.Value, Native.Library, "kICUTTypeRaw");
 }

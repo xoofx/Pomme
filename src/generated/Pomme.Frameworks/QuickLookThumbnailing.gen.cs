@@ -33,8 +33,8 @@ public static unsafe partial class QuickLookThumbnailing
         public QuickLookThumbnailing.QLThumbnailRepresentationType Type() =>
             (QuickLookThumbnailing.QLThumbnailRepresentationType)PommeFrameworksDispatch.msg_nint_nint_long(Handle, ObjCRuntime.Selector(ref Cache_Type.Value, Native.Library, "type"u8));
         private static class Cache_CGImage { internal static nint Value; }
-        public void* CGImage() =>
-            PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_CGImage.Value, Native.Library, "CGImage"u8));
+        public CoreGraphics.CGImageRef CGImage() =>
+            (CoreGraphics.CGImageRef)PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_CGImage.Value, Native.Library, "CGImage"u8));
         private static class Cache_NSImage { internal static nint Value; }
         public AppKit.NSImage NSImage() =>
             new AppKit.NSImage(PommeFrameworksDispatch.msg_nint_nint_nint(Handle, ObjCRuntime.Selector(ref Cache_NSImage.Value, Native.Library, "NSImage"u8)));

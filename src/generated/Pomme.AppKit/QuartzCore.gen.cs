@@ -120,10 +120,10 @@ public static unsafe partial class QuartzCore
         public void DisplayIfNeeded() =>
             PommeAppKitDispatch.msg_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_DisplayIfNeeded.Value, Native.Library, "displayIfNeeded"u8));
         private static class Cache_DrawInContext { internal static nint Value; }
-        public void DrawInContext(void* ctx) =>
+        public void DrawInContext(CoreGraphics.CGContextRef ctx) =>
             PommeAppKitDispatch.msg_nint_nint_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_DrawInContext.Value, Native.Library, "drawInContext:"u8), ctx);
         private static class Cache_RenderInContext { internal static nint Value; }
-        public void RenderInContext(void* ctx) =>
+        public void RenderInContext(CoreGraphics.CGContextRef ctx) =>
             PommeAppKitDispatch.msg_nint_nint_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_RenderInContext.Value, Native.Library, "renderInContext:"u8), ctx);
         private static class Cache_CornerCurveExpansionFactor { internal static nint Value; }
         public static double CornerCurveExpansionFactor(Foundation.NSString curve) =>
@@ -366,10 +366,10 @@ public static unsafe partial class QuartzCore
         public void SetAllowsEdgeAntialiasing(bool allowsEdgeAntialiasing) =>
             PommeAppKitDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetAllowsEdgeAntialiasing.Value, Native.Library, "setAllowsEdgeAntialiasing:"u8), allowsEdgeAntialiasing);
         private static class Cache_BackgroundColor { internal static nint Value; }
-        public void* BackgroundColor() =>
-            PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_BackgroundColor.Value, Native.Library, "backgroundColor"u8));
+        public CoreGraphics.CGColorRef BackgroundColor() =>
+            (CoreGraphics.CGColorRef)PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_BackgroundColor.Value, Native.Library, "backgroundColor"u8));
         private static class Cache_SetBackgroundColor { internal static nint Value; }
-        public void SetBackgroundColor(void* backgroundColor) =>
+        public void SetBackgroundColor(CoreGraphics.CGColorRef backgroundColor) =>
             PommeAppKitDispatch.msg_nint_nint_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_SetBackgroundColor.Value, Native.Library, "setBackgroundColor:"u8), backgroundColor);
         private static class Cache_CornerRadius { internal static nint Value; }
         public double CornerRadius() =>
@@ -396,10 +396,10 @@ public static unsafe partial class QuartzCore
         public void SetBorderWidth(double borderWidth) =>
             PommeAppKitDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetBorderWidth.Value, Native.Library, "setBorderWidth:"u8), borderWidth);
         private static class Cache_BorderColor { internal static nint Value; }
-        public void* BorderColor() =>
-            PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_BorderColor.Value, Native.Library, "borderColor"u8));
+        public CoreGraphics.CGColorRef BorderColor() =>
+            (CoreGraphics.CGColorRef)PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_BorderColor.Value, Native.Library, "borderColor"u8));
         private static class Cache_SetBorderColor { internal static nint Value; }
-        public void SetBorderColor(void* borderColor) =>
+        public void SetBorderColor(CoreGraphics.CGColorRef borderColor) =>
             PommeAppKitDispatch.msg_nint_nint_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_SetBorderColor.Value, Native.Library, "setBorderColor:"u8), borderColor);
         private static class Cache_Opacity { internal static nint Value; }
         public float Opacity() =>
@@ -444,10 +444,10 @@ public static unsafe partial class QuartzCore
         public void SetRasterizationScale(double rasterizationScale) =>
             PommeAppKitDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetRasterizationScale.Value, Native.Library, "setRasterizationScale:"u8), rasterizationScale);
         private static class Cache_ShadowColor { internal static nint Value; }
-        public void* ShadowColor() =>
-            PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_ShadowColor.Value, Native.Library, "shadowColor"u8));
+        public CoreGraphics.CGColorRef ShadowColor() =>
+            (CoreGraphics.CGColorRef)PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_ShadowColor.Value, Native.Library, "shadowColor"u8));
         private static class Cache_SetShadowColor { internal static nint Value; }
-        public void SetShadowColor(void* shadowColor) =>
+        public void SetShadowColor(CoreGraphics.CGColorRef shadowColor) =>
             PommeAppKitDispatch.msg_nint_nint_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_SetShadowColor.Value, Native.Library, "setShadowColor:"u8), shadowColor);
         private static class Cache_ShadowOpacity { internal static nint Value; }
         public float ShadowOpacity() =>
@@ -468,10 +468,10 @@ public static unsafe partial class QuartzCore
         public void SetShadowRadius(double shadowRadius) =>
             PommeAppKitDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetShadowRadius.Value, Native.Library, "setShadowRadius:"u8), shadowRadius);
         private static class Cache_ShadowPath { internal static nint Value; }
-        public void* ShadowPath() =>
-            PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_ShadowPath.Value, Native.Library, "shadowPath"u8));
+        public CoreGraphics.CGPathRef ShadowPath() =>
+            (CoreGraphics.CGPathRef)PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_ShadowPath.Value, Native.Library, "shadowPath"u8));
         private static class Cache_SetShadowPath { internal static nint Value; }
-        public void SetShadowPath(void* shadowPath) =>
+        public void SetShadowPath(CoreGraphics.CGPathRef shadowPath) =>
             PommeAppKitDispatch.msg_nint_nint_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_SetShadowPath.Value, Native.Library, "setShadowPath:"u8), shadowPath);
         private static class Cache_AutoresizingMask { internal static nint Value; }
         public QuartzCore.CAAutoresizingMask AutoresizingMask() =>
@@ -808,7 +808,7 @@ public static unsafe partial class QuartzCore
         private static class Cache_DrawLayerInContext { internal static nint Value; }
         public bool CanInvoke_DrawLayerInContext() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_DrawLayerInContext.Value, Native.Library, "drawLayer:inContext:"u8)));
-        public void DrawLayerInContext(QuartzCore.CALayer layer, void* ctx) =>
+        public void DrawLayerInContext(QuartzCore.CALayer layer, CoreGraphics.CGContextRef ctx) =>
             PommeAppKitDispatch.msg_nint_nint_nint_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_DrawLayerInContext.Value, Native.Library, "drawLayer:inContext:"u8), layer.Handle, ctx);
         private static class Cache_LayerWillDraw { internal static nint Value; }
         public bool CanInvoke_LayerWillDraw() =>
@@ -972,10 +972,10 @@ public static unsafe partial class QuartzCore
         public void SetValues(Foundation.NSArray values) =>
             PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetValues.Value, Native.Library, "setValues:"u8), values.Handle);
         private static class Cache_Path { internal static nint Value; }
-        public void* Path() =>
-            PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_Path.Value, Native.Library, "path"u8));
+        public CoreGraphics.CGPathRef Path() =>
+            (CoreGraphics.CGPathRef)PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_Path.Value, Native.Library, "path"u8));
         private static class Cache_SetPath { internal static nint Value; }
-        public void SetPath(void* path) =>
+        public void SetPath(CoreGraphics.CGPathRef path) =>
             PommeAppKitDispatch.msg_nint_nint_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_SetPath.Value, Native.Library, "setPath:"u8), path);
         private static class Cache_KeyTimes { internal static nint Value; }
         public Foundation.NSArray KeyTimes() =>
@@ -1411,10 +1411,10 @@ public static unsafe partial class QuartzCore
         public void SetPresentsWithTransaction(bool presentsWithTransaction) =>
             PommeAppKitDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetPresentsWithTransaction.Value, Native.Library, "setPresentsWithTransaction:"u8), presentsWithTransaction);
         private static class Cache_Colorspace { internal static nint Value; }
-        public void* Colorspace() =>
-            PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_Colorspace.Value, Native.Library, "colorspace"u8));
+        public CoreGraphics.CGColorSpaceRef Colorspace() =>
+            (CoreGraphics.CGColorSpaceRef)PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_Colorspace.Value, Native.Library, "colorspace"u8));
         private static class Cache_SetColorspace { internal static nint Value; }
-        public void SetColorspace(void* colorspace) =>
+        public void SetColorspace(CoreGraphics.CGColorSpaceRef colorspace) =>
             PommeAppKitDispatch.msg_nint_nint_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_SetColorspace.Value, Native.Library, "setColorspace:"u8), colorspace);
         private static class Cache_WantsExtendedDynamicRangeContent { internal static nint Value; }
         public bool WantsExtendedDynamicRangeContent() =>
@@ -1697,10 +1697,10 @@ public static unsafe partial class QuartzCore
         public void SetSpinRange(double spinRange) =>
             PommeAppKitDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetSpinRange.Value, Native.Library, "setSpinRange:"u8), spinRange);
         private static class Cache_Color { internal static nint Value; }
-        public void* Color() =>
-            PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_Color.Value, Native.Library, "color"u8));
+        public CoreGraphics.CGColorRef Color() =>
+            (CoreGraphics.CGColorRef)PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_Color.Value, Native.Library, "color"u8));
         private static class Cache_SetColor { internal static nint Value; }
-        public void SetColor(void* color) =>
+        public void SetColor(CoreGraphics.CGColorRef color) =>
             PommeAppKitDispatch.msg_nint_nint_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_SetColor.Value, Native.Library, "setColor:"u8), color);
         private static class Cache_RedRange { internal static nint Value; }
         public float RedRange() =>
@@ -2009,10 +2009,10 @@ public static unsafe partial class QuartzCore
         public void SetAsynchronous(bool asynchronous) =>
             PommeAppKitDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetAsynchronous.Value, Native.Library, "setAsynchronous:"u8), asynchronous);
         private static class Cache_Colorspace { internal static nint Value; }
-        public void* Colorspace() =>
-            PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_Colorspace.Value, Native.Library, "colorspace"u8));
+        public CoreGraphics.CGColorSpaceRef Colorspace() =>
+            (CoreGraphics.CGColorSpaceRef)PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_Colorspace.Value, Native.Library, "colorspace"u8));
         private static class Cache_SetColorspace { internal static nint Value; }
-        public void SetColorspace(void* colorspace) =>
+        public void SetColorspace(CoreGraphics.CGColorSpaceRef colorspace) =>
             PommeAppKitDispatch.msg_nint_nint_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_SetColorspace.Value, Native.Library, "setColorspace:"u8), colorspace);
         private static class Cache_WantsExtendedDynamicRangeContent { internal static nint Value; }
         public bool WantsExtendedDynamicRangeContent() =>
@@ -2193,10 +2193,10 @@ public static unsafe partial class QuartzCore
         public void SetInstanceTransform(QuartzCore.CATransform3D instanceTransform) =>
             PommeAppKitDispatch.msg_nint_nint_QuartzCore_CATransform3D_void(Handle, ObjCRuntime.Selector(ref Cache_SetInstanceTransform.Value, Native.Library, "setInstanceTransform:"u8), instanceTransform);
         private static class Cache_InstanceColor { internal static nint Value; }
-        public void* InstanceColor() =>
-            PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_InstanceColor.Value, Native.Library, "instanceColor"u8));
+        public CoreGraphics.CGColorRef InstanceColor() =>
+            (CoreGraphics.CGColorRef)PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_InstanceColor.Value, Native.Library, "instanceColor"u8));
         private static class Cache_SetInstanceColor { internal static nint Value; }
-        public void SetInstanceColor(void* instanceColor) =>
+        public void SetInstanceColor(CoreGraphics.CGColorRef instanceColor) =>
             PommeAppKitDispatch.msg_nint_nint_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_SetInstanceColor.Value, Native.Library, "setInstanceColor:"u8), instanceColor);
         private static class Cache_InstanceRedOffset { internal static nint Value; }
         public float InstanceRedOffset() =>
@@ -2279,16 +2279,16 @@ public static unsafe partial class QuartzCore
         public static CAShapeLayer New() => new(PommeAppKitDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
         public QuartzCore.CALayer AsCALayer => new(Handle);
         private static class Cache_Path { internal static nint Value; }
-        public void* Path() =>
-            PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_Path.Value, Native.Library, "path"u8));
+        public CoreGraphics.CGPathRef Path() =>
+            (CoreGraphics.CGPathRef)PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_Path.Value, Native.Library, "path"u8));
         private static class Cache_SetPath { internal static nint Value; }
-        public void SetPath(void* path) =>
+        public void SetPath(CoreGraphics.CGPathRef path) =>
             PommeAppKitDispatch.msg_nint_nint_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_SetPath.Value, Native.Library, "setPath:"u8), path);
         private static class Cache_FillColor { internal static nint Value; }
-        public void* FillColor() =>
-            PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_FillColor.Value, Native.Library, "fillColor"u8));
+        public CoreGraphics.CGColorRef FillColor() =>
+            (CoreGraphics.CGColorRef)PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_FillColor.Value, Native.Library, "fillColor"u8));
         private static class Cache_SetFillColor { internal static nint Value; }
-        public void SetFillColor(void* fillColor) =>
+        public void SetFillColor(CoreGraphics.CGColorRef fillColor) =>
             PommeAppKitDispatch.msg_nint_nint_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_SetFillColor.Value, Native.Library, "setFillColor:"u8), fillColor);
         private static class Cache_FillRule { internal static nint Value; }
         public Foundation.NSString FillRule() =>
@@ -2297,10 +2297,10 @@ public static unsafe partial class QuartzCore
         public void SetFillRule(Foundation.NSString fillRule) =>
             PommeAppKitDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetFillRule.Value, Native.Library, "setFillRule:"u8), fillRule.Handle);
         private static class Cache_StrokeColor { internal static nint Value; }
-        public void* StrokeColor() =>
-            PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_StrokeColor.Value, Native.Library, "strokeColor"u8));
+        public CoreGraphics.CGColorRef StrokeColor() =>
+            (CoreGraphics.CGColorRef)PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_StrokeColor.Value, Native.Library, "strokeColor"u8));
         private static class Cache_SetStrokeColor { internal static nint Value; }
-        public void SetStrokeColor(void* strokeColor) =>
+        public void SetStrokeColor(CoreGraphics.CGColorRef strokeColor) =>
             PommeAppKitDispatch.msg_nint_nint_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_SetStrokeColor.Value, Native.Library, "setStrokeColor:"u8), strokeColor);
         private static class Cache_StrokeStart { internal static nint Value; }
         public double StrokeStart() =>
@@ -2391,10 +2391,10 @@ public static unsafe partial class QuartzCore
         public void SetFontSize(double fontSize) =>
             PommeAppKitDispatch.msg_nint_nint_double_void(Handle, ObjCRuntime.Selector(ref Cache_SetFontSize.Value, Native.Library, "setFontSize:"u8), fontSize);
         private static class Cache_ForegroundColor { internal static nint Value; }
-        public void* ForegroundColor() =>
-            PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_ForegroundColor.Value, Native.Library, "foregroundColor"u8));
+        public CoreGraphics.CGColorRef ForegroundColor() =>
+            (CoreGraphics.CGColorRef)PommeAppKitDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_ForegroundColor.Value, Native.Library, "foregroundColor"u8));
         private static class Cache_SetForegroundColor { internal static nint Value; }
-        public void SetForegroundColor(void* foregroundColor) =>
+        public void SetForegroundColor(CoreGraphics.CGColorRef foregroundColor) =>
             PommeAppKitDispatch.msg_nint_nint_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_SetForegroundColor.Value, Native.Library, "setForegroundColor:"u8), foregroundColor);
         private static class Cache_IsWrapped { internal static nint Value; }
         public bool IsWrapped() =>

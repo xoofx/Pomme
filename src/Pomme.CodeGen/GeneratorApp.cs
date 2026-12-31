@@ -28,11 +28,13 @@ internal sealed partial class GeneratorApp(CppCompilation compilation, string sd
             _categories.Add(group.Key, group.ToArray());
 
         var declarations = _sdk.Classes.Cast<CppElement>().Concat(_sdk.Enums).Concat(_sdk.Functions).Concat(_sdk.Fields)
+            .Concat(_sdk.Typedefs.Where(IsOpaqueReference))
             .Where(d => Framework(d) != null).ToArray();
         foreach (var declaration in declarations)
         {
             var name = declaration switch
             {
+                CppTypedef reference => reference.Name,
                 CppClass { ClassKind: CppClassKind.ObjCProtocol } p => p.Name + "Protocol",
                 CppClass { ClassKind: CppClassKind.ObjCInterface } c when c.Name != "Protocol" => c.Name,
                 CppClass { ClassKind: CppClassKind.Struct } s when SupportedStruct(s) => s.Name switch
@@ -84,6 +86,7 @@ internal sealed partial class GeneratorApp(CppCompilation compilation, string sd
                             var local = (_categories.GetValueOrDefault(c) ?? []).Where(category => Framework(category) == framework);
                             WriteObject(c, name, [c, .. local], false);
                             break;
+                        case CppTypedef: WriteOpaqueReference(name); break;
                         case CppClass s: WriteStruct(s, name); break;
                         case CppEnum e: WriteEnum(e, name); break;
                     }
@@ -322,11 +325,14 @@ internal sealed partial class GeneratorApp(CppCompilation compilation, string sd
             Skip(f, symbol, "variadic or unsupported name");
             return;
         }
-        // The deprecated NSUserNotification forward-declares NSImage in Foundation.
-        // Preserve the object ABI without a circular reference from Foundation to AppKit.
+        // Keep the pointer ABI for forward references that would otherwise pull
+        // AppKit or the umbrella package into a lower-level assembly.
         string? MapArgument(CppType type) => Map(type) switch
         {
             "AppKit.NSImage" when owner?.Name == "NSUserNotification" => "ObjCRuntime.ObjCObject",
+            "DiskArbitration.DADiskRef" when Framework(f) == "CoreServices" => "void*",
+            "DiskArbitration.DADiskRef*" when Framework(f) == "CoreServices" => "void**",
+            "ColorSync.ColorSyncProfileRef" when Framework(f) == "CoreGraphics" => "void*",
             var mapped => mapped
         };
         var instanceResult = f.ReturnType is CppTypedef { Name: "instancetype" } && owner != null;

@@ -426,10 +426,10 @@ public static unsafe partial class ScreenCaptureKit
         public void SetShowMouseClicks(bool showMouseClicks) =>
             PommeFrameworksDispatch.msg_nint_nint_bool_void(Handle, ObjCRuntime.Selector(ref Cache_SetShowMouseClicks.Value, Native.Library, "setShowMouseClicks:"u8), showMouseClicks);
         private static class Cache_BackgroundColor { internal static nint Value; }
-        public void* BackgroundColor() =>
-            PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_BackgroundColor.Value, Native.Library, "backgroundColor"u8));
+        public CoreGraphics.CGColorRef BackgroundColor() =>
+            (CoreGraphics.CGColorRef)PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_BackgroundColor.Value, Native.Library, "backgroundColor"u8));
         private static class Cache_SetBackgroundColor { internal static nint Value; }
-        public void SetBackgroundColor(void* backgroundColor) =>
+        public void SetBackgroundColor(CoreGraphics.CGColorRef backgroundColor) =>
             PommeFrameworksDispatch.msg_nint_nint_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_SetBackgroundColor.Value, Native.Library, "setBackgroundColor:"u8), backgroundColor);
         private static class Cache_SourceRect { internal static nint Value; }
         public CoreFoundation.CGRect SourceRect() =>
@@ -450,16 +450,16 @@ public static unsafe partial class ScreenCaptureKit
         public void SetQueueDepth(nint queueDepth) =>
             PommeFrameworksDispatch.msg_nint_nint_nint_void(Handle, ObjCRuntime.Selector(ref Cache_SetQueueDepth.Value, Native.Library, "setQueueDepth:"u8), queueDepth);
         private static class Cache_ColorMatrix { internal static nint Value; }
-        public void* ColorMatrix() =>
-            PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_ColorMatrix.Value, Native.Library, "colorMatrix"u8));
+        public CoreFoundation.CFStringRef ColorMatrix() =>
+            (CoreFoundation.CFStringRef)PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_ColorMatrix.Value, Native.Library, "colorMatrix"u8));
         private static class Cache_SetColorMatrix { internal static nint Value; }
-        public void SetColorMatrix(void* colorMatrix) =>
+        public void SetColorMatrix(CoreFoundation.CFStringRef colorMatrix) =>
             PommeFrameworksDispatch.msg_nint_nint_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_SetColorMatrix.Value, Native.Library, "setColorMatrix:"u8), colorMatrix);
         private static class Cache_ColorSpaceName { internal static nint Value; }
-        public void* ColorSpaceName() =>
-            PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_ColorSpaceName.Value, Native.Library, "colorSpaceName"u8));
+        public CoreFoundation.CFStringRef ColorSpaceName() =>
+            (CoreFoundation.CFStringRef)PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_ColorSpaceName.Value, Native.Library, "colorSpaceName"u8));
         private static class Cache_SetColorSpaceName { internal static nint Value; }
-        public void SetColorSpaceName(void* colorSpaceName) =>
+        public void SetColorSpaceName(CoreFoundation.CFStringRef colorSpaceName) =>
             PommeFrameworksDispatch.msg_nint_nint_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_SetColorSpaceName.Value, Native.Library, "setColorSpaceName:"u8), colorSpaceName);
         private static class Cache_CapturesAudio { internal static nint Value; }
         public bool CapturesAudio() =>
@@ -662,7 +662,7 @@ public static unsafe partial class ScreenCaptureKit
         private static class Cache_StreamDidOutputSampleBufferOfType { internal static nint Value; }
         public bool CanInvoke_StreamDidOutputSampleBufferOfType() =>
             new ObjCRuntime.NSObjectProtocol(Handle).RespondsToSelector(new(ObjCRuntime.Selector(ref Cache_StreamDidOutputSampleBufferOfType.Value, Native.Library, "stream:didOutputSampleBuffer:ofType:"u8)));
-        public void StreamDidOutputSampleBufferOfType(ScreenCaptureKit.SCStream stream, void* sampleBuffer, ScreenCaptureKit.SCStreamOutputType type) =>
+        public void StreamDidOutputSampleBufferOfType(ScreenCaptureKit.SCStream stream, CoreMedia.CMSampleBufferRef sampleBuffer, ScreenCaptureKit.SCStreamOutputType type) =>
             PommeFrameworksDispatch.msg_nint_nint_nint_ptr_long_void(Handle, ObjCRuntime.Selector(ref Cache_StreamDidOutputSampleBufferOfType.Value, Native.Library, "stream:didOutputSampleBuffer:ofType:"u8), stream.Handle, sampleBuffer, (long)type);
     }
     public readonly partial struct SCContentSharingPickerConfiguration(nint handle) : ObjCRuntime.IObjCObject, IEquatable<SCContentSharingPickerConfiguration>
@@ -913,16 +913,16 @@ public static unsafe partial class ScreenCaptureKit
         public static SCScreenshotOutput New() => new(PommeFrameworksDispatch.msg_nint_nint_nint(ClassStatic.Handle, ObjCRuntime.Selector(ref Cache_New.Value, Native.Library, "new"u8)));
         public ObjCRuntime.NSObject AsNSObject => new(Handle);
         private static class Cache_SdrImage { internal static nint Value; }
-        public void* SdrImage() =>
-            PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_SdrImage.Value, Native.Library, "sdrImage"u8));
+        public CoreGraphics.CGImageRef SdrImage() =>
+            (CoreGraphics.CGImageRef)PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_SdrImage.Value, Native.Library, "sdrImage"u8));
         private static class Cache_SetSdrImage { internal static nint Value; }
-        public void SetSdrImage(void* sdrImage) =>
+        public void SetSdrImage(CoreGraphics.CGImageRef sdrImage) =>
             PommeFrameworksDispatch.msg_nint_nint_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_SetSdrImage.Value, Native.Library, "setSdrImage:"u8), sdrImage);
         private static class Cache_HdrImage { internal static nint Value; }
-        public void* HdrImage() =>
-            PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_HdrImage.Value, Native.Library, "hdrImage"u8));
+        public CoreGraphics.CGImageRef HdrImage() =>
+            (CoreGraphics.CGImageRef)PommeFrameworksDispatch.msg_nint_nint_ptr(Handle, ObjCRuntime.Selector(ref Cache_HdrImage.Value, Native.Library, "hdrImage"u8));
         private static class Cache_SetHdrImage { internal static nint Value; }
-        public void SetHdrImage(void* hdrImage) =>
+        public void SetHdrImage(CoreGraphics.CGImageRef hdrImage) =>
             PommeFrameworksDispatch.msg_nint_nint_ptr_void(Handle, ObjCRuntime.Selector(ref Cache_SetHdrImage.Value, Native.Library, "setHdrImage:"u8), hdrImage);
         private static class Cache_FileURL { internal static nint Value; }
         public Foundation.NSURL FileURL() =>
